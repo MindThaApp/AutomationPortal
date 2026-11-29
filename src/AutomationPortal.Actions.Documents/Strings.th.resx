@@ -1,0 +1,2868 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiInput_Error_IsAFolderChoose" xml:space="preserve">
+    <value>'{0}' เป็นโฟลเดอร์ โปรดเลือกไฟล์ หรือใช้ "รับเนื้อหาของโฟลเดอร์" ก่อน</value>
+  </data>
+  <data name="AiInput_Error_CouldnTFindCheck" xml:space="preserve">
+    <value>ไม่พบ '{0}' โปรดตรวจสอบว่ายังมีอยู่หรือไม่</value>
+  </data>
+  <data name="AiInput_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้ทำงานด้วย โปรดเพิ่ม {0} ก่อน</value>
+  </data>
+  <data name="AskAiAction_Title" xml:space="preserve">
+    <value>ถาม AI</value>
+  </data>
+  <data name="AskAiAction_Summary" xml:space="preserve">
+    <value>ถาม AI {prompt} และตอบเป็น {answerAs}</value>
+  </data>
+  <data name="AskAiAction_Description" xml:space="preserve">
+    <value>ถาม AI หนึ่งคำถามหรือมอบหมายงานให้ โดยจะให้ถามเกี่ยวกับข้อความ ไฟล์ รูปภาพ หรือ PDF ก็ได้ เลือกรูปแบบคำตอบได้ ได้แก่ ข้อความ ใช่/ไม่ใช่ (ใช้ใน If ได้ทันที) ตัวเลข (ใช้เปรียบเทียบ) รายการ (ใช้ใน Repeat with Each) ตัวเลือกใดตัวเลือกหนึ่งของคุณเอง หรือค่าที่มีชื่อ ต้องใช้คีย์ AI ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AskAiAction_OutputName" xml:space="preserve">
+    <value>คำตอบจาก AI</value>
+  </data>
+  <data name="AskAiAction_Param_prompt_Label" xml:space="preserve">
+    <value>คำถาม</value>
+  </data>
+  <data name="AskAiAction_Param_prompt_Placeholder" xml:space="preserve">
+    <value>เช่น อีเมลนี้ขอเงินจากฉันหรือเปล่า</value>
+  </data>
+  <data name="AskAiAction_Param_input_Label" xml:space="preserve">
+    <value>ดูที่</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Label" xml:space="preserve">
+    <value>ตอบเป็น</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_yesno" xml:space="preserve">
+    <value>ใช่ / ไม่ใช่</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_number" xml:space="preserve">
+    <value>ตัวเลข</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_list" xml:space="preserve">
+    <value>รายการ</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_choice" xml:space="preserve">
+    <value>หนึ่งในตัวเลือกของฉัน</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_dictionary" xml:space="preserve">
+    <value>ค่าที่มีชื่อ</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Hint" xml:space="preserve">
+    <value>ข้อความ: เขียนได้อิสระ ใช่ / ไม่ใช่: ใช้เป็นเงื่อนไขของ If ได้โดยตรง ตัวเลข: นำไปเปรียบเทียบใน If รายการ: ใช้ใน Repeat with Each ตัวเลือกใดตัวเลือกหนึ่งของฉัน: AI ต้องเลือกเพียงหนึ่งข้อ ค่าที่มีชื่อ: ค้นหาค่าตามชื่อ หากคำตอบของ AI ไม่ตรงรูปแบบ ขั้นตอนนี้จะหยุดพร้อมข้อความแจ้ง แทนที่จะเดา</value>
+  </data>
+  <data name="AskAiAction_Param_options_Label" xml:space="preserve">
+    <value>ตัวเลือก</value>
+  </data>
+  <data name="AskAiAction_Param_options_Hint" xml:space="preserve">
+    <value>คำตอบที่ AI เลือกได้ รายการละหนึ่งข้อ อย่างน้อยสองข้อ</value>
+  </data>
+  <data name="AskAiAction_Error_TypeWhatYouWant" xml:space="preserve">
+    <value>พิมพ์สิ่งที่คุณต้องการถาม AI</value>
+  </data>
+  <data name="SummarizeAction_Title" xml:space="preserve">
+    <value>สรุป</value>
+  </data>
+  <data name="SummarizeAction_Summary" xml:space="preserve">
+    <value>สรุป {text} เป็น {length}</value>
+  </data>
+  <data name="SummarizeAction_Description" xml:space="preserve">
+    <value>ให้ AI สรุปข้อความ เอกสาร PDF หรือรูปภาพที่มีข้อความ ต้องใช้คีย์ AI ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="SummarizeAction_OutputName" xml:space="preserve">
+    <value>สรุป</value>
+  </data>
+  <data name="SummarizeAction_Param_text_Label" xml:space="preserve">
+    <value>สิ่งที่จะสรุป</value>
+  </data>
+  <data name="SummarizeAction_Param_length_Label" xml:space="preserve">
+    <value>สรุป</value>
+  </data>
+  <data name="SummarizeAction_Noun_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="SummarizeAction_Noun_SomethingToSummarize" xml:space="preserve">
+    <value>สิ่งที่จะสรุป</value>
+  </data>
+  <data name="RewriteTextAction_Title" xml:space="preserve">
+    <value>เขียนข้อความใหม่</value>
+  </data>
+  <data name="RewriteTextAction_Summary" xml:space="preserve">
+    <value>เขียน {text} ใหม่: {style}</value>
+  </data>
+  <data name="RewriteTextAction_Description" xml:space="preserve">
+    <value>ให้ AI พิสูจน์อักษร เปลี่ยนน้ำเสียง ทำให้สั้นลง ยาวขึ้น หรือง่ายขึ้น หรือแปลงเป็นตารางหรือรายการ ต้องใช้คีย์ AI ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="RewriteTextAction_OutputName" xml:space="preserve">
+    <value>ข้อความที่เขียนใหม่</value>
+  </data>
+  <data name="RewriteTextAction_Param_text_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="RewriteTextAction_Param_style_Label" xml:space="preserve">
+    <value>สิ่งที่จะทำ</value>
+  </data>
+  <data name="RewriteTextAction_Noun_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="RewriteTextAction_Noun_SomeText" xml:space="preserve">
+    <value>ข้อความบางส่วน</value>
+  </data>
+  <data name="TranslateTextAction_Title" xml:space="preserve">
+    <value>แปลข้อความ</value>
+  </data>
+  <data name="TranslateTextAction_Summary" xml:space="preserve">
+    <value>แปล {text} เป็น {language}</value>
+  </data>
+  <data name="TranslateTextAction_Description" xml:space="preserve">
+    <value>ให้ AI แปลข้อความเป็นอีกภาษาหนึ่ง ระบบจะตรวจหาภาษาต้นฉบับให้เอง ต้องใช้คีย์ AI ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="TranslateTextAction_OutputName" xml:space="preserve">
+    <value>คำแปล</value>
+  </data>
+  <data name="TranslateTextAction_Param_text_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="TranslateTextAction_Param_language_Label" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="TranslateTextAction_Noun_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="TranslateTextAction_Noun_SomeTextToTranslate" xml:space="preserve">
+    <value>ข้อความที่จะแปล</value>
+  </data>
+  <data name="ExtractInformationAction_Title" xml:space="preserve">
+    <value>ดึงข้อมูล</value>
+  </data>
+  <data name="ExtractInformationAction_Summary" xml:space="preserve">
+    <value>ค้นหา {fields} ใน {text}</value>
+  </data>
+  <data name="ExtractInformationAction_Description" xml:space="preserve">
+    <value>ให้ AI ดึงข้อมูลบางส่วน เช่น ชื่อ วันที่ หรือยอดรวม จากข้อความ เอกสาร PDF หรือรูปภาพ แล้วส่งกลับเป็นค่าที่มีชื่อ ต้องใช้คีย์ AI ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="ExtractInformationAction_OutputName" xml:space="preserve">
+    <value>ข้อมูลที่ดึงได้</value>
+  </data>
+  <data name="ExtractInformationAction_Param_fields_Label" xml:space="preserve">
+    <value>ข้อมูลที่จะค้นหา</value>
+  </data>
+  <data name="ExtractInformationAction_Param_fields_Hint" xml:space="preserve">
+    <value>หนึ่งรายการต่อหนึ่งข้อมูล เช่น ชื่อ วันที่ ยอดรวม</value>
+  </data>
+  <data name="ExtractInformationAction_Param_text_Label" xml:space="preserve">
+    <value>ที่ที่จะค้นหา</value>
+  </data>
+  <data name="ExtractInformationAction_Noun_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="ExtractInformationAction_Noun_SomethingToLookThrough" xml:space="preserve">
+    <value>สิ่งที่จะค้นหา</value>
+  </data>
+  <data name="DescribeImageAction_Title" xml:space="preserve">
+    <value>อธิบายรูปภาพ</value>
+  </data>
+  <data name="DescribeImageAction_Summary" xml:space="preserve">
+    <value>อธิบาย {images} เป็น {detail}</value>
+  </data>
+  <data name="DescribeImageAction_Description" xml:space="preserve">
+    <value>ให้ AI ดูรูปภาพแล้วอธิบาย เขียนข้อความทดแทน (alt text) อ่านคำในรูป หรือตอบคำถามของคุณเกี่ยวกับรูป ต้องใช้คีย์ AI ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="DescribeImageAction_OutputName" xml:space="preserve">
+    <value>คำอธิบายรูปภาพ</value>
+  </data>
+  <data name="DescribeImageAction_Param_images_Label" xml:space="preserve">
+    <value>รูปภาพ</value>
+  </data>
+  <data name="DescribeImageAction_Param_detail_Label" xml:space="preserve">
+    <value>อธิบาย</value>
+  </data>
+  <data name="DescribeImageAction_Param_question_Label" xml:space="preserve">
+    <value>หรือถามเกี่ยวกับรูปภาพ</value>
+  </data>
+  <data name="DescribeImageAction_Param_question_Placeholder" xml:space="preserve">
+    <value>เช่น รถสีอะไร</value>
+  </data>
+  <data name="DescribeImageAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>ไม่มีรูปภาพให้อธิบาย โปรดเลือกรูปภาพก่อน</value>
+  </data>
+  <data name="AiPrivacy_Message_StaysOnThisPC" xml:space="preserve">
+    <value>อยู่บนพีซีเครื่องนี้</value>
+  </data>
+  <data name="AiPrivacy_Message_SendsTextTo" xml:space="preserve">
+    <value>ส่งข้อความไปยัง {0}</value>
+  </data>
+  <data name="AiPrivacy_Message_TheAIServiceYou" xml:space="preserve">
+    <value>บริการ AI ที่คุณตั้งค่าไว้</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt" xml:space="preserve">
+    <value>รับคีย์ได้ที่ console.anthropic.com</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt2" xml:space="preserve">
+    <value>รับคีย์ได้ที่ platform.openai.com ChatGPT Plus ไม่รวมการเข้าถึง API</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAFreeKey" xml:space="preserve">
+    <value>รับคีย์ฟรีได้ที่ aistudio.google.com</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt3" xml:space="preserve">
+    <value>รับคีย์ได้ที่ platform.deepseek.com DeepSeek ดูรูปภาพไม่ได้</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt4" xml:space="preserve">
+    <value>รับคีย์ได้ที่ platform.moonshot.ai</value>
+  </data>
+  <data name="AiProviderRegistry_Name_MicrosoftAzureOpenAICopilot" xml:space="preserve">
+    <value>Microsoft Azure OpenAI (โมเดล Copilot)</value>
+  </data>
+  <data name="AiProviderRegistry_Help_MicrosoftCopilotHasNo" xml:space="preserve">
+    <value>Microsoft Copilot ไม่มี API สาธารณะสำหรับบุคคลทั่วไป Azure OpenAI ใช้โมเดลตระกูลเดียวกัน ป้อนที่อยู่ทรัพยากรของคุณ (https://&lt;name&gt;.openai.azure.com) คีย์ และชื่อการปรับใช้</value>
+  </data>
+  <data name="AiProviderRegistry_Name_OllamaOnThisPC" xml:space="preserve">
+    <value>Ollama (บนพีซีเครื่องนี้)</value>
+  </data>
+  <data name="AiProviderRegistry_Help_FreeAndPrivateInstall" xml:space="preserve">
+    <value>ฟรีและเป็นส่วนตัว ติดตั้ง Ollama เปิดใช้งาน แล้วดาวน์โหลดโมเดล</value>
+  </data>
+  <data name="AiProviderRegistry_Name_LMStudioOnThis" xml:space="preserve">
+    <value>LM Studio (บนพีซีเครื่องนี้)</value>
+  </data>
+  <data name="AiProviderRegistry_Help_FreeAndPrivateStart" xml:space="preserve">
+    <value>ฟรีและเป็นส่วนตัว เริ่มเซิร์ฟเวอร์ภายในของ LM Studio แล้วโหลดโมเดล</value>
+  </data>
+  <data name="AiProviderRegistry_Help_AnyServiceThatSpeaks" xml:space="preserve">
+    <value>บริการใดก็ได้ที่ใช้โปรโตคอลแชตของ OpenAI ป้อนที่อยู่ และป้อนคีย์หากจำเป็น</value>
+  </data>
+  <data name="AiProviderRegistry_Error_DonTKnowThe" xml:space="preserve">
+    <value>ไม่รู้จักผู้ให้บริการ AI '{0}'</value>
+  </data>
+  <data name="AiProviderStore_Message_AddYourAIKey" xml:space="preserve">
+    <value>เพิ่มคีย์ AI ของคุณใน การตั้งค่า › AI เพื่อใช้การทำงานด้วย AI</value>
+  </data>
+  <data name="AiProviderStore_Message_AllowAutomationPortalIn" xml:space="preserve">
+    <value>อนุญาต Automation Portal ใน Portal AI Host (การตั้งค่า › AI) เพื่อใช้งาน</value>
+  </data>
+  <data name="AiProviderStore_Message_TurnOnInSettings" xml:space="preserve">
+    <value>เปิด {0} ใน การตั้งค่า › AI เพื่อใช้งาน</value>
+  </data>
+  <data name="AiProviderStore_Message_AddYourKeyIn" xml:space="preserve">
+    <value>เพิ่มคีย์ {0} ของคุณใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AiProviderStore_Message_EnterTheAddressFor" xml:space="preserve">
+    <value>ป้อนที่อยู่ของ {0} ใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AiProviderStore_Message_EnterTheDeploymentName" xml:space="preserve">
+    <value>ป้อนชื่อการปรับใช้ของ {0} ใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AiProviderStore_Message_IsnTAvailableOn" xml:space="preserve">
+    <value>{0} ไม่พร้อมใช้งานบนพีซีเครื่องนี้</value>
+  </data>
+  <data name="AiProviderStore_Message_ConnectedToModelAvailable" xml:space="preserve">
+    <value>เชื่อมต่อกับ {0} แล้ว มี {1} โมเดลให้ใช้</value>
+  </data>
+  <data name="AiProviderStore_Message_ConnectedTo" xml:space="preserve">
+    <value>เชื่อมต่อกับ {0} แล้ว</value>
+  </data>
+  <data name="AiModels_Param_provider_Label" xml:space="preserve">
+    <value>ใช้</value>
+  </data>
+  <data name="AiModels_Label_DefaultAI" xml:space="preserve">
+    <value>AI เริ่มต้น</value>
+  </data>
+  <data name="AiModels_Param_model_Label" xml:space="preserve">
+    <value>โมเดล AI</value>
+  </data>
+  <data name="AiModels_Param_model_Placeholder" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นของผู้ให้บริการ</value>
+  </data>
+  <data name="AiModels_Param_model_Hint" xml:space="preserve">
+    <value>สำหรับ Claude พิมพ์ Fast, Smart หรือ Best ได้ สำหรับผู้ให้บริการอื่น ให้พิมพ์ชื่อโมเดลจากรายการใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AShortSummary1" xml:space="preserve">
+    <value>สรุปสั้น ๆ (1–2 ประโยค)</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AParagraph" xml:space="preserve">
+    <value>หนึ่งย่อหน้า</value>
+  </data>
+  <data name="AiRequestBuilder_Label_ADetailedSummary" xml:space="preserve">
+    <value>สรุปแบบละเอียด</value>
+  </data>
+  <data name="AiRequestBuilder_Label_KeyPoints" xml:space="preserve">
+    <value>ประเด็นสำคัญ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_ProofreadIt" xml:space="preserve">
+    <value>พิสูจน์อักษร</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItMoreProfessional" xml:space="preserve">
+    <value>ทำให้เป็นทางการมากขึ้น</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItFriendlier" xml:space="preserve">
+    <value>ทำให้เป็นกันเองมากขึ้น</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItShorter" xml:space="preserve">
+    <value>ทำให้สั้นลง</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItLonger" xml:space="preserve">
+    <value>ทำให้ยาวขึ้น</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItSimpler" xml:space="preserve">
+    <value>ทำให้เข้าใจง่ายขึ้น</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItATable" xml:space="preserve">
+    <value>ทำเป็นตาราง</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItAList" xml:space="preserve">
+    <value>ทำเป็นรายการ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AShortDescription" xml:space="preserve">
+    <value>คำอธิบายสั้น ๆ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_ADetailedDescription" xml:space="preserve">
+    <value>คำอธิบายแบบละเอียด</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AltText" xml:space="preserve">
+    <value>ข้อความทดแทน (alt text)</value>
+  </data>
+  <data name="AiRequestBuilder_Label_TheTextInIt" xml:space="preserve">
+    <value>ข้อความในรูป</value>
+  </data>
+  <data name="AiRequestBuilder_Error_ListThePiecesOf" xml:space="preserve">
+    <value>ระบุข้อมูลที่จะค้นหา เช่น ชื่อ วันที่ ยอดรวม</value>
+  </data>
+  <data name="AiRequestBuilder_Error_AddAtLeastTwo" xml:space="preserve">
+    <value>เพิ่มอย่างน้อยสองตัวเลือกให้ AI เลือก</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIAnsweredWhich" xml:space="preserve">
+    <value>AI ตอบว่า "{0}" ซึ่งไม่ใช่ใช่หรือไม่ใช่</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIAnsweredWhich2" xml:space="preserve">
+    <value>AI ตอบว่า "{0}" ซึ่งไม่ใช่ตัวเลข</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIAnsweredWhich3" xml:space="preserve">
+    <value>AI ตอบว่า "{0}" ซึ่งไม่ใช่หนึ่งในตัวเลือก ({1})</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIDidnT" xml:space="preserve">
+    <value>AI ไม่ได้ตอบเป็นค่าที่มีชื่อ ลองถามอีกครั้ง หรือขอคำตอบเป็นข้อความ</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIDidnT2" xml:space="preserve">
+    <value>AI ไม่ได้ส่งข้อมูลกลับมาในรูปแบบที่คาดไว้ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="AiService_Error_DonTKnowThe" xml:space="preserve">
+    <value>ไม่รู้จักผู้ให้บริการ AI '{0}' เลือกรายอื่นในการทำงานหรือใน การตั้งค่า › AI</value>
+  </data>
+  <data name="ClaudeProvider_Error_TheAIDeclinedTo" xml:space="preserve">
+    <value>AI ปฏิเสธที่จะตอบเรื่องนั้น ลองเปลี่ยนถ้อยคำของคำขอ</value>
+  </data>
+  <data name="ClaudeProvider_Error_TheAIDidnT" xml:space="preserve">
+    <value>AI ไม่ได้ส่งคำตอบกลับมา โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="AiErrors_Error_TheAIServiceCouldn" xml:space="preserve">
+    <value>บริการ AI ตอบไม่ได้ในตอนนี้ ลองอีกครั้งในอีกสักครู่</value>
+  </data>
+  <data name="AiErrors_Error_TheAIServiceTook" xml:space="preserve">
+    <value>บริการ AI ใช้เวลาตอบนานเกินไป โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="AiErrors_Message_RefusedTheRequestCheck" xml:space="preserve">
+    <value>{0} ปฏิเสธคำขอ โปรดตรวจสอบการตั้งค่า</value>
+  </data>
+  <data name="AiErrors_Message_YourAIKeyIsn" xml:space="preserve">
+    <value>คีย์ AI ของคุณไม่ถูกต้อง โปรดอัปเดตใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AiErrors_Message_TheAIServiceIs" xml:space="preserve">
+    <value>บริการ AI กำลังไม่ว่าง ลองอีกครั้งในอีกสักครู่</value>
+  </data>
+  <data name="AiErrors_Message_TheSelectedAIModel" xml:space="preserve">
+    <value>โมเดล AI ที่เลือกไม่พร้อมใช้งานใน {0} โปรดดาวน์โหลดหรือโหลดโมเดลก่อน</value>
+  </data>
+  <data name="AiErrors_Message_TheSelectedAIModelKey" xml:space="preserve">
+    <value>โมเดล AI ที่เลือกไม่พร้อมใช้งานสำหรับคีย์ของคุณ โปรดเลือกโมเดลอื่นใน การตั้งค่า › AI</value>
+  </data>
+  <data name="AiErrors_Message_YourAIAccountIs" xml:space="preserve">
+    <value>บัญชี AI ของคุณเครดิตหรือโควตาหมด โปรดเติมเครดิตในบัญชีกับผู้ให้บริการ แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="AiErrors_Message_TheAIServiceCouldn" xml:space="preserve">
+    <value>บริการ AI ประมวลผลคำขอนั้นไม่ได้ หากคุณแนบไฟล์หรือรูปภาพที่ใหญ่มาก ลองใช้ไฟล์ที่เล็กลง หรือเลือกโมเดลอื่น</value>
+  </data>
+  <data name="AiErrors_Message_CouldnTReachStart" xml:space="preserve">
+    <value>เชื่อมต่อ {0} ไม่ได้ โปรดเริ่ม {1} แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="AiErrors_Message_CouldnTReachThe" xml:space="preserve">
+    <value>เชื่อมต่อบริการ AI ไม่ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ</value>
+  </data>
+  <data name="OpenAiProvider_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' ไม่ใช่ที่อยู่ที่ถูกต้อง ควรมีรูปแบบเช่น https://example.com/v1</value>
+  </data>
+  <data name="OpenAiProvider_Error_CanTLookAt" xml:space="preserve">
+    <value>{0} ดูรูปภาพไม่ได้ โปรดเลือกผู้ให้บริการอื่นสำหรับการทำงานนี้</value>
+  </data>
+  <data name="OpenAiProvider_Error_CouldnTReadThe" xml:space="preserve">
+    <value>อ่านข้อความของ PDF เพื่อส่งให้ผู้ให้บริการรายนี้ไม่ได้</value>
+  </data>
+  <data name="OpenAiProvider_Error_ChooseAModelFor" xml:space="preserve">
+    <value>เลือกโมเดลสำหรับ {0} ใน การตั้งค่า › AI</value>
+  </data>
+  <data name="PortalAiHostConstants_Message_DescribeItAndThe" xml:space="preserve">
+    <value>อธิบายสิ่งที่ต้องการ แล้วให้การทำงานด้วย AI ในชอร์ตคัตของคุณจัดการให้</value>
+  </data>
+  <data name="PortalAiHostApi_Error_PortalAIHostDidn" xml:space="preserve">
+    <value>Portal AI Host ไม่ตอบกลับภายในเวลาที่กำหนด</value>
+  </data>
+  <data name="PortalAiHostEmbedder_Message_PortalAIHostIsn" xml:space="preserve">
+    <value>Portal AI Host ไม่ได้ทำงานอยู่</value>
+  </data>
+  <data name="PortalAiHostProvider_Name_PortalAIHostOn" xml:space="preserve">
+    <value>Portal AI Host (บนพีซีเครื่องนี้)</value>
+  </data>
+  <data name="PortalAiHostProvider_Help_FreeAndPrivatePortal" xml:space="preserve">
+    <value>ฟรีและเป็นส่วนตัว Portal AI Host รันโมเดลบนพีซีเครื่องนี้ให้แอป Portal ทั้งหมดของคุณ อนุญาต Automation Portal เพียงครั้งเดียวก็ใช้งานได้ทันที</value>
+  </data>
+  <data name="PortalAiHostProvider_Message_PortalAIHostIsn" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้ง Portal AI Host รับได้จาก การตั้งค่า › AI</value>
+  </data>
+  <data name="PortalAiHostProvider_Message_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ยังไม่ได้รับอนุญาตใน Portal AI Host ใช้ปุ่ม อนุญาต ใน การตั้งค่า › AI</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_CouldnTGetThe" xml:space="preserve">
+    <value>รับรายการโมเดลจาก Portal AI Host ไม่ได้</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostSent" xml:space="preserve">
+    <value>Portal AI Host ส่งรายการโมเดลที่อ่านไม่ได้มา</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostSays" xml:space="preserve">
+    <value>Portal AI Host แจ้งว่า Automation Portal ไม่ได้รับอนุญาต คุณอนุญาตอีกครั้งได้ใน การตั้งค่า › AI</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_NoModelIsLoaded" xml:space="preserve">
+    <value>ไม่มีโมเดลที่โหลดอยู่ใน Portal AI Host</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostCan" xml:space="preserve">
+    <value>Portal AI Host โหลดโมเดลไม่ได้เพราะหน่วยความจำว่างไม่พอในตอนนี้ โปรดปิดโปรแกรมอื่นแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs" xml:space="preserve">
+    <value>Portal AI Host กำลังปิดตัว โปรดเปิดใหม่ แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_ThatIsTooMuch" xml:space="preserve">
+    <value>ข้อความมากเกินไปสำหรับโมเดลใน Portal AI Host ลองใช้ข้อความที่สั้นลง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostTook" xml:space="preserve">
+    <value>Portal AI Host ใช้เวลาตอบนานเกินไป โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostHas" xml:space="preserve">
+    <value>Portal AI Host หยุด Automation Portal ชั่วคราวบนพีซีเครื่องนี้ คุณเปิดกลับได้ใน Portal AI Host</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs2" xml:space="preserve">
+    <value>ขณะนี้ Portal AI Host อยู่ในช่วงเวลาพัก ลองอีกครั้งภายหลัง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs3" xml:space="preserve">
+    <value>Portal AI Host หยุดชั่วคราวขณะเล่นเกม ลองอีกครั้งภายหลัง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostHas2" xml:space="preserve">
+    <value>Portal AI Host ถึงขีดจำกัดสำหรับอุปกรณ์เครื่องนี้แล้ว ลองอีกครั้งภายหลัง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostCan2" xml:space="preserve">
+    <value>Portal AI Host เชื่อมต่อกับพีซีที่บ้านที่ส่งต่อไปไม่ได้ โปรดตรวจสอบว่าเครื่องนั้นเปิดอยู่ แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs4" xml:space="preserve">
+    <value>Portal AI Host กำลังไม่ว่าง ลองอีกครั้งในอีกสักครู่</value>
+  </data>
+  <data name="PortalAiHostStatus_Message_AccessToPortalAI" xml:space="preserve">
+    <value>ลบสิทธิ์เข้าถึง Portal AI Host แล้ว โปรดอนุญาต Automation Portal อีกครั้งใน การตั้งค่า › AI</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostIsn" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้ง Portal AI Host</value>
+  </data>
+  <data name="PortalAiHostSession_Message_WaitingForYouTo" xml:space="preserve">
+    <value>กำลังรอให้คุณอนุญาต Automation Portal ใน Portal AI Host</value>
+  </data>
+  <data name="PortalAiHostSession_Message_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ยังไม่ได้รับอนุญาตใน Portal AI Host</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostIsn2" xml:space="preserve">
+    <value>ขณะนี้ Portal AI Host ตอบสนองไม่ปกติ</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostCan" xml:space="preserve">
+    <value>Portal AI Host โหลดโมเดลไม่ได้เพราะหน่วยความจำว่างไม่พอในตอนนี้</value>
+  </data>
+  <data name="PortalAiHostSession_Message_Ready" xml:space="preserve">
+    <value>พร้อมใช้งาน</value>
+  </data>
+  <data name="PortalAiHostSession_Message_YouSaidNoIn" xml:space="preserve">
+    <value>คุณเลือกไม่อนุญาตใน Portal AI Host หากต้องการอนุญาต Automation Portal ให้เปลี่ยนที่นั่นก่อน</value>
+  </data>
+  <data name="PortalAiHostSession_Message_TooManyTriesWait" xml:space="preserve">
+    <value>ลองหลายครั้งเกินไป โปรดรอสักครู่ แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostCouldn" xml:space="preserve">
+    <value>Portal AI Host รับคำขอไม่ได้ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostLost" xml:space="preserve">
+    <value>Portal AI Host ทำคำขอหาย โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostSent" xml:space="preserve">
+    <value>Portal AI Host ส่งคำตอบที่อ่านไม่ได้มา โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="PortalAiHostSession_Message_Allowed" xml:space="preserve">
+    <value>อนุญาตแล้ว</value>
+  </data>
+  <data name="PortalAiHostSession_Message_YouSaidNoIn2" xml:space="preserve">
+    <value>คุณเลือกไม่อนุญาตใน Portal AI Host</value>
+  </data>
+  <data name="PortalAiHostSession_Message_TheRequestRanOut" xml:space="preserve">
+    <value>คำขอหมดเวลา ลองอีกครั้งเมื่อคุณพร้อมตอบ</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostCouldn2" xml:space="preserve">
+    <value>Portal AI Host ทำคำขอไม่สำเร็จ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="QuickAskService_Message_SentBackAnEmpty" xml:space="preserve">
+    <value>{0} ส่งคำตอบว่างเปล่ากลับมา ลองถามอีกครั้ง</value>
+  </data>
+  <data name="QuickAskService_Message_CouldnTReachThe" xml:space="preserve">
+    <value>เชื่อมต่อ AI ไม่ได้ </value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_DescribeWhatTheShortcut" xml:space="preserve">
+    <value>อธิบายก่อนว่าชอร์ตคัตควรทำอะไร</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_DescribeTheChangeYou" xml:space="preserve">
+    <value>อธิบายการเปลี่ยนแปลงที่ต้องการก่อน</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_TheAISDraft" xml:space="preserve">
+    <value>ร่างของ AI ใช้งานไม่ได้ แม้ลองเป็นครั้งที่สอง ลองอธิบายให้ละเอียดขึ้นอีกหน่อย หรือสร้างทีละขั้นตอน</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_NewShortcut" xml:space="preserve">
+    <value>ชอร์ตคัตใหม่</value>
+  </data>
+  <data name="ShortcutAiExplainer_Message_ThisShortcutHasNo" xml:space="preserve">
+    <value>ชอร์ตคัตนี้ยังไม่มีขั้นตอน</value>
+  </data>
+  <data name="ShortcutAiExplainer_Message_TheAIDidnT" xml:space="preserve">
+    <value>AI ไม่ได้ตอบ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="ShortcutAiService_Message_SendsYourDescriptionAnd" xml:space="preserve">
+    <value>ส่งคำอธิบายและคำตอบของคุณไปยัง {0}</value>
+  </data>
+  <data name="ShortcutAiService_Message_FixSendsThisShortcut" xml:space="preserve">
+    <value>ตัวเลือกแก้ไขจะส่งขั้นตอนของชอร์ตคัตนี้ รวมถึงข้อความที่คุณพิมพ์ไว้ในนั้น และข้อผิดพลาดไปยัง {0}</value>
+  </data>
+  <data name="ShortcutAiService_Message_SendsStepNamesAnd" xml:space="preserve">
+    <value>ส่งชื่อขั้นตอนและข้อผิดพลาดไปยัง {0}</value>
+  </data>
+  <data name="ShortcutAiService_Message_TheAIIsnT" xml:space="preserve">
+    <value>AI ยังไม่พร้อม</value>
+  </data>
+  <data name="Folders_Error_OneDriveIsnTSet" xml:space="preserve">
+    <value>ยังไม่ได้ตั้งค่า OneDrive บนพีซีเครื่องนี้ โปรดเลือกโฟลเดอร์อื่น</value>
+  </data>
+  <data name="Folders_Error_DonTKnowThe" xml:space="preserve">
+    <value>ไม่รู้จักโฟลเดอร์ '{0}' โปรดเลือกจากรายการ</value>
+  </data>
+  <data name="NewFile_Error_CouldnTFindA" xml:space="preserve">
+    <value>หาชื่อว่างสำหรับ '{0}' ไม่ได้</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Label" xml:space="preserve">
+    <value>บันทึกผลลัพธ์</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Choice_next" xml:space="preserve">
+    <value>ถัดจากไฟล์ต้นฉบับ</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Choice_temp" xml:space="preserve">
+    <value>ในโฟลเดอร์ชั่วคราว</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Choice_folder" xml:space="preserve">
+    <value>ในโฟลเดอร์ที่ฉันเลือก</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Hint" xml:space="preserve">
+    <value>โฟลเดอร์ชั่วคราวจะถูกล้างเมื่อชอร์ตคัตทำงานเสร็จ หากต้องการเก็บผลลัพธ์ไว้ โปรดเลือกที่อื่น</value>
+  </data>
+  <data name="OutputTarget_Param_saveFolder_Label" xml:space="preserve">
+    <value>บันทึกในโฟลเดอร์</value>
+  </data>
+  <data name="OutputTarget_Error_ChooseAFolderTo" xml:space="preserve">
+    <value>เลือกโฟลเดอร์สำหรับบันทึกผลลัพธ์</value>
+  </data>
+  <data name="OutputTarget_Error_CouldnTUseThe" xml:space="preserve">
+    <value>ใช้โฟลเดอร์ '{0}' ไม่ได้ โปรดตรวจสอบว่ามีอยู่และคุณบันทึกลงในนั้นได้</value>
+  </data>
+  <data name="BulkRenamer_Error_TheTextToFind" xml:space="preserve">
+    <value>ข้อความที่จะค้นหาไม่ใช่รูปแบบที่ถูกต้อง ({0})</value>
+  </data>
+  <data name="BulkRenamer_Error_TheFindAndReplace" xml:space="preserve">
+    <value>รูปแบบการค้นหาและแทนที่ใช้เวลานานเกินไป ลองใช้รูปแบบที่ง่ายกว่านี้</value>
+  </data>
+  <data name="BulkRenamer_Error_TheReplacementTextIsn" xml:space="preserve">
+    <value>ข้อความที่ใช้แทนไม่ถูกต้อง ({0})</value>
+  </data>
+  <data name="BulkRenamer_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' ไม่ใช่รูปแบบวันที่ที่ถูกต้อง ลองใช้ yyyy-MM-dd</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor" xml:space="preserve">
+    <value>ชื่อใหม่ของ '{0}' จะว่างเปล่า</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor2" xml:space="preserve">
+    <value>ชื่อใหม่ '{0}' ของ '{1}' มีอักขระที่ Windows ไม่อนุญาต ({2}) ชื่อไฟล์ห้ามมี \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor3" xml:space="preserve">
+    <value>ชื่อใหม่ '{0}' ของ '{1}' ลงท้ายด้วยจุดหรือเว้นวรรคไม่ได้</value>
+  </data>
+  <data name="BulkRenamer_Error_IsAReservedWindows" xml:space="preserve">
+    <value>'{0}' เป็นชื่อที่ Windows สงวนไว้ จึงใช้เป็นชื่อไฟล์ไม่ได้ (สำหรับ '{1}')</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor4" xml:space="preserve">
+    <value>ชื่อใหม่ของ '{0}' ยาวเกินไป</value>
+  </data>
+  <data name="BulkRenameAction_Title" xml:space="preserve">
+    <value>เปลี่ยนชื่อไฟล์ตามรูปแบบ</value>
+  </data>
+  <data name="BulkRenameAction_Summary" xml:space="preserve">
+    <value>เปลี่ยนชื่อ {files} เป็น {pattern}</value>
+  </data>
+  <data name="BulkRenameAction_Description" xml:space="preserve">
+    <value>เปลี่ยนชื่อไฟล์จำนวนมากพร้อมกัน รูปแบบใช้ {name} (ชื่อไม่รวมนามสกุล), {ext}, {n} (ตัวนับ), {date} (วันที่แก้ไข) และ {parent} (ชื่อโฟลเดอร์) ได้ และจะค้นหาและแทนที่ข้อความ หรือเปลี่ยนตัวพิมพ์ใหญ่เล็กด้วยก็ได้ จะไม่มีไฟล์ใดถูกเขียนทับ และหากเปลี่ยนชื่อไม่สำเร็จ ไฟล์ที่เปลี่ยนไปแล้วจะถูกคืนกลับ</value>
+  </data>
+  <data name="BulkRenameAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่เปลี่ยนชื่อแล้ว</value>
+  </data>
+  <data name="BulkRenameAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="BulkRenameAction_Param_pattern_Label" xml:space="preserve">
+    <value>ชื่อใหม่</value>
+  </data>
+  <data name="BulkRenameAction_Param_pattern_Placeholder" xml:space="preserve">
+    <value>เช่น {parent}-{n}.{ext}</value>
+  </data>
+  <data name="BulkRenameAction_Param_pattern_Hint" xml:space="preserve">
+    <value>โทเค็น: {name} {ext} {n} {date} {parent} ให้เขียนนามสกุลไฟล์เอง ซึ่งโดยทั่วไปคือ .{ext}</value>
+  </data>
+  <data name="BulkRenameAction_Param_startAt_Label" xml:space="preserve">
+    <value>เริ่มนับที่</value>
+  </data>
+  <data name="BulkRenameAction_Param_padding_Label" xml:space="preserve">
+    <value>จำนวนหลักของตัวนับ</value>
+  </data>
+  <data name="BulkRenameAction_Param_padding_Hint" xml:space="preserve">
+    <value>3 จะเปลี่ยน 7 เป็น 007</value>
+  </data>
+  <data name="BulkRenameAction_Param_dateFormat_Label" xml:space="preserve">
+    <value>รูปแบบวันที่</value>
+  </data>
+  <data name="BulkRenameAction_Param_dateFormat_Placeholder" xml:space="preserve">
+    <value>yyyy-MM-dd</value>
+  </data>
+  <data name="BulkRenameAction_Param_find_Label" xml:space="preserve">
+    <value>แทนที่ข้อความนี้</value>
+  </data>
+  <data name="BulkRenameAction_Param_find_Placeholder" xml:space="preserve">
+    <value>ข้อความหรือรูปแบบที่จะค้นหาในชื่อใหม่</value>
+  </data>
+  <data name="BulkRenameAction_Param_replaceWith_Label" xml:space="preserve">
+    <value>ด้วย</value>
+  </data>
+  <data name="BulkRenameAction_Param_replaceWith_Placeholder" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อลบออก</value>
+  </data>
+  <data name="BulkRenameAction_Param_useRegex_Label" xml:space="preserve">
+    <value>ข้อความที่ค้นหาเป็นนิพจน์ปรกติ (regular expression)</value>
+  </data>
+  <data name="BulkRenameAction_Param_matchCase_Label" xml:space="preserve">
+    <value>แยกตัวพิมพ์ใหญ่เล็กเมื่อแทนที่</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Label" xml:space="preserve">
+    <value>ตัวพิมพ์ใหญ่เล็ก</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_none" xml:space="preserve">
+    <value>คงไว้ตามเดิม</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_lower" xml:space="preserve">
+    <value>ตัวพิมพ์เล็กทั้งหมด</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_upper" xml:space="preserve">
+    <value>ตัวพิมพ์ใหญ่ทั้งหมด</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_title" xml:space="preserve">
+    <value>ขึ้นต้นทุกคำด้วยตัวพิมพ์ใหญ่</value>
+  </data>
+  <data name="BulkRenameAction_Param_onCollision_Label" xml:space="preserve">
+    <value>หากชื่อนั้นถูกใช้แล้ว</value>
+  </data>
+  <data name="BulkRenameAction_Param_onCollision_Choice_number" xml:space="preserve">
+    <value>เพิ่ม (2), (3) …</value>
+  </data>
+  <data name="BulkRenameAction_Param_onCollision_Choice_skip" xml:space="preserve">
+    <value>ปล่อยไฟล์นั้นไว้ตามเดิม</value>
+  </data>
+  <data name="BulkRenameAction_Param_previewOnly_Label" xml:space="preserve">
+    <value>แสดงเฉพาะชื่อใหม่ (ไม่เปลี่ยนชื่อ)</value>
+  </data>
+  <data name="BulkRenameAction_Note_TheNewNameIs" xml:space="preserve">
+    <value>ชื่อใหม่ถูกใช้แล้ว</value>
+  </data>
+  <data name="BulkRenameAction_Note_TheNameStaysThe" xml:space="preserve">
+    <value>ชื่อยังคงเดิม</value>
+  </data>
+  <data name="BulkRenameAction_Message_SkippedNameTaken" xml:space="preserve">
+    <value>{0} → (ข้าม ชื่อถูกใช้แล้ว)</value>
+  </data>
+  <data name="BulkRenameAction_Error_CouldnTRenameThe" xml:space="preserve">
+    <value>เปลี่ยนชื่อไฟล์ไม่ได้ จึงไม่มีอะไรเปลี่ยนแปลง ไฟล์ใดไฟล์หนึ่งอาจเปิดอยู่ในโปรแกรมอื่น ({0})</value>
+  </data>
+  <data name="BulkRenameAction_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ไม่ได้รับอนุญาตให้เปลี่ยนชื่อไฟล์เหล่านี้ ไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="RenameFilesAction_Title" xml:space="preserve">
+    <value>เปลี่ยนชื่อไฟล์</value>
+  </data>
+  <data name="RenameFilesAction_Summary" xml:space="preserve">
+    <value>เปลี่ยนชื่อ {files} เป็น {pattern}</value>
+  </data>
+  <data name="RenameFilesAction_Description" xml:space="preserve">
+    <value>ตั้งชื่อใหม่ให้ไฟล์ สร้างชื่อจาก {name}, {ext}, {n} (ตัวนับ), {date:yyyy-MM-dd}, {created}, {modified} และ {taken} (วันที่ถ่ายภาพ) จะไม่มีการเขียนทับไฟล์ที่มีอยู่</value>
+  </data>
+  <data name="RenameFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่เปลี่ยนชื่อแล้ว</value>
+  </data>
+  <data name="RenameFilesAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="RenameFilesAction_Param_pattern_Label" xml:space="preserve">
+    <value>ชื่อใหม่</value>
+  </data>
+  <data name="RenameFilesAction_Param_pattern_Placeholder" xml:space="preserve">
+    <value>เช่น วันหยุด {n:000}  หรือ  {taken:yyyy-MM-dd} {name}</value>
+  </data>
+  <data name="RenameFilesAction_Param_pattern_Hint" xml:space="preserve">
+    <value>นามสกุลไฟล์ (เช่น .jpg) จะคงไว้ เว้นแต่คุณเขียน {ext} เอง {n:000} นับเป็น 001, 002 …</value>
+  </data>
+  <data name="RenameFilesAction_Param_find_Label" xml:space="preserve">
+    <value>แทนที่ข้อความนี้</value>
+  </data>
+  <data name="RenameFilesAction_Param_find_Placeholder" xml:space="preserve">
+    <value>ข้อความที่จะค้นหาในชื่อ</value>
+  </data>
+  <data name="RenameFilesAction_Param_replaceWith_Label" xml:space="preserve">
+    <value>ด้วย</value>
+  </data>
+  <data name="RenameFilesAction_Param_replaceWith_Placeholder" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อลบออก</value>
+  </data>
+  <data name="RenameFilesAction_Param_matchCase_Label" xml:space="preserve">
+    <value>แยกตัวพิมพ์ใหญ่เล็กเมื่อแทนที่</value>
+  </data>
+  <data name="RenameFilesAction_Param_prefix_Label" xml:space="preserve">
+    <value>เพิ่มก่อนชื่อ</value>
+  </data>
+  <data name="RenameFilesAction_Param_suffix_Label" xml:space="preserve">
+    <value>เพิ่มหลังชื่อ (ก่อนนามสกุลไฟล์)</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Label" xml:space="preserve">
+    <value>ตัวพิมพ์ใหญ่เล็ก</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_keep" xml:space="preserve">
+    <value>คงไว้ตามเดิม</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_lower" xml:space="preserve">
+    <value>ตัวพิมพ์เล็กทั้งหมด</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_upper" xml:space="preserve">
+    <value>ตัวพิมพ์ใหญ่ทั้งหมด</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_title" xml:space="preserve">
+    <value>ขึ้นต้นทุกคำด้วยตัวพิมพ์ใหญ่</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_sentence" xml:space="preserve">
+    <value>เฉพาะตัวอักษรแรก</value>
+  </data>
+  <data name="RenameFilesAction_Param_startAt_Label" xml:space="preserve">
+    <value>เริ่มนับที่</value>
+  </data>
+  <data name="RenameFilesAction_Param_previewOnly_Label" xml:space="preserve">
+    <value>แสดงเฉพาะชื่อใหม่ (ไม่เปลี่ยนชื่อ)</value>
+  </data>
+  <data name="RenameFilesAction_Error_CouldnTRenameThe" xml:space="preserve">
+    <value>เปลี่ยนชื่อไฟล์ไม่ได้ ไฟล์ใดไฟล์หนึ่งอาจเปิดอยู่ในโปรแกรมอื่น ({0})</value>
+  </data>
+  <data name="RenameFilesAction_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ไม่ได้รับอนุญาตให้เปลี่ยนชื่อไฟล์เหล่านี้</value>
+  </data>
+  <data name="TransferParams_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="TransferParams_Param_folder_Label" xml:space="preserve">
+    <value>โฟลเดอร์ปลายทาง</value>
+  </data>
+  <data name="TransferParams_Param_subfolder_Label" xml:space="preserve">
+    <value>จัดเรียงลงโฟลเดอร์ย่อย</value>
+  </data>
+  <data name="TransferParams_Param_subfolder_Placeholder" xml:space="preserve">
+    <value>เช่น {kind}  หรือ  {year}/{month}</value>
+  </data>
+  <data name="TransferParams_Param_subfolder_Hint" xml:space="preserve">
+    <value>ไม่บังคับ ใช้ {kind} (รูปภาพ เอกสาร …), {year}, {month}, {monthName}, {day} หรือ {ext} ระบบจะสร้างโฟลเดอร์ให้เอง</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Label" xml:space="preserve">
+    <value>หากมีไฟล์ชื่อเดียวกันอยู่แล้ว</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Choice_keep" xml:space="preserve">
+    <value>เก็บไว้ทั้งสองไฟล์</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Choice_replace" xml:space="preserve">
+    <value>แทนที่ไฟล์นั้น</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Choice_skip" xml:space="preserve">
+    <value>ข้ามไฟล์นั้น</value>
+  </data>
+  <data name="TransferParams_Param_previewOnly_Label" xml:space="preserve">
+    <value>แสดงเฉพาะสิ่งที่จะเกิดขึ้น (ไม่เปลี่ยนแปลงอะไร)</value>
+  </data>
+  <data name="TransferParams_Error_ChooseTheFolderTo" xml:space="preserve">
+    <value>เลือกโฟลเดอร์ที่จะใส่ไฟล์</value>
+  </data>
+  <data name="TransferParams_Error_CouldnTUseThe" xml:space="preserve">
+    <value>ใช้โฟลเดอร์ '{0}' ไม่ได้ โปรดตรวจสอบว่ามีอยู่และคุณบันทึกลงในนั้นได้ ({1})</value>
+  </data>
+  <data name="TransferParams_Progress_SkippedThatAlreadyExisted" xml:space="preserve">
+    <value>ข้าม {0} ไฟล์ที่มีอยู่แล้ว</value>
+  </data>
+  <data name="MoveFilesAction_Title" xml:space="preserve">
+    <value>ย้ายไฟล์</value>
+  </data>
+  <data name="MoveFilesAction_Summary" xml:space="preserve">
+    <value>ย้าย {files} ไปยัง {folder}</value>
+  </data>
+  <data name="MoveFilesAction_Description" xml:space="preserve">
+    <value>ย้ายไฟล์เข้าโฟลเดอร์ และจัดเรียงลงโฟลเดอร์ย่อยตามประเภท ปี หรือเดือนก็ได้ คุณเลือกได้ว่าจะให้ทำอย่างไรเมื่อมีไฟล์ชื่อเดียวกันอยู่แล้ว</value>
+  </data>
+  <data name="MoveFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่ย้ายแล้ว</value>
+  </data>
+  <data name="CopyFilesAction_Title" xml:space="preserve">
+    <value>คัดลอกไฟล์</value>
+  </data>
+  <data name="CopyFilesAction_Summary" xml:space="preserve">
+    <value>คัดลอก {files} ไปยัง {folder}</value>
+  </data>
+  <data name="CopyFilesAction_Description" xml:space="preserve">
+    <value>คัดลอกไฟล์เข้าโฟลเดอร์ และจัดเรียงลงโฟลเดอร์ย่อยตามประเภท ปี หรือเดือนก็ได้ ไฟล์ต้นฉบับจะอยู่ที่เดิม</value>
+  </data>
+  <data name="CopyFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่คัดลอกแล้ว</value>
+  </data>
+  <data name="DeleteFilesAction_Title" xml:space="preserve">
+    <value>ลบไฟล์</value>
+  </data>
+  <data name="DeleteFilesAction_Summary" xml:space="preserve">
+    <value>ลบ {files}</value>
+  </data>
+  <data name="DeleteFilesAction_Description" xml:space="preserve">
+    <value>ส่งไฟล์หรือโฟลเดอร์ไปที่ถังขยะ ซึ่งคุณยังกู้คืนได้ เปิด "ลบถาวร" เพื่อข้ามถังขยะ</value>
+  </data>
+  <data name="DeleteFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่ลบแล้ว</value>
+  </data>
+  <data name="DeleteFilesAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="DeleteFilesAction_Param_permanently_Label" xml:space="preserve">
+    <value>ลบถาวร (ข้ามถังขยะ)</value>
+  </data>
+  <data name="DeleteFilesAction_Param_permanently_Hint" xml:space="preserve">
+    <value>ไฟล์ที่ลบถาวรจะกู้คืนไม่ได้</value>
+  </data>
+  <data name="DeleteFilesAction_Error_CouldnTDeleteIt" xml:space="preserve">
+    <value>ลบ '{0}' ไม่ได้ ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น หรือคุณอาจไม่มีสิทธิ์</value>
+  </data>
+  <data name="CreateFolderAction_Title" xml:space="preserve">
+    <value>สร้างโฟลเดอร์</value>
+  </data>
+  <data name="CreateFolderAction_Summary" xml:space="preserve">
+    <value>สร้างโฟลเดอร์ {name} ใน {parent}</value>
+  </data>
+  <data name="CreateFolderAction_Description" xml:space="preserve">
+    <value>สร้างโฟลเดอร์ใหม่ หากมีอยู่แล้วจะใช้โฟลเดอร์เดิมต่อ</value>
+  </data>
+  <data name="CreateFolderAction_OutputName" xml:space="preserve">
+    <value>โฟลเดอร์ใหม่</value>
+  </data>
+  <data name="CreateFolderAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="CreateFolderAction_Param_name_Placeholder" xml:space="preserve">
+    <value>เช่น ใบแจ้งหนี้ 2026</value>
+  </data>
+  <data name="CreateFolderAction_Param_parent_Label" xml:space="preserve">
+    <value>ในโฟลเดอร์</value>
+  </data>
+  <data name="CreateFolderAction_Error_TypeANameFor" xml:space="preserve">
+    <value>พิมพ์ชื่อสำหรับโฟลเดอร์ใหม่</value>
+  </data>
+  <data name="CreateFolderAction_Error_ChooseTheFolderTo" xml:space="preserve">
+    <value>เลือกโฟลเดอร์ที่จะสร้างโฟลเดอร์ใหม่</value>
+  </data>
+  <data name="CreateFolderAction_Error_CouldnTCreateThe" xml:space="preserve">
+    <value>สร้างโฟลเดอร์ '{0}' ไม่ได้ โปรดตรวจสอบว่าตำแหน่งนั้นมีอยู่และคุณบันทึกลงในนั้นได้</value>
+  </data>
+  <data name="SaveFileAction_Title" xml:space="preserve">
+    <value>บันทึกไฟล์</value>
+  </data>
+  <data name="SaveFileAction_Summary" xml:space="preserve">
+    <value>บันทึก {content} ใน {folder}</value>
+  </data>
+  <data name="SaveFileAction_Description" xml:space="preserve">
+    <value>บันทึกไฟล์ ข้อความ หรือรูปภาพลงโฟลเดอร์ ข้อความจะบันทึกเป็นไฟล์ .txt เว้นโฟลเดอร์ว่างไว้เพื่อให้ถามทุกครั้งว่าจะบันทึกที่ใด</value>
+  </data>
+  <data name="SaveFileAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่บันทึกแล้ว</value>
+  </data>
+  <data name="SaveFileAction_Param_content_Label" xml:space="preserve">
+    <value>สิ่งที่จะบันทึก</value>
+  </data>
+  <data name="SaveFileAction_Param_folder_Label" xml:space="preserve">
+    <value>บันทึกในโฟลเดอร์</value>
+  </data>
+  <data name="SaveFileAction_Param_folder_Hint" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อให้ถามว่าจะบันทึกที่ใด</value>
+  </data>
+  <data name="SaveFileAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อไฟล์</value>
+  </data>
+  <data name="SaveFileAction_Param_name_Placeholder" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อใช้ชื่อเดิม</value>
+  </data>
+  <data name="SaveFileAction_Param_name_Hint" xml:space="preserve">
+    <value>หากไม่ระบุนามสกุลไฟล์ (เช่น .txt) จะใช้นามสกุลเดิม</value>
+  </data>
+  <data name="SaveFileAction_Param_ifExists_Label" xml:space="preserve">
+    <value>หากมีไฟล์ชื่อเดียวกันอยู่แล้ว</value>
+  </data>
+  <data name="SaveFileAction_Param_ifExists_Choice_keep" xml:space="preserve">
+    <value>เก็บไว้ทั้งสองไฟล์</value>
+  </data>
+  <data name="SaveFileAction_Param_ifExists_Choice_replace" xml:space="preserve">
+    <value>แทนที่ไฟล์นั้น</value>
+  </data>
+  <data name="SaveFileAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้บันทึก โปรดเพิ่มสิ่งที่จะบันทึกก่อน</value>
+  </data>
+  <data name="SaveFileAction_Prompt_SaveAs" xml:space="preserve">
+    <value>บันทึกเป็น</value>
+  </data>
+  <data name="SaveFileAction_Prompt_ChooseWhereToSave" xml:space="preserve">
+    <value>เลือกที่บันทึกไฟล์</value>
+  </data>
+  <data name="SaveFileAction_Error_ThereIsAFolder" xml:space="preserve">
+    <value>มีโฟลเดอร์ชื่อ '{0}' อยู่ที่นั่นแล้ว Automation Portal จะไม่แทนที่โฟลเดอร์ด้วยไฟล์ โปรดเลือกชื่อหรือโฟลเดอร์อื่น</value>
+  </data>
+  <data name="SaveFileAction_Error_CouldnTSaveCheck" xml:space="preserve">
+    <value>บันทึก '{0}' ไม่ได้ โปรดตรวจสอบว่ามีโฟลเดอร์อยู่และไฟล์ไม่ได้เปิดอยู่ที่อื่น</value>
+  </data>
+  <data name="AppendToFileAction_Title" xml:space="preserve">
+    <value>เพิ่มต่อท้ายไฟล์ข้อความ</value>
+  </data>
+  <data name="AppendToFileAction_Summary" xml:space="preserve">
+    <value>เพิ่ม {text} ต่อท้าย {file}</value>
+  </data>
+  <data name="AppendToFileAction_Description" xml:space="preserve">
+    <value>เพิ่มข้อความต่อท้ายไฟล์ข้อความ หากยังไม่มีไฟล์ ระบบจะสร้างให้</value>
+  </data>
+  <data name="AppendToFileAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ข้อความ</value>
+  </data>
+  <data name="AppendToFileAction_Param_text_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="AppendToFileAction_Param_file_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="AppendToFileAction_Param_newLine_Label" xml:space="preserve">
+    <value>ขึ้นบรรทัดใหม่</value>
+  </data>
+  <data name="AppendToFileAction_Error_ChooseTheTextFile" xml:space="preserve">
+    <value>เลือกไฟล์ข้อความที่จะเพิ่มข้อความ</value>
+  </data>
+  <data name="AppendToFileAction_Error_CouldnTWriteTo" xml:space="preserve">
+    <value>เขียนลง '{0}' ไม่ได้ โปรดตรวจสอบว่ามีโฟลเดอร์อยู่และไฟล์ไม่ได้เปิดอยู่ที่อื่น</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Title" xml:space="preserve">
+    <value>ดึงข้อความจากเอกสาร</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Summary" xml:space="preserve">
+    <value>ดึงข้อความจาก {files}</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Description" xml:space="preserve">
+    <value>อ่านข้อความจากไฟล์ข้อความ Markdown, CSV, JSON, หน้าเว็บ (.html), เอกสาร Word (.docx) และ PDF</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_OutputName" xml:space="preserve">
+    <value>ข้อความของเอกสาร</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="MakeZipAction_Title" xml:space="preserve">
+    <value>สร้าง Zip</value>
+  </data>
+  <data name="MakeZipAction_Summary" xml:space="preserve">
+    <value>บีบอัด {files} เป็น {name}</value>
+  </data>
+  <data name="MakeZipAction_Description" xml:space="preserve">
+    <value>รวมไฟล์และโฟลเดอร์ไว้ในไฟล์ .zip ไฟล์เดียว</value>
+  </data>
+  <data name="MakeZipAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ Zip</value>
+  </data>
+  <data name="MakeZipAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="MakeZipAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อ Zip</value>
+  </data>
+  <data name="MakeZipAction_Param_name_Placeholder" xml:space="preserve">
+    <value>เช่น รูปภาพ</value>
+  </data>
+  <data name="MakeZipAction_Error_CouldnTMakeThe" xml:space="preserve">
+    <value>สร้างไฟล์ zip ไม่ได้ โปรดตรวจสอบตำแหน่ง และตรวจสอบว่าไฟล์ไม่ได้เปิดอยู่ที่อื่น ({0})</value>
+  </data>
+  <data name="ExtractZipAction_Title" xml:space="preserve">
+    <value>แตกไฟล์ Zip</value>
+  </data>
+  <data name="ExtractZipAction_Summary" xml:space="preserve">
+    <value>แตกไฟล์ {files}</value>
+  </data>
+  <data name="ExtractZipAction_Description" xml:space="preserve">
+    <value>แตกไฟล์ .zip จะไม่มีการเขียนทับ และจะไม่เขียนไฟล์นอกโฟลเดอร์ปลายทางเด็ดขาด</value>
+  </data>
+  <data name="ExtractZipAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่แตกแล้ว</value>
+  </data>
+  <data name="ExtractZipAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์ Zip</value>
+  </data>
+  <data name="ExtractZipAction_Param_intoFolder_Label" xml:space="preserve">
+    <value>ใส่ทุกอย่างในโฟลเดอร์ใหม่ที่ตั้งชื่อตามไฟล์ zip</value>
+  </data>
+  <data name="ExtractZipAction_Noun_Files" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="ExtractZipAction_Noun_ZipFiles" xml:space="preserve">
+    <value>ไฟล์ zip</value>
+  </data>
+  <data name="ExtractZipAction_Error_CouldnTExtractCheck" xml:space="preserve">
+    <value>แตกไฟล์ '{0}' ไม่ได้ โปรดตรวจสอบตำแหน่ง และตรวจสอบว่าไฟล์ไม่ได้เปิดอยู่ที่อื่น ({1})</value>
+  </data>
+  <data name="GetSelectedFilesAction_Title" xml:space="preserve">
+    <value>รับไฟล์ที่เลือกใน File Explorer</value>
+  </data>
+  <data name="GetSelectedFilesAction_Summary" xml:space="preserve">
+    <value>รับไฟล์ที่เลือกใน File Explorer</value>
+  </data>
+  <data name="GetSelectedFilesAction_Description" xml:space="preserve">
+    <value>รับไฟล์และโฟลเดอร์ที่กำลังเลือกอยู่ในหน้าต่าง File Explorer ที่คุณใช้อยู่ (หรือบนเดสก์ท็อป) ให้เรียกใช้ด้วยปุ่มลัดเพื่อให้ Explorer อยู่ด้านหน้า</value>
+  </data>
+  <data name="GetSelectedFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่เลือก</value>
+  </data>
+  <data name="GetSelectedFilesAction_Error_CouldnTReadFile" xml:space="preserve">
+    <value>อ่านรายการที่เลือกใน File Explorer ไม่ได้ ลองอีกครั้งโดยให้ Explorer อยู่ด้านหน้า</value>
+  </data>
+  <data name="GetSelectedFilesAction_Error_NoFilesAreSelected" xml:space="preserve">
+    <value>ไม่มีไฟล์ที่เลือกใน File Explorer โปรดเลือกไฟล์ แล้วเรียกใช้ชอร์ตคัตอีกครั้ง (ใช้ปุ่มลัดจะดีที่สุด)</value>
+  </data>
+  <data name="FileCompare_Error_IsTooBigTo" xml:space="preserve">
+    <value>'{0}' ใหญ่เกินกว่าจะแสดงความแตกต่าง ({1:0.#} MB ขีดจำกัดคือ 1 MB) ให้ใช้ "เหมือนกันไหม" แทน</value>
+  </data>
+  <data name="FileCompare_Error_IsnTAText" xml:space="preserve">
+    <value>'{0}' ไม่ใช่ไฟล์ข้อความ จึงแสดงความแตกต่างไม่ได้ ให้ใช้ "เหมือนกันไหม" แทน</value>
+  </data>
+  <data name="FileCompare_Message_TheFilesHaveThe" xml:space="preserve">
+    <value>ไฟล์มีข้อความเหมือนกัน</value>
+  </data>
+  <data name="CompareFilesAction_Title" xml:space="preserve">
+    <value>เปรียบเทียบไฟล์</value>
+  </data>
+  <data name="CompareFilesAction_Summary" xml:space="preserve">
+    <value>เปรียบเทียบ {first} กับ {second}</value>
+  </data>
+  <data name="CompareFilesAction_Description" xml:space="preserve">
+    <value>ตรวจสอบว่าไฟล์สองไฟล์เหมือนกันหรือไม่ หรือแสดงว่าบรรทัดใดของข้อความต่างกัน สำหรับไฟล์ที่สอง คุณเลือกโฟลเดอร์ได้ โดยจะใช้ไฟล์ชื่อเดียวกันในโฟลเดอร์นั้น</value>
+  </data>
+  <data name="CompareFilesAction_OutputName" xml:space="preserve">
+    <value>ผลการเปรียบเทียบ</value>
+  </data>
+  <data name="CompareFilesAction_Param_first_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="CompareFilesAction_Param_second_Label" xml:space="preserve">
+    <value>เปรียบเทียบกับ</value>
+  </data>
+  <data name="CompareFilesAction_Param_second_Hint" xml:space="preserve">
+    <value>ไฟล์ หรือโฟลเดอร์ที่มีไฟล์ชื่อเดียวกัน</value>
+  </data>
+  <data name="CompareFilesAction_Param_mode_Label" xml:space="preserve">
+    <value>ผลลัพธ์</value>
+  </data>
+  <data name="CompareFilesAction_Param_mode_Choice_same" xml:space="preserve">
+    <value>เหมือนกันไหม</value>
+  </data>
+  <data name="CompareFilesAction_Param_mode_Choice_diff" xml:space="preserve">
+    <value>แสดงความแตกต่าง (ข้อความ)</value>
+  </data>
+  <data name="CompareFilesAction_Error_ChooseTheFileTo" xml:space="preserve">
+    <value>เลือกไฟล์ที่จะเปรียบเทียบด้วย</value>
+  </data>
+  <data name="CompareFilesAction_Error_TheFolderHasNo" xml:space="preserve">
+    <value>โฟลเดอร์ '{0}' ไม่มีไฟล์ชื่อ '{1}' ให้เปรียบเทียบ</value>
+  </data>
+  <data name="CompareFilesAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>อ่านไฟล์เพื่อเปรียบเทียบไม่ได้ ({0})</value>
+  </data>
+  <data name="CompareFilesAction_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ไม่ได้รับอนุญาตให้อ่านไฟล์ใดไฟล์หนึ่งเหล่านี้</value>
+  </data>
+  <data name="GetFileHashAction_Title" xml:space="preserve">
+    <value>รับค่าแฮชของไฟล์</value>
+  </data>
+  <data name="GetFileHashAction_Summary" xml:space="preserve">
+    <value>รับค่าแฮช {algorithm} ของ {files}</value>
+  </data>
+  <data name="GetFileHashAction_Description" xml:space="preserve">
+    <value>คำนวณค่าตรวจสอบ (checksum) ของแต่ละไฟล์เป็นข้อความเลขฐานสิบหกตัวพิมพ์เล็ก มีประโยชน์ในการตรวจสอบไฟล์ที่ดาวน์โหลดหรือดูว่าไฟล์สองไฟล์เหมือนกันหรือไม่</value>
+  </data>
+  <data name="GetFileHashAction_OutputName" xml:space="preserve">
+    <value>ค่าแฮชของไฟล์</value>
+  </data>
+  <data name="GetFileHashAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Label" xml:space="preserve">
+    <value>อัลกอริทึม</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_md5" xml:space="preserve">
+    <value>MD5</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_sha1" xml:space="preserve">
+    <value>SHA-1</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_sha256" xml:space="preserve">
+    <value>SHA-256</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_sha512" xml:space="preserve">
+    <value>SHA-512</value>
+  </data>
+  <data name="GetFileHashAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>อ่านไฟล์เพื่อคำนวณแฮชไม่ได้ ({0})</value>
+  </data>
+  <data name="DocumentText_Error_CouldnTFindThe" xml:space="preserve">
+    <value>ไม่พบไฟล์ '{0}' โปรดตรวจสอบว่าโฟลเดอร์ยังอยู่</value>
+  </data>
+  <data name="DocumentText_Error_CanTReadText" xml:space="preserve">
+    <value>ยังอ่านข้อความจากไฟล์ .{0} ไม่ได้ รองรับ: ข้อความ Markdown, CSV, JSON, HTML, Word (.docx) และ PDF</value>
+  </data>
+  <data name="DocumentText_Error_CouldnTOpenClose" xml:space="preserve">
+    <value>เปิด '{0}' ไม่ได้ โปรดปิดโปรแกรมที่ใช้ไฟล์นี้อยู่ แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="DocumentText_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ไม่ได้รับอนุญาตให้เปิด '{0}'</value>
+  </data>
+  <data name="DocumentText_Error_LooksDamagedOrIsn" xml:space="preserve">
+    <value>'{0}' ดูเหมือนเสียหายหรือไม่ใช่ไฟล์ .{1} ที่ถูกต้อง</value>
+  </data>
+  <data name="DocumentText_Error_IsnTAText" xml:space="preserve">
+    <value>'{0}' ไม่ใช่ไฟล์ข้อความ จึงไม่มีข้อความให้อ่าน</value>
+  </data>
+  <data name="DocumentText_Error_IsProtectedByA" xml:space="preserve">
+    <value>'{0}' ป้องกันด้วยรหัสผ่าน โปรดเอารหัสผ่านออกก่อน</value>
+  </data>
+  <data name="FileKindFilter_Label_Anything" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="FileKindFilter_Label_Pictures" xml:space="preserve">
+    <value>รูปภาพ</value>
+  </data>
+  <data name="FileKindFilter_Label_Videos" xml:space="preserve">
+    <value>วิดีโอ</value>
+  </data>
+  <data name="FileKindFilter_Label_MusicAudio" xml:space="preserve">
+    <value>เพลง &amp; เสียง</value>
+  </data>
+  <data name="FileKindFilter_Label_Documents" xml:space="preserve">
+    <value>เอกสาร</value>
+  </data>
+  <data name="FileKindFilter_Label_PDFs" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="FileKindFilter_Label_Spreadsheets" xml:space="preserve">
+    <value>สเปรดชีต</value>
+  </data>
+  <data name="FileKindFilter_Label_Presentations" xml:space="preserve">
+    <value>งานนำเสนอ</value>
+  </data>
+  <data name="FileKindFilter_Label_ZipArchives" xml:space="preserve">
+    <value>Zip &amp; ไฟล์เก็บถาวร</value>
+  </data>
+  <data name="FileKindFilter_Label_Installers" xml:space="preserve">
+    <value>ตัวติดตั้ง</value>
+  </data>
+  <data name="FileKindFilter_Label_PlainTextFiles" xml:space="preserve">
+    <value>ไฟล์ข้อความธรรมดา</value>
+  </data>
+  <data name="FileQuery_Label_Name" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="FileQuery_Label_DateModified" xml:space="preserve">
+    <value>วันที่แก้ไข</value>
+  </data>
+  <data name="FileQuery_Label_DateCreated" xml:space="preserve">
+    <value>วันที่สร้าง</value>
+  </data>
+  <data name="FileQuery_Label_Size" xml:space="preserve">
+    <value>ขนาด</value>
+  </data>
+  <data name="FileQuery_Label_Kind" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="FileUndo_Message_ADamagedEntryIn" xml:space="preserve">
+    <value>ข้ามรายการที่เสียหายในบันทึกการเปลี่ยนแปลงไฟล์ของการทำงานครั้งนี้</value>
+  </data>
+  <data name="FileUndo_Message_ItIsLargeSo" xml:space="preserve">
+    <value> ไฟล์นี้ใหญ่ จึงตรวจสอบว่ามีการเปลี่ยนแปลงหรือไม่จากขนาดและวันที่เท่านั้น</value>
+  </data>
+  <data name="FileUndo_Message_InIsOnA" xml:space="preserve">
+    <value>'{0}' ใน {1} อยู่บนไดรฟ์ที่ไม่มีถังขยะ จึงเลิกทำอย่างปลอดภัยไม่ได้ หากต้องการ โปรดลบด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_ACopyOfThe" xml:space="preserve">
+    <value> สำเนาของเวอร์ชันก่อนหน้าเก็บไว้ที่ {0} ประมาณหนึ่งสัปดาห์</value>
+  </data>
+  <data name="FileUndo_Message_SendInToThe" xml:space="preserve">
+    <value>ส่ง '{0}' ใน {1} ไปที่ถังขยะ หากไม่มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น</value>
+  </data>
+  <data name="FileUndo_Message_MoveBackToIf" xml:space="preserve">
+    <value>ย้าย '{0}' กลับไปที่ {1} หากไม่มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น</value>
+  </data>
+  <data name="FileUndo_Message_RenameBackToIn" xml:space="preserve">
+    <value>เปลี่ยนชื่อ '{0}' กลับเป็น '{1}' ใน {2} หากไม่มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น</value>
+  </data>
+  <data name="FileUndo_Message_PutBackTheEarlier" xml:space="preserve">
+    <value>นำ '{0}' เวอร์ชันก่อนหน้ากลับคืนใน {1} ส่วนไฟล์ใหม่กว่าจะไปที่ถังขยะ หากไม่มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น</value>
+  </data>
+  <data name="FileUndo_Message_SendTheNewIn" xml:space="preserve">
+    <value>ส่ง '{0}' ใหม่ใน {1} ไปที่ถังขยะ หากไม่มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น ส่วนเวอร์ชันก่อนหน้าโปรดกู้คืนจากถังขยะด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
+    <value>'{0}' จาก {1} ไปอยู่ในถังขยะแล้ว โปรดกู้คืนจากที่นั่นด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
+    <value>'{0}' ใน {1} ถูกลบถาวรและเอากลับมาไม่ได้</value>
+  </data>
+  <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
+    <value>'{0}' ใน {1} ถูกแก้ไขในที่เดิมและไม่ได้เก็บสำเนาไว้ จึงคงไว้ตามเดิม</value>
+  </data>
+  <data name="FileUndo_Message_NotDoneAutomatically" xml:space="preserve">
+    <value>ไม่ได้ทำโดยอัตโนมัติ</value>
+  </data>
+  <data name="FileUndo_Message_ItIsnTThere" xml:space="preserve">
+    <value>ไฟล์ไม่อยู่ที่นั่นแล้ว</value>
+  </data>
+  <data name="FileUndo_Message_ItIsnTAt" xml:space="preserve">
+    <value>ไฟล์ไม่อยู่ที่ {0} แล้ว</value>
+  </data>
+  <data name="FileUndo_Message_SomethingCalledIsAlready" xml:space="preserve">
+    <value>มีบางสิ่งชื่อ '{0}' อยู่ใน {1} แล้ว จึงปล่อยไว้ตามเดิม</value>
+  </data>
+  <data name="FileUndo_Message_NoCopyOfThe" xml:space="preserve">
+    <value>ไม่ได้เก็บสำเนาของเวอร์ชันก่อนหน้าไว้ โปรดกู้คืนจากถังขยะด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_TheNewerOneWent" xml:space="preserve">
+    <value>ไฟล์ใหม่กว่าไปอยู่ในถังขยะแล้ว และไม่ได้เก็บสำเนาของเวอร์ชันก่อนหน้า โปรดกู้คืนจากถังขยะด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_CouldnTPrepareThe" xml:space="preserve">
+    <value>เตรียมเวอร์ชันก่อนหน้าไม่ได้ จึงไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionDidn" xml:space="preserve">
+    <value>เวอร์ชันก่อนหน้าคัดลอกไม่ถูกต้อง จึงไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="FileUndo_Message_CouldnTCopyThe" xml:space="preserve">
+    <value>คัดลอกเวอร์ชันก่อนหน้ากลับไม่ได้ ({0}) จึงไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="FileUndo_Message_SomethingIsAlreadyAt" xml:space="preserve">
+    <value>มีบางสิ่งอยู่ที่ {0} แล้ว จึงไม่ได้นำเวอร์ชันก่อนหน้ามาแทนที่ เวอร์ชันนั้นอยู่ที่ {1}</value>
+  </data>
+  <data name="FileUndo_Message_TheRecordPointsTo" xml:space="preserve">
+    <value>บันทึกชี้ไปยังสำเนาของเวอร์ชันก่อนหน้านอกโฟลเดอร์ของการทำงานครั้งนี้ จึงไม่ได้ใช้ และไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="FileUndo_Message_TheCopyOfThe" xml:space="preserve">
+    <value>สำเนาของเวอร์ชันก่อนหน้าหายหรือเสียหาย จึงไม่มีอะไรเปลี่ยนแปลง ไฟล์ใหม่กว่ายังอยู่</value>
+  </data>
+  <data name="FileUndo_Message_TheRunDidnT" xml:space="preserve">
+    <value>การทำงานครั้งนั้นบันทึกไม่เสร็จ Automation Portal จึงบอกไม่ได้ว่ามีการเปลี่ยนแปลงหลังจากนั้นหรือไม่ จึงปล่อยไว้ตามเดิม</value>
+  </data>
+  <data name="FileUndo_Message_ItHasChangedSince" xml:space="preserve">
+    <value>มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น จึงปล่อยไว้ตามเดิม</value>
+  </data>
+  <data name="FileUndo_Message_ItCouldnTGo" xml:space="preserve">
+    <value>ส่งไปที่ถังขยะไม่ได้ (อาจเปิดอยู่ในโปรแกรมอื่น) จึงปล่อยไว้ตามเดิม</value>
+  </data>
+  <data name="FileParams_Param_kind_Label" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="FileParams_Param_nameContains_Label" xml:space="preserve">
+    <value>ชื่อมีคำว่า</value>
+  </data>
+  <data name="FileParams_Param_nameContains_Placeholder" xml:space="preserve">
+    <value>เช่น ใบแจ้งหนี้  (ใช้ * เป็นอักขระตัวแทน: report*.pdf)</value>
+  </data>
+  <data name="FileParams_Param_extensions_Label" xml:space="preserve">
+    <value>ประเภทไฟล์</value>
+  </data>
+  <data name="FileParams_Param_extensions_Placeholder" xml:space="preserve">
+    <value>เช่น jpg, png</value>
+  </data>
+  <data name="FileParams_Param_extensions_Hint" xml:space="preserve">
+    <value>เฉพาะไฟล์ที่ลงท้ายด้วยนามสกุลใดนามสกุลหนึ่งเหล่านี้ คั่นด้วยเครื่องหมายจุลภาค</value>
+  </data>
+  <data name="FileParams_Param_minSizeMb_Label" xml:space="preserve">
+    <value>ใหญ่กว่า</value>
+  </data>
+  <data name="FileParams_Param_maxSizeMb_Label" xml:space="preserve">
+    <value>เล็กกว่า</value>
+  </data>
+  <data name="FileParams_Param_dateField_Label" xml:space="preserve">
+    <value>วันที่ที่จะตรวจสอบ</value>
+  </data>
+  <data name="FileParams_Param_dateField_Choice_modified" xml:space="preserve">
+    <value>วันที่แก้ไข</value>
+  </data>
+  <data name="FileParams_Param_dateField_Choice_created" xml:space="preserve">
+    <value>วันที่สร้าง</value>
+  </data>
+  <data name="FileParams_Param_changedWithinDays_Label" xml:space="preserve">
+    <value>เปลี่ยนแปลงใน</value>
+  </data>
+  <data name="FileParams_Param_olderThanDays_Label" xml:space="preserve">
+    <value>เก่ากว่า</value>
+  </data>
+  <data name="FileParams_Param_skipPartial_Label" xml:space="preserve">
+    <value>ไม่รวมไฟล์ที่ดาวน์โหลดไม่เสร็จ</value>
+  </data>
+  <data name="FileParams_Param_skipPartial_Hint" xml:space="preserve">
+    <value>ไฟล์ที่ลงท้ายด้วย .crdownload, .part, .partial, .download, .tmp หรือ .opdownload กำลังดาวน์โหลดอยู่หรือถูกทิ้งไว้ไม่เสร็จ</value>
+  </data>
+  <data name="FileParams_Param_sortBy_Label" xml:space="preserve">
+    <value>เรียงตาม</value>
+  </data>
+  <data name="FileParams_Param_order_Label" xml:space="preserve">
+    <value>ลำดับ</value>
+  </data>
+  <data name="FileParams_Param_order_Choice_asc" xml:space="preserve">
+    <value>A ถึง Z เล็กสุดหรือเก่าสุดก่อน</value>
+  </data>
+  <data name="FileParams_Param_order_Choice_desc" xml:space="preserve">
+    <value>Z ถึง A ใหญ่สุดหรือใหม่สุดก่อน</value>
+  </data>
+  <data name="FileParams_Param_limit_Label" xml:space="preserve">
+    <value>จำกัดจำนวน</value>
+  </data>
+  <data name="FileParams_Param_limit_Hint" xml:space="preserve">
+    <value>เก็บไว้เพียงจำนวนไฟล์นี้ 0 หมายถึงไม่จำกัด</value>
+  </data>
+  <data name="FileParams_Error_ChooseAFolderFirst" xml:space="preserve">
+    <value>โปรดเลือกโฟลเดอร์ก่อน</value>
+  </data>
+  <data name="FileParams_Error_CouldnTFindThe" xml:space="preserve">
+    <value>ไม่พบโฟลเดอร์ '{0}' โปรดตรวจสอบว่าโฟลเดอร์ยังอยู่</value>
+  </data>
+  <data name="FileParams_Error_ThereAreNoTo" xml:space="preserve">
+    <value>ไม่มี {0} ให้ทำงานด้วย โปรดเลือก {0} ก่อน</value>
+  </data>
+  <data name="GetFileAction_Title" xml:space="preserve">
+    <value>รับไฟล์</value>
+  </data>
+  <data name="GetFileAction_Summary" xml:space="preserve">
+    <value>รับ {file}</value>
+  </data>
+  <data name="GetFileAction_Description" xml:space="preserve">
+    <value>เลือกไฟล์หรือโฟลเดอร์บนพีซีของคุณ เพื่อให้การทำงานถัดไปใช้งานได้</value>
+  </data>
+  <data name="GetFileAction_OutputName" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="GetFileAction_Param_file_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="GetFolderAction_Title" xml:space="preserve">
+    <value>รับโฟลเดอร์</value>
+  </data>
+  <data name="GetFolderAction_Summary" xml:space="preserve">
+    <value>รับโฟลเดอร์ {folder}{chosen}</value>
+  </data>
+  <data name="GetFolderAction_Description" xml:space="preserve">
+    <value>ให้โฟลเดอร์ที่ใช้บ่อยของคุณ (เดสก์ท็อป ดาวน์โหลด รูปภาพ …) หรือโฟลเดอร์ใดก็ได้ที่คุณเลือก</value>
+  </data>
+  <data name="GetFolderAction_OutputName" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Label" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_desktop" xml:space="preserve">
+    <value>เดสก์ท็อป</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_documents" xml:space="preserve">
+    <value>เอกสาร</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_downloads" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_pictures" xml:space="preserve">
+    <value>รูปภาพ</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_music" xml:space="preserve">
+    <value>เพลง</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_videos" xml:space="preserve">
+    <value>วิดีโอ</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_home" xml:space="preserve">
+    <value>หน้าแรก (โฟลเดอร์ผู้ใช้ของคุณ)</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_onedrive" xml:space="preserve">
+    <value>OneDrive</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_chosen" xml:space="preserve">
+    <value>โฟลเดอร์ที่ฉันเลือก</value>
+  </data>
+  <data name="GetFolderAction_Param_chosen_Label" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_Title" xml:space="preserve">
+    <value>รับเนื้อหาของโฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_Summary" xml:space="preserve">
+    <value>รับ{include}ใน {folder}</value>
+  </data>
+  <data name="GetFolderContentsAction_Description" xml:space="preserve">
+    <value>แสดงรายการไฟล์ (และโฟลเดอร์ตามที่เลือก) ภายในโฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_OutputName" xml:space="preserve">
+    <value>เนื้อหาของโฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_folder_Label" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Label" xml:space="preserve">
+    <value>รวม</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Choice_files" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Choice_folders" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Choice_all" xml:space="preserve">
+    <value>ไฟล์และโฟลเดอร์</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_subfolders_Label" xml:space="preserve">
+    <value>รวมโฟลเดอร์ย่อย</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_showHidden_Label" xml:space="preserve">
+    <value>รวมไฟล์ที่ซ่อน</value>
+  </data>
+  <data name="FindFilesAction_Title" xml:space="preserve">
+    <value>ค้นหาไฟล์</value>
+  </data>
+  <data name="FindFilesAction_Summary" xml:space="preserve">
+    <value>ค้นหา {kind} ใน {folder} ที่ชื่อ {nameContains}</value>
+  </data>
+  <data name="FindFilesAction_Description" xml:space="preserve">
+    <value>ค้นหาไฟล์ในโฟลเดอร์ตามชื่อ ประเภท ขนาด หรือวันที่ แล้วให้ไฟล์ที่ตรงกัน</value>
+  </data>
+  <data name="FindFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่พบ</value>
+  </data>
+  <data name="FindFilesAction_Param_folder_Label" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="FindFilesAction_Param_subfolders_Label" xml:space="preserve">
+    <value>ค้นหาในโฟลเดอร์ย่อย</value>
+  </data>
+  <data name="FindFilesAction_Param_showHidden_Label" xml:space="preserve">
+    <value>รวมไฟล์ที่ซ่อน</value>
+  </data>
+  <data name="FilterFilesAction_Title" xml:space="preserve">
+    <value>กรองไฟล์</value>
+  </data>
+  <data name="FilterFilesAction_Summary" xml:space="preserve">
+    <value>เก็บเฉพาะ {kind} จาก {files} ที่ชื่อ {nameContains}</value>
+  </data>
+  <data name="FilterFilesAction_Description" xml:space="preserve">
+    <value>เก็บเฉพาะไฟล์ที่ตรงตามกฎของคุณ (ประเภท ชื่อ ขนาด หรือวันที่) และตัดส่วนที่เหลือออก</value>
+  </data>
+  <data name="FilterFilesAction_OutputName" xml:space="preserve">
+    <value>ไฟล์ที่กรองแล้ว</value>
+  </data>
+  <data name="FilterFilesAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_Name" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_NameWithExtension" xml:space="preserve">
+    <value>ชื่อพร้อมนามสกุล</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_Extension" xml:space="preserve">
+    <value>นามสกุล</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_SizeBytes" xml:space="preserve">
+    <value>ขนาด (ไบต์)</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_SizeLike12" xml:space="preserve">
+    <value>ขนาด (เช่น 1.2 MB)</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_DateCreated" xml:space="preserve">
+    <value>วันที่สร้าง</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_DateModified" xml:space="preserve">
+    <value>วันที่แก้ไข</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_FolderItIsIn" xml:space="preserve">
+    <value>โฟลเดอร์ที่ไฟล์อยู่</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_FullPath" xml:space="preserve">
+    <value>เส้นทางแบบเต็ม</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_Kind" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="GetFileDetailsAction_Title" xml:space="preserve">
+    <value>รับรายละเอียดของไฟล์</value>
+  </data>
+  <data name="GetFileDetailsAction_Summary" xml:space="preserve">
+    <value>รับ{detail}ของ {files}</value>
+  </data>
+  <data name="GetFileDetailsAction_Description" xml:space="preserve">
+    <value>อ่านรายละเอียด เช่น ขนาด วันที่ หรือโฟลเดอร์ของแต่ละไฟล์ เลือก "ทุกอย่าง" เพื่อรับรายละเอียดทั้งหมดพร้อมกัน</value>
+  </data>
+  <data name="GetFileDetailsAction_OutputName" xml:space="preserve">
+    <value>รายละเอียดไฟล์</value>
+  </data>
+  <data name="GetFileDetailsAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="GetFileDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="GetFileDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>ทุกอย่าง</value>
+  </data>
+  <data name="GetFileDetailsAction_Error_DonTKnowThe" xml:space="preserve">
+    <value>ไม่รู้จักรายละเอียด '{0}' โปรดเลือกจากรายการ</value>
+  </data>
+  <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
+    <value>Automation Portal จะไม่{0} {1} เอง (เป็นโฟลเดอร์ที่ได้รับการป้องกัน) โปรดตรวจสอบว่าเส้นทางและตัวแปรในนั้นยังชี้ไปที่สิ่งที่คุณหมายถึง</value>
+  </data>
+  <data name="RecycleBin_Error_NotFound" xml:space="preserve">
+    <value>ไม่พบ</value>
+  </data>
+  <data name="RecycleBin_Message_ItCanTGo" xml:space="preserve">
+    <value>ส่งไปที่ถังขยะไม่ได้ จึงจะถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTConfirmedAs" xml:space="preserve">
+    <value>ไม่ได้ยืนยันว่า '{0}' ถูกลบ: การทำงานถูกยกเลิกขณะที่ Windows กำลังส่งไฟล์ไปที่ถังขยะ ไฟล์อาจยังกำลังย้ายไปที่ถังขยะ ไม่มีสิ่งใดถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTConfirmedAs2" xml:space="preserve">
+    <value>ไม่ได้ยืนยันว่า '{0}' ถูกลบ: Windows ส่งไฟล์ไปที่ถังขยะไม่เสร็จในเวลาที่กำหนด ไฟล์อาจยังกำลังย้ายไปที่ถังขยะ ไม่มีสิ่งใดถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Error_IsGoneButWindows" xml:space="preserve">
+    <value>'{0}' หายไปแล้ว แต่ Windows ไม่ได้ยืนยันว่าไฟล์ไปอยู่ในถังขยะ โปรดหาในถังขยะ หากไม่พบ ไฟล์อาจถูกลบถาวรแล้ว</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
+    <value>ไม่ได้ลบ '{0}' ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น หรือส่งไปที่ถังขยะไม่ได้ ไม่มีสิ่งใดถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
+    <value>ไม่ได้ลบ '{0}' ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น หรือส่งไปที่ถังขยะบนไดรฟ์นี้ไม่ได้ และคุณเลือกให้เก็บไว้</value>
+  </data>
+  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
+    <value>ไม่ทำเช่นนั้น</value>
+  </data>
+  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
+    <value>ไม่ได้ลบ '{0}': {1} ชอร์ตคัตที่ทำงานเองจะ{2} โปรดเรียกใช้ชอร์ตคัตด้วยตัวเองเพื่อเลือก</value>
+  </data>
+  <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
+    <value>ไดรฟ์ของไฟล์ไม่มีถังขยะ จึงจะถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Message_TheRecycleBinOn" xml:space="preserve">
+    <value>ถังขยะบนไดรฟ์ของไฟล์ตั้งค่าให้ลบไฟล์ทันที จึงจะถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Message_ItIsTooBig" xml:space="preserve">
+    <value>ไฟล์ใหญ่เกินกว่าจะใส่ในถังขยะ จึงจะถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
+    <value>Automation Portal ตรวจสอบไม่ได้ว่าไฟล์พอดีกับถังขยะหรือไม่ จึงอาจถูกลบถาวร</value>
+  </data>
+  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
+    <value>ไม่เสี่ยงเช่นนั้น</value>
+  </data>
+  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
+    <value>ไดรฟ์นี้ไม่มีถังขยะ</value>
+  </data>
+  <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
+    <value>ไม่พบ '{0}' โปรดตรวจสอบว่าไฟล์ยังอยู่</value>
+  </data>
+  <data name="Transfer_Error_CanTPutThe" xml:space="preserve">
+    <value>ใส่โฟลเดอร์ '{0}' ไว้ในตัวมันเองไม่ได้ โปรดเลือกปลายทางอื่น</value>
+  </data>
+  <data name="Transfer_Message_AlreadyThere" xml:space="preserve">
+    <value>{0}: มีอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Note_AlreadyThere" xml:space="preserve">
+    <value>มีอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Message_SkippedItIsAlready" xml:space="preserve">
+    <value>{0}: ข้าม เพราะมีอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Note_ItIsAlreadyThere" xml:space="preserve">
+    <value>มีอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Message_SkippedAlreadyExists" xml:space="preserve">
+    <value>{0}: ข้าม เพราะ {1} มีอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Note_AFileWithThat" xml:space="preserve">
+    <value>มีไฟล์ชื่อเดียวกันอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
+    <value>{0} {1} → {2} (ไฟล์ที่อยู่ตรงนั้นตอนนี้จะไปที่ถังขยะ)</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
+    <value>{0} {1} → {2} (ไฟล์ที่อยู่ตรงนั้นตอนนี้จะถูกลบถาวร: {3})</value>
+  </data>
+  <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
+    <value>ถูกแทนที่ด้วยไฟล์ใหม่</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceThe" xml:space="preserve">
+    <value>แทนที่ไฟล์ '{0}' ด้วยโฟลเดอร์ '{1}' ไม่ได้ โปรดเลือก "เก็บไว้ทั้งสองไฟล์" หรือปลายทางอื่น</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceThe2" xml:space="preserve">
+    <value>แทนที่โฟลเดอร์ '{0}' ด้วยไฟล์ '{1}' ไม่ได้ โปรดเลือก "เก็บไว้ทั้งสองไฟล์" หรือปลายทางอื่น</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceBecause" xml:space="preserve">
+    <value>แทนที่ '{0}' ไม่ได้ เพราะ '{1}' อยู่ในนั้น โปรดเลือกปลายทางอื่น</value>
+  </data>
+  <data name="Transfer_Error_CouldnTItMay" xml:space="preserve">
+    <value>{0} '{1}' ไม่ได้ ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น ({2})</value>
+  </data>
+  <data name="Transfer_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal ไม่ได้รับอนุญาตให้{0} '{1}' ที่นั่น</value>
+  </data>
+  <data name="Transfer_Error_CouldnTReplaceIt" xml:space="preserve">
+    <value>แทนที่ '{0}' ไม่ได้ ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น</value>
+  </data>
+  <data name="Transfer_Error_AlreadyExists" xml:space="preserve">
+    <value>'{0}' มีอยู่แล้ว</value>
+  </data>
+  <data name="Transfer_Error_CouldnTMoveThe" xml:space="preserve">
+    <value>ย้าย '{0}' ไม่ได้: สำเนาไม่ตรงกับต้นฉบับ ต้นฉบับยังอยู่ที่เดิม</value>
+  </data>
+  <data name="Transfer_Message_CopiedToButThe" xml:space="preserve">
+    <value>คัดลอก '{0}' ไปที่ '{1}' แล้ว แต่ลบต้นฉบับออกจาก '{2}' ไม่ได้ ({3})</value>
+  </data>
+  <data name="Transfer_Error_CouldnTMoveThe2" xml:space="preserve">
+    <value>ย้ายโฟลเดอร์ '{0}' ไม่ได้: {1} จาก {2} ไฟล์คัดลอกไม่สมบูรณ์ ต้นฉบับยังอยู่ที่เดิม</value>
+  </data>
+  <data name="Transfer_Message_MovedToButSome" xml:space="preserve">
+    <value>ย้าย '{0}' ไปที่ '{1}' แล้ว แต่บางไฟล์ยังอยู่ใน '{2}' (ถูกเพิ่มหรือแก้ไขระหว่างการย้าย)</value>
+  </data>
+  <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
+    <value>ย้าย '{0}' ไปที่ '{1}' แล้ว แต่บางไฟล์ยังอยู่ใน '{2}' ({3})</value>
+  </data>
+  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
+    <value>ถูกแทนที่ด้วยไฟล์ใหม่ {0}</value>
+  </data>
+  <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
+    <value>ข้ามโฟลเดอร์ลิงก์ {0} ใน '{1}' เพราะเป็นจังก์ชันหรือลิงก์ไปยังที่อื่น จึงไม่ได้คัดลอกเนื้อหา</value>
+  </data>
+  <data name="Transfer_Message_SkippedLinkedFoldersIn" xml:space="preserve">
+    <value>ข้ามโฟลเดอร์ลิงก์ {0} โฟลเดอร์ใน '{1}': {2}{3} เพราะเป็นจังก์ชันหรือลิงก์ไปยังที่อื่น จึงไม่ได้คัดลอกเนื้อหา</value>
+  </data>
+  <data name="ZipTools_Error_CouldnTAddTo" xml:space="preserve">
+    <value>เพิ่ม '{0}' ลงใน zip ไม่ได้ ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น</value>
+  </data>
+  <data name="ZipTools_Error_Has1N0Items" xml:space="preserve">
+    <value>'{0}' มี {1:N0} รายการ มากกว่าที่ Automation Portal แตกไฟล์ได้ในครั้งเดียว ({2:N0}) จึงไม่ได้แตกไฟล์</value>
+  </data>
+  <data name="ZipTools_Error_ContainsAFileName" xml:space="preserve">
+    <value>'{0}' มีชื่อไฟล์ที่มีเครื่องหมายทวิภาค (:) ซึ่ง Windows ใช้ไม่ได้ จึงไม่ได้แตกไฟล์</value>
+  </data>
+  <data name="ZipTools_Error_ContainsFilesThatTry" xml:space="preserve">
+    <value>'{0}' มีไฟล์ที่พยายามออกนอกโฟลเดอร์ปลายทาง จึงไม่ได้แตกไฟล์</value>
+  </data>
+  <data name="ZipTools_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' ไม่ใช่ไฟล์ zip ที่ถูกต้อง หรือไฟล์เสียหาย</value>
+  </data>
+  <data name="ZipTools_Error_WouldUnpackToMore" xml:space="preserve">
+    <value>'{0}' จะแตกออกมาเกิน {1:0.#} GB จึงไม่ได้แตกไฟล์</value>
+  </data>
+  <data name="CompressMediaAction_Title" xml:space="preserve">
+    <value>บีบอัดสื่อ</value>
+  </data>
+  <data name="CompressMediaAction_Summary" xml:space="preserve">
+    <value>ทำให้ {images} เล็กลง</value>
+  </data>
+  <data name="CompressMediaAction_Description" xml:space="preserve">
+    <value>บันทึกสำเนารูปภาพ (JPEG และ PNG) ที่เล็กลงด้วยคุณภาพที่คุณเลือก และจำกัดความกว้างได้ แต่ละสำเนาตั้งชื่อเช่น photo (compressed).jpg และบันทึกไว้ถัดจากไฟล์ต้นฉบับ หรือในโฟลเดอร์ที่คุณเลือก ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยนแปลงหรือแทนที่ ขั้นตอนนี้จะรายงานขนาดก่อนและหลัง</value>
+  </data>
+  <data name="CompressMediaAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่บีบอัดแล้ว</value>
+  </data>
+  <data name="CompressMediaAction_Param_quality_Label" xml:space="preserve">
+    <value>คุณภาพ</value>
+  </data>
+  <data name="CompressMediaAction_Param_quality_Hint" xml:space="preserve">
+    <value>ค่าต่ำจะได้ไฟล์เล็กลงแต่รายละเอียดน้อยลง ใช้กับรูป JPEG ส่วนรูป PNG จะคงความแม่นยำไว้เสมอ จึงเล็กลงเป็นส่วนใหญ่เมื่อคุณจำกัดความกว้าง</value>
+  </data>
+  <data name="CompressMediaAction_Param_maxWidth_Label" xml:space="preserve">
+    <value>ความกว้างสูงสุด</value>
+  </data>
+  <data name="CompressMediaAction_Param_maxWidth_Hint" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อคงขนาดของรูป รูปที่แคบกว่าค่านี้จะไม่ถูกทำให้ใหญ่ขึ้น</value>
+  </data>
+  <data name="CompressMediaAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>ไม่มีรูปภาพให้ทำงานด้วย โปรดเลือกรูปภาพก่อน</value>
+  </data>
+  <data name="CompressMediaAction_Error_CouldnTFindThe" xml:space="preserve">
+    <value>ไม่พบรูปภาพ '{0}'</value>
+  </data>
+  <data name="ImageParams_Param_images_Label" xml:space="preserve">
+    <value>รูปภาพ</value>
+  </data>
+  <data name="ImageParams_Param_quality_Label" xml:space="preserve">
+    <value>คุณภาพ JPEG</value>
+  </data>
+  <data name="ImageParams_Param_quality_Hint" xml:space="preserve">
+    <value>ค่าสูงเก็บรายละเอียดได้มากกว่าแต่ไฟล์ใหญ่ขึ้น ใช้กับรูป JPEG เท่านั้น</value>
+  </data>
+  <data name="ImageParams_Param_suffix_Label" xml:space="preserve">
+    <value>เพิ่มในชื่อไฟล์</value>
+  </data>
+  <data name="ImageParams_Param_suffix_Hint" xml:space="preserve">
+    <value>เพิ่มในชื่อของแต่ละไฟล์ใหม่ เช่น photo-resized.jpg ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยนแปลง</value>
+  </data>
+  <data name="ResizeImagesAction_Title" xml:space="preserve">
+    <value>ปรับขนาดรูปภาพ</value>
+  </data>
+  <data name="ResizeImagesAction_Summary" xml:space="preserve">
+    <value>ปรับขนาด {images} {by} {width}{height}{longest}{percent}</value>
+  </data>
+  <data name="ResizeImagesAction_Description" xml:space="preserve">
+    <value>ทำให้รูปภาพใหญ่ขึ้นหรือเล็กลงโดยคงสัดส่วน โดยค่าเริ่มต้นสำเนาใหม่จะบันทึกไว้ถัดจากไฟล์ต้นฉบับ ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยนแปลง</value>
+  </data>
+  <data name="ResizeImagesAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่ปรับขนาดแล้ว</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Label" xml:space="preserve">
+    <value>ปรับขนาด</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_width" xml:space="preserve">
+    <value>เป็นความกว้าง</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_height" xml:space="preserve">
+    <value>เป็นความสูง</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_longest" xml:space="preserve">
+    <value>ให้ด้านที่ยาวที่สุดเป็น</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_percent" xml:space="preserve">
+    <value>เป็นขนาด</value>
+  </data>
+  <data name="ResizeImagesAction_Param_width_Label" xml:space="preserve">
+    <value>ความกว้าง</value>
+  </data>
+  <data name="ResizeImagesAction_Param_height_Label" xml:space="preserve">
+    <value>ความสูง</value>
+  </data>
+  <data name="ResizeImagesAction_Param_longest_Label" xml:space="preserve">
+    <value>ด้านที่ยาวที่สุด</value>
+  </data>
+  <data name="ResizeImagesAction_Param_percent_Label" xml:space="preserve">
+    <value>เปอร์เซ็นต์</value>
+  </data>
+  <data name="ResizeImagesAction_Param_neverEnlarge_Label" xml:space="preserve">
+    <value>ไม่ทำให้รูปภาพใหญ่ขึ้น</value>
+  </data>
+  <data name="ConvertImagesAction_Title" xml:space="preserve">
+    <value>แปลงรูปภาพ</value>
+  </data>
+  <data name="ConvertImagesAction_Summary" xml:space="preserve">
+    <value>แปลง {images} เป็น {format}</value>
+  </data>
+  <data name="ConvertImagesAction_Description" xml:space="preserve">
+    <value>บันทึกรูปภาพเป็นไฟล์ประเภทอื่น: JPEG, PNG, BMP, GIF หรือ TIFF พื้นที่โปร่งใสจะกลายเป็นสีขาวสำหรับ JPEG, BMP และ GIF</value>
+  </data>
+  <data name="ConvertImagesAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่แปลงแล้ว</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Label" xml:space="preserve">
+    <value>แปลงเป็น</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_png" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_bmp" xml:space="preserve">
+    <value>BMP</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_gif" xml:space="preserve">
+    <value>GIF</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_tiff" xml:space="preserve">
+    <value>TIFF</value>
+  </data>
+  <data name="CropImagesAction_Title" xml:space="preserve">
+    <value>ครอบตัดรูปภาพ</value>
+  </data>
+  <data name="CropImagesAction_Summary" xml:space="preserve">
+    <value>ครอบตัด {images} เป็น {shape}</value>
+  </data>
+  <data name="CropImagesAction_Description" xml:space="preserve">
+    <value>ตัดรูปภาพให้เป็นรูปทรง เช่น จัตุรัส (1:1) จอกว้าง (16:9) หรือ 4:3 หรือตัดเป็นพื้นที่ที่แน่นอน ระบบจะเก็บส่วนที่ใหญ่ที่สุดเท่าที่เป็นไปได้</value>
+  </data>
+  <data name="CropImagesAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่ครอบตัดแล้ว</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Label" xml:space="preserve">
+    <value>รูปทรง</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_11" xml:space="preserve">
+    <value>จัตุรัส (1:1)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_169" xml:space="preserve">
+    <value>จอกว้าง (16:9)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_916" xml:space="preserve">
+    <value>หน้าจอโทรศัพท์แนวตั้ง (9:16)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_34" xml:space="preserve">
+    <value>แนวตั้ง 3:4</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_box" xml:space="preserve">
+    <value>พื้นที่ที่แน่นอน</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Label" xml:space="preserve">
+    <value>เก็บส่วนที่</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_center" xml:space="preserve">
+    <value>ตรงกลาง</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_top" xml:space="preserve">
+    <value>ด้านบน</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottom" xml:space="preserve">
+    <value>ด้านล่าง</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_left" xml:space="preserve">
+    <value>ด้านซ้าย</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_right" xml:space="preserve">
+    <value>ด้านขวา</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_topLeft" xml:space="preserve">
+    <value>ด้านซ้ายบน</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_topRight" xml:space="preserve">
+    <value>ด้านขวาบน</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottomLeft" xml:space="preserve">
+    <value>ด้านซ้ายล่าง</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottomRight" xml:space="preserve">
+    <value>ด้านขวาล่าง</value>
+  </data>
+  <data name="CropImagesAction_Param_x_Label" xml:space="preserve">
+    <value>ซ้าย</value>
+  </data>
+  <data name="CropImagesAction_Param_y_Label" xml:space="preserve">
+    <value>บน</value>
+  </data>
+  <data name="CropImagesAction_Param_width_Label" xml:space="preserve">
+    <value>ความกว้าง</value>
+  </data>
+  <data name="CropImagesAction_Param_height_Label" xml:space="preserve">
+    <value>ความสูง</value>
+  </data>
+  <data name="RotateImagesAction_Title" xml:space="preserve">
+    <value>หมุน / พลิกรูปภาพ</value>
+  </data>
+  <data name="RotateImagesAction_Summary" xml:space="preserve">
+    <value>{action} {images}</value>
+  </data>
+  <data name="RotateImagesAction_Description" xml:space="preserve">
+    <value>หมุนรูปภาพหรือพลิกเป็นภาพสะท้อน จะเคารพข้อมูลการหมุนของกล้องเอง ดังนั้นรูปถ่ายจะเริ่มต้นในแนวที่ถูกต้องเสมอ</value>
+  </data>
+  <data name="RotateImagesAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่หมุนแล้ว</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Label" xml:space="preserve">
+    <value>การทำงาน</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_right" xml:space="preserve">
+    <value>หมุนไปทางขวา</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_left" xml:space="preserve">
+    <value>หมุนไปทางซ้าย</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_180" xml:space="preserve">
+    <value>หมุน 180°</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_flipH" xml:space="preserve">
+    <value>พลิกซ้าย-ขวา</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_flipV" xml:space="preserve">
+    <value>พลิกบน-ล่าง</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_upright" xml:space="preserve">
+    <value>ปรับให้ตั้งตรงโดยใช้ข้อมูลจากกล้อง</value>
+  </data>
+  <data name="CombineImagesAction_Title" xml:space="preserve">
+    <value>รวมรูปภาพ</value>
+  </data>
+  <data name="CombineImagesAction_Summary" xml:space="preserve">
+    <value>รวม {images} {layout}</value>
+  </data>
+  <data name="CombineImagesAction_Description" xml:space="preserve">
+    <value>รวมรูปภาพหลายรูปเป็นรูปเดียว วางเคียงกัน เรียงซ้อน หรือเป็นตาราง</value>
+  </data>
+  <data name="CombineImagesAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่รวมแล้ว</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Label" xml:space="preserve">
+    <value>เลย์เอาต์</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_horizontal" xml:space="preserve">
+    <value>วางเคียงกัน</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_vertical" xml:space="preserve">
+    <value>เรียงซ้อน</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_grid" xml:space="preserve">
+    <value>เป็นตาราง</value>
+  </data>
+  <data name="CombineImagesAction_Param_columns_Label" xml:space="preserve">
+    <value>จำนวนรูปต่อแถว</value>
+  </data>
+  <data name="CombineImagesAction_Param_spacing_Label" xml:space="preserve">
+    <value>ระยะห่างระหว่างรูป</value>
+  </data>
+  <data name="CombineImagesAction_Param_background_Label" xml:space="preserve">
+    <value>สีพื้นหลัง</value>
+  </data>
+  <data name="CombineImagesAction_Param_matchSize_Label" xml:space="preserve">
+    <value>ทำให้ทุกรูปมีขนาดเท่ากัน</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Label" xml:space="preserve">
+    <value>บันทึกเป็น</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Choice_png" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Choice_jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="CombineImagesAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อไฟล์</value>
+  </data>
+  <data name="CombineImagesAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>ไม่มีรูปภาพให้รวม โปรดเลือกรูปภาพก่อน</value>
+  </data>
+  <data name="GetImageDetailsAction_Title" xml:space="preserve">
+    <value>รับรายละเอียดของรูปภาพ</value>
+  </data>
+  <data name="GetImageDetailsAction_Summary" xml:space="preserve">
+    <value>รับ{detail}ของ {images}</value>
+  </data>
+  <data name="GetImageDetailsAction_Description" xml:space="preserve">
+    <value>อ่านข้อมูลของรูปภาพ ได้แก่ ขนาด เวลาที่ถ่ายภาพ กล้อง และสถานที่ถ่าย (หากรูปถ่ายมีตำแหน่งที่ตั้ง)</value>
+  </data>
+  <data name="GetImageDetailsAction_OutputName" xml:space="preserve">
+    <value>รายละเอียดรูปภาพ</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_dimensions" xml:space="preserve">
+    <value>ขนาด (กว้าง × สูง)</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_width" xml:space="preserve">
+    <value>ความกว้าง</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_height" xml:space="preserve">
+    <value>ความสูง</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_dateTaken" xml:space="preserve">
+    <value>วันที่ถ่าย</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_camera" xml:space="preserve">
+    <value>กล้อง</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_location" xml:space="preserve">
+    <value>สถานที่ถ่าย</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>ทุกอย่าง</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>ไม่มีรูปภาพให้ดู โปรดเลือกรูปภาพก่อน</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_CouldnTFindThe" xml:space="preserve">
+    <value>ไม่พบรูปภาพ '{0}' โปรดตรวจสอบว่ายังมีอยู่</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_CouldnTReadAs" xml:space="preserve">
+    <value>อ่าน '{0}' เป็นรูปภาพไม่ได้</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Title" xml:space="preserve">
+    <value>ลบข้อมูลรูปถ่าย</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Summary" xml:space="preserve">
+    <value>ลบข้อมูลตำแหน่งและกล้องออกจาก {images}</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Description" xml:space="preserve">
+    <value>บันทึกสำเนาของแต่ละรูปโดยไม่มีข้อมูลรูปถ่ายที่ซ่อนอยู่ ได้แก่ สถานที่ถ่าย กล้อง และวันที่ เพื่อให้แชร์ได้ปลอดภัยขึ้น ตัวรูปภาพจะดูเหมือนเดิม</value>
+  </data>
+  <data name="RemovePhotoInfoAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่ล้างข้อมูลแล้ว</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Param_quality_Label" xml:space="preserve">
+    <value>คุณภาพ JPEG</value>
+  </data>
+  <data name="AddTextToImageAction_Title" xml:space="preserve">
+    <value>เพิ่มข้อความลงในรูปภาพ</value>
+  </data>
+  <data name="AddTextToImageAction_Summary" xml:space="preserve">
+    <value>เพิ่ม {text} ลงใน {images} ที่ตำแหน่ง{position}</value>
+  </data>
+  <data name="AddTextToImageAction_Description" xml:space="preserve">
+    <value>เขียนคำบรรยายหรือลายน้ำทับบนรูปภาพ ข้อความยาวจะขึ้นบรรทัดใหม่ให้พอดี</value>
+  </data>
+  <data name="AddTextToImageAction_OutputName" xml:space="preserve">
+    <value>รูปภาพที่มีคำบรรยาย</value>
+  </data>
+  <data name="AddTextToImageAction_Param_text_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_text_Placeholder" xml:space="preserve">
+    <value>เช่น ฤดูร้อน 2026</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Label" xml:space="preserve">
+    <value>ตำแหน่ง</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_topLeft" xml:space="preserve">
+    <value>ซ้ายบน</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_top" xml:space="preserve">
+    <value>บน</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_topRight" xml:space="preserve">
+    <value>ขวาบน</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_left" xml:space="preserve">
+    <value>ซ้าย</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_center" xml:space="preserve">
+    <value>กึ่งกลาง</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_right" xml:space="preserve">
+    <value>ขวา</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottomLeft" xml:space="preserve">
+    <value>ซ้ายล่าง</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottom" xml:space="preserve">
+    <value>ล่าง</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottomRight" xml:space="preserve">
+    <value>ขวาล่าง</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Label" xml:space="preserve">
+    <value>ขนาดข้อความ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Unit" xml:space="preserve">
+    <value>% ของรูปภาพ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Hint" xml:space="preserve">
+    <value>เทียบกับด้านที่สั้นกว่าของรูปภาพ จึงดูเหมือนกันทั้งในรูปใหญ่และรูปเล็ก</value>
+  </data>
+  <data name="AddTextToImageAction_Param_color_Label" xml:space="preserve">
+    <value>สีข้อความ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_shadow_Label" xml:space="preserve">
+    <value>เพิ่มเงาเพื่อให้อ่านง่าย</value>
+  </data>
+  <data name="AddTextToImageAction_Param_bold_Label" xml:space="preserve">
+    <value>ตัวหนา</value>
+  </data>
+  <data name="AddTextToImageAction_Param_font_Label" xml:space="preserve">
+    <value>แบบอักษร</value>
+  </data>
+  <data name="AddTextToImageAction_Error_TypeTheTextTo" xml:space="preserve">
+    <value>พิมพ์ข้อความที่จะใส่บนรูปภาพ</value>
+  </data>
+  <data name="ImageEngine_Noun_EditPictures" xml:space="preserve">
+    <value>แก้ไขรูปภาพ</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAWidthBigger" xml:space="preserve">
+    <value>ป้อนความกว้างที่มากกว่า 0</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAHeightBigger" xml:space="preserve">
+    <value>ป้อนความสูงที่มากกว่า 0</value>
+  </data>
+  <data name="ImageEngine_Error_EnterASizeBigger" xml:space="preserve">
+    <value>ป้อนขนาดที่มากกว่า 0</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAPercentageBigger" xml:space="preserve">
+    <value>ป้อนเปอร์เซ็นต์ที่มากกว่า 0</value>
+  </data>
+  <data name="ImageEngine_Error_ChooseHowToResize" xml:space="preserve">
+    <value>เลือกวิธีปรับขนาดรูปภาพ</value>
+  </data>
+  <data name="ImageEngine_Error_ThatWouldMakeThe" xml:space="preserve">
+    <value>ขนาดนั้นจะทำให้รูปภาพใหญ่เกินไป โปรดเลือกขนาดที่เล็กลง</value>
+  </data>
+  <data name="ImageEngine_Error_TheCropAreaStarts" xml:space="preserve">
+    <value>พื้นที่ครอบตัดเริ่มต้นนอกรูปภาพ ({0} × {1} พิกเซล) โปรดลดตำแหน่งซ้าย/บน</value>
+  </data>
+  <data name="ImageEngine_Error_DonTKnowThe" xml:space="preserve">
+    <value>ไม่รู้จักรูปทรง '{0}' โปรดเลือกจากรายการ</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTOpenAs" xml:space="preserve">
+    <value>เปิด '{0}' เป็นรูปภาพไม่ได้ ไฟล์อาจเสียหายหรืออยู่ในรูปแบบที่ Windows อ่านไม่ได้</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTSaveThe" xml:space="preserve">
+    <value>บันทึกรูปภาพ '{0}' เป็น {1} ไม่ได้ โปรดเลือกประเภทรูปภาพอื่น</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTSaveThe2" xml:space="preserve">
+    <value>บันทึกรูปภาพ '{0}' ไม่ได้ โปรดตรวจสอบว่ามีโฟลเดอร์อยู่และคุณบันทึกลงในนั้นได้</value>
+  </data>
+  <data name="WinRtImageBackend_Error_DonTKnowThe" xml:space="preserve">
+    <value>ไม่รู้จักการหมุน '{0}' โปรดเลือกจากรายการ</value>
+  </data>
+  <data name="WinRtImageBackend_Error_DonTKnowThe2" xml:space="preserve">
+    <value>ไม่รู้จักสี '{0}' ใช้ชื่อ เช่น red หรือรหัส เช่น #FF8800</value>
+  </data>
+  <data name="WinRtImageBackend_Error_TypeTheTextTo" xml:space="preserve">
+    <value>พิมพ์ข้อความที่จะใส่บนรูปภาพ</value>
+  </data>
+  <data name="WinRtImageBackend_Error_ChooseAtLeastOne" xml:space="preserve">
+    <value>เลือกรูปภาพอย่างน้อยหนึ่งรูปเพื่อรวม</value>
+  </data>
+  <data name="WinRtImageBackend_Error_TheCombinedPictureWould" xml:space="preserve">
+    <value>รูปภาพที่รวมแล้วจะใหญ่เกินไป ใช้รูปภาพให้น้อยลงหรือเล็กลง หรือปิด "ทำให้ทุกรูปมีขนาดเท่ากัน"</value>
+  </data>
+  <data name="AddCalendarEventAction_Title" xml:space="preserve">
+    <value>เพิ่มกิจกรรมในปฏิทิน</value>
+  </data>
+  <data name="AddCalendarEventAction_Summary" xml:space="preserve">
+    <value>เพิ่มกิจกรรม {title} ในวันที่ {start}</value>
+  </data>
+  <data name="AddCalendarEventAction_Description" xml:space="preserve">
+    <value>เพิ่มกิจกรรมลงในปฏิทินของคุณ หากติดตั้ง Outlook แบบคลาสสิก กิจกรรมจะเข้าปฏิทิน Outlook ของคุณโดยตรง มิฉะนั้น Automation Portal จะเปิดไฟล์ .ics ในแอปปฏิทินเริ่มต้นของคุณเพื่อให้คุณยืนยัน</value>
+  </data>
+  <data name="AddCalendarEventAction_OutputName" xml:space="preserve">
+    <value>กิจกรรมในปฏิทิน</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_title_Label" xml:space="preserve">
+    <value>ชื่อเรื่อง</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_title_Placeholder" xml:space="preserve">
+    <value>เช่น อาหารกลางวันทีมงาน</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_start_Label" xml:space="preserve">
+    <value>เริ่ม</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_length_Label" xml:space="preserve">
+    <value>ระยะเวลา</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_allDay_Label" xml:space="preserve">
+    <value>ตลอดวัน</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_location_Label" xml:space="preserve">
+    <value>สถานที่</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_notes_Label" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_alert_Label" xml:space="preserve">
+    <value>เตือนฉันล่วงหน้า</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_alert_Hint" xml:space="preserve">
+    <value>0 หมายถึงไม่เตือน</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_TypeATitleFor" xml:space="preserve">
+    <value>พิมพ์ชื่อเรื่องของกิจกรรม</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_ChooseWhenTheEvent" xml:space="preserve">
+    <value>เลือกเวลาที่กิจกรรมเริ่ม</value>
+  </data>
+  <data name="AddCalendarEventAction_Progress_AddedToYourOutlook" xml:space="preserve">
+    <value>เพิ่มลงในปฏิทิน Outlook ของคุณแล้ว</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>เปิดกิจกรรมในปฏิทินไม่ได้ โปรดเลือกแอปปฏิทินสำหรับไฟล์ .ics ใน การตั้งค่า Windows › แอปเริ่มต้น</value>
+  </data>
+  <data name="AddCalendarEventAction_Progress_OpenedTheEventIn" xml:space="preserve">
+    <value>เปิดกิจกรรมในแอปปฏิทินของคุณแล้ว</value>
+  </data>
+  <data name="GetCalendarEventsAction_Title" xml:space="preserve">
+    <value>รับกิจกรรมในปฏิทิน</value>
+  </data>
+  <data name="GetCalendarEventsAction_Summary" xml:space="preserve">
+    <value>รับกิจกรรมในอีก {days} วันข้างหน้า</value>
+  </data>
+  <data name="GetCalendarEventsAction_Description" xml:space="preserve">
+    <value>อ่านกิจกรรมที่กำลังจะมาถึงจากปฏิทินของคุณ ใช้ได้เฉพาะเมื่อติดตั้ง Outlook แบบคลาสสิก ไม่สามารถอ่าน Outlook ใหม่สำหรับ Windows ได้</value>
+  </data>
+  <data name="GetCalendarEventsAction_OutputName" xml:space="preserve">
+    <value>กิจกรรมในปฏิทิน</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_days_Label" xml:space="preserve">
+    <value>วัน</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_from_Label" xml:space="preserve">
+    <value>เริ่มตั้งแต่</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_from_Hint" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อเริ่มจากวันนี้</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_max_Label" xml:space="preserve">
+    <value>มากที่สุด</value>
+  </data>
+  <data name="GetCalendarEventsAction_Error_ReadingCalendarEventsNeeds" xml:space="preserve">
+    <value>การอ่านกิจกรรมในปฏิทินต้องใช้ Outlook แบบคลาสสิก ซึ่งไม่ได้ติดตั้งบนพีซีเครื่องนี้ (แอปอื่นอ่าน Outlook ใหม่สำหรับ Windows ไม่ได้)</value>
+  </data>
+  <data name="MailTo_Error_DoesnTLookLike" xml:space="preserve">
+    <value>'{0}' ดูไม่เหมือนที่อยู่อีเมล โปรดตรวจสอบ{1}</value>
+  </data>
+  <data name="MailParams_Param_to_Label" xml:space="preserve">
+    <value>ถึง</value>
+  </data>
+  <data name="MailParams_Param_to_Placeholder" xml:space="preserve">
+    <value>name@example.com; another@example.com</value>
+  </data>
+  <data name="MailParams_Param_subject_Label" xml:space="preserve">
+    <value>หัวเรื่อง</value>
+  </data>
+  <data name="MailParams_Param_body_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="MailParams_Param_attachments_Label" xml:space="preserve">
+    <value>ไฟล์แนบ</value>
+  </data>
+  <data name="MailParams_Param_attachments_Hint" xml:space="preserve">
+    <value>ไฟล์แนบต้องใช้ Outlook แบบคลาสสิก หากไม่มี จะเปิดเฉพาะข้อความธรรมดา</value>
+  </data>
+  <data name="MailParams_Param_cc_Label" xml:space="preserve">
+    <value>สำเนาถึง (Cc)</value>
+  </data>
+  <data name="MailParams_Noun_ToAddress" xml:space="preserve">
+    <value>ที่อยู่ผู้รับ</value>
+  </data>
+  <data name="MailParams_Error_TypeWhoTheEmail" xml:space="preserve">
+    <value>พิมพ์ว่าอีเมลนี้ถึงใครในช่อง ถึง</value>
+  </data>
+  <data name="MailParams_Noun_CcAddress" xml:space="preserve">
+    <value>ที่อยู่ Cc</value>
+  </data>
+  <data name="MailParams_Error_CouldnTFindThe" xml:space="preserve">
+    <value>ไม่พบไฟล์แนบ '{0}' โปรดตรวจสอบว่ายังมีอยู่</value>
+  </data>
+  <data name="ComposeEmailAction_Title" xml:space="preserve">
+    <value>เขียนอีเมล</value>
+  </data>
+  <data name="ComposeEmailAction_Summary" xml:space="preserve">
+    <value>เขียนอีเมลถึง {to} เรื่อง {subject}</value>
+  </data>
+  <data name="ComposeEmailAction_Description" xml:space="preserve">
+    <value>เปิดอีเมลใหม่ให้คุณตรวจสอบและส่ง หากใช้ Outlook แบบคลาสสิกจะแนบไฟล์ได้ มิฉะนั้นแอปอีเมลเริ่มต้นของคุณจะเปิดพร้อมข้อความ (วิธีนั้นแนบไฟล์ไม่ได้)</value>
+  </data>
+  <data name="ComposeEmailAction_OutputName" xml:space="preserve">
+    <value>อีเมล</value>
+  </data>
+  <data name="ComposeEmailAction_Progress_AttachmentsWereLeftOut" xml:space="preserve">
+    <value>ไม่ได้แนบไฟล์: การแนบไฟล์ต้องใช้ Outlook แบบคลาสสิก</value>
+  </data>
+  <data name="ComposeEmailAction_Error_CouldnTOpenAn" xml:space="preserve">
+    <value>เปิดแอปอีเมลไม่ได้ โปรดเลือกแอปอีเมลเริ่มต้นใน การตั้งค่า Windows › แอปเริ่มต้น</value>
+  </data>
+  <data name="SendEmailAction_Title" xml:space="preserve">
+    <value>ส่งอีเมลผ่าน Outlook</value>
+  </data>
+  <data name="SendEmailAction_Summary" xml:space="preserve">
+    <value>ส่งอีเมลถึง {to} เรื่อง {subject}</value>
+  </data>
+  <data name="SendEmailAction_Description" xml:space="preserve">
+    <value>ส่งอีเมลผ่าน Outlook แบบคลาสสิก โดยค่าเริ่มต้นจะแสดงข้อความให้คุณดูก่อนเพื่อตรวจสอบก่อนส่ง ต้องใช้ Outlook แบบคลาสสิก</value>
+  </data>
+  <data name="SendEmailAction_OutputName" xml:space="preserve">
+    <value>อีเมล</value>
+  </data>
+  <data name="SendEmailAction_Param_showFirst_Label" xml:space="preserve">
+    <value>แสดงอีเมลก่อนส่ง</value>
+  </data>
+  <data name="SendEmailAction_Param_showFirst_Hint" xml:space="preserve">
+    <value>ปิดตัวเลือกนี้เฉพาะเมื่อคุณมั่นใจ เพราะอีเมลจะถูกส่งทันทีและเรียกคืนไม่ได้</value>
+  </data>
+  <data name="SendEmailAction_Error_SendingNeedsClassicOutlook" xml:space="preserve">
+    <value>การส่งต้องใช้ Outlook แบบคลาสสิก ซึ่งไม่ได้ติดตั้งบนพีซีเครื่องนี้ ให้ใช้ เขียนอีเมล แทนเพื่อเปิดข้อความในแอปอีเมลของคุณ</value>
+  </data>
+  <data name="SendEmailAction_Progress_OpenedTheEmailIn" xml:space="preserve">
+    <value>เปิดอีเมลใน Outlook แล้ว</value>
+  </data>
+  <data name="SendEmailAction_Progress_EmailSent" xml:space="preserve">
+    <value>ส่งอีเมลแล้ว</value>
+  </data>
+  <data name="OutlookBridge_Message_ClassicOutlookIsnT" xml:space="preserve">
+    <value>ไม่ได้ติดตั้ง Outlook แบบคลาสสิกบนพีซีเครื่องนี้</value>
+  </data>
+  <data name="OutlookBridge_Message_OutlookDidnTRespond" xml:space="preserve">
+    <value>Outlook ไม่ตอบสนอง โปรดเปิด Outlook แบบคลาสสิกหนึ่งครั้ง ตรวจสอบว่าตั้งค่าบัญชีไว้แล้ว แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="NtfyRequest_Label_Normal" xml:space="preserve">
+    <value>ปกติ</value>
+  </data>
+  <data name="NtfyRequest_Label_LowestSilent" xml:space="preserve">
+    <value>ต่ำสุด (ไม่มีเสียง)</value>
+  </data>
+  <data name="NtfyRequest_Label_Low" xml:space="preserve">
+    <value>ต่ำ</value>
+  </data>
+  <data name="NtfyRequest_Label_High" xml:space="preserve">
+    <value>สูง</value>
+  </data>
+  <data name="NtfyRequest_Label_Urgent" xml:space="preserve">
+    <value>ด่วน</value>
+  </data>
+  <data name="NtfyRequest_Error_ChooseATopicName" xml:space="preserve">
+    <value>เลือกชื่อหัวข้อสำหรับ ส่งไปที่โทรศัพท์ของฉัน: พิมพ์ชื่อหนึ่งชื่อในการทำงาน (ชื่อยาวที่เดายากจะดีที่สุด) แล้วสมัครรับหัวข้อเดียวกันในแอป ntfy ฟรีบนโทรศัพท์ของคุณ</value>
+  </data>
+  <data name="NtfyRequest_Error_ATopicNameCan" xml:space="preserve">
+    <value>ชื่อหัวข้อใช้ได้เฉพาะตัวอักษร ตัวเลข ขีดกลาง และขีดล่าง (ไม่เกิน 64 อักขระ)</value>
+  </data>
+  <data name="NtfyRequest_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้ส่ง โปรดพิมพ์ข้อความก่อน</value>
+  </data>
+  <data name="NtfyRequest_Error_IsnTAWeb" xml:space="preserve">
+    <value>'{0}' ไม่ใช่ลิงก์เว็บ ใช้ลิงก์ที่ขึ้นต้นด้วย https://</value>
+  </data>
+  <data name="SendToPhoneAction_Title" xml:space="preserve">
+    <value>ส่งไปที่โทรศัพท์ของฉัน</value>
+  </data>
+  <data name="SendToPhoneAction_Summary" xml:space="preserve">
+    <value>ส่ง {message} ไปที่โทรศัพท์ของฉัน</value>
+  </data>
+  <data name="SendToPhoneAction_Description" xml:space="preserve">
+    <value>ส่งการแจ้งเตือนไปที่โทรศัพท์ของคุณโดยใช้บริการ ntfy ฟรี ติดตั้งแอป ntfy ฟรีบนโทรศัพท์ของคุณ (Android หรือ iPhone) สมัครรับชื่อหัวข้อเดียวกัน แล้วข้อความจะปรากฏทันที ใครก็ตามที่รู้ชื่อหัวข้อของคุณจะอ่านสิ่งที่คุณส่งได้ ดังนั้นโปรดเลือกชื่อที่ยาวและเดายาก</value>
+  </data>
+  <data name="SendToPhoneAction_OutputName" xml:space="preserve">
+    <value>ข้อความที่ส่งแล้ว</value>
+  </data>
+  <data name="SendToPhoneAction_Param_message_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="SendToPhoneAction_Param_title_Label" xml:space="preserve">
+    <value>ชื่อเรื่อง</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Label" xml:space="preserve">
+    <value>ชื่อหัวข้อ</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Placeholder" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อใช้ชื่อที่ตั้งไว้ในการตั้งค่า</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Hint" xml:space="preserve">
+    <value>ต้องตรงกับหัวข้อที่คุณสมัครรับในแอป ntfy</value>
+  </data>
+  <data name="SendToPhoneAction_Param_priority_Label" xml:space="preserve">
+    <value>ความสำคัญ</value>
+  </data>
+  <data name="SendToPhoneAction_Param_click_Label" xml:space="preserve">
+    <value>เปิดลิงก์นี้เมื่อแตะ</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Label" xml:space="preserve">
+    <value>แท็ก</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Placeholder" xml:space="preserve">
+    <value>เช่น warning, tada</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Hint" xml:space="preserve">
+    <value>คั่นด้วยเครื่องหมายจุลภาค ชื่อของอีโมจิ (เช่น tada) จะแสดงเป็นอีโมจิ</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfySaysYouRe" xml:space="preserve">
+    <value>ntfy แจ้งว่าคุณส่งเร็วเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfyCouldnTDeliver" xml:space="preserve">
+    <value>ntfy ส่งข้อความไม่สำเร็จ ({0} {1}) โปรดตรวจสอบชื่อหัวข้อแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="SendToPhoneAction_Error_CouldnTReachNtfy" xml:space="preserve">
+    <value>เชื่อมต่อ ntfy ไม่ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfyTookTooLong" xml:space="preserve">
+    <value>ntfy ใช้เวลาตอบนานเกินไป โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="ShareAction_Title" xml:space="preserve">
+    <value>แชร์…</value>
+  </data>
+  <data name="ShareAction_Summary" xml:space="preserve">
+    <value>แชร์ {items}</value>
+  </data>
+  <data name="ShareAction_Description" xml:space="preserve">
+    <value>เปิดหน้าต่างแชร์ของ Windows เพื่อให้คุณส่งข้อความ ลิงก์ หรือไฟล์ไปยังแอป ผู้ติดต่อ หรืออุปกรณ์ใกล้เคียง เป็นฟีเจอร์ที่พยายามทำให้ดีที่สุด และอาจใช้ไม่ได้ในทุกการตั้งค่า</value>
+  </data>
+  <data name="ShareAction_OutputName" xml:space="preserve">
+    <value>รายการที่แชร์แล้ว</value>
+  </data>
+  <data name="ShareAction_Param_items_Label" xml:space="preserve">
+    <value>สิ่งที่จะแชร์</value>
+  </data>
+  <data name="ShareAction_Param_title_Label" xml:space="preserve">
+    <value>ชื่อเรื่อง</value>
+  </data>
+  <data name="ShareAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้แชร์ โปรดเพิ่มข้อความ ลิงก์ หรือไฟล์ก่อน</value>
+  </data>
+  <data name="ShareAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>เปิดหน้าต่างแชร์ของ Windows ไม่ได้ ลองอีกครั้ง หรือใช้ ส่งไปที่โทรศัพท์ของฉัน เขียนอีเมล หรือ บันทึกไฟล์ แทน</value>
+  </data>
+  <data name="NoteStore_Error_CouldnTSaveThe" xml:space="preserve">
+    <value>บันทึกโน้ต '{0}' ไม่ได้ โปรดตรวจสอบว่ามีโฟลเดอร์โน้ตอยู่และโน้ตไม่ได้เปิดอยู่ที่อื่น</value>
+  </data>
+  <data name="NoteStore_Error_YouDonTHave" xml:space="preserve">
+    <value>คุณยังไม่มีโน้ตเลย โปรดใช้ เพิ่มลงในโน้ต ก่อน</value>
+  </data>
+  <data name="NoteStore_Error_CouldnTFindA" xml:space="preserve">
+    <value>ไม่พบโน้ตชื่อ '{0}' โปรดตรวจสอบชื่อ หรือใช้ เพิ่มลงในโน้ต เพื่อเริ่มโน้ต</value>
+  </data>
+  <data name="NoteParams_Param_folder_Label" xml:space="preserve">
+    <value>โฟลเดอร์โน้ต</value>
+  </data>
+  <data name="NoteParams_Param_folder_Hint" xml:space="preserve">
+    <value>เว้นว่างไว้เพื่อใช้ Documents\Automation Portal Notes</value>
+  </data>
+  <data name="AddToNoteAction_Title" xml:space="preserve">
+    <value>เพิ่มลงในโน้ต</value>
+  </data>
+  <data name="AddToNoteAction_Summary" xml:space="preserve">
+    <value>เพิ่ม {text} ลงในโน้ต {name}</value>
+  </data>
+  <data name="AddToNoteAction_Description" xml:space="preserve">
+    <value>เพิ่มข้อความลงในโน้ตที่เก็บเป็นไฟล์ Markdown ใน Documents\Automation Portal Notes หากยังไม่มีโน้ต ระบบจะสร้างให้</value>
+  </data>
+  <data name="AddToNoteAction_OutputName" xml:space="preserve">
+    <value>โน้ต</value>
+  </data>
+  <data name="AddToNoteAction_Param_text_Label" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="AddToNoteAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อโน้ต</value>
+  </data>
+  <data name="AddToNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>เช่น ไอเดีย</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Label" xml:space="preserve">
+    <value>เพิ่มไว้ที่</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Choice_bottom" xml:space="preserve">
+    <value>ด้านล่าง</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Choice_top" xml:space="preserve">
+    <value>ด้านบน</value>
+  </data>
+  <data name="AddToNoteAction_Param_timestamp_Label" xml:space="preserve">
+    <value>เพิ่มวันที่และเวลา</value>
+  </data>
+  <data name="AddToNoteAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้เพิ่มลงในโน้ต โปรดพิมพ์ข้อความก่อน</value>
+  </data>
+  <data name="GetNoteAction_Title" xml:space="preserve">
+    <value>รับโน้ต</value>
+  </data>
+  <data name="GetNoteAction_Summary" xml:space="preserve">
+    <value>รับข้อความของโน้ต {name}</value>
+  </data>
+  <data name="GetNoteAction_Description" xml:space="preserve">
+    <value>อ่านโน้ตจาก Documents\Automation Portal Notes เว้นชื่อว่างไว้เพื่อรับโน้ตที่คุณเปลี่ยนล่าสุด</value>
+  </data>
+  <data name="GetNoteAction_OutputName" xml:space="preserve">
+    <value>ข้อความของโน้ต</value>
+  </data>
+  <data name="GetNoteAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อโน้ต</value>
+  </data>
+  <data name="GetNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>ว่าง = โน้ตล่าสุด</value>
+  </data>
+  <data name="GetNoteAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>อ่านโน้ต '{0}' ไม่ได้ โปรดปิดโปรแกรมที่ใช้โน้ตนี้อยู่ แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="OpenNoteAction_Title" xml:space="preserve">
+    <value>เปิดโน้ต</value>
+  </data>
+  <data name="OpenNoteAction_Summary" xml:space="preserve">
+    <value>เปิดโน้ต {name}</value>
+  </data>
+  <data name="OpenNoteAction_Description" xml:space="preserve">
+    <value>เปิดโน้ตด้วยโปรแกรมที่ Windows ใช้กับไฟล์ Markdown เว้นชื่อว่างไว้เพื่อเปิดโน้ตที่คุณเปลี่ยนล่าสุด</value>
+  </data>
+  <data name="OpenNoteAction_OutputName" xml:space="preserve">
+    <value>โน้ต</value>
+  </data>
+  <data name="OpenNoteAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อโน้ต</value>
+  </data>
+  <data name="OpenNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>ว่าง = โน้ตล่าสุด</value>
+  </data>
+  <data name="OpenNoteAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>เปิดโน้ตไม่ได้ โปรดเลือกโปรแกรมสำหรับไฟล์ .md ใน การตั้งค่า Windows</value>
+  </data>
+  <data name="ReminderHelpers_Error_CouldnTFindA" xml:space="preserve">
+    <value>ไม่พบชอร์ตคัตชื่อ '{0}' โปรดตรวจสอบชื่อ</value>
+  </data>
+  <data name="RemindMeAction_Title" xml:space="preserve">
+    <value>เตือนฉัน</value>
+  </data>
+  <data name="RemindMeAction_Summary" xml:space="preserve">
+    <value>เตือนฉัน {title} {mode} {when}{after}</value>
+  </data>
+  <data name="RemindMeAction_Description" xml:space="preserve">
+    <value>แสดงการแจ้งเตือนในเวลาที่คุณเลือก หรือหลังจากผ่านไปกี่นาที และสั่งให้ชอร์ตคัตทำงานเมื่อถึงเวลาได้ด้วย การเตือนจะยังอยู่แม้คุณปิด Automation Portal</value>
+  </data>
+  <data name="RemindMeAction_OutputName" xml:space="preserve">
+    <value>เวลาเตือน</value>
+  </data>
+  <data name="RemindMeAction_Param_title_Label" xml:space="preserve">
+    <value>การเตือน</value>
+  </data>
+  <data name="RemindMeAction_Param_title_Placeholder" xml:space="preserve">
+    <value>เช่น โทรหาหมอฟัน</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Label" xml:space="preserve">
+    <value>เมื่อไร</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Choice_in" xml:space="preserve">
+    <value>ในอีก</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Choice_at" xml:space="preserve">
+    <value>เวลา</value>
+  </data>
+  <data name="RemindMeAction_Param_when_Label" xml:space="preserve">
+    <value>วันที่และเวลา</value>
+  </data>
+  <data name="RemindMeAction_Param_after_Label" xml:space="preserve">
+    <value>เวลาจากนี้</value>
+  </data>
+  <data name="RemindMeAction_Param_notes_Label" xml:space="preserve">
+    <value>รายละเอียดเพิ่มเติม</value>
+  </data>
+  <data name="RemindMeAction_Param_shortcut_Label" xml:space="preserve">
+    <value>เรียกใช้ชอร์ตคัตนี้ด้วย</value>
+  </data>
+  <data name="RemindMeAction_Param_sound_Label" xml:space="preserve">
+    <value>เล่นเสียง</value>
+  </data>
+  <data name="RemindMeAction_Error_TypeWhatYouWant" xml:space="preserve">
+    <value>พิมพ์สิ่งที่คุณต้องการให้เตือน</value>
+  </data>
+  <data name="RemindMeAction_Error_ChooseTheDateAnd" xml:space="preserve">
+    <value>เลือกวันที่และเวลาสำหรับการเตือน</value>
+  </data>
+  <data name="RemindMeAction_Error_ThatTimeHasAlready" xml:space="preserve">
+    <value>เวลานั้นผ่านไปแล้ว โปรดเลือกเวลาในอนาคต</value>
+  </data>
+  <data name="RemindMeAction_Error_ChooseHowLongFrom" xml:space="preserve">
+    <value>เลือกว่าจะให้การเตือนปรากฏในอีกนานเท่าไร</value>
+  </data>
+  <data name="StartTimerAction_Title" xml:space="preserve">
+    <value>เริ่มตัวจับเวลา</value>
+  </data>
+  <data name="StartTimerAction_Summary" xml:space="preserve">
+    <value>เริ่มตัวจับเวลา {duration}</value>
+  </data>
+  <data name="StartTimerAction_Description" xml:space="preserve">
+    <value>เริ่มการนับถอยหลังในพื้นหลังและแสดงการแจ้งเตือนเมื่อสิ้นสุด ชอร์ตคัตจะทำงานต่อทันที ใช้ รอ หากต้องการให้หยุดชั่วคราว</value>
+  </data>
+  <data name="StartTimerAction_OutputName" xml:space="preserve">
+    <value>เวลาสิ้นสุดตัวจับเวลา</value>
+  </data>
+  <data name="StartTimerAction_Param_duration_Label" xml:space="preserve">
+    <value>ระยะเวลา</value>
+  </data>
+  <data name="StartTimerAction_Param_label_Label" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="StartTimerAction_Param_shortcut_Label" xml:space="preserve">
+    <value>เรียกใช้ชอร์ตคัตนี้ด้วย</value>
+  </data>
+  <data name="StartTimerAction_Param_sound_Label" xml:space="preserve">
+    <value>เล่นเสียง</value>
+  </data>
+  <data name="StartTimerAction_Error_ChooseHowLongThe" xml:space="preserve">
+    <value>เลือกว่าตัวจับเวลาควรทำงานนานเท่าไร</value>
+  </data>
+  <data name="ListRemindersAction_Title" xml:space="preserve">
+    <value>รับการเตือนที่กำลังจะถึง</value>
+  </data>
+  <data name="ListRemindersAction_Summary" xml:space="preserve">
+    <value>รับการเตือนที่กำลังจะถึง</value>
+  </data>
+  <data name="ListRemindersAction_Description" xml:space="preserve">
+    <value>แสดงรายการการเตือนและตัวจับเวลาที่ยังไม่ดัง โดยเรียงอันที่ใกล้ที่สุดก่อน</value>
+  </data>
+  <data name="ListRemindersAction_OutputName" xml:space="preserve">
+    <value>การเตือน</value>
+  </data>
+  <data name="ListRemindersAction_Param_days_Label" xml:space="preserve">
+    <value>เฉพาะ</value>
+  </data>
+  <data name="ListRemindersAction_Param_days_Hint" xml:space="preserve">
+    <value>0 หมายถึงทั้งหมด</value>
+  </data>
+  <data name="PageRanges_Error_ThePDFHasPage" xml:space="preserve">
+    <value>PDF มี {0} หน้า แต่คุณขอหน้า {2} โปรดใช้หน้าระหว่าง 1 ถึง {0}</value>
+  </data>
+  <data name="PageRanges_Error_TypeThePagesYou" xml:space="preserve">
+    <value>พิมพ์หน้าที่คุณต้องการ เช่น 1-3, 5</value>
+  </data>
+  <data name="PageRanges_Error_CouldnTUnderstandThe" xml:space="preserve">
+    <value>ไม่เข้าใจหน้า '{0}' โปรดใช้ตัวเลข เช่น 1-3, 5</value>
+  </data>
+  <data name="PdfParams_Noun_PDFFiles" xml:space="preserve">
+    <value>ไฟล์ PDF</value>
+  </data>
+  <data name="PdfParams_Error_IsnTAPDF" xml:space="preserve">
+    <value>'{0}' ไม่ใช่ PDF โปรดเลือกไฟล์ PDF</value>
+  </data>
+  <data name="MakePdfAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้ใส่ใน PDF โปรดเลือกรูปภาพ ข้อความ หรือไฟล์ก่อน</value>
+  </data>
+  <data name="MakePdfAction_Title" xml:space="preserve">
+    <value>สร้าง PDF</value>
+  </data>
+  <data name="MakePdfAction_Summary" xml:space="preserve">
+    <value>สร้าง PDF จาก {items}</value>
+  </data>
+  <data name="MakePdfAction_Description" xml:space="preserve">
+    <value>แปลงรูปภาพ ข้อความ หรือเอกสารเป็น PDF ไฟล์เดียว โดยรูปภาพหนึ่งรูปต่อหนึ่งหน้า ส่วนข้อความจะไหลต่อไปตามจำนวนหน้าที่ต้องการ PDF ที่คุณรวมไว้จะถูกเพิ่มทีละหน้า</value>
+  </data>
+  <data name="MakePdfAction_OutputName" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="MakePdfAction_Param_items_Label" xml:space="preserve">
+    <value>รูปภาพ ข้อความ หรือไฟล์</value>
+  </data>
+  <data name="MakePdfAction_Param_pageSize_Label" xml:space="preserve">
+    <value>ขนาดหน้า</value>
+  </data>
+  <data name="MakePdfAction_Param_pageSize_Choice_letter" xml:space="preserve">
+    <value>US Letter</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Label" xml:space="preserve">
+    <value>รูปภาพ</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Choice_fit" xml:space="preserve">
+    <value>พอดีกับหน้า</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Choice_original" xml:space="preserve">
+    <value>ทำให้หน้ามีขนาดเท่ากับรูปภาพ</value>
+  </data>
+  <data name="MakePdfAction_Param_margin_Label" xml:space="preserve">
+    <value>ระยะขอบ</value>
+  </data>
+  <data name="MakePdfAction_Param_fontSize_Label" xml:space="preserve">
+    <value>ขนาดข้อความ</value>
+  </data>
+  <data name="MakePdfAction_Param_font_Label" xml:space="preserve">
+    <value>แบบอักษรของข้อความ</value>
+  </data>
+  <data name="MakePdfAction_Param_font_Hint" xml:space="preserve">
+    <value>แบบอักษรใดก็ได้ที่ติดตั้งบนพีซีเครื่องนี้ อักษรที่เขียนจากขวาไปซ้ายและอักษรซับซ้อนอาจแสดงรูปร่างไม่ถูกต้อง</value>
+  </data>
+  <data name="MakePdfAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อไฟล์</value>
+  </data>
+  <data name="MergePdfAction_Error_ChooseAtLeastTwo" xml:space="preserve">
+    <value>เลือก PDF อย่างน้อยสองไฟล์เพื่อรวม</value>
+  </data>
+  <data name="MergePdfAction_Title" xml:space="preserve">
+    <value>รวม PDF</value>
+  </data>
+  <data name="MergePdfAction_Summary" xml:space="preserve">
+    <value>รวม {files} เป็น PDF ไฟล์เดียว</value>
+  </data>
+  <data name="MergePdfAction_Description" xml:space="preserve">
+    <value>รวม PDF หลายไฟล์เป็นไฟล์เดียวตามลำดับที่คุณกำหนด</value>
+  </data>
+  <data name="MergePdfAction_OutputName" xml:space="preserve">
+    <value>PDF ที่รวมแล้ว</value>
+  </data>
+  <data name="MergePdfAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์ PDF</value>
+  </data>
+  <data name="MergePdfAction_Param_name_Label" xml:space="preserve">
+    <value>ชื่อไฟล์</value>
+  </data>
+  <data name="SplitPdfAction_Title" xml:space="preserve">
+    <value>แยก PDF</value>
+  </data>
+  <data name="SplitPdfAction_Summary" xml:space="preserve">
+    <value>แยก {files} {mode} {pages}{chunk}</value>
+  </data>
+  <data name="SplitPdfAction_Description" xml:space="preserve">
+    <value>ตัด PDF เป็น PDF ที่เล็กลง ได้แก่ หนึ่งไฟล์ต่อหน้า หนึ่งไฟล์ต่อช่วงหน้า (เช่น 1-3, 5) เฉพาะบางหน้า หรือจำนวนหน้าที่กำหนดต่อไฟล์</value>
+  </data>
+  <data name="SplitPdfAction_OutputName" xml:space="preserve">
+    <value>PDF ที่แยกแล้ว</value>
+  </data>
+  <data name="SplitPdfAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์ PDF</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Label" xml:space="preserve">
+    <value>แยก</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_each" xml:space="preserve">
+    <value>เป็นหนึ่งไฟล์ต่อหน้า</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_ranges" xml:space="preserve">
+    <value>เป็นหนึ่งไฟล์ต่อช่วงหน้า</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_extract" xml:space="preserve">
+    <value>เก็บไว้เฉพาะหน้า</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_chunks" xml:space="preserve">
+    <value>เป็นไฟล์ละจำนวนหน้านี้</value>
+  </data>
+  <data name="SplitPdfAction_Param_pages_Label" xml:space="preserve">
+    <value>หน้า</value>
+  </data>
+  <data name="SplitPdfAction_Param_chunk_Label" xml:space="preserve">
+    <value>จำนวนหน้าในแต่ละไฟล์</value>
+  </data>
+  <data name="SplitPdfAction_Error_TypeThePageRanges" xml:space="preserve">
+    <value>พิมพ์ช่วงหน้าที่จะแยก เช่น 1-3, 5</value>
+  </data>
+  <data name="SplitPdfAction_Error_TypeThePagesTo" xml:space="preserve">
+    <value>พิมพ์หน้าที่จะเก็บไว้ เช่น 1-3, 5</value>
+  </data>
+  <data name="GetPdfTextAction_Title" xml:space="preserve">
+    <value>ดึงข้อความจาก PDF</value>
+  </data>
+  <data name="GetPdfTextAction_Summary" xml:space="preserve">
+    <value>ดึงข้อความจาก {files}</value>
+  </data>
+  <data name="GetPdfTextAction_Description" xml:space="preserve">
+    <value>อ่านคำใน PDF หน้าที่สแกน (รูปภาพของข้อความ) ไม่มีข้อความให้อ่าน ให้ใช้ ดึงข้อความจากรูปภาพ สำหรับหน้าเหล่านั้น</value>
+  </data>
+  <data name="GetPdfTextAction_OutputName" xml:space="preserve">
+    <value>ข้อความ PDF</value>
+  </data>
+  <data name="GetPdfTextAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์ PDF</value>
+  </data>
+  <data name="GetPdfTextAction_Param_pages_Label" xml:space="preserve">
+    <value>เฉพาะหน้าเหล่านี้</value>
+  </data>
+  <data name="GetPdfTextAction_Param_pages_Placeholder" xml:space="preserve">
+    <value>เช่น 1-3, 5  (ว่าง = ทุกหน้า)</value>
+  </data>
+  <data name="GetPdfDetailsAction_Title" xml:space="preserve">
+    <value>รับรายละเอียดของ PDF</value>
+  </data>
+  <data name="GetPdfDetailsAction_Summary" xml:space="preserve">
+    <value>รับ{detail}ของ {files}</value>
+  </data>
+  <data name="GetPdfDetailsAction_Description" xml:space="preserve">
+    <value>อ่านข้อมูลของ PDF ได้แก่ จำนวนหน้า ชื่อเรื่องและผู้เขียน ขนาดหน้า และขนาดไฟล์</value>
+  </data>
+  <data name="GetPdfDetailsAction_OutputName" xml:space="preserve">
+    <value>รายละเอียด PDF</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์ PDF</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_pages" xml:space="preserve">
+    <value>จำนวนหน้า</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_title" xml:space="preserve">
+    <value>ชื่อเรื่อง</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_author" xml:space="preserve">
+    <value>ผู้เขียน</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_pageSize" xml:space="preserve">
+    <value>ขนาดหน้า</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_fileSize" xml:space="preserve">
+    <value>ขนาดไฟล์</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_created" xml:space="preserve">
+    <value>วันที่สร้าง</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>ทุกอย่าง</value>
+  </data>
+  <data name="PdfToImagesAction_Title" xml:space="preserve">
+    <value>สร้างรูปภาพจาก PDF</value>
+  </data>
+  <data name="PdfToImagesAction_Summary" xml:space="preserve">
+    <value>สร้างรูปภาพจากหน้าของ {files}</value>
+  </data>
+  <data name="PdfToImagesAction_Description" xml:space="preserve">
+    <value>แปลงแต่ละหน้าของ PDF เป็นรูปภาพ PNG</value>
+  </data>
+  <data name="PdfToImagesAction_OutputName" xml:space="preserve">
+    <value>รูปภาพหน้า PDF</value>
+  </data>
+  <data name="PdfToImagesAction_Param_files_Label" xml:space="preserve">
+    <value>ไฟล์ PDF</value>
+  </data>
+  <data name="PdfToImagesAction_Param_pages_Label" xml:space="preserve">
+    <value>เฉพาะหน้าเหล่านี้</value>
+  </data>
+  <data name="PdfToImagesAction_Param_pages_Placeholder" xml:space="preserve">
+    <value>เช่น 1-3, 5  (ว่าง = ทุกหน้า)</value>
+  </data>
+  <data name="PdfToImagesAction_Param_width_Label" xml:space="preserve">
+    <value>ความกว้างของรูปภาพ</value>
+  </data>
+  <data name="PdfEngine_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>ไม่มีอะไรให้ใส่ใน PDF โปรดเลือกรูปภาพ ข้อความ หรือไฟล์</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTFindThe" xml:space="preserve">
+    <value>ไม่พบ PDF '{0}' โปรดตรวจสอบว่ายังมีอยู่</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTReadIt" xml:space="preserve">
+    <value>อ่าน '{0}' ไม่ได้ ไฟล์อาจเสียหายหรือไม่ใช่ PDF จริง</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTSaveCheck" xml:space="preserve">
+    <value>บันทึก '{0}' ไม่ได้ โปรดตรวจสอบว่ามีโฟลเดอร์อยู่และคุณบันทึกลงในนั้นได้</value>
+  </data>
+  <data name="PdfEngine_Error_ThereAreNoPDFs" xml:space="preserve">
+    <value>ไม่มี PDF ให้รวม โปรดเลือกไฟล์ PDF ก่อน</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTOpenIt" xml:space="preserve">
+    <value>เปิด '{0}' ไม่ได้ ไฟล์อาจเสียหายหรือป้องกันด้วยรหัสผ่าน</value>
+  </data>
+  <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
+    <value>อักขระควบคุม</value>
+  </data>
+</root>
