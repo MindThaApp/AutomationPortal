@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_استكشاف</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>ماذا تريد أن يفعل Automation Portal بهذا؟</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>اختر اختصارًا. لن يعمل شيء حتى تختار، وما شاركته يُقرأ فقط ولا يتغيّر.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>مناسب</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>ليس لديك اختصارات بعد. أضف واحدًا ثم شارك مجددًا.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>تعذّر تشغيل هذا الاختصار</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>تمت مشاركة: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>و{0} أخرى</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>نص مُشارَك: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>رابط مُشارَك: {0}</value>
+  </data>
 </root>

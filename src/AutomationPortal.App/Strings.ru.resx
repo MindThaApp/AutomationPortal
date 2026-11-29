@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Знакомство</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Что Automation Portal должен сделать с этим?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Выберите ярлык. Ничего не запустится, пока вы не выберете, а то, чем вы поделились, только читается и не изменяется.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>Хорошо подходит</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>У вас пока нет ярлыков. Добавьте один и поделитесь снова.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>Не удалось запустить этот ярлык</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Передано: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>и ещё {0}</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Переданный текст: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Переданная ссылка: {0}</value>
+  </data>
 </root>

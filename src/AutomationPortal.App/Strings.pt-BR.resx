@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Explorar</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>O que o Automation Portal deve fazer com isto?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Escolha um atalho. Nada roda até você escolher, e o que você compartilhou só é lido, nunca alterado.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>Combina bem</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>Você ainda não tem atalhos. Adicione um e compartilhe de novo.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>Não foi possível executar esse atalho</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Executar</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Compartilhado: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>e mais {0}</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Texto compartilhado: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Link compartilhado: {0}</value>
+  </data>
 </root>

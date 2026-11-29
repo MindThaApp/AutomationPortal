@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Poznaj</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Co Automation Portal ma z tym zrobić?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Wybierz skrót. Nic się nie uruchomi, dopóki nie wybierzesz, a udostępnione elementy są tylko odczytywane, nigdy zmieniane.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>Dobrze pasuje</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>Nie masz jeszcze żadnych skrótów. Dodaj jeden i udostępnij ponownie.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>Nie udało się uruchomić tego skrótu</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Uruchom</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Udostępniono: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>i {0} więcej</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Udostępniony tekst: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Udostępniony link: {0}</value>
+  </data>
 </root>

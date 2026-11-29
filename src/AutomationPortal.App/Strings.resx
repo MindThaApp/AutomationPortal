@@ -890,4 +890,15 @@
   <data name="MainWindow_Tour" xml:space="preserve"><value>Explore Automation Portal</value></data>
   <data name="SettingsPage_Tour_Name" xml:space="preserve"><value>Explore Automation Portal</value></data>
   <data name="SettingsPage_Tour" xml:space="preserve"><value>_Explore</value></data>
+  <data name="Share_Title" xml:space="preserve"><value>What should Automation Portal do with this?</value></data>
+  <data name="Share_Intro" xml:space="preserve"><value>Pick a shortcut. Nothing runs until you choose one, and what you shared is only read, never changed.</value></data>
+  <data name="Share_GoodFit" xml:space="preserve"><value>Good fit</value></data>
+  <data name="Share_NoShortcuts" xml:space="preserve"><value>You don't have any shortcuts yet. Add one, then share again.</value></data>
+  <data name="Share_CouldntRun" xml:space="preserve"><value>Couldn't run that shortcut</value></data>
+  <data name="Share_Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Share_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Share_SharedFiles" xml:space="preserve"><value>Shared: {0}</value></data>
+  <data name="Share_More" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="Share_SharedText" xml:space="preserve"><value>Shared text: {0}</value></data>
+  <data name="Share_SharedLink" xml:space="preserve"><value>Shared link: {0}</value></data>
 </root>

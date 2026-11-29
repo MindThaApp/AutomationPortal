@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Khám phá</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Automation Portal nên làm gì với mục này?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Chọn một lối tắt. Không có gì chạy cho đến khi bạn chọn, và nội dung đã chia sẻ chỉ được đọc, không bao giờ bị thay đổi.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>Rất phù hợp</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>Bạn chưa có lối tắt nào. Hãy thêm một cái rồi chia sẻ lại.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>Không thể chạy lối tắt đó</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Chạy</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Đã chia sẻ: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>và {0} mục khác</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Văn bản đã chia sẻ: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Liên kết đã chia sẻ: {0}</value>
+  </data>
 </root>

@@ -113,6 +113,18 @@
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
+        <!-- Windows Share sheet: other apps can share files, folders, links or text here; the user then picks a shortcut. Shared items are only read. -->
+        <uap:Extension Category="windows.shareTarget">
+          <uap:ShareTarget>
+            <uap:SupportedFileTypes>
+              <uap:SupportsAnyFileType />
+            </uap:SupportedFileTypes>
+            <uap:DataFormat>StorageItems</uap:DataFormat>
+            <uap:DataFormat>URI</uap:DataFormat>
+            <uap:DataFormat>Text</uap:DataFormat>
+          </uap:ShareTarget>
+        </uap:Extension>
+
 
         <!-- "ap" command in any terminal. Only ap: an automationportal.exe alias would clash with AutomationPortal.exe. -->
         <uap5:Extension Category="windows.appExecutionAlias" Executable="ap.exe" EntryPoint="Windows.FullTrustApplication">

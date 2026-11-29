@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_สำรวจ</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>ต้องการให้ Automation Portal ทำอะไรกับสิ่งนี้</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>เลือกทางลัด จะไม่มีอะไรทำงานจนกว่าคุณจะเลือก และสิ่งที่แชร์จะถูกอ่านเท่านั้น ไม่ถูกเปลี่ยนแปลง</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>เหมาะที่สุด</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>คุณยังไม่มีทางลัด เพิ่มสักอัน แล้วแชร์อีกครั้ง</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>เรียกใช้ทางลัดนั้นไม่ได้</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>เรียกใช้</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>แชร์แล้ว: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>และอีก {0} รายการ</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>ข้อความที่แชร์: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>ลิงก์ที่แชร์: {0}</value>
+  </data>
 </root>

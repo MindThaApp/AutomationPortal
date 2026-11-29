@@ -37,7 +37,7 @@ public partial class App : Application
         };
 
         // An automationportal:// link launch acts on the link only; extra arguments could have been smuggled in through the URL.
-        var args = LaunchArguments.Trusted(e.Args).ToArray();
+        var args = LaunchArguments.Trusted(e.Args).Concat(ShareActivation.ReadArguments()).ToArray();
         var launch = LaunchArguments.Parse(args);
         var dataRoot = InstanceNames.DataRootFrom(args);
         UserFolders.UseRoot(dataRoot);

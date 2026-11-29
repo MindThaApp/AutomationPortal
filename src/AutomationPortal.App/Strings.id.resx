@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Jelajahi</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Apa yang harus dilakukan Automation Portal dengan ini?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Pilih pintasan. Tidak ada yang berjalan sampai Anda memilih, dan yang dibagikan hanya dibaca, tidak pernah diubah.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>Cocok</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>Anda belum punya pintasan. Tambahkan satu, lalu bagikan lagi.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>Pintasan itu tidak dapat dijalankan</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Jalankan</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Dibagikan: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>dan {0} lainnya</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Teks dibagikan: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Tautan dibagikan: {0}</value>
+  </data>
 </root>

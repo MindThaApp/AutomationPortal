@@ -2676,4 +2676,37 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_देखें</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Automation Portal इसके साथ क्या करे?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>एक शॉर्टकट चुनें। आपके चुनने तक कुछ नहीं चलेगा, और साझा की गई चीज़ें सिर्फ़ पढ़ी जाती हैं, बदली नहीं जातीं।</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>बढ़िया मेल</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>अभी आपके पास कोई शॉर्टकट नहीं है। एक जोड़ें, फिर दोबारा साझा करें।</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>वह शॉर्टकट नहीं चल सका</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>चलाएँ</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>साझा किया गया: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>और {0} अन्य</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>साझा किया गया टेक्स्ट: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>साझा किया गया लिंक: {0}</value>
+  </data>
 </root>
