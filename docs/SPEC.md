@@ -14,7 +14,7 @@ live in a hidden "Advanced" category.
 
 ## 0. Ground rules for contributors
 
-- Project root `C:\AI\Projects\Flowmate\`. **Never create files in `C:\AI\` root.** Temp files → `%TEMP%`.
+- Project root `C:\Dev\Projects\AutomationPortal\`. **Never create files in `C:\Dev\` root.** Temp files → `%TEMP%`.
   Build outputs → `builds\`, helper scripts → `scripts\`, docs → `docs\`.
 - .NET 10 SDK (10.0.401 installed). `<Nullable>enable</Nullable>`, `<ImplicitUsings>enable</ImplicitUsings>`,
   `<LangVersion>latest</LangVersion>`, file-scoped namespaces. Keep warnings low.
@@ -33,6 +33,7 @@ live in a hidden "Advanced" category.
 - WPF on .NET 10 + **WPF-UI** (NuGet `WPF-UI`, 4.x) for Fluent/Mica look, `CommunityToolkit.Mvvm`.
 - TFMs: `AutomationPortal.Core` = `net10.0` (platform-neutral, unit-testable). Everything else =
   `net10.0-windows10.0.22621.0` with `<SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>`
+  for the unpackaged build; the Store package needs Windows 11 (`MinVersion` 10.0.22000.0, see `docs/store/packaging.md`)
   (gives WinRT: OCR, Radios, Geolocation, media sessions, speech, Windows.Data.Pdf).
 - **Shared engine:** Core, the three action libraries, Triggers and Ai.Windows never use WPF or Windows Forms
   (no `UseWPF`/`UseWindowsForms`, no package that brings either), so other apps (e.g. a WinUI 3 app) can host them.
@@ -259,6 +260,9 @@ Throw `ActionException("friendly message")` for expected failures; `UserCancelle
 
 - Library folder (configurable so it can live in OneDrive for sync; default `%APPDATA%\Automation Portal\Library\`):
   `shortcuts\<id>.json`, `folders.json`, `automations.json`. Watch for external changes → reload + `Changed`.
+- In the Microsoft Store package the data folders are the package's own `RoamingState` and `LocalState` folders under
+  `%LOCALAPPDATA%\Packages\<family>\` (real folders, since AppData writes are virtualized there). The paths below apply to
+  the unpackaged build; replace `%APPDATA%\Automation Portal` and `%LOCALAPPDATA%\Automation Portal` accordingly.
 - `%APPDATA%\Automation Portal\`: `settings.json`, `secrets.dat`, `reminders.json`, `saved-values.json`.
 - Recently deleted: `%APPDATA%\Automation Portal\Deleted\`. Deleting a shortcut copies its file here, checks the copy
   byte for byte, writes `<file>.info` (id, name, deleted-at, original file name), then removes the original. Names never
@@ -544,8 +548,9 @@ unpackaged build stays available for development. All integration code must work
 - Explorer right-click → packaged `IExplorerCommand` (Windows 11 modern menu) via `desktop4/desktop5` extensions; Send To shortcuts still work.
 - Toasts use package identity when present.
 - Registry/AppData write virtualization: actions that change real user settings (dark mode, wallpaper…) must
-  not be virtualized → `desktop6:RegistryWriteVirtualization` / `FileSystemWriteVirtualization` disabled
-  (restricted capability `unvirtualizedResources`, needs justification at submission).
+  not be virtualized. The full flavour uses flexible virtualization (`virtualization:ExcludedDirectory` / `ExcludedKey`, restricted
+  capability `unvirtualizedResources`); the `desktop6` disable-all properties were rejected under policy 10.6.3. The Store
+  flavour declares no such capability (see `docs/store/packaging.md`).
 - Package identity also unlocks the §9 "deferred to v2" items (Share target, notification trigger, etc.).
 - Store needs: Partner Center account, reserved app name (check "Automation Portal" is available early), privacy policy
   URL (app uses internet, location, microphone, clipboard, keyboard hooks), age rating, screenshots, and clear
