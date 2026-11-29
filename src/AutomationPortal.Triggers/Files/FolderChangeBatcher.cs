@@ -59,6 +59,16 @@ internal enum FileEventKind { Added, Changed, Removed }
 /// <summary>Where a path stands: waiting to be checked and delivered, or handed to a run that hasn't said yet whether it handled it.</summary>
 internal enum QueuePhase { Waiting, Delivered }
 
+/// <summary>Why a waiting file isn't ready.</summary>
+internal enum QueueStall
+{
+    None,
+    /// <summary>Still getting events, or its size is still moving.</summary>
+    Changing,
+    /// <summary>Its size has settled but another app holds it open.</summary>
+    Locked,
+}
+
 /// <summary>What one check decides for a waiting path.</summary>
 internal enum QueueVerdict
 {
@@ -70,10 +80,25 @@ internal enum QueueVerdict
     Gone,
     /// <summary>Never ready in all the checks of <see cref="QueueTimes.GiveUpAfter"/>: left out, and the user is told.</summary>
     GiveUp,
+    /// <summary>Never ready and kept changing for <see cref="QueueTimes.ChangingGiveUpAfter"/> (a log written every second, say): left out, and the user is told.</summary>
+    GiveUpChanging,
 }
 
-/// <summary>How long the queue waits for what. <see cref="LongPause"/>: a gap between two checks longer than this (a run, its cooldown, an open prompt) restarts the give-up clock.</summary>
-internal sealed record QueueTimes(TimeSpan Debounce, TimeSpan StableFor, TimeSpan GiveUpAfter, TimeSpan LongPause);
+/// <summary>
+/// How long the queue waits for what. <see cref="LongPause"/>: a gap between two checks longer than this (a run, its cooldown, an
+/// open prompt) restarts the give-up clocks.
+/// </summary>
+internal sealed record QueueTimes(TimeSpan Debounce, TimeSpan StableFor, TimeSpan GiveUpAfter, TimeSpan LongPause)
+{
+    /// <summary>A never-ready file that keeps getting events is left out after this long.</summary>
+    public TimeSpan ChangingGiveUpAfter { get; init; } = TimeSpan.FromMinutes(60);
+    /// <summary>A file that was ready once but has been stuck this long (open in another app, or changing again) gets one activity notice.</summary>
+    public TimeSpan StuckNoticeAfter { get; init; } = TimeSpan.FromMinutes(5);
+    /// <summary>A waiting file holds back the ready ones only while it is still arriving: within this long of its last event.</summary>
+    public TimeSpan ArrivalWindow => Debounce + StableFor + TimeSpan.FromSeconds(1);
+    /// <summary>However many files keep arriving, a ready file is never held back longer than this.</summary>
+    public TimeSpan MaxHold => Debounce + StableFor + TimeSpan.FromMinutes(1);
+}
 
 /// <summary>Everything the queue knows about one path. Immutable: <see cref="FileQueueRules"/> returns the next state.</summary>
 internal sealed record QueuedFile
@@ -84,12 +109,20 @@ internal sealed record QueuedFile
     public QueuePhase Phase { get; init; }
     public DateTime FirstSeen { get; init; }
     public DateTime LastEvent { get; init; }
-    /// <summary>When a check last looked at the file on disk (null: never).</summary>
+    /// <summary>When a check last looked at the file (null: never).</summary>
     public DateTime? LastChecked { get; init; }
-    /// <summary>The first check, since the last ready check or long pause, that found it not ready: the give-up clock starts here.</summary>
+    /// <summary>The first check past the event burst, since the last ready check or long pause, that found it not ready: the give-up clock starts here.</summary>
     public DateTime? FirstNotReady { get; init; }
+    /// <summary>The first check, since the last ready check or long pause, that found it still getting events: the clock for files that never stop changing.</summary>
+    public DateTime? ChangingSince { get; init; }
+    /// <summary>Why it isn't ready right now.</summary>
+    public QueueStall Stall { get; init; }
     /// <summary>It has been ready once: from then on it is never given up, however long it waits.</summary>
     public bool EverReady { get; init; }
+    /// <summary>Ready since this check, while it waits for its batch (null when not ready).</summary>
+    public DateTime? ReadySince { get; init; }
+    /// <summary>The user has been told it is stuck (once per stuck stretch).</summary>
+    public bool StuckNoticeGiven { get; init; }
     public long? LastSize { get; init; }
     public DateTime SizeSince { get; init; }
     /// <summary>How often a run left it alone and it was put back. Cleared once a run handles it.</summary>
@@ -125,14 +158,16 @@ internal static class FileQueueRules
         return f with { Kind = merged, LastEvent = now };
     }
 
-    /// <summary>One check of a waiting path. The probe is only asked what is needed (nothing while events still arrive).</summary>
+    /// <summary>One check of a waiting path. The disk is only asked what is needed (nothing while events still arrive).</summary>
     public static (QueuedFile Next, QueueVerdict Verdict) Check(QueuedFile f, string path, DateTime now, QueueTimes t, IFileProbe probe)
     {
         if (f.Phase != QueuePhase.Waiting) return (f, QueueVerdict.Wait);
-        if (now - f.LastEvent < t.Debounce) return (f, QueueVerdict.Wait);
         // After a long pause between checks, what was seen before it says nothing about how long the file has been stuck.
-        var notReadySince = f.LastChecked is { } last && now - last > t.LongPause ? null : f.FirstNotReady;
-        f = f with { LastChecked = now, FirstNotReady = notReadySince };
+        var restart = f.LastChecked is { } last && now - last > t.LongPause;
+        f = f with { LastChecked = now, FirstNotReady = restart ? null : f.FirstNotReady, ChangingSince = restart ? null : f.ChangingSince };
+        if (now - f.LastEvent < t.Debounce)
+            return NotReady(f with { ChangingSince = f.ChangingSince ?? now, Stall = QueueStall.Changing }, now, t);
+
         var exists = probe.Exists(path);
         if (f.Kind == FileEventKind.Removed)
         {
@@ -143,12 +178,39 @@ internal static class FileQueueRules
 
         var size = probe.Size(path);
         if (size != f.LastSize) f = f with { LastSize = size, SizeSince = now };
-        if (now - f.SizeSince >= t.StableFor && probe.CanOpen(path)) return (f with { EverReady = true, FirstNotReady = null }, QueueVerdict.Deliver);
+        var settled = now - f.SizeSince >= t.StableFor;
+        if (settled && probe.CanOpen(path))
+            return (f with
+            {
+                EverReady = true, FirstNotReady = null, ChangingSince = null, Stall = QueueStall.None, StuckNoticeGiven = false,
+                ReadySince = f.ReadySince ?? now,
+            }, QueueVerdict.Deliver);
+        return NotReady(f with { FirstNotReady = f.FirstNotReady ?? now, Stall = settled ? QueueStall.Locked : QueueStall.Changing }, now, t);
+    }
 
-        f = f with { FirstNotReady = f.FirstNotReady ?? now };
-        if (!f.EverReady && now - f.FirstNotReady!.Value > t.GiveUpAfter) return (f, QueueVerdict.GiveUp);
+    private static (QueuedFile, QueueVerdict) NotReady(QueuedFile f, DateTime now, QueueTimes t)
+    {
+        f = f with { ReadySince = null };
+        if (!f.EverReady)
+        {
+            if (f.FirstNotReady is { } a && now - a > t.GiveUpAfter) return (f, QueueVerdict.GiveUp);
+            if (f.ChangingSince is { } c && now - c > t.ChangingGiveUpAfter) return (f, QueueVerdict.GiveUpChanging);
+            return (f, QueueVerdict.Wait);
+        }
+        // Ready once, so never given up: after a long while stuck, the user is told once why it waits.
+        var stuckSince = Earliest(f.FirstNotReady, f.ChangingSince);
+        if (!f.StuckNoticeGiven && stuckSince is { } s && now - s >= t.StuckNoticeAfter) f = f with { StuckNoticeGiven = true };
         return (f, QueueVerdict.Wait);
     }
+
+    private static DateTime? Earliest(DateTime? a, DateTime? b) => a is null ? b : b is null ? a : a < b ? a : b;
+
+    /// <summary>
+    /// True when this waiting file may hold back the ready ones, so a burst still goes out as one batch: only while it is still
+    /// arriving. A file that is open in another app, or one that never stops changing, never holds anything back.
+    /// </summary>
+    public static bool HoldsBatch(QueuedFile f, DateTime now, QueueTimes t) =>
+        f.Phase == QueuePhase.Waiting && f.ReadySince is null && now - f.LastEvent < t.ArrivalWindow && now - f.FirstSeen < t.MaxHold;
 
     /// <summary>A run was handed the file and left it alone (still being written). True: it goes back in the queue and will be offered again.</summary>
     public static (QueuedFile? Next, bool OfferedAgain) LeftAlone(QueuedFile? f, DateTime now, int maxRetries)
@@ -167,6 +229,23 @@ internal static class FileQueueRules
     }
 }
 
+/// <summary>What the queue wants the user told.</summary>
+internal enum QueueNoticeKind
+{
+    /// <summary>Never ready in all the checks of the give-up time: left out.</summary>
+    LeftOut,
+    /// <summary>Never ready and never stopped changing: left out.</summary>
+    LeftOutChanging,
+    /// <summary>Ready once, now held open by another app for a long while: still waiting.</summary>
+    OpenElsewhere,
+    /// <summary>Ready once, now changing again for a long while: still waiting.</summary>
+    KeepsChanging,
+    /// <summary>New files that didn't fit in the queue (<see cref="QueueNotice.Count"/> of them): left out.</summary>
+    QueueFull,
+}
+
+internal sealed record QueueNotice(QueueNoticeKind Kind, string? Path, int Count = 1);
+
 /// <summary>How the engine tells a folder watch what became of the files it handed over.</summary>
 internal interface IFileQueueFeedback
 {
@@ -178,17 +257,20 @@ internal interface IFileQueueFeedback
 
 /// <summary>
 /// Turns a flood of file-system events into calm batches: partial downloads are ignored, a file is only reported once its size
-/// has stopped changing and it can be opened, and everything that happens within the debounce time becomes one batch.
+/// has stopped changing and it can be opened, and what arrives together becomes one batch. A file that is stuck (open in another
+/// app, never done changing) never holds back the others.
 /// Holds the whole queue state (one <see cref="QueuedFile"/> per path); every decision is made by <see cref="FileQueueRules"/>.
 /// Feed events, call <see cref="Poll"/> whenever a run could start.
 /// </summary>
 internal sealed class FolderChangeBatcher : IFileQueueFeedback
 {
     /// <summary>
-    /// A batch holds at most this many paths (a watcher can ask for fewer: the ones left over stay waiting here and go out in the next batch). No path is ever dropped: when more than this many wait, the ready ones are delivered
-    /// in batches of this size, one after another, even while others are still arriving.
+    /// A batch holds at most this many paths (a watcher can ask for fewer: the ones left over stay waiting here and go out in the next batch).
+    /// When more than this many wait, the ready ones are delivered in batches of this size, one after another, even while others are still arriving.
     /// </summary>
     internal const int MaxBatch = 1000;
+    /// <summary>The most paths one watch keeps. Past it, the oldest are kept and new ones are left out, and the user is told how many.</summary>
+    internal const int DefaultMaxQueued = 10_000;
     /// <summary>How many times a file a run left alone (still being written) is offered again.</summary>
     internal const int MaxRetries = 5;
     internal static readonly TimeSpan DefaultLongPause = TimeSpan.FromSeconds(30);
@@ -196,25 +278,29 @@ internal sealed class FolderChangeBatcher : IFileQueueFeedback
     internal static readonly TimeSpan DeliveredKeepFor = TimeSpan.FromHours(6);
 
     private readonly int _maxPerBatch;
+    private readonly int _maxQueued;
     private readonly QueueTimes _times;
     private readonly IFileProbe _probe;
     private readonly Func<DateTime> _now;
     private readonly Func<string, bool> _accept;
     private readonly Dictionary<string, QueuedFile> _files = new(StringComparer.OrdinalIgnoreCase);
-    private readonly List<string> _givenUp = new();
+    private readonly List<QueueNotice> _notices = new();
+    private int _leftOutFull;
     private readonly object _gate = new();
 
     public FolderChangeBatcher(TimeSpan debounce, IFileProbe probe, Func<string, bool>? accept = null, Func<DateTime>? now = null,
-        TimeSpan? stableFor = null, TimeSpan? giveUpAfter = null, int maxPerBatch = MaxBatch, TimeSpan? longPause = null)
+        TimeSpan? stableFor = null, TimeSpan? giveUpAfter = null, int maxPerBatch = MaxBatch, TimeSpan? longPause = null, int maxQueued = DefaultMaxQueued)
     {
         _maxPerBatch = Math.Clamp(maxPerBatch, 1, MaxBatch);
+        _maxQueued = Math.Max(1, maxQueued);
         _probe = probe;
         _accept = accept ?? (_ => true);
         _now = now ?? (() => DateTime.UtcNow);
         _times = new QueueTimes(debounce, stableFor ?? TimeSpan.FromSeconds(1), giveUpAfter ?? TimeSpan.FromMinutes(10), longPause ?? DefaultLongPause);
     }
 
-    public TimeSpan GiveUpAfter => _times.GiveUpAfter;
+    public QueueTimes Times => _times;
+    public int MaxQueued => _maxQueued;
 
     /// <summary>
     /// On when someone reports back what became of delivered files (<see cref="IFileQueueFeedback"/>): delivered paths are then kept
@@ -243,17 +329,24 @@ internal sealed class FolderChangeBatcher : IFileQueueFeedback
     private void Note(string path, FileEventKind kind)
     {
         if (PartialDownloadFilter.IsPartial(path) || !_accept(path)) return;
-        lock (_gate) _files[path] = FileQueueRules.OnEvent(_files.GetValueOrDefault(path), kind, _now());
+        lock (_gate)
+        {
+            var known = _files.GetValueOrDefault(path);
+            // Full: the paths already waiting stay, a new one is left out (and counted, so the user is told).
+            if (known is null && _files.Count >= _maxQueued) { _leftOutFull++; return; }
+            _files[path] = FileQueueRules.OnEvent(known, kind, _now());
+        }
     }
 
-    /// <summary>Files that were never ready in all the checks of the give-up time, taken once, so the user can be told.</summary>
-    public IReadOnlyList<string> TakeGivenUp()
+    /// <summary>What the user should be told since the last call (files left out, files stuck for a long while), taken once.</summary>
+    public IReadOnlyList<QueueNotice> TakeNotices()
     {
         lock (_gate)
         {
-            if (_givenUp.Count == 0) return Array.Empty<string>();
-            var list = _givenUp.ToList();
-            _givenUp.Clear();
+            if (_leftOutFull > 0) { _notices.Add(new QueueNotice(QueueNoticeKind.QueueFull, null, _leftOutFull)); _leftOutFull = 0; }
+            if (_notices.Count == 0) return Array.Empty<QueueNotice>();
+            var list = _notices.ToList();
+            _notices.Clear();
             return list;
         }
     }
@@ -278,7 +371,7 @@ internal sealed class FolderChangeBatcher : IFileQueueFeedback
             }
     }
 
-    /// <summary>Returns the next finished batch, or null while files are still arriving or being written.</summary>
+    /// <summary>Returns the next finished batch, or null while nothing is ready or files that belong with it are still arriving.</summary>
     public FileChangeBatch? Poll()
     {
         lock (_gate)
@@ -286,7 +379,9 @@ internal sealed class FolderChangeBatcher : IFileQueueFeedback
             if (_files.Count == 0) return null;
             var now = _now();
             var ready = new List<string>();
-            var waiting = false;
+            var holding = false;
+            var heldTooLong = false;
+            var waitingCount = 0;
 
             foreach (var (path, f) in _files.ToList())
             {
@@ -297,19 +392,29 @@ internal sealed class FolderChangeBatcher : IFileQueueFeedback
                 }
                 var (next, verdict) = FileQueueRules.Check(f, path, now, _times, _probe);
                 _files[path] = next;
+                if (!f.StuckNoticeGiven && next.StuckNoticeGiven)
+                    _notices.Add(new QueueNotice(next.Stall == QueueStall.Locked ? QueueNoticeKind.OpenElsewhere : QueueNoticeKind.KeepsChanging, path));
                 switch (verdict)
                 {
-                    case QueueVerdict.Deliver: ready.Add(path); break;
-                    case QueueVerdict.Wait: waiting = true; break;
+                    case QueueVerdict.Deliver:
+                        ready.Add(path);
+                        waitingCount++;
+                        if (now - next.ReadySince >= _times.MaxHold) heldTooLong = true;
+                        break;
+                    case QueueVerdict.Wait:
+                        waitingCount++;
+                        if (FileQueueRules.HoldsBatch(next, now, _times)) holding = true;
+                        break;
                     case QueueVerdict.Gone: _files.Remove(path); break;
-                    case QueueVerdict.GiveUp: _files.Remove(path); _givenUp.Add(path); break;
+                    case QueueVerdict.GiveUp: _files.Remove(path); _notices.Add(new QueueNotice(QueueNoticeKind.LeftOut, path)); break;
+                    case QueueVerdict.GiveUpChanging: _files.Remove(path); _notices.Add(new QueueNotice(QueueNoticeKind.LeftOutChanging, path)); break;
                 }
             }
 
-            // Usually one burst becomes one batch. Past MaxBatch waiting paths, what is ready goes now, MaxBatch at a time.
-            // A ready path that waits here has been ready, so it is never given up.
-            if (waiting && _files.Values.Count(f => f.Phase == QueuePhase.Waiting) <= MaxBatch) return null;
             if (ready.Count == 0) return null;
+            // Files still arriving hold the batch, so a burst usually becomes one batch. Never for long, and never past MaxBatch
+            // waiting paths; a file that is stuck (open elsewhere, never done changing) never holds anything back.
+            if (holding && !heldTooLong && waitingCount <= MaxBatch) return null;
 
             var added = new List<string>();
             var changed = new List<string>();
@@ -323,7 +428,7 @@ internal sealed class FolderChangeBatcher : IFileQueueFeedback
                     case FileEventKind.Changed: changed.Add(path); break;
                     default: removed.Add(path); break;
                 }
-                if (TrackDelivered) _files[path] = f with { Phase = QueuePhase.Delivered, DeliveredAt = now };
+                if (TrackDelivered) _files[path] = f with { Phase = QueuePhase.Delivered, DeliveredAt = now, ReadySince = null };
                 else _files.Remove(path);
             }
             return new FileChangeBatch(added, changed, removed);

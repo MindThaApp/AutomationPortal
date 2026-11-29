@@ -183,7 +183,7 @@ internal sealed class FolderTriggerEvents
         // The trigger's own throttle: files that arrive meanwhile keep collecting in the batcher and go out together afterwards.
         if (_minGap > TimeSpan.Zero && _lastFired is { } last && _now() - last < _minGap) return;
         var batch = _batcher.Poll();
-        TellGivenUp();
+        TellNotices();
         if (batch is null)
         {
             // Nothing waits in the batcher, so no remembered path can come up again.
@@ -217,14 +217,38 @@ internal sealed class FolderTriggerEvents
         _sink.Fire(ContentValue.Files(paths), paths.Count == 1 ? $"{Path.GetFileName(paths[0])} was {verb} {_folderName}" : $"{paths.Count} files were {verb} {_folderName}");
     }
 
-    /// <summary>A file that was never ready in all the checks of the give-up time is left out, and the automation's activity says so.</summary>
-    private void TellGivenUp()
+    /// <summary>Files the queue left out, and files stuck for a long while, are named in the automation's activity.</summary>
+    private void TellNotices()
     {
-        if (_batcher.TakeGivenUp() is not { Count: > 0 } paths) return;
-        var minutes = Math.Max(1, (int)Math.Round(_batcher.GiveUpAfter.TotalMinutes));
-        var names = paths.Count == 1 ? Path.GetFileName(paths[0]) : $"{paths.Count} files in {_folderName}";
-        var verb = paths.Count == 1 ? "was" : "were";
-        Window?.NoteLeftOut($"{names} {verb} left out: still being written after {minutes} minute{(minutes == 1 ? "" : "s")} of checks. Save or copy it again to have it picked up.");
+        if (Window is not { } window) { _batcher.TakeNotices(); return; }
+        var t = _batcher.Times;
+        foreach (var group in _batcher.TakeNotices().GroupBy(n => n.Kind))
+        {
+            var items = group.ToList();
+            var count = items.Sum(n => n.Count);
+            var one = count == 1 && items[0].Path is { } p ? Path.GetFileName(p) : null;
+            var who = one ?? $"{count} files in {_folderName}";
+            var (it, its) = one is null ? ("they", "them") : ("it", "it");
+            var text = group.Key switch
+            {
+                QueueNoticeKind.LeftOut =>
+                    $"{who} {(one is null ? "were" : "was")} left out: still being written after {Minutes(t.GiveUpAfter)} of checks. Save or copy {its} again to have {its} picked up.",
+                QueueNoticeKind.LeftOutChanging =>
+                    $"{who} {(one is null ? "were" : "was")} left out: {it} kept changing for {Minutes(t.ChangingGiveUpAfter)}. {(one is null ? "They are" : "It is")} picked up again after the next change, once settled.",
+                QueueNoticeKind.OpenElsewhere =>
+                    $"{who} {(one is null ? "are" : "is")} open in another app; {it}'ll be handled when {(one is null ? "they're" : "it's")} closed. Other files carry on meanwhile.",
+                QueueNoticeKind.KeepsChanging =>
+                    $"{who} {(one is null ? "keep" : "keeps")} changing; {it}'ll be handled once {it} {(one is null ? "settle" : "settles")}. Other files carry on meanwhile.",
+                _ => $"{count} new file{(count == 1 ? " was" : "s were")} left out of {_folderName}: {_batcher.MaxQueued:N0} files were already waiting. Add {(count == 1 ? "it" : "them")} again once those are handled.",
+            };
+            window.NoteLeftOut(text);
+        }
+
+        static string Minutes(TimeSpan span)
+        {
+            var m = Math.Max(1, (int)Math.Round(span.TotalMinutes));
+            return $"{m} minute{(m == 1 ? "" : "s")}";
+        }
     }
 }
 

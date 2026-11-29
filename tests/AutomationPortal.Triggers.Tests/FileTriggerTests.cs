@@ -161,8 +161,8 @@ public class FolderChangeBatcherTests
         now += TimeSpan.FromSeconds(1);
         Assert.Null(b.Poll());
         Assert.False(b.HasPending);
-        Assert.Equal(new[] { "stuck.bin" }, b.TakeGivenUp());
-        Assert.Empty(b.TakeGivenUp());
+        Assert.Equal(new[] { new QueueNotice(QueueNoticeKind.LeftOut, "stuck.bin") }, b.TakeNotices());
+        Assert.Empty(b.TakeNotices());
     }
 
     [Fact]

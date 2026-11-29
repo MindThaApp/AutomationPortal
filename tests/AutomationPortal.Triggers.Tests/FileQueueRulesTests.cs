@@ -80,8 +80,61 @@ public class FileQueueRulesTests
         var f = QueuedFile.Seen(FileEventKind.Added, T0);
         var (next, v) = CheckAt(f, T0.AddSeconds(2), disk);
         Assert.Equal(QueueVerdict.Wait, v);
-        Assert.Same(f, next);
         Assert.Equal(0, disk.Looks);
+        Assert.Equal(QueueStall.Changing, next.Stall);
+        Assert.Equal(T0.AddSeconds(2), next.ChangingSince);   // the clock for files that never stop changing
+        Assert.Null(next.FirstNotReady);                       // the ten-minute clock waits for the burst to end
+    }
+
+    [Fact]
+    public void A_never_ready_file_that_never_stops_changing_is_given_up_after_the_longer_limit()
+    {
+        var disk = With();
+        var f = QueuedFile.Seen(FileEventKind.Changed, T0);
+        QueueVerdict v = QueueVerdict.Wait;
+        var at = T0;
+        for (; at <= T0 + Times.ChangingGiveUpAfter; at = at.AddSeconds(1))
+        {
+            f = FileQueueRules.OnEvent(f, FileEventKind.Changed, at);   // a log written every second
+            (f, v) = CheckAt(f, at, disk);
+            Assert.Equal(QueueVerdict.Wait, v);
+        }
+        f = FileQueueRules.OnEvent(f, FileEventKind.Changed, at);
+        (_, v) = CheckAt(f, at.AddSeconds(1), disk);
+        Assert.Equal(QueueVerdict.GiveUpChanging, v);
+    }
+
+    [Fact]
+    public void A_file_ready_once_and_then_held_open_gets_one_notice_and_is_never_given_up()
+    {
+        var disk = With();
+        var (f, _) = CheckAt(QueuedFile.Seen(FileEventKind.Added, T0), T0.AddSeconds(3), disk);
+        (f, _) = CheckAt(f, T0.AddSeconds(4), disk);
+        Assert.True(f.EverReady);
+        disk.Locked.Add(P);
+        var notices = 0;
+        for (var at = T0.AddSeconds(10); at < T0.AddHours(2); at = at.AddSeconds(10))
+        {
+            var before = f.StuckNoticeGiven;
+            QueueVerdict v;
+            (f, v) = CheckAt(f, at, disk);
+            Assert.Equal(QueueVerdict.Wait, v);
+            Assert.Equal(QueueStall.Locked, f.Stall);
+            if (!before && f.StuckNoticeGiven) { notices++; Assert.True(at - T0.AddSeconds(10) >= Times.StuckNoticeAfter); }
+        }
+        Assert.Equal(1, notices);
+    }
+
+    [Fact]
+    public void Only_a_file_still_arriving_holds_the_batch()
+    {
+        var f = QueuedFile.Seen(FileEventKind.Added, T0);
+        Assert.True(FileQueueRules.HoldsBatch(f, T0.AddSeconds(2), Times));
+        Assert.False(FileQueueRules.HoldsBatch(f, T0 + Times.ArrivalWindow, Times));                    // quiet since: stuck, not arriving
+        var chatty = f with { LastEvent = T0 + Times.MaxHold };
+        Assert.False(FileQueueRules.HoldsBatch(chatty, T0 + Times.MaxHold, Times));                     // events for too long: a log, not a burst
+        Assert.False(FileQueueRules.HoldsBatch(f with { ReadySince = T0 }, T0.AddSeconds(1), Times));   // ready itself
+        Assert.False(FileQueueRules.HoldsBatch(f with { Phase = QueuePhase.Delivered }, T0.AddSeconds(1), Times));
     }
 
     [Fact]
@@ -296,7 +349,66 @@ public class FileQueueRulesTests
         Assert.Null(r.At(20 * 60 + 1));
         r.Disk.Locked.Clear();
         Assert.Equal(new[] { P }, r.At(20 * 60 + 2)!.Added);
-        Assert.Empty(r.Queue.TakeGivenUp());
+        Assert.Empty(r.Queue.TakeNotices());
+    }
+
+    [Fact]
+    public void One_file_open_in_another_app_never_holds_back_the_other_29()
+    {
+        var r = new Rig();
+        const string invoice = @"C:\in\invoice.pdf";
+        r.Disk.Sizes[invoice] = 5;
+        r.Queue.OnCreated(invoice);
+        Assert.Null(r.At(3));
+        // Invoice is ready, but 29 more files are just arriving, so the burst is held together.
+        r.Now = T0.AddSeconds(3.5);
+        var others = Enumerable.Range(1, 29).Select(i => $@"C:\in\scan {i:00}.pdf").ToList();
+        foreach (var o in others) { r.Disk.Sizes[o] = 7; r.Queue.OnCreated(o); }
+        Assert.Null(r.At(4));
+        Assert.True(r.Queue.StateOf(invoice)!.EverReady);
+        // Then the user opens invoice.pdf in Word: the other 29 go out without it.
+        r.Disk.Locked.Add(invoice);
+        FileChangeBatch? batch = null;
+        for (var s = 5; s < 15 && batch is null; s++) batch = r.At(s);
+        Assert.Equal(others, batch!.Added);
+        // Invoice waits as long as Word holds it, is never given up, and the activity says why, once.
+        var notices = new List<QueueNotice>();
+        for (var s = 20; s < 2 * 3600; s += 10) { Assert.Null(r.At(s)); notices.AddRange(r.Queue.TakeNotices()); }
+        Assert.Equal(new[] { new QueueNotice(QueueNoticeKind.OpenElsewhere, invoice) }, notices);
+        r.Disk.Locked.Clear();
+        Assert.Equal(new[] { invoice }, r.At(2 * 3600)!.Added);
+    }
+
+    [Fact]
+    public void A_log_that_never_stops_changing_holds_nothing_back_and_is_left_out_with_a_notice()
+    {
+        var r = new Rig();
+        const string log = @"C:\in\app.log";
+        var s = 0;
+        void Tick() { r.Disk.Sizes[log] = s; r.Queue.OnChanged(log); }
+        for (; s < 120; s++) { Tick(); Assert.Null(r.At(s)); }
+        r.Disk.Sizes[P] = 5;
+        r.Queue.OnCreated(P);
+        FileChangeBatch? batch = null;
+        for (var until = s + 10; s < until && batch is null; s++) { Tick(); batch = r.At(s); }
+        Assert.Equal(new[] { P }, batch!.Added);
+        var notices = new List<QueueNotice>();
+        for (; s < 3700; s++) { Tick(); r.At(s); notices.AddRange(r.Queue.TakeNotices()); }
+        Assert.Equal(new[] { new QueueNotice(QueueNoticeKind.LeftOutChanging, log) }, notices);
+    }
+
+    [Fact]
+    public void A_full_queue_keeps_the_oldest_files_leaves_out_the_newest_and_says_how_many()
+    {
+        var r = new Rig();
+        r.Queue = new FolderChangeBatcher(TimeSpan.FromSeconds(3), r.Disk, now: () => r.Now, maxQueued: 5) { TrackDelivered = true };
+        var names = Enumerable.Range(0, 8).Select(i => $@"C:\in\{i}.pdf").ToList();
+        foreach (var n in names) { r.Disk.Sizes[n] = 1; r.Queue.OnCreated(n); }
+        r.Queue.OnChanged(names[0]);    // events for a file already waiting still count
+        Assert.Equal(new[] { new QueueNotice(QueueNoticeKind.QueueFull, null, 3) }, r.Queue.TakeNotices());
+        r.At(3);
+        Assert.Equal(names.Take(5), r.At(4)!.Added);
+        Assert.Empty(r.Queue.TakeNotices());
     }
 
     [Fact]
