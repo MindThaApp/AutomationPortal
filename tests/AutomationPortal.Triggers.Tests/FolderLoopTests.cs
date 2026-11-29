@@ -34,6 +34,7 @@ public class FolderLoopTests
         public bool WasTouchedByOwnRun(string path) => ((ITriggerSinkRunWindow)_inner).WasTouchedByOwnRun(path);
         public TimeSpan CooldownRemaining() => ((ITriggerSinkRunWindow)_inner).CooldownRemaining();
         public bool IsBusy() => ((ITriggerSinkRunWindow)_inner).IsBusy();
+        public IReadOnlyList<string> TakeNotHandled() => ((ITriggerSinkRunWindow)_inner).TakeNotHandled();
     }
 
     /// <summary>Plays the shortcut: renames every input file to "2026-11-09 name", raising the watcher events a real rename would.</summary>
@@ -46,6 +47,8 @@ public class FolderLoopTests
         public Action? DuringRun { get; set; }
         /// <summary>Also writes a new file next to each input without giving it back, as a command would ("magick x.pdf x.pdf.jpg").</summary>
         public bool WritesUnreportedCopies { get; set; }
+        /// <summary>For this many runs the shortcut leaves its input alone and says so (a file that is still being written, say).</summary>
+        public int LeaveAloneRuns { get; set; }
         public RenamingRunner(FakeProbe probe) { _probe = probe; }
 
         public Task<RunResult> RunAsync(Shortcut shortcut, ContentValue input, RunOptions? options = null) => RunAsync(shortcut.Id, input, options);
@@ -55,6 +58,12 @@ public class FolderLoopTests
             var paths = input.OfType<PathItem>().Select(p => p.Path).ToList();
             Runs.Add(paths);
             var outputs = new List<string>();
+            if (LeaveAloneRuns > 0)
+            {
+                LeaveAloneRuns--;
+                options?.Observer?.OnFilesNotHandled(paths);
+                return Task.FromResult(new RunResult { ShortcutId = shortcutId, Source = RunSource.Automation, Status = RunStatus.Succeeded, Started = DateTimeOffset.Now });
+            }
             foreach (var p in paths)
             {
                 if (WritesUnreportedCopies)
@@ -191,6 +200,36 @@ public class FolderLoopTests
         Assert.False(a.Enabled);
         Assert.Equal(AutomationEngine.RanTooOften, a.PausedReason);
         Assert.Contains(r.F.Host.Notifications.Shown, n => n.Title.Contains("paused"));
+    }
+
+    [Fact]
+    public void What_an_earlier_run_made_is_remembered_so_its_late_file_events_never_start_another_run()
+    {
+        using var r = new Rig();
+        r.Drop("a.pdf");
+        r.Pass(30);
+        Assert.Single(r.Runner.Runs);
+        r.Drop("b.pdf");
+        // While the second run works, a late event for the note the FIRST run wrote inside the watched folder arrives.
+        var note = Folder + "2026-11-09 a.pdf";
+        r.Runner.DuringRun = () => r.Handler.OnCreated(note);
+        r.Pass(120);
+        r.Pass(600);
+        Assert.Equal(2, r.Runner.Runs.Count);
+    }
+
+    [Fact]
+    public void A_file_the_run_left_alone_is_offered_again_later_but_not_forever()
+    {
+        using var r = new Rig();
+        r.Runner.LeaveAloneRuns = 2;
+        r.Drop("big.pdf");
+        r.Pass(600);
+        Assert.Equal(3, r.Runner.Runs.Count);
+        Assert.All(r.Runner.Runs, run => Assert.Equal(new[] { Folder + "big.pdf" }, run));
+        r.Runner.LeaveAloneRuns = 1000;
+        r.Pass(3600);
+        Assert.True(r.Runner.Runs.Count <= 3 + FolderTriggerEvents.MaxRetries);
     }
 
     [Fact]

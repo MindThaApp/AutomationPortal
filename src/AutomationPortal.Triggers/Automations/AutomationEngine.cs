@@ -30,6 +30,8 @@ internal interface ITriggerSinkRunWindow
     bool WasTouchedByOwnRun(string path) => false;
     /// <summary>How long until the automation may run again (its cooldown), or zero.</summary>
     TimeSpan CooldownRemaining() => TimeSpan.Zero;
+    /// <summary>Files the last run was handed but left alone for now (taken once): the watcher offers them again.</summary>
+    IReadOnlyList<string> TakeNotHandled() => Array.Empty<string>();
     /// <summary>True while the engine handles a fire for this automation (checking its conditions, asking first, running).</summary>
     bool IsBusy() => false;
 }
@@ -69,7 +71,20 @@ public sealed class AutomationEngine : IDisposable
     private readonly HashSet<Guid> _busy = new();
     private readonly HashSet<Guid> _running = new();
     private readonly Dictionary<Guid, DateTimeOffset> _runEnded = new();
-    private readonly Dictionary<Guid, HashSet<string>> _touched = new();
+    private readonly Dictionary<Guid, TouchedSet> _touched = new();
+    private readonly Dictionary<Guid, List<string>> _notHandled = new();
+    /// <summary>How long what a run made is remembered, across runs, so late file events for it never start a new run.</summary>
+    internal static readonly TimeSpan TouchedKeepFor = TimeSpan.FromMinutes(30);
+
+    /// <summary>Paths a run handled or made, each remembered for <see cref="TouchedKeepFor"/>.</summary>
+    internal sealed class TouchedSet
+    {
+        private readonly Dictionary<string, DateTimeOffset> _at = new(StringComparer.OrdinalIgnoreCase);
+        public void Add(string path, DateTimeOffset now) => _at[path] = now;
+        public void Remove(string path) => _at.Remove(path);
+        public void Prune(DateTimeOffset now) { foreach (var k in _at.Where(e => now - e.Value > TouchedKeepFor).Select(e => e.Key).ToList()) _at.Remove(k); }
+        public bool Contains(string path, DateTimeOffset now) => _at.TryGetValue(path, out var t) && now - t <= TouchedKeepFor;
+    }
     private readonly Dictionary<Guid, Queue<DateTimeOffset>> _recentRuns = new();
     private readonly CancellationTokenSource _cts = new();
     private Timer? _reload;
@@ -334,6 +349,7 @@ public sealed class AutomationEngine : IDisposable
         public bool IsOwnRunRecent(TimeSpan grace) => _engine.IsOwnRunRecent(_id, grace);
         public bool WasTouchedByOwnRun(string path) => _engine.WasTouchedByOwnRun(_id, path);
         public TimeSpan CooldownRemaining() => _engine.CooldownRemaining(_id);
+        public IReadOnlyList<string> TakeNotHandled() => _engine.TakeNotHandled(_id);
         public bool IsBusy() { lock (_engine._gate) return _engine._busy.Contains(_id); }
         public async Task<ContentValue?> FireAndWaitAsync(ContentValue output, string? description)
         {
@@ -389,11 +405,14 @@ public sealed class AutomationEngine : IDisposable
                 SetSkip(automationId, null);
                 RecordRun(automation, now);
                 RunResult result;
-                var touched = new HashSet<string>(output.OfType<PathItem>().Select(p => NormalizePath(p.Path)), StringComparer.OrdinalIgnoreCase);
+                TouchedSet touched;
                 lock (_gate)
                 {
+                    // What earlier runs made stays remembered (for a while): their late file events must not start this automation again.
+                    if (!_touched.TryGetValue(automationId, out touched!)) _touched[automationId] = touched = new TouchedSet();
+                    touched.Prune(now);
+                    foreach (var p in output.OfType<PathItem>()) touched.Add(NormalizePath(p.Path), now);
                     _running.Add(automationId);
-                    _touched[automationId] = touched;
                 }
                 try { result = await RunAsync(shortcut, output, automation, description, isTest: false, touched); }
                 finally
@@ -450,7 +469,16 @@ public sealed class AutomationEngine : IDisposable
     internal bool WasTouchedByOwnRun(Guid automationId, string path)
     {
         lock (_gate)
-            return _touched.TryGetValue(automationId, out var set) && set.Contains(NormalizePath(path));
+            return _touched.TryGetValue(automationId, out var set) && set.Contains(NormalizePath(path), _clock());
+    }
+
+    internal IReadOnlyList<string> TakeNotHandled(Guid automationId)
+    {
+        lock (_gate)
+        {
+            if (!_notHandled.Remove(automationId, out var list)) return Array.Empty<string>();
+            return list;
+        }
     }
 
     internal TimeSpan CooldownRemaining(Guid automationId)
@@ -526,14 +554,22 @@ public sealed class AutomationEngine : IDisposable
     /// <summary>Collects the files each step gives back, so the folder trigger can tell the run's own output from new files.</summary>
     private sealed class TouchedPathsObserver : IRunObserver
     {
-        private readonly HashSet<string> _set;
+        private readonly TouchedSet _set;
         private readonly object _gate;
-        public TouchedPathsObserver(HashSet<string> set, object gate) { _set = set; _gate = gate; }
+        private readonly Func<DateTimeOffset> _clock;
+        private readonly Action<string> _notHandled;
+        public TouchedPathsObserver(TouchedSet set, object gate, Func<DateTimeOffset> clock, Action<string> notHandled) { _set = set; _gate = gate; _clock = clock; _notHandled = notHandled; }
+        public void OnFilesNotHandled(IReadOnlyList<string> paths)
+        {
+            // Left alone, so not "made by the run": it may fire again.
+            lock (_gate) foreach (var p in paths) _set.Remove(NormalizePath(p));
+            foreach (var p in paths) _notHandled(p);
+        }
         public void Add(ContentValue value)
         {
             var paths = value.OfType<PathItem>().Select(p => NormalizePath(p.Path)).ToList();
             if (paths.Count == 0) return;
-            lock (_gate) foreach (var p in paths) _set.Add(p);
+            lock (_gate) { var now = _clock(); foreach (var p in paths) _set.Add(p, now); }
         }
         public void OnStepStarted(string uid) { }
         public void OnStepFinished(string uid, ContentValue output, TimeSpan duration, string? error) => Add(output);
@@ -597,10 +633,10 @@ public sealed class AutomationEngine : IDisposable
     }
 
     private async Task<RunResult> RunAsync(Shortcut shortcut, ContentValue input, Automation automation, string? description, bool isTest,
-        HashSet<string>? touched = null)
+        TouchedSet? touched = null)
     {
         RunResult result;
-        var observer = touched is null ? null : new TouchedPathsObserver(touched, _gate);
+        var observer = touched is null ? null : new TouchedPathsObserver(touched, _gate, _clock, p => { lock (_gate) { if (!_notHandled.TryGetValue(automation.Id, out var l)) _notHandled[automation.Id] = l = new(); l.Add(p); } });
         try
         {
             result = await _services.Runner.RunAsync(shortcut.Id, input, new RunOptions { Source = RunSource.Automation, CancellationToken = _cts.Token, Observer = observer });

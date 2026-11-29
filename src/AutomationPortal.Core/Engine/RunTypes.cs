@@ -11,6 +11,8 @@ public interface IRunObserver
     void OnProgress(string uid, string message) { }
     /// <summary>How far a step is through a list of known size (<paramref name="total"/> null when the size is not known). Observation only.</summary>
     void OnCount(string uid, int done, int? total) { }
+    /// <summary>Files a step was handed but did not handle (for example one still being written), so a watcher can offer them again later. Observation only.</summary>
+    void OnFilesNotHandled(IReadOnlyList<string> paths) { }
 }
 
 public sealed class RunOptions

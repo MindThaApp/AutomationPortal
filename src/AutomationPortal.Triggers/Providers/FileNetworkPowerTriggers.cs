@@ -117,6 +117,9 @@ internal sealed class FolderTriggerEvents
     private readonly TimeSpan _minGap;
     private readonly Func<DateTime> _now;
     private DateTime? _lastFired;
+    private readonly Dictionary<string, int> _retries = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>How many times a file the action left alone (still being written) is offered again.</summary>
+    internal const int MaxRetries = 5;
 
     public FolderTriggerEvents(FolderChangeBatcher batcher, ITriggerSink sink, HashSet<string> events, string folderName, TimeSpan wait,
         TimeSpan minGap = default, Func<DateTime>? now = null)
@@ -149,12 +152,45 @@ internal sealed class FolderTriggerEvents
     public void OnDeleted(string path) { lock (_gate) { Note(path); _batcher.OnDeleted(path); } }
     public void OnRenamed(string oldPath, string newPath) { lock (_gate) { Note(oldPath); Note(newPath); _batcher.OnRenamed(oldPath, newPath); } }
 
+    /// <summary>Files the last run was handed but left alone for now (still being written) go back in the queue, a few times at most.</summary>
+    private void Requeue()
+    {
+        if (Window?.TakeNotHandled() is not { Count: > 0 } paths) return;
+        foreach (var path in paths)
+        {
+            lock (_gate)
+            {
+                _retries.TryGetValue(path, out var n);
+                if (n >= MaxRetries) continue;
+                _retries[path] = n + 1;
+                _batcher.OnCreated(path);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Once the run is over, what it made itself (notes written inside the watched tree, a renamed file) is taken out of the queue,
+    /// so it can't start the automation again, however late its file events came.
+    /// </summary>
+    private void ForgetOwnOutput()
+    {
+        string[] seen;
+        lock (_gate) seen = _duringRun.ToArray();
+        foreach (var path in seen)
+        {
+            if (Window?.WasTouchedByOwnRun(path) != true) continue;
+            lock (_gate) { _duringRun.Remove(path); _batcher.Forget(path); }
+        }
+    }
+
     /// <summary>Called a few times per second: fires the next finished batch, if any.</summary>
     public void Tick()
     {
         // Hold everything while the automation is busy (checking its conditions, asking first, running), during the run's grace
         // period and until the cooldown has passed: the batcher keeps collecting, one entry per path, and drops none.
         if (Window?.IsBusy() == true || FromOwnRun) return;
+        Requeue();
+        ForgetOwnOutput();
         if (Window?.CooldownRemaining() > TimeSpan.Zero) return;
         // The trigger's own throttle: files that arrive meanwhile keep collecting in the batcher and go out together afterwards.
         if (_minGap > TimeSpan.Zero && _lastFired is { } last && _now() - last < _minGap) return;

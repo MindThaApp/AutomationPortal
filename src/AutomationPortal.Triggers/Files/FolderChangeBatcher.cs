@@ -100,6 +100,9 @@ internal sealed class FolderChangeBatcher
 
     public bool HasPending { get { lock (_gate) return _pending.Count > 0; } }
 
+    /// <summary>Takes a path out of the queue (a file the automation made itself must not start it again).</summary>
+    public void Forget(string path) { lock (_gate) _pending.Remove(path); }
+
     /// <summary>
     /// A batch holds at most this many paths (a watcher can ask for fewer: the ones left over stay waiting here and go out in the next batch). No path is ever dropped: when more than this many wait, the ready ones are delivered
     /// in batches of this size, one after another, even while others are still arriving.
