@@ -13,12 +13,12 @@ public class FileGuardTests
     public void ProtectedPathsRefuseRootsAndKnownFoldersWithAClearMessage()
     {
         var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        var ex = Assert.Throws<ActionException>(() => ProtectedPaths.Ensure(docs, "delete"));
+        var ex = Assert.Throws<ActionException>(() => ProtectedPaths.Ensure(docs, FileVerb.Delete));
         Assert.Equal($"Automation Portal won't delete {docs} itself (a protected folder). Check the path, and any variables in it, still point to what you meant.", ex.Message);
-        Assert.Throws<ActionException>(() => ProtectedPaths.Ensure(@"E:\", "delete"));
-        Assert.Throws<ActionException>(() => ProtectedPaths.Ensure("E:", "move"));
+        Assert.Throws<ActionException>(() => ProtectedPaths.Ensure(@"E:\", FileVerb.Delete));
+        Assert.Throws<ActionException>(() => ProtectedPaths.Ensure("E:", FileVerb.Move));
         // Contents are fine. (A temp folder: a path that isn't protected by its text is opened to follow links.)
-        ProtectedPaths.Ensure(Path.Combine(Path.GetTempPath(), "Old invoices " + Guid.NewGuid().ToString("N")[..6]), "delete");
+        ProtectedPaths.Ensure(Path.Combine(Path.GetTempPath(), "Old invoices " + Guid.NewGuid().ToString("N")[..6]), FileVerb.Delete);
     }
 
     [Fact]

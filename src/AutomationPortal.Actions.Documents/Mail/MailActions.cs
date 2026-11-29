@@ -7,7 +7,7 @@ namespace AutomationPortal.Actions.Documents;
 public static class MailTo
 {
     /// <summary>Splits "a@x.com; b@y.com, c@z.org" into addresses. Throws a friendly error for anything that isn't an address.</summary>
-    public static IReadOnlyList<string> ParseRecipients(string text, string what = "recipient")
+    public static IReadOnlyList<string> ParseRecipients(string text, string? what = null)
     {
         var list = new List<string>();
         foreach (var part in Regex.Split(text ?? "", @"[;,\s]+"))
@@ -15,7 +15,7 @@ public static class MailTo
             var a = part.Trim().Trim('<', '>');
             if (a.Length == 0) continue;
             if (!Regex.IsMatch(a, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
-                throw new ActionException(Strings.Format("MailTo_Error_DoesnTLookLike", a, what));
+                throw new ActionException(Strings.Format("MailTo_Error_DoesnTLookLike", a, what ?? Strings.Get("MailTo_Noun_Recipient")));
             list.Add(a);
         }
         return list;

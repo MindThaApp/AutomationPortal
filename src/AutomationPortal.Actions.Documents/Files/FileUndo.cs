@@ -104,7 +104,7 @@ public static class FileUndo
         {
             case FileChangeKind.Created:
             {
-                ProtectedPaths.Ensure(c.Path, "delete");
+                ProtectedPaths.Ensure(c.Path, FileVerb.Delete);
                 if (!Exists(c.Path)) return Strings.Get("FileUndo_Message_ItIsnTThere");
                 var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle);
                 if (problem is null) expected.Remove(c.Path);
@@ -114,8 +114,8 @@ public static class FileUndo
             case FileChangeKind.Renamed:
             {
                 var from = c.From!;
-                ProtectedPaths.Ensure(c.Path, "move");
-                ProtectedPaths.Ensure(from, "move");
+                ProtectedPaths.Ensure(c.Path, FileVerb.Move);
+                ProtectedPaths.Ensure(from, FileVerb.Move);
                 if (!Exists(c.Path)) return Strings.Format("FileUndo_Message_ItIsnTAt", c.Path);
                 var problem = Unchanged(c.Path, expected, finished);
                 if (problem is not null) return problem;
@@ -141,7 +141,7 @@ public static class FileUndo
     private static string? PutBackEarlier(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, bool> recycle)
     {
         var finished = run.Final is not null;
-        ProtectedPaths.Ensure(c.Path, "replace");
+        ProtectedPaths.Ensure(c.Path, FileVerb.Replace);
         var current = Exists(c.Path);
         if (c.Backup is null)
         {
@@ -272,7 +272,7 @@ public static class FileUndo
 
     private static string? Recycle(string path, Func<string, bool> recycle)
     {
-        ProtectedPaths.Ensure(path, "delete");
+        ProtectedPaths.Ensure(path, FileVerb.Delete);
         return recycle(path) ? null : Strings.Get("FileUndo_Message_ItCouldnTGo");
     }
 

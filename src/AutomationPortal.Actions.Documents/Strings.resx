@@ -955,4 +955,11 @@
   <data name="PdfEngine_Error_ThereAreNoPDFs" xml:space="preserve"><value>There are no PDFs to combine. Choose some PDF files first.</value><comment>Error message shown to the user. (PdfEngine)</comment></data>
   <data name="PdfEngine_Error_CouldnTOpenIt" xml:space="preserve"><value>Couldn't open '{0}'. It may be damaged or protected by a password.</value><comment>Error message shown to the user. (PdfEngine) {0} = Path.GetFileName(pdfPath)</comment></data>
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve"><value>control character</value><comment>Inserted into the 'new name contains a character Windows doesn't allow' message when the bad character is invisible. (BulkRenamer)</comment></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>move</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>copy</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>rename</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>delete</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>replace</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>recipient</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
 </root>
