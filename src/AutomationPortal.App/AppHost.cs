@@ -126,6 +126,7 @@ public sealed partial class AppHost : IDisposable
         Triggers = new TriggerRegistry();
         Conditions = new ConditionRegistry();
         AutomationPortal.Ai.Windows.WindowsAiProvider.Register();
+        AutomationPortal.Ai.Windows.WindowsImaging.Register();
         TriggerHost.RegisterProviders(Triggers, Conditions);
         foreach (var d in Actions.Diagnostics.Concat(Triggers.Diagnostics).Concat(Conditions.Diagnostics)) AppLog.Write("Registry: " + d);
         UiSettings.MigrateHotkeys(Settings);
