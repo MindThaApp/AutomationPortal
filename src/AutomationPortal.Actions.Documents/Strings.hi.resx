@@ -1559,9 +1559,549 @@
     <value>ब्योरा '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
   </data>
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
-    <value>Automation Portal खुद {1} को {0} नहीं करेगा (यह एक सुरक्षित फ़ोल्डर है)। जाँचें कि पथ, और उसमें मौजूद वेरिएबल, अब भी वही बताते हैं जो आपका मतलब था।</value>
+    <value>Automation Portal खुद {1} पर यह क्रिया नहीं करेगा: {0} (यह एक सुरक्षित फ़ोल्डर है)। जाँचें कि पथ, और उसमें मौजूद वेरिएबल, अब भी वही बताते हैं जो आपका मतलब था।</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>नहीं मिला।</value>
+  </data>
+  <data name="RecycleBin_Message_ItCanTGo" xml:space="preserve">
+    <value>यह रीसायकल बिन में नहीं जा सकती, इसलिए हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTConfirmedAs" xml:space="preserve">
+    <value>'{0}' के हटने की पुष्टि नहीं हुई: Windows उसे रीसायकल बिन में भेज रहा था तभी रन रद्द हो गया। हो सकता है वह अब भी रीसायकल बिन में जा रही हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTConfirmedAs2" xml:space="preserve">
+    <value>'{0}' के हटने की पुष्टि नहीं हुई: Windows उसे समय पर रीसायकल बिन में नहीं भेज सका। हो सकता है वह अब भी रीसायकल बिन में जा रही हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
+  </data>
+  <data name="RecycleBin_Error_IsGoneButWindows" xml:space="preserve">
+    <value>'{0}' जा चुकी है, लेकिन Windows ने पुष्टि नहीं की कि वह रीसायकल बिन में गई। उसे वहाँ ढूँढें; अगर वहाँ नहीं है, तो हो सकता है वह हमेशा के लिए हट गई हो।</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या रीसायकल बिन में न जा सकी हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या इस ड्राइव पर रीसायकल बिन में न जा सकती हो और आपने उसे रखना चुना हो।</value>
+  </data>
+  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
+    <value>ऐसा कभी नहीं करते</value>
+  </data>
+  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई: {1}। अपने आप चलने वाले शॉर्टकट {2}। चुनने के लिए शॉर्टकट खुद चलाएँ।</value>
+  </data>
+  <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
+    <value>इसके ड्राइव पर रीसायकल बिन नहीं है, इसलिए यह हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Message_TheRecycleBinOn" xml:space="preserve">
+    <value>इसके ड्राइव का रीसायकल बिन फ़ाइलें तुरंत हटाने पर सेट है, इसलिए यह हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Message_ItIsTooBig" xml:space="preserve">
+    <value>यह रीसायकल बिन के लिए बहुत बड़ी है, इसलिए यह हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
+    <value>Automation Portal जाँच नहीं सका कि यह रीसायकल बिन में समाएगी या नहीं, इसलिए यह हमेशा के लिए हट सकती है</value>
+  </data>
+  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
+    <value>ऐसा जोखिम कभी नहीं लेते</value>
+  </data>
+  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
+    <value>इस ड्राइव पर रीसायकल बिन नहीं है</value>
+  </data>
+  <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
+    <value>'{0}' नहीं मिली। जाँचें कि फ़ाइल अभी भी मौजूद है।</value>
+  </data>
+  <data name="Transfer_Error_CanTPutThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' को उसी के अंदर नहीं रखा जा सकता। कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Message_AlreadyThere" xml:space="preserve">
+    <value>{0}: पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Note_AlreadyThere" xml:space="preserve">
+    <value>पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Message_SkippedItIsAlready" xml:space="preserve">
+    <value>{0}: छोड़ दिया गया, वह पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Note_ItIsAlreadyThere" xml:space="preserve">
+    <value>वह पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Message_SkippedAlreadyExists" xml:space="preserve">
+    <value>{0}: छोड़ दिया गया, {1} पहले से मौजूद है</value>
+  </data>
+  <data name="Transfer_Note_AFileWithThat" xml:space="preserve">
+    <value>उसी नाम की फ़ाइल पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
+    <value>{0} {1} → {2} (अभी वहाँ जो है वह रीसायकल बिन में जाता है)</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
+    <value>{0} {1} → {2} (अभी वहाँ जो है वह स्थायी रूप से हटा दिया जाता है: {3})</value>
+  </data>
+  <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
+    <value>नई वाली से बदली गई</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceThe" xml:space="preserve">
+    <value>फ़ाइल '{0}' को फ़ोल्डर '{1}' से नहीं बदला जा सकता। "दोनों रखें" या कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceThe2" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' को फ़ाइल '{1}' से नहीं बदला जा सकता। "दोनों रखें" या कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceBecause" xml:space="preserve">
+    <value>'{0}' को बदला नहीं जा सकता क्योंकि '{1}' उसके अंदर है। कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTItMay" xml:space="preserve">
+    <value>'{1}' पर कार्रवाई ({0}) नहीं हो सकी। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो। ({2})</value>
+  </data>
+  <data name="Transfer_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को वहाँ '{1}' पर यह कार्रवाई ({0}) करने की अनुमति नहीं है।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTReplaceIt" xml:space="preserve">
+    <value>'{0}' को बदला नहीं जा सका। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो।</value>
+  </data>
+  <data name="Transfer_Error_AlreadyExists" xml:space="preserve">
+    <value>'{0}' पहले से मौजूद है।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTMoveThe" xml:space="preserve">
+    <value>'{0}' को ले जाया नहीं जा सका: कॉपी मूल से मेल नहीं खाई। मूल फ़ाइल जहाँ थी वहीं छोड़ दी गई।</value>
+  </data>
+  <data name="Transfer_Message_CopiedToButThe" xml:space="preserve">
+    <value>'{0}' को '{1}' में कॉपी किया गया, लेकिन मूल को '{2}' से हटाया नहीं जा सका ({3})।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTMoveThe2" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' को ले जाया नहीं जा सका: उसकी {2} फ़ाइलों में से {1} पूरी तरह कॉपी नहीं हुईं। मूल फ़ोल्डर जहाँ था वहीं छोड़ दिया गया।</value>
+  </data>
+  <data name="Transfer_Message_MovedToButSome" xml:space="preserve">
+    <value>'{0}' को '{1}' में ले जाया गया, लेकिन कुछ फ़ाइलें '{2}' में ही रह गईं (वे ले जाने के दौरान जोड़ी या बदली गई थीं)।</value>
+  </data>
+  <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
+    <value>'{0}' को '{1}' में ले जाया गया, लेकिन कुछ फ़ाइलें '{2}' में ही रह गईं ({3})।</value>
+  </data>
+  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
+    <value>नई वाली से बदली गई; {0}</value>
+  </data>
+  <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
+    <value>'{1}' में लिंक किया हुआ फ़ोल्डर {0} छोड़ दिया गया। यह किसी दूसरी जगह का जंक्शन या लिंक है, इसलिए उसकी सामग्री कॉपी नहीं की गई।</value>
+  </data>
+  <data name="Transfer_Message_SkippedLinkedFoldersIn" xml:space="preserve">
+    <value>'{1}' में {0} लिंक किए हुए फ़ोल्डर छोड़ दिए गए: {2}{3}। ये दूसरी जगहों के जंक्शन या लिंक हैं, इसलिए इनकी सामग्री कॉपी नहीं की गई।</value>
+  </data>
+  <data name="ZipTools_Error_CouldnTAddTo" xml:space="preserve">
+    <value>'{0}' को ज़िप में जोड़ा नहीं जा सका। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो।</value>
+  </data>
+  <data name="ZipTools_Error_Has1N0Items" xml:space="preserve">
+    <value>'{0}' में {1:N0} आइटम हैं, जो Automation Portal के एक बार में खोलने की सीमा ({2:N0}) से ज़्यादा हैं, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="ZipTools_Error_ContainsAFileName" xml:space="preserve">
+    <value>'{0}' में कोलन (:) वाला फ़ाइल नाम है, जिसे Windows इस्तेमाल नहीं कर सकता, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="ZipTools_Error_ContainsFilesThatTry" xml:space="preserve">
+    <value>'{0}' में ऐसी फ़ाइलें हैं जो गंतव्य फ़ोल्डर से बाहर निकलने की कोशिश करती हैं, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="ZipTools_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' मान्य ज़िप फ़ाइल नहीं है, या ख़राब है।</value>
+  </data>
+  <data name="ZipTools_Error_WouldUnpackToMore" xml:space="preserve">
+    <value>'{0}' खुलकर {1:0.#} GB से ज़्यादा हो जाती, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="CompressMediaAction_Title" xml:space="preserve">
+    <value>मीडिया कंप्रेस करें</value>
+  </data>
+  <data name="CompressMediaAction_Summary" xml:space="preserve">
+    <value>{images} को छोटा करें</value>
+  </data>
+  <data name="CompressMediaAction_Description" xml:space="preserve">
+    <value>आपकी चुनी हुई गुणवत्ता के साथ तस्वीरों (JPEG और PNG) की छोटी कॉपियाँ सहेजता है, और चौड़ाई सीमित कर सकता है। हर कॉपी का नाम photo (compressed).jpg जैसा होता है और वह मूल के बगल में, या आपके चुने फ़ोल्डर में सहेजी जाती है। मूल फ़ाइलें कभी नहीं बदलतीं या बदली जातीं। यह चरण पहले और बाद का आकार बताता है।</value>
+  </data>
+  <data name="CompressMediaAction_OutputName" xml:space="preserve">
+    <value>कंप्रेस की गई तस्वीरें</value>
+  </data>
+  <data name="CompressMediaAction_Param_quality_Label" xml:space="preserve">
+    <value>गुणवत्ता</value>
+  </data>
+  <data name="CompressMediaAction_Param_quality_Hint" xml:space="preserve">
+    <value>कम गुणवत्ता से फ़ाइलें छोटी होती हैं पर ब्योरा घटता है। यह JPEG तस्वीरों के लिए है; PNG तस्वीरें हमेशा हू-ब-हू रहती हैं, इसलिए वे ज़्यादातर तभी छोटी होती हैं जब आप चौड़ाई सीमित करें।</value>
+  </data>
+  <data name="CompressMediaAction_Param_maxWidth_Label" xml:space="preserve">
+    <value>अधिकतम चौड़ाई</value>
+  </data>
+  <data name="CompressMediaAction_Param_maxWidth_Hint" xml:space="preserve">
+    <value>तस्वीर का आकार रखने के लिए खाली छोड़ें। इससे कम चौड़ी तस्वीरें बड़ी नहीं की जातीं।</value>
+  </data>
+  <data name="CompressMediaAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>काम करने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="CompressMediaAction_Error_CouldnTFindThe" xml:space="preserve">
+    <value>तस्वीर '{0}' नहीं मिली।</value>
+  </data>
+  <data name="ImageParams_Param_images_Label" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="ImageParams_Param_quality_Label" xml:space="preserve">
+    <value>JPEG गुणवत्ता</value>
+  </data>
+  <data name="ImageParams_Param_quality_Hint" xml:space="preserve">
+    <value>ज़्यादा गुणवत्ता में ब्योरा ज़्यादा रहता है पर फ़ाइलें बड़ी होती हैं। सिर्फ़ JPEG तस्वीरों के लिए।</value>
+  </data>
+  <data name="ImageParams_Param_suffix_Label" xml:space="preserve">
+    <value>फ़ाइल के नाम में जोड़ें</value>
+  </data>
+  <data name="ImageParams_Param_suffix_Hint" xml:space="preserve">
+    <value>हर नई फ़ाइल के नाम में जुड़ता है, जैसे photo-resized.jpg। मूल फ़ाइल कभी नहीं बदलती।</value>
+  </data>
+  <data name="ResizeImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरों का आकार बदलें</value>
+  </data>
+  <data name="ResizeImagesAction_Summary" xml:space="preserve">
+    <value>{images} का आकार बदलें: {by} {width}{height}{longest}{percent}</value>
+  </data>
+  <data name="ResizeImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को बड़ा या छोटा करता है और उनका अनुपात बनाए रखता है। डिफ़ॉल्ट रूप से नई कॉपियाँ मूल के बगल में सहेजी जाती हैं; मूल फ़ाइलें कभी नहीं बदलतीं।</value>
+  </data>
+  <data name="ResizeImagesAction_OutputName" xml:space="preserve">
+    <value>आकार बदली गई तस्वीरें</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Label" xml:space="preserve">
+    <value>आकार बदलें</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_width" xml:space="preserve">
+    <value>चौड़ाई:</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_height" xml:space="preserve">
+    <value>ऊँचाई:</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_longest" xml:space="preserve">
+    <value>सबसे लंबा किनारा:</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_percent" xml:space="preserve">
+    <value>आकार (%):</value>
+  </data>
+  <data name="ResizeImagesAction_Param_width_Label" xml:space="preserve">
+    <value>चौड़ाई</value>
+  </data>
+  <data name="ResizeImagesAction_Param_height_Label" xml:space="preserve">
+    <value>ऊँचाई</value>
+  </data>
+  <data name="ResizeImagesAction_Param_longest_Label" xml:space="preserve">
+    <value>सबसे लंबा किनारा</value>
+  </data>
+  <data name="ResizeImagesAction_Param_percent_Label" xml:space="preserve">
+    <value>प्रतिशत</value>
+  </data>
+  <data name="ResizeImagesAction_Param_neverEnlarge_Label" xml:space="preserve">
+    <value>तस्वीरों को कभी बड़ा न करें</value>
+  </data>
+  <data name="ConvertImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें बदलें</value>
+  </data>
+  <data name="ConvertImagesAction_Summary" xml:space="preserve">
+    <value>{images} को {format} में बदलें</value>
+  </data>
+  <data name="ConvertImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को दूसरे फ़ाइल प्रकार में सहेजता है: JPEG, PNG, BMP, GIF या TIFF। JPEG, BMP और GIF के लिए पारदर्शी हिस्से सफ़ेद हो जाते हैं।</value>
+  </data>
+  <data name="ConvertImagesAction_OutputName" xml:space="preserve">
+    <value>बदली गई तस्वीरें</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Label" xml:space="preserve">
+    <value>इसमें बदलें</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_png" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_bmp" xml:space="preserve">
+    <value>BMP</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_gif" xml:space="preserve">
+    <value>GIF</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_tiff" xml:space="preserve">
+    <value>TIFF</value>
+  </data>
+  <data name="CropImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें क्रॉप करें</value>
+  </data>
+  <data name="CropImagesAction_Summary" xml:space="preserve">
+    <value>{images} को {shape} में क्रॉप करें</value>
+  </data>
+  <data name="CropImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को वर्ग (1:1), वाइडस्क्रीन (16:9) या 4:3 जैसे आकार में, या किसी सटीक क्षेत्र में काट देता है। सबसे बड़ा संभव हिस्सा रखा जाता है।</value>
+  </data>
+  <data name="CropImagesAction_OutputName" xml:space="preserve">
+    <value>क्रॉप की गई तस्वीरें</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Label" xml:space="preserve">
+    <value>आकार</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_11" xml:space="preserve">
+    <value>वर्ग (1:1)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_169" xml:space="preserve">
+    <value>वाइडस्क्रीन (16:9)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_916" xml:space="preserve">
+    <value>लंबी फ़ोन स्क्रीन (9:16)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_34" xml:space="preserve">
+    <value>लंबा 3:4</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_box" xml:space="preserve">
+    <value>एक सटीक क्षेत्र</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Label" xml:space="preserve">
+    <value>इस जगह का हिस्सा रखें</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_center" xml:space="preserve">
+    <value>बीच का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_top" xml:space="preserve">
+    <value>ऊपर का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottom" xml:space="preserve">
+    <value>नीचे का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_left" xml:space="preserve">
+    <value>बाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_right" xml:space="preserve">
+    <value>दाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_topLeft" xml:space="preserve">
+    <value>ऊपर बाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_topRight" xml:space="preserve">
+    <value>ऊपर दाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottomLeft" xml:space="preserve">
+    <value>नीचे बाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottomRight" xml:space="preserve">
+    <value>नीचे दाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_x_Label" xml:space="preserve">
+    <value>बायाँ</value>
+  </data>
+  <data name="CropImagesAction_Param_y_Label" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="CropImagesAction_Param_width_Label" xml:space="preserve">
+    <value>चौड़ाई</value>
+  </data>
+  <data name="CropImagesAction_Param_height_Label" xml:space="preserve">
+    <value>ऊँचाई</value>
+  </data>
+  <data name="RotateImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें घुमाएँ / पलटें</value>
+  </data>
+  <data name="RotateImagesAction_Summary" xml:space="preserve">
+    <value>{action} {images}</value>
+  </data>
+  <data name="RotateImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को घुमाता है या शीशे की तरह पलटता है। कैमरे का अपना रोटेशन नोट माना जाता है, इसलिए फ़ोटो हमेशा सही दिशा में शुरू होती हैं।</value>
+  </data>
+  <data name="RotateImagesAction_OutputName" xml:space="preserve">
+    <value>घुमाई गई तस्वीरें</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Label" xml:space="preserve">
+    <value>कार्रवाई</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_right" xml:space="preserve">
+    <value>दाएँ घुमाएँ</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_left" xml:space="preserve">
+    <value>बाएँ घुमाएँ</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_180" xml:space="preserve">
+    <value>180° घुमाएँ</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_flipH" xml:space="preserve">
+    <value>बाएँ से दाएँ पलटें</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_flipV" xml:space="preserve">
+    <value>ऊपर से नीचे पलटें</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_upright" xml:space="preserve">
+    <value>कैमरे की जानकारी से सीधा करें</value>
+  </data>
+  <data name="CombineImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें जोड़ें</value>
+  </data>
+  <data name="CombineImagesAction_Summary" xml:space="preserve">
+    <value>{images} को जोड़ें {layout}</value>
+  </data>
+  <data name="CombineImagesAction_Description" xml:space="preserve">
+    <value>कई तस्वीरों को एक में जोड़ता है: अगल-बगल, ऊपर-नीचे, या ग्रिड में।</value>
+  </data>
+  <data name="CombineImagesAction_OutputName" xml:space="preserve">
+    <value>जोड़ी गई तस्वीर</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Label" xml:space="preserve">
+    <value>लेआउट</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_horizontal" xml:space="preserve">
+    <value>अगल-बगल</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_vertical" xml:space="preserve">
+    <value>ऊपर-नीचे</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_grid" xml:space="preserve">
+    <value>ग्रिड में</value>
+  </data>
+  <data name="CombineImagesAction_Param_columns_Label" xml:space="preserve">
+    <value>हर पंक्ति में तस्वीरें</value>
+  </data>
+  <data name="CombineImagesAction_Param_spacing_Label" xml:space="preserve">
+    <value>बीच की जगह</value>
+  </data>
+  <data name="CombineImagesAction_Param_background_Label" xml:space="preserve">
+    <value>पृष्ठभूमि का रंग</value>
+  </data>
+  <data name="CombineImagesAction_Param_matchSize_Label" xml:space="preserve">
+    <value>सबको एक जैसे आकार का बनाएँ</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Label" xml:space="preserve">
+    <value>इस रूप में सहेजें</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Choice_png" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Choice_jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="CombineImagesAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="CombineImagesAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>जोड़ने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="GetImageDetailsAction_Title" xml:space="preserve">
+    <value>तस्वीरों का ब्योरा पाएँ</value>
+  </data>
+  <data name="GetImageDetailsAction_Summary" xml:space="preserve">
+    <value>{images} का {detail} पाएँ</value>
+  </data>
+  <data name="GetImageDetailsAction_Description" xml:space="preserve">
+    <value>तस्वीर के बारे में तथ्य पढ़ता है: उसका आकार, फ़ोटो कब खींची गई, कैमरा, और कहाँ खींची गई (अगर फ़ोटो में जगह दर्ज है)।</value>
+  </data>
+  <data name="GetImageDetailsAction_OutputName" xml:space="preserve">
+    <value>तस्वीर का ब्योरा</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>ब्योरा</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_dimensions" xml:space="preserve">
+    <value>आकार (चौड़ाई × ऊँचाई)</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_width" xml:space="preserve">
+    <value>चौड़ाई</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_height" xml:space="preserve">
+    <value>ऊँचाई</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_dateTaken" xml:space="preserve">
+    <value>फ़ोटो खींचने की तारीख़</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_camera" xml:space="preserve">
+    <value>कैमरा</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_location" xml:space="preserve">
+    <value>जगह</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>सब कुछ</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>देखने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_CouldnTFindThe" xml:space="preserve">
+    <value>तस्वीर '{0}' नहीं मिली। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_CouldnTReadAs" xml:space="preserve">
+    <value>'{0}' को तस्वीर के रूप में पढ़ा नहीं जा सका।</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Title" xml:space="preserve">
+    <value>फ़ोटो की जानकारी हटाएँ</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Summary" xml:space="preserve">
+    <value>{images} से जगह और कैमरे की जानकारी हटाएँ</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Description" xml:space="preserve">
+    <value>हर तस्वीर की उसकी छिपी फ़ोटो जानकारी, यानी कहाँ खींची गई, कैमरा और तारीख़, के बिना एक कॉपी सहेजता है, ताकि उसे साझा करना ज़्यादा सुरक्षित हो। तस्वीर ख़ुद वैसी ही दिखती है।</value>
+  </data>
+  <data name="RemovePhotoInfoAction_OutputName" xml:space="preserve">
+    <value>साफ़ की गई तस्वीरें</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Param_quality_Label" xml:space="preserve">
+    <value>JPEG गुणवत्ता</value>
+  </data>
+  <data name="AddTextToImageAction_Title" xml:space="preserve">
+    <value>तस्वीर में टेक्स्ट जोड़ें</value>
+  </data>
+  <data name="AddTextToImageAction_Summary" xml:space="preserve">
+    <value>{images} में {text} जोड़ें, स्थान: {position}</value>
+  </data>
+  <data name="AddTextToImageAction_Description" xml:space="preserve">
+    <value>तस्वीरों के ऊपर कैप्शन या वॉटरमार्क लिखता है। लंबा टेक्स्ट फ़िट होने के लिए अगली पंक्ति में चला जाता है।</value>
+  </data>
+  <data name="AddTextToImageAction_OutputName" xml:space="preserve">
+    <value>कैप्शन वाली तस्वीरें</value>
+  </data>
+  <data name="AddTextToImageAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="AddTextToImageAction_Param_text_Placeholder" xml:space="preserve">
+    <value>जैसे: गर्मी 2026</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Label" xml:space="preserve">
+    <value>स्थान</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_topLeft" xml:space="preserve">
+    <value>ऊपर बाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_top" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_topRight" xml:space="preserve">
+    <value>ऊपर दाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_left" xml:space="preserve">
+    <value>बाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_center" xml:space="preserve">
+    <value>बीच में</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_right" xml:space="preserve">
+    <value>दाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottomLeft" xml:space="preserve">
+    <value>नीचे बाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottom" xml:space="preserve">
+    <value>नीचे</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottomRight" xml:space="preserve">
+    <value>नीचे दाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Label" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Unit" xml:space="preserve">
+    <value>तस्वीर का %</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Hint" xml:space="preserve">
+    <value>तस्वीर की छोटी भुजा के सापेक्ष, ताकि वह बड़ी और छोटी फ़ोटो में एक जैसा दिखे।</value>
+  </data>
+  <data name="AddTextToImageAction_Param_color_Label" xml:space="preserve">
+    <value>टेक्स्ट का रंग</value>
+  </data>
+  <data name="AddTextToImageAction_Param_shadow_Label" xml:space="preserve">
+    <value>छाया जोड़ें ताकि पढ़ना आसान हो</value>
+  </data>
+  <data name="AddTextToImageAction_Param_bold_Label" xml:space="preserve">
+    <value>बोल्ड</value>
+  </data>
+  <data name="AddTextToImageAction_Param_font_Label" xml:space="preserve">
+    <value>फ़ॉन्ट</value>
   </data>
 </root>
