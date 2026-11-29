@@ -296,8 +296,8 @@ public static class Transfer
         }
     }
 
-    private static bool SameDrive(string a, string b) =>
-        string.Equals(Path.GetPathRoot(Path.GetFullPath(a)), Path.GetPathRoot(Path.GetFullPath(b)), StringComparison.OrdinalIgnoreCase);
+    /// <summary>The real volume decides, not the drive letter: a junction or a mounted folder can lead to another volume. Unknown counts as different.</summary>
+    private static bool SameDrive(string a, string b) => PathSafety.SameVolume(a, b);
 
     /// <summary>
     /// Moves a file to <paramref name="target"/>, which must not exist. On the same drive it is a rename; across drives it is

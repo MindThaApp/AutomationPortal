@@ -137,6 +137,70 @@ public static class PathSafety
                                    or DllNotFoundException or EntryPointNotFoundException) { return null; }
     }
 
+    /// <summary>
+    /// The real volume a path is on (or would be on, when it doesn't exist yet), after junctions and symbolic links, as the volume's
+    /// own name; null when it can't be told. Two paths on one drive letter can be on different volumes (a junction or a mounted folder).
+    /// </summary>
+    public static string? VolumeOf(string path)
+    {
+        if (!OperatingSystem.IsWindows()) return null;
+        try
+        {
+            var p = Path.GetFullPath(path);
+            while (!File.Exists(p) && !Directory.Exists(p))
+            {
+                var up = Path.GetDirectoryName(p);
+                if (string.IsNullOrEmpty(up)) return null;
+                p = up;
+            }
+            if (FinalPath(p) is not { } real) return null;
+            var mount = new System.Text.StringBuilder(1024);
+            if (!GetVolumePathNameW(real, mount, (uint)mount.Capacity)) return null;
+            var name = new System.Text.StringBuilder(1024);
+            return GetVolumeNameForVolumeMountPointW(mount.ToString(), name, (uint)name.Capacity) ? name.ToString() : null;
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException
+                                   or DllNotFoundException or EntryPointNotFoundException) { return null; }
+    }
+
+    /// <summary>True only when both paths are known to be on the same volume. When that can't be told it is false, so callers copy, verify, then delete.</summary>
+    public static bool SameVolume(string a, string b) =>
+        VolumeOf(a) is { } x && VolumeOf(b) is { } y && string.Equals(x, y, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>True when the file or folder is a symbolic link or a junction (other reparse points, such as cloud placeholders, don't count).</summary>
+    public static bool IsLink(string path)
+    {
+        try
+        {
+            FileSystemInfo info = Directory.Exists(path) ? new DirectoryInfo(path) : new FileInfo(path);
+            return info.Exists && info.LinkTarget is not null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return true; }
+    }
+
+    /// <summary>True when any existing folder below <paramref name="root"/> down to <paramref name="target"/> (the target included) is a link.</summary>
+    public static bool HasLinkBelow(string root, string target)
+    {
+        var r = Path.GetFullPath(root).TrimEnd('\\', '/');
+        var p = Path.GetFullPath(target).TrimEnd('\\', '/');
+        while (p.Length > r.Length && p.StartsWith(r, StringComparison.OrdinalIgnoreCase))
+        {
+            if (Directory.Exists(p) && IsLink(p)) return true;
+            var up = Path.GetDirectoryName(p);
+            if (string.IsNullOrEmpty(up)) break;
+            p = up;
+        }
+        return false;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetVolumePathNameW(string path, System.Text.StringBuilder volumePath, uint length);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetVolumeNameForVolumeMountPointW(string mountPoint, System.Text.StringBuilder volumeName, uint length);
+
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern Microsoft.Win32.SafeHandles.SafeFileHandle CreateFileW(string name, uint access, uint share, IntPtr security,
         uint creation, uint flags, IntPtr template);

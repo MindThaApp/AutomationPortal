@@ -294,4 +294,30 @@ public class PathSafetyTests : IDisposable
         var ctx = ActionTestHarness.CreateContext(host, new FolderAction(), null, ("folder", ParamValue.Text(VarRef.Named("Nothing"))));
         Assert.Null(await ctx.GetPathAsync("folder"));
     }
+
+    [Fact]
+    public void A_path_and_a_not_yet_existing_path_below_it_are_on_the_same_real_volume()
+    {
+        Assert.NotNull(PathSafety.VolumeOf(_root));
+        Assert.True(PathSafety.SameVolume(_root, Path.Combine(_root, "not", "there", "yet.txt")));
+    }
+
+    [Fact]
+    public void A_junction_is_a_link_and_a_plain_folder_is_not_and_a_link_below_a_root_is_found()
+    {
+        var real = Path.Combine(_root, "real");
+        var inner = Path.Combine(real, "inner");
+        Directory.CreateDirectory(inner);
+        var link = Path.Combine(_root, "linked");
+        var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{real}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true });
+        p!.StandardOutput.ReadToEnd();
+        p.WaitForExit();
+        if (p.ExitCode != 0) return;
+        Assert.False(PathSafety.IsLink(real));
+        Assert.True(PathSafety.IsLink(link));
+        Assert.False(PathSafety.HasLinkBelow(_root, inner));
+        Assert.True(PathSafety.HasLinkBelow(_root, Path.Combine(link, "inner")));
+        Assert.True(PathSafety.HasLinkBelow(_root, Path.Combine(link, "new", "deeper")));
+        Directory.Delete(link);
+    }
 }
