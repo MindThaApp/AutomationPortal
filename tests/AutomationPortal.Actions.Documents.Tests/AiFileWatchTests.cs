@@ -156,6 +156,47 @@ public class AiFileWatchActionTests : IDisposable
         T.Run(_host, new AskAiAboutFileAction(), ContentValue.Files(new[] { file }),
             new[] { ("instruction", (ParamValue)ParamValue.Text("name it and summarise")), ("notesFolder", ParamValue.File(notes)) }.Concat(extra).ToArray());
 
+    /// <summary>Plays the folder watch: answers whether a file left alone will be offered again, and keeps the progress lines.</summary>
+    private sealed class WatchObserver : IRunObserver
+    {
+        public bool OffersAgain { get; init; }
+        public List<string> NotHandled { get; } = new();
+        public List<string> Progress { get; } = new();
+        public bool OnFileNotHandled(string path) { NotHandled.Add(path); return OffersAgain; }
+        public void OnProgress(string uid, string message) => Progress.Add(message);
+        public void OnStepStarted(string uid) { }
+        public void OnStepFinished(string uid, ContentValue output, TimeSpan duration, string? error) { }
+        public void OnVariableSet(string name, ContentValue value) { }
+        public void OnLog(string message) { }
+    }
+
+    private async Task<WatchObserver> RunOnLockedFile(IRunObserver? observer, WatchObserver progress)
+    {
+        var file = _dir.File("in\\locked.txt", "still arriving");
+        using var hold = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+        var input = ContentValue.Files(new[] { file });
+        var action = new AskAiAboutFileAction();
+        var step = ActionInstance.Create(action.Descriptor.Id, ("instruction", ParamValue.Text("summarise")), ("notesFolder", ParamValue.File(Path.Combine(_dir.Path, "notes"))));
+        var scope = new RunScope(_host.Services, "Test Shortcut", input, new RunOptions { Observer = observer ?? progress });
+        await action.RunAsync(new ActionContext(scope, step, action.Descriptor, input));
+        return progress;
+    }
+
+    [Fact]
+    public async Task A_file_still_being_written_is_promised_another_try_only_when_the_folder_watch_will_offer_it_again()
+    {
+        var watched = await RunOnLockedFile(null, new WatchObserver { OffersAgain = true });
+        Assert.Single(watched.NotHandled);
+        Assert.Contains(watched.Progress, m => m.Contains("offers it again"));
+
+        // The watch has offered it often enough, or the run wasn't started by a watch at all: "skipped", and no promise.
+        var lastTry = await RunOnLockedFile(null, new WatchObserver { OffersAgain = false });
+        var line = Assert.Single(lastTry.Progress, m => m.Contains("still being written"));
+        Assert.DoesNotContain("again", line);
+        Assert.DoesNotContain("for now", line);
+        Assert.Null(_fake.LastRequest);
+    }
+
     [Fact]
     public async Task It_writes_a_new_notes_file_and_leaves_the_original_where_it_is_when_the_move_is_declined()
     {

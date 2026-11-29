@@ -261,8 +261,10 @@ public sealed class AskAiAboutFileAction : ShortcutAction
         }
         if (!await WaitUntilReadableAsync(path, ctx.CancellationToken))
         {
-            ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_StillBeingWritten", Path.GetFileName(path)));
-            ctx.ReportNotHandled(path); // a folder watcher offers it again later
+            // Only a folder watch that will really offer it again lets the message promise that; otherwise it is simply skipped.
+            var offeredAgain = ctx.ReportNotHandled(path);
+            ctx.ReportProgress(Strings.Format(offeredAgain ? "AskAiAboutFileAction_Progress_StillBeingWrittenRetry" : "AskAiAboutFileAction_Progress_StillBeingWritten",
+                Path.GetFileName(path)));
             return;
         }
         var name = Path.GetFileName(path);
