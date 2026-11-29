@@ -22,6 +22,8 @@ public static class AiFileWatch
     public const int MaxFolderLength = 40;
     public const int MaxFolderDepth = 2;
 
+    private static readonly Regex BlockedExtensions = new(@"(\.(exe|lnk|bat|cmd|ps1|vbs|js|msi|scr|url))+(?=\.|$)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
     private static readonly HashSet<string> ReservedNames = new(StringComparer.OrdinalIgnoreCase)
     {
         "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
@@ -77,7 +79,11 @@ public static class AiFileWatch
         var name = suggested.Trim().Replace('\\', '/');
         name = name[(name.LastIndexOf('/') + 1)..];
         if (ext.Length > 0 && name.EndsWith(ext, StringComparison.OrdinalIgnoreCase)) name = name[..^ext.Length];
-        name = Scrub(name);
+        name = Scrub(BlockedExtensions.Replace(name, ""));
+        // Never a program or shortcut extension in a suggested name, and never an extension the original didn't have.
+        name = BlockedExtensions.Replace(name, "");
+        if (ext.Length == 0 && Path.GetExtension(name) is { Length: > 1 and <= 6 } own && !own.Contains(' ')) name = name[..^own.Length];
+        name = name.Trim(' ', '.');
         if (name.Length == 0 || ReservedNames.Contains(name)) return null;
         if (name.Length > MaxNameLength) name = name[..MaxNameLength].TrimEnd(' ', '.');
         if (name.Length == 0) return null;
@@ -202,6 +208,10 @@ public sealed class AskAiAboutFileAction : ShortcutAction
         if (instruction.Length == 0) throw new ActionException(Strings.Get("AskAiAboutFileAction_Error_TypeWhatYouWant"));
         var files = (await ctx.GetFilesAsync("file")).ToList();
         if (files.Count == 0) throw new ActionException(Strings.Get("AskAiAboutFileAction_Error_ThereIsNoFile"));
+        // Never quietly drop files: more than one run can take is refused before anything is asked or changed.
+        // ("When a file arrives in a folder" hands over at most this many at a time and keeps the rest waiting.)
+        if (files.Count > AiFileWatch.MaxFilesPerRun)
+            throw new ActionException(Strings.Format("AskAiAboutFileAction_Error_TooManyFiles", AiFileWatch.MaxFilesPerRun));
         var without = await ctx.GetBoolAsync("applyWithoutAsking");
         var notesDir = await ctx.GetPathAsync("notesFolder");
         if (string.IsNullOrWhiteSpace(notesDir)) notesDir = Path.Combine(UserFolders.Documents(), Strings.Get("AskAiAboutFileAction_DefaultNotesFolder"));
@@ -209,7 +219,7 @@ public sealed class AskAiAboutFileAction : ShortcutAction
 
         var results = new List<string>();
         Exception? firstFailure = null;
-        foreach (var file in files.Take(AiFileWatch.MaxFilesPerRun))
+        foreach (var file in files)
         {
             if (ctx.CancellationToken.IsCancellationRequested) break;
             try
@@ -226,8 +236,6 @@ public sealed class AskAiAboutFileAction : ShortcutAction
         }
         if (firstFailure is not null && results.Count == 0)
             throw firstFailure as ActionException ?? new ActionException(firstFailure.Message, firstFailure);
-        if (files.Count > AiFileWatch.MaxFilesPerRun)
-            ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_LeftForLater", files.Count - AiFileWatch.MaxFilesPerRun));
         return ContentValue.Files(results);
     }
 
@@ -244,6 +252,7 @@ public sealed class AskAiAboutFileAction : ShortcutAction
         if (!await WaitUntilReadableAsync(path, ctx.CancellationToken))
         {
             ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_StillBeingWritten", Path.GetFileName(path)));
+            ctx.ReportNotHandled(path); // a folder watcher offers it again later
             return;
         }
         var name = Path.GetFileName(path);

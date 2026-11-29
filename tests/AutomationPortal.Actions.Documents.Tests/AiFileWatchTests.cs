@@ -28,6 +28,17 @@ public class AiFileWatchPureTests
     }
 
     [Theory]
+    [InlineData("invoice.pdf", "scan", "invoice")]
+    [InlineData("Invoice 2026", "scan", "Invoice 2026")]
+    [InlineData("setup.exe", "scan.txt", "setup.txt")]
+    [InlineData("run.ps1", "scan.pdf", "run.pdf")]
+    [InlineData("clip.url", "scan.txt", "clip.txt")]
+    [InlineData("a.exe.lnk", "scan.txt", "a.txt")]
+    [InlineData(".bat", "scan.txt", null)]
+    public void A_suggested_name_never_adds_an_extension_and_never_carries_a_program_extension(string suggested, string original, string? expected) =>
+        Assert.Equal(expected, AiFileWatch.CleanName(suggested, original));
+
+    [Theory]
     [InlineData("..\\..\\Windows\\evil", "evil.txt")]
     [InlineData("C:\\Windows\\System32\\drivers\\etc\\hosts", "hosts.txt")]
     [InlineData("a/b/report", "report.txt")]
@@ -209,13 +220,16 @@ public class AiFileWatchActionTests : IDisposable
     }
 
     [Fact]
-    public async Task A_burst_is_capped_per_run()
+    public async Task More_files_than_one_run_takes_are_refused_up_front_and_nothing_is_asked_or_changed()
     {
         var files = Enumerable.Range(0, AiFileWatch.MaxFilesPerRun + 3).Select(i => _dir.File($"in\\f{i}.txt", "x")).ToArray();
         _fake.Reply = "{\"summary\":\"s\",\"note\":\"n\"}";
-        var r = await T.Run(_host, new AskAiAboutFileAction(), ContentValue.Files(files),
-            ("instruction", (ParamValue)ParamValue.Text("summarise")), ("notesFolder", (ParamValue)ParamValue.File(Path.Combine(_dir.Path, "notes"))));
-        Assert.Equal(AiFileWatch.MaxFilesPerRun, T.Paths(r).Length);
+        var ex = await Assert.ThrowsAsync<ActionException>(() => T.Run(_host, new AskAiAboutFileAction(), ContentValue.Files(files),
+            ("instruction", (ParamValue)ParamValue.Text("summarise")), ("notesFolder", (ParamValue)ParamValue.File(Path.Combine(_dir.Path, "notes")))));
+        Assert.Contains("up to 5 files at a time", ex.Message);
+        Assert.Contains("When a file arrives", ex.Message);
+        Assert.Null(_fake.LastRequest);
+        Assert.False(Directory.Exists(Path.Combine(_dir.Path, "notes")));
     }
 
     [Fact]
