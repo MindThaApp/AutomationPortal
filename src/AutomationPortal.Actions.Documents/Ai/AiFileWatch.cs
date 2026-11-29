@@ -22,7 +22,10 @@ public static class AiFileWatch
     public const int MaxFolderLength = 40;
     public const int MaxFolderDepth = 2;
 
-    private static readonly Regex BlockedExtensions = new(@"(\.(exe|lnk|bat|cmd|ps1|vbs|js|msi|scr|url))+(?=\.|$)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    /// <summary>Program, script, shortcut and installer types: never left in a suggested name, wherever they appear in it.</summary>
+    private static readonly Regex BlockedExtensions = new(
+        @"(\.(exe|com|pif|scr|bat|cmd|ps1|vbs|vbe|js|jse|wsf|wsh|hta|msi|msc|cpl|jar|reg|lnk|url|gadget|application|appref-ms))+(?=\.|$)",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly HashSet<string> ReservedNames = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -71,7 +74,11 @@ public static class AiFileWatch
         return new AiFileAdvice(plain.Length > 400 ? plain[..400] + "…" : plain, plain, null, null);
     }
 
-    /// <summary>A safe file name for the suggestion: no folders, no odd characters, the original extension kept. Null when nothing useful is left.</summary>
+    /// <summary>
+    /// A safe file name for the suggestion: no folders, no odd characters, the original extension kept and no other one added. When the
+    /// original has no extension, every extension in the suggestion is stripped ("x.hta.hta" becomes "x"), so the new name can never
+    /// be something Windows would run. Null when nothing useful is left.
+    /// </summary>
     public static string? CleanName(string? suggested, string originalFileName)
     {
         if (string.IsNullOrWhiteSpace(suggested)) return null;
@@ -81,8 +88,11 @@ public static class AiFileWatch
         if (ext.Length > 0 && name.EndsWith(ext, StringComparison.OrdinalIgnoreCase)) name = name[..^ext.Length];
         name = Scrub(BlockedExtensions.Replace(name, ""));
         // Never a program or shortcut extension in a suggested name, and never an extension the original didn't have.
-        name = BlockedExtensions.Replace(name, "");
-        if (ext.Length == 0 && Path.GetExtension(name) is { Length: > 1 and <= 6 } own && !own.Contains(' ')) name = name[..^own.Length];
+        name = BlockedExtensions.Replace(name, "").Trim(' ', '.');
+        if (ext.Length == 0)
+            // Strip every extension, one after another, so no doubled or hidden one survives (Windows also drops trailing dots and spaces).
+            while (Path.GetExtension(name) is { Length: > 1 } own && !own.Contains(' '))
+                name = name[..^own.Length].Trim(' ', '.');
         name = name.Trim(' ', '.');
         if (name.Length == 0 || ReservedNames.Contains(name)) return null;
         if (name.Length > MaxNameLength) name = name[..MaxNameLength].TrimEnd(' ', '.');

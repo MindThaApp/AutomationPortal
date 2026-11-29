@@ -35,6 +35,27 @@ public class AiFileWatchPureTests
     [InlineData("clip.url", "scan.txt", "clip.txt")]
     [InlineData("a.exe.lnk", "scan.txt", "a.txt")]
     [InlineData(".bat", "scan.txt", null)]
+    // With no extension on the original, every extension is stripped: none survives, doubled or hidden behind dots and spaces.
+    [InlineData("x.hta.hta", "scan", "x")]
+    [InlineData("x.hta.hta.", "scan", "x")]
+    [InlineData("x.HTA . .hta", "scan", "x")]
+    [InlineData("x.pdf.exe", "scan", "x")]
+    [InlineData("x.docx.zip.txt", "scan", "x")]
+    [InlineData("doc.com", "scan", "doc")]
+    // Every program, script, shortcut or installer type is taken out, wherever it is.
+    [InlineData("a.com", "scan.txt", "a.txt")]
+    [InlineData("a.pif", "scan.txt", "a.txt")]
+    [InlineData("a.jar", "scan.txt", "a.txt")]
+    [InlineData("a.reg", "scan.txt", "a.txt")]
+    [InlineData("a.hta", "scan.txt", "a.txt")]
+    [InlineData("a.cpl", "scan.txt", "a.txt")]
+    [InlineData("a.msc", "scan.txt", "a.txt")]
+    [InlineData("a.wsf", "scan.txt", "a.txt")]
+    [InlineData("a.gadget", "scan.txt", "a.txt")]
+    [InlineData("a.application", "scan.txt", "a.txt")]
+    [InlineData("a.appref-ms", "scan.txt", "a.txt")]
+    [InlineData("a.hta.pdf", "scan.pdf", "a.pdf")]
+    [InlineData("a.hta.hta", "scan.pdf", "a.pdf")]
     public void A_suggested_name_never_adds_an_extension_and_never_carries_a_program_extension(string suggested, string original, string? expected) =>
         Assert.Equal(expected, AiFileWatch.CleanName(suggested, original));
 
