@@ -68,6 +68,9 @@ internal sealed class FolderChangeBatcher
         public Kind Kind;
         public DateTime LastEvent;
         public DateTime FirstSeen;
+        /// <summary>Set once the file has been ready (stable and openable) in a poll. From then on the give-up clock counts only the time since it was last found not ready, so waiting for a turn never counts.</summary>
+        public bool WasReady;
+        public DateTime? NotReadySince;
         public bool New;
         public long? LastSize;
         public DateTime SizeSince;
@@ -164,9 +167,13 @@ internal sealed class FolderChangeBatcher
 
                 var size = _probe.Size(path);
                 if (size != p.LastSize) { p.LastSize = size; p.SizeSince = now; }
-                if (now - p.SizeSince >= _stableFor && _probe.CanOpen(path)) ready.Add(path);
-                else if (now - p.FirstSeen > _giveUpAfter) dropped.Add(path);
-                else waiting = true;
+                if (now - p.SizeSince >= _stableFor && _probe.CanOpen(path)) { p.WasReady = true; p.NotReadySince = null; ready.Add(path); }
+                else
+                {
+                    if (p.WasReady) p.NotReadySince ??= now;
+                    if (now - (p.WasReady ? p.NotReadySince!.Value : p.FirstSeen) > _giveUpAfter) dropped.Add(path);
+                    else waiting = true;
+                }
             }
 
             foreach (var d in dropped) _pending.Remove(d);

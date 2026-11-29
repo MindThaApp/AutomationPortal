@@ -12,9 +12,10 @@ public class FileArrivedTests
     {
         public Dictionary<string, long> Sizes { get; } = new(StringComparer.OrdinalIgnoreCase);
         public bool Open { get; set; } = true;
+        public HashSet<string> Locked { get; } = new(StringComparer.OrdinalIgnoreCase);
         public bool Exists(string path) => Sizes.ContainsKey(path);
         public long? Size(string path) => Sizes.TryGetValue(path, out var s) ? s : null;
-        public bool CanOpen(string path) => Open;
+        public bool CanOpen(string path) => Open && !Locked.Contains(path);
     }
 
     private sealed class Sink : ITriggerSink
@@ -119,5 +120,26 @@ public class FileArrivedTests
         for (var i = 0; i < 400; i++) { now += TimeSpan.FromSeconds(1); handler.Tick(); }
         Assert.Equal(new[] { 5, 5, 2 }, sink.Fired.Select(f => f.OfType<PathItem>().Count()).ToArray());
         Assert.Equal(12, sink.Fired.SelectMany(f => f.OfType<PathItem>()).Select(p => p.Path).Distinct().Count());
+    }
+
+    [Fact]
+    public void A_file_that_waits_its_turn_is_never_given_up_on_even_when_it_is_briefly_locked_late()
+    {
+        var now = new DateTime(2026, 11, 29, 9, 0, 0, DateTimeKind.Utc);
+        var start = now;
+        var probe = new Probe();
+        var sink = new Sink();
+        var handler = new FolderTriggerEvents(new FolderChangeBatcher(TimeSpan.FromSeconds(3), probe, now: () => now, maxPerBatch: FileArrivedTrigger.MaxFilesPerFire), sink,
+            new HashSet<string> { "added" }, "Inbox", TimeSpan.FromSeconds(3), TimeSpan.FromMinutes(3), () => now);
+        for (var i = 0; i < 30; i++) { probe.Sizes[Folder + $"f{i:00}.pdf"] = 1; handler.OnCreated(Folder + $"f{i:00}.pdf"); }
+        for (var i = 0; i < 3000; i++)
+        {
+            now += TimeSpan.FromSeconds(1);
+            var elapsed = (now - start).TotalSeconds;
+            // Past the ten-minute mark since it arrived, the last file is locked for about a minute while the others still take their turns.
+            if (elapsed is > 690 and < 760) probe.Locked.Add(Folder + "f29.pdf"); else probe.Locked.Clear();
+            handler.Tick();
+        }
+        Assert.Equal(30, sink.Fired.SelectMany(f => f.OfType<PathItem>()).Select(p => p.Path).Distinct().Count());
     }
 }
