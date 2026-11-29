@@ -18,6 +18,13 @@ public sealed class LaunchCommand
     public IReadOnlyList<string> PickFiles { get; init; } = Array.Empty<string>();
     /// <summary>Files from a <c>automationportal://new</c> link: a new, unsaved shortcut opens in the editor with them to try it on. Never runs anything.</summary>
     public IReadOnlyList<string> NewShortcutFiles { get; init; } = Array.Empty<string>();
+    /// <summary>Files and folders handed over by the Windows Share sheet (<c>--share-file</c>). The user picks the shortcut; they are only read.</summary>
+    public IReadOnlyList<string> ShareFiles { get; init; } = Array.Empty<string>();
+    /// <summary>Text or a web link handed over by the Share sheet (<c>--share-text</c>, <c>--share-link</c>), or null.</summary>
+    public string? ShareText { get; init; }
+    /// <summary>True when <see cref="ShareText"/> is a web link.</summary>
+    public bool ShareIsLink { get; init; }
+    public bool HasShare => ShareFiles.Count > 0 || !string.IsNullOrEmpty(ShareText);
     public bool Unregister { get; init; }
     /// <summary>A bare <c>automationportal:</c> link or <c>automationportal://open</c>: show the main window. Runs nothing, so nothing is asked first.</summary>
     public bool Open { get; init; }
@@ -26,7 +33,7 @@ public sealed class LaunchCommand
     /// <summary>Plain-English problem with the arguments, or null.</summary>
     public string? Error { get; init; }
 
-    public bool IsEmpty => RunTarget is null && ImportFile is null && PickFiles.Count == 0 && NewShortcutFiles.Count == 0 && !Unregister && !Open;
+    public bool IsEmpty => RunTarget is null && ImportFile is null && PickFiles.Count == 0 && NewShortcutFiles.Count == 0 && !HasShare && !Unregister && !Open;
 }
 
 /// <summary>Parses the command line shared by AutomationPortal.exe, Explorer verbs, Send To, links and the file association.</summary>
@@ -70,6 +77,9 @@ public static class LaunchArguments
         var fromLink = false;
         var open = false;
         string? page = null;
+        var shareFiles = new List<string>();
+        string? shareText = null;
+        var shareLink = false;
         IReadOnlyList<string> pick = Array.Empty<string>();
         IReadOnlyList<string> newFiles = Array.Empty<string>();
 
@@ -93,6 +103,14 @@ public static class LaunchArguments
                     if (i + 1 < args.Count) import = args[++i]; else error = Strings.Get("LaunchArguments_ImportNeedsAnAutoportal");
                     continue;
                 case "--data-root": case "--show": case "--log": case "--shell-sandbox":
+                    i++;
+                    continue;
+                case "--share-file":
+                    if (i + 1 < args.Count && shareFiles.Count < MaxPickPaths && SharePathOk(args[i + 1]) && !shareFiles.Contains(args[i + 1], StringComparer.OrdinalIgnoreCase)) shareFiles.Add(args[i + 1]);
+                    i++;
+                    continue;
+                case "--share-text": case "--share-link":
+                    if (i + 1 < args.Count) { shareText = ClipShare(args[i + 1]); shareLink = a.Equals("--share-link", StringComparison.OrdinalIgnoreCase); }
                     i++;
                     continue;
                 case "--files": case "--file":
@@ -121,8 +139,18 @@ public static class LaunchArguments
             Files = files, PickFiles = pick, NewShortcutFiles = newFiles,
             FromLink = fromLink && (run is not null || import is not null || pick.Count > 0), Error = error,
             Open = open, OpenPage = page,
+            ShareFiles = shareFiles, ShareText = shareText, ShareIsLink = shareLink && shareText is not null,
         };
     }
+
+    /// <summary>The most shared text Automation Portal takes in one go.</summary>
+    public const int MaxShareText = 100_000;
+
+    private static string? ClipShare(string text) =>
+        text.Length == 0 ? null : text.Length > MaxShareText ? text[..MaxShareText] : text;
+
+    /// <summary>A shared file or folder must be a full path on a local drive; the Share sheet never hands over anything else.</summary>
+    public static bool SharePathOk(string path) => PickPathProblem(path) is null;
 
     /// <summary>The pages <c>automationportal://open?page=</c> can show.</summary>
     public static IReadOnlyList<string> OpenPages { get; } = new[] { "library", "pinned", "automations", "snippets", "gallery", "history", "settings" };

@@ -2685,4 +2685,37 @@
   <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
     <value>La tecla Copilot abre Ejecución rápida</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>¿Qué quieres que haga Automation Portal con esto?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Elige un acceso directo. No se ejecuta nada hasta que elijas, y lo compartido solo se lee, nunca se modifica.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>Buena opción</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>Aún no tienes accesos directos. Añade uno y vuelve a compartir.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>No se pudo ejecutar ese acceso directo</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Ejecutar</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Compartido: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>y {0} más</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Texto compartido: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Enlace compartido: {0}</value>
+  </data>
 </root>

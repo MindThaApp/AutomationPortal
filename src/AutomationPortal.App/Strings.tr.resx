@@ -2685,4 +2685,37 @@
   <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
     <value>Copilot tuşu Hızlı Çalıştır'ı açar</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Automation Portal bununla ne yapsın?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>Bir kısayol seçin. Siz seçene kadar hiçbir şey çalışmaz; paylaştığınız şey yalnızca okunur, asla değiştirilmez.</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>İyi uyuyor</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>Henüz kısayolunuz yok. Bir tane ekleyin, sonra yeniden paylaşın.</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>Bu kısayol çalıştırılamadı</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>Çalıştır</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>Paylaşılan: {0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>ve {0} tane daha</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>Paylaşılan metin: {0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>Paylaşılan bağlantı: {0}</value>
+  </data>
 </root>

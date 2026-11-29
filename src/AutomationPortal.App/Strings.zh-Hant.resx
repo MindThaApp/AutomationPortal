@@ -2685,4 +2685,37 @@
   <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
     <value>Copilot 鍵開啟快速執行</value>
   </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>要讓 Automation Portal 如何處理這些內容?</value>
+  </data>
+  <data name="Share_Intro" xml:space="preserve">
+    <value>請選擇一個捷徑。在你選擇之前不會執行任何動作,分享的內容只會被讀取,不會被變更。</value>
+  </data>
+  <data name="Share_GoodFit" xml:space="preserve">
+    <value>很適合</value>
+  </data>
+  <data name="Share_NoShortcuts" xml:space="preserve">
+    <value>你還沒有捷徑。先新增一個,然後再次分享。</value>
+  </data>
+  <data name="Share_CouldntRun" xml:space="preserve">
+    <value>無法執行該捷徑</value>
+  </data>
+  <data name="Share_Run" xml:space="preserve">
+    <value>執行</value>
+  </data>
+  <data name="Share_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Share_SharedFiles" xml:space="preserve">
+    <value>已分享:{0}</value>
+  </data>
+  <data name="Share_More" xml:space="preserve">
+    <value>另外 {0} 項</value>
+  </data>
+  <data name="Share_SharedText" xml:space="preserve">
+    <value>分享的文字:{0}</value>
+  </data>
+  <data name="Share_SharedLink" xml:space="preserve">
+    <value>分享的連結:{0}</value>
+  </data>
 </root>
