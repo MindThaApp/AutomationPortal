@@ -128,11 +128,14 @@ public sealed class AiProviderStore
     private readonly string _path;
     private readonly ISecretStore _secrets;
     private readonly Func<HttpClient?> _http;
+    private readonly Func<HttpClient?> _hostHttp;
     private AiProviderConfig? _config;
 
-    public AiProviderStore(string path, ISecretStore secrets, Func<HttpClient?>? http = null)
+    /// <param name="hostHttp">Tests only: a stand-in client for Portal AI Host. Null (always, in the app): the host's own guarded client.
+    /// The app's shared client follows redirects and never checks who owns the host's port, so the host never gets it.</param>
+    public AiProviderStore(string path, ISecretStore secrets, Func<HttpClient?>? http = null, Func<HttpClient?>? hostHttp = null)
     {
-        _path = path; _secrets = secrets; _http = http ?? (() => null);
+        _path = path; _secrets = secrets; _http = http ?? (() => null); _hostHttp = hostHttp ?? (() => null);
     }
 
     public static AiProviderStore For(AutomationPortalServices services) =>
@@ -176,8 +179,8 @@ public sealed class AiProviderStore
 
     public bool HasHostToken => GetKey(AiProviderIds.PortalAiHost) is not null;
 
-    /// <summary>The Portal AI Host access flow, using this store's secret store and HTTP client.</summary>
-    public PortalAiHostSession Host => new(_http(), _secrets);
+    /// <summary>The Portal AI Host access flow, using this store's secret store and the host's own guarded HTTP client.</summary>
+    public PortalAiHostSession Host => new(_hostHttp(), _secrets);
 
     /// <summary>The default provider, after a quick look at the host when it could be the unpicked default.</summary>
     public async Task<string> ResolveDefaultAsync(CancellationToken ct = default)
@@ -246,7 +249,7 @@ public sealed class AiProviderStore
         var info = AiProviderRegistry.Get(id) ?? throw new ActionException(Strings.Format("AiProviderRegistry_Error_DonTKnowThe", id));
         var s = Get(id);
         var copy = new AiProviderSettings { Enabled = s.Enabled, Model = s.Model, Deployment = s.Deployment, Endpoint = EffectiveEndpoint(id) };
-        return new AiProviderContext(info, copy, GetKey(id), _http());
+        return new AiProviderContext(info, copy, GetKey(id), id == AiProviderIds.PortalAiHost ? _hostHttp() : _http());
     }
 
     public IAiProvider Create(string id)
