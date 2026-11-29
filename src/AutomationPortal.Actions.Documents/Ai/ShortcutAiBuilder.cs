@@ -218,7 +218,8 @@ public sealed class ShortcutAiBuilder
             {
                 if (n is not JsonObject ao) continue;
                 var tid = (ao["triggerId"] ?? ao["trigger"])?.ToString();
-                if (tid is null || _triggers.Get(tid) is not { } provider) continue;
+                if (tid is null || _triggers.Get(tid) is not { } provider)
+                    return new(null, "", Array.Empty<SuggestedAutomation>(), $"[unknownTrigger] The automation trigger '{tid}' isn't one Automation Portal has. Use only triggers from the catalog, or leave \"automations\" out.");
                 var d = provider.Descriptor;
                 var options = new Dictionary<string, ParamValue>();
                 try

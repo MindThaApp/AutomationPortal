@@ -58,7 +58,7 @@ public class ShortcutAiTests : IDisposable
           {"actionId":"weather.current","uid":"s1","parameters":{"location":"London"}},
           {"actionId":"ui.notify","uid":"s2","parameters":{"body":"Today: {{s1.key:Summary}}"}},
           {"actionId":"app.open","uid":"s3","parameters":{"app":"Outlook"}}],
-         "automations":[{"triggerId":"time.daily","label":"Every day at 8:00","options":{"time":"08:00","days":["mon","tue"]}},{"triggerId":"nope.nothing","label":"x"}]}
+         "automations":[{"triggerId":"time.daily","label":"Every day at 8:00","options":{"time":"08:00","days":["mon","tue"]}}]}
         """;
 
     [Fact]
