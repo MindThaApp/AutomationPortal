@@ -89,7 +89,7 @@ public sealed partial class AppHost
         _firstLaunch = LaunchArguments.Parse(args);
         if (_firstLaunch.Token is not null) _ownParent = PipeClients.ParentImageOf(Environment.ProcessId);
         StartInBackground |= _firstLaunch.RunTarget is not null || _firstLaunch.ImportFile is not null || _firstLaunch.PickFiles.Count > 0
-                             || _firstLaunch.NewShortcutFiles.Count > 0;
+                             || _firstLaunch.NewShortcutFiles.Count > 0 || _firstLaunch.HasShare;
 
         Commands = new ShortcutCommands(Library, (s, input, source, ct) => Runs.RunAsync(s, input, source, ct))
         {
@@ -222,6 +222,7 @@ public sealed partial class AppHost
         if (launch.ImportFile is { } file) _ = ImportFromFileAsync(file, launch.FromLink);
         else if (launch.RunTarget is { } target) _ = RunFromLaunchAsync(launch, target, launcherParent);
         else if (launch.PickFiles.Count > 0) _ = PickFromLaunchAsync(launch.PickFiles);
+        else if (launch.HasShare) _ = PickFromShareAsync(ShareItems.From(launch));
         else if (launch.NewShortcutFiles.Count > 0)
         {
             // Can't run anything, so it works whatever Settings › Links says.
@@ -249,6 +250,26 @@ public sealed partial class AppHost
         {
             AppLog.Write("Pick from link failed: " + ex);
             Notifications.Show("Couldn't run that shortcut", ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// The Windows Share sheet: shows what was shared and the shortcuts that fit it, and runs the one the user chooses. Always asks.
+    /// Shared files are only read: shortcuts write their results to new files.
+    /// </summary>
+    private async Task PickFromShareAsync(ShareItems items)
+    {
+        try
+        {
+            var shortcut = await ShareTargetDialog.ShowAsync(items, Library.All);
+            if (shortcut is null) return;
+            if (await Runs.RunAsync(shortcut, items.ToContent(), RunSource.Link) is null)
+                Notifications.Show(shortcut.Name, Strings.Get("AppHost_ThisShortcutIsAlready"));
+        }
+        catch (Exception ex)
+        {
+            AppLog.Write("Share target failed: " + ex);
+            Notifications.Show(Strings.Get("Share_CouldntRun"), ex.Message);
         }
     }
 
