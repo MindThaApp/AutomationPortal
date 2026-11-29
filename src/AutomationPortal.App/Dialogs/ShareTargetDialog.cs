@@ -63,7 +63,7 @@ public static class ShareTargetDialog
             {
                 box.Opacity = 0;
                 box.Loaded += (_, _) => box.BeginAnimation(UIElement.OpacityProperty,
-                    new DoubleAnimation(1, TimeSpan.FromMilliseconds(220)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
+                    new DoubleAnimation(1, TimeSpan.FromMilliseconds(220)) { EasingFunction = Motion.Settle });
             }
         }
 
