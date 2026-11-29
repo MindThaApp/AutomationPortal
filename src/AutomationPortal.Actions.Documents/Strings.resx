@@ -977,7 +977,9 @@
   <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>There is no file to ask about.</value></data>
   <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI notes</value></data>
   <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} is still being written, so it was skipped.</value></data>
-  <data name="AskAiAboutFileAction_Progress_LeftForLater" xml:space="preserve"><value>{0} more files were left for later to keep the AI from being flooded.</value></data>
+  <data name="AskAiAboutFileAction_Progress_LeftForLater" xml:space="preserve"><value>{0} more files were not handled this time, to keep the AI from being flooded. Run it again for them.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Couldn't finish {0}: {1}</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} is a link, not a real file, so it was skipped.</value></data>
   <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Moved to {0}</value></data>
   <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Do it</value></data>
   <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Leave it</value></data>

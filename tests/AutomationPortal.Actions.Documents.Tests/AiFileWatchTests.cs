@@ -113,9 +113,10 @@ public class AiFileWatchActionTests : IDisposable
     {
         AiProviderRegistry.FactoryOverride = c => _fake;
         _host.Secrets.Set(AiProviderStore.KeyName("claude"), "k");
+        AskAiAboutFileAction.ReadableWait = TimeSpan.Zero;
     }
 
-    public void Dispose() { AiProviderRegistry.FactoryOverride = null; _host.Dispose(); _dir.Dispose(); }
+    public void Dispose() { AskAiAboutFileAction.ReadableWait = TimeSpan.FromSeconds(20); AiProviderRegistry.FactoryOverride = null; _host.Dispose(); _dir.Dispose(); }
 
     private const string Answer = "{\"summary\":\"A letter.\",\"note\":\"Letter from the bank.\",\"suggestedName\":\"Bank letter\",\"suggestedFolder\":\"Bank\"}";
 
@@ -215,5 +216,71 @@ public class AiFileWatchActionTests : IDisposable
         var r = await T.Run(_host, new AskAiAboutFileAction(), ContentValue.Files(files),
             ("instruction", (ParamValue)ParamValue.Text("summarise")), ("notesFolder", (ParamValue)ParamValue.File(Path.Combine(_dir.Path, "notes"))));
         Assert.Equal(AiFileWatch.MaxFilesPerRun, T.Paths(r).Length);
+    }
+
+    [Fact]
+    public async Task A_failed_move_does_not_drop_the_rest_and_the_notes_already_made_are_still_reported()
+    {
+        var first = _dir.File("in\\a.txt", "x");
+        var second = _dir.File("in\\b.txt", "y");
+        _dir.File("in\\Bank", "a file squatting on the folder name, so every move fails");
+        _fake.Reply = Answer;
+        var r = await T.Run(_host, new AskAiAboutFileAction(), ContentValue.Files(new[] { first, second }),
+            ("instruction", (ParamValue)ParamValue.Text("name it")), ("notesFolder", (ParamValue)ParamValue.File(Path.Combine(_dir.Path, "notes"))),
+            ("applyWithoutAsking", ParamValue.Bool(true)));
+        var made = T.Paths(r);
+        Assert.Equal(2, made.Length);
+        Assert.Contains(made, p => p.Contains("a - AI notes"));
+        Assert.Contains(made, p => p.Contains("b - AI notes"));
+        Assert.True(File.Exists(first));
+        Assert.True(File.Exists(second));
+    }
+
+    [Fact]
+    public async Task The_target_name_is_worked_out_again_after_the_approval_wait()
+    {
+        var file = _dir.File("in\\scan.txt", "mine");
+        _fake.Reply = Answer;
+        _host.Notifications.InteractiveAnswer = new NotificationResponse("Do it", null, false);
+        // While the person decides, another file takes the proposed name.
+        _host.Notifications.WhileAsking = () => _dir.File("in\\Bank\\Bank letter.txt", "someone else's");
+        await Run(file, Path.Combine(_dir.Path, "notes"));
+        Assert.Equal("someone else's", File.ReadAllText(Path.Combine(_dir.Path, "in", "Bank", "Bank letter.txt")));
+        Assert.Equal("mine", File.ReadAllText(Path.Combine(_dir.Path, "in", "Bank", "Bank letter (2).txt")));
+    }
+
+    [Fact]
+    public async Task A_file_that_is_a_link_is_never_read_or_moved()
+    {
+        var target = _dir.File("elsewhere\\secret.txt", "secret");
+        var link = Path.Combine(_dir.Path, "in", "link.txt");
+        Directory.CreateDirectory(Path.GetDirectoryName(link)!);
+        try { File.CreateSymbolicLink(link, target); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
+        _fake.Reply = Answer;
+        var r = await Run(link, Path.Combine(_dir.Path, "notes"), ("applyWithoutAsking", ParamValue.Bool(true)));
+        Assert.Empty(T.Paths(r));
+        Assert.Null(_fake.LastRequest);
+        Assert.Equal("secret", File.ReadAllText(target));
+    }
+
+    [Fact]
+    public async Task A_suggested_folder_that_is_a_junction_is_refused_and_nothing_moves()
+    {
+        var file = _dir.File("in\\scan.txt", "x");
+        var outside = Path.Combine(_dir.Path, "outside");
+        Directory.CreateDirectory(outside);
+        if (!TryJunction(Path.Combine(_dir.Path, "in", "Bank"), outside)) return;
+        _fake.Reply = Answer;
+        await Run(file, Path.Combine(_dir.Path, "notes"), ("applyWithoutAsking", ParamValue.Bool(true)));
+        Assert.True(File.Exists(file));
+        Assert.Empty(Directory.GetFileSystemEntries(outside));
+    }
+
+    internal static bool TryJunction(string link, string target)
+    {
+        var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true });
+        p!.StandardOutput.ReadToEnd();
+        p.WaitForExit();
+        return p.ExitCode == 0 && Directory.Exists(link);
     }
 }

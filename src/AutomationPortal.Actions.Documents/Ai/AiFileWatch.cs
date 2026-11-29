@@ -112,7 +112,7 @@ public static class AiFileWatch
 
     /// <summary>
     /// Where the suggestion would put the file: inside the folder the file is already in (a new sub-folder at most), under a name that
-    /// is free right now. Never an existing file, never outside the file's own folder.
+    /// is free right now. Never an existing file, never outside the file's own folder, never through a junction or symbolic link.
     /// </summary>
     public static string? TargetFor(string sourcePath, AiFileAdvice advice, Func<string, bool>? exists = null)
     {
@@ -122,6 +122,8 @@ public static class AiFileWatch
         if (string.IsNullOrEmpty(dir)) return null;
         var targetDir = advice.SuggestedFolder is { } f ? Path.GetFullPath(Path.Combine(dir, f)) : dir;
         if (!IsInside(dir, targetDir)) return null;
+        // A junction or symbolic link anywhere between the file's folder and the target could lead somewhere else entirely.
+        if (PathSafety.HasLinkBelow(dir, targetDir)) return null;
         var fileName = advice.SuggestedName ?? Path.GetFileName(sourcePath);
         var stem = Path.GetFileNameWithoutExtension(fileName);
         var ext = Path.GetExtension(fileName);
@@ -171,6 +173,8 @@ public static class AiFileWatch
 public sealed class AskAiAboutFileAction : ShortcutAction
 {
     public static TimeSpan ApprovalTimeout { get; set; } = TimeSpan.FromMinutes(5);
+    /// <summary>How long a file that is still being written is waited for before it is skipped.</summary>
+    public static TimeSpan ReadableWait { get; set; } = TimeSpan.FromSeconds(20);
 
     private static readonly ActionDescriptor D = new()
     {
@@ -204,34 +208,75 @@ public sealed class AskAiAboutFileAction : ShortcutAction
         TestRootGuard.Check(notesDir);
 
         var results = new List<string>();
+        Exception? firstFailure = null;
         foreach (var file in files.Take(AiFileWatch.MaxFilesPerRun))
         {
-            ctx.CancellationToken.ThrowIfCancellationRequested();
-            if (!file.Exists) continue;
-            if (!CanRead(file.Path))
+            if (ctx.CancellationToken.IsCancellationRequested) break;
+            try
             {
-                ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_StillBeingWritten", Path.GetFileName(file.Path)));
-                continue;
+                await HandleAsync(ctx, file.Path, instruction, notesDir, without, results);
             }
-            var parts = await AiInput.ReadAsync(ContentValue.Files(new[] { file.Path }), ctx);
-            var reply = (await AiService.RunAsync(ctx, AiFileWatch.BuildRequest(instruction, parts, Path.GetFileName(file.Path)))).AsText();
-            var advice = AiFileWatch.ParseAdvice(reply, Path.GetFileName(file.Path));
-
-            Directory.CreateDirectory(notesDir);
-            var notePath = NewFile.Write(OutputTarget.UniquePath(notesDir, ActionContext.SanitizeFileName(Path.GetFileNameWithoutExtension(Path.GetFileName(file.Path)) + " - AI notes.md")),
-                s => { var b = Encoding.UTF8.GetBytes(AiFileWatch.NotesText(Path.GetFileName(file.Path), instruction, advice, DateTimeOffset.Now)); s.Write(b, 0, b.Length); });
-            ctx.Journal.Created(notePath);
-            results.Add(notePath);
-
-            if (AiFileWatch.TargetFor(file.Path, advice) is { } target)
+            catch (OperationCanceledException) { break; }
+            catch (Exception ex) when (ex is ActionException or IOException or UnauthorizedAccessException or HttpRequestException)
             {
-                var approved = without || await AskAsync(ctx, Path.GetFileName(file.Path), target);
-                if (approved) results.Add(Move(ctx, file.Path, target));
+                // One file that fails never drops the rest. What was already made stays in the results, so the engine's loop guard sees it.
+                firstFailure ??= ex;
+                ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_FileFailed", Path.GetFileName(file.Path), ex.Message));
             }
         }
+        if (firstFailure is not null && results.Count == 0)
+            throw firstFailure as ActionException ?? new ActionException(firstFailure.Message, firstFailure);
         if (files.Count > AiFileWatch.MaxFilesPerRun)
             ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_LeftForLater", files.Count - AiFileWatch.MaxFilesPerRun));
         return ContentValue.Files(results);
+    }
+
+    /// <summary>One file: ask, write the notes file, and (when approved) move it. Everything made is added to <paramref name="results"/> at once, so a later failure never hides it.</summary>
+    private static async Task HandleAsync(ActionContext ctx, string path, string instruction, string notesDir, bool without, List<string> results)
+    {
+        if (!File.Exists(path)) return;
+        // A link could point at something that is not the user's file at all: only real files are read and moved.
+        if (PathSafety.IsLink(path))
+        {
+            ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_SkippedLink", Path.GetFileName(path)));
+            return;
+        }
+        if (!await WaitUntilReadableAsync(path, ctx.CancellationToken))
+        {
+            ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_StillBeingWritten", Path.GetFileName(path)));
+            return;
+        }
+        var name = Path.GetFileName(path);
+        var parts = await AiInput.ReadAsync(ContentValue.Files(new[] { path }), ctx);
+        var reply = (await AiService.RunAsync(ctx, AiFileWatch.BuildRequest(instruction, parts, name))).AsText();
+        var advice = AiFileWatch.ParseAdvice(reply, name);
+
+        Directory.CreateDirectory(notesDir);
+        var notePath = NewFile.Write(OutputTarget.UniquePath(notesDir, ActionContext.SanitizeFileName(Path.GetFileNameWithoutExtension(name) + " - AI notes.md")),
+            s => { var b = Encoding.UTF8.GetBytes(AiFileWatch.NotesText(name, instruction, advice, DateTimeOffset.Now)); s.Write(b, 0, b.Length); });
+        ctx.Journal.Created(notePath);
+        results.Add(notePath);
+
+        if (AiFileWatch.TargetFor(path, advice) is { } proposed)
+        {
+            var approved = without || await AskAsync(ctx, name, proposed);
+            if (!approved) return;
+            // Minutes may have passed while the person decided: the file may be gone or changed, and the name may not be free any more.
+            if (!File.Exists(path) || PathSafety.IsLink(path)) return;
+            if (AiFileWatch.TargetFor(path, advice) is { } target) results.Add(Move(ctx, path, target));
+        }
+    }
+
+    /// <summary>Waits a little for a file that is still being written, never longer than <see cref="ReadableWait"/>.</summary>
+    private static async Task<bool> WaitUntilReadableAsync(string path, CancellationToken ct)
+    {
+        var until = DateTime.UtcNow + ReadableWait;
+        while (!CanRead(path))
+        {
+            if (DateTime.UtcNow >= until) return false;
+            await Task.Delay(TimeSpan.FromSeconds(1), ct);
+        }
+        return true;
     }
 
     private static bool CanRead(string path)
