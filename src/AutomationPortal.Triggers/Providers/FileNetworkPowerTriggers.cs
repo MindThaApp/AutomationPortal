@@ -97,11 +97,11 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
 /// <summary>
 /// The folder trigger without the FileSystemWatcher: feeds file events to the batcher and fires finished batches.
 /// While the automation is busy (including an Ask-first prompt), while its shortcut runs and shortly after, nothing fires:
-/// events keep collecting in the batcher. When that window is over, the paths the run itself handled or produced (its input
-/// files, a renamed file, a resized copy, a zip) are left out, so the automation can't trigger itself over and over; anything
-/// else that arrived meanwhile (more downloads, files the user saved) still fires, once. A batch that is ready during the
-/// cooldown waits for it to end. Files a run makes without giving them back (a command's output) do fire again: the engine's
-/// runaway breaker pauses an automation that keeps running too often.
+/// events keep collecting in the batcher. When that window is over, the files the run itself made or moved into place (a renamed
+/// file, a resized copy, a zip, a notes file), checked by their size and time so a new file with a reused name never counts, are
+/// left out, so the automation can't trigger itself over and over; anything else that arrived meanwhile (more downloads, files
+/// the user saved) still fires, once. A batch that is ready during the cooldown waits for it to end. Files a run makes without
+/// recording them (a command's output) do fire again: the engine's runaway breaker pauses an automation that keeps running too often.
 /// </summary>
 internal sealed class FolderTriggerEvents
 {
@@ -117,9 +117,8 @@ internal sealed class FolderTriggerEvents
     private readonly TimeSpan _minGap;
     private readonly Func<DateTime> _now;
     private DateTime? _lastFired;
-    private readonly Dictionary<string, int> _retries = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>How many times a file the action left alone (still being written) is offered again.</summary>
-    internal const int MaxRetries = 5;
+    internal const int MaxRetries = FolderChangeBatcher.MaxRetries;
 
     public FolderTriggerEvents(FolderChangeBatcher batcher, ITriggerSink sink, HashSet<string> events, string folderName, TimeSpan wait,
         TimeSpan minGap = default, Func<DateTime>? now = null)
@@ -131,6 +130,12 @@ internal sealed class FolderTriggerEvents
         _events = events;
         _folderName = folderName;
         _ownRunGrace = wait + TimeSpan.FromSeconds(2);
+        if (Window is { } window)
+        {
+            // The engine reports back what became of each file it was handed: left alone (offered again), never run (put back) or done.
+            batcher.TrackDelivered = true;
+            window.UseQueue(batcher);
+        }
     }
 
     private ITriggerSinkRunWindow? Window => _sink as ITriggerSinkRunWindow;
@@ -151,22 +156,6 @@ internal sealed class FolderTriggerEvents
     public void OnChanged(string path) { lock (_gate) { Note(path); _batcher.OnChanged(path); } }
     public void OnDeleted(string path) { lock (_gate) { Note(path); _batcher.OnDeleted(path); } }
     public void OnRenamed(string oldPath, string newPath) { lock (_gate) { Note(oldPath); Note(newPath); _batcher.OnRenamed(oldPath, newPath); } }
-
-    /// <summary>Files the last run was handed but left alone for now (still being written) go back in the queue, a few times at most.</summary>
-    private void Requeue()
-    {
-        if (Window?.TakeNotHandled() is not { Count: > 0 } paths) return;
-        foreach (var path in paths)
-        {
-            lock (_gate)
-            {
-                _retries.TryGetValue(path, out var n);
-                if (n >= MaxRetries) continue;
-                _retries[path] = n + 1;
-                _batcher.OnCreated(path);
-            }
-        }
-    }
 
     /// <summary>
     /// Once the run is over, what it made itself (notes written inside the watched tree, a renamed file) is taken out of the queue,
@@ -189,12 +178,13 @@ internal sealed class FolderTriggerEvents
         // Hold everything while the automation is busy (checking its conditions, asking first, running), during the run's grace
         // period and until the cooldown has passed: the batcher keeps collecting, one entry per path, and drops none.
         if (Window?.IsBusy() == true || FromOwnRun) return;
-        Requeue();
         ForgetOwnOutput();
         if (Window?.CooldownRemaining() > TimeSpan.Zero) return;
         // The trigger's own throttle: files that arrive meanwhile keep collecting in the batcher and go out together afterwards.
         if (_minGap > TimeSpan.Zero && _lastFired is { } last && _now() - last < _minGap) return;
-        if (_batcher.Poll() is not { } batch)
+        var batch = _batcher.Poll();
+        TellGivenUp();
+        if (batch is null)
         {
             // Nothing waits in the batcher, so no remembered path can come up again.
             lock (_gate) if (!_batcher.HasPending) _duringRun.Clear();
@@ -217,10 +207,24 @@ internal sealed class FolderTriggerEvents
         if (_events.Contains("added")) paths.AddRange(added);
         if (_events.Contains("changed")) paths.AddRange(changed);
         if (_events.Contains("removed")) paths.AddRange(removed);
+        // What isn't handed over (the run's own output, kinds of change this trigger doesn't watch) leaves the queue now.
+        var fired = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
+        var notFired = batch.All.Where(p => !fired.Contains(p)).ToList();
+        if (notFired.Count > 0) _batcher.RunEnded(notFired, putBack: false);
         if (paths.Count == 0) return;
         _lastFired = _now();
         var verb = removed.Count > 0 && paths.Count == removed.Count ? "removed from" : added.Count > 0 && _events.Contains("added") ? "added to" : "changed in";
         _sink.Fire(ContentValue.Files(paths), paths.Count == 1 ? $"{Path.GetFileName(paths[0])} was {verb} {_folderName}" : $"{paths.Count} files were {verb} {_folderName}");
+    }
+
+    /// <summary>A file that was never ready in all the checks of the give-up time is left out, and the automation's activity says so.</summary>
+    private void TellGivenUp()
+    {
+        if (_batcher.TakeGivenUp() is not { Count: > 0 } paths) return;
+        var minutes = Math.Max(1, (int)Math.Round(_batcher.GiveUpAfter.TotalMinutes));
+        var names = paths.Count == 1 ? Path.GetFileName(paths[0]) : $"{paths.Count} files in {_folderName}";
+        var verb = paths.Count == 1 ? "was" : "were";
+        Window?.NoteLeftOut($"{names} {verb} left out: still being written after {minutes} minute{(minutes == 1 ? "" : "s")} of checks. Save or copy it again to have it picked up.");
     }
 }
 

@@ -87,7 +87,8 @@ public sealed class RunScope
         get
         {
             if (Options.SharedJournal is { } shared) return shared;
-            lock (_gate) return _journal ??= new RunFileJournal(new FileJournal(Services.Paths), RunId, Services.Paths.TempRoot);
+            lock (_gate) return _journal ??= new RunFileJournal(new FileJournal(Services.Paths), RunId, Services.Paths.TempRoot,
+                onRecorded: c => { try { Observer?.OnFileRecorded(c.Kind, c.Path, c.From); } catch { } });
         }
     }
 

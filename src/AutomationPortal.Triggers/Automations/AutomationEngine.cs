@@ -26,12 +26,14 @@ public sealed class AutomationRanEventArgs : EventArgs
 internal interface ITriggerSinkRunWindow
 {
     bool IsOwnRunRecent(TimeSpan grace);
-    /// <summary>True when the automation's last run handled or produced this path (its input, or a file a step gave back).</summary>
+    /// <summary>True when one of the automation's recent runs made or moved this very file into place (same size and time), or took it away and nothing is there now.</summary>
     bool WasTouchedByOwnRun(string path) => false;
     /// <summary>How long until the automation may run again (its cooldown), or zero.</summary>
     TimeSpan CooldownRemaining() => TimeSpan.Zero;
-    /// <summary>Files the last run was handed but left alone for now (taken once): the watcher offers them again.</summary>
-    IReadOnlyList<string> TakeNotHandled() => Array.Empty<string>();
+    /// <summary>A folder watch hands over its queue, so the engine can report what became of each file a run was handed.</summary>
+    void UseQueue(IFileQueueFeedback queue) { }
+    /// <summary>Adds a line to the automation's activity about files the trigger had to leave out.</summary>
+    void NoteLeftOut(string text) { }
     /// <summary>True while the engine handles a fire for this automation (checking its conditions, asking first, running).</summary>
     bool IsBusy() => false;
 }
@@ -39,9 +41,30 @@ internal interface ITriggerSinkRunWindow
 /// <summary>Marker for triggers that watch files. The engine gives their automations a minimum cooldown so a run's own output can't start a loop.</summary>
 internal interface IFileWatchTrigger { }
 
+/// <summary>Tells one file from another at the same path: a new file that reuses a name has a different size or times.</summary>
+internal readonly record struct FileStamp(long Size, DateTime CreatedUtc, DateTime WrittenUtc)
+{
+    /// <summary>How the file at <paramref name="path"/> looks now, or null when there is no file there.</summary>
+    public static FileStamp? Of(string path)
+    {
+        try
+        {
+            var f = new FileInfo(path);
+            return f.Exists ? new FileStamp(f.Length, f.CreationTimeUtc, f.LastWriteTimeUtc) : null;
+        }
+        // Can't look: something may be there, so it matches nothing the run made or took away (it counts as a new file).
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return Unknown; }
+    }
+
+    /// <summary>A file that couldn't be looked at: equal to no stamp a run recorded.</summary>
+    public static readonly FileStamp Unknown = new(-1, DateTime.MinValue, DateTime.MinValue);
+}
+
 /// <summary>The result of one trigger firing.</summary>
 internal sealed record AutomationOutcome(bool Ran, RunResult? Result, string? SkipReason)
 {
+    /// <summary>The run never started because the automation was busy or cooling down: a folder watch keeps the files waiting.</summary>
+    public bool PutBack { get; init; }
     public ContentValue? Output => Ran && Result is { Status: RunStatus.Succeeded } r ? r.Output : null;
 }
 
@@ -72,19 +95,30 @@ public sealed class AutomationEngine : IDisposable
     private readonly HashSet<Guid> _running = new();
     private readonly Dictionary<Guid, DateTimeOffset> _runEnded = new();
     private readonly Dictionary<Guid, TouchedSet> _touched = new();
-    private readonly Dictionary<Guid, List<string>> _notHandled = new();
+    private readonly Dictionary<Guid, IFileQueueFeedback> _queues = new();
     /// <summary>How long what a run made is remembered, across runs, so late file events for it never start a new run.</summary>
     internal static readonly TimeSpan TouchedKeepFor = TimeSpan.FromMinutes(30);
 
-    /// <summary>Paths a run handled or made, each remembered for <see cref="TouchedKeepFor"/>.</summary>
+    /// <summary>
+    /// Files a run made or moved into place, each with its size and write time when the run ended, plus paths a run took away
+    /// (moved, renamed, deleted). Each is remembered for <see cref="TouchedKeepFor"/>. A file only counts as the run's own while
+    /// it is still that same file: a new download or scan that reuses the name is never mistaken for it.
+    /// </summary>
     internal sealed class TouchedSet
     {
-        private readonly Dictionary<string, DateTimeOffset> _at = new(StringComparer.OrdinalIgnoreCase);
-        public void Add(string path, DateTimeOffset now) => _at[path] = now;
-        public void Remove(string path) => _at.Remove(path);
-        public void Prune(DateTimeOffset now) { foreach (var k in _at.Where(e => now - e.Value > TouchedKeepFor).Select(e => e.Key).ToList()) _at.Remove(k); }
-        public bool Contains(string path, DateTimeOffset now) => _at.TryGetValue(path, out var t) && now - t <= TouchedKeepFor;
+        private readonly Dictionary<string, (FileStamp? Stamp, DateTimeOffset At)> _at = new(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The run made or moved this file into place; it looks like <paramref name="stamp"/> now.</summary>
+        public void AddMade(string path, FileStamp stamp, DateTimeOffset now) => _at[path] = (stamp, now);
+        /// <summary>The run took the file at this path away.</summary>
+        public void AddTakenAway(string path, DateTimeOffset now) => _at[path] = (null, now);
+        public void Prune(DateTimeOffset now) { foreach (var k in _at.Where(e => now - e.Value.At > TouchedKeepFor).Select(e => e.Key).ToList()) _at.Remove(k); }
+        /// <summary><paramref name="current"/>: how the path looks on disk now (null: nothing there).</summary>
+        public bool IsOwn(string path, FileStamp? current, DateTimeOffset now) =>
+            _at.TryGetValue(path, out var e) && now - e.At <= TouchedKeepFor && e.Stamp == current;
     }
+
+    /// <summary>How a file looks right now: null when there is no file at the path. Replaced in tests.</summary>
+    internal Func<string, FileStamp?> FileStamps { get; set; } = FileStamp.Of;
     private readonly Dictionary<Guid, Queue<DateTimeOffset>> _recentRuns = new();
     private readonly CancellationTokenSource _cts = new();
     private Timer? _reload;
@@ -344,16 +378,18 @@ public sealed class AutomationEngine : IDisposable
         public AutomationSink(AutomationEngine engine, Guid id) { _engine = engine; _id = id; }
         // Always hop to the thread pool: providers fire from hook and window threads that must never wait on the engine.
         public void Fire(ContentValue output, string? description = null) =>
-            _ = Task.Run(() => _engine.HandleFireAsync(_id, output, description));
+            _ = Task.Run(async () => _engine.FireEnded(_id, output, await _engine.HandleFireAsync(_id, output, description)));
         public void ReportProblem(string? message) => _engine.ReportProblem(_id, message);
         public bool IsOwnRunRecent(TimeSpan grace) => _engine.IsOwnRunRecent(_id, grace);
         public bool WasTouchedByOwnRun(string path) => _engine.WasTouchedByOwnRun(_id, path);
         public TimeSpan CooldownRemaining() => _engine.CooldownRemaining(_id);
-        public IReadOnlyList<string> TakeNotHandled() => _engine.TakeNotHandled(_id);
+        public void UseQueue(IFileQueueFeedback queue) { lock (_engine._gate) _engine._queues[_id] = queue; }
+        public void NoteLeftOut(string text) => _engine.Note(_id, ActivityKind.Skipped, text);
         public bool IsBusy() { lock (_engine._gate) return _engine._busy.Contains(_id); }
         public async Task<ContentValue?> FireAndWaitAsync(ContentValue output, string? description)
         {
             var outcome = await Task.Run(() => _engine.HandleFireAsync(_id, output, description));
+            _engine.FireEnded(_id, output, outcome);
             return outcome.Output;
         }
     }
@@ -380,13 +416,13 @@ public sealed class AutomationEngine : IDisposable
 
             lock (_gate)
             {
-                if (!_busy.Add(automationId)) return Skip("It was still busy with the last trigger.");
+                if (!_busy.Add(automationId)) return Skip("It was still busy with the last trigger.") with { PutBack = true };
             }
             try
             {
                 var now = _clock();
                 if (CooldownLeft(automation, now) > TimeSpan.Zero)
-                    return Skip($"It ran less than {DescribeSeconds(EffectiveCooldown(automation))} ago.");
+                    return Skip($"It ran less than {DescribeSeconds(EffectiveCooldown(automation))} ago.") with { PutBack = true };
 
                 if (!await ConditionsMetAsync(automation))
                     return Skip("The \"Only if…\" conditions weren't met.");
@@ -409,9 +445,9 @@ public sealed class AutomationEngine : IDisposable
                 lock (_gate)
                 {
                     // What earlier runs made stays remembered (for a while): their late file events must not start this automation again.
+                    // The files the run is handed are not remembered: only what it makes or moves into place counts as its own.
                     if (!_touched.TryGetValue(automationId, out touched!)) _touched[automationId] = touched = new TouchedSet();
                     touched.Prune(now);
-                    foreach (var p in output.OfType<PathItem>()) touched.Add(NormalizePath(p.Path), now);
                     _running.Add(automationId);
                 }
                 try { result = await RunAsync(shortcut, output, automation, description, isTest: false, touched); }
@@ -469,16 +505,19 @@ public sealed class AutomationEngine : IDisposable
     internal bool WasTouchedByOwnRun(Guid automationId, string path)
     {
         lock (_gate)
-            return _touched.TryGetValue(automationId, out var set) && set.Contains(NormalizePath(path), _clock());
+            return _touched.TryGetValue(automationId, out var set) && set.IsOwn(NormalizePath(path), FileStamps(path), _clock());
     }
 
-    internal IReadOnlyList<string> TakeNotHandled(Guid automationId)
+    /// <summary>A fire is over: tells the automation's folder watch, if it has one, what became of the files it handed over.</summary>
+    internal void FireEnded(Guid automationId, ContentValue output, AutomationOutcome outcome)
     {
-        lock (_gate)
-        {
-            if (!_notHandled.Remove(automationId, out var list)) return Array.Empty<string>();
-            return list;
-        }
+        IFileQueueFeedback? queue;
+        lock (_gate) queue = _queues.GetValueOrDefault(automationId);
+        if (queue is null) return;
+        var paths = output.OfType<PathItem>().Select(p => p.Path).ToList();
+        if (paths.Count == 0) return;
+        try { queue.RunEnded(paths, outcome.PutBack); }
+        catch (Exception ex) { TriggerLog.Write("Folder queue: " + ex.Message); }
     }
 
     internal TimeSpan CooldownRemaining(Guid automationId)
@@ -551,29 +590,63 @@ public sealed class AutomationEngine : IDisposable
 
     private static string NormalizePath(string path) => path.Trim().TrimEnd('\\', '/');
 
-    /// <summary>Collects the files each step gives back, so the folder trigger can tell the run's own output from new files.</summary>
+    /// <summary>
+    /// Collects what the run records in its file journal: files it made or moved into place, and paths it took away. When the run
+    /// ends, each made file is remembered with its size and time, so the folder trigger can tell the run's own output from a new
+    /// file, even one with the same name. Files a step leaves alone are passed to the folder watch, which may offer them again.
+    /// </summary>
     private sealed class TouchedPathsObserver : IRunObserver
     {
         private readonly TouchedSet _set;
         private readonly object _gate;
         private readonly Func<DateTimeOffset> _clock;
-        private readonly Action<string> _notHandled;
-        public TouchedPathsObserver(TouchedSet set, object gate, Func<DateTimeOffset> clock, Action<string> notHandled) { _set = set; _gate = gate; _clock = clock; _notHandled = notHandled; }
-        public void OnFilesNotHandled(IReadOnlyList<string> paths)
+        private readonly Func<string, FileStamp?> _stamps;
+        private readonly Func<string, bool> _offerAgain;
+        // Last thing the run did at each path: true = made or moved it there, false = took it away.
+        private readonly Dictionary<string, bool> _recorded = new(StringComparer.OrdinalIgnoreCase);
+        public TouchedPathsObserver(TouchedSet set, object gate, Func<DateTimeOffset> clock, Func<string, FileStamp?> stamps, Func<string, bool> offerAgain)
+        { _set = set; _gate = gate; _clock = clock; _stamps = stamps; _offerAgain = offerAgain; }
+
+        public bool OnFileNotHandled(string path) => _offerAgain(path);
+
+        public void OnFileRecorded(FileChangeKind kind, string path, string? from)
         {
-            // Left alone, so not "made by the run": it may fire again.
-            lock (_gate) foreach (var p in paths) _set.Remove(NormalizePath(p));
-            foreach (var p in paths) _notHandled(p);
+            lock (_recorded)
+            {
+                switch (kind)
+                {
+                    case FileChangeKind.Created or FileChangeKind.Replaced or FileChangeKind.Changed:
+                        _recorded[NormalizePath(path)] = true; break;
+                    case FileChangeKind.Moved or FileChangeKind.Renamed:
+                        if (from is not null) _recorded[NormalizePath(from)] = false;
+                        _recorded[NormalizePath(path)] = true; break;
+                    case FileChangeKind.Recycled or FileChangeKind.Deleted:
+                        _recorded[NormalizePath(path)] = false; break;
+                }
+            }
         }
-        public void Add(ContentValue value)
+
+        /// <summary>The run is over: remember what it made as it looks now, and what it took away.</summary>
+        public void Commit()
         {
-            var paths = value.OfType<PathItem>().Select(p => NormalizePath(p.Path)).ToList();
-            if (paths.Count == 0) return;
-            lock (_gate) { var now = _clock(); foreach (var p in paths) _set.Add(p, now); }
+            KeyValuePair<string, bool>[] items;
+            lock (_recorded) { items = _recorded.ToArray(); _recorded.Clear(); }
+            var stamped = items.Select(e => (Path: e.Key, Made: e.Value, Stamp: e.Value ? _stamps(e.Key) : null)).ToList();
+            lock (_gate)
+            {
+                var now = _clock();
+                foreach (var (path, made, stamp) in stamped)
+                {
+                    if (!made) _set.AddTakenAway(path, now);
+                    else if (stamp is { } st && st != FileStamp.Unknown) _set.AddMade(path, st, now);
+                    // Made, then gone again by the end of the run: nothing of it is left to mistake for a new file.
+                }
+            }
         }
+
         public void OnStepStarted(string uid) { }
-        public void OnStepFinished(string uid, ContentValue output, TimeSpan duration, string? error) => Add(output);
-        public void OnVariableSet(string name, ContentValue value) => Add(value);
+        public void OnStepFinished(string uid, ContentValue output, TimeSpan duration, string? error) { }
+        public void OnVariableSet(string name, ContentValue value) { }
         public void OnLog(string message) { }
     }
 
@@ -636,17 +709,23 @@ public sealed class AutomationEngine : IDisposable
         TouchedSet? touched = null)
     {
         RunResult result;
-        var observer = touched is null ? null : new TouchedPathsObserver(touched, _gate, _clock, p => { lock (_gate) { if (!_notHandled.TryGetValue(automation.Id, out var l)) _notHandled[automation.Id] = l = new(); l.Add(p); } });
+        var observer = touched is null ? null : new TouchedPathsObserver(touched, _gate, _clock, FileStamps, p =>
+        {
+            IFileQueueFeedback? queue;
+            lock (_gate) queue = _queues.GetValueOrDefault(automation.Id);
+            return queue?.OfferAgain(p) == true;
+        });
         try
         {
             result = await _services.Runner.RunAsync(shortcut.Id, input, new RunOptions { Source = RunSource.Automation, CancellationToken = _cts.Token, Observer = observer });
-            observer?.Add(result.Output);
         }
         catch (Exception ex)
         {
             TriggerLog.Write($"Running '{shortcut.Name}' threw: {ex}");
             result = new RunResult { ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Source = RunSource.Automation, Status = RunStatus.Failed, ErrorMessage = ex.Message, Started = _clock() };
         }
+        // Before the run window closes: what the run made must be known before the folder trigger looks at its events.
+        observer?.Commit();
 
         try
         {
