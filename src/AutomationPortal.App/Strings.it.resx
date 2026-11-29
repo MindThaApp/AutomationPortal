@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Scopri</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Il tasto Copilot apre Esecuzione rapida</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Scegli Automation Portal per il tasto Copilot nelle Impostazioni di Windows (Personalizzazione, Input testo) e con una pressione si apre Esecuzione rapida.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Il tasto Copilot apre Esecuzione rapida</value>
+  </data>
 </root>

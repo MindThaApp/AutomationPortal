@@ -61,6 +61,10 @@ if (Test-Path $layout) { Remove-Item $layout -Recurse -Force }
 New-Item -ItemType Directory -Force $layout | Out-Null
 Copy-Item (Join-Path $app '*') $layout -Recurse -Force
 Copy-Item (Join-Path $pkgDir 'Assets') (Join-Path $layout 'Assets') -Recurse -Force
+# The Copilot key extension declares a Public folder; MSIX only keeps a folder that holds a file.
+$pub = Join-Path $layout 'Public'
+New-Item -ItemType Directory -Force $pub | Out-Null
+Set-Content -Path (Join-Path $pub 'readme.txt') -Value 'Nothing here is shared.'
 
 $xml = Get-Content (Join-Path $pkgDir "AppxManifest.$Flavor.template.xml") -Raw -Encoding UTF8
 foreach ($prop in $id.PSObject.Properties) {

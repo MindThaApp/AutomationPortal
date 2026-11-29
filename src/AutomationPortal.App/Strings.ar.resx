@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_استكشاف</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>مفتاح Copilot يفتح التشغيل السريع</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>اختر Automation Portal لمفتاح Copilot في إعدادات Windows (التخصيص ثم إدخال النص)، وبضغطة واحدة يفتح التشغيل السريع.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>مفتاح Copilot يفتح التشغيل السريع</value>
+  </data>
 </root>

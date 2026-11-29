@@ -128,6 +128,8 @@ public partial class SettingsPage : UserControl, IAppPage
         _loading = true;
         var s = _host.Settings.Current;
         StartToggle.IsChecked = s.StartWithWindows;
+        CopilotKeyToggle.IsChecked = s.CopilotKeyOpensQuickRun;
+        CopilotKeyCard.Visibility = PackageIdentity.IsPackaged ? Visibility.Visible : Visibility.Collapsed;   // Windows only offers the key to packaged apps
         TrayToggle.IsChecked = s.KeepRunningInTray;
         ThemeBox.SelectedIndex = s.Theme switch { ThemeSetting.Light => 1, ThemeSetting.Dark => 2, _ => 0 };
         ShowAppearance(s);
@@ -234,6 +236,13 @@ public partial class SettingsPage : UserControl, IAppPage
     };
 
     // ---- general ---------------------------------------------------------------------------
+
+    private void OnCopilotKeyToggle(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        var on = CopilotKeyToggle.IsChecked == true;
+        _host.Settings.Update(s => s.CopilotKeyOpensQuickRun = on);
+    }
 
     private void OnStartToggle(object sender, RoutedEventArgs e)
     {

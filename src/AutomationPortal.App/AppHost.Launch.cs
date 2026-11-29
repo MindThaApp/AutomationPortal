@@ -228,6 +228,7 @@ public sealed partial class AppHost
             try { OpenNewShortcutForFiles(new NewShortcutRequest(launch.NewShortcutFiles, LaunchArguments.MissingNewShortcutFiles(launch.NewShortcutFiles), null)); }
             catch (Exception ex) { AppLog.Write("New shortcut from link failed: " + ex); }
         }
+        else if (first && Integration.CopilotKeyLaunch.ShouldOpenQuickRun(launch, Settings.Current.CopilotKeyOpensQuickRun)) ShowQuickRun();   // the Copilot key points at this app
         else if (launch.Open) ShowMainWindow(Enum.TryParse<AppPage>(launch.OpenPage, ignoreCase: true, out var page) ? new NavTarget(page) : null);
         else if (!first && !launch.Background) ShowMainWindow();   // opening Automation Portal again brings the window forward
     }
