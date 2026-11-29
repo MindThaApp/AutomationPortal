@@ -962,4 +962,16 @@
   <data name="FileVerb_Replace" xml:space="preserve"><value>replace</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
   <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>recipient</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value><comment>Word or pattern used inside messages shown to the user.</comment></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Needs a Copilot+ PC</value><comment>Tooltip on a picture action that this PC can't run.</comment></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Turned off in Windows settings. Turn on AI features for Automation Portal to use this.</value><comment>Message when the user switched the feature off.</comment></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows couldn't set up the on-device picture features. Try again in a moment.</value><comment>Message when setup failed.</comment></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Remove Background</value><comment>Name of the action.</comment></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Cut the subject out of {images}</value><comment>Sentence describing the step. Words in braces are option names and must stay unchanged.</comment></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Cuts out the main subject and saves a new PNG with a transparent background, right next to the original. Runs on your PC and needs a Copilot+ PC.</value><comment>Longer help for the action.</comment></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Cut-out pictures</value><comment>Name of the result.</comment></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Couldn't find a subject to cut out in {0}.</value><comment>Error. {0} is a file name.</comment></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Read Text in Image</value><comment>Name of the action.</comment></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Read the text in {images}</value><comment>Sentence describing the step. Words in braces are option names and must stay unchanged.</comment></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Reads the text in a picture or screenshot on your PC and returns it as text. Needs a Copilot+ PC.</value><comment>Longer help for the action.</comment></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Text from pictures</value><comment>Name of the result.</comment></data>
 </root>
