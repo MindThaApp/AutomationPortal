@@ -263,7 +263,7 @@
     <value>{0} इस PC पर उपलब्ध नहीं है।</value>
   </data>
   <data name="AiProviderStore_Message_ConnectedToModelAvailable" xml:space="preserve">
-    <value>{0} से कनेक्ट हो गया। {1} मॉडल{2} उपलब्ध।</value>
+    <value>{0} से कनेक्ट हो गया। {1} मॉडल उपलब्ध।</value>
   </data>
   <data name="AiProviderStore_Message_ConnectedTo" xml:space="preserve">
     <value>{0} से कनेक्ट हो गया।</value>
@@ -2103,5 +2103,758 @@
   </data>
   <data name="AddTextToImageAction_Param_font_Label" xml:space="preserve">
     <value>फ़ॉन्ट</value>
+  </data>
+  <data name="AddTextToImageAction_Error_TypeTheTextTo" xml:space="preserve">
+    <value>तस्वीरों पर डालने के लिए टेक्स्ट लिखें।</value>
+  </data>
+  <data name="ImageEngine_Noun_EditPictures" xml:space="preserve">
+    <value>तस्वीरें संपादित करें</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAWidthBigger" xml:space="preserve">
+    <value>0 से बड़ी चौड़ाई दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAHeightBigger" xml:space="preserve">
+    <value>0 से बड़ी ऊँचाई दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_EnterASizeBigger" xml:space="preserve">
+    <value>0 से बड़ा आकार दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAPercentageBigger" xml:space="preserve">
+    <value>0 से बड़ा प्रतिशत दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_ChooseHowToResize" xml:space="preserve">
+    <value>चुनें कि तस्वीरों का आकार कैसे बदलना है।</value>
+  </data>
+  <data name="ImageEngine_Error_ThatWouldMakeThe" xml:space="preserve">
+    <value>इससे तस्वीर बहुत बड़ी हो जाएगी। कोई छोटा आकार चुनें।</value>
+  </data>
+  <data name="ImageEngine_Error_TheCropAreaStarts" xml:space="preserve">
+    <value>क्रॉप का क्षेत्र तस्वीर के बाहर से शुरू होता है ({0} × {1} पिक्सेल)। बायाँ/ऊपर की स्थिति कम करें।</value>
+  </data>
+  <data name="ImageEngine_Error_DonTKnowThe" xml:space="preserve">
+    <value>आकार '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTOpenAs" xml:space="preserve">
+    <value>'{0}' को तस्वीर के रूप में खोला नहीं जा सका। हो सकता है वह ख़राब हो या ऐसे फ़ॉर्मैट में हो जिसे Windows नहीं पढ़ सकता।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTSaveThe" xml:space="preserve">
+    <value>तस्वीर '{0}' को {1} के रूप में सहेजा नहीं जा सका। कोई दूसरा तस्वीर प्रकार चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTSaveThe2" xml:space="preserve">
+    <value>तस्वीर '{0}' सहेजी नहीं जा सकी। जाँचें कि फ़ोल्डर मौजूद है और आप वहाँ सहेज सकते हैं।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_DonTKnowThe" xml:space="preserve">
+    <value>रोटेशन '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_DonTKnowThe2" xml:space="preserve">
+    <value>रंग '{0}' अज्ञात है। red जैसा कोई नाम, या #FF8800 जैसा कोड इस्तेमाल करें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_TypeTheTextTo" xml:space="preserve">
+    <value>तस्वीर पर डालने के लिए टेक्स्ट लिखें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_ChooseAtLeastOne" xml:space="preserve">
+    <value>जोड़ने के लिए कम से कम एक तस्वीर चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_TheCombinedPictureWould" xml:space="preserve">
+    <value>जोड़ी गई तस्वीर बहुत बड़ी हो जाएगी। कम या छोटी तस्वीरें इस्तेमाल करें, या "सबको एक जैसे आकार का बनाएँ" बंद करें।</value>
+  </data>
+  <data name="AddCalendarEventAction_Title" xml:space="preserve">
+    <value>कैलेंडर इवेंट जोड़ें</value>
+  </data>
+  <data name="AddCalendarEventAction_Summary" xml:space="preserve">
+    <value>{start} को इवेंट {title} जोड़ें</value>
+  </data>
+  <data name="AddCalendarEventAction_Description" xml:space="preserve">
+    <value>आपके कैलेंडर में इवेंट जोड़ता है। क्लासिक Outlook इंस्टॉल होने पर वह सीधे आपके Outlook कैलेंडर में चला जाता है; नहीं तो Automation Portal आपके डिफ़ॉल्ट कैलेंडर ऐप में एक .ics फ़ाइल खोलता है ताकि आप पुष्टि कर सकें।</value>
+  </data>
+  <data name="AddCalendarEventAction_OutputName" xml:space="preserve">
+    <value>कैलेंडर इवेंट</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_title_Label" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_title_Placeholder" xml:space="preserve">
+    <value>जैसे: टीम लंच</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_start_Label" xml:space="preserve">
+    <value>शुरू होता है</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_length_Label" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_allDay_Label" xml:space="preserve">
+    <value>पूरे दिन</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_location_Label" xml:space="preserve">
+    <value>जगह</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_notes_Label" xml:space="preserve">
+    <value>नोट्स</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_alert_Label" xml:space="preserve">
+    <value>इतने पहले याद दिलाएँ</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_alert_Hint" xml:space="preserve">
+    <value>0 का मतलब कोई रिमाइंडर नहीं।</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_TypeATitleFor" xml:space="preserve">
+    <value>इवेंट के लिए शीर्षक लिखें।</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_ChooseWhenTheEvent" xml:space="preserve">
+    <value>चुनें कि इवेंट कब शुरू होता है।</value>
+  </data>
+  <data name="AddCalendarEventAction_Progress_AddedToYourOutlook" xml:space="preserve">
+    <value>आपके Outlook कैलेंडर में जोड़ दिया गया</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>कैलेंडर इवेंट खोला नहीं जा सका। Windows सेटिंग्स › डिफ़ॉल्ट ऐप्स में .ics फ़ाइलों के लिए कोई कैलेंडर ऐप चुनें।</value>
+  </data>
+  <data name="AddCalendarEventAction_Progress_OpenedTheEventIn" xml:space="preserve">
+    <value>इवेंट आपके कैलेंडर ऐप में खोला गया</value>
+  </data>
+  <data name="GetCalendarEventsAction_Title" xml:space="preserve">
+    <value>कैलेंडर इवेंट पाएँ</value>
+  </data>
+  <data name="GetCalendarEventsAction_Summary" xml:space="preserve">
+    <value>अगले {days} दिनों के इवेंट पाएँ</value>
+  </data>
+  <data name="GetCalendarEventsAction_Description" xml:space="preserve">
+    <value>आपके कैलेंडर से आने वाले इवेंट पढ़ता है। यह सिर्फ़ क्लासिक Outlook इंस्टॉल होने पर काम करता है — Windows के नए Outlook को पढ़ा नहीं जा सकता।</value>
+  </data>
+  <data name="GetCalendarEventsAction_OutputName" xml:space="preserve">
+    <value>कैलेंडर इवेंट</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_days_Label" xml:space="preserve">
+    <value>दिन</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_from_Label" xml:space="preserve">
+    <value>शुरुआत</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_from_Hint" xml:space="preserve">
+    <value>आज से शुरू करने के लिए खाली छोड़ें।</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_max_Label" xml:space="preserve">
+    <value>अधिकतम</value>
+  </data>
+  <data name="GetCalendarEventsAction_Error_ReadingCalendarEventsNeeds" xml:space="preserve">
+    <value>कैलेंडर इवेंट पढ़ने के लिए क्लासिक Outlook चाहिए, जो इस PC पर इंस्टॉल नहीं है। (Windows के नए Outlook को दूसरे ऐप नहीं पढ़ सकते।)</value>
+  </data>
+  <data name="MailTo_Error_DoesnTLookLike" xml:space="preserve">
+    <value>'{0}' ईमेल पते जैसा नहीं दिखता। {1} जाँचें।</value>
+  </data>
+  <data name="MailParams_Param_to_Label" xml:space="preserve">
+    <value>प्रति</value>
+  </data>
+  <data name="MailParams_Param_to_Placeholder" xml:space="preserve">
+    <value>name@example.com; another@example.com</value>
+  </data>
+  <data name="MailParams_Param_subject_Label" xml:space="preserve">
+    <value>विषय</value>
+  </data>
+  <data name="MailParams_Param_body_Label" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="MailParams_Param_attachments_Label" xml:space="preserve">
+    <value>अटैचमेंट</value>
+  </data>
+  <data name="MailParams_Param_attachments_Hint" xml:space="preserve">
+    <value>अटैचमेंट के लिए क्लासिक Outlook चाहिए। उसके बिना सिर्फ़ सादा संदेश खुलता है।</value>
+  </data>
+  <data name="MailParams_Param_cc_Label" xml:space="preserve">
+    <value>कॉपी प्रति (Cc)</value>
+  </data>
+  <data name="MailParams_Noun_ToAddress" xml:space="preserve">
+    <value>प्रति का पता</value>
+  </data>
+  <data name="MailParams_Error_TypeWhoTheEmail" xml:space="preserve">
+    <value>"प्रति" बॉक्स में लिखें कि ईमेल किसके लिए है।</value>
+  </data>
+  <data name="MailParams_Noun_CcAddress" xml:space="preserve">
+    <value>Cc का पता</value>
+  </data>
+  <data name="MailParams_Error_CouldnTFindThe" xml:space="preserve">
+    <value>अटैचमेंट '{0}' नहीं मिला। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="ComposeEmailAction_Title" xml:space="preserve">
+    <value>ईमेल लिखें</value>
+  </data>
+  <data name="ComposeEmailAction_Summary" xml:space="preserve">
+    <value>{subject} के बारे में {to} को ईमेल लिखें</value>
+  </data>
+  <data name="ComposeEmailAction_Description" xml:space="preserve">
+    <value>एक नया ईमेल खोलता है, जो आपके जाँचने और भेजने के लिए तैयार होता है। क्लासिक Outlook के साथ उसमें अटैचमेंट शामिल हो सकते हैं; नहीं तो आपका डिफ़ॉल्ट ईमेल ऐप संदेश के साथ खुलता है (उस तरह अटैचमेंट नहीं जोड़े जा सकते)।</value>
+  </data>
+  <data name="ComposeEmailAction_OutputName" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="ComposeEmailAction_Progress_AttachmentsWereLeftOut" xml:space="preserve">
+    <value>अटैचमेंट छोड़ दिए गए: उन्हें जोड़ने के लिए क्लासिक Outlook चाहिए।</value>
+  </data>
+  <data name="ComposeEmailAction_Error_CouldnTOpenAn" xml:space="preserve">
+    <value>ईमेल ऐप खोला नहीं जा सका। Windows सेटिंग्स › डिफ़ॉल्ट ऐप्स में कोई डिफ़ॉल्ट ईमेल ऐप चुनें।</value>
+  </data>
+  <data name="SendEmailAction_Title" xml:space="preserve">
+    <value>Outlook से ईमेल भेजें</value>
+  </data>
+  <data name="SendEmailAction_Summary" xml:space="preserve">
+    <value>{subject} के बारे में {to} को ईमेल भेजें</value>
+  </data>
+  <data name="SendEmailAction_Description" xml:space="preserve">
+    <value>क्लासिक Outlook के ज़रिए ईमेल भेजता है। डिफ़ॉल्ट रूप से संदेश पहले आपको दिखाया जाता है ताकि भेजने से पहले आप उसे जाँच सकें। क्लासिक Outlook ज़रूरी है।</value>
+  </data>
+  <data name="SendEmailAction_OutputName" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="SendEmailAction_Param_showFirst_Label" xml:space="preserve">
+    <value>भेजने से पहले ईमेल दिखाएँ</value>
+  </data>
+  <data name="SendEmailAction_Param_showFirst_Hint" xml:space="preserve">
+    <value>इसे सिर्फ़ तभी बंद करें जब आप पक्के हों — ईमेल तुरंत भेज दिया जाता है और वापस नहीं लिया जा सकता।</value>
+  </data>
+  <data name="SendEmailAction_Error_SendingNeedsClassicOutlook" xml:space="preserve">
+    <value>भेजने के लिए क्लासिक Outlook चाहिए, जो इस PC पर इंस्टॉल नहीं है। संदेश को अपने ईमेल ऐप में खोलने के लिए इसके बजाय "ईमेल लिखें" इस्तेमाल करें।</value>
+  </data>
+  <data name="SendEmailAction_Progress_OpenedTheEmailIn" xml:space="preserve">
+    <value>ईमेल Outlook में खोला गया</value>
+  </data>
+  <data name="SendEmailAction_Progress_EmailSent" xml:space="preserve">
+    <value>ईमेल भेज दिया गया</value>
+  </data>
+  <data name="OutlookBridge_Message_ClassicOutlookIsnT" xml:space="preserve">
+    <value>क्लासिक Outlook इस PC पर इंस्टॉल नहीं है।</value>
+  </data>
+  <data name="OutlookBridge_Message_OutlookDidnTRespond" xml:space="preserve">
+    <value>Outlook ने जवाब नहीं दिया। क्लासिक Outlook को एक बार खोलें, पक्का करें कि कोई खाता सेट है, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="NtfyRequest_Label_Normal" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="NtfyRequest_Label_LowestSilent" xml:space="preserve">
+    <value>सबसे कम (बिना आवाज़)</value>
+  </data>
+  <data name="NtfyRequest_Label_Low" xml:space="preserve">
+    <value>कम</value>
+  </data>
+  <data name="NtfyRequest_Label_High" xml:space="preserve">
+    <value>ज़्यादा</value>
+  </data>
+  <data name="NtfyRequest_Label_Urgent" xml:space="preserve">
+    <value>अत्यावश्यक</value>
+  </data>
+  <data name="NtfyRequest_Error_ChooseATopicName" xml:space="preserve">
+    <value>"मेरे फ़ोन पर भेजें" के लिए एक टॉपिक नाम चुनें: क्रिया में कोई नाम लिखें (लंबा और अंदाज़ा लगाने में मुश्किल नाम सबसे अच्छा रहता है), फिर अपने फ़ोन के मुफ़्त ntfy ऐप में उसी टॉपिक को सब्सक्राइब करें।</value>
+  </data>
+  <data name="NtfyRequest_Error_ATopicNameCan" xml:space="preserve">
+    <value>टॉपिक नाम में सिर्फ़ अक्षर, अंक, डैश और अंडरस्कोर हो सकते हैं (अधिकतम 64 वर्ण)।</value>
+  </data>
+  <data name="NtfyRequest_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>भेजने के लिए कुछ नहीं है। पहले कोई संदेश लिखें।</value>
+  </data>
+  <data name="NtfyRequest_Error_IsnTAWeb" xml:space="preserve">
+    <value>'{0}' वेब लिंक नहीं है। https:// से शुरू होने वाला लिंक इस्तेमाल करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Title" xml:space="preserve">
+    <value>मेरे फ़ोन पर भेजें</value>
+  </data>
+  <data name="SendToPhoneAction_Summary" xml:space="preserve">
+    <value>{message} मेरे फ़ोन पर भेजें</value>
+  </data>
+  <data name="SendToPhoneAction_Description" xml:space="preserve">
+    <value>मुफ़्त ntfy सेवा से आपके फ़ोन पर नोटिफ़िकेशन भेजता है। अपने फ़ोन (Android या iPhone) में मुफ़्त ntfy ऐप इंस्टॉल करें, वही टॉपिक नाम सब्सक्राइब करें, और संदेश तुरंत दिखने लगते हैं। जो भी आपका टॉपिक नाम जानता है, वह आपका भेजा संदेश पढ़ सकता है, इसलिए लंबा और अंदाज़ा लगाने में मुश्किल नाम चुनें।</value>
+  </data>
+  <data name="SendToPhoneAction_OutputName" xml:space="preserve">
+    <value>भेजा गया संदेश</value>
+  </data>
+  <data name="SendToPhoneAction_Param_message_Label" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="SendToPhoneAction_Param_title_Label" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Label" xml:space="preserve">
+    <value>टॉपिक का नाम</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Placeholder" xml:space="preserve">
+    <value>सेटिंग्स वाला नाम इस्तेमाल करने के लिए खाली छोड़ें</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Hint" xml:space="preserve">
+    <value>यह उस टॉपिक से मेल खाना चाहिए जिसे आपने ntfy ऐप में सब्सक्राइब किया है।</value>
+  </data>
+  <data name="SendToPhoneAction_Param_priority_Label" xml:space="preserve">
+    <value>महत्त्व</value>
+  </data>
+  <data name="SendToPhoneAction_Param_click_Label" xml:space="preserve">
+    <value>टैप करने पर यह लिंक खोलें</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Label" xml:space="preserve">
+    <value>टैग</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Placeholder" xml:space="preserve">
+    <value>जैसे: warning, tada</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Hint" xml:space="preserve">
+    <value>कॉमा से अलग किए हुए। इमोजी के नाम (जैसे tada) इमोजी के रूप में दिखते हैं।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfySaysYouRe" xml:space="preserve">
+    <value>ntfy कहता है कि आप बहुत तेज़ी से भेज रहे हैं। एक मिनट रुककर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfyCouldnTDeliver" xml:space="preserve">
+    <value>ntfy संदेश पहुँचा नहीं सका ({0} {1})। टॉपिक नाम जाँचें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_CouldnTReachNtfy" xml:space="preserve">
+    <value>ntfy तक नहीं पहुँच सके। अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfyTookTooLong" xml:space="preserve">
+    <value>ntfy को उत्तर देने में बहुत समय लगा। अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="ShareAction_Title" xml:space="preserve">
+    <value>साझा करें…</value>
+  </data>
+  <data name="ShareAction_Summary" xml:space="preserve">
+    <value>{items} साझा करें</value>
+  </data>
+  <data name="ShareAction_Description" xml:space="preserve">
+    <value>Windows का शेयर विंडो खोलता है ताकि आप टेक्स्ट, लिंक या फ़ाइलें किसी ऐप, किसी संपर्क या पास के डिवाइस को भेज सकें। यह एक बेस्ट-एफ़र्ट सुविधा है और हर सेटअप में काम नहीं कर सकती।</value>
+  </data>
+  <data name="ShareAction_OutputName" xml:space="preserve">
+    <value>साझा की गई चीज़ें</value>
+  </data>
+  <data name="ShareAction_Param_items_Label" xml:space="preserve">
+    <value>क्या साझा करना है</value>
+  </data>
+  <data name="ShareAction_Param_title_Label" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="ShareAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>साझा करने के लिए कुछ नहीं है। पहले कुछ टेक्स्ट, लिंक या फ़ाइलें जोड़ें।</value>
+  </data>
+  <data name="ShareAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>Windows का शेयर विंडो खोला नहीं जा सका। दोबारा कोशिश करें, या इसके बजाय "मेरे फ़ोन पर भेजें", "ईमेल लिखें" या "फ़ाइल सहेजें" इस्तेमाल करें।</value>
+  </data>
+  <data name="NoteStore_Error_CouldnTSaveThe" xml:space="preserve">
+    <value>नोट '{0}' सहेजा नहीं जा सका। जाँचें कि नोट्स फ़ोल्डर मौजूद है और नोट कहीं और खुला नहीं है।</value>
+  </data>
+  <data name="NoteStore_Error_YouDonTHave" xml:space="preserve">
+    <value>आपके पास अभी कोई नोट नहीं है। पहले "नोट में जोड़ें" इस्तेमाल करें।</value>
+  </data>
+  <data name="NoteStore_Error_CouldnTFindA" xml:space="preserve">
+    <value>'{0}' नाम का कोई नोट नहीं मिला। नाम जाँचें, या उसे शुरू करने के लिए "नोट में जोड़ें" इस्तेमाल करें।</value>
+  </data>
+  <data name="NoteParams_Param_folder_Label" xml:space="preserve">
+    <value>नोट्स फ़ोल्डर</value>
+  </data>
+  <data name="NoteParams_Param_folder_Hint" xml:space="preserve">
+    <value>Documents\Automation Portal Notes इस्तेमाल करने के लिए खाली छोड़ें।</value>
+  </data>
+  <data name="AddToNoteAction_Title" xml:space="preserve">
+    <value>नोट में जोड़ें</value>
+  </data>
+  <data name="AddToNoteAction_Summary" xml:space="preserve">
+    <value>नोट {name} में {text} जोड़ें</value>
+  </data>
+  <data name="AddToNoteAction_Description" xml:space="preserve">
+    <value>Documents\Automation Portal Notes में Markdown फ़ाइल के रूप में रखे नोट में टेक्स्ट जोड़ता है। अगर नोट मौजूद नहीं है, तो वह बना दिया जाता है।</value>
+  </data>
+  <data name="AddToNoteAction_OutputName" xml:space="preserve">
+    <value>नोट</value>
+  </data>
+  <data name="AddToNoteAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="AddToNoteAction_Param_name_Label" xml:space="preserve">
+    <value>नोट का नाम</value>
+  </data>
+  <data name="AddToNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>जैसे: विचार</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Label" xml:space="preserve">
+    <value>इसे यहाँ जोड़ें:</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Choice_bottom" xml:space="preserve">
+    <value>नीचे</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Choice_top" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="AddToNoteAction_Param_timestamp_Label" xml:space="preserve">
+    <value>तारीख़ और समय जोड़ें</value>
+  </data>
+  <data name="AddToNoteAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>नोट में जोड़ने के लिए कुछ नहीं है। पहले कुछ टेक्स्ट लिखें।</value>
+  </data>
+  <data name="GetNoteAction_Title" xml:space="preserve">
+    <value>नोट पाएँ</value>
+  </data>
+  <data name="GetNoteAction_Summary" xml:space="preserve">
+    <value>नोट {name} का टेक्स्ट पाएँ</value>
+  </data>
+  <data name="GetNoteAction_Description" xml:space="preserve">
+    <value>Documents\Automation Portal Notes से कोई नोट पढ़ता है। आपका आख़िरी बदला हुआ नोट पाने के लिए नाम खाली छोड़ें।</value>
+  </data>
+  <data name="GetNoteAction_OutputName" xml:space="preserve">
+    <value>नोट का टेक्स्ट</value>
+  </data>
+  <data name="GetNoteAction_Param_name_Label" xml:space="preserve">
+    <value>नोट का नाम</value>
+  </data>
+  <data name="GetNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>खाली = सबसे नया नोट</value>
+  </data>
+  <data name="GetNoteAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>नोट '{0}' पढ़ा नहीं जा सका। इसे इस्तेमाल कर रहे किसी भी प्रोग्राम को बंद करें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="OpenNoteAction_Title" xml:space="preserve">
+    <value>नोट खोलें</value>
+  </data>
+  <data name="OpenNoteAction_Summary" xml:space="preserve">
+    <value>नोट {name} खोलें</value>
+  </data>
+  <data name="OpenNoteAction_Description" xml:space="preserve">
+    <value>Windows जिस प्रोग्राम को Markdown फ़ाइलों के लिए इस्तेमाल करता है, उसमें नोट खोलता है। आपका आख़िरी बदला हुआ नोट खोलने के लिए नाम खाली छोड़ें।</value>
+  </data>
+  <data name="OpenNoteAction_OutputName" xml:space="preserve">
+    <value>नोट</value>
+  </data>
+  <data name="OpenNoteAction_Param_name_Label" xml:space="preserve">
+    <value>नोट का नाम</value>
+  </data>
+  <data name="OpenNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>खाली = सबसे नया नोट</value>
+  </data>
+  <data name="OpenNoteAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>नोट खोला नहीं जा सका। Windows सेटिंग्स में .md फ़ाइलों के लिए कोई प्रोग्राम चुनें।</value>
+  </data>
+  <data name="ReminderHelpers_Error_CouldnTFindA" xml:space="preserve">
+    <value>'{0}' नाम का कोई शॉर्टकट नहीं मिला। नाम जाँचें।</value>
+  </data>
+  <data name="RemindMeAction_Title" xml:space="preserve">
+    <value>मुझे याद दिलाएँ</value>
+  </data>
+  <data name="RemindMeAction_Summary" xml:space="preserve">
+    <value>याद दिलाएँ {title}, {mode} {when}{after}</value>
+  </data>
+  <data name="RemindMeAction_Description" xml:space="preserve">
+    <value>आपके चुने समय पर, या कुछ मिनट बाद, एक नोटिफ़िकेशन दिखाता है। समय आने पर यह कोई शॉर्टकट भी चला सकता है। Automation Portal बंद करने पर भी रिमाइंडर बने रहते हैं।</value>
+  </data>
+  <data name="RemindMeAction_OutputName" xml:space="preserve">
+    <value>रिमाइंडर का समय</value>
+  </data>
+  <data name="RemindMeAction_Param_title_Label" xml:space="preserve">
+    <value>रिमाइंडर</value>
+  </data>
+  <data name="RemindMeAction_Param_title_Placeholder" xml:space="preserve">
+    <value>जैसे: डेंटिस्ट को फ़ोन करना</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Label" xml:space="preserve">
+    <value>कब</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Choice_in" xml:space="preserve">
+    <value>इतने समय बाद:</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Choice_at" xml:space="preserve">
+    <value>इस समय:</value>
+  </data>
+  <data name="RemindMeAction_Param_when_Label" xml:space="preserve">
+    <value>तारीख़ और समय</value>
+  </data>
+  <data name="RemindMeAction_Param_after_Label" xml:space="preserve">
+    <value>अब से कितनी देर में</value>
+  </data>
+  <data name="RemindMeAction_Param_notes_Label" xml:space="preserve">
+    <value>और ब्योरा</value>
+  </data>
+  <data name="RemindMeAction_Param_shortcut_Label" xml:space="preserve">
+    <value>यह शॉर्टकट भी चलाएँ</value>
+  </data>
+  <data name="RemindMeAction_Param_sound_Label" xml:space="preserve">
+    <value>आवाज़ बजाएँ</value>
+  </data>
+  <data name="RemindMeAction_Error_TypeWhatYouWant" xml:space="preserve">
+    <value>लिखें कि आप किस बारे में याद दिलाया जाना चाहते हैं।</value>
+  </data>
+  <data name="RemindMeAction_Error_ChooseTheDateAnd" xml:space="preserve">
+    <value>रिमाइंडर के लिए तारीख़ और समय चुनें।</value>
+  </data>
+  <data name="RemindMeAction_Error_ThatTimeHasAlready" xml:space="preserve">
+    <value>वह समय बीत चुका है। भविष्य का कोई समय चुनें।</value>
+  </data>
+  <data name="RemindMeAction_Error_ChooseHowLongFrom" xml:space="preserve">
+    <value>चुनें कि रिमाइंडर अब से कितनी देर बाद दिखे।</value>
+  </data>
+  <data name="StartTimerAction_Title" xml:space="preserve">
+    <value>टाइमर शुरू करें</value>
+  </data>
+  <data name="StartTimerAction_Summary" xml:space="preserve">
+    <value>{duration} का टाइमर शुरू करें</value>
+  </data>
+  <data name="StartTimerAction_Description" xml:space="preserve">
+    <value>बैकग्राउंड में उल्टी गिनती शुरू करता है और ख़त्म होने पर एक नोटिफ़िकेशन दिखाता है। शॉर्टकट तुरंत आगे बढ़ जाता है — अगर आप उसे रोकना चाहते हैं तो "प्रतीक्षा करें" इस्तेमाल करें।</value>
+  </data>
+  <data name="StartTimerAction_OutputName" xml:space="preserve">
+    <value>टाइमर ख़त्म</value>
+  </data>
+  <data name="StartTimerAction_Param_duration_Label" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="StartTimerAction_Param_label_Label" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="StartTimerAction_Param_shortcut_Label" xml:space="preserve">
+    <value>यह शॉर्टकट भी चलाएँ</value>
+  </data>
+  <data name="StartTimerAction_Param_sound_Label" xml:space="preserve">
+    <value>आवाज़ बजाएँ</value>
+  </data>
+  <data name="StartTimerAction_Error_ChooseHowLongThe" xml:space="preserve">
+    <value>चुनें कि टाइमर कितनी देर चले।</value>
+  </data>
+  <data name="ListRemindersAction_Title" xml:space="preserve">
+    <value>आने वाले रिमाइंडर पाएँ</value>
+  </data>
+  <data name="ListRemindersAction_Summary" xml:space="preserve">
+    <value>आने वाले रिमाइंडर पाएँ</value>
+  </data>
+  <data name="ListRemindersAction_Description" xml:space="preserve">
+    <value>वे रिमाइंडर और टाइमर सूचीबद्ध करता है जो अभी बजे नहीं हैं, सबसे जल्दी वाला पहले।</value>
+  </data>
+  <data name="ListRemindersAction_OutputName" xml:space="preserve">
+    <value>रिमाइंडर</value>
+  </data>
+  <data name="ListRemindersAction_Param_days_Label" xml:space="preserve">
+    <value>सिर्फ़ अगले</value>
+  </data>
+  <data name="ListRemindersAction_Param_days_Hint" xml:space="preserve">
+    <value>0 का मतलब सभी।</value>
+  </data>
+  <data name="PageRanges_Error_ThePDFHasPage" xml:space="preserve">
+    <value>PDF में {0} पेज हैं, लेकिन आपने पेज {2} माँगा। 1 और {0} के बीच के पेज इस्तेमाल करें।</value>
+  </data>
+  <data name="PageRanges_Error_TypeThePagesYou" xml:space="preserve">
+    <value>वे पेज लिखें जो आप चाहते हैं, जैसे 1-3, 5।</value>
+  </data>
+  <data name="PageRanges_Error_CouldnTUnderstandThe" xml:space="preserve">
+    <value>पेज '{0}' समझ में नहीं आए। 1-3, 5 जैसी संख्याएँ इस्तेमाल करें।</value>
+  </data>
+  <data name="PdfParams_Noun_PDFFiles" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="PdfParams_Error_IsnTAPDF" xml:space="preserve">
+    <value>'{0}' PDF नहीं है। PDF फ़ाइलें चुनें।</value>
+  </data>
+  <data name="MakePdfAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>PDF में डालने के लिए कुछ नहीं है। पहले कुछ तस्वीरें, टेक्स्ट या फ़ाइलें चुनें।</value>
+  </data>
+  <data name="MakePdfAction_Title" xml:space="preserve">
+    <value>PDF बनाएँ</value>
+  </data>
+  <data name="MakePdfAction_Summary" xml:space="preserve">
+    <value>{items} से PDF बनाएँ</value>
+  </data>
+  <data name="MakePdfAction_Description" xml:space="preserve">
+    <value>तस्वीरों, टेक्स्ट या दस्तावेज़ों को एक PDF में बदलता है — हर तस्वीर के लिए एक पेज, और टेक्स्ट ज़रूरत के हिसाब से जितने पेजों में फैलना हो उतने में। आपकी शामिल की हुई PDF पेज-दर-पेज जोड़ी जाती हैं।</value>
+  </data>
+  <data name="MakePdfAction_OutputName" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="MakePdfAction_Param_items_Label" xml:space="preserve">
+    <value>तस्वीरें, टेक्स्ट या फ़ाइलें</value>
+  </data>
+  <data name="MakePdfAction_Param_pageSize_Label" xml:space="preserve">
+    <value>पेज का आकार</value>
+  </data>
+  <data name="MakePdfAction_Param_pageSize_Choice_letter" xml:space="preserve">
+    <value>US Letter</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Label" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Choice_fit" xml:space="preserve">
+    <value>पेज पर फ़िट करें</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Choice_original" xml:space="preserve">
+    <value>पेज को तस्वीर जितना बड़ा बनाएँ</value>
+  </data>
+  <data name="MakePdfAction_Param_margin_Label" xml:space="preserve">
+    <value>हाशिया</value>
+  </data>
+  <data name="MakePdfAction_Param_fontSize_Label" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="MakePdfAction_Param_font_Label" xml:space="preserve">
+    <value>टेक्स्ट का फ़ॉन्ट</value>
+  </data>
+  <data name="MakePdfAction_Param_font_Hint" xml:space="preserve">
+    <value>इस PC पर इंस्टॉल कोई भी फ़ॉन्ट। दाएँ-से-बाएँ और जटिल लिपियाँ सही आकार में न दिखें, ऐसा हो सकता है।</value>
+  </data>
+  <data name="MakePdfAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="MergePdfAction_Error_ChooseAtLeastTwo" xml:space="preserve">
+    <value>जोड़ने के लिए कम से कम दो PDF चुनें।</value>
+  </data>
+  <data name="MergePdfAction_Title" xml:space="preserve">
+    <value>PDF जोड़ें</value>
+  </data>
+  <data name="MergePdfAction_Summary" xml:space="preserve">
+    <value>{files} को एक PDF में जोड़ें</value>
+  </data>
+  <data name="MergePdfAction_Description" xml:space="preserve">
+    <value>कई PDF को आपके दिए क्रम में एक में जोड़ता है।</value>
+  </data>
+  <data name="MergePdfAction_OutputName" xml:space="preserve">
+    <value>जोड़ी गई PDF</value>
+  </data>
+  <data name="MergePdfAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="MergePdfAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="SplitPdfAction_Title" xml:space="preserve">
+    <value>PDF बाँटें</value>
+  </data>
+  <data name="SplitPdfAction_Summary" xml:space="preserve">
+    <value>{files} को बाँटें {mode} {pages}{chunk}</value>
+  </data>
+  <data name="SplitPdfAction_Description" xml:space="preserve">
+    <value>PDF को छोटी PDF में काटता है: हर पेज की एक, हर पेज-रेंज (जैसे 1-3, 5) की एक, सिर्फ़ कुछ पेज, या हर एक में तय संख्या के पेज।</value>
+  </data>
+  <data name="SplitPdfAction_OutputName" xml:space="preserve">
+    <value>बाँटी गई PDF</value>
+  </data>
+  <data name="SplitPdfAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Label" xml:space="preserve">
+    <value>बाँटें</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_each" xml:space="preserve">
+    <value>हर पेज की एक अलग फ़ाइल में</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_ranges" xml:space="preserve">
+    <value>हर पेज-रेंज की एक अलग फ़ाइल में</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_extract" xml:space="preserve">
+    <value>सिर्फ़ ये पेज रखते हुए</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_chunks" xml:space="preserve">
+    <value>इतने पेज वाली फ़ाइलों में</value>
+  </data>
+  <data name="SplitPdfAction_Param_pages_Label" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="SplitPdfAction_Param_chunk_Label" xml:space="preserve">
+    <value>हर फ़ाइल में पेज</value>
+  </data>
+  <data name="SplitPdfAction_Error_TypeThePageRanges" xml:space="preserve">
+    <value>वे पेज-रेंज लिखें जहाँ बाँटना है, जैसे 1-3, 5।</value>
+  </data>
+  <data name="SplitPdfAction_Error_TypeThePagesTo" xml:space="preserve">
+    <value>वे पेज लिखें जो रखने हैं, जैसे 1-3, 5।</value>
+  </data>
+  <data name="GetPdfTextAction_Title" xml:space="preserve">
+    <value>PDF से टेक्स्ट पाएँ</value>
+  </data>
+  <data name="GetPdfTextAction_Summary" xml:space="preserve">
+    <value>{files} से टेक्स्ट पाएँ</value>
+  </data>
+  <data name="GetPdfTextAction_Description" xml:space="preserve">
+    <value>PDF के शब्द पढ़ता है। स्कैन किए पेजों (टेक्स्ट की तस्वीरों) में पढ़ने लायक टेक्स्ट नहीं होता — उनके लिए "तस्वीर से टेक्स्ट पाएँ" इस्तेमाल करें।</value>
+  </data>
+  <data name="GetPdfTextAction_OutputName" xml:space="preserve">
+    <value>PDF का टेक्स्ट</value>
+  </data>
+  <data name="GetPdfTextAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="GetPdfTextAction_Param_pages_Label" xml:space="preserve">
+    <value>सिर्फ़ ये पेज</value>
+  </data>
+  <data name="GetPdfTextAction_Param_pages_Placeholder" xml:space="preserve">
+    <value>जैसे: 1-3, 5  (खाली = सभी पेज)</value>
+  </data>
+  <data name="GetPdfDetailsAction_Title" xml:space="preserve">
+    <value>PDF का ब्योरा पाएँ</value>
+  </data>
+  <data name="GetPdfDetailsAction_Summary" xml:space="preserve">
+    <value>{files} का {detail} पाएँ</value>
+  </data>
+  <data name="GetPdfDetailsAction_Description" xml:space="preserve">
+    <value>PDF के बारे में तथ्य पढ़ता है: उसमें कितने पेज हैं, उसका शीर्षक और लेखक, पेज का आकार और फ़ाइल का आकार।</value>
+  </data>
+  <data name="GetPdfDetailsAction_OutputName" xml:space="preserve">
+    <value>PDF का ब्योरा</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>ब्योरा</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_pages" xml:space="preserve">
+    <value>पेजों की संख्या</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_title" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_author" xml:space="preserve">
+    <value>लेखक</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_pageSize" xml:space="preserve">
+    <value>पेज का आकार</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_fileSize" xml:space="preserve">
+    <value>फ़ाइल का आकार</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_created" xml:space="preserve">
+    <value>बनाए जाने की तारीख़</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>सब कुछ</value>
+  </data>
+  <data name="PdfToImagesAction_Title" xml:space="preserve">
+    <value>PDF से तस्वीरें बनाएँ</value>
+  </data>
+  <data name="PdfToImagesAction_Summary" xml:space="preserve">
+    <value>{files} के पेजों से तस्वीरें बनाएँ</value>
+  </data>
+  <data name="PdfToImagesAction_Description" xml:space="preserve">
+    <value>PDF के हर पेज को एक PNG तस्वीर में बदलता है।</value>
+  </data>
+  <data name="PdfToImagesAction_OutputName" xml:space="preserve">
+    <value>PDF पेज की तस्वीरें</value>
+  </data>
+  <data name="PdfToImagesAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="PdfToImagesAction_Param_pages_Label" xml:space="preserve">
+    <value>सिर्फ़ ये पेज</value>
+  </data>
+  <data name="PdfToImagesAction_Param_pages_Placeholder" xml:space="preserve">
+    <value>जैसे: 1-3, 5  (खाली = सभी पेज)</value>
+  </data>
+  <data name="PdfToImagesAction_Param_width_Label" xml:space="preserve">
+    <value>तस्वीर की चौड़ाई</value>
+  </data>
+  <data name="PdfEngine_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>PDF में डालने के लिए कुछ नहीं है। कुछ तस्वीरें, टेक्स्ट या फ़ाइलें चुनें।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTFindThe" xml:space="preserve">
+    <value>PDF '{0}' नहीं मिली। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTReadIt" xml:space="preserve">
+    <value>'{0}' पढ़ी नहीं जा सकी। हो सकता है वह ख़राब हो या असली PDF न हो।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTSaveCheck" xml:space="preserve">
+    <value>'{0}' सहेजी नहीं जा सकी। जाँचें कि फ़ोल्डर मौजूद है और आप वहाँ सहेज सकते हैं।</value>
+  </data>
+  <data name="PdfEngine_Error_ThereAreNoPDFs" xml:space="preserve">
+    <value>जोड़ने के लिए कोई PDF नहीं है। पहले कुछ PDF फ़ाइलें चुनें।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTOpenIt" xml:space="preserve">
+    <value>'{0}' खोली नहीं जा सकी। हो सकता है वह ख़राब हो या पासवर्ड से सुरक्षित हो।</value>
+  </data>
+  <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
+    <value>नियंत्रण वर्ण</value>
   </data>
 </root>
