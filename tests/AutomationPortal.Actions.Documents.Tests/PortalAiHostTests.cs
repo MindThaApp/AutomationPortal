@@ -209,7 +209,7 @@ public sealed class PortalAiHostTests : IDisposable
         var dir = Path.Combine(Path.GetTempPath(), "ap-store-" + Guid.NewGuid().ToString("N"));
         try
         {
-            var store = new AiProviderStore(Path.Combine(dir, "ai-providers.json"), secrets, () => new HttpClient(h));
+            var store = new AiProviderStore(Path.Combine(dir, "ai-providers.json"), secrets, hostHttp: () => new HttpClient(h));
             store.SetKey(AiProviderIds.PortalAiHost, "pah_old");
             Assert.True(store.HasHostToken);
 

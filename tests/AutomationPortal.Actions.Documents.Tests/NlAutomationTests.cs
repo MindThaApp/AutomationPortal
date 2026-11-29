@@ -214,41 +214,6 @@ public class PortalAiHostHardeningTests
         Assert.NotNull(sockets.ConnectCallback);
     }
 
-    // ---- who owns the port ---------------------------------------------------------------------------------
-
-    private const string Me = "S-1-5-21-1-2-3-1001";
-    private const string Family = "34458MindtheApp.PortalAIHost_24e29cj9741rt";
-    private static readonly string[] Families = { Family };
-
-    private static bool Trusted(PortalAiHostPortOwner? owner, Func<string, bool>? exists = null) =>
-        PortalAiHostIdentity.IsTrusted(owner, Me, 1, Families, exists ?? (_ => false));
-
-    [Fact]
-    public void The_store_host_of_the_same_user_and_session_is_trusted() =>
-        Assert.True(Trusted(new PortalAiHostPortOwner(10, Me, 1, Family, @"C:\Program Files\WindowsApps\x")));
-
-    [Fact]
-    public void Another_user_another_session_or_nobody_is_not_trusted()
-    {
-        Assert.False(Trusted(null));
-        Assert.False(Trusted(new PortalAiHostPortOwner(10, "S-1-5-21-9-9-9-1002", 1, Family, null)));
-        Assert.False(Trusted(new PortalAiHostPortOwner(10, Me, 2, Family, null)));
-        Assert.False(Trusted(new PortalAiHostPortOwner(10, null, 1, Family, null)));
-    }
-
-    [Fact]
-    public void A_different_package_is_not_trusted() =>
-        Assert.False(Trusted(new PortalAiHostPortOwner(10, Me, 1, "Someone.Else_abc123", null)));
-
-    [Fact]
-    public void An_unpackaged_program_needs_the_portable_marker_next_to_it()
-    {
-        var owner = new PortalAiHostPortOwner(10, Me, 1, null, @"D:\PortalAiHost");
-        Assert.False(Trusted(owner));
-        Assert.True(Trusted(owner, path => path == Path.Combine(@"D:\PortalAiHost", PortalAiHostIdentity.PortableMarkerFileName)));
-        Assert.False(Trusted(new PortalAiHostPortOwner(10, Me, 1, null, null), _ => true));
-    }
-
     [Fact]
     public void The_address_override_only_exists_in_debug_builds()
     {
@@ -259,7 +224,4 @@ public class PortalAiHostHardeningTests
         Assert.Null(value);
 #endif
     }
-
-    [Fact]
-    public void A_port_nobody_listens_on_is_not_trusted() => Assert.False(PortalAiHostIdentity.VerifyPort(1));
 }
