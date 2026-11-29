@@ -25,7 +25,9 @@ public enum AiHostTrust
 /// <param name="SameSession">It runs in this app's Windows session.</param>
 /// <param name="PackageFamilyName">Its package family name, or null when it is not packaged.</param>
 /// <param name="ImagePath">The full path of its program, or null when it can't be read.</param>
-public sealed record AiPortOwner(int ProcessId, bool SameUser, bool SameSession, string? PackageFamilyName, string? ImagePath);
+/// <param name="Sandboxed">Its token is below medium integrity or is an AppContainer token, or could not be read. Such a
+/// process may run as this user but cannot be the Host, so it is refused.</param>
+public sealed record AiPortOwner(int ProcessId, bool SameUser, bool SameSession, string? PackageFamilyName, string? ImagePath, bool Sandboxed = false);
 
 /// <summary>Finds who owns loopback TCP sockets. The real one asks Windows; tests use a fake.</summary>
 public interface IAiPortOwnerProbe
@@ -98,7 +100,7 @@ public sealed class AiHostVerifier(IAiPortOwnerProbe probe, Func<string, bool>? 
     /// <summary>The verdict for one process.</summary>
     public AiHostTrust Judge(AiPortOwner owner)
     {
-        if (!owner.SameUser || !owner.SameSession || owner.ProcessId <= 0)
+        if (!owner.SameUser || !owner.SameSession || owner.Sandboxed || owner.ProcessId <= 0)
         {
             return AiHostTrust.Refused;
         }
@@ -265,12 +267,12 @@ public sealed partial class WindowsPortOwnerProbe : IAiPortOwnerProbe
         var process = OpenProcess(ProcessQueryLimitedInformation, false, (uint)pid);
         if (process == IntPtr.Zero)
         {
-            return new AiPortOwner(pid, false, sameSession, null, null);
+            return new AiPortOwner(pid, false, sameSession, null, null, Sandboxed: true);
         }
 
         try
         {
-            return new AiPortOwner(pid, SameUser(process), sameSession, PackageFamily(process), ImagePath(process));
+            return new AiPortOwner(pid, SameUser(process), sameSession, PackageFamily(process), ImagePath(process), IsSandboxed(process));
         }
         finally
         {
@@ -317,6 +319,61 @@ public sealed partial class WindowsPortOwnerProbe : IAiPortOwnerProbe
             return GetPackageFamilyName(process, ref length, p) == 0 ? new string(p, 0, (int)Math.Max(0, length - 1)) : null;
         }
     }
+
+    /// <summary>
+    /// True when the process token is below medium integrity, is an AppContainer token, or can't be read (fail closed).
+    /// A low-integrity or sandboxed process of this user must never pass as the Host.
+    /// </summary>
+    internal static unsafe bool IsSandboxed(IntPtr process)
+    {
+        if (!OpenProcessToken(process, TokenQuery, out var token))
+        {
+            return true;
+        }
+
+        try
+        {
+            uint isAppContainer = 0;
+            if (!GetTokenInformation(token, TokenIsAppContainer, &isAppContainer, sizeof(uint), out _) || isAppContainer != 0)
+            {
+                return true;
+            }
+
+            _ = GetTokenInformation(token, TokenIntegrityLevel, null, 0, out var length);
+            if (length == 0 || length > 4096)
+            {
+                return true;
+            }
+
+            var buffer = stackalloc byte[(int)length];
+            if (!GetTokenInformation(token, TokenIntegrityLevel, buffer, length, out _))
+            {
+                return true;
+            }
+
+            // TOKEN_MANDATORY_LABEL starts with a pointer to the label SID (S-1-16-<level>).
+            var sid = new SecurityIdentifier(*(IntPtr*)buffer);
+            var parts = sid.Value.Split('-');
+            return !uint.TryParse(parts[^1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var level)
+                || level < MediumIntegrity;
+        }
+        catch (Exception ex) when (ex is ArgumentException or FormatException)
+        {
+            return true;
+        }
+        finally
+        {
+            CloseHandle(token);
+        }
+    }
+
+    private const int TokenIntegrityLevel = 25;
+    private const int TokenIsAppContainer = 29;
+    private const uint MediumIntegrity = 0x2000;
+
+    [LibraryImport("advapi32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool GetTokenInformation(IntPtr token, int infoClass, void* info, uint length, out uint returned);
 
     private static unsafe string? ImagePath(IntPtr process)
     {
