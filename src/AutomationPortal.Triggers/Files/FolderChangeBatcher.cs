@@ -74,6 +74,7 @@ internal sealed class FolderChangeBatcher
     }
 
     private readonly TimeSpan _debounce;
+    private readonly int _maxPerBatch;
     private readonly TimeSpan _stableFor;
     private readonly TimeSpan _giveUpAfter;
     private readonly IFileProbe _probe;
@@ -83,8 +84,9 @@ internal sealed class FolderChangeBatcher
     private readonly object _gate = new();
 
     public FolderChangeBatcher(TimeSpan debounce, IFileProbe probe, Func<string, bool>? accept = null, Func<DateTime>? now = null,
-        TimeSpan? stableFor = null, TimeSpan? giveUpAfter = null)
+        TimeSpan? stableFor = null, TimeSpan? giveUpAfter = null, int maxPerBatch = MaxBatch)
     {
+        _maxPerBatch = Math.Clamp(maxPerBatch, 1, MaxBatch);
         _debounce = debounce;
         _probe = probe;
         _accept = accept ?? (_ => true);
@@ -96,7 +98,7 @@ internal sealed class FolderChangeBatcher
     public bool HasPending { get { lock (_gate) return _pending.Count > 0; } }
 
     /// <summary>
-    /// A batch holds at most this many paths. No path is ever dropped: when more than this many wait, the ready ones are delivered
+    /// A batch holds at most this many paths (a watcher can ask for fewer: the ones left over stay waiting here and go out in the next batch). No path is ever dropped: when more than this many wait, the ready ones are delivered
     /// in batches of this size, one after another, even while others are still arriving.
     /// </summary>
     internal const int MaxBatch = 1000;
@@ -175,7 +177,7 @@ internal sealed class FolderChangeBatcher
             var added = new List<string>();
             var changed = new List<string>();
             var removed = new List<string>();
-            foreach (var path in ready.OrderBy(p => p, StringComparer.OrdinalIgnoreCase).Take(MaxBatch))
+            foreach (var path in ready.OrderBy(p => p, StringComparer.OrdinalIgnoreCase).Take(_maxPerBatch))
             {
                 switch (_pending[path].Kind)
                 {

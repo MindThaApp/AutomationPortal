@@ -31,7 +31,7 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
     }
 
     /// <summary>The folder watcher the folder triggers share. <paramref name="minGap"/> is the least time between two runs (zero: no extra throttle).</summary>
-    internal static IDisposable StartWatching(TriggerConfig config, ITriggerSink sink, HashSet<string> events, TimeSpan minGap)
+    internal static IDisposable StartWatching(TriggerConfig config, ITriggerSink sink, HashSet<string> events, TimeSpan minGap, int maxFilesPerFire = FolderChangeBatcher.MaxBatch)
     {
         var folder = config.GetFolder("folder");
         if (folder is null) { sink.ReportProblem("Choose a folder to watch."); return new DisposableAction(() => { }); }
@@ -41,7 +41,7 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
         var subfolders = config.GetBool("subfolders");
         var folderName = Path.GetFileName(folder.TrimEnd('\\', '/')) is { Length: > 0 } n ? n : folder;
 
-        var batcher = new FolderChangeBatcher(wait, new DiskFileProbe(), p => FileMatchFilter.Accepts(p, kind, extensions));
+        var batcher = new FolderChangeBatcher(wait, new DiskFileProbe(), p => FileMatchFilter.Accepts(p, kind, extensions), maxPerBatch: maxFilesPerFire);
         var handler = new FolderTriggerEvents(batcher, sink, events, folderName, wait, minGap);
         var gate = new object();
         FileSystemWatcher? watcher = null;
@@ -197,6 +197,8 @@ public sealed class FileArrivedTrigger : TriggerProvider, IFileWatchTrigger
 {
     public const int DefaultGapMinutes = 2;
     public const int MaxGapMinutes = 120;
+    /// <summary>The most files one run is handed. The rest wait and go out in later runs, so none is forgotten.</summary>
+    public const int MaxFilesPerFire = 5;
 
     private static readonly TriggerDescriptor D = new()
     {
@@ -219,7 +221,7 @@ public sealed class FileArrivedTrigger : TriggerProvider, IFileWatchTrigger
     public static TimeSpan GapFrom(double minutes) => TimeSpan.FromMinutes(Math.Clamp(double.IsNaN(minutes) ? DefaultGapMinutes : minutes, 1, MaxGapMinutes));
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink) =>
-        FileChangedTrigger.StartWatching(config, sink, new HashSet<string> { "added" }, GapFrom(config.GetNumber("gap", DefaultGapMinutes)));
+        FileChangedTrigger.StartWatching(config, sink, new HashSet<string> { "added" }, GapFrom(config.GetNumber("gap", DefaultGapMinutes)), MaxFilesPerFire);
 }
 
 public sealed class DriveConnectedTrigger : TriggerProvider

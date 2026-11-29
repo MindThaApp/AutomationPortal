@@ -106,4 +106,18 @@ public class FileArrivedTests
         Assert.Equal(2, sink.Fired.Count);
         Assert.Equal(2, sink.Fired[1].OfType<PathItem>().Count());
     }
+
+    [Fact]
+    public void A_burst_is_handed_over_five_files_at_a_time_and_no_file_is_forgotten()
+    {
+        var now = new DateTime(2026, 11, 29, 9, 0, 0, DateTimeKind.Utc);
+        var probe = new Probe();
+        var sink = new Sink();
+        var handler = new FolderTriggerEvents(new FolderChangeBatcher(TimeSpan.FromSeconds(3), probe, now: () => now, maxPerBatch: FileArrivedTrigger.MaxFilesPerFire), sink,
+            new HashSet<string> { "added" }, "Inbox", TimeSpan.FromSeconds(3), TimeSpan.FromMinutes(1), () => now);
+        for (var i = 0; i < 12; i++) { probe.Sizes[Folder + $"f{i:00}.pdf"] = 1; handler.OnCreated(Folder + $"f{i:00}.pdf"); }
+        for (var i = 0; i < 400; i++) { now += TimeSpan.FromSeconds(1); handler.Tick(); }
+        Assert.Equal(new[] { 5, 5, 2 }, sink.Fired.Select(f => f.OfType<PathItem>().Count()).ToArray());
+        Assert.Equal(12, sink.Fired.SelectMany(f => f.OfType<PathItem>()).Select(p => p.Path).Distinct().Count());
+    }
 }
