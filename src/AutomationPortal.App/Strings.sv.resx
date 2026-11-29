@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Utforska</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Copilot-tangenten öppnar Snabbkörning</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Välj Automation Portal för Copilot-tangenten i Windows-inställningarna (Anpassning, Textinmatning) så öppnas Snabbkörning med ett tryck.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Copilot-tangenten öppnar Snabbkörning</value>
+  </data>
 </root>

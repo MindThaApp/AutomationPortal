@@ -890,4 +890,7 @@
   <data name="MainWindow_Tour" xml:space="preserve"><value>Explore Automation Portal</value></data>
   <data name="SettingsPage_Tour_Name" xml:space="preserve"><value>Explore Automation Portal</value></data>
   <data name="SettingsPage_Tour" xml:space="preserve"><value>_Explore</value></data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve"><value>Copilot key opens Quick Run</value></data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve"><value>Choose Automation Portal for the Copilot key in Windows Settings (Personalization, Text input) and one press opens Quick Run.</value></data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve"><value>Copilot key opens Quick Run</value></data>
 </root>

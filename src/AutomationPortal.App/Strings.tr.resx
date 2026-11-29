@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Keşfet</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Copilot tuşu Hızlı Çalıştır'ı açar</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Windows Ayarları'nda (Kişiselleştirme, Metin girişi) Copilot tuşu için Automation Portal'ı seçin; tek basışta Hızlı Çalıştır açılır.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Copilot tuşu Hızlı Çalıştır'ı açar</value>
+  </data>
 </root>

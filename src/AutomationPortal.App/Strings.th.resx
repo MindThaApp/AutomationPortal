@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_สำรวจ</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>ปุ่ม Copilot เปิดการเรียกใช้ด่วน</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>เลือก Automation Portal สำหรับปุ่ม Copilot ในการตั้งค่า Windows (การปรับแต่ง, การป้อนข้อความ) แล้วกดครั้งเดียวก็เปิดการเรียกใช้ด่วนได้เลย</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>ปุ่ม Copilot เปิดการเรียกใช้ด่วน</value>
+  </data>
 </root>
