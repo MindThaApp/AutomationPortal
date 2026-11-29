@@ -29,7 +29,7 @@ public sealed record PortalAiHostReply(int Status, string Body)
 internal static class PortalAiHostApi
 {
     public static readonly Lazy<HttpClient> SharedHttp = new(() =>
-        new HttpClient(new SocketsHttpHandler { UseProxy = false }) { Timeout = Timeout.InfiniteTimeSpan });
+        new HttpClient(PortalAiHostGuardHandler.CreateDefault(checkOwner: !PortalAiHostIdentity.DebugOverrideActive)) { Timeout = Timeout.InfiniteTimeSpan });
 
     public const string ClientAppHeader = "X-Portal-Client-App";
     public const string ClientAppName = "Automation Portal";
@@ -70,8 +70,11 @@ internal static class PortalAiHostApi
         try
         {
             using var response = await http.SendAsync(request, cts.Token);
-            var body = await response.Content.ReadAsStringAsync(cts.Token);
-            return new PortalAiHostReply((int)response.StatusCode, body);
+            if ((int)response.StatusCode is >= 300 and < 400) throw new HttpRequestException("Portal AI Host answered with a redirect, which is never followed.");
+            // The answer is read through a ceiling, so a wrong program on the port can't make the app swallow gigabytes.
+            await using var raw = new PortalAiHostGuardHandler.CappedStream(await response.Content.ReadAsStreamAsync(cts.Token), PortalAiHostGuardHandler.DefaultMaxResponseBytes);
+            using var reader = new StreamReader(raw, Encoding.UTF8);
+            return new PortalAiHostReply((int)response.StatusCode, await reader.ReadToEndAsync(cts.Token));
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
@@ -103,7 +106,7 @@ public sealed class PortalAiHostDiscovery
 
     public async Task<PortalAiHostEndpoint?> DiscoverAsync(CancellationToken ct = default)
     {
-        if (_env(PortalAiHostConstants.UrlEnvironmentVariable) is { } over && NormalizeLoopback(over) is { } overUrl
+        if (PortalAiHostIdentity.EnvironmentOverride(_env) is { } over && NormalizeLoopback(over) is { } overUrl
             && await PingAsync(overUrl, null, ct) is { } viaEnv)
             return viaEnv;
 
@@ -179,13 +182,12 @@ public sealed class PortalAiHostDiscovery
     private static string? Str(JsonElement e, string name) =>
         e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 
-    /// <summary>Only plain http to this PC is ever used, so the access token can't be sent anywhere else.</summary>
+    /// <summary>Only plain http to 127.0.0.1 is ever used (no names, no other addresses, no login in the address), so the access token can't be sent anywhere else.</summary>
     internal static string? NormalizeLoopback(string url)
     {
         if (!Uri.TryCreate(url.Trim(), UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttp) return null;
-        var ok = uri.IsLoopback || uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)
-            || (IPAddress.TryParse(uri.Host.Trim('[', ']'), out var ip) && IPAddress.IsLoopback(ip));
-        return ok ? $"http://{uri.Authority}" : null;
+        if (!string.IsNullOrEmpty(uri.UserInfo) || uri.Host != "127.0.0.1" || uri.Port is < 1 or > 65535) return null;
+        return $"http://127.0.0.1:{uri.Port}";
     }
 
     private async Task<PortalAiHostEndpoint?> PingAsync(string baseUrl, string? expectedInstance, CancellationToken ct)

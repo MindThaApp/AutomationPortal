@@ -75,6 +75,8 @@ public sealed class FakeNotificationService : INotificationService
     public bool AskToRunAnswer { get; set; } = true;
     public NotificationResponse InteractiveAnswer { get; set; } = new("OK", null, false);
     public List<(string Title, IReadOnlyList<string> Buttons, bool Reply)> InteractiveCalls { get; } = new();
+    /// <summary>Tests only: runs while the person is "deciding", before the answer comes back.</summary>
+    public Action? WhileAsking { get; set; }
 
     public List<(string Title, bool Silent)> ShownSilent { get; } = new();
     public void Show(string title, string body, string? imagePath = null, Action? openOnClick = null, bool silent = false) { ShownSilent.Add((title, silent)); Shown.Add((title, body)); }
@@ -84,6 +86,7 @@ public sealed class FakeNotificationService : INotificationService
         string? imagePath = null, TimeSpan? timeout = null, CancellationToken ct = default)
     {
         InteractiveCalls.Add((title, buttons, allowReply));
+        WhileAsking?.Invoke();
         return Task.FromResult(InteractiveAnswer);
     }
 }

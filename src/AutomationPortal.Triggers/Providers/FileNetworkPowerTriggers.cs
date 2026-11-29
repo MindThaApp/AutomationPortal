@@ -25,18 +25,24 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
-        var folder = config.GetFolder("folder");
-        if (folder is null) { sink.ReportProblem("Choose a folder to watch."); return new DisposableAction(() => { }); }
         var events = config.GetStrings("events").Select(e => e.ToLowerInvariant()).ToHashSet();
         if (events.Count == 0) events.Add("added");
+        return StartWatching(config, sink, events, TimeSpan.Zero);
+    }
+
+    /// <summary>The folder watcher the folder triggers share. <paramref name="minGap"/> is the least time between two runs (zero: no extra throttle).</summary>
+    internal static IDisposable StartWatching(TriggerConfig config, ITriggerSink sink, HashSet<string> events, TimeSpan minGap, int maxFilesPerFire = FolderChangeBatcher.MaxBatch)
+    {
+        var folder = config.GetFolder("folder");
+        if (folder is null) { sink.ReportProblem("Choose a folder to watch."); return new DisposableAction(() => { }); }
         var kind = config.GetChoice("kind", "any");
         var extensions = FileMatchFilter.ParseExtensions(config.GetString("extensions"));
         var wait = TimeSpan.FromSeconds(Math.Clamp(config.GetNumber("wait", 3), 1, 60));
         var subfolders = config.GetBool("subfolders");
         var folderName = Path.GetFileName(folder.TrimEnd('\\', '/')) is { Length: > 0 } n ? n : folder;
 
-        var batcher = new FolderChangeBatcher(wait, new DiskFileProbe(), p => FileMatchFilter.Accepts(p, kind, extensions));
-        var handler = new FolderTriggerEvents(batcher, sink, events, folderName, wait);
+        var batcher = new FolderChangeBatcher(wait, new DiskFileProbe(), p => FileMatchFilter.Accepts(p, kind, extensions), maxPerBatch: maxFilesPerFire);
+        var handler = new FolderTriggerEvents(batcher, sink, events, folderName, wait, minGap);
         var gate = new object();
         FileSystemWatcher? watcher = null;
 
@@ -91,11 +97,11 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
 /// <summary>
 /// The folder trigger without the FileSystemWatcher: feeds file events to the batcher and fires finished batches.
 /// While the automation is busy (including an Ask-first prompt), while its shortcut runs and shortly after, nothing fires:
-/// events keep collecting in the batcher. When that window is over, the paths the run itself handled or produced (its input
-/// files, a renamed file, a resized copy, a zip) are left out, so the automation can't trigger itself over and over; anything
-/// else that arrived meanwhile (more downloads, files the user saved) still fires, once. A batch that is ready during the
-/// cooldown waits for it to end. Files a run makes without giving them back (a command's output) do fire again: the engine's
-/// runaway breaker pauses an automation that keeps running too often.
+/// events keep collecting in the batcher. When that window is over, the files the run itself made or moved into place (a renamed
+/// file, a resized copy, a zip, a notes file), checked by their size and time so a new file with a reused name never counts, are
+/// left out, so the automation can't trigger itself over and over; anything else that arrived meanwhile (more downloads, files
+/// the user saved) still fires, once. A batch that is ready during the cooldown waits for it to end. Files a run makes without
+/// recording them (a command's output) do fire again: the engine's runaway breaker pauses an automation that keeps running too often.
 /// </summary>
 internal sealed class FolderTriggerEvents
 {
@@ -108,13 +114,28 @@ internal sealed class FolderTriggerEvents
     private readonly HashSet<string> _duringRun = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _gate = new();
 
-    public FolderTriggerEvents(FolderChangeBatcher batcher, ITriggerSink sink, HashSet<string> events, string folderName, TimeSpan wait)
+    private readonly TimeSpan _minGap;
+    private readonly Func<DateTime> _now;
+    private DateTime? _lastFired;
+    /// <summary>How many times a file the action left alone (still being written) is offered again.</summary>
+    internal const int MaxRetries = FolderChangeBatcher.MaxRetries;
+
+    public FolderTriggerEvents(FolderChangeBatcher batcher, ITriggerSink sink, HashSet<string> events, string folderName, TimeSpan wait,
+        TimeSpan minGap = default, Func<DateTime>? now = null)
     {
+        _minGap = minGap;
+        _now = now ?? (() => DateTime.UtcNow);
         _batcher = batcher;
         _sink = sink;
         _events = events;
         _folderName = folderName;
         _ownRunGrace = wait + TimeSpan.FromSeconds(2);
+        if (Window is { } window)
+        {
+            // The engine reports back what became of each file it was handed: left alone (offered again), never run (put back) or done.
+            batcher.TrackDelivered = true;
+            window.UseQueue(batcher);
+        }
     }
 
     private ITriggerSinkRunWindow? Window => _sink as ITriggerSinkRunWindow;
@@ -136,14 +157,34 @@ internal sealed class FolderTriggerEvents
     public void OnDeleted(string path) { lock (_gate) { Note(path); _batcher.OnDeleted(path); } }
     public void OnRenamed(string oldPath, string newPath) { lock (_gate) { Note(oldPath); Note(newPath); _batcher.OnRenamed(oldPath, newPath); } }
 
+    /// <summary>
+    /// Once the run is over, what it made itself (notes written inside the watched tree, a renamed file) is taken out of the queue,
+    /// so it can't start the automation again, however late its file events came.
+    /// </summary>
+    private void ForgetOwnOutput()
+    {
+        string[] seen;
+        lock (_gate) seen = _duringRun.ToArray();
+        foreach (var path in seen)
+        {
+            if (Window?.WasTouchedByOwnRun(path) != true) continue;
+            lock (_gate) { _duringRun.Remove(path); _batcher.Forget(path); }
+        }
+    }
+
     /// <summary>Called a few times per second: fires the next finished batch, if any.</summary>
     public void Tick()
     {
         // Hold everything while the automation is busy (checking its conditions, asking first, running), during the run's grace
         // period and until the cooldown has passed: the batcher keeps collecting, one entry per path, and drops none.
         if (Window?.IsBusy() == true || FromOwnRun) return;
+        ForgetOwnOutput();
         if (Window?.CooldownRemaining() > TimeSpan.Zero) return;
-        if (_batcher.Poll() is not { } batch)
+        // The trigger's own throttle: files that arrive meanwhile keep collecting in the batcher and go out together afterwards.
+        if (_minGap > TimeSpan.Zero && _lastFired is { } last && _now() - last < _minGap) return;
+        var batch = _batcher.Poll();
+        TellNotices();
+        if (batch is null)
         {
             // Nothing waits in the batcher, so no remembered path can come up again.
             lock (_gate) if (!_batcher.HasPending) _duringRun.Clear();
@@ -166,10 +207,85 @@ internal sealed class FolderTriggerEvents
         if (_events.Contains("added")) paths.AddRange(added);
         if (_events.Contains("changed")) paths.AddRange(changed);
         if (_events.Contains("removed")) paths.AddRange(removed);
+        // What isn't handed over (the run's own output, kinds of change this trigger doesn't watch) leaves the queue now.
+        var fired = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
+        var notFired = batch.All.Where(p => !fired.Contains(p)).ToList();
+        if (notFired.Count > 0) _batcher.RunEnded(notFired, putBack: false);
         if (paths.Count == 0) return;
+        _lastFired = _now();
         var verb = removed.Count > 0 && paths.Count == removed.Count ? "removed from" : added.Count > 0 && _events.Contains("added") ? "added to" : "changed in";
         _sink.Fire(ContentValue.Files(paths), paths.Count == 1 ? $"{Path.GetFileName(paths[0])} was {verb} {_folderName}" : $"{paths.Count} files were {verb} {_folderName}");
     }
+
+    /// <summary>Files the queue left out, and files stuck for a long while, are named in the automation's activity.</summary>
+    private void TellNotices()
+    {
+        if (Window is not { } window) { _batcher.TakeNotices(); return; }
+        var t = _batcher.Times;
+        foreach (var group in _batcher.TakeNotices().GroupBy(n => n.Kind))
+        {
+            var items = group.ToList();
+            var count = items.Sum(n => n.Count);
+            var one = count == 1 && items[0].Path is { } p ? Path.GetFileName(p) : null;
+            var who = one ?? $"{count} files in {_folderName}";
+            var (it, its) = one is null ? ("they", "them") : ("it", "it");
+            var text = group.Key switch
+            {
+                QueueNoticeKind.LeftOut =>
+                    $"{who} {(one is null ? "were" : "was")} left out: still being written after {Minutes(t.GiveUpAfter)} of checks. Save or copy {its} again to have {its} picked up.",
+                QueueNoticeKind.LeftOutChanging =>
+                    $"{who} {(one is null ? "were" : "was")} left out: {it} kept changing for {Minutes(t.ChangingGiveUpAfter)}. {(one is null ? "They are" : "It is")} picked up again after the next change, once settled.",
+                QueueNoticeKind.OpenElsewhere =>
+                    $"{who} {(one is null ? "are" : "is")} open in another app; {it}'ll be handled when {(one is null ? "they're" : "it's")} closed. Other files carry on meanwhile.",
+                QueueNoticeKind.KeepsChanging =>
+                    $"{who} {(one is null ? "keep" : "keeps")} changing; {it}'ll be handled once {it} {(one is null ? "settle" : "settles")}. Other files carry on meanwhile.",
+                _ => $"{count} new file{(count == 1 ? " was" : "s were")} left out of {_folderName}: {_batcher.MaxQueued:N0} files were already waiting. Add {(count == 1 ? "it" : "them")} again once those are handled.",
+            };
+            window.NoteLeftOut(text);
+        }
+
+        static string Minutes(TimeSpan span)
+        {
+            var m = Math.Max(1, (int)Math.Round(span.TotalMinutes));
+            return $"{m} minute{(m == 1 ? "" : "s")}";
+        }
+    }
+}
+
+/// <summary>
+/// "When a file arrives in a folder": the calm version of the folder trigger, meant for steps that cost something (like asking an AI).
+/// Only new files count, a file is passed on once it has stopped growing and nothing holds it open for writing, and runs are spaced out:
+/// files that arrive in between wait and go out together in the next run.
+/// </summary>
+public sealed class FileArrivedTrigger : TriggerProvider, IFileWatchTrigger
+{
+    public const int DefaultGapMinutes = 2;
+    public const int MaxGapMinutes = 120;
+    /// <summary>The most files one run is handed. The rest wait and go out in later runs, so none is forgotten.</summary>
+    public const int MaxFilesPerFire = 5;
+
+    private static readonly TriggerDescriptor D = new()
+    {
+        Id = "file.arrived", Title = "When a file arrives in a folder", Category = TP.CatFiles, Icon = "FolderArrowRight24",
+        Summary = "When a new file arrives in {folder}",
+        Description = "Runs when a new file shows up in a folder. Files that are still being written or downloaded wait until they are finished (one still unfinished after 10 minutes of checks is left out, and its activity says so), and runs are spaced out so a flood of files never starts a flood of runs. Made for \"Ask AI about a new file\".",
+        OutputKind = ContentKind.File, OutputDescription = "The new files",
+        Parameters = new[]
+        {
+            new ParameterDescriptor { Key = "folder", Label = "Folder", Type = ParamType.Folder, Required = true, AllowVariables = false, AllowAskEachTime = false },
+            ParameterDescriptor.ChoiceOf("kind", "Only", "any", FileMatchFilter.KindChoices.ToArray()),
+            ParameterDescriptor.Text("extensions", "Only these file types", null, "pdf, docx, jpg") with { AllowVariables = false, AllowAskEachTime = false },
+            ParameterDescriptor.Bool("subfolders", "Include subfolders"),
+            ParameterDescriptor.Number("wait", "Wait until a file has stopped changing for (seconds)", 10, 3, 60),
+            ParameterDescriptor.Number("gap", "At most one run every (minutes)", DefaultGapMinutes, 1, MaxGapMinutes),
+        },
+    };
+    public override TriggerDescriptor Descriptor => D;
+
+    public static TimeSpan GapFrom(double minutes) => TimeSpan.FromMinutes(Math.Clamp(double.IsNaN(minutes) ? DefaultGapMinutes : minutes, 1, MaxGapMinutes));
+
+    public override IDisposable Start(TriggerConfig config, ITriggerSink sink) =>
+        FileChangedTrigger.StartWatching(config, sink, new HashSet<string> { "added" }, GapFrom(config.GetNumber("gap", DefaultGapMinutes)), MaxFilesPerFire);
 }
 
 public sealed class DriveConnectedTrigger : TriggerProvider

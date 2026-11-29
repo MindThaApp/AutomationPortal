@@ -136,7 +136,7 @@ public sealed record ActionDescriptor
     public bool IsAdvanced { get; init; }
     /// <summary>Shows a warning sign on import / when added.</summary>
     public bool IsDestructive { get; init; }
-    /// <summary>The action is destructive only when this choice parameter has this value (e.g. ifExists = replace).</summary>
+    /// <summary>The action is destructive only when this choice parameter has this value (e.g. ifExists = replace). A value that is not a plain choice (a variable, or ask each time) can resolve to it, so it counts too.</summary>
     public (string Key, string Value)? DestructiveWhenChoice { get; init; }
     /// <summary>The action is destructive only when this on/off parameter is on (e.g. Quit App's "force").</summary>
     public string? DestructiveWhenOn { get; init; }
@@ -154,8 +154,8 @@ public sealed record ActionDescriptor
     public string Color => ActionCategories.ColorOf(Category);
     public IReadOnlyList<SummarySegment> SummarySegments => SummarySegment.Parse(Summary);
     public bool IsDestructiveFor(ActionInstance a) =>
-        IsDestructive || (DestructiveWhenChoice is { } w && a.Parameters.TryGetValue(w.Key, out var v) && v is ChoiceValue c
-            && string.Equals(c.Value, w.Value, StringComparison.OrdinalIgnoreCase))
+        IsDestructive || (DestructiveWhenChoice is { } w && a.Parameters.TryGetValue(w.Key, out var v)
+            && (v is not ChoiceValue c || string.Equals(c.Value, w.Value, StringComparison.OrdinalIgnoreCase)))
         || (DestructiveWhenOn is { } on && a.Parameters.TryGetValue(on, out var b) && b is BoolValue { Value: true } or VarValue or AskValue);
     public ParameterDescriptor? FindParameter(string key) => Parameters.FirstOrDefault(p => p.Key == key);
     /// <summary>The import risk of this particular step.</summary>

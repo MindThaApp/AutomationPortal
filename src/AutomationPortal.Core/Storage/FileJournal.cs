@@ -553,8 +553,12 @@ public sealed class RunFileJournal
     private readonly Func<DateTimeOffset> _now;
     private bool _ended;
 
-    public RunFileJournal(FileJournal store, string runId, string? ignoreRoot = null, Func<DateTimeOffset>? now = null)
+    private readonly Action<FileChange>? _onRecorded;
+
+    /// <param name="onRecorded">Told about every change once it is recorded (a folder watch uses it to know what the run made).</param>
+    public RunFileJournal(FileJournal store, string runId, string? ignoreRoot = null, Func<DateTimeOffset>? now = null, Action<FileChange>? onRecorded = null)
     {
+        _onRecorded = onRecorded;
         _store = store;
         RunId = runId;
         _ignoreRoot = ignoreRoot is null ? null : Path.GetFullPath(ignoreRoot).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
@@ -622,6 +626,7 @@ public sealed class RunFileJournal
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return; }
         if (Ignored(full) && (from is null || Ignored(fullFrom))) return;
+        FileChange recorded;
         lock (_gate)
         {
             string? hash = null;
@@ -630,9 +635,11 @@ public sealed class RunFileJournal
                     if (kept is { } k && string.Equals(k.Path, backup, StringComparison.OrdinalIgnoreCase)) { hash = k.Sha256; break; }
             var change = new FileChange { Kind = kind, Path = full, From = from is null ? null : fullFrom, Backup = backup, BackupSha256 = hash, At = _now() };
             _changes.Add(change);
+            recorded = change;
             try { _store.Append(RunId, change); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { StoreDiagnostics.Report("Couldn't record a file change for undo: " + ex.Message, ex); }
         }
+        _onRecorded?.Invoke(recorded);
     }
 
     /// <summary>Called when the run ends: notes how every changed path looks now (so undo can tell later edits apart), then trims old journals.</summary>

@@ -974,4 +974,28 @@
   <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Read the text in {images}</value><comment>Sentence describing the step. Words in braces are option names and must stay unchanged.</comment></data>
   <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Reads the text in a picture or screenshot on your PC and returns it as text. Needs a Copilot+ PC.</value><comment>Longer help for the action.</comment></data>
   <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Text from pictures</value><comment>Name of the result.</comment></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Ask AI about a new file</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Ask AI about {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Reads each file that arrived, asks your AI the instruction you wrote and saves the answer in a new notes file. It can also suggest a clearer name and folder. Nothing is renamed or moved until you approve it in a notification, unless you tick "Do it without asking".</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Notes and moved files</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>File</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>What should the AI do?</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>For example: summarise this PDF in three sentences, or suggest a clear name and folder</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Save notes in</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Each file gets its own new notes file here. Leave empty to use Documents\AI notes. Existing notes are never changed.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Do it without asking</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Off by default. When it is off, a suggested rename or move waits for your OK in a notification. When it is on, the file is renamed or moved right away (it stays inside its own folder and never replaces another file).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Type what you want the AI to do with the file.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>There is no file to ask about.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI notes</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} is still being written, so it was skipped.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} is still being written, so it was skipped for now. The folder watch offers it again once it's finished.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>Ask AI handles up to {0} files at a time. Use 'When a file arrives' for folders that get many files.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Couldn't finish {0}: {1}</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} is a link, not a real file, so it was skipped.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Moved to {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Do it</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Leave it</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Tidy up {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>The AI suggests the name "{0}" in {1}. Nothing changes unless you choose Do it.</value></data>
 </root>

@@ -155,11 +155,14 @@ public class FolderChangeBatcherTests
         probe.Sizes["stuck.bin"] = 1;
         probe.Locked.Add("stuck.bin");
         b.OnCreated("stuck.bin");
-        now += TimeSpan.FromSeconds(30);
-        Assert.Null(b.Poll());
-        now += TimeSpan.FromSeconds(40);
+        // Checked every second: the clock starts at the first check that finds it not ready, and gives up a minute later.
+        for (var i = 0; i < 61; i++) { now += TimeSpan.FromSeconds(1); Assert.Null(b.Poll()); }
+        Assert.True(b.HasPending);
+        now += TimeSpan.FromSeconds(1);
         Assert.Null(b.Poll());
         Assert.False(b.HasPending);
+        Assert.Equal(new[] { new QueueNotice(QueueNoticeKind.LeftOut, "stuck.bin") }, b.TakeNotices());
+        Assert.Empty(b.TakeNotices());
     }
 
     [Fact]

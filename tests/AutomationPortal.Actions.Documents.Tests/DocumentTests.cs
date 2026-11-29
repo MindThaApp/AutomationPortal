@@ -407,7 +407,7 @@ public class CatalogTests
         "pdf.make", "pdf.merge", "pdf.split", "pdf.text", "pdf.details", "pdf.toImages",
         "note.add", "note.get", "note.open", "rem.add", "rem.timer", "rem.list", "cal.addEvent", "cal.getEvents",
         "mail.compose", "mail.send", "share.phone", "share.share",
-        "ai.ask", "ai.summarize", "ai.rewrite", "ai.translate", "ai.extract", "ai.describeImage",
+        "ai.ask", "ai.fileAsk", "ai.summarize", "ai.rewrite", "ai.translate", "ai.extract", "ai.describeImage",
     };
 
     [Fact]

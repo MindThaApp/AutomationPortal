@@ -294,13 +294,40 @@ internal sealed class DescribeItWindow : Window
             list.Children.Add(row);
         }
         stack.Children.Add(list);
+        // Anything that can delete or replace things gets a red warning, and the draft only opens once it is ticked.
+        var destructive = AiDraftSummary.DestructiveTitles(result.Shortcut!, _context.Actions);
+        System.Windows.Controls.CheckBox? confirm = null;
+        if (destructive.Count > 0)
+        {
+            var warn = new StackPanel();
+            var head = Ui.Text(Strings.Get("DescribeIt_DeleteWarningTitle"), Ui.Critical, 14, wrap: true);
+            head.FontWeight = FontWeights.SemiBold;
+            warn.Children.Add(head);
+            var what = Ui.Text(Strings.Format("DescribeIt_DeleteWarningBody", string.Join(", ", destructive)), Ui.Primary, 13, wrap: true);
+            what.Margin = new Thickness(0, 4, 0, 8);
+            warn.Children.Add(what);
+            confirm = new System.Windows.Controls.CheckBox { Content = Strings.Get("DescribeIt_DeleteConfirm"), MinWidth = 0 };
+            AutomationProperties.SetName(confirm, Strings.Get("DescribeIt_DeleteConfirm"));
+            warn.Children.Add(confirm);
+            var card = new Border { CornerRadius = Radius.Card, Padding = new Thickness(14, 10, 14, 12), Margin = new Thickness(0, 12, 0, 0), Child = warn };
+            card.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
+            AutomationProperties.SetName(card, Strings.Get("DescribeIt_DeleteWarningTitle"));
+            stack.Children.Add(card);
+        }
         AddPrivacy(stack);
 
         var startOver = Ui.TextButton(Strings.Get("DescribeIt_StartOver"), () => ShowDescribe(null));
         var open = Ui.TextButton(Strings.Get("DescribeIt_OpenInEditor"), () => { Outcome = result; Close(); }, SymbolRegular.Open24, ControlAppearance.Primary);
-        open.IsDefault = true;
+        open.IsDefault = confirm is null;
+        if (confirm is not null)
+        {
+            open.IsEnabled = false;
+            open.ToolTip = Strings.Get("DescribeIt_OpenNeedsConfirm");
+            confirm.Checked += (_, _) => { open.IsEnabled = true; open.ToolTip = null; };
+            confirm.Unchecked += (_, _) => { open.IsEnabled = false; open.ToolTip = Strings.Get("DescribeIt_OpenNeedsConfirm"); };
+        }
         stack.Children.Add(ButtonRow(startOver, open));
         _page.Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = stack };
-        open.Focus();
+        (confirm as IInputElement ?? open).Focus();
     }
 }

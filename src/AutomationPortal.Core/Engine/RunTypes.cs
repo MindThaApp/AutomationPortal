@@ -11,6 +11,13 @@ public interface IRunObserver
     void OnProgress(string uid, string message) { }
     /// <summary>How far a step is through a list of known size (<paramref name="total"/> null when the size is not known). Observation only.</summary>
     void OnCount(string uid, int done, int? total) { }
+    /// <summary>
+    /// A file a step was handed but did not handle (for example one still being written). True only when a folder watch will offer
+    /// it again later; false when nobody will (a run not started by a watch, or the file was offered often enough).
+    /// </summary>
+    bool OnFileNotHandled(string path) => false;
+    /// <summary>A file change the run recorded in its journal (made, moved, renamed, replaced, changed or deleted). Observation only.</summary>
+    void OnFileRecorded(FileChangeKind kind, string path, string? from) { }
 }
 
 public sealed class RunOptions

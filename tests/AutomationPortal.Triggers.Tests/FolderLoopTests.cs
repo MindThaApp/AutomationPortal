@@ -34,6 +34,8 @@ public class FolderLoopTests
         public bool WasTouchedByOwnRun(string path) => ((ITriggerSinkRunWindow)_inner).WasTouchedByOwnRun(path);
         public TimeSpan CooldownRemaining() => ((ITriggerSinkRunWindow)_inner).CooldownRemaining();
         public bool IsBusy() => ((ITriggerSinkRunWindow)_inner).IsBusy();
+        public void UseQueue(IFileQueueFeedback queue) => ((ITriggerSinkRunWindow)_inner).UseQueue(queue);
+        public void NoteLeftOut(string text) => ((ITriggerSinkRunWindow)_inner).NoteLeftOut(text);
     }
 
     /// <summary>Plays the shortcut: renames every input file to "2026-11-09 name", raising the watcher events a real rename would.</summary>
@@ -46,6 +48,10 @@ public class FolderLoopTests
         public Action? DuringRun { get; set; }
         /// <summary>Also writes a new file next to each input without giving it back, as a command would ("magick x.pdf x.pdf.jpg").</summary>
         public bool WritesUnreportedCopies { get; set; }
+        /// <summary>For this many runs the shortcut leaves its input alone and says so (a file that is still being written, say).</summary>
+        public int LeaveAloneRuns { get; set; }
+        /// <summary>What the engine answered each time a file was left alone: true when the folder watch offers it again.</summary>
+        public List<bool> LeftAloneAnswers { get; } = new();
         public RenamingRunner(FakeProbe probe) { _probe = probe; }
 
         public Task<RunResult> RunAsync(Shortcut shortcut, ContentValue input, RunOptions? options = null) => RunAsync(shortcut.Id, input, options);
@@ -55,6 +61,12 @@ public class FolderLoopTests
             var paths = input.OfType<PathItem>().Select(p => p.Path).ToList();
             Runs.Add(paths);
             var outputs = new List<string>();
+            if (LeaveAloneRuns > 0)
+            {
+                LeaveAloneRuns--;
+                foreach (var p in paths) LeftAloneAnswers.Add(options?.Observer?.OnFileNotHandled(p) == true);
+                return Task.FromResult(new RunResult { ShortcutId = shortcutId, Source = RunSource.Automation, Status = RunStatus.Succeeded, Started = DateTimeOffset.Now });
+            }
             foreach (var p in paths)
             {
                 if (WritesUnreportedCopies)
@@ -67,6 +79,7 @@ public class FolderLoopTests
                 _probe.Sizes[renamed] = _probe.Sizes[p];
                 _probe.Sizes.Remove(p);
                 Handler!.OnRenamed(p, renamed);
+                options?.Observer?.OnFileRecorded(FileChangeKind.Renamed, renamed, p);   // like the Rename step's journal entry
                 outputs.Add(renamed);
             }
             // Like the real runner: the Rename step gives back the renamed files.
@@ -93,6 +106,8 @@ public class FolderLoopTests
             F.Engine.Reload();
             Runner = new RenamingRunner(Probe);
             F.Host.Services.Runner = Runner;
+            // The fake disk: a file's size stands for its identity.
+            F.Engine.FileStamps = p => Probe.Sizes.TryGetValue(p, out var s) ? new FileStamp(s, default, default) : null;
             var wait = TimeSpan.FromSeconds(waitSeconds);
             var batcher = new FolderChangeBatcher(wait, Probe, now: () => F.Now.UtcDateTime);
             Handler = new FolderTriggerEvents(batcher, new WaitingSink(trigger.Sinks.Single()), new HashSet<string> { "added" }, "Downloads", wait);
@@ -109,9 +124,9 @@ public class FolderLoopTests
             }
         }
 
-        public void Drop(string name)
+        public void Drop(string name, long size = 100)
         {
-            Probe.Sizes[Folder + name] = 100;
+            Probe.Sizes[Folder + name] = size;
             Handler.OnCreated(Folder + name);
         }
 
@@ -191,6 +206,93 @@ public class FolderLoopTests
         Assert.False(a.Enabled);
         Assert.Equal(AutomationEngine.RanTooOften, a.PausedReason);
         Assert.Contains(r.F.Host.Notifications.Shown, n => n.Title.Contains("paused"));
+    }
+
+    [Fact]
+    public void What_an_earlier_run_made_is_remembered_so_its_late_file_events_never_start_another_run()
+    {
+        using var r = new Rig();
+        r.Drop("a.pdf");
+        r.Pass(30);
+        Assert.Single(r.Runner.Runs);
+        r.Drop("b.pdf");
+        // While the second run works, a late event for the note the FIRST run wrote inside the watched folder arrives.
+        var note = Folder + "2026-11-09 a.pdf";
+        r.Runner.DuringRun = () => r.Handler.OnCreated(note);
+        r.Pass(120);
+        r.Pass(600);
+        Assert.Equal(2, r.Runner.Runs.Count);
+    }
+
+    [Fact]
+    public void A_file_the_run_left_alone_is_offered_again_later_but_not_forever()
+    {
+        using var r = new Rig();
+        r.Runner.LeaveAloneRuns = 2;
+        r.Drop("big.pdf");
+        r.Pass(600);
+        Assert.Equal(3, r.Runner.Runs.Count);
+        Assert.All(r.Runner.Runs, run => Assert.Equal(new[] { Folder + "big.pdf" }, run));
+        r.Runner.LeaveAloneRuns = 1000;
+        r.Pass(3600);
+        Assert.True(r.Runner.Runs.Count <= 3 + FolderTriggerEvents.MaxRetries);
+        Assert.Equal(new[] { true, true }, r.Runner.LeftAloneAnswers);
+    }
+
+    [Fact]
+    public void A_file_left_alone_every_time_is_offered_five_more_times_and_the_last_answer_is_no()
+    {
+        using var r = new Rig();
+        r.Runner.LeaveAloneRuns = 1000;
+        r.Drop("big.pdf");
+        r.Pass(3600);
+        Assert.Equal(1 + FolderTriggerEvents.MaxRetries, r.Runner.Runs.Count);
+        // Offered again five times (the step says "offered again"), then the sixth answer is no (the step says "skipped").
+        Assert.Equal(Enumerable.Repeat(true, FolderTriggerEvents.MaxRetries).Append(false), r.Runner.LeftAloneAnswers);
+    }
+
+    [Fact]
+    public void Retries_start_again_from_zero_once_a_run_handles_the_file()
+    {
+        using var r = new Rig();
+        r.Runner.LeaveAloneRuns = FolderTriggerEvents.MaxRetries;
+        r.Drop("a.pdf");
+        r.Pass(3600);
+        Assert.Equal(FolderTriggerEvents.MaxRetries + 1, r.Runner.Runs.Count);    // the last offer was handled (renamed)
+        Assert.All(r.Runner.LeftAloneAnswers, Assert.True);
+        // The user puts a new file with the same name in later: it gets the full five offers again.
+        r.Runner.LeftAloneAnswers.Clear();
+        r.Runner.LeaveAloneRuns = 1;
+        r.Drop("a.pdf", 300);
+        r.Pass(600);
+        Assert.Equal(new[] { true }, r.Runner.LeftAloneAnswers);
+    }
+
+    [Fact]
+    public void A_new_download_that_reuses_the_name_of_a_file_the_run_moved_away_still_runs()
+    {
+        using var r = new Rig();
+        // The scanner saves scan.pdf again while the run is still renaming the first one.
+        r.Runner.DuringRun = () => r.Drop("scan.pdf", 250);
+        r.Drop("scan.pdf");
+        r.Pass(120);
+        Assert.Equal(2, r.Runner.Runs.Count);
+        Assert.Equal(new[] { Folder + "scan.pdf" }, r.Runner.Runs[1]);
+    }
+
+    [Fact]
+    public void A_new_file_saved_over_the_name_the_run_produced_is_not_taken_for_its_output()
+    {
+        using var r = new Rig();
+        r.Drop("x.pdf");
+        r.Pass(30);
+        Assert.Single(r.Runner.Runs);
+        // During the next run, the user saves a different file under the name the first run produced.
+        r.Runner.DuringRun = () => r.Drop("2026-11-09 x.pdf", 999);
+        r.Drop("y.pdf");
+        r.Pass(120);
+        Assert.Equal(3, r.Runner.Runs.Count);
+        Assert.Equal(new[] { Folder + "2026-11-09 x.pdf" }, r.Runner.Runs[2]);
     }
 
     [Fact]
@@ -288,6 +390,23 @@ public class FolderLoopTests
         public void ReportProblem(string? message) { }
         public bool IsOwnRunRecent(TimeSpan grace) => false;
         public bool IsBusy() => Busy;
+        public List<string> LeftOut { get; } = new();
+        public void NoteLeftOut(string text) => LeftOut.Add(text);
+    }
+
+    [Fact]
+    public void A_file_that_is_never_finished_is_left_out_and_the_activity_says_so()
+    {
+        var now = new DateTime(2026, 11, 9, 12, 0, 0, DateTimeKind.Utc);
+        var probe = new FakeProbe();
+        var sink = new BusySink();
+        var handler = new FolderTriggerEvents(new FolderChangeBatcher(TimeSpan.FromSeconds(3), probe, now: () => now), sink, new HashSet<string> { "added" }, "Downloads", TimeSpan.FromSeconds(3));
+        probe.Sizes[Folder + "a.pdf"] = 1;
+        handler.OnCreated(Folder + "a.pdf");
+        for (var i = 0; i < 11 * 60; i++) { now += TimeSpan.FromSeconds(1); probe.Sizes[Folder + "a.pdf"]++; handler.Tick(); }
+        Assert.Empty(sink.Fired);
+        var note = Assert.Single(sink.LeftOut);
+        Assert.StartsWith("a.pdf was left out", note);
     }
 
     [Fact]
