@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media.Animation;
 using AutomationPortal.App.Infrastructure;
 using AutomationPortal.Core;
+using AutomationPortal.Editor;
 
 namespace AutomationPortal.App.Dialogs;
 
