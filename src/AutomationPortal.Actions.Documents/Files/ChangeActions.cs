@@ -261,7 +261,7 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
     {
         var files = await FileParams.RequireFilesAsync(ctx, "files", true);
         var permanently = await ctx.GetBoolAsync("permanently");
-        foreach (var f in files) ProtectedPaths.Ensure(f.Path, "delete");
+        foreach (var f in files) ProtectedPaths.Ensure(f.Path, FileVerb.Delete);
         var handled = 0;
         foreach (var f in files)
         {
@@ -294,7 +294,7 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
     {
         var files = await FileParams.RequireFilesAsync(ctx, "files", true);
         var permanently = await ctx.GetBoolAsync("permanently");
-        foreach (var f in files) ProtectedPaths.Ensure(f.Path, "delete");
+        foreach (var f in files) ProtectedPaths.Ensure(f.Path, FileVerb.Delete);
         foreach (var f in files)
             plan.Add(permanently ? new PlannedChange(PlannedChangeKind.Delete, D.Title, f.Path)
                 : RecycleBin.DriveHasBin(f.Path) ? new PlannedChange(PlannedChangeKind.Recycle, D.Title, f.Path)
@@ -435,7 +435,7 @@ public sealed class SaveFileAction : ShortcutAction
                 throw new ActionException(Strings.Format("SaveFileAction_Error_ThereIsAFolder", Path.GetFileName(target)));
             if (replace && File.Exists(target))
             {
-                ProtectedPaths.Ensure(target, "replace");
+                ProtectedPaths.Ensure(target, FileVerb.Replace);
                 var backup = journal?.BackUp(target);
                 Transfer.ReplaceWithCopy(src, target, unattended ? p => RecycleBin.TrySendUnattended(p, ct) : null);
                 journal?.Replaced(target, backup);

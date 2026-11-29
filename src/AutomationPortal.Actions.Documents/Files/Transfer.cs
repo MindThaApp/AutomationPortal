@@ -57,14 +57,14 @@ public static class Transfer
         var notes = new List<string>();
         var planned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var skipped = 0;
-        var verb = move ? "move" : "copy";
+        var verb = (move ? FileVerb.Move : FileVerb.Copy).Text();
         foreach (var src in sources)
         {
             ct.ThrowIfCancellationRequested();
             var isDir = Directory.Exists(src);
             if (!isDir && !File.Exists(src))
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTFindCheck", Path.GetFileName(src)));
-            if (move) ProtectedPaths.Ensure(src, "move");
+            if (move) ProtectedPaths.Ensure(src, FileVerb.Move);
 
             var sub = ExpandSubfolder(subfolderTemplate, src);
             var destDir = sub.Length == 0 ? destinationRoot : Path.Combine(destinationRoot, sub);
@@ -117,7 +117,7 @@ public static class Transfer
                 preview?.Add(replacing
                     ? bin ? Strings.Format("Transfer_Message_TheOneThereNow", verb, src, target)
                           : Strings.Format("Transfer_Message_TheOneThereNow2", verb, src, target, NoRecycleBinNote)
-                    : $"{verb} {src} → {target}");
+                    : Strings.Format("Transfer_Message_VerbSourceTarget", verb, src, target));
                 if (replacing)
                     plan?.Add(bin ? new PlannedChange(PlannedChangeKind.Recycle, step, target, Note: Strings.Get("Transfer_Note_ReplacedByTheNew"))
                                   : new PlannedChange(PlannedChangeKind.Delete, step, target, Note: Strings.Format("Transfer_Note_ReplacedByTheNewOneNoBin", NoRecycleBinNote)));
@@ -136,7 +136,7 @@ public static class Transfer
                     case ConflictMode.Skip: skipped++; continue;
                     case ConflictMode.KeepBoth: target = OutputTarget.UniquePath(destDir, Path.GetFileName(target)); break;
                     case ConflictMode.Replace:
-                        ProtectedPaths.Ensure(target, "replace");
+                        ProtectedPaths.Ensure(target, FileVerb.Replace);
                         if (Directory.Exists(target) != isDir)
                             throw new ActionException(isDir
                                 ? Strings.Format("Transfer_Error_CanTReplaceThe", Path.GetFileName(target), Path.GetFileName(src))
@@ -165,8 +165,8 @@ public static class Transfer
             {
                 if (aside is not null) RestoreAside(aside, target, destDir);
                 throw ex is IOException
-                    ? new ActionException(Strings.Format("Transfer_Error_CouldnTItMay", (move ? "move" : "copy"), Path.GetFileName(src), ex.Message), ex)
-                    : new ActionException(Strings.Format("Transfer_Error_AutomationPortalIsnT", (move ? "move" : "copy"), Path.GetFileName(src)), ex);
+                    ? new ActionException(Strings.Format("Transfer_Error_CouldnTItMay", (move ? FileVerb.Move : FileVerb.Copy).Text(), Path.GetFileName(src), ex.Message), ex)
+                    : new ActionException(Strings.Format("Transfer_Error_AutomationPortalIsnT", (move ? FileVerb.Move : FileVerb.Copy).Text(), Path.GetFileName(src)), ex);
             }
             catch
             {

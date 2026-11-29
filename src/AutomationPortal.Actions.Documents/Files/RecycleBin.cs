@@ -77,7 +77,7 @@ internal static class RecycleBin
     /// <param name="ct">The run's token. An unattended run stops waiting for the shell once it is cancelled or after <see cref="ShellRecycle.WaitLimit"/>.</param>
     public static void Send(string path, bool unattended = false, CancellationToken ct = default)
     {
-        ProtectedPaths.Ensure(path, "delete");
+        ProtectedPaths.Ensure(path, FileVerb.Delete);
         if (!File.Exists(path) && !Directory.Exists(path)) throw new FileNotFoundException(Strings.Get("RecycleBin_Error_NotFound"), path);
         if (unattended)
         {
