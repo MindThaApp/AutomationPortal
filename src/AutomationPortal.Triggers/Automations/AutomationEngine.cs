@@ -339,6 +339,7 @@ public sealed class AutomationEngine : IDisposable
     private void StopLocked(Guid id)
     {
         if (!_active.Remove(id, out var entry)) return;
+        lock (_gate) _queues.Remove(id);   // the watch's queue goes with it
         try { entry.Handle?.Dispose(); }
         catch (Exception ex) { TriggerLog.Write("A trigger didn't stop cleanly: " + ex.Message); }
     }

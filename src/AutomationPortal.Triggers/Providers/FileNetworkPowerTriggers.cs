@@ -244,7 +244,7 @@ public sealed class FileArrivedTrigger : TriggerProvider, IFileWatchTrigger
     {
         Id = "file.arrived", Title = "When a file arrives in a folder", Category = TP.CatFiles, Icon = "FolderArrowRight24",
         Summary = "When a new file arrives in {folder}",
-        Description = "Runs when a new file shows up in a folder. Files that are still being written or downloaded are skipped until they are finished, and runs are spaced out so a flood of files never starts a flood of runs. Made for \"Ask AI about a new file\".",
+        Description = "Runs when a new file shows up in a folder. Files that are still being written or downloaded wait until they are finished (one still unfinished after 10 minutes of checks is left out, and its activity says so), and runs are spaced out so a flood of files never starts a flood of runs. Made for \"Ask AI about a new file\".",
         OutputKind = ContentKind.File, OutputDescription = "The new files",
         Parameters = new[]
         {
