@@ -260,7 +260,7 @@
   <data name="DescribeIt_StepsName" xml:space="preserve"><value>Steps in the draft</value></data>
   <data name="DescribeIt_OpenInEditor" xml:space="preserve"><value>Open in editor</value></data>
   <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>This one can delete or replace things</value></data>
-  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>These steps can delete, replace or force-close things: {0}. Nothing runs yet, and you can review every step in the editor first.</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>These steps can delete, replace, force-close or run things: {0}. Nothing runs yet, and you can review every step in the editor first.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>I understand, open it so I can review it</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Tick the box above to confirm you have read the warning</value></data>
   <data name="DescribeIt_StartOver" xml:space="preserve"><value>Start over</value></data>

@@ -113,6 +113,27 @@ public class NlAutomationTests : IDisposable
     }
 
     [Fact]
+    public void A_step_that_runs_a_command_gets_the_red_warning()
+    {
+        var draft = new Shortcut { Name = "d", Actions = new List<ActionInstance> { new() { Uid = "a", ActionId = "adv.runCommand" } } };
+        var d = _host.Registry.Describe("adv.runCommand");
+        Assert.NotNull(d);
+        Assert.Equal(new[] { d!.Title }, AiDraftSummary.DestructiveTitles(draft, _host.Registry));
+    }
+
+    [Fact]
+    public void A_replace_choice_given_as_a_variable_or_ask_each_time_gets_the_red_warning()
+    {
+        foreach (var value in new ParamValue[] { ParamValue.Choice("replace"), new AskValue(), ParamValue.Var(VarRef.Output("x")) })
+        {
+            var draft = new Shortcut { Name = "d", Actions = new List<ActionInstance> { new() { Uid = "a", ActionId = "file.move", Parameters = { ["ifExists"] = value } } } };
+            Assert.Single(AiDraftSummary.DestructiveTitles(draft, _host.Registry));
+        }
+        var keep = new Shortcut { Name = "d", Actions = new List<ActionInstance> { new() { Uid = "a", ActionId = "file.move", Parameters = { ["ifExists"] = ParamValue.Choice("keep") } } } };
+        Assert.Empty(AiDraftSummary.DestructiveTitles(keep, _host.Registry));
+    }
+
+    [Fact]
     public void A_draft_without_deleting_steps_needs_no_confirmation()
     {
         var draft = new Shortcut { Name = "d", Actions = new List<ActionInstance> { new() { Uid = "a", ActionId = "ui.notify" } } };
