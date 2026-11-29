@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Jelajahi</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Tombol Copilot membuka Jalankan Cepat</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Pilih Automation Portal untuk tombol Copilot di Pengaturan Windows (Personalisasi, Input teks), lalu satu tekan membuka Jalankan Cepat.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Tombol Copilot membuka Jalankan Cepat</value>
+  </data>
 </root>

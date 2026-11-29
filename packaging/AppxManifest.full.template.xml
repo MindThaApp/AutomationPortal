@@ -91,6 +91,11 @@
       </uap:VisualElements>
 
       <Extensions>
+        <!-- Windows Settings > Personalization > Text input > Customize Copilot key: the user can pick this app, which then opens Quick Run. -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.copilotkeyprovider" Id="AutomationPortal" DisplayName="{{DisplayName}}" Description="{{Description}}" PublicFolder="Public" />
+        </uap3:Extension>
+
         <!-- Settings > Start with Windows (StartupTask API; off until the user turns it on). -->
         <desktop:Extension Category="windows.startupTask" Executable="AutomationPortal.exe" EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="AutomationPortalStartup" Enabled="false" DisplayName="{{DisplayName}}" />

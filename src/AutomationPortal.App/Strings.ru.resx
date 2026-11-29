@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Знакомство</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Клавиша Copilot открывает быстрый запуск</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Выберите Automation Portal для клавиши Copilot в параметрах Windows (Персонализация, Ввод текста), и одно нажатие откроет быстрый запуск.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Клавиша Copilot открывает быстрый запуск</value>
+  </data>
 </root>

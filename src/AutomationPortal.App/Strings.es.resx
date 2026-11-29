@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Explorar</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>La tecla Copilot abre Ejecución rápida</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Elige Automation Portal para la tecla Copilot en Configuración de Windows (Personalización, Entrada de texto) y con una pulsación se abre Ejecución rápida.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>La tecla Copilot abre Ejecución rápida</value>
+  </data>
 </root>

@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Découvrir</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>La touche Copilot ouvre Exécution rapide</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Choisissez Automation Portal pour la touche Copilot dans les paramètres Windows (Personnalisation, Saisie), et une pression ouvre Exécution rapide.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>La touche Copilot ouvre Exécution rapide</value>
+  </data>
 </root>
