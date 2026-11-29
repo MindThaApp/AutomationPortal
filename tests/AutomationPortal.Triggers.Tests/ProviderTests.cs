@@ -12,7 +12,7 @@ public class ProviderCatalogTests
         "call.started", "call.ended", "screen.screenshotTaken",
         "web.rssNew", "web.pageChanged", "weather.alert",
         "system.signIn", "system.wake", "system.lock", "system.unlock", "system.idle", "system.back",
-        "app.opened", "app.closed", "app.focused", "file.changed", "drive.connected",
+        "app.opened", "app.closed", "app.focused", "file.changed", "file.arrived", "drive.connected",
         "net.wifiJoined", "net.wifiLeft", "net.online", "net.offline",
         "power.pluggedIn", "power.unplugged", "power.battery", "power.saver", "power.plan",
         "device.bluetooth", "device.usb", "device.display", "device.audio",

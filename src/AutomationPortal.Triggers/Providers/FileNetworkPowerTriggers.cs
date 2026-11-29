@@ -25,10 +25,16 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
-        var folder = config.GetFolder("folder");
-        if (folder is null) { sink.ReportProblem("Choose a folder to watch."); return new DisposableAction(() => { }); }
         var events = config.GetStrings("events").Select(e => e.ToLowerInvariant()).ToHashSet();
         if (events.Count == 0) events.Add("added");
+        return StartWatching(config, sink, events, TimeSpan.Zero);
+    }
+
+    /// <summary>The folder watcher the folder triggers share. <paramref name="minGap"/> is the least time between two runs (zero: no extra throttle).</summary>
+    internal static IDisposable StartWatching(TriggerConfig config, ITriggerSink sink, HashSet<string> events, TimeSpan minGap)
+    {
+        var folder = config.GetFolder("folder");
+        if (folder is null) { sink.ReportProblem("Choose a folder to watch."); return new DisposableAction(() => { }); }
         var kind = config.GetChoice("kind", "any");
         var extensions = FileMatchFilter.ParseExtensions(config.GetString("extensions"));
         var wait = TimeSpan.FromSeconds(Math.Clamp(config.GetNumber("wait", 3), 1, 60));
@@ -36,7 +42,7 @@ public sealed class FileChangedTrigger : TriggerProvider, IFileWatchTrigger
         var folderName = Path.GetFileName(folder.TrimEnd('\\', '/')) is { Length: > 0 } n ? n : folder;
 
         var batcher = new FolderChangeBatcher(wait, new DiskFileProbe(), p => FileMatchFilter.Accepts(p, kind, extensions));
-        var handler = new FolderTriggerEvents(batcher, sink, events, folderName, wait);
+        var handler = new FolderTriggerEvents(batcher, sink, events, folderName, wait, minGap);
         var gate = new object();
         FileSystemWatcher? watcher = null;
 
@@ -108,8 +114,15 @@ internal sealed class FolderTriggerEvents
     private readonly HashSet<string> _duringRun = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _gate = new();
 
-    public FolderTriggerEvents(FolderChangeBatcher batcher, ITriggerSink sink, HashSet<string> events, string folderName, TimeSpan wait)
+    private readonly TimeSpan _minGap;
+    private readonly Func<DateTime> _now;
+    private DateTime? _lastFired;
+
+    public FolderTriggerEvents(FolderChangeBatcher batcher, ITriggerSink sink, HashSet<string> events, string folderName, TimeSpan wait,
+        TimeSpan minGap = default, Func<DateTime>? now = null)
     {
+        _minGap = minGap;
+        _now = now ?? (() => DateTime.UtcNow);
         _batcher = batcher;
         _sink = sink;
         _events = events;
@@ -143,6 +156,8 @@ internal sealed class FolderTriggerEvents
         // period and until the cooldown has passed: the batcher keeps collecting, one entry per path, and drops none.
         if (Window?.IsBusy() == true || FromOwnRun) return;
         if (Window?.CooldownRemaining() > TimeSpan.Zero) return;
+        // The trigger's own throttle: files that arrive meanwhile keep collecting in the batcher and go out together afterwards.
+        if (_minGap > TimeSpan.Zero && _lastFired is { } last && _now() - last < _minGap) return;
         if (_batcher.Poll() is not { } batch)
         {
             // Nothing waits in the batcher, so no remembered path can come up again.
@@ -167,9 +182,44 @@ internal sealed class FolderTriggerEvents
         if (_events.Contains("changed")) paths.AddRange(changed);
         if (_events.Contains("removed")) paths.AddRange(removed);
         if (paths.Count == 0) return;
+        _lastFired = _now();
         var verb = removed.Count > 0 && paths.Count == removed.Count ? "removed from" : added.Count > 0 && _events.Contains("added") ? "added to" : "changed in";
         _sink.Fire(ContentValue.Files(paths), paths.Count == 1 ? $"{Path.GetFileName(paths[0])} was {verb} {_folderName}" : $"{paths.Count} files were {verb} {_folderName}");
     }
+}
+
+/// <summary>
+/// "When a file arrives in a folder": the calm version of the folder trigger, meant for steps that cost something (like asking an AI).
+/// Only new files count, a file is passed on once it has stopped growing and nothing holds it open for writing, and runs are spaced out:
+/// files that arrive in between wait and go out together in the next run.
+/// </summary>
+public sealed class FileArrivedTrigger : TriggerProvider, IFileWatchTrigger
+{
+    public const int DefaultGapMinutes = 2;
+    public const int MaxGapMinutes = 120;
+
+    private static readonly TriggerDescriptor D = new()
+    {
+        Id = "file.arrived", Title = "When a file arrives in a folder", Category = TP.CatFiles, Icon = "FolderArrowRight24",
+        Summary = "When a new file arrives in {folder}",
+        Description = "Runs when a new file shows up in a folder. Files that are still being written or downloaded are skipped until they are finished, and runs are spaced out so a flood of files never starts a flood of runs. Made for \"Ask AI about a new file\".",
+        OutputKind = ContentKind.File, OutputDescription = "The new files",
+        Parameters = new[]
+        {
+            new ParameterDescriptor { Key = "folder", Label = "Folder", Type = ParamType.Folder, Required = true, AllowVariables = false, AllowAskEachTime = false },
+            ParameterDescriptor.ChoiceOf("kind", "Only", "any", FileMatchFilter.KindChoices.ToArray()),
+            ParameterDescriptor.Text("extensions", "Only these file types", null, "pdf, docx, jpg") with { AllowVariables = false, AllowAskEachTime = false },
+            ParameterDescriptor.Bool("subfolders", "Include subfolders"),
+            ParameterDescriptor.Number("wait", "Wait until a file has stopped changing for (seconds)", 10, 3, 60),
+            ParameterDescriptor.Number("gap", "At most one run every (minutes)", DefaultGapMinutes, 1, MaxGapMinutes),
+        },
+    };
+    public override TriggerDescriptor Descriptor => D;
+
+    public static TimeSpan GapFrom(double minutes) => TimeSpan.FromMinutes(Math.Clamp(double.IsNaN(minutes) ? DefaultGapMinutes : minutes, 1, MaxGapMinutes));
+
+    public override IDisposable Start(TriggerConfig config, ITriggerSink sink) =>
+        FileChangedTrigger.StartWatching(config, sink, new HashSet<string> { "added" }, GapFrom(config.GetNumber("gap", DefaultGapMinutes)));
 }
 
 public sealed class DriveConnectedTrigger : TriggerProvider
