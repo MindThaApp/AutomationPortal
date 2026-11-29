@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>둘러보기(_E)</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Copilot 키로 빠른 실행 열기</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Windows 설정(개인 설정, 텍스트 입력)에서 Copilot 키에 Automation Portal을 선택하면 키를 한 번 눌러 빠른 실행을 열 수 있어요.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Copilot 키로 빠른 실행 열기</value>
+  </data>
 </root>

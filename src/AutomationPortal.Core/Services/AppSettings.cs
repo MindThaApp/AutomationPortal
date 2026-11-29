@@ -12,6 +12,8 @@ public sealed class AppSettings
 {
     // General
     public bool StartWithWindows { get; set; }
+    /// <summary>When Windows' Copilot key is set to this app, pressing it opens Quick Run. On by default; it does nothing unless the user chose this app for the key.</summary>
+    public bool CopilotKeyOpensQuickRun { get; set; } = true;
     /// <summary>Set once the "turn Start with Windows on again" notice has been shown (the packaged build starts with it off).</summary>
     public bool StartWithWindowsNoticeShown { get; set; }
     /// <summary>The newest Store version whose "update ready" notice the user chose Later for.</summary>

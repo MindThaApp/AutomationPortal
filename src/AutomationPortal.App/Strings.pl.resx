@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Poznaj</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Klawisz Copilot otwiera Szybkie uruchamianie</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Wybierz Automation Portal dla klawisza Copilot w Ustawieniach systemu Windows (Personalizacja, Wprowadzanie tekstu), a jedno naciśnięcie otworzy Szybkie uruchamianie.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Klawisz Copilot otwiera Szybkie uruchamianie</value>
+  </data>
 </root>

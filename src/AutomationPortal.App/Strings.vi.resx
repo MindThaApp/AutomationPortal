@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_Khám phá</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Phím Copilot mở Chạy nhanh</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Chọn Automation Portal cho phím Copilot trong Cài đặt Windows (Cá nhân hóa, Nhập văn bản), rồi chỉ một lần nhấn là mở Chạy nhanh.</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Phím Copilot mở Chạy nhanh</value>
+  </data>
 </root>

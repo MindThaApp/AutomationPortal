@@ -2676,4 +2676,13 @@
   <data name="SettingsPage_Tour" xml:space="preserve">
     <value>_देखें</value>
   </data>
+  <data name="SettingsPage_CopilotKey" xml:space="preserve">
+    <value>Copilot कुंजी से क्विक रन खुलता है</value>
+  </data>
+  <data name="SettingsPage_CopilotKeyHelp" xml:space="preserve">
+    <value>Windows सेटिंग्स (वैयक्तिकरण, टेक्स्ट इनपुट) में Copilot कुंजी के लिए Automation Portal चुनें, और एक दबाव में क्विक रन खुल जाएगा।</value>
+  </data>
+  <data name="SettingsPage_CopilotKey_Name" xml:space="preserve">
+    <value>Copilot कुंजी से क्विक रन खुलता है</value>
+  </data>
 </root>
