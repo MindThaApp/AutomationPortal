@@ -1,0 +1,2860 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AiInput_Error_IsAFolderChoose" xml:space="preserve">
+    <value>'{0}' एक फ़ोल्डर है। कोई फ़ाइल चुनें, या पहले "फ़ोल्डर की सामग्री पाएँ" का उपयोग करें।</value>
+  </data>
+  <data name="AiInput_Error_CouldnTFindCheck" xml:space="preserve">
+    <value>'{0}' नहीं मिली। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="AiInput_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>काम करने के लिए कुछ नहीं है। पहले {0} जोड़ें।</value>
+  </data>
+  <data name="AskAiAction_Title" xml:space="preserve">
+    <value>AI से पूछें</value>
+  </data>
+  <data name="AskAiAction_Summary" xml:space="preserve">
+    <value>AI से पूछें {prompt} और उत्तर दें {answerAs} के रूप में</value>
+  </data>
+  <data name="AskAiAction_Description" xml:space="preserve">
+    <value>AI से कोई सवाल पूछता है या कोई काम सौंपता है, चाहे वह टेक्स्ट, फ़ाइल, तस्वीर या PDF के बारे में हो। उत्तर का प्रकार चुनें: टेक्स्ट, हाँ/नहीं (सीधे "अगर" में इस्तेमाल करें), संख्या (तुलना में इस्तेमाल करें), सूची ("हर एक के लिए दोहराएँ" में इस्तेमाल करें), आपके अपने विकल्पों में से एक, या नाम वाले मान। इसके लिए सेटिंग्स › AI में आपकी AI कुंजी चाहिए।</value>
+  </data>
+  <data name="AskAiAction_OutputName" xml:space="preserve">
+    <value>AI का उत्तर</value>
+  </data>
+  <data name="AskAiAction_Param_prompt_Label" xml:space="preserve">
+    <value>सवाल</value>
+  </data>
+  <data name="AskAiAction_Param_prompt_Placeholder" xml:space="preserve">
+    <value>जैसे: क्या यह ईमेल मुझसे पैसे माँग रहा है?</value>
+  </data>
+  <data name="AskAiAction_Param_input_Label" xml:space="preserve">
+    <value>इसे देखें</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Label" xml:space="preserve">
+    <value>उत्तर का रूप</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_yesno" xml:space="preserve">
+    <value>हाँ / नहीं</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_number" xml:space="preserve">
+    <value>एक संख्या</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_list" xml:space="preserve">
+    <value>एक सूची</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_choice" xml:space="preserve">
+    <value>मेरे विकल्पों में से एक</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Choice_dictionary" xml:space="preserve">
+    <value>नाम वाले मान</value>
+  </data>
+  <data name="AskAiAction_Param_answerAs_Hint" xml:space="preserve">
+    <value>टेक्स्ट: खुला लेखन। हाँ / नहीं: इसे सीधे "अगर" की शर्त के रूप में इस्तेमाल करें। संख्या: "अगर" में उसकी तुलना करें। सूची: उसे "हर एक के लिए दोहराएँ" में इस्तेमाल करें। मेरे विकल्पों में से एक: AI को ठीक एक विकल्प चुनना होगा। नाम वाले मान: चीज़ें नाम से खोजें। अगर AI का उत्तर फ़िट नहीं बैठता, तो अनुमान लगाने के बजाय यह चरण एक संदेश के साथ रुक जाता है।</value>
+  </data>
+  <data name="AskAiAction_Param_options_Label" xml:space="preserve">
+    <value>विकल्प</value>
+  </data>
+  <data name="AskAiAction_Param_options_Hint" xml:space="preserve">
+    <value>वे उत्तर जिनमें से AI चुन सकता है, हर आइटम में एक। कम से कम दो।</value>
+  </data>
+  <data name="AskAiAction_Error_TypeWhatYouWant" xml:space="preserve">
+    <value>लिखें कि आप AI से क्या पूछना चाहते हैं।</value>
+  </data>
+  <data name="SummarizeAction_Title" xml:space="preserve">
+    <value>सारांश बनाएँ</value>
+  </data>
+  <data name="SummarizeAction_Summary" xml:space="preserve">
+    <value>{text} का सारांश बनाएँ {length} के रूप में</value>
+  </data>
+  <data name="SummarizeAction_Description" xml:space="preserve">
+    <value>AI से टेक्स्ट, दस्तावेज़, PDF या टेक्स्ट वाली तस्वीर का सारांश बनवाता है। इसके लिए सेटिंग्स › AI में आपकी AI कुंजी चाहिए।</value>
+  </data>
+  <data name="SummarizeAction_OutputName" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="SummarizeAction_Param_text_Label" xml:space="preserve">
+    <value>किसका सारांश बनाना है</value>
+  </data>
+  <data name="SummarizeAction_Param_length_Label" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="SummarizeAction_Noun_Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="SummarizeAction_Noun_SomethingToSummarize" xml:space="preserve">
+    <value>सारांश के लिए कुछ</value>
+  </data>
+  <data name="RewriteTextAction_Title" xml:space="preserve">
+    <value>टेक्स्ट फिर से लिखें</value>
+  </data>
+  <data name="RewriteTextAction_Summary" xml:space="preserve">
+    <value>{text} को फिर से लिखें: {style}</value>
+  </data>
+  <data name="RewriteTextAction_Description" xml:space="preserve">
+    <value>AI से टेक्स्ट की प्रूफ़रीडिंग करवाता है, उसका लहजा बदलवाता है, उसे छोटा, लंबा या सरल बनवाता है, या उसे तालिका या सूची में बदलवाता है। इसके लिए सेटिंग्स › AI में आपकी AI कुंजी चाहिए।</value>
+  </data>
+  <data name="RewriteTextAction_OutputName" xml:space="preserve">
+    <value>दोबारा लिखा टेक्स्ट</value>
+  </data>
+  <data name="RewriteTextAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="RewriteTextAction_Param_style_Label" xml:space="preserve">
+    <value>क्या करना है</value>
+  </data>
+  <data name="RewriteTextAction_Noun_Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="RewriteTextAction_Noun_SomeText" xml:space="preserve">
+    <value>कुछ टेक्स्ट</value>
+  </data>
+  <data name="TranslateTextAction_Title" xml:space="preserve">
+    <value>टेक्स्ट का अनुवाद करें</value>
+  </data>
+  <data name="TranslateTextAction_Summary" xml:space="preserve">
+    <value>{text} का {language} में अनुवाद करें</value>
+  </data>
+  <data name="TranslateTextAction_Description" xml:space="preserve">
+    <value>AI से टेक्स्ट का दूसरी भाषा में अनुवाद करवाता है। मूल भाषा अपने आप पहचान ली जाती है। इसके लिए सेटिंग्स › AI में आपकी AI कुंजी चाहिए।</value>
+  </data>
+  <data name="TranslateTextAction_OutputName" xml:space="preserve">
+    <value>अनुवाद</value>
+  </data>
+  <data name="TranslateTextAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="TranslateTextAction_Param_language_Label" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="TranslateTextAction_Noun_Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="TranslateTextAction_Noun_SomeTextToTranslate" xml:space="preserve">
+    <value>अनुवाद के लिए कुछ टेक्स्ट</value>
+  </data>
+  <data name="ExtractInformationAction_Title" xml:space="preserve">
+    <value>जानकारी निकालें</value>
+  </data>
+  <data name="ExtractInformationAction_Summary" xml:space="preserve">
+    <value>{text} में {fields} खोजें</value>
+  </data>
+  <data name="ExtractInformationAction_Description" xml:space="preserve">
+    <value>AI से टेक्स्ट, दस्तावेज़, PDF या तस्वीर में से जानकारी के टुकड़े, जैसे नाम, तारीख या कुल रकम, छँटवाता है और उन्हें नाम वाले मानों के रूप में लौटाता है। इसके लिए सेटिंग्स › AI में आपकी AI कुंजी चाहिए।</value>
+  </data>
+  <data name="ExtractInformationAction_OutputName" xml:space="preserve">
+    <value>निकाली गई जानकारी</value>
+  </data>
+  <data name="ExtractInformationAction_Param_fields_Label" xml:space="preserve">
+    <value>खोजी जाने वाली जानकारी</value>
+  </data>
+  <data name="ExtractInformationAction_Param_fields_Hint" xml:space="preserve">
+    <value>हर जानकारी के लिए एक आइटम, जैसे नाम, तारीख, कुल रकम।</value>
+  </data>
+  <data name="ExtractInformationAction_Param_text_Label" xml:space="preserve">
+    <value>कहाँ देखना है</value>
+  </data>
+  <data name="ExtractInformationAction_Noun_Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="ExtractInformationAction_Noun_SomethingToLookThrough" xml:space="preserve">
+    <value>खंगालने के लिए कुछ</value>
+  </data>
+  <data name="DescribeImageAction_Title" xml:space="preserve">
+    <value>तस्वीर का वर्णन करें</value>
+  </data>
+  <data name="DescribeImageAction_Summary" xml:space="preserve">
+    <value>{images} का वर्णन करें {detail} के रूप में</value>
+  </data>
+  <data name="DescribeImageAction_Description" xml:space="preserve">
+    <value>AI से तस्वीर देखकर उसका वर्णन करवाता है, ऑल्ट टेक्स्ट लिखवाता है, उसमें लिखे शब्द पढ़वाता है, या उसके बारे में आपके सवाल का जवाब दिलवाता है। इसके लिए सेटिंग्स › AI में आपकी AI कुंजी चाहिए।</value>
+  </data>
+  <data name="DescribeImageAction_OutputName" xml:space="preserve">
+    <value>तस्वीर का वर्णन</value>
+  </data>
+  <data name="DescribeImageAction_Param_images_Label" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="DescribeImageAction_Param_detail_Label" xml:space="preserve">
+    <value>वर्णन करें</value>
+  </data>
+  <data name="DescribeImageAction_Param_question_Label" xml:space="preserve">
+    <value>या तस्वीर के बारे में पूछें</value>
+  </data>
+  <data name="DescribeImageAction_Param_question_Placeholder" xml:space="preserve">
+    <value>जैसे: कार किस रंग की है?</value>
+  </data>
+  <data name="DescribeImageAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>वर्णन करने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="AiPrivacy_Message_StaysOnThisPC" xml:space="preserve">
+    <value>इसी PC पर रहता है</value>
+  </data>
+  <data name="AiPrivacy_Message_SendsTextTo" xml:space="preserve">
+    <value>{0} को टेक्स्ट भेजता है</value>
+  </data>
+  <data name="AiPrivacy_Message_TheAIServiceYou" xml:space="preserve">
+    <value>आपकी सेट की हुई AI सेवा</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt" xml:space="preserve">
+    <value>console.anthropic.com से कुंजी पाएँ।</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt2" xml:space="preserve">
+    <value>platform.openai.com से कुंजी पाएँ। ChatGPT Plus में API एक्सेस शामिल नहीं है।</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAFreeKey" xml:space="preserve">
+    <value>aistudio.google.com से मुफ़्त कुंजी पाएँ।</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt3" xml:space="preserve">
+    <value>platform.deepseek.com से कुंजी पाएँ। DeepSeek तस्वीरें नहीं देख सकता।</value>
+  </data>
+  <data name="AiProviderRegistry_Help_GetAKeyAt4" xml:space="preserve">
+    <value>platform.moonshot.ai से कुंजी पाएँ।</value>
+  </data>
+  <data name="AiProviderRegistry_Name_MicrosoftAzureOpenAICopilot" xml:space="preserve">
+    <value>Microsoft Azure OpenAI (Copilot मॉडल)</value>
+  </data>
+  <data name="AiProviderRegistry_Help_MicrosoftCopilotHasNo" xml:space="preserve">
+    <value>Microsoft Copilot का व्यक्तियों के लिए कोई सार्वजनिक API नहीं है; Azure OpenAI उन्हीं मॉडलों का परिवार चलाता है। अपने रिसोर्स का पता (https://&lt;name&gt;.openai.azure.com), कुंजी और डिप्लॉयमेंट का नाम दर्ज करें।</value>
+  </data>
+  <data name="AiProviderRegistry_Name_OllamaOnThisPC" xml:space="preserve">
+    <value>Ollama (इसी PC पर)</value>
+  </data>
+  <data name="AiProviderRegistry_Help_FreeAndPrivateInstall" xml:space="preserve">
+    <value>मुफ़्त और निजी। Ollama इंस्टॉल करें, उसे शुरू करें और एक मॉडल डाउनलोड करें।</value>
+  </data>
+  <data name="AiProviderRegistry_Name_LMStudioOnThis" xml:space="preserve">
+    <value>LM Studio (इसी PC पर)</value>
+  </data>
+  <data name="AiProviderRegistry_Help_FreeAndPrivateStart" xml:space="preserve">
+    <value>मुफ़्त और निजी। LM Studio का लोकल सर्वर शुरू करें और एक मॉडल लोड करें।</value>
+  </data>
+  <data name="AiProviderRegistry_Help_AnyServiceThatSpeaks" xml:space="preserve">
+    <value>कोई भी सेवा जो OpenAI चैट प्रोटोकॉल समझती हो। उसका पता दर्ज करें और, अगर ज़रूरत हो, तो कुंजी भी।</value>
+  </data>
+  <data name="AiProviderRegistry_Error_DonTKnowThe" xml:space="preserve">
+    <value>AI प्रदाता '{0}' अज्ञात है।</value>
+  </data>
+  <data name="AiProviderStore_Message_AddYourAIKey" xml:space="preserve">
+    <value>AI क्रियाओं का उपयोग करने के लिए सेटिंग्स › AI में अपनी AI कुंजी जोड़ें।</value>
+  </data>
+  <data name="AiProviderStore_Message_AllowAutomationPortalIn" xml:space="preserve">
+    <value>इसका उपयोग करने के लिए Portal AI Host (सेटिंग्स › AI) में Automation Portal को अनुमति दें।</value>
+  </data>
+  <data name="AiProviderStore_Message_TurnOnInSettings" xml:space="preserve">
+    <value>इसका उपयोग करने के लिए सेटिंग्स › AI में {0} चालू करें।</value>
+  </data>
+  <data name="AiProviderStore_Message_AddYourKeyIn" xml:space="preserve">
+    <value>सेटिंग्स › AI में अपनी {0} कुंजी जोड़ें।</value>
+  </data>
+  <data name="AiProviderStore_Message_EnterTheAddressFor" xml:space="preserve">
+    <value>सेटिंग्स › AI में {0} का पता दर्ज करें।</value>
+  </data>
+  <data name="AiProviderStore_Message_EnterTheDeploymentName" xml:space="preserve">
+    <value>सेटिंग्स › AI में {0} के लिए डिप्लॉयमेंट का नाम दर्ज करें।</value>
+  </data>
+  <data name="AiProviderStore_Message_IsnTAvailableOn" xml:space="preserve">
+    <value>{0} इस PC पर उपलब्ध नहीं है।</value>
+  </data>
+  <data name="AiProviderStore_Message_ConnectedToModelAvailable" xml:space="preserve">
+    <value>{0} से कनेक्ट हो गया। {1} मॉडल उपलब्ध।</value>
+  </data>
+  <data name="AiProviderStore_Message_ConnectedTo" xml:space="preserve">
+    <value>{0} से कनेक्ट हो गया।</value>
+  </data>
+  <data name="AiModels_Param_provider_Label" xml:space="preserve">
+    <value>उपयोग करें</value>
+  </data>
+  <data name="AiModels_Label_DefaultAI" xml:space="preserve">
+    <value>डिफ़ॉल्ट AI</value>
+  </data>
+  <data name="AiModels_Param_model_Label" xml:space="preserve">
+    <value>AI मॉडल</value>
+  </data>
+  <data name="AiModels_Param_model_Placeholder" xml:space="preserve">
+    <value>प्रदाता का डिफ़ॉल्ट इस्तेमाल करने के लिए खाली छोड़ें</value>
+  </data>
+  <data name="AiModels_Param_model_Hint" xml:space="preserve">
+    <value>Claude के लिए आप Fast, Smart या Best लिख सकते हैं। अन्य प्रदाताओं के लिए सेटिंग्स › AI की सूची से कोई मॉडल नाम लिखें।</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AShortSummary1" xml:space="preserve">
+    <value>एक छोटा सारांश (1–2 वाक्य)</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AParagraph" xml:space="preserve">
+    <value>एक अनुच्छेद</value>
+  </data>
+  <data name="AiRequestBuilder_Label_ADetailedSummary" xml:space="preserve">
+    <value>एक विस्तृत सारांश</value>
+  </data>
+  <data name="AiRequestBuilder_Label_KeyPoints" xml:space="preserve">
+    <value>मुख्य बिंदु</value>
+  </data>
+  <data name="AiRequestBuilder_Label_ProofreadIt" xml:space="preserve">
+    <value>प्रूफ़रीड करें</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItMoreProfessional" xml:space="preserve">
+    <value>इसे ज़्यादा पेशेवर बनाएँ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItFriendlier" xml:space="preserve">
+    <value>इसे ज़्यादा मित्रवत बनाएँ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItShorter" xml:space="preserve">
+    <value>इसे छोटा करें</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItLonger" xml:space="preserve">
+    <value>इसे लंबा करें</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItSimpler" xml:space="preserve">
+    <value>इसे सरल बनाएँ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItATable" xml:space="preserve">
+    <value>इसे तालिका बनाएँ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_MakeItAList" xml:space="preserve">
+    <value>इसे सूची बनाएँ</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AShortDescription" xml:space="preserve">
+    <value>एक छोटा वर्णन</value>
+  </data>
+  <data name="AiRequestBuilder_Label_ADetailedDescription" xml:space="preserve">
+    <value>एक विस्तृत वर्णन</value>
+  </data>
+  <data name="AiRequestBuilder_Label_AltText" xml:space="preserve">
+    <value>ऑल्ट टेक्स्ट</value>
+  </data>
+  <data name="AiRequestBuilder_Label_TheTextInIt" xml:space="preserve">
+    <value>उसमें लिखा टेक्स्ट</value>
+  </data>
+  <data name="AiRequestBuilder_Error_ListThePiecesOf" xml:space="preserve">
+    <value>खोजी जाने वाली जानकारी की सूची दें, जैसे: नाम, तारीख, कुल रकम।</value>
+  </data>
+  <data name="AiRequestBuilder_Error_AddAtLeastTwo" xml:space="preserve">
+    <value>AI के चुनने के लिए कम से कम दो विकल्प जोड़ें।</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIAnsweredWhich" xml:space="preserve">
+    <value>AI ने "{0}" उत्तर दिया, जो हाँ या नहीं नहीं है।</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIAnsweredWhich2" xml:space="preserve">
+    <value>AI ने "{0}" उत्तर दिया, जो कोई संख्या नहीं है।</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIAnsweredWhich3" xml:space="preserve">
+    <value>AI ने "{0}" उत्तर दिया, जो विकल्पों ({1}) में से कोई नहीं है।</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIDidnT" xml:space="preserve">
+    <value>AI ने नाम वाले मानों में उत्तर नहीं दिया। दोबारा पूछकर देखें, या उत्तर टेक्स्ट के रूप में माँगें।</value>
+  </data>
+  <data name="AiAnswerParser_Error_TheAIDidnT2" xml:space="preserve">
+    <value>AI ने जानकारी अपेक्षित रूप में नहीं लौटाई। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiService_Error_DonTKnowThe" xml:space="preserve">
+    <value>AI प्रदाता '{0}' अज्ञात है। क्रिया में या सेटिंग्स › AI में कोई दूसरा चुनें।</value>
+  </data>
+  <data name="ClaudeProvider_Error_TheAIDeclinedTo" xml:space="preserve">
+    <value>AI ने इसका उत्तर देने से मना कर दिया। अपने अनुरोध को दूसरे शब्दों में लिखकर देखें।</value>
+  </data>
+  <data name="ClaudeProvider_Error_TheAIDidnT" xml:space="preserve">
+    <value>AI ने कोई उत्तर वापस नहीं भेजा। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiErrors_Error_TheAIServiceCouldn" xml:space="preserve">
+    <value>AI सेवा अभी उत्तर नहीं दे सकी। एक मिनट बाद दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiErrors_Error_TheAIServiceTook" xml:space="preserve">
+    <value>AI सेवा को उत्तर देने में बहुत समय लगा। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiErrors_Message_RefusedTheRequestCheck" xml:space="preserve">
+    <value>{0} ने अनुरोध अस्वीकार कर दिया। उसकी सेटिंग्स जाँचें।</value>
+  </data>
+  <data name="AiErrors_Message_YourAIKeyIsn" xml:space="preserve">
+    <value>आपकी AI कुंजी मान्य नहीं है — उसे सेटिंग्स › AI में अपडेट करें।</value>
+  </data>
+  <data name="AiErrors_Message_TheAIServiceIs" xml:space="preserve">
+    <value>AI सेवा व्यस्त है — एक मिनट बाद दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiErrors_Message_TheSelectedAIModel" xml:space="preserve">
+    <value>चुना गया AI मॉडल {0} में उपलब्ध नहीं है। पहले उसे डाउनलोड या लोड करें।</value>
+  </data>
+  <data name="AiErrors_Message_TheSelectedAIModelKey" xml:space="preserve">
+    <value>चुना गया AI मॉडल आपकी कुंजी के लिए उपलब्ध नहीं है। सेटिंग्स › AI में कोई दूसरा मॉडल चुनें।</value>
+  </data>
+  <data name="AiErrors_Message_YourAIAccountIs" xml:space="preserve">
+    <value>आपके AI खाते में क्रेडिट या कोटा खत्म हो गया है। अपने प्रदाता के खाते में क्रेडिट जोड़ें, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiErrors_Message_TheAIServiceCouldn" xml:space="preserve">
+    <value>AI सेवा इस अनुरोध को प्रोसेस नहीं कर सकी। अगर आपने बहुत बड़ी फ़ाइल या तस्वीर जोड़ी थी, तो छोटी वाली आज़माएँ, या कोई दूसरा मॉडल चुनें।</value>
+  </data>
+  <data name="AiErrors_Message_CouldnTReachStart" xml:space="preserve">
+    <value>{0} तक नहीं पहुँच सके। {1} शुरू करें, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="AiErrors_Message_CouldnTReachThe" xml:space="preserve">
+    <value>AI सेवा तक नहीं पहुँच सके — अपना इंटरनेट कनेक्शन जाँचें।</value>
+  </data>
+  <data name="OpenAiProvider_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' मान्य पता नहीं है। वह https://example.com/v1 जैसा दिखना चाहिए।</value>
+  </data>
+  <data name="OpenAiProvider_Error_CanTLookAt" xml:space="preserve">
+    <value>{0} तस्वीरें नहीं देख सकता। इस क्रिया के लिए कोई दूसरा प्रदाता चुनें।</value>
+  </data>
+  <data name="OpenAiProvider_Error_CouldnTReadThe" xml:space="preserve">
+    <value>इस प्रदाता को भेजने के लिए PDF का टेक्स्ट नहीं पढ़ा जा सका।</value>
+  </data>
+  <data name="OpenAiProvider_Error_ChooseAModelFor" xml:space="preserve">
+    <value>सेटिंग्स › AI में {0} के लिए कोई मॉडल चुनें।</value>
+  </data>
+  <data name="PortalAiHostConstants_Message_DescribeItAndThe" xml:space="preserve">
+    <value>इसे और AI क्रियाओं को अपने शॉर्टकट में बताएँ</value>
+  </data>
+  <data name="PortalAiHostApi_Error_PortalAIHostDidn" xml:space="preserve">
+    <value>Portal AI Host ने समय पर उत्तर नहीं दिया।</value>
+  </data>
+  <data name="PortalAiHostEmbedder_Message_PortalAIHostIsn" xml:space="preserve">
+    <value>Portal AI Host चल नहीं रहा है</value>
+  </data>
+  <data name="PortalAiHostProvider_Name_PortalAIHostOn" xml:space="preserve">
+    <value>Portal AI Host (इसी PC पर)</value>
+  </data>
+  <data name="PortalAiHostProvider_Help_FreeAndPrivatePortal" xml:space="preserve">
+    <value>मुफ़्त और निजी। Portal AI Host आपके सभी Portal ऐप्स के लिए इसी PC पर एक मॉडल चलाता है। Automation Portal को एक बार अनुमति दें, और यह काम करने लगेगा।</value>
+  </data>
+  <data name="PortalAiHostProvider_Message_PortalAIHostIsn" xml:space="preserve">
+    <value>Portal AI Host इंस्टॉल नहीं है। उसे सेटिंग्स › AI से पाएँ।</value>
+  </data>
+  <data name="PortalAiHostProvider_Message_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को अभी Portal AI Host में अनुमति नहीं मिली है। सेटिंग्स › AI में "अनुमति दें" बटन का उपयोग करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_CouldnTGetThe" xml:space="preserve">
+    <value>Portal AI Host से मॉडलों की सूची नहीं मिल सकी।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostSent" xml:space="preserve">
+    <value>Portal AI Host ने मॉडलों की ऐसी सूची भेजी जिसे पढ़ा नहीं जा सका।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostSays" xml:space="preserve">
+    <value>Portal AI Host कहता है कि Automation Portal को अनुमति नहीं है। आप उसे सेटिंग्स › AI में फिर से अनुमति दे सकते हैं।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_NoModelIsLoaded" xml:space="preserve">
+    <value>Portal AI Host में कोई मॉडल लोड नहीं है</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostCan" xml:space="preserve">
+    <value>Portal AI Host अभी उपलब्ध मेमोरी के साथ अपना मॉडल लोड नहीं कर सकता। कुछ बंद करें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs" xml:space="preserve">
+    <value>Portal AI Host बंद हो रहा है। उसे फिर से शुरू करें, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_ThatIsTooMuch" xml:space="preserve">
+    <value>Portal AI Host के मॉडल के लिए यह बहुत ज़्यादा टेक्स्ट है। कोई छोटा हिस्सा आज़माएँ।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostTook" xml:space="preserve">
+    <value>Portal AI Host को उत्तर देने में बहुत समय लगा। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostHas" xml:space="preserve">
+    <value>Portal AI Host ने इस PC पर Automation Portal को रोक दिया है। आप उसे Portal AI Host में फिर से चालू कर सकते हैं।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs2" xml:space="preserve">
+    <value>Portal AI Host में अभी शांत घंटे चल रहे हैं। बाद में दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs3" xml:space="preserve">
+    <value>गेम चलने के दौरान Portal AI Host रुका हुआ है। बाद में दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostHas2" xml:space="preserve">
+    <value>Portal AI Host इस डिवाइस के लिए अपनी सीमा तक पहुँच गया है। बाद में दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostCan2" xml:space="preserve">
+    <value>Portal AI Host उस होम PC तक नहीं पहुँच पा रहा जिसे वह अनुरोध भेजता है। जाँचें कि वह PC चालू है, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostProvider_Error_PortalAIHostIs4" xml:space="preserve">
+    <value>Portal AI Host व्यस्त है। एक मिनट बाद दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostStatus_Message_AccessToPortalAI" xml:space="preserve">
+    <value>Portal AI Host का एक्सेस हटा दिया गया था। सेटिंग्स › AI में Automation Portal को फिर से अनुमति दें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostIsn" xml:space="preserve">
+    <value>Portal AI Host इंस्टॉल नहीं है</value>
+  </data>
+  <data name="PortalAiHostSession_Message_WaitingForYouTo" xml:space="preserve">
+    <value>Portal AI Host में Automation Portal को अनुमति देने का इंतज़ार है</value>
+  </data>
+  <data name="PortalAiHostSession_Message_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को अभी Portal AI Host में अनुमति नहीं मिली है</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostIsn2" xml:space="preserve">
+    <value>Portal AI Host अभी ठीक से उत्तर नहीं दे रहा है</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostCan" xml:space="preserve">
+    <value>Portal AI Host अभी खाली मेमोरी के साथ अपना मॉडल लोड नहीं कर सकता</value>
+  </data>
+  <data name="PortalAiHostSession_Message_Ready" xml:space="preserve">
+    <value>तैयार</value>
+  </data>
+  <data name="PortalAiHostSession_Message_YouSaidNoIn" xml:space="preserve">
+    <value>आपने Portal AI Host में मना किया था। Automation Portal को अनुमति देने के लिए पहले वहाँ बदलाव करें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_TooManyTriesWait" xml:space="preserve">
+    <value>बहुत ज़्यादा कोशिशें। थोड़ी देर रुकें, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostCouldn" xml:space="preserve">
+    <value>Portal AI Host अनुरोध स्वीकार नहीं कर सका। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostLost" xml:space="preserve">
+    <value>Portal AI Host से अनुरोध खो गया। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostSent" xml:space="preserve">
+    <value>Portal AI Host ने ऐसा उत्तर भेजा जिसे पढ़ा नहीं जा सका। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_Allowed" xml:space="preserve">
+    <value>अनुमति मिली</value>
+  </data>
+  <data name="PortalAiHostSession_Message_YouSaidNoIn2" xml:space="preserve">
+    <value>आपने Portal AI Host में मना किया था।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_TheRequestRanOut" xml:space="preserve">
+    <value>अनुरोध का समय समाप्त हो गया। उत्तर देने के लिए तैयार होने पर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="PortalAiHostSession_Message_PortalAIHostCouldn2" xml:space="preserve">
+    <value>Portal AI Host अनुरोध पूरा नहीं कर सका। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="QuickAskService_Message_SentBackAnEmpty" xml:space="preserve">
+    <value>{0} ने खाली उत्तर भेजा। दोबारा पूछकर देखें।</value>
+  </data>
+  <data name="QuickAskService_Message_CouldnTReachThe" xml:space="preserve">
+    <value>AI तक नहीं पहुँच सके।</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_DescribeWhatTheShortcut" xml:space="preserve">
+    <value>पहले बताएँ कि शॉर्टकट को क्या करना चाहिए।</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_DescribeTheChangeYou" xml:space="preserve">
+    <value>पहले बताएँ कि आप क्या बदलाव चाहते हैं।</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_TheAISDraft" xml:space="preserve">
+    <value>AI का ड्राफ़्ट दूसरी कोशिश के बाद भी काम का नहीं निकला। थोड़ा और विस्तार से बताकर देखें, या इसे चरण-दर-चरण बनाएँ।</value>
+  </data>
+  <data name="ShortcutAiBuilder_Message_NewShortcut" xml:space="preserve">
+    <value>नया शॉर्टकट</value>
+  </data>
+  <data name="ShortcutAiExplainer_Message_ThisShortcutHasNo" xml:space="preserve">
+    <value>इस शॉर्टकट में अभी कोई चरण नहीं है।</value>
+  </data>
+  <data name="ShortcutAiExplainer_Message_TheAIDidnT" xml:space="preserve">
+    <value>AI ने उत्तर नहीं दिया। दोबारा कोशिश करें।</value>
+  </data>
+  <data name="ShortcutAiService_Message_SendsYourDescriptionAnd" xml:space="preserve">
+    <value>आपका विवरण और उत्तर {0} को भेजता है</value>
+  </data>
+  <data name="ShortcutAiService_Message_FixSendsThisShortcut" xml:space="preserve">
+    <value>"ठीक करें" इस शॉर्टकट के चरण, उनमें आपके टाइप किए टेक्स्ट सहित, और त्रुटि को {0} को भेजता है</value>
+  </data>
+  <data name="ShortcutAiService_Message_SendsStepNamesAnd" xml:space="preserve">
+    <value>चरणों के नाम और त्रुटि {0} को भेजता है</value>
+  </data>
+  <data name="ShortcutAiService_Message_TheAIIsnT" xml:space="preserve">
+    <value>AI तैयार नहीं है।</value>
+  </data>
+  <data name="Folders_Error_OneDriveIsnTSet" xml:space="preserve">
+    <value>इस PC पर OneDrive सेट नहीं है। कोई दूसरा फ़ोल्डर चुनें।</value>
+  </data>
+  <data name="Folders_Error_DonTKnowThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
+  </data>
+  <data name="NewFile_Error_CouldnTFindA" xml:space="preserve">
+    <value>'{0}' के लिए कोई खाली नाम नहीं मिला।</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Label" xml:space="preserve">
+    <value>नतीजा सहेजें</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Choice_next" xml:space="preserve">
+    <value>मूल फ़ाइल के बगल में</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Choice_temp" xml:space="preserve">
+    <value>एक अस्थायी फ़ोल्डर में</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Choice_folder" xml:space="preserve">
+    <value>मेरे चुने हुए फ़ोल्डर में</value>
+  </data>
+  <data name="OutputTarget_Param_saveTo_Hint" xml:space="preserve">
+    <value>शॉर्टकट पूरा होने पर अस्थायी फ़ोल्डर साफ़ कर दिया जाता है, इसलिए नतीजा रखना चाहें तो कोई और जगह चुनें।</value>
+  </data>
+  <data name="OutputTarget_Param_saveFolder_Label" xml:space="preserve">
+    <value>फ़ोल्डर में सहेजें</value>
+  </data>
+  <data name="OutputTarget_Error_ChooseAFolderTo" xml:space="preserve">
+    <value>वह फ़ोल्डर चुनें जिसमें नतीजे सहेजने हैं।</value>
+  </data>
+  <data name="OutputTarget_Error_CouldnTUseThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' इस्तेमाल नहीं हो सका। जाँचें कि वह मौजूद है और आप वहाँ सहेज सकते हैं।</value>
+  </data>
+  <data name="BulkRenamer_Error_TheTextToFind" xml:space="preserve">
+    <value>खोजा जाने वाला टेक्स्ट मान्य पैटर्न नहीं है। ({0})</value>
+  </data>
+  <data name="BulkRenamer_Error_TheFindAndReplace" xml:space="preserve">
+    <value>खोजें-और-बदलें का पैटर्न बहुत देर तक चला। कोई सरल पैटर्न आज़माएँ।</value>
+  </data>
+  <data name="BulkRenamer_Error_TheReplacementTextIsn" xml:space="preserve">
+    <value>बदलने वाला टेक्स्ट मान्य नहीं है। ({0})</value>
+  </data>
+  <data name="BulkRenamer_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' मान्य तारीख़ प्रारूप नहीं है। yyyy-MM-dd आज़माएँ।</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor" xml:space="preserve">
+    <value>'{0}' का नया नाम खाली रह जाएगा।</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor2" xml:space="preserve">
+    <value>'{1}' के लिए नया नाम '{0}' में ऐसा वर्ण है जिसकी Windows अनुमति नहीं देता ({2})। फ़ाइल नामों में \ / : * ? " &lt; &gt; | नहीं हो सकते</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor3" xml:space="preserve">
+    <value>'{1}' के लिए नया नाम '{0}' बिंदु या स्पेस पर खत्म नहीं हो सकता।</value>
+  </data>
+  <data name="BulkRenamer_Error_IsAReservedWindows" xml:space="preserve">
+    <value>'{0}' Windows का आरक्षित नाम है और फ़ाइल नाम के रूप में इस्तेमाल नहीं किया जा सकता ('{1}' के लिए)।</value>
+  </data>
+  <data name="BulkRenamer_Error_TheNewNameFor4" xml:space="preserve">
+    <value>'{0}' का नया नाम बहुत लंबा है।</value>
+  </data>
+  <data name="BulkRenameAction_Title" xml:space="preserve">
+    <value>पैटर्न से फ़ाइलों के नाम बदलें</value>
+  </data>
+  <data name="BulkRenameAction_Summary" xml:space="preserve">
+    <value>{files} का नाम बदलें {pattern} के रूप में</value>
+  </data>
+  <data name="BulkRenameAction_Description" xml:space="preserve">
+    <value>कई फ़ाइलों के नाम एक साथ बदलता है। पैटर्न में {name} (प्रकार के बिना नाम), {ext}, {n} (गिनती), {date} (संशोधन की तारीख़) और {parent} (फ़ोल्डर का नाम) इस्तेमाल हो सकते हैं। चाहें तो टेक्स्ट खोजकर बदलें, या अक्षरों का केस बदलें। कुछ भी ओवरराइट नहीं होता, और अगर कोई नाम बदलना विफल हो जाए तो हो चुके बदलाव वापस कर दिए जाते हैं।</value>
+  </data>
+  <data name="BulkRenameAction_OutputName" xml:space="preserve">
+    <value>नाम बदली फ़ाइलें</value>
+  </data>
+  <data name="BulkRenameAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="BulkRenameAction_Param_pattern_Label" xml:space="preserve">
+    <value>नया नाम</value>
+  </data>
+  <data name="BulkRenameAction_Param_pattern_Placeholder" xml:space="preserve">
+    <value>जैसे: {parent}-{n}.{ext}</value>
+  </data>
+  <data name="BulkRenameAction_Param_pattern_Hint" xml:space="preserve">
+    <value>टोकन: {name} {ext} {n} {date} {parent}। फ़ाइल का प्रकार खुद लिखें, आमतौर पर .{ext}।</value>
+  </data>
+  <data name="BulkRenameAction_Param_startAt_Label" xml:space="preserve">
+    <value>गिनती शुरू करें</value>
+  </data>
+  <data name="BulkRenameAction_Param_padding_Label" xml:space="preserve">
+    <value>गिनती के अंक</value>
+  </data>
+  <data name="BulkRenameAction_Param_padding_Hint" xml:space="preserve">
+    <value>3 से 7, 007 बन जाता है।</value>
+  </data>
+  <data name="BulkRenameAction_Param_dateFormat_Label" xml:space="preserve">
+    <value>तारीख़ का प्रारूप</value>
+  </data>
+  <data name="BulkRenameAction_Param_dateFormat_Placeholder" xml:space="preserve">
+    <value>yyyy-MM-dd</value>
+  </data>
+  <data name="BulkRenameAction_Param_find_Label" xml:space="preserve">
+    <value>यह टेक्स्ट बदलें</value>
+  </data>
+  <data name="BulkRenameAction_Param_find_Placeholder" xml:space="preserve">
+    <value>नए नाम में खोजने के लिए टेक्स्ट या पैटर्न</value>
+  </data>
+  <data name="BulkRenameAction_Param_replaceWith_Label" xml:space="preserve">
+    <value>इससे</value>
+  </data>
+  <data name="BulkRenameAction_Param_replaceWith_Placeholder" xml:space="preserve">
+    <value>हटाने के लिए खाली छोड़ें</value>
+  </data>
+  <data name="BulkRenameAction_Param_useRegex_Label" xml:space="preserve">
+    <value>खोज एक रेगुलर एक्सप्रेशन है</value>
+  </data>
+  <data name="BulkRenameAction_Param_matchCase_Label" xml:space="preserve">
+    <value>बदलते समय अक्षरों का केस मिलाएँ</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Label" xml:space="preserve">
+    <value>अक्षरों का केस</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_none" xml:space="preserve">
+    <value>जैसा है वैसा रहने दें</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_lower" xml:space="preserve">
+    <value>सब छोटे अक्षरों में</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_upper" xml:space="preserve">
+    <value>सब बड़े अक्षरों में</value>
+  </data>
+  <data name="BulkRenameAction_Param_caseStyle_Choice_title" xml:space="preserve">
+    <value>हर शब्द का पहला अक्षर बड़ा</value>
+  </data>
+  <data name="BulkRenameAction_Param_onCollision_Label" xml:space="preserve">
+    <value>अगर नाम पहले से लिया हुआ है</value>
+  </data>
+  <data name="BulkRenameAction_Param_onCollision_Choice_number" xml:space="preserve">
+    <value>(2), (3) जोड़ें …</value>
+  </data>
+  <data name="BulkRenameAction_Param_onCollision_Choice_skip" xml:space="preserve">
+    <value>उस फ़ाइल को जैसी है वैसी रहने दें</value>
+  </data>
+  <data name="BulkRenameAction_Param_previewOnly_Label" xml:space="preserve">
+    <value>सिर्फ़ नए नाम दिखाएँ (नाम न बदलें)</value>
+  </data>
+  <data name="BulkRenameAction_Note_TheNewNameIs" xml:space="preserve">
+    <value>नया नाम पहले से लिया हुआ है</value>
+  </data>
+  <data name="BulkRenameAction_Note_TheNameStaysThe" xml:space="preserve">
+    <value>नाम वही रहता है</value>
+  </data>
+  <data name="BulkRenameAction_Message_SkippedNameTaken" xml:space="preserve">
+    <value>{0} → (छोड़ा गया, नाम पहले से लिया हुआ)</value>
+  </data>
+  <data name="BulkRenameAction_Error_CouldnTRenameThe" xml:space="preserve">
+    <value>फ़ाइलों के नाम नहीं बदले जा सके, इसलिए कुछ नहीं बदला गया। हो सकता है कोई फ़ाइल किसी दूसरे प्रोग्राम में खुली हो। ({0})</value>
+  </data>
+  <data name="BulkRenameAction_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को इन फ़ाइलों के नाम बदलने की अनुमति नहीं है। कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="RenameFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलों के नाम बदलें</value>
+  </data>
+  <data name="RenameFilesAction_Summary" xml:space="preserve">
+    <value>{files} का नाम बदलकर {pattern} करें</value>
+  </data>
+  <data name="RenameFilesAction_Description" xml:space="preserve">
+    <value>फ़ाइलों को नए नाम देता है। नाम {name}, {ext}, {n} (गिनती), {date:yyyy-MM-dd}, {created}, {modified} और {taken} (फ़ोटो खींचने की तारीख़) से बनाएँ। मौजूदा फ़ाइलें कभी ओवरराइट नहीं होतीं।</value>
+  </data>
+  <data name="RenameFilesAction_OutputName" xml:space="preserve">
+    <value>नाम बदली फ़ाइलें</value>
+  </data>
+  <data name="RenameFilesAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="RenameFilesAction_Param_pattern_Label" xml:space="preserve">
+    <value>नया नाम</value>
+  </data>
+  <data name="RenameFilesAction_Param_pattern_Placeholder" xml:space="preserve">
+    <value>जैसे: छुट्टियाँ {n:000}  या  {taken:yyyy-MM-dd} {name}</value>
+  </data>
+  <data name="RenameFilesAction_Param_pattern_Hint" xml:space="preserve">
+    <value>फ़ाइल का प्रकार (जैसे .jpg) तब तक रखा जाता है जब तक आप खुद {ext} न लिखें। {n:000} गिनती करता है 001, 002 …</value>
+  </data>
+  <data name="RenameFilesAction_Param_find_Label" xml:space="preserve">
+    <value>यह टेक्स्ट बदलें</value>
+  </data>
+  <data name="RenameFilesAction_Param_find_Placeholder" xml:space="preserve">
+    <value>नाम में खोजने के लिए टेक्स्ट</value>
+  </data>
+  <data name="RenameFilesAction_Param_replaceWith_Label" xml:space="preserve">
+    <value>इससे</value>
+  </data>
+  <data name="RenameFilesAction_Param_replaceWith_Placeholder" xml:space="preserve">
+    <value>हटाने के लिए खाली छोड़ें</value>
+  </data>
+  <data name="RenameFilesAction_Param_matchCase_Label" xml:space="preserve">
+    <value>बदलते समय अक्षरों का केस मिलाएँ</value>
+  </data>
+  <data name="RenameFilesAction_Param_prefix_Label" xml:space="preserve">
+    <value>नाम से पहले जोड़ें</value>
+  </data>
+  <data name="RenameFilesAction_Param_suffix_Label" xml:space="preserve">
+    <value>नाम के बाद जोड़ें (फ़ाइल प्रकार से पहले)</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Label" xml:space="preserve">
+    <value>अक्षरों का केस</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_keep" xml:space="preserve">
+    <value>जैसा है वैसा रहने दें</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_lower" xml:space="preserve">
+    <value>सब छोटे अक्षरों में</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_upper" xml:space="preserve">
+    <value>सब बड़े अक्षरों में</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_title" xml:space="preserve">
+    <value>हर शब्द का पहला अक्षर बड़ा</value>
+  </data>
+  <data name="RenameFilesAction_Param_caseStyle_Choice_sentence" xml:space="preserve">
+    <value>सिर्फ़ पहला अक्षर</value>
+  </data>
+  <data name="RenameFilesAction_Param_startAt_Label" xml:space="preserve">
+    <value>गिनती शुरू करें</value>
+  </data>
+  <data name="RenameFilesAction_Param_previewOnly_Label" xml:space="preserve">
+    <value>सिर्फ़ नए नाम दिखाएँ (नाम न बदलें)</value>
+  </data>
+  <data name="RenameFilesAction_Error_CouldnTRenameThe" xml:space="preserve">
+    <value>फ़ाइलों के नाम नहीं बदले जा सके। हो सकता है कोई फ़ाइल किसी दूसरे प्रोग्राम में खुली हो। ({0})</value>
+  </data>
+  <data name="RenameFilesAction_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को इन फ़ाइलों के नाम बदलने की अनुमति नहीं है।</value>
+  </data>
+  <data name="TransferParams_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="TransferParams_Param_folder_Label" xml:space="preserve">
+    <value>गंतव्य फ़ोल्डर</value>
+  </data>
+  <data name="TransferParams_Param_subfolder_Label" xml:space="preserve">
+    <value>उपफ़ोल्डरों में छाँटें</value>
+  </data>
+  <data name="TransferParams_Param_subfolder_Placeholder" xml:space="preserve">
+    <value>जैसे: {kind}  या  {year}/{month}</value>
+  </data>
+  <data name="TransferParams_Param_subfolder_Hint" xml:space="preserve">
+    <value>वैकल्पिक। {kind} (तस्वीरें, दस्तावेज़ …), {year}, {month}, {monthName}, {day} या {ext} इस्तेमाल करें। फ़ोल्डर आपके लिए बन जाते हैं।</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Label" xml:space="preserve">
+    <value>अगर उस नाम की फ़ाइल पहले से वहाँ है</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Choice_keep" xml:space="preserve">
+    <value>दोनों रखें</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Choice_replace" xml:space="preserve">
+    <value>उसे बदल दें</value>
+  </data>
+  <data name="TransferParams_Param_ifExists_Choice_skip" xml:space="preserve">
+    <value>उसे छोड़ दें</value>
+  </data>
+  <data name="TransferParams_Param_previewOnly_Label" xml:space="preserve">
+    <value>सिर्फ़ दिखाएँ कि क्या होगा (कुछ न बदलें)</value>
+  </data>
+  <data name="TransferParams_Error_ChooseTheFolderTo" xml:space="preserve">
+    <value>वह फ़ोल्डर चुनें जिसमें फ़ाइलें रखनी हैं।</value>
+  </data>
+  <data name="TransferParams_Error_CouldnTUseThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' इस्तेमाल नहीं हो सका। जाँचें कि वह मौजूद है और आप वहाँ सहेज सकते हैं। ({1})</value>
+  </data>
+  <data name="TransferParams_Progress_SkippedThatAlreadyExisted" xml:space="preserve">
+    <value>{0} छोड़ी गईं जो पहले से मौजूद थीं</value>
+  </data>
+  <data name="MoveFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलें ले जाएँ</value>
+  </data>
+  <data name="MoveFilesAction_Summary" xml:space="preserve">
+    <value>{files} को {folder} में ले जाएँ</value>
+  </data>
+  <data name="MoveFilesAction_Description" xml:space="preserve">
+    <value>फ़ाइलों को एक फ़ोल्डर में ले जाता है, चाहें तो प्रकार, साल या महीने के हिसाब से उपफ़ोल्डरों में छाँटकर। जब उसी नाम की फ़ाइल पहले से वहाँ हो, तो क्या हो, यह आप चुनते हैं।</value>
+  </data>
+  <data name="MoveFilesAction_OutputName" xml:space="preserve">
+    <value>ले जाई गई फ़ाइलें</value>
+  </data>
+  <data name="CopyFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलें कॉपी करें</value>
+  </data>
+  <data name="CopyFilesAction_Summary" xml:space="preserve">
+    <value>{files} को {folder} में कॉपी करें</value>
+  </data>
+  <data name="CopyFilesAction_Description" xml:space="preserve">
+    <value>फ़ाइलों को एक फ़ोल्डर में कॉपी करता है, चाहें तो प्रकार, साल या महीने के हिसाब से उपफ़ोल्डरों में छाँटकर। मूल फ़ाइलें अपनी जगह पर ही रहती हैं।</value>
+  </data>
+  <data name="CopyFilesAction_OutputName" xml:space="preserve">
+    <value>कॉपी की गई फ़ाइलें</value>
+  </data>
+  <data name="DeleteFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलें हटाएँ</value>
+  </data>
+  <data name="DeleteFilesAction_Summary" xml:space="preserve">
+    <value>{files} हटाएँ</value>
+  </data>
+  <data name="DeleteFilesAction_Description" xml:space="preserve">
+    <value>फ़ाइलों या फ़ोल्डरों को रीसायकल बिन में भेजता है, जहाँ से आप उन्हें वापस पा सकते हैं। रीसायकल बिन को छोड़ने के लिए "स्थायी रूप से हटाएँ" चालू करें।</value>
+  </data>
+  <data name="DeleteFilesAction_OutputName" xml:space="preserve">
+    <value>हटाई गई फ़ाइलें</value>
+  </data>
+  <data name="DeleteFilesAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="DeleteFilesAction_Param_permanently_Label" xml:space="preserve">
+    <value>स्थायी रूप से हटाएँ (रीसायकल बिन छोड़ें)</value>
+  </data>
+  <data name="DeleteFilesAction_Param_permanently_Hint" xml:space="preserve">
+    <value>स्थायी रूप से हटाई गई फ़ाइलें वापस नहीं लाई जा सकतीं।</value>
+  </data>
+  <data name="DeleteFilesAction_Error_CouldnTDeleteIt" xml:space="preserve">
+    <value>'{0}' हटाई नहीं जा सकी। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या आपके पास अनुमति न हो।</value>
+  </data>
+  <data name="CreateFolderAction_Title" xml:space="preserve">
+    <value>फ़ोल्डर बनाएँ</value>
+  </data>
+  <data name="CreateFolderAction_Summary" xml:space="preserve">
+    <value>{parent} में फ़ोल्डर {name} बनाएँ</value>
+  </data>
+  <data name="CreateFolderAction_Description" xml:space="preserve">
+    <value>नया फ़ोल्डर बनाता है। अगर वह पहले से मौजूद है, तो उसी का दोबारा इस्तेमाल हो जाता है।</value>
+  </data>
+  <data name="CreateFolderAction_OutputName" xml:space="preserve">
+    <value>नया फ़ोल्डर</value>
+  </data>
+  <data name="CreateFolderAction_Param_name_Label" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="CreateFolderAction_Param_name_Placeholder" xml:space="preserve">
+    <value>जैसे: चालान 2026</value>
+  </data>
+  <data name="CreateFolderAction_Param_parent_Label" xml:space="preserve">
+    <value>फ़ोल्डर में</value>
+  </data>
+  <data name="CreateFolderAction_Error_TypeANameFor" xml:space="preserve">
+    <value>नए फ़ोल्डर के लिए कोई नाम लिखें।</value>
+  </data>
+  <data name="CreateFolderAction_Error_ChooseTheFolderTo" xml:space="preserve">
+    <value>वह फ़ोल्डर चुनें जिसमें इसे बनाना है।</value>
+  </data>
+  <data name="CreateFolderAction_Error_CouldnTCreateThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' बनाया नहीं जा सका। जाँचें कि जगह मौजूद है और आप वहाँ सहेज सकते हैं।</value>
+  </data>
+  <data name="SaveFileAction_Title" xml:space="preserve">
+    <value>फ़ाइल सहेजें</value>
+  </data>
+  <data name="SaveFileAction_Summary" xml:space="preserve">
+    <value>{content} को {folder} में सहेजें</value>
+  </data>
+  <data name="SaveFileAction_Description" xml:space="preserve">
+    <value>फ़ाइलों, टेक्स्ट या तस्वीरों को फ़ोल्डर में सहेजता है। टेक्स्ट .txt फ़ाइल के रूप में सहेजा जाता है। हर बार सहेजने की जगह पूछे जाने के लिए फ़ोल्डर खाली छोड़ें।</value>
+  </data>
+  <data name="SaveFileAction_OutputName" xml:space="preserve">
+    <value>सहेजी गई फ़ाइल</value>
+  </data>
+  <data name="SaveFileAction_Param_content_Label" xml:space="preserve">
+    <value>क्या सहेजना है</value>
+  </data>
+  <data name="SaveFileAction_Param_folder_Label" xml:space="preserve">
+    <value>फ़ोल्डर में सहेजें</value>
+  </data>
+  <data name="SaveFileAction_Param_folder_Hint" xml:space="preserve">
+    <value>सहेजने की जगह पूछे जाने के लिए खाली छोड़ें।</value>
+  </data>
+  <data name="SaveFileAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="SaveFileAction_Param_name_Placeholder" xml:space="preserve">
+    <value>मूल नाम रखने के लिए खाली छोड़ें</value>
+  </data>
+  <data name="SaveFileAction_Param_name_Hint" xml:space="preserve">
+    <value>अगर आप फ़ाइल प्रकार (जैसे .txt) नहीं लिखते, तो मूल प्रकार इस्तेमाल होता है।</value>
+  </data>
+  <data name="SaveFileAction_Param_ifExists_Label" xml:space="preserve">
+    <value>अगर उस नाम की फ़ाइल पहले से वहाँ है</value>
+  </data>
+  <data name="SaveFileAction_Param_ifExists_Choice_keep" xml:space="preserve">
+    <value>दोनों रखें</value>
+  </data>
+  <data name="SaveFileAction_Param_ifExists_Choice_replace" xml:space="preserve">
+    <value>उसे बदल दें</value>
+  </data>
+  <data name="SaveFileAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>सहेजने के लिए कुछ नहीं है। पहले सहेजने के लिए कुछ जोड़ें।</value>
+  </data>
+  <data name="SaveFileAction_Prompt_SaveAs" xml:space="preserve">
+    <value>इस नाम से सहेजें</value>
+  </data>
+  <data name="SaveFileAction_Prompt_ChooseWhereToSave" xml:space="preserve">
+    <value>चुनें कि फ़ाइलें कहाँ सहेजनी हैं</value>
+  </data>
+  <data name="SaveFileAction_Error_ThereIsAFolder" xml:space="preserve">
+    <value>वहाँ '{0}' नाम का एक फ़ोल्डर है। Automation Portal किसी फ़ोल्डर को फ़ाइल से नहीं बदलेगा। कोई दूसरा नाम या फ़ोल्डर चुनें।</value>
+  </data>
+  <data name="SaveFileAction_Error_CouldnTSaveCheck" xml:space="preserve">
+    <value>'{0}' सहेजी नहीं जा सकी। जाँचें कि फ़ोल्डर मौजूद है और फ़ाइल कहीं और खुली नहीं है।</value>
+  </data>
+  <data name="AppendToFileAction_Title" xml:space="preserve">
+    <value>टेक्स्ट फ़ाइल में जोड़ें</value>
+  </data>
+  <data name="AppendToFileAction_Summary" xml:space="preserve">
+    <value>{text} को {file} के अंत में जोड़ें</value>
+  </data>
+  <data name="AppendToFileAction_Description" xml:space="preserve">
+    <value>टेक्स्ट फ़ाइल के अंत में टेक्स्ट जोड़ता है। अगर फ़ाइल अभी मौजूद नहीं है, तो वह बना दी जाती है।</value>
+  </data>
+  <data name="AppendToFileAction_OutputName" xml:space="preserve">
+    <value>टेक्स्ट फ़ाइल</value>
+  </data>
+  <data name="AppendToFileAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="AppendToFileAction_Param_file_Label" xml:space="preserve">
+    <value>फ़ाइल</value>
+  </data>
+  <data name="AppendToFileAction_Param_newLine_Label" xml:space="preserve">
+    <value>इसे अलग पंक्ति में रखें</value>
+  </data>
+  <data name="AppendToFileAction_Error_ChooseTheTextFile" xml:space="preserve">
+    <value>वह टेक्स्ट फ़ाइल चुनें जिसमें जोड़ना है।</value>
+  </data>
+  <data name="AppendToFileAction_Error_CouldnTWriteTo" xml:space="preserve">
+    <value>'{0}' में लिखा नहीं जा सका। जाँचें कि फ़ोल्डर मौजूद है और फ़ाइल कहीं और खुली नहीं है।</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Title" xml:space="preserve">
+    <value>दस्तावेज़ से टेक्स्ट पाएँ</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Summary" xml:space="preserve">
+    <value>{files} से टेक्स्ट पाएँ</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Description" xml:space="preserve">
+    <value>टेक्स्ट फ़ाइलों, Markdown, CSV, JSON, वेब पेजों (.html), Word दस्तावेज़ों (.docx) और PDF में से शब्द पढ़ता है।</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_OutputName" xml:space="preserve">
+    <value>दस्तावेज़ का टेक्स्ट</value>
+  </data>
+  <data name="ReadTextFromDocumentAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="MakeZipAction_Title" xml:space="preserve">
+    <value>ज़िप बनाएँ</value>
+  </data>
+  <data name="MakeZipAction_Summary" xml:space="preserve">
+    <value>{files} को {name} के रूप में ज़िप करें</value>
+  </data>
+  <data name="MakeZipAction_Description" xml:space="preserve">
+    <value>फ़ाइलों और फ़ोल्डरों को एक .zip फ़ाइल में पैक करता है।</value>
+  </data>
+  <data name="MakeZipAction_OutputName" xml:space="preserve">
+    <value>ज़िप फ़ाइल</value>
+  </data>
+  <data name="MakeZipAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="MakeZipAction_Param_name_Label" xml:space="preserve">
+    <value>ज़िप का नाम</value>
+  </data>
+  <data name="MakeZipAction_Param_name_Placeholder" xml:space="preserve">
+    <value>जैसे: तस्वीरें</value>
+  </data>
+  <data name="MakeZipAction_Error_CouldnTMakeThe" xml:space="preserve">
+    <value>ज़िप फ़ाइल नहीं बन सकी। जगह जाँचें और यह भी कि फ़ाइलें कहीं और खुली न हों। ({0})</value>
+  </data>
+  <data name="ExtractZipAction_Title" xml:space="preserve">
+    <value>ज़िप खोलें</value>
+  </data>
+  <data name="ExtractZipAction_Summary" xml:space="preserve">
+    <value>{files} खोलें</value>
+  </data>
+  <data name="ExtractZipAction_Description" xml:space="preserve">
+    <value>.zip फ़ाइलें खोलता है। कुछ भी ओवरराइट नहीं होता, और फ़ाइलें कभी गंतव्य से बाहर नहीं लिखी जातीं।</value>
+  </data>
+  <data name="ExtractZipAction_OutputName" xml:space="preserve">
+    <value>खोली गई फ़ाइलें</value>
+  </data>
+  <data name="ExtractZipAction_Param_files_Label" xml:space="preserve">
+    <value>ज़िप फ़ाइलें</value>
+  </data>
+  <data name="ExtractZipAction_Param_intoFolder_Label" xml:space="preserve">
+    <value>सब कुछ ज़िप के नाम वाले नए फ़ोल्डर में रखें</value>
+  </data>
+  <data name="ExtractZipAction_Noun_Files" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="ExtractZipAction_Noun_ZipFiles" xml:space="preserve">
+    <value>ज़िप फ़ाइलें</value>
+  </data>
+  <data name="ExtractZipAction_Error_CouldnTExtractCheck" xml:space="preserve">
+    <value>'{0}' खोली नहीं जा सकी। जगह जाँचें और यह भी कि फ़ाइल कहीं और खुली न हो। ({1})</value>
+  </data>
+  <data name="GetSelectedFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइल एक्सप्लोरर में चुनी हुई फ़ाइलें पाएँ</value>
+  </data>
+  <data name="GetSelectedFilesAction_Summary" xml:space="preserve">
+    <value>फ़ाइल एक्सप्लोरर में चुनी हुई फ़ाइलें पाएँ</value>
+  </data>
+  <data name="GetSelectedFilesAction_Description" xml:space="preserve">
+    <value>जिस फ़ाइल एक्सप्लोरर विंडो (या डेस्कटॉप) में आप काम कर रहे थे, उसमें इस समय चुनी हुई फ़ाइलें और फ़ोल्डर देता है। इसे हॉटकी से चलाएँ ताकि एक्सप्लोरर सबसे आगे रहे।</value>
+  </data>
+  <data name="GetSelectedFilesAction_OutputName" xml:space="preserve">
+    <value>चुनी हुई फ़ाइलें</value>
+  </data>
+  <data name="GetSelectedFilesAction_Error_CouldnTReadFile" xml:space="preserve">
+    <value>फ़ाइल एक्सप्लोरर का चयन पढ़ा नहीं जा सका। एक्सप्लोरर को सबसे आगे रखकर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="GetSelectedFilesAction_Error_NoFilesAreSelected" xml:space="preserve">
+    <value>फ़ाइल एक्सप्लोरर में कोई फ़ाइल चुनी हुई नहीं है। कुछ फ़ाइलें चुनें, फिर शॉर्टकट दोबारा चलाएँ (हॉटकी सबसे बढ़िया रहती है)।</value>
+  </data>
+  <data name="FileCompare_Error_IsTooBigTo" xml:space="preserve">
+    <value>अंतर दिखाने के लिए '{0}' बहुत बड़ी है ({1:0.#} MB; सीमा 1 MB है)। इसके बजाय "क्या वे एक जैसी हैं?" इस्तेमाल करें।</value>
+  </data>
+  <data name="FileCompare_Error_IsnTAText" xml:space="preserve">
+    <value>'{0}' टेक्स्ट फ़ाइल नहीं है, इसलिए अंतर नहीं दिखाए जा सकते। इसके बजाय "क्या वे एक जैसी हैं?" इस्तेमाल करें।</value>
+  </data>
+  <data name="FileCompare_Message_TheFilesHaveThe" xml:space="preserve">
+    <value>फ़ाइलों में एक जैसा टेक्स्ट है।</value>
+  </data>
+  <data name="CompareFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलों की तुलना करें</value>
+  </data>
+  <data name="CompareFilesAction_Summary" xml:space="preserve">
+    <value>{first} की तुलना {second} से करें</value>
+  </data>
+  <data name="CompareFilesAction_Description" xml:space="preserve">
+    <value>जाँचता है कि दो फ़ाइलें एक जैसी हैं या नहीं, या दिखाता है कि टेक्स्ट की कौन-सी पंक्तियाँ अलग हैं। दूसरी के लिए आप फ़ोल्डर चुन सकते हैं: उस फ़ोल्डर की उसी नाम वाली फ़ाइल इस्तेमाल होती है।</value>
+  </data>
+  <data name="CompareFilesAction_OutputName" xml:space="preserve">
+    <value>तुलना</value>
+  </data>
+  <data name="CompareFilesAction_Param_first_Label" xml:space="preserve">
+    <value>फ़ाइल</value>
+  </data>
+  <data name="CompareFilesAction_Param_second_Label" xml:space="preserve">
+    <value>इससे तुलना करें</value>
+  </data>
+  <data name="CompareFilesAction_Param_second_Hint" xml:space="preserve">
+    <value>कोई फ़ाइल, या ऐसा फ़ोल्डर जिसमें उसी नाम की फ़ाइल हो।</value>
+  </data>
+  <data name="CompareFilesAction_Param_mode_Label" xml:space="preserve">
+    <value>नतीजा</value>
+  </data>
+  <data name="CompareFilesAction_Param_mode_Choice_same" xml:space="preserve">
+    <value>क्या वे एक जैसी हैं?</value>
+  </data>
+  <data name="CompareFilesAction_Param_mode_Choice_diff" xml:space="preserve">
+    <value>अंतर दिखाएँ (टेक्स्ट)</value>
+  </data>
+  <data name="CompareFilesAction_Error_ChooseTheFileTo" xml:space="preserve">
+    <value>तुलना के लिए फ़ाइल चुनें।</value>
+  </data>
+  <data name="CompareFilesAction_Error_TheFolderHasNo" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' में तुलना के लिए '{1}' नाम की कोई फ़ाइल नहीं है।</value>
+  </data>
+  <data name="CompareFilesAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>तुलना के लिए फ़ाइलें पढ़ी नहीं जा सकीं। ({0})</value>
+  </data>
+  <data name="CompareFilesAction_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को इनमें से एक फ़ाइल पढ़ने की अनुमति नहीं है।</value>
+  </data>
+  <data name="GetFileHashAction_Title" xml:space="preserve">
+    <value>फ़ाइल का हैश पाएँ</value>
+  </data>
+  <data name="GetFileHashAction_Summary" xml:space="preserve">
+    <value>{files} का {algorithm} हैश पाएँ</value>
+  </data>
+  <data name="GetFileHashAction_Description" xml:space="preserve">
+    <value>हर फ़ाइल का चेकसम छोटे अक्षरों वाले हेक्साडेसिमल टेक्स्ट के रूप में निकालता है। डाउनलोड जाँचने या यह देखने के लिए उपयोगी कि दो फ़ाइलें एक जैसी हैं या नहीं।</value>
+  </data>
+  <data name="GetFileHashAction_OutputName" xml:space="preserve">
+    <value>फ़ाइल का हैश</value>
+  </data>
+  <data name="GetFileHashAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Label" xml:space="preserve">
+    <value>एल्गोरिद्म</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_md5" xml:space="preserve">
+    <value>MD5</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_sha1" xml:space="preserve">
+    <value>SHA-1</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_sha256" xml:space="preserve">
+    <value>SHA-256</value>
+  </data>
+  <data name="GetFileHashAction_Param_algorithm_Choice_sha512" xml:space="preserve">
+    <value>SHA-512</value>
+  </data>
+  <data name="GetFileHashAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>हैश निकालने के लिए फ़ाइल पढ़ी नहीं जा सकी। ({0})</value>
+  </data>
+  <data name="DocumentText_Error_CouldnTFindThe" xml:space="preserve">
+    <value>फ़ाइल '{0}' नहीं मिली। जाँचें कि फ़ोल्डर अभी भी मौजूद है।</value>
+  </data>
+  <data name="DocumentText_Error_CanTReadText" xml:space="preserve">
+    <value>.{0} फ़ाइलों से अभी टेक्स्ट नहीं पढ़ा जा सकता। समर्थित: टेक्स्ट, Markdown, CSV, JSON, HTML, Word (.docx) और PDF।</value>
+  </data>
+  <data name="DocumentText_Error_CouldnTOpenClose" xml:space="preserve">
+    <value>'{0}' खोली नहीं जा सकी। इसे इस्तेमाल कर रहे किसी भी प्रोग्राम को बंद करें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="DocumentText_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को '{0}' खोलने की अनुमति नहीं है।</value>
+  </data>
+  <data name="DocumentText_Error_LooksDamagedOrIsn" xml:space="preserve">
+    <value>'{0}' ख़राब लगती है या मान्य .{1} फ़ाइल नहीं है।</value>
+  </data>
+  <data name="DocumentText_Error_IsnTAText" xml:space="preserve">
+    <value>'{0}' टेक्स्ट फ़ाइल नहीं है, इसलिए पढ़ने के लिए कोई टेक्स्ट नहीं है।</value>
+  </data>
+  <data name="DocumentText_Error_IsProtectedByA" xml:space="preserve">
+    <value>'{0}' पासवर्ड से सुरक्षित है। पहले पासवर्ड हटाएँ।</value>
+  </data>
+  <data name="FileKindFilter_Label_Anything" xml:space="preserve">
+    <value>कुछ भी</value>
+  </data>
+  <data name="FileKindFilter_Label_Pictures" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="FileKindFilter_Label_Videos" xml:space="preserve">
+    <value>वीडियो</value>
+  </data>
+  <data name="FileKindFilter_Label_MusicAudio" xml:space="preserve">
+    <value>संगीत और ऑडियो</value>
+  </data>
+  <data name="FileKindFilter_Label_Documents" xml:space="preserve">
+    <value>दस्तावेज़</value>
+  </data>
+  <data name="FileKindFilter_Label_PDFs" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="FileKindFilter_Label_Spreadsheets" xml:space="preserve">
+    <value>स्प्रेडशीट</value>
+  </data>
+  <data name="FileKindFilter_Label_Presentations" xml:space="preserve">
+    <value>प्रेज़ेंटेशन</value>
+  </data>
+  <data name="FileKindFilter_Label_ZipArchives" xml:space="preserve">
+    <value>ज़िप और आर्काइव</value>
+  </data>
+  <data name="FileKindFilter_Label_Installers" xml:space="preserve">
+    <value>इंस्टॉलर</value>
+  </data>
+  <data name="FileKindFilter_Label_PlainTextFiles" xml:space="preserve">
+    <value>सादी टेक्स्ट फ़ाइलें</value>
+  </data>
+  <data name="FileQuery_Label_Name" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="FileQuery_Label_DateModified" xml:space="preserve">
+    <value>संशोधन की तारीख़</value>
+  </data>
+  <data name="FileQuery_Label_DateCreated" xml:space="preserve">
+    <value>बनाए जाने की तारीख़</value>
+  </data>
+  <data name="FileQuery_Label_Size" xml:space="preserve">
+    <value>आकार</value>
+  </data>
+  <data name="FileQuery_Label_Kind" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="FileUndo_Message_ADamagedEntryIn" xml:space="preserve">
+    <value>इस रन की फ़ाइल-बदलाव रिकॉर्ड की एक ख़राब प्रविष्टि छोड़ दी गई।</value>
+  </data>
+  <data name="FileUndo_Message_ItIsLargeSo" xml:space="preserve">
+    <value> यह बड़ी है, इसलिए यह जाँच सिर्फ़ आकार और तारीख़ से होती है कि वह बदली या नहीं।</value>
+  </data>
+  <data name="FileUndo_Message_InIsOnA" xml:space="preserve">
+    <value>{1} में '{0}' ऐसे ड्राइव पर है जिसमें रीसायकल बिन नहीं है, इसलिए उसे सुरक्षित रूप से पहले जैसा नहीं किया जा सकता। चाहें तो उसे खुद हटा दें।</value>
+  </data>
+  <data name="FileUndo_Message_ACopyOfThe" xml:space="preserve">
+    <value> पहले वाले संस्करण की एक कॉपी लगभग एक हफ़्ते तक {0} पर रखी जाती है।</value>
+  </data>
+  <data name="FileUndo_Message_SendInToThe" xml:space="preserve">
+    <value>अगर रन के बाद से {1} में '{0}' बदली नहीं है, तो उसे रीसायकल बिन में भेजें।</value>
+  </data>
+  <data name="FileUndo_Message_MoveBackToIf" xml:space="preserve">
+    <value>अगर रन के बाद से '{0}' बदली नहीं है, तो उसे वापस {1} में ले जाएँ।</value>
+  </data>
+  <data name="FileUndo_Message_RenameBackToIn" xml:space="preserve">
+    <value>अगर रन के बाद से बदली नहीं है, तो {2} में '{0}' का नाम वापस '{1}' करें।</value>
+  </data>
+  <data name="FileUndo_Message_PutBackTheEarlier" xml:space="preserve">
+    <value>{1} में पहले वाली '{0}' वापस रखें। अगर रन के बाद से नई वाली बदली नहीं है, तो वह रीसायकल बिन में जाती है।</value>
+  </data>
+  <data name="FileUndo_Message_SendTheNewIn" xml:space="preserve">
+    <value>अगर रन के बाद से {1} में नई '{0}' बदली नहीं है, तो उसे रीसायकल बिन में भेजें। पहले वाली को रीसायकल बिन से खुद वापस लाएँ।</value>
+  </data>
+  <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
+    <value>{1} से '{0}' रीसायकल बिन में चली गई थी। उसे वहाँ से खुद वापस लाएँ।</value>
+  </data>
+  <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
+    <value>{1} में '{0}' स्थायी रूप से हटा दी गई थी और वापस नहीं लाई जा सकती।</value>
+  </data>
+  <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
+    <value>{1} में '{0}' को उसी जगह बदला गया था और कोई कॉपी नहीं रखी गई, इसलिए वह जैसी है वैसी रहती है।</value>
+  </data>
+  <data name="FileUndo_Message_NotDoneAutomatically" xml:space="preserve">
+    <value>अपने आप नहीं किया गया।</value>
+  </data>
+  <data name="FileUndo_Message_ItIsnTThere" xml:space="preserve">
+    <value>वह अब वहाँ नहीं है।</value>
+  </data>
+  <data name="FileUndo_Message_ItIsnTAt" xml:space="preserve">
+    <value>वह अब {0} पर नहीं है।</value>
+  </data>
+  <data name="FileUndo_Message_SomethingCalledIsAlready" xml:space="preserve">
+    <value>{1} में '{0}' नाम की कोई चीज़ पहले से है, इसलिए उसे जहाँ है वहीं छोड़ दिया गया।</value>
+  </data>
+  <data name="FileUndo_Message_NoCopyOfThe" xml:space="preserve">
+    <value>पहले वाले संस्करण की कोई कॉपी नहीं रखी गई। उसे रीसायकल बिन से खुद वापस लाएँ।</value>
+  </data>
+  <data name="FileUndo_Message_TheNewerOneWent" xml:space="preserve">
+    <value>नई वाली रीसायकल बिन में चली गई। पहले वाली की कोई कॉपी नहीं रखी गई, इसलिए उसे रीसायकल बिन से खुद वापस लाएँ।</value>
+  </data>
+  <data name="FileUndo_Message_CouldnTPrepareThe" xml:space="preserve">
+    <value>पहले वाला संस्करण तैयार नहीं किया जा सका, इसलिए कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionDidn" xml:space="preserve">
+    <value>पहले वाला संस्करण ठीक से कॉपी नहीं हुआ, इसलिए कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="FileUndo_Message_CouldnTCopyThe" xml:space="preserve">
+    <value>पहले वाला संस्करण वापस कॉपी नहीं किया जा सका ({0}), इसलिए कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="FileUndo_Message_SomethingIsAlreadyAt" xml:space="preserve">
+    <value>{0} पर पहले से कुछ मौजूद है, इसलिए पहले वाला संस्करण उसकी जगह नहीं रखा गया। वह {1} पर है।</value>
+  </data>
+  <data name="FileUndo_Message_TheRecordPointsTo" xml:space="preserve">
+    <value>रिकॉर्ड पहले वाले संस्करण की ऐसी कॉपी की ओर इशारा करता है जो इस रन के अपने फ़ोल्डर के बाहर है, इसलिए उसका इस्तेमाल नहीं किया गया और कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="FileUndo_Message_TheCopyOfThe" xml:space="preserve">
+    <value>पहले वाले संस्करण की कॉपी ग़ायब या ख़राब है, इसलिए कुछ नहीं बदला गया। नई वाली अभी भी वहीं है।</value>
+  </data>
+  <data name="FileUndo_Message_TheRunDidnT" xml:space="preserve">
+    <value>रन की रिकॉर्डिंग पूरी नहीं हुई, इसलिए Automation Portal यह नहीं बता सकता कि उसके बाद वह बदली या नहीं। उसे जैसी है वैसी छोड़ दिया गया।</value>
+  </data>
+  <data name="FileUndo_Message_ItHasChangedSince" xml:space="preserve">
+    <value>रन के बाद से वह बदल गई है, इसलिए उसे जैसी है वैसी छोड़ दिया गया।</value>
+  </data>
+  <data name="FileUndo_Message_ItCouldnTGo" xml:space="preserve">
+    <value>वह रीसायकल बिन में नहीं जा सकी (हो सकता है किसी दूसरे प्रोग्राम में खुली हो), इसलिए उसे जैसी है वैसी छोड़ दिया गया।</value>
+  </data>
+  <data name="FileParams_Param_kind_Label" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="FileParams_Param_nameContains_Label" xml:space="preserve">
+    <value>नाम में शामिल है</value>
+  </data>
+  <data name="FileParams_Param_nameContains_Placeholder" xml:space="preserve">
+    <value>जैसे: चालान  (वाइल्डकार्ड के लिए * इस्तेमाल करें: report*.pdf)</value>
+  </data>
+  <data name="FileParams_Param_extensions_Label" xml:space="preserve">
+    <value>फ़ाइल प्रकार</value>
+  </data>
+  <data name="FileParams_Param_extensions_Placeholder" xml:space="preserve">
+    <value>जैसे: jpg, png</value>
+  </data>
+  <data name="FileParams_Param_extensions_Hint" xml:space="preserve">
+    <value>सिर्फ़ इनमें से किसी पर ख़त्म होने वाली फ़ाइलें। कॉमा से अलग करें।</value>
+  </data>
+  <data name="FileParams_Param_minSizeMb_Label" xml:space="preserve">
+    <value>इससे बड़ी</value>
+  </data>
+  <data name="FileParams_Param_maxSizeMb_Label" xml:space="preserve">
+    <value>इससे छोटी</value>
+  </data>
+  <data name="FileParams_Param_dateField_Label" xml:space="preserve">
+    <value>जाँचने के लिए तारीख़</value>
+  </data>
+  <data name="FileParams_Param_dateField_Choice_modified" xml:space="preserve">
+    <value>संशोधन की तारीख़</value>
+  </data>
+  <data name="FileParams_Param_dateField_Choice_created" xml:space="preserve">
+    <value>बनाए जाने की तारीख़</value>
+  </data>
+  <data name="FileParams_Param_changedWithinDays_Label" xml:space="preserve">
+    <value>पिछले इतने समय में बदली</value>
+  </data>
+  <data name="FileParams_Param_olderThanDays_Label" xml:space="preserve">
+    <value>इससे पुरानी</value>
+  </data>
+  <data name="FileParams_Param_skipPartial_Label" xml:space="preserve">
+    <value>अधूरे डाउनलोड छोड़ दें</value>
+  </data>
+  <data name="FileParams_Param_skipPartial_Hint" xml:space="preserve">
+    <value>.crdownload, .part, .partial, .download, .tmp या .opdownload पर ख़त्म होने वाली फ़ाइलें अभी डाउनलोड हो रही हैं या अधूरी छूट गई थीं।</value>
+  </data>
+  <data name="FileParams_Param_sortBy_Label" xml:space="preserve">
+    <value>इसके अनुसार क्रमबद्ध करें</value>
+  </data>
+  <data name="FileParams_Param_order_Label" xml:space="preserve">
+    <value>क्रम</value>
+  </data>
+  <data name="FileParams_Param_order_Choice_asc" xml:space="preserve">
+    <value>A से Z, सबसे छोटी या सबसे पुरानी पहले</value>
+  </data>
+  <data name="FileParams_Param_order_Choice_desc" xml:space="preserve">
+    <value>Z से A, सबसे बड़ी या सबसे नई पहले</value>
+  </data>
+  <data name="FileParams_Param_limit_Label" xml:space="preserve">
+    <value>सीमा</value>
+  </data>
+  <data name="FileParams_Param_limit_Hint" xml:space="preserve">
+    <value>सिर्फ़ इतनी फ़ाइलें रखें। 0 का मतलब कोई सीमा नहीं।</value>
+  </data>
+  <data name="FileParams_Error_ChooseAFolderFirst" xml:space="preserve">
+    <value>पहले कोई फ़ोल्डर चुनें।</value>
+  </data>
+  <data name="FileParams_Error_CouldnTFindThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' नहीं मिला। जाँचें कि फ़ोल्डर अभी भी मौजूद है।</value>
+  </data>
+  <data name="FileParams_Error_ThereAreNoTo" xml:space="preserve">
+    <value>काम करने के लिए कोई {0} नहीं है। पहले कुछ {0} चुनें।</value>
+  </data>
+  <data name="GetFileAction_Title" xml:space="preserve">
+    <value>फ़ाइल पाएँ</value>
+  </data>
+  <data name="GetFileAction_Summary" xml:space="preserve">
+    <value>{file} पाएँ</value>
+  </data>
+  <data name="GetFileAction_Description" xml:space="preserve">
+    <value>आपके PC पर कोई फ़ाइल या फ़ोल्डर चुनता है ताकि अगली क्रियाएँ उसके साथ काम कर सकें।</value>
+  </data>
+  <data name="GetFileAction_OutputName" xml:space="preserve">
+    <value>फ़ाइल</value>
+  </data>
+  <data name="GetFileAction_Param_file_Label" xml:space="preserve">
+    <value>फ़ाइल</value>
+  </data>
+  <data name="GetFolderAction_Title" xml:space="preserve">
+    <value>फ़ोल्डर पाएँ</value>
+  </data>
+  <data name="GetFolderAction_Summary" xml:space="preserve">
+    <value>{folder} फ़ोल्डर पाएँ{chosen}</value>
+  </data>
+  <data name="GetFolderAction_Description" xml:space="preserve">
+    <value>आपके आम फ़ोल्डरों में से एक (डेस्कटॉप, डाउनलोड, तस्वीरें …) या आपका चुना कोई भी फ़ोल्डर देता है।</value>
+  </data>
+  <data name="GetFolderAction_OutputName" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Label" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_desktop" xml:space="preserve">
+    <value>डेस्कटॉप</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_documents" xml:space="preserve">
+    <value>दस्तावेज़</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_downloads" xml:space="preserve">
+    <value>डाउनलोड</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_pictures" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_music" xml:space="preserve">
+    <value>संगीत</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_videos" xml:space="preserve">
+    <value>वीडियो</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_home" xml:space="preserve">
+    <value>होम (आपका यूज़र फ़ोल्डर)</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_onedrive" xml:space="preserve">
+    <value>OneDrive</value>
+  </data>
+  <data name="GetFolderAction_Param_folder_Choice_chosen" xml:space="preserve">
+    <value>मेरा चुना हुआ फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderAction_Param_chosen_Label" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderContentsAction_Title" xml:space="preserve">
+    <value>फ़ोल्डर की सामग्री पाएँ</value>
+  </data>
+  <data name="GetFolderContentsAction_Summary" xml:space="preserve">
+    <value>{folder} में {include} पाएँ</value>
+  </data>
+  <data name="GetFolderContentsAction_Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर के अंदर की फ़ाइलों (और चाहें तो फ़ोल्डरों) की सूची देता है।</value>
+  </data>
+  <data name="GetFolderContentsAction_OutputName" xml:space="preserve">
+    <value>फ़ोल्डर की सामग्री</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_folder_Label" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Label" xml:space="preserve">
+    <value>शामिल करें</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Choice_files" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Choice_folders" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_include_Choice_all" xml:space="preserve">
+    <value>फ़ाइलें और फ़ोल्डर</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_subfolders_Label" xml:space="preserve">
+    <value>उपफ़ोल्डर शामिल करें</value>
+  </data>
+  <data name="GetFolderContentsAction_Param_showHidden_Label" xml:space="preserve">
+    <value>छिपी फ़ाइलें शामिल करें</value>
+  </data>
+  <data name="FindFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलें खोजें</value>
+  </data>
+  <data name="FindFilesAction_Summary" xml:space="preserve">
+    <value>{folder} में {nameContains} नाम वाली {kind} खोजें</value>
+  </data>
+  <data name="FindFilesAction_Description" xml:space="preserve">
+    <value>किसी फ़ोल्डर में नाम, प्रकार, आकार या तारीख़ से फ़ाइलें खोजता है और मेल खाने वाली फ़ाइलें देता है।</value>
+  </data>
+  <data name="FindFilesAction_OutputName" xml:space="preserve">
+    <value>मिली फ़ाइलें</value>
+  </data>
+  <data name="FindFilesAction_Param_folder_Label" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="FindFilesAction_Param_subfolders_Label" xml:space="preserve">
+    <value>उपफ़ोल्डरों के अंदर देखें</value>
+  </data>
+  <data name="FindFilesAction_Param_showHidden_Label" xml:space="preserve">
+    <value>छिपी फ़ाइलें शामिल करें</value>
+  </data>
+  <data name="FilterFilesAction_Title" xml:space="preserve">
+    <value>फ़ाइलें छाँटें</value>
+  </data>
+  <data name="FilterFilesAction_Summary" xml:space="preserve">
+    <value>{files} में से सिर्फ़ {nameContains} नाम वाली {kind} रखें</value>
+  </data>
+  <data name="FilterFilesAction_Description" xml:space="preserve">
+    <value>सिर्फ़ वे फ़ाइलें रखता है जो आपके नियमों (प्रकार, नाम, आकार या तारीख़) से मेल खाती हैं और बाक़ी हटा देता है।</value>
+  </data>
+  <data name="FilterFilesAction_OutputName" xml:space="preserve">
+    <value>छाँटी गई फ़ाइलें</value>
+  </data>
+  <data name="FilterFilesAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_Name" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_NameWithExtension" xml:space="preserve">
+    <value>एक्सटेंशन सहित नाम</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_Extension" xml:space="preserve">
+    <value>एक्सटेंशन</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_SizeBytes" xml:space="preserve">
+    <value>आकार (बाइट में)</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_SizeLike12" xml:space="preserve">
+    <value>आकार (जैसे 1.2 MB)</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_DateCreated" xml:space="preserve">
+    <value>बनाए जाने की तारीख़</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_DateModified" xml:space="preserve">
+    <value>संशोधन की तारीख़</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_FolderItIsIn" xml:space="preserve">
+    <value>जिस फ़ोल्डर में है</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_FullPath" xml:space="preserve">
+    <value>पूरा पथ</value>
+  </data>
+  <data name="GetFileDetailsAction_Label_Kind" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="GetFileDetailsAction_Title" xml:space="preserve">
+    <value>फ़ाइलों का ब्योरा पाएँ</value>
+  </data>
+  <data name="GetFileDetailsAction_Summary" xml:space="preserve">
+    <value>{files} का {detail} पाएँ</value>
+  </data>
+  <data name="GetFileDetailsAction_Description" xml:space="preserve">
+    <value>हर फ़ाइल का कोई ब्योरा पढ़ता है, जैसे आकार, तारीख़ या फ़ोल्डर। सभी ब्योरे एक साथ पाने के लिए "सब कुछ" चुनें।</value>
+  </data>
+  <data name="GetFileDetailsAction_OutputName" xml:space="preserve">
+    <value>फ़ाइलों का ब्योरा</value>
+  </data>
+  <data name="GetFileDetailsAction_Param_files_Label" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="GetFileDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>ब्योरा</value>
+  </data>
+  <data name="GetFileDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>सब कुछ</value>
+  </data>
+  <data name="GetFileDetailsAction_Error_DonTKnowThe" xml:space="preserve">
+    <value>ब्योरा '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
+  </data>
+  <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
+    <value>Automation Portal खुद {1} पर यह क्रिया नहीं करेगा: {0} (यह एक सुरक्षित फ़ोल्डर है)। जाँचें कि पथ, और उसमें मौजूद वेरिएबल, अब भी वही बताते हैं जो आपका मतलब था।</value>
+  </data>
+  <data name="RecycleBin_Error_NotFound" xml:space="preserve">
+    <value>नहीं मिला।</value>
+  </data>
+  <data name="RecycleBin_Message_ItCanTGo" xml:space="preserve">
+    <value>यह रीसायकल बिन में नहीं जा सकती, इसलिए हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTConfirmedAs" xml:space="preserve">
+    <value>'{0}' के हटने की पुष्टि नहीं हुई: Windows उसे रीसायकल बिन में भेज रहा था तभी रन रद्द हो गया। हो सकता है वह अब भी रीसायकल बिन में जा रही हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTConfirmedAs2" xml:space="preserve">
+    <value>'{0}' के हटने की पुष्टि नहीं हुई: Windows उसे समय पर रीसायकल बिन में नहीं भेज सका। हो सकता है वह अब भी रीसायकल बिन में जा रही हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
+  </data>
+  <data name="RecycleBin_Error_IsGoneButWindows" xml:space="preserve">
+    <value>'{0}' जा चुकी है, लेकिन Windows ने पुष्टि नहीं की कि वह रीसायकल बिन में गई। उसे वहाँ ढूँढें; अगर वहाँ नहीं है, तो हो सकता है वह हमेशा के लिए हट गई हो।</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या रीसायकल बिन में न जा सकी हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
+  </data>
+  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या इस ड्राइव पर रीसायकल बिन में न जा सकती हो और आपने उसे रखना चुना हो।</value>
+  </data>
+  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
+    <value>ऐसा कभी नहीं करते</value>
+  </data>
+  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई: {1}। अपने आप चलने वाले शॉर्टकट {2}। चुनने के लिए शॉर्टकट खुद चलाएँ।</value>
+  </data>
+  <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
+    <value>इसके ड्राइव पर रीसायकल बिन नहीं है, इसलिए यह हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Message_TheRecycleBinOn" xml:space="preserve">
+    <value>इसके ड्राइव का रीसायकल बिन फ़ाइलें तुरंत हटाने पर सेट है, इसलिए यह हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Message_ItIsTooBig" xml:space="preserve">
+    <value>यह रीसायकल बिन के लिए बहुत बड़ी है, इसलिए यह हमेशा के लिए हट जाएगी</value>
+  </data>
+  <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
+    <value>Automation Portal जाँच नहीं सका कि यह रीसायकल बिन में समाएगी या नहीं, इसलिए यह हमेशा के लिए हट सकती है</value>
+  </data>
+  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
+    <value>ऐसा जोखिम कभी नहीं लेते</value>
+  </data>
+  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
+    <value>इस ड्राइव पर रीसायकल बिन नहीं है</value>
+  </data>
+  <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
+    <value>'{0}' नहीं मिली। जाँचें कि फ़ाइल अभी भी मौजूद है।</value>
+  </data>
+  <data name="Transfer_Error_CanTPutThe" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' को उसी के अंदर नहीं रखा जा सकता। कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Message_AlreadyThere" xml:space="preserve">
+    <value>{0}: पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Note_AlreadyThere" xml:space="preserve">
+    <value>पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Message_SkippedItIsAlready" xml:space="preserve">
+    <value>{0}: छोड़ दिया गया, वह पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Note_ItIsAlreadyThere" xml:space="preserve">
+    <value>वह पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Message_SkippedAlreadyExists" xml:space="preserve">
+    <value>{0}: छोड़ दिया गया, {1} पहले से मौजूद है</value>
+  </data>
+  <data name="Transfer_Note_AFileWithThat" xml:space="preserve">
+    <value>उसी नाम की फ़ाइल पहले से वहाँ है</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
+    <value>{0} {1} → {2} (अभी वहाँ जो है वह रीसायकल बिन में जाता है)</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
+    <value>{0} {1} → {2} (अभी वहाँ जो है वह स्थायी रूप से हटा दिया जाता है: {3})</value>
+  </data>
+  <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
+    <value>नई वाली से बदली गई</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceThe" xml:space="preserve">
+    <value>फ़ाइल '{0}' को फ़ोल्डर '{1}' से नहीं बदला जा सकता। "दोनों रखें" या कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceThe2" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' को फ़ाइल '{1}' से नहीं बदला जा सकता। "दोनों रखें" या कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Error_CanTReplaceBecause" xml:space="preserve">
+    <value>'{0}' को बदला नहीं जा सकता क्योंकि '{1}' उसके अंदर है। कोई दूसरा गंतव्य चुनें।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTItMay" xml:space="preserve">
+    <value>'{1}' पर कार्रवाई ({0}) नहीं हो सकी। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो। ({2})</value>
+  </data>
+  <data name="Transfer_Error_AutomationPortalIsnT" xml:space="preserve">
+    <value>Automation Portal को वहाँ '{1}' पर यह कार्रवाई ({0}) करने की अनुमति नहीं है।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTReplaceIt" xml:space="preserve">
+    <value>'{0}' को बदला नहीं जा सका। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो।</value>
+  </data>
+  <data name="Transfer_Error_AlreadyExists" xml:space="preserve">
+    <value>'{0}' पहले से मौजूद है।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTMoveThe" xml:space="preserve">
+    <value>'{0}' को ले जाया नहीं जा सका: कॉपी मूल से मेल नहीं खाई। मूल फ़ाइल जहाँ थी वहीं छोड़ दी गई।</value>
+  </data>
+  <data name="Transfer_Message_CopiedToButThe" xml:space="preserve">
+    <value>'{0}' को '{1}' में कॉपी किया गया, लेकिन मूल को '{2}' से हटाया नहीं जा सका ({3})।</value>
+  </data>
+  <data name="Transfer_Error_CouldnTMoveThe2" xml:space="preserve">
+    <value>फ़ोल्डर '{0}' को ले जाया नहीं जा सका: उसकी {2} फ़ाइलों में से {1} पूरी तरह कॉपी नहीं हुईं। मूल फ़ोल्डर जहाँ था वहीं छोड़ दिया गया।</value>
+  </data>
+  <data name="Transfer_Message_MovedToButSome" xml:space="preserve">
+    <value>'{0}' को '{1}' में ले जाया गया, लेकिन कुछ फ़ाइलें '{2}' में ही रह गईं (वे ले जाने के दौरान जोड़ी या बदली गई थीं)।</value>
+  </data>
+  <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
+    <value>'{0}' को '{1}' में ले जाया गया, लेकिन कुछ फ़ाइलें '{2}' में ही रह गईं ({3})।</value>
+  </data>
+  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
+    <value>नई वाली से बदली गई; {0}</value>
+  </data>
+  <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
+    <value>'{1}' में लिंक किया हुआ फ़ोल्डर {0} छोड़ दिया गया। यह किसी दूसरी जगह का जंक्शन या लिंक है, इसलिए उसकी सामग्री कॉपी नहीं की गई।</value>
+  </data>
+  <data name="Transfer_Message_SkippedLinkedFoldersIn" xml:space="preserve">
+    <value>'{1}' में {0} लिंक किए हुए फ़ोल्डर छोड़ दिए गए: {2}{3}। ये दूसरी जगहों के जंक्शन या लिंक हैं, इसलिए इनकी सामग्री कॉपी नहीं की गई।</value>
+  </data>
+  <data name="ZipTools_Error_CouldnTAddTo" xml:space="preserve">
+    <value>'{0}' को ज़िप में जोड़ा नहीं जा सका। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो।</value>
+  </data>
+  <data name="ZipTools_Error_Has1N0Items" xml:space="preserve">
+    <value>'{0}' में {1:N0} आइटम हैं, जो Automation Portal के एक बार में खोलने की सीमा ({2:N0}) से ज़्यादा हैं, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="ZipTools_Error_ContainsAFileName" xml:space="preserve">
+    <value>'{0}' में कोलन (:) वाला फ़ाइल नाम है, जिसे Windows इस्तेमाल नहीं कर सकता, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="ZipTools_Error_ContainsFilesThatTry" xml:space="preserve">
+    <value>'{0}' में ऐसी फ़ाइलें हैं जो गंतव्य फ़ोल्डर से बाहर निकलने की कोशिश करती हैं, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="ZipTools_Error_IsnTAValid" xml:space="preserve">
+    <value>'{0}' मान्य ज़िप फ़ाइल नहीं है, या ख़राब है।</value>
+  </data>
+  <data name="ZipTools_Error_WouldUnpackToMore" xml:space="preserve">
+    <value>'{0}' खुलकर {1:0.#} GB से ज़्यादा हो जाती, इसलिए उसे खोला नहीं गया।</value>
+  </data>
+  <data name="CompressMediaAction_Title" xml:space="preserve">
+    <value>मीडिया कंप्रेस करें</value>
+  </data>
+  <data name="CompressMediaAction_Summary" xml:space="preserve">
+    <value>{images} को छोटा करें</value>
+  </data>
+  <data name="CompressMediaAction_Description" xml:space="preserve">
+    <value>आपकी चुनी हुई गुणवत्ता के साथ तस्वीरों (JPEG और PNG) की छोटी कॉपियाँ सहेजता है, और चौड़ाई सीमित कर सकता है। हर कॉपी का नाम photo (compressed).jpg जैसा होता है और वह मूल के बगल में, या आपके चुने फ़ोल्डर में सहेजी जाती है। मूल फ़ाइलें कभी नहीं बदलतीं या बदली जातीं। यह चरण पहले और बाद का आकार बताता है।</value>
+  </data>
+  <data name="CompressMediaAction_OutputName" xml:space="preserve">
+    <value>कंप्रेस की गई तस्वीरें</value>
+  </data>
+  <data name="CompressMediaAction_Param_quality_Label" xml:space="preserve">
+    <value>गुणवत्ता</value>
+  </data>
+  <data name="CompressMediaAction_Param_quality_Hint" xml:space="preserve">
+    <value>कम गुणवत्ता से फ़ाइलें छोटी होती हैं पर ब्योरा घटता है। यह JPEG तस्वीरों के लिए है; PNG तस्वीरें हमेशा हू-ब-हू रहती हैं, इसलिए वे ज़्यादातर तभी छोटी होती हैं जब आप चौड़ाई सीमित करें।</value>
+  </data>
+  <data name="CompressMediaAction_Param_maxWidth_Label" xml:space="preserve">
+    <value>अधिकतम चौड़ाई</value>
+  </data>
+  <data name="CompressMediaAction_Param_maxWidth_Hint" xml:space="preserve">
+    <value>तस्वीर का आकार रखने के लिए खाली छोड़ें। इससे कम चौड़ी तस्वीरें बड़ी नहीं की जातीं।</value>
+  </data>
+  <data name="CompressMediaAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>काम करने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="CompressMediaAction_Error_CouldnTFindThe" xml:space="preserve">
+    <value>तस्वीर '{0}' नहीं मिली।</value>
+  </data>
+  <data name="ImageParams_Param_images_Label" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="ImageParams_Param_quality_Label" xml:space="preserve">
+    <value>JPEG गुणवत्ता</value>
+  </data>
+  <data name="ImageParams_Param_quality_Hint" xml:space="preserve">
+    <value>ज़्यादा गुणवत्ता में ब्योरा ज़्यादा रहता है पर फ़ाइलें बड़ी होती हैं। सिर्फ़ JPEG तस्वीरों के लिए।</value>
+  </data>
+  <data name="ImageParams_Param_suffix_Label" xml:space="preserve">
+    <value>फ़ाइल के नाम में जोड़ें</value>
+  </data>
+  <data name="ImageParams_Param_suffix_Hint" xml:space="preserve">
+    <value>हर नई फ़ाइल के नाम में जुड़ता है, जैसे photo-resized.jpg। मूल फ़ाइल कभी नहीं बदलती।</value>
+  </data>
+  <data name="ResizeImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरों का आकार बदलें</value>
+  </data>
+  <data name="ResizeImagesAction_Summary" xml:space="preserve">
+    <value>{images} का आकार बदलें: {by} {width}{height}{longest}{percent}</value>
+  </data>
+  <data name="ResizeImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को बड़ा या छोटा करता है और उनका अनुपात बनाए रखता है। डिफ़ॉल्ट रूप से नई कॉपियाँ मूल के बगल में सहेजी जाती हैं; मूल फ़ाइलें कभी नहीं बदलतीं।</value>
+  </data>
+  <data name="ResizeImagesAction_OutputName" xml:space="preserve">
+    <value>आकार बदली गई तस्वीरें</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Label" xml:space="preserve">
+    <value>आकार बदलें</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_width" xml:space="preserve">
+    <value>चौड़ाई:</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_height" xml:space="preserve">
+    <value>ऊँचाई:</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_longest" xml:space="preserve">
+    <value>सबसे लंबा किनारा:</value>
+  </data>
+  <data name="ResizeImagesAction_Param_by_Choice_percent" xml:space="preserve">
+    <value>आकार (%):</value>
+  </data>
+  <data name="ResizeImagesAction_Param_width_Label" xml:space="preserve">
+    <value>चौड़ाई</value>
+  </data>
+  <data name="ResizeImagesAction_Param_height_Label" xml:space="preserve">
+    <value>ऊँचाई</value>
+  </data>
+  <data name="ResizeImagesAction_Param_longest_Label" xml:space="preserve">
+    <value>सबसे लंबा किनारा</value>
+  </data>
+  <data name="ResizeImagesAction_Param_percent_Label" xml:space="preserve">
+    <value>प्रतिशत</value>
+  </data>
+  <data name="ResizeImagesAction_Param_neverEnlarge_Label" xml:space="preserve">
+    <value>तस्वीरों को कभी बड़ा न करें</value>
+  </data>
+  <data name="ConvertImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें बदलें</value>
+  </data>
+  <data name="ConvertImagesAction_Summary" xml:space="preserve">
+    <value>{images} को {format} में बदलें</value>
+  </data>
+  <data name="ConvertImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को दूसरे फ़ाइल प्रकार में सहेजता है: JPEG, PNG, BMP, GIF या TIFF। JPEG, BMP और GIF के लिए पारदर्शी हिस्से सफ़ेद हो जाते हैं।</value>
+  </data>
+  <data name="ConvertImagesAction_OutputName" xml:space="preserve">
+    <value>बदली गई तस्वीरें</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Label" xml:space="preserve">
+    <value>इसमें बदलें</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_png" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_bmp" xml:space="preserve">
+    <value>BMP</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_gif" xml:space="preserve">
+    <value>GIF</value>
+  </data>
+  <data name="ConvertImagesAction_Param_format_Choice_tiff" xml:space="preserve">
+    <value>TIFF</value>
+  </data>
+  <data name="CropImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें क्रॉप करें</value>
+  </data>
+  <data name="CropImagesAction_Summary" xml:space="preserve">
+    <value>{images} को {shape} में क्रॉप करें</value>
+  </data>
+  <data name="CropImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को वर्ग (1:1), वाइडस्क्रीन (16:9) या 4:3 जैसे आकार में, या किसी सटीक क्षेत्र में काट देता है। सबसे बड़ा संभव हिस्सा रखा जाता है।</value>
+  </data>
+  <data name="CropImagesAction_OutputName" xml:space="preserve">
+    <value>क्रॉप की गई तस्वीरें</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Label" xml:space="preserve">
+    <value>आकार</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_11" xml:space="preserve">
+    <value>वर्ग (1:1)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_169" xml:space="preserve">
+    <value>वाइडस्क्रीन (16:9)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_916" xml:space="preserve">
+    <value>लंबी फ़ोन स्क्रीन (9:16)</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_34" xml:space="preserve">
+    <value>लंबा 3:4</value>
+  </data>
+  <data name="CropImagesAction_Param_shape_Choice_box" xml:space="preserve">
+    <value>एक सटीक क्षेत्र</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Label" xml:space="preserve">
+    <value>इस जगह का हिस्सा रखें</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_center" xml:space="preserve">
+    <value>बीच का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_top" xml:space="preserve">
+    <value>ऊपर का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottom" xml:space="preserve">
+    <value>नीचे का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_left" xml:space="preserve">
+    <value>बाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_right" xml:space="preserve">
+    <value>दाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_topLeft" xml:space="preserve">
+    <value>ऊपर बाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_topRight" xml:space="preserve">
+    <value>ऊपर दाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottomLeft" xml:space="preserve">
+    <value>नीचे बाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_anchor_Choice_bottomRight" xml:space="preserve">
+    <value>नीचे दाएँ का हिस्सा</value>
+  </data>
+  <data name="CropImagesAction_Param_x_Label" xml:space="preserve">
+    <value>बायाँ</value>
+  </data>
+  <data name="CropImagesAction_Param_y_Label" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="CropImagesAction_Param_width_Label" xml:space="preserve">
+    <value>चौड़ाई</value>
+  </data>
+  <data name="CropImagesAction_Param_height_Label" xml:space="preserve">
+    <value>ऊँचाई</value>
+  </data>
+  <data name="RotateImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें घुमाएँ / पलटें</value>
+  </data>
+  <data name="RotateImagesAction_Summary" xml:space="preserve">
+    <value>{action} {images}</value>
+  </data>
+  <data name="RotateImagesAction_Description" xml:space="preserve">
+    <value>तस्वीरों को घुमाता है या शीशे की तरह पलटता है। कैमरे का अपना रोटेशन नोट माना जाता है, इसलिए फ़ोटो हमेशा सही दिशा में शुरू होती हैं।</value>
+  </data>
+  <data name="RotateImagesAction_OutputName" xml:space="preserve">
+    <value>घुमाई गई तस्वीरें</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Label" xml:space="preserve">
+    <value>कार्रवाई</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_right" xml:space="preserve">
+    <value>दाएँ घुमाएँ</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_left" xml:space="preserve">
+    <value>बाएँ घुमाएँ</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_180" xml:space="preserve">
+    <value>180° घुमाएँ</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_flipH" xml:space="preserve">
+    <value>बाएँ से दाएँ पलटें</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_flipV" xml:space="preserve">
+    <value>ऊपर से नीचे पलटें</value>
+  </data>
+  <data name="RotateImagesAction_Param_action_Choice_upright" xml:space="preserve">
+    <value>कैमरे की जानकारी से सीधा करें</value>
+  </data>
+  <data name="CombineImagesAction_Title" xml:space="preserve">
+    <value>तस्वीरें जोड़ें</value>
+  </data>
+  <data name="CombineImagesAction_Summary" xml:space="preserve">
+    <value>{images} को जोड़ें {layout}</value>
+  </data>
+  <data name="CombineImagesAction_Description" xml:space="preserve">
+    <value>कई तस्वीरों को एक में जोड़ता है: अगल-बगल, ऊपर-नीचे, या ग्रिड में।</value>
+  </data>
+  <data name="CombineImagesAction_OutputName" xml:space="preserve">
+    <value>जोड़ी गई तस्वीर</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Label" xml:space="preserve">
+    <value>लेआउट</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_horizontal" xml:space="preserve">
+    <value>अगल-बगल</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_vertical" xml:space="preserve">
+    <value>ऊपर-नीचे</value>
+  </data>
+  <data name="CombineImagesAction_Param_layout_Choice_grid" xml:space="preserve">
+    <value>ग्रिड में</value>
+  </data>
+  <data name="CombineImagesAction_Param_columns_Label" xml:space="preserve">
+    <value>हर पंक्ति में तस्वीरें</value>
+  </data>
+  <data name="CombineImagesAction_Param_spacing_Label" xml:space="preserve">
+    <value>बीच की जगह</value>
+  </data>
+  <data name="CombineImagesAction_Param_background_Label" xml:space="preserve">
+    <value>पृष्ठभूमि का रंग</value>
+  </data>
+  <data name="CombineImagesAction_Param_matchSize_Label" xml:space="preserve">
+    <value>सबको एक जैसे आकार का बनाएँ</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Label" xml:space="preserve">
+    <value>इस रूप में सहेजें</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Choice_png" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="CombineImagesAction_Param_format_Choice_jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="CombineImagesAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="CombineImagesAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>जोड़ने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="GetImageDetailsAction_Title" xml:space="preserve">
+    <value>तस्वीरों का ब्योरा पाएँ</value>
+  </data>
+  <data name="GetImageDetailsAction_Summary" xml:space="preserve">
+    <value>{images} का {detail} पाएँ</value>
+  </data>
+  <data name="GetImageDetailsAction_Description" xml:space="preserve">
+    <value>तस्वीर के बारे में तथ्य पढ़ता है: उसका आकार, फ़ोटो कब खींची गई, कैमरा, और कहाँ खींची गई (अगर फ़ोटो में जगह दर्ज है)।</value>
+  </data>
+  <data name="GetImageDetailsAction_OutputName" xml:space="preserve">
+    <value>तस्वीर का ब्योरा</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>ब्योरा</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_dimensions" xml:space="preserve">
+    <value>आकार (चौड़ाई × ऊँचाई)</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_width" xml:space="preserve">
+    <value>चौड़ाई</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_height" xml:space="preserve">
+    <value>ऊँचाई</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_dateTaken" xml:space="preserve">
+    <value>फ़ोटो खींचने की तारीख़</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_camera" xml:space="preserve">
+    <value>कैमरा</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_location" xml:space="preserve">
+    <value>जगह</value>
+  </data>
+  <data name="GetImageDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>सब कुछ</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_ThereAreNoPictures" xml:space="preserve">
+    <value>देखने के लिए कोई तस्वीर नहीं है। पहले कुछ तस्वीरें चुनें।</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_CouldnTFindThe" xml:space="preserve">
+    <value>तस्वीर '{0}' नहीं मिली। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="GetImageDetailsAction_Error_CouldnTReadAs" xml:space="preserve">
+    <value>'{0}' को तस्वीर के रूप में पढ़ा नहीं जा सका।</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Title" xml:space="preserve">
+    <value>फ़ोटो की जानकारी हटाएँ</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Summary" xml:space="preserve">
+    <value>{images} से जगह और कैमरे की जानकारी हटाएँ</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Description" xml:space="preserve">
+    <value>हर तस्वीर की उसकी छिपी फ़ोटो जानकारी, यानी कहाँ खींची गई, कैमरा और तारीख़, के बिना एक कॉपी सहेजता है, ताकि उसे साझा करना ज़्यादा सुरक्षित हो। तस्वीर ख़ुद वैसी ही दिखती है।</value>
+  </data>
+  <data name="RemovePhotoInfoAction_OutputName" xml:space="preserve">
+    <value>साफ़ की गई तस्वीरें</value>
+  </data>
+  <data name="RemovePhotoInfoAction_Param_quality_Label" xml:space="preserve">
+    <value>JPEG गुणवत्ता</value>
+  </data>
+  <data name="AddTextToImageAction_Title" xml:space="preserve">
+    <value>तस्वीर में टेक्स्ट जोड़ें</value>
+  </data>
+  <data name="AddTextToImageAction_Summary" xml:space="preserve">
+    <value>{images} में {text} जोड़ें, स्थान: {position}</value>
+  </data>
+  <data name="AddTextToImageAction_Description" xml:space="preserve">
+    <value>तस्वीरों के ऊपर कैप्शन या वॉटरमार्क लिखता है। लंबा टेक्स्ट फ़िट होने के लिए अगली पंक्ति में चला जाता है।</value>
+  </data>
+  <data name="AddTextToImageAction_OutputName" xml:space="preserve">
+    <value>कैप्शन वाली तस्वीरें</value>
+  </data>
+  <data name="AddTextToImageAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="AddTextToImageAction_Param_text_Placeholder" xml:space="preserve">
+    <value>जैसे: गर्मी 2026</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Label" xml:space="preserve">
+    <value>स्थान</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_topLeft" xml:space="preserve">
+    <value>ऊपर बाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_top" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_topRight" xml:space="preserve">
+    <value>ऊपर दाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_left" xml:space="preserve">
+    <value>बाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_center" xml:space="preserve">
+    <value>बीच में</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_right" xml:space="preserve">
+    <value>दाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottomLeft" xml:space="preserve">
+    <value>नीचे बाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottom" xml:space="preserve">
+    <value>नीचे</value>
+  </data>
+  <data name="AddTextToImageAction_Param_position_Choice_bottomRight" xml:space="preserve">
+    <value>नीचे दाएँ</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Label" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Unit" xml:space="preserve">
+    <value>तस्वीर का %</value>
+  </data>
+  <data name="AddTextToImageAction_Param_size_Hint" xml:space="preserve">
+    <value>तस्वीर की छोटी भुजा के सापेक्ष, ताकि वह बड़ी और छोटी फ़ोटो में एक जैसा दिखे।</value>
+  </data>
+  <data name="AddTextToImageAction_Param_color_Label" xml:space="preserve">
+    <value>टेक्स्ट का रंग</value>
+  </data>
+  <data name="AddTextToImageAction_Param_shadow_Label" xml:space="preserve">
+    <value>छाया जोड़ें ताकि पढ़ना आसान हो</value>
+  </data>
+  <data name="AddTextToImageAction_Param_bold_Label" xml:space="preserve">
+    <value>बोल्ड</value>
+  </data>
+  <data name="AddTextToImageAction_Param_font_Label" xml:space="preserve">
+    <value>फ़ॉन्ट</value>
+  </data>
+  <data name="AddTextToImageAction_Error_TypeTheTextTo" xml:space="preserve">
+    <value>तस्वीरों पर डालने के लिए टेक्स्ट लिखें।</value>
+  </data>
+  <data name="ImageEngine_Noun_EditPictures" xml:space="preserve">
+    <value>तस्वीरें संपादित करें</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAWidthBigger" xml:space="preserve">
+    <value>0 से बड़ी चौड़ाई दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAHeightBigger" xml:space="preserve">
+    <value>0 से बड़ी ऊँचाई दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_EnterASizeBigger" xml:space="preserve">
+    <value>0 से बड़ा आकार दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_EnterAPercentageBigger" xml:space="preserve">
+    <value>0 से बड़ा प्रतिशत दर्ज करें।</value>
+  </data>
+  <data name="ImageEngine_Error_ChooseHowToResize" xml:space="preserve">
+    <value>चुनें कि तस्वीरों का आकार कैसे बदलना है।</value>
+  </data>
+  <data name="ImageEngine_Error_ThatWouldMakeThe" xml:space="preserve">
+    <value>इससे तस्वीर बहुत बड़ी हो जाएगी। कोई छोटा आकार चुनें।</value>
+  </data>
+  <data name="ImageEngine_Error_TheCropAreaStarts" xml:space="preserve">
+    <value>क्रॉप का क्षेत्र तस्वीर के बाहर से शुरू होता है ({0} × {1} पिक्सेल)। बायाँ/ऊपर की स्थिति कम करें।</value>
+  </data>
+  <data name="ImageEngine_Error_DonTKnowThe" xml:space="preserve">
+    <value>आकार '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTOpenAs" xml:space="preserve">
+    <value>'{0}' को तस्वीर के रूप में खोला नहीं जा सका। हो सकता है वह ख़राब हो या ऐसे फ़ॉर्मैट में हो जिसे Windows नहीं पढ़ सकता।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTSaveThe" xml:space="preserve">
+    <value>तस्वीर '{0}' को {1} के रूप में सहेजा नहीं जा सका। कोई दूसरा तस्वीर प्रकार चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_CouldnTSaveThe2" xml:space="preserve">
+    <value>तस्वीर '{0}' सहेजी नहीं जा सकी। जाँचें कि फ़ोल्डर मौजूद है और आप वहाँ सहेज सकते हैं।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_DonTKnowThe" xml:space="preserve">
+    <value>रोटेशन '{0}' अज्ञात है। सूची में से कोई चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_DonTKnowThe2" xml:space="preserve">
+    <value>रंग '{0}' अज्ञात है। red जैसा कोई नाम, या #FF8800 जैसा कोड इस्तेमाल करें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_TypeTheTextTo" xml:space="preserve">
+    <value>तस्वीर पर डालने के लिए टेक्स्ट लिखें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_ChooseAtLeastOne" xml:space="preserve">
+    <value>जोड़ने के लिए कम से कम एक तस्वीर चुनें।</value>
+  </data>
+  <data name="WinRtImageBackend_Error_TheCombinedPictureWould" xml:space="preserve">
+    <value>जोड़ी गई तस्वीर बहुत बड़ी हो जाएगी। कम या छोटी तस्वीरें इस्तेमाल करें, या "सबको एक जैसे आकार का बनाएँ" बंद करें।</value>
+  </data>
+  <data name="AddCalendarEventAction_Title" xml:space="preserve">
+    <value>कैलेंडर इवेंट जोड़ें</value>
+  </data>
+  <data name="AddCalendarEventAction_Summary" xml:space="preserve">
+    <value>{start} को इवेंट {title} जोड़ें</value>
+  </data>
+  <data name="AddCalendarEventAction_Description" xml:space="preserve">
+    <value>आपके कैलेंडर में इवेंट जोड़ता है। क्लासिक Outlook इंस्टॉल होने पर वह सीधे आपके Outlook कैलेंडर में चला जाता है; नहीं तो Automation Portal आपके डिफ़ॉल्ट कैलेंडर ऐप में एक .ics फ़ाइल खोलता है ताकि आप पुष्टि कर सकें।</value>
+  </data>
+  <data name="AddCalendarEventAction_OutputName" xml:space="preserve">
+    <value>कैलेंडर इवेंट</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_title_Label" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_title_Placeholder" xml:space="preserve">
+    <value>जैसे: टीम लंच</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_start_Label" xml:space="preserve">
+    <value>शुरू होता है</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_length_Label" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_allDay_Label" xml:space="preserve">
+    <value>पूरे दिन</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_location_Label" xml:space="preserve">
+    <value>जगह</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_notes_Label" xml:space="preserve">
+    <value>नोट्स</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_alert_Label" xml:space="preserve">
+    <value>इतने पहले याद दिलाएँ</value>
+  </data>
+  <data name="AddCalendarEventAction_Param_alert_Hint" xml:space="preserve">
+    <value>0 का मतलब कोई रिमाइंडर नहीं।</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_TypeATitleFor" xml:space="preserve">
+    <value>इवेंट के लिए शीर्षक लिखें।</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_ChooseWhenTheEvent" xml:space="preserve">
+    <value>चुनें कि इवेंट कब शुरू होता है।</value>
+  </data>
+  <data name="AddCalendarEventAction_Progress_AddedToYourOutlook" xml:space="preserve">
+    <value>आपके Outlook कैलेंडर में जोड़ दिया गया</value>
+  </data>
+  <data name="AddCalendarEventAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>कैलेंडर इवेंट खोला नहीं जा सका। Windows सेटिंग्स › डिफ़ॉल्ट ऐप्स में .ics फ़ाइलों के लिए कोई कैलेंडर ऐप चुनें।</value>
+  </data>
+  <data name="AddCalendarEventAction_Progress_OpenedTheEventIn" xml:space="preserve">
+    <value>इवेंट आपके कैलेंडर ऐप में खोला गया</value>
+  </data>
+  <data name="GetCalendarEventsAction_Title" xml:space="preserve">
+    <value>कैलेंडर इवेंट पाएँ</value>
+  </data>
+  <data name="GetCalendarEventsAction_Summary" xml:space="preserve">
+    <value>अगले {days} दिनों के इवेंट पाएँ</value>
+  </data>
+  <data name="GetCalendarEventsAction_Description" xml:space="preserve">
+    <value>आपके कैलेंडर से आने वाले इवेंट पढ़ता है। यह सिर्फ़ क्लासिक Outlook इंस्टॉल होने पर काम करता है — Windows के नए Outlook को पढ़ा नहीं जा सकता।</value>
+  </data>
+  <data name="GetCalendarEventsAction_OutputName" xml:space="preserve">
+    <value>कैलेंडर इवेंट</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_days_Label" xml:space="preserve">
+    <value>दिन</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_from_Label" xml:space="preserve">
+    <value>शुरुआत</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_from_Hint" xml:space="preserve">
+    <value>आज से शुरू करने के लिए खाली छोड़ें।</value>
+  </data>
+  <data name="GetCalendarEventsAction_Param_max_Label" xml:space="preserve">
+    <value>अधिकतम</value>
+  </data>
+  <data name="GetCalendarEventsAction_Error_ReadingCalendarEventsNeeds" xml:space="preserve">
+    <value>कैलेंडर इवेंट पढ़ने के लिए क्लासिक Outlook चाहिए, जो इस PC पर इंस्टॉल नहीं है। (Windows के नए Outlook को दूसरे ऐप नहीं पढ़ सकते।)</value>
+  </data>
+  <data name="MailTo_Error_DoesnTLookLike" xml:space="preserve">
+    <value>'{0}' ईमेल पते जैसा नहीं दिखता। {1} जाँचें।</value>
+  </data>
+  <data name="MailParams_Param_to_Label" xml:space="preserve">
+    <value>प्रति</value>
+  </data>
+  <data name="MailParams_Param_to_Placeholder" xml:space="preserve">
+    <value>name@example.com; another@example.com</value>
+  </data>
+  <data name="MailParams_Param_subject_Label" xml:space="preserve">
+    <value>विषय</value>
+  </data>
+  <data name="MailParams_Param_body_Label" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="MailParams_Param_attachments_Label" xml:space="preserve">
+    <value>अटैचमेंट</value>
+  </data>
+  <data name="MailParams_Param_attachments_Hint" xml:space="preserve">
+    <value>अटैचमेंट के लिए क्लासिक Outlook चाहिए। उसके बिना सिर्फ़ सादा संदेश खुलता है।</value>
+  </data>
+  <data name="MailParams_Param_cc_Label" xml:space="preserve">
+    <value>कॉपी प्रति (Cc)</value>
+  </data>
+  <data name="MailParams_Noun_ToAddress" xml:space="preserve">
+    <value>प्रति का पता</value>
+  </data>
+  <data name="MailParams_Error_TypeWhoTheEmail" xml:space="preserve">
+    <value>"प्रति" बॉक्स में लिखें कि ईमेल किसके लिए है।</value>
+  </data>
+  <data name="MailParams_Noun_CcAddress" xml:space="preserve">
+    <value>Cc का पता</value>
+  </data>
+  <data name="MailParams_Error_CouldnTFindThe" xml:space="preserve">
+    <value>अटैचमेंट '{0}' नहीं मिला। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="ComposeEmailAction_Title" xml:space="preserve">
+    <value>ईमेल लिखें</value>
+  </data>
+  <data name="ComposeEmailAction_Summary" xml:space="preserve">
+    <value>{subject} के बारे में {to} को ईमेल लिखें</value>
+  </data>
+  <data name="ComposeEmailAction_Description" xml:space="preserve">
+    <value>एक नया ईमेल खोलता है, जो आपके जाँचने और भेजने के लिए तैयार होता है। क्लासिक Outlook के साथ उसमें अटैचमेंट शामिल हो सकते हैं; नहीं तो आपका डिफ़ॉल्ट ईमेल ऐप संदेश के साथ खुलता है (उस तरह अटैचमेंट नहीं जोड़े जा सकते)।</value>
+  </data>
+  <data name="ComposeEmailAction_OutputName" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="ComposeEmailAction_Progress_AttachmentsWereLeftOut" xml:space="preserve">
+    <value>अटैचमेंट छोड़ दिए गए: उन्हें जोड़ने के लिए क्लासिक Outlook चाहिए।</value>
+  </data>
+  <data name="ComposeEmailAction_Error_CouldnTOpenAn" xml:space="preserve">
+    <value>ईमेल ऐप खोला नहीं जा सका। Windows सेटिंग्स › डिफ़ॉल्ट ऐप्स में कोई डिफ़ॉल्ट ईमेल ऐप चुनें।</value>
+  </data>
+  <data name="SendEmailAction_Title" xml:space="preserve">
+    <value>Outlook से ईमेल भेजें</value>
+  </data>
+  <data name="SendEmailAction_Summary" xml:space="preserve">
+    <value>{subject} के बारे में {to} को ईमेल भेजें</value>
+  </data>
+  <data name="SendEmailAction_Description" xml:space="preserve">
+    <value>क्लासिक Outlook के ज़रिए ईमेल भेजता है। डिफ़ॉल्ट रूप से संदेश पहले आपको दिखाया जाता है ताकि भेजने से पहले आप उसे जाँच सकें। क्लासिक Outlook ज़रूरी है।</value>
+  </data>
+  <data name="SendEmailAction_OutputName" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="SendEmailAction_Param_showFirst_Label" xml:space="preserve">
+    <value>भेजने से पहले ईमेल दिखाएँ</value>
+  </data>
+  <data name="SendEmailAction_Param_showFirst_Hint" xml:space="preserve">
+    <value>इसे सिर्फ़ तभी बंद करें जब आप पक्के हों — ईमेल तुरंत भेज दिया जाता है और वापस नहीं लिया जा सकता।</value>
+  </data>
+  <data name="SendEmailAction_Error_SendingNeedsClassicOutlook" xml:space="preserve">
+    <value>भेजने के लिए क्लासिक Outlook चाहिए, जो इस PC पर इंस्टॉल नहीं है। संदेश को अपने ईमेल ऐप में खोलने के लिए इसके बजाय "ईमेल लिखें" इस्तेमाल करें।</value>
+  </data>
+  <data name="SendEmailAction_Progress_OpenedTheEmailIn" xml:space="preserve">
+    <value>ईमेल Outlook में खोला गया</value>
+  </data>
+  <data name="SendEmailAction_Progress_EmailSent" xml:space="preserve">
+    <value>ईमेल भेज दिया गया</value>
+  </data>
+  <data name="OutlookBridge_Message_ClassicOutlookIsnT" xml:space="preserve">
+    <value>क्लासिक Outlook इस PC पर इंस्टॉल नहीं है।</value>
+  </data>
+  <data name="OutlookBridge_Message_OutlookDidnTRespond" xml:space="preserve">
+    <value>Outlook ने जवाब नहीं दिया। क्लासिक Outlook को एक बार खोलें, पक्का करें कि कोई खाता सेट है, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="NtfyRequest_Label_Normal" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="NtfyRequest_Label_LowestSilent" xml:space="preserve">
+    <value>सबसे कम (बिना आवाज़)</value>
+  </data>
+  <data name="NtfyRequest_Label_Low" xml:space="preserve">
+    <value>कम</value>
+  </data>
+  <data name="NtfyRequest_Label_High" xml:space="preserve">
+    <value>ज़्यादा</value>
+  </data>
+  <data name="NtfyRequest_Label_Urgent" xml:space="preserve">
+    <value>अत्यावश्यक</value>
+  </data>
+  <data name="NtfyRequest_Error_ChooseATopicName" xml:space="preserve">
+    <value>"मेरे फ़ोन पर भेजें" के लिए एक टॉपिक नाम चुनें: क्रिया में कोई नाम लिखें (लंबा और अंदाज़ा लगाने में मुश्किल नाम सबसे अच्छा रहता है), फिर अपने फ़ोन के मुफ़्त ntfy ऐप में उसी टॉपिक को सब्सक्राइब करें।</value>
+  </data>
+  <data name="NtfyRequest_Error_ATopicNameCan" xml:space="preserve">
+    <value>टॉपिक नाम में सिर्फ़ अक्षर, अंक, डैश और अंडरस्कोर हो सकते हैं (अधिकतम 64 वर्ण)।</value>
+  </data>
+  <data name="NtfyRequest_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>भेजने के लिए कुछ नहीं है। पहले कोई संदेश लिखें।</value>
+  </data>
+  <data name="NtfyRequest_Error_IsnTAWeb" xml:space="preserve">
+    <value>'{0}' वेब लिंक नहीं है। https:// से शुरू होने वाला लिंक इस्तेमाल करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Title" xml:space="preserve">
+    <value>मेरे फ़ोन पर भेजें</value>
+  </data>
+  <data name="SendToPhoneAction_Summary" xml:space="preserve">
+    <value>{message} मेरे फ़ोन पर भेजें</value>
+  </data>
+  <data name="SendToPhoneAction_Description" xml:space="preserve">
+    <value>मुफ़्त ntfy सेवा से आपके फ़ोन पर नोटिफ़िकेशन भेजता है। अपने फ़ोन (Android या iPhone) में मुफ़्त ntfy ऐप इंस्टॉल करें, वही टॉपिक नाम सब्सक्राइब करें, और संदेश तुरंत दिखने लगते हैं। जो भी आपका टॉपिक नाम जानता है, वह आपका भेजा संदेश पढ़ सकता है, इसलिए लंबा और अंदाज़ा लगाने में मुश्किल नाम चुनें।</value>
+  </data>
+  <data name="SendToPhoneAction_OutputName" xml:space="preserve">
+    <value>भेजा गया संदेश</value>
+  </data>
+  <data name="SendToPhoneAction_Param_message_Label" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="SendToPhoneAction_Param_title_Label" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Label" xml:space="preserve">
+    <value>टॉपिक का नाम</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Placeholder" xml:space="preserve">
+    <value>सेटिंग्स वाला नाम इस्तेमाल करने के लिए खाली छोड़ें</value>
+  </data>
+  <data name="SendToPhoneAction_Param_topic_Hint" xml:space="preserve">
+    <value>यह उस टॉपिक से मेल खाना चाहिए जिसे आपने ntfy ऐप में सब्सक्राइब किया है।</value>
+  </data>
+  <data name="SendToPhoneAction_Param_priority_Label" xml:space="preserve">
+    <value>महत्त्व</value>
+  </data>
+  <data name="SendToPhoneAction_Param_click_Label" xml:space="preserve">
+    <value>टैप करने पर यह लिंक खोलें</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Label" xml:space="preserve">
+    <value>टैग</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Placeholder" xml:space="preserve">
+    <value>जैसे: warning, tada</value>
+  </data>
+  <data name="SendToPhoneAction_Param_tags_Hint" xml:space="preserve">
+    <value>कॉमा से अलग किए हुए। इमोजी के नाम (जैसे tada) इमोजी के रूप में दिखते हैं।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfySaysYouRe" xml:space="preserve">
+    <value>ntfy कहता है कि आप बहुत तेज़ी से भेज रहे हैं। एक मिनट रुककर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfyCouldnTDeliver" xml:space="preserve">
+    <value>ntfy संदेश पहुँचा नहीं सका ({0} {1})। टॉपिक नाम जाँचें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_CouldnTReachNtfy" xml:space="preserve">
+    <value>ntfy तक नहीं पहुँच सके। अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="SendToPhoneAction_Error_NtfyTookTooLong" xml:space="preserve">
+    <value>ntfy को उत्तर देने में बहुत समय लगा। अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="ShareAction_Title" xml:space="preserve">
+    <value>साझा करें…</value>
+  </data>
+  <data name="ShareAction_Summary" xml:space="preserve">
+    <value>{items} साझा करें</value>
+  </data>
+  <data name="ShareAction_Description" xml:space="preserve">
+    <value>Windows का शेयर विंडो खोलता है ताकि आप टेक्स्ट, लिंक या फ़ाइलें किसी ऐप, किसी संपर्क या पास के डिवाइस को भेज सकें। यह एक बेस्ट-एफ़र्ट सुविधा है और हर सेटअप में काम नहीं कर सकती।</value>
+  </data>
+  <data name="ShareAction_OutputName" xml:space="preserve">
+    <value>साझा की गई चीज़ें</value>
+  </data>
+  <data name="ShareAction_Param_items_Label" xml:space="preserve">
+    <value>क्या साझा करना है</value>
+  </data>
+  <data name="ShareAction_Param_title_Label" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="ShareAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>साझा करने के लिए कुछ नहीं है। पहले कुछ टेक्स्ट, लिंक या फ़ाइलें जोड़ें।</value>
+  </data>
+  <data name="ShareAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>Windows का शेयर विंडो खोला नहीं जा सका। दोबारा कोशिश करें, या इसके बजाय "मेरे फ़ोन पर भेजें", "ईमेल लिखें" या "फ़ाइल सहेजें" इस्तेमाल करें।</value>
+  </data>
+  <data name="NoteStore_Error_CouldnTSaveThe" xml:space="preserve">
+    <value>नोट '{0}' सहेजा नहीं जा सका। जाँचें कि नोट्स फ़ोल्डर मौजूद है और नोट कहीं और खुला नहीं है।</value>
+  </data>
+  <data name="NoteStore_Error_YouDonTHave" xml:space="preserve">
+    <value>आपके पास अभी कोई नोट नहीं है। पहले "नोट में जोड़ें" इस्तेमाल करें।</value>
+  </data>
+  <data name="NoteStore_Error_CouldnTFindA" xml:space="preserve">
+    <value>'{0}' नाम का कोई नोट नहीं मिला। नाम जाँचें, या उसे शुरू करने के लिए "नोट में जोड़ें" इस्तेमाल करें।</value>
+  </data>
+  <data name="NoteParams_Param_folder_Label" xml:space="preserve">
+    <value>नोट्स फ़ोल्डर</value>
+  </data>
+  <data name="NoteParams_Param_folder_Hint" xml:space="preserve">
+    <value>Documents\Automation Portal Notes इस्तेमाल करने के लिए खाली छोड़ें।</value>
+  </data>
+  <data name="AddToNoteAction_Title" xml:space="preserve">
+    <value>नोट में जोड़ें</value>
+  </data>
+  <data name="AddToNoteAction_Summary" xml:space="preserve">
+    <value>नोट {name} में {text} जोड़ें</value>
+  </data>
+  <data name="AddToNoteAction_Description" xml:space="preserve">
+    <value>Documents\Automation Portal Notes में Markdown फ़ाइल के रूप में रखे नोट में टेक्स्ट जोड़ता है। अगर नोट मौजूद नहीं है, तो वह बना दिया जाता है।</value>
+  </data>
+  <data name="AddToNoteAction_OutputName" xml:space="preserve">
+    <value>नोट</value>
+  </data>
+  <data name="AddToNoteAction_Param_text_Label" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="AddToNoteAction_Param_name_Label" xml:space="preserve">
+    <value>नोट का नाम</value>
+  </data>
+  <data name="AddToNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>जैसे: विचार</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Label" xml:space="preserve">
+    <value>इसे यहाँ जोड़ें:</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Choice_bottom" xml:space="preserve">
+    <value>नीचे</value>
+  </data>
+  <data name="AddToNoteAction_Param_position_Choice_top" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="AddToNoteAction_Param_timestamp_Label" xml:space="preserve">
+    <value>तारीख़ और समय जोड़ें</value>
+  </data>
+  <data name="AddToNoteAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>नोट में जोड़ने के लिए कुछ नहीं है। पहले कुछ टेक्स्ट लिखें।</value>
+  </data>
+  <data name="GetNoteAction_Title" xml:space="preserve">
+    <value>नोट पाएँ</value>
+  </data>
+  <data name="GetNoteAction_Summary" xml:space="preserve">
+    <value>नोट {name} का टेक्स्ट पाएँ</value>
+  </data>
+  <data name="GetNoteAction_Description" xml:space="preserve">
+    <value>Documents\Automation Portal Notes से कोई नोट पढ़ता है। आपका आख़िरी बदला हुआ नोट पाने के लिए नाम खाली छोड़ें।</value>
+  </data>
+  <data name="GetNoteAction_OutputName" xml:space="preserve">
+    <value>नोट का टेक्स्ट</value>
+  </data>
+  <data name="GetNoteAction_Param_name_Label" xml:space="preserve">
+    <value>नोट का नाम</value>
+  </data>
+  <data name="GetNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>खाली = सबसे नया नोट</value>
+  </data>
+  <data name="GetNoteAction_Error_CouldnTReadThe" xml:space="preserve">
+    <value>नोट '{0}' पढ़ा नहीं जा सका। इसे इस्तेमाल कर रहे किसी भी प्रोग्राम को बंद करें और दोबारा कोशिश करें।</value>
+  </data>
+  <data name="OpenNoteAction_Title" xml:space="preserve">
+    <value>नोट खोलें</value>
+  </data>
+  <data name="OpenNoteAction_Summary" xml:space="preserve">
+    <value>नोट {name} खोलें</value>
+  </data>
+  <data name="OpenNoteAction_Description" xml:space="preserve">
+    <value>Windows जिस प्रोग्राम को Markdown फ़ाइलों के लिए इस्तेमाल करता है, उसमें नोट खोलता है। आपका आख़िरी बदला हुआ नोट खोलने के लिए नाम खाली छोड़ें।</value>
+  </data>
+  <data name="OpenNoteAction_OutputName" xml:space="preserve">
+    <value>नोट</value>
+  </data>
+  <data name="OpenNoteAction_Param_name_Label" xml:space="preserve">
+    <value>नोट का नाम</value>
+  </data>
+  <data name="OpenNoteAction_Param_name_Placeholder" xml:space="preserve">
+    <value>खाली = सबसे नया नोट</value>
+  </data>
+  <data name="OpenNoteAction_Error_CouldnTOpenThe" xml:space="preserve">
+    <value>नोट खोला नहीं जा सका। Windows सेटिंग्स में .md फ़ाइलों के लिए कोई प्रोग्राम चुनें।</value>
+  </data>
+  <data name="ReminderHelpers_Error_CouldnTFindA" xml:space="preserve">
+    <value>'{0}' नाम का कोई शॉर्टकट नहीं मिला। नाम जाँचें।</value>
+  </data>
+  <data name="RemindMeAction_Title" xml:space="preserve">
+    <value>मुझे याद दिलाएँ</value>
+  </data>
+  <data name="RemindMeAction_Summary" xml:space="preserve">
+    <value>याद दिलाएँ {title}, {mode} {when}{after}</value>
+  </data>
+  <data name="RemindMeAction_Description" xml:space="preserve">
+    <value>आपके चुने समय पर, या कुछ मिनट बाद, एक नोटिफ़िकेशन दिखाता है। समय आने पर यह कोई शॉर्टकट भी चला सकता है। Automation Portal बंद करने पर भी रिमाइंडर बने रहते हैं।</value>
+  </data>
+  <data name="RemindMeAction_OutputName" xml:space="preserve">
+    <value>रिमाइंडर का समय</value>
+  </data>
+  <data name="RemindMeAction_Param_title_Label" xml:space="preserve">
+    <value>रिमाइंडर</value>
+  </data>
+  <data name="RemindMeAction_Param_title_Placeholder" xml:space="preserve">
+    <value>जैसे: डेंटिस्ट को फ़ोन करना</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Label" xml:space="preserve">
+    <value>कब</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Choice_in" xml:space="preserve">
+    <value>इतने समय बाद:</value>
+  </data>
+  <data name="RemindMeAction_Param_mode_Choice_at" xml:space="preserve">
+    <value>इस समय:</value>
+  </data>
+  <data name="RemindMeAction_Param_when_Label" xml:space="preserve">
+    <value>तारीख़ और समय</value>
+  </data>
+  <data name="RemindMeAction_Param_after_Label" xml:space="preserve">
+    <value>अब से कितनी देर में</value>
+  </data>
+  <data name="RemindMeAction_Param_notes_Label" xml:space="preserve">
+    <value>और ब्योरा</value>
+  </data>
+  <data name="RemindMeAction_Param_shortcut_Label" xml:space="preserve">
+    <value>यह शॉर्टकट भी चलाएँ</value>
+  </data>
+  <data name="RemindMeAction_Param_sound_Label" xml:space="preserve">
+    <value>आवाज़ बजाएँ</value>
+  </data>
+  <data name="RemindMeAction_Error_TypeWhatYouWant" xml:space="preserve">
+    <value>लिखें कि आप किस बारे में याद दिलाया जाना चाहते हैं।</value>
+  </data>
+  <data name="RemindMeAction_Error_ChooseTheDateAnd" xml:space="preserve">
+    <value>रिमाइंडर के लिए तारीख़ और समय चुनें।</value>
+  </data>
+  <data name="RemindMeAction_Error_ThatTimeHasAlready" xml:space="preserve">
+    <value>वह समय बीत चुका है। भविष्य का कोई समय चुनें।</value>
+  </data>
+  <data name="RemindMeAction_Error_ChooseHowLongFrom" xml:space="preserve">
+    <value>चुनें कि रिमाइंडर अब से कितनी देर बाद दिखे।</value>
+  </data>
+  <data name="StartTimerAction_Title" xml:space="preserve">
+    <value>टाइमर शुरू करें</value>
+  </data>
+  <data name="StartTimerAction_Summary" xml:space="preserve">
+    <value>{duration} का टाइमर शुरू करें</value>
+  </data>
+  <data name="StartTimerAction_Description" xml:space="preserve">
+    <value>बैकग्राउंड में उल्टी गिनती शुरू करता है और ख़त्म होने पर एक नोटिफ़िकेशन दिखाता है। शॉर्टकट तुरंत आगे बढ़ जाता है — अगर आप उसे रोकना चाहते हैं तो "प्रतीक्षा करें" इस्तेमाल करें।</value>
+  </data>
+  <data name="StartTimerAction_OutputName" xml:space="preserve">
+    <value>टाइमर ख़त्म</value>
+  </data>
+  <data name="StartTimerAction_Param_duration_Label" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="StartTimerAction_Param_label_Label" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="StartTimerAction_Param_shortcut_Label" xml:space="preserve">
+    <value>यह शॉर्टकट भी चलाएँ</value>
+  </data>
+  <data name="StartTimerAction_Param_sound_Label" xml:space="preserve">
+    <value>आवाज़ बजाएँ</value>
+  </data>
+  <data name="StartTimerAction_Error_ChooseHowLongThe" xml:space="preserve">
+    <value>चुनें कि टाइमर कितनी देर चले।</value>
+  </data>
+  <data name="ListRemindersAction_Title" xml:space="preserve">
+    <value>आने वाले रिमाइंडर पाएँ</value>
+  </data>
+  <data name="ListRemindersAction_Summary" xml:space="preserve">
+    <value>आने वाले रिमाइंडर पाएँ</value>
+  </data>
+  <data name="ListRemindersAction_Description" xml:space="preserve">
+    <value>वे रिमाइंडर और टाइमर सूचीबद्ध करता है जो अभी बजे नहीं हैं, सबसे जल्दी वाला पहले।</value>
+  </data>
+  <data name="ListRemindersAction_OutputName" xml:space="preserve">
+    <value>रिमाइंडर</value>
+  </data>
+  <data name="ListRemindersAction_Param_days_Label" xml:space="preserve">
+    <value>सिर्फ़ अगले</value>
+  </data>
+  <data name="ListRemindersAction_Param_days_Hint" xml:space="preserve">
+    <value>0 का मतलब सभी।</value>
+  </data>
+  <data name="PageRanges_Error_ThePDFHasPage" xml:space="preserve">
+    <value>PDF में {0} पेज हैं, लेकिन आपने पेज {2} माँगा। 1 और {0} के बीच के पेज इस्तेमाल करें।</value>
+  </data>
+  <data name="PageRanges_Error_TypeThePagesYou" xml:space="preserve">
+    <value>वे पेज लिखें जो आप चाहते हैं, जैसे 1-3, 5।</value>
+  </data>
+  <data name="PageRanges_Error_CouldnTUnderstandThe" xml:space="preserve">
+    <value>पेज '{0}' समझ में नहीं आए। 1-3, 5 जैसी संख्याएँ इस्तेमाल करें।</value>
+  </data>
+  <data name="PdfParams_Noun_PDFFiles" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="PdfParams_Error_IsnTAPDF" xml:space="preserve">
+    <value>'{0}' PDF नहीं है। PDF फ़ाइलें चुनें।</value>
+  </data>
+  <data name="MakePdfAction_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>PDF में डालने के लिए कुछ नहीं है। पहले कुछ तस्वीरें, टेक्स्ट या फ़ाइलें चुनें।</value>
+  </data>
+  <data name="MakePdfAction_Title" xml:space="preserve">
+    <value>PDF बनाएँ</value>
+  </data>
+  <data name="MakePdfAction_Summary" xml:space="preserve">
+    <value>{items} से PDF बनाएँ</value>
+  </data>
+  <data name="MakePdfAction_Description" xml:space="preserve">
+    <value>तस्वीरों, टेक्स्ट या दस्तावेज़ों को एक PDF में बदलता है — हर तस्वीर के लिए एक पेज, और टेक्स्ट ज़रूरत के हिसाब से जितने पेजों में फैलना हो उतने में। आपकी शामिल की हुई PDF पेज-दर-पेज जोड़ी जाती हैं।</value>
+  </data>
+  <data name="MakePdfAction_OutputName" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="MakePdfAction_Param_items_Label" xml:space="preserve">
+    <value>तस्वीरें, टेक्स्ट या फ़ाइलें</value>
+  </data>
+  <data name="MakePdfAction_Param_pageSize_Label" xml:space="preserve">
+    <value>पेज का आकार</value>
+  </data>
+  <data name="MakePdfAction_Param_pageSize_Choice_letter" xml:space="preserve">
+    <value>US Letter</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Label" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Choice_fit" xml:space="preserve">
+    <value>पेज पर फ़िट करें</value>
+  </data>
+  <data name="MakePdfAction_Param_imageFit_Choice_original" xml:space="preserve">
+    <value>पेज को तस्वीर जितना बड़ा बनाएँ</value>
+  </data>
+  <data name="MakePdfAction_Param_margin_Label" xml:space="preserve">
+    <value>हाशिया</value>
+  </data>
+  <data name="MakePdfAction_Param_fontSize_Label" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="MakePdfAction_Param_font_Label" xml:space="preserve">
+    <value>टेक्स्ट का फ़ॉन्ट</value>
+  </data>
+  <data name="MakePdfAction_Param_font_Hint" xml:space="preserve">
+    <value>इस PC पर इंस्टॉल कोई भी फ़ॉन्ट। दाएँ-से-बाएँ और जटिल लिपियाँ सही आकार में न दिखें, ऐसा हो सकता है।</value>
+  </data>
+  <data name="MakePdfAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="MergePdfAction_Error_ChooseAtLeastTwo" xml:space="preserve">
+    <value>जोड़ने के लिए कम से कम दो PDF चुनें।</value>
+  </data>
+  <data name="MergePdfAction_Title" xml:space="preserve">
+    <value>PDF जोड़ें</value>
+  </data>
+  <data name="MergePdfAction_Summary" xml:space="preserve">
+    <value>{files} को एक PDF में जोड़ें</value>
+  </data>
+  <data name="MergePdfAction_Description" xml:space="preserve">
+    <value>कई PDF को आपके दिए क्रम में एक में जोड़ता है।</value>
+  </data>
+  <data name="MergePdfAction_OutputName" xml:space="preserve">
+    <value>जोड़ी गई PDF</value>
+  </data>
+  <data name="MergePdfAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="MergePdfAction_Param_name_Label" xml:space="preserve">
+    <value>फ़ाइल का नाम</value>
+  </data>
+  <data name="SplitPdfAction_Title" xml:space="preserve">
+    <value>PDF बाँटें</value>
+  </data>
+  <data name="SplitPdfAction_Summary" xml:space="preserve">
+    <value>{files} को बाँटें {mode} {pages}{chunk}</value>
+  </data>
+  <data name="SplitPdfAction_Description" xml:space="preserve">
+    <value>PDF को छोटी PDF में काटता है: हर पेज की एक, हर पेज-रेंज (जैसे 1-3, 5) की एक, सिर्फ़ कुछ पेज, या हर एक में तय संख्या के पेज।</value>
+  </data>
+  <data name="SplitPdfAction_OutputName" xml:space="preserve">
+    <value>बाँटी गई PDF</value>
+  </data>
+  <data name="SplitPdfAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Label" xml:space="preserve">
+    <value>बाँटें</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_each" xml:space="preserve">
+    <value>हर पेज की एक अलग फ़ाइल में</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_ranges" xml:space="preserve">
+    <value>हर पेज-रेंज की एक अलग फ़ाइल में</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_extract" xml:space="preserve">
+    <value>सिर्फ़ ये पेज रखते हुए</value>
+  </data>
+  <data name="SplitPdfAction_Param_mode_Choice_chunks" xml:space="preserve">
+    <value>इतने पेज वाली फ़ाइलों में</value>
+  </data>
+  <data name="SplitPdfAction_Param_pages_Label" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="SplitPdfAction_Param_chunk_Label" xml:space="preserve">
+    <value>हर फ़ाइल में पेज</value>
+  </data>
+  <data name="SplitPdfAction_Error_TypeThePageRanges" xml:space="preserve">
+    <value>वे पेज-रेंज लिखें जहाँ बाँटना है, जैसे 1-3, 5।</value>
+  </data>
+  <data name="SplitPdfAction_Error_TypeThePagesTo" xml:space="preserve">
+    <value>वे पेज लिखें जो रखने हैं, जैसे 1-3, 5।</value>
+  </data>
+  <data name="GetPdfTextAction_Title" xml:space="preserve">
+    <value>PDF से टेक्स्ट पाएँ</value>
+  </data>
+  <data name="GetPdfTextAction_Summary" xml:space="preserve">
+    <value>{files} से टेक्स्ट पाएँ</value>
+  </data>
+  <data name="GetPdfTextAction_Description" xml:space="preserve">
+    <value>PDF के शब्द पढ़ता है। स्कैन किए पेजों (टेक्स्ट की तस्वीरों) में पढ़ने लायक टेक्स्ट नहीं होता — उनके लिए "तस्वीर से टेक्स्ट पाएँ" इस्तेमाल करें।</value>
+  </data>
+  <data name="GetPdfTextAction_OutputName" xml:space="preserve">
+    <value>PDF का टेक्स्ट</value>
+  </data>
+  <data name="GetPdfTextAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="GetPdfTextAction_Param_pages_Label" xml:space="preserve">
+    <value>सिर्फ़ ये पेज</value>
+  </data>
+  <data name="GetPdfTextAction_Param_pages_Placeholder" xml:space="preserve">
+    <value>जैसे: 1-3, 5  (खाली = सभी पेज)</value>
+  </data>
+  <data name="GetPdfDetailsAction_Title" xml:space="preserve">
+    <value>PDF का ब्योरा पाएँ</value>
+  </data>
+  <data name="GetPdfDetailsAction_Summary" xml:space="preserve">
+    <value>{files} का {detail} पाएँ</value>
+  </data>
+  <data name="GetPdfDetailsAction_Description" xml:space="preserve">
+    <value>PDF के बारे में तथ्य पढ़ता है: उसमें कितने पेज हैं, उसका शीर्षक और लेखक, पेज का आकार और फ़ाइल का आकार।</value>
+  </data>
+  <data name="GetPdfDetailsAction_OutputName" xml:space="preserve">
+    <value>PDF का ब्योरा</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Label" xml:space="preserve">
+    <value>ब्योरा</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_pages" xml:space="preserve">
+    <value>पेजों की संख्या</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_title" xml:space="preserve">
+    <value>शीर्षक</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_author" xml:space="preserve">
+    <value>लेखक</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_pageSize" xml:space="preserve">
+    <value>पेज का आकार</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_fileSize" xml:space="preserve">
+    <value>फ़ाइल का आकार</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_created" xml:space="preserve">
+    <value>बनाए जाने की तारीख़</value>
+  </data>
+  <data name="GetPdfDetailsAction_Param_detail_Choice_all" xml:space="preserve">
+    <value>सब कुछ</value>
+  </data>
+  <data name="PdfToImagesAction_Title" xml:space="preserve">
+    <value>PDF से तस्वीरें बनाएँ</value>
+  </data>
+  <data name="PdfToImagesAction_Summary" xml:space="preserve">
+    <value>{files} के पेजों से तस्वीरें बनाएँ</value>
+  </data>
+  <data name="PdfToImagesAction_Description" xml:space="preserve">
+    <value>PDF के हर पेज को एक PNG तस्वीर में बदलता है।</value>
+  </data>
+  <data name="PdfToImagesAction_OutputName" xml:space="preserve">
+    <value>PDF पेज की तस्वीरें</value>
+  </data>
+  <data name="PdfToImagesAction_Param_files_Label" xml:space="preserve">
+    <value>PDF फ़ाइलें</value>
+  </data>
+  <data name="PdfToImagesAction_Param_pages_Label" xml:space="preserve">
+    <value>सिर्फ़ ये पेज</value>
+  </data>
+  <data name="PdfToImagesAction_Param_pages_Placeholder" xml:space="preserve">
+    <value>जैसे: 1-3, 5  (खाली = सभी पेज)</value>
+  </data>
+  <data name="PdfToImagesAction_Param_width_Label" xml:space="preserve">
+    <value>तस्वीर की चौड़ाई</value>
+  </data>
+  <data name="PdfEngine_Error_ThereIsNothingTo" xml:space="preserve">
+    <value>PDF में डालने के लिए कुछ नहीं है। कुछ तस्वीरें, टेक्स्ट या फ़ाइलें चुनें।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTFindThe" xml:space="preserve">
+    <value>PDF '{0}' नहीं मिली। जाँचें कि वह अभी भी मौजूद है।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTReadIt" xml:space="preserve">
+    <value>'{0}' पढ़ी नहीं जा सकी। हो सकता है वह ख़राब हो या असली PDF न हो।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTSaveCheck" xml:space="preserve">
+    <value>'{0}' सहेजी नहीं जा सकी। जाँचें कि फ़ोल्डर मौजूद है और आप वहाँ सहेज सकते हैं।</value>
+  </data>
+  <data name="PdfEngine_Error_ThereAreNoPDFs" xml:space="preserve">
+    <value>जोड़ने के लिए कोई PDF नहीं है। पहले कुछ PDF फ़ाइलें चुनें।</value>
+  </data>
+  <data name="PdfEngine_Error_CouldnTOpenIt" xml:space="preserve">
+    <value>'{0}' खोली नहीं जा सकी। हो सकता है वह ख़राब हो या पासवर्ड से सुरक्षित हो।</value>
+  </data>
+  <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
+    <value>नियंत्रण वर्ण</value>
+  </data>
+</root>
