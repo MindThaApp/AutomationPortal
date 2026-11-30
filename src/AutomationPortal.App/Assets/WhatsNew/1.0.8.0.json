@@ -4,7 +4,7 @@
   "cards": [
     {
       "title": "Use your automations from AI Portal",
-      "body": "AI Portal on the same PC can now list your automations, show their run history and run one for you. It only runs after you allow it, and Automation Portal asks you again first. You can turn this off in Settings.",
+      "body": "AI Portal on the same PC can now list your automations, show the runs it started and run one for you. It is off until you turn it on in Settings. It only runs after you allow it, and Automation Portal asks you again first.",
       "image": "Assets/automationportal.png"
     }
   ]
