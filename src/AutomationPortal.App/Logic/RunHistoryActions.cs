@@ -15,7 +15,7 @@ public static class RunHistoryActions
     {
         SourceGroup.Manual => source is RunSource.Editor or RunSource.Library or RunSource.Hotkey or RunSource.QuickRun or RunSource.SendTo,
         SourceGroup.Automations => source is RunSource.Automation or RunSource.Reminder or RunSource.Nested,
-        SourceGroup.LinksAndApps => source is RunSource.Link or RunSource.Cli,
+        SourceGroup.LinksAndApps => source is RunSource.Link or RunSource.Cli or RunSource.Ai,
         _ => true,
     };
 

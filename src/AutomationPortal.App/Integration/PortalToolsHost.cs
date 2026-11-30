@@ -17,6 +17,7 @@ internal sealed class PortalToolsHost : IDisposable
     private readonly Func<IAutomationToolBackend> _backend;
     private readonly string _version;
     private PipeToolServer? _server;
+    private Task? _pendingStop;
     private bool _disposed;
 
     public PortalToolsHost(ISettingsStore settings, Func<IAutomationToolBackend> backend, string version)
@@ -45,21 +46,40 @@ internal sealed class PortalToolsHost : IDisposable
 
     private void Apply(bool share)
     {
-        PipeToolServer? toStop = null;
+        Task? waitFor = null;
         lock (_gate)
         {
             if (_disposed) return;
-            if (share && _server is null) _server = TryStart();
-            else if (!share && _server is not null) { toStop = _server; _server = null; }
+            if (share && _server is null)
+            {
+                // A stop that is still running owns the pipe name: start only after it has finished.
+                if (_pendingStop is { IsCompleted: false } pending) waitFor = pending;
+                else _server = TryStart();
+            }
+            else if (!share && _server is not null)
+            {
+                _pendingStop = StopAsync(_server);
+                _server = null;
+            }
         }
-        if (toStop is not null) _ = StopAsync(toStop);
+        if (waitFor is not null) _ = StartAfterAsync(waitFor);
+    }
+
+    private async Task StartAfterAsync(Task pending)
+    {
+        try { await pending.ConfigureAwait(false); } catch (Exception) { }
+        lock (_gate)
+        {
+            if (_disposed || _server is not null || !_settings.Current.ShareWithPortalApps) return;
+            _server = TryStart();
+        }
     }
 
     private PipeToolServer? TryStart()
     {
         try
         {
-            var provider = new AutomationToolProvider(_backend(), _version);
+            var provider = new AutomationToolProvider(_backend(), _version, () => _settings.Current.ShareWithPortalApps);
             var server = new PipeToolServer(AutomationTools.PipeName(), provider, AutomationTools.CallerPolicy);
             server.Start();
             return server;

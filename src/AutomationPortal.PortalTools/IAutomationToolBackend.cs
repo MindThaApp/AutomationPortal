@@ -4,7 +4,7 @@ namespace AutomationPortal.PortalTools;
 public sealed record AutomationInfo(Guid Id, string Name, string? Folder, string? Description, string? Alias, string Badge);
 
 /// <summary>One line of run history.</summary>
-public sealed record AutomationRunInfo(string RunId, Guid AutomationId, string Name, DateTimeOffset Started, double DurationMs, string Status, string? Error, string Preview);
+public sealed record AutomationRunInfo(string RunId, Guid AutomationId, string Name, DateTimeOffset Started, double DurationMs, string Status, string? Error, string Preview, string Source = "");
 
 /// <summary>How a run request ended. <see cref="Status"/> is "succeeded", "failed", "cancelled", "stopped", "declined", "timed_out", "busy" or "not_run".</summary>
 public sealed record AutomationRunResult(string Status, string? Output, string? Error, long DurationMs, string? RunId, IReadOnlyList<RunFile> Files);

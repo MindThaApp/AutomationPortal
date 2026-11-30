@@ -12,16 +12,29 @@ namespace AutomationPortal.PortalTools;
 public sealed class AutomationToolProvider : IToolProvider
 {
     private readonly IAutomationToolBackend _backend;
+    private readonly Func<bool> _enabled;
 
-    public AutomationToolProvider(IAutomationToolBackend backend, string appVersion)
+    public AutomationToolProvider(IAutomationToolBackend backend, string appVersion, Func<bool>? enabled = null)
     {
         _backend = backend;
+        _enabled = enabled ?? (() => true);
         Manifest = AutomationTools.Manifest(appVersion);
     }
 
     public ToolManifest Manifest { get; }
 
     public Task<ToolOutcome> InvokeAsync(string tool, JsonElement args, IProgress<ToolProgress> progress, string job, CancellationToken ct)
+    {
+        CheckEnabled();
+        return Dispatch(tool, args, progress, job, ct);
+    }
+
+    private void CheckEnabled()
+    {
+        if (!_enabled()) throw new ToolCallException(ToolErrorCodes.Unavailable, "Sharing automations with other Portal apps is turned off in Automation Portal.");
+    }
+
+    private Task<ToolOutcome> Dispatch(string tool, JsonElement args, IProgress<ToolProgress> progress, string job, CancellationToken ct)
         => tool switch
         {
             AutomationTools.List => Task.FromResult(List(args)),
@@ -36,14 +49,14 @@ public sealed class AutomationToolProvider : IToolProvider
         var all = Guard(() => _backend.List());
         var items = all.Take(limit).Select(a => new
         {
-            automation = a.Id, name = a.Name, folder = a.Folder, description = a.Description, alias = a.Alias, badge = a.Badge,
+            automation = a.Id, name = a.Name, description = a.Description, alias = a.Alias, badge = a.Badge,
         }).ToArray();
         return ToolOutcome.Of(new
         {
             automations = items,
             total = all.Count,
             message = items.Length == 0 ? "No automations yet. Make one in Automation Portal." : null,
-            untrusted_fields = new[] { "name", "folder", "description", "alias" },
+            untrusted_fields = new[] { "name", "description", "alias" },
             note = AutomationTools.UntrustedNote,
         });
     }
@@ -58,16 +71,17 @@ public sealed class AutomationToolProvider : IToolProvider
                 ?? throw new ToolCallException(ToolErrorCodes.NotFound, "Automation Portal has no automation with that id or name.");
             id = found.Id;
         }
-        var runs = Guard(() => _backend.History(id, limit)).Take(limit).Select(r => new
+        var runs = Guard(() => _backend.History(id, AutomationTools.MaxHistory * 20))
+            .Where(r => r.Source == "aiportal").Take(limit).Select(r => new
         {
             run = r.RunId, automation = r.AutomationId, name = r.Name, started = r.Started.ToString("O"),
-            duration_ms = (long)r.DurationMs, status = r.Status.ToLowerInvariant(), error = Clip(r.Error), output_preview = Clip(r.Preview),
+            duration_ms = (long)r.DurationMs, status = r.Status.ToLowerInvariant(), error = Clip(NoPaths(r.Error)),
         }).ToArray();
         return ToolOutcome.Of(new
         {
             runs,
             message = runs.Length == 0 ? "No runs yet." : null,
-            untrusted_fields = new[] { "name", "error", "output_preview" },
+            untrusted_fields = new[] { "name", "error" },
             note = AutomationTools.UntrustedNote,
         });
     }
@@ -78,11 +92,13 @@ public sealed class AutomationToolProvider : IToolProvider
         if (string.IsNullOrEmpty(name)) throw new ToolCallException(ToolErrorCodes.InvalidArgs, "Name the automation by its id or exact name.");
         var text = Text(args, "text");
         if (text is { Length: > AutomationTools.MaxTextChars }) throw new ToolCallException(ToolErrorCodes.InvalidArgs, "That input text is too long.");
+        if (text is not null && LooksLikePath(text)) throw new ToolCallException(ToolErrorCodes.InvalidArgs, "The input text can't be a file path. Automations run from AI Portal only take text.");
         var automation = Guard(() => _backend.Find(name))
             ?? throw new ToolCallException(ToolErrorCodes.NotFound, "Automation Portal has no automation with that id or name.");
 
         progress.Report(new ToolProgress(job, null, "Waiting for the person to allow it in Automation Portal"));
         AutomationRunResult result;
+        CheckEnabled();
         try
         {
             result = await _backend.RunAsync(automation, text, ct).ConfigureAwait(false);
@@ -116,6 +132,18 @@ public sealed class AutomationToolProvider : IToolProvider
             throw new ToolCallException(ToolErrorCodes.Unavailable, "Automation Portal could not read its library just now. Try again.", retryable: true);
         }
     }
+
+    private static bool LooksLikePath(string text)
+    {
+        var t = text.Trim().Trim('"');
+        if (t.Length < 3 || t.Contains('\n')) return false;
+        return (t[1] == ':' && (t[2] == '\\' || t[2] == '/')) || t.StartsWith(@"\\") || t.StartsWith("//");
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex RootedPath = new(
+        @"(?:[A-Za-z]:[\\/]|\\\\)[^\s""'<>|*?]*[\\/]([^\\/\s""'<>|*?]+)", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    private static string? NoPaths(string? v) => v is null ? null : RootedPath.Replace(v, "$1");
 
     private static string? Clip(string? v) => v is null ? null : ClipAt(v, AutomationTools.MaxPreviewChars);
 

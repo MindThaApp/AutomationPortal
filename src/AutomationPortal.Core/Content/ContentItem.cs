@@ -33,6 +33,8 @@ public abstract record ContentItem
 
 public sealed record TextItem(string Value) : ContentItem
 {
+    /// <summary>True for text that came from an AI caller: it is never read as a file path, whatever it looks like.</summary>
+    public bool NeverPath { get; init; }
     private static readonly string[] Props = { "Length", "Word Count", "Line Count" };
     public override ContentKind Kind => ContentKind.Text;
     public override string DisplayText => Value;

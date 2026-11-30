@@ -25,14 +25,16 @@ public sealed class CommandsToolBackend(ShortcutCommands commands, IShortcutLibr
     {
         var all = List();
         if (Guid.TryParse(idOrName, out var id) && all.FirstOrDefault(a => a.Id == id) is { } byId) return byId;
-        if (all.FirstOrDefault(a => string.Equals(a.Name, idOrName, StringComparison.OrdinalIgnoreCase)) is { } byName) return byName;
+        var named = all.Where(a => string.Equals(a.Name, idOrName, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (named.Count == 1) return named[0];
+        if (named.Count > 1) return null;
         var alias = all.Where(a => a.Alias is { Length: > 0 } && string.Equals(a.Alias, idOrName, StringComparison.OrdinalIgnoreCase)).ToList();
         return alias.Count == 1 ? alias[0] : null;
     }
 
     public IReadOnlyList<AutomationRunInfo> History(Guid? automationId, int limit)
         => [.. history.Query(new RunHistoryFilter { ShortcutId = automationId, Limit = limit })
-            .Select(r => new AutomationRunInfo(r.RunId, r.ShortcutId, r.ShortcutName, r.Started, r.DurationMs, r.Status.ToString(), r.ErrorMessage, r.OutputPreview))];
+            .Select(r => new AutomationRunInfo(r.RunId, r.ShortcutId, r.ShortcutName, r.Started, r.DurationMs, r.Status.ToString(), r.ErrorMessage, r.OutputPreview, r.Source == RunSource.Ai ? CallerId : r.Source.ToString().ToLowerInvariant()))];
 
     public async Task<AutomationRunResult> RunAsync(AutomationInfo automation, string? text, CancellationToken ct)
     {

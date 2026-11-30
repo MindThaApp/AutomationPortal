@@ -29,7 +29,7 @@ public sealed class AutomationToolProviderTests
     {
         _provider = new AutomationToolProvider(_backend, "1.0.8");
         _backend.Items.Add(new AutomationInfo(TidyId, "Tidy Downloads", "Home", "Sorts files", null, "Changes files"));
-        _backend.Runs.Add(new AutomationRunInfo("r0", TidyId, "Tidy Downloads", DateTimeOffset.UtcNow, 40, "Succeeded", null, new string('x', 500)));
+        _backend.Runs.Add(new AutomationRunInfo("r0", TidyId, "Tidy Downloads", DateTimeOffset.UtcNow, 40, "Succeeded", null, new string('x', 500), "aiportal"));
     }
 
     private Task<ToolOutcome> Call(string tool, string json = "{}")
@@ -84,12 +84,12 @@ public sealed class AutomationToolProviderTests
     }
 
     [Fact]
-    public async Task Status_clips_previews_and_filters_by_automation()
+    public async Task Status_drops_previews_and_filters_by_automation()
     {
         var json = (await Call(AutomationTools.Status, """{"automation":"tidy downloads"}""")).Output;
         var run = json.GetProperty("runs")[0];
         Assert.Equal("succeeded", run.GetProperty("status").GetString());
-        Assert.Equal(AutomationTools.MaxPreviewChars, run.GetProperty("output_preview").GetString()!.Length);
+        Assert.False(run.TryGetProperty("output_preview", out _));
         Assert.Equal(0, _backend.RunCalls);
     }
 

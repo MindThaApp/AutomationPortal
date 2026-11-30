@@ -240,9 +240,10 @@ public sealed class ShortcutCommands
         if (shortcut is null) { Log(r, null, "pipe", "notFound"); return NotFound(r.Name); }
         if (await GateAsync(r, shortcut, "pipe", ct).ConfigureAwait(false) is { } notRun) return notRun;
 
+        Func<string, ContentValue> text = r.Caller?.IsAi == true ? ContentValue.PlainText : ContentValue.Text;
         var input = r.Files.Length > 0
-            ? (string.IsNullOrEmpty(r.Input) ? ContentValue.Files(r.Files) : ContentValue.Concat(ContentValue.Text(r.Input), ContentValue.Files(r.Files)))
-            : string.IsNullOrEmpty(r.Input) ? ContentValue.Empty : ContentValue.Text(r.Input);
+            ? (string.IsNullOrEmpty(r.Input) ? ContentValue.Files(r.Files) : ContentValue.Concat(text(r.Input), ContentValue.Files(r.Files)))
+            : string.IsNullOrEmpty(r.Input) ? ContentValue.Empty : text(r.Input);
         return await RunNowAsync(r, shortcut, input, ct).ConfigureAwait(false);
     }
 
@@ -347,15 +348,17 @@ public sealed class ShortcutCommands
         return null;
     }
 
+    private static RunSource SourceOf(PipeRequest r) => r.Caller?.IsAi == true ? RunSource.Ai : RunSource.Cli;
+
     private async Task<PipeResponse> RunNowAsync(PipeRequest r, Shortcut shortcut, ContentValue input, CancellationToken ct)
     {
         if (!r.Wait)
         {
-            _ = _run(shortcut, input, RunSource.Cli, CancellationToken.None).ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+            _ = _run(shortcut, input, SourceOf(r), CancellationToken.None).ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
             return PipeResponse.Done(r.Json ? JsonSerializer.Serialize(new { shortcut = shortcut.Name, status = "started" }, JsonOut) : null, $"Started \"{shortcut.Name}\".");
         }
 
-        var result = await _run(shortcut, input, RunSource.Cli, ct).ConfigureAwait(false);
+        var result = await _run(shortcut, input, SourceOf(r), ct).ConfigureAwait(false);
         if (result is null) return PipeResponse.Error(CliExit.Failed, $"\"{shortcut.Name}\" is already running.");
 
         var text = result.Output.AsText();

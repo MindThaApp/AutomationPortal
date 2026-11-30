@@ -372,7 +372,7 @@
                         <TextBlock Text="{local:Str SettingsPage_PortalToolsDescription}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ui:ToggleSwitch x:Name="PortalToolsToggle" Click="OnPortalToolsToggle" AutomationProperties.Name="{local:Str SettingsPage_PortalToolsTitle}" />
+                <ui:ToggleSwitch x:Name="PortalToolsToggle" Click="OnPortalToolsToggle" ToolTip="{local:Str SettingsPage_PortalToolsTip}" AutomationProperties.Name="{local:Str SettingsPage_PortalToolsTitle}" />
             </ui:CardControl>
             <!-- About -->
             <TextBlock Text="{local:Str SettingsPage_About}" x:Name="SecAbout" Style="{StaticResource SectionTitle}" />

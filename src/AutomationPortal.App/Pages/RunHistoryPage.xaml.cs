@@ -25,7 +25,7 @@ public sealed class HistoryRowVm
         {
             RunSource.Editor => SymbolRegular.Edit24, RunSource.Library => SymbolRegular.Apps24, RunSource.Hotkey => SymbolRegular.Keyboard24,
             RunSource.Automation => SymbolRegular.FlashAuto24, RunSource.Cli => SymbolRegular.Code24, RunSource.SendTo => SymbolRegular.Send24,
-            RunSource.QuickRun => SymbolRegular.Search24, RunSource.Link => SymbolRegular.Link24, RunSource.Nested => SymbolRegular.ArrowRepeatAll24,
+            RunSource.QuickRun => SymbolRegular.Search24, RunSource.Link => SymbolRegular.Link24, RunSource.Nested => SymbolRegular.ArrowRepeatAll24, RunSource.Ai => SymbolRegular.Code24,
             _ => SymbolRegular.Alert24,
         };
         SourceText = SourceName(r.Source);
@@ -47,7 +47,7 @@ public sealed class HistoryRowVm
     {
         RunSource.Editor => "Run from the editor", RunSource.Library => "Run from your library", RunSource.Hotkey => "Run with a hotkey",
         RunSource.Automation => "Run by an automation", RunSource.Cli => "Run from the command line", RunSource.SendTo => "Run from Explorer",
-        RunSource.QuickRun => "Run from Quick Run", RunSource.Link => "Run from a link", RunSource.Nested => "Run by another shortcut", _ => "Run by a reminder",
+        RunSource.QuickRun => "Run from Quick Run", RunSource.Link => "Run from a link", RunSource.Nested => "Run by another shortcut", RunSource.Ai => "Run by an AI assistant", _ => "Run by a reminder",
     };
 
     public static string StatusName(RunStatus s) => s switch

@@ -32,8 +32,8 @@ public sealed class AppSettings
     /// <summary>Crash reports are on unless the user turned them off.</summary>
     [JsonIgnore]
     public bool SendCrashReports { get => CrashReportsChoice ?? true; set => CrashReportsChoice = value; }
-    /// <summary>Whether AI Portal on this PC may list, run (after approval) and look up the history of my automations. On by default; every run is still asked first.</summary>
-    public bool ShareWithPortalApps { get; set; } = true;
+    /// <summary>Whether AI Portal on this PC may list, run (after approval) and look up the history of my automations. Off by default (turn it on in Settings); every run is still asked first.</summary>
+    public bool ShareWithPortalApps { get; set; } = false;
     public ThemeSetting Theme { get; set; } = ThemeSetting.System;
     public TileStyleSetting TileStyle { get; set; } = TileStyleSetting.Neutral;
     // Appearance: every default equals the look the app had before these settings existed.

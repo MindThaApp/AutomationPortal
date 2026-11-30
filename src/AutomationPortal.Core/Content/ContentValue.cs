@@ -39,6 +39,8 @@ public sealed class ContentValue : IReadOnlyList<ContentItem>
     public static ContentValue From(ContentItem item) => new(new[] { item });
     public static ContentValue FromItems(IEnumerable<ContentItem> items) => new(items);
     public static ContentValue Text(string value) => From(new TextItem(value));
+    /// <summary>Text that must stay text: a step that wants files gets a temp .txt file, never the path the text spells out.</summary>
+    public static ContentValue PlainText(string value) => From(new TextItem(value) { NeverPath = true });
     public static ContentValue Texts(IEnumerable<string> values) => new(values.Select(v => (ContentItem)new TextItem(v)));
     public static ContentValue Number(double value) => From(new NumberItem(value));
     public static ContentValue Numbers(IEnumerable<double> values) => new(values.Select(v => (ContentItem)new NumberItem(v)));
@@ -248,7 +250,7 @@ public sealed class ContentValue : IReadOnlyList<ContentItem>
             {
                 case FolderItem f: if (includeFolders) list.Add(f); break;
                 case PathItem p: list.Add(p); break;
-                case TextItem t when LooksLikePath(t.Value):
+                case TextItem t when !t.NeverPath && LooksLikePath(t.Value):
                     var path = t.Value.Trim().Trim('"');
                     var pi = ItemForPath(path) as PathItem ?? new FileItem(path);
                     if (pi is FolderItem && !includeFolders) break;
@@ -350,7 +352,7 @@ public sealed class ContentValue : IReadOnlyList<ContentItem>
                 var items = new List<ContentItem>();
                 foreach (var i in _items)
                 {
-                    var path = i is PathItem p ? p.Path : i is TextItem t && LooksLikePath(t.Value) ? t.Value.Trim().Trim('"') : null;
+                    var path = i is PathItem p ? p.Path : i is TextItem { NeverPath: false } t && LooksLikePath(t.Value) ? t.Value.Trim().Trim('"') : null;
                     if (path is null) continue;
                     ContentItem made = kind switch
                     {

@@ -7,7 +7,7 @@ public enum FlowKind { None, If, Menu, Repeat, RepeatEach }
 public enum RunMode { Immediately, AskFirst }
 
 /// <summary>Where a run came from. Shown in run history.</summary>
-public enum RunSource { Editor, Library, Hotkey, Automation, Cli, SendTo, QuickRun, Link, Nested, Reminder }
+public enum RunSource { Editor, Library, Hotkey, Automation, Cli, SendTo, QuickRun, Link, Nested, Reminder, Ai }
 
 /// <summary>A shortcut: an ordered flat list of actions plus metadata. Mutable POCO; the library hands out shared instances, so call <see cref="Clone"/> before editing.</summary>
 public sealed class Shortcut
