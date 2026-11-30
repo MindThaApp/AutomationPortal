@@ -365,6 +365,15 @@
                 </ui:ToggleSwitch>
             </ui:CardControl>
 
+            <ui:CardControl x:Name="PortalToolsCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon PlugConnected24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{local:Str SettingsPage_PortalToolsTitle}" Style="{StaticResource CardTitle}" />
+                        <TextBlock Text="{local:Str SettingsPage_PortalToolsDescription}" Style="{StaticResource CardDescription}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch x:Name="PortalToolsToggle" Click="OnPortalToolsToggle" AutomationProperties.Name="{local:Str SettingsPage_PortalToolsTitle}" />
+            </ui:CardControl>
             <!-- About -->
             <TextBlock Text="{local:Str SettingsPage_About}" x:Name="SecAbout" Style="{StaticResource SectionTitle}" />
             <Border Style="{StaticResource SurfaceCard}">

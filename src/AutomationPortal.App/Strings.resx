@@ -904,4 +904,6 @@
   <data name="Share_More" xml:space="preserve"><value>and {0} more</value></data>
   <data name="Share_SharedText" xml:space="preserve"><value>Shared text: {0}</value></data>
   <data name="Share_SharedLink" xml:space="preserve"><value>Shared link: {0}</value></data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve"><value>Let other Portal apps use my automations</value></data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve"><value>When on, AI Portal on this PC, signed in as you, can list your automations and see their run history. It can only run one after you allow it, and Automation Portal asks you again first. Turn it off to stop sharing.</value></data>
 </root>

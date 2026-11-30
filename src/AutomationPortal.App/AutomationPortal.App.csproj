@@ -34,6 +34,7 @@
     <ProjectReference Include="..\AutomationPortal.Editor\AutomationPortal.Editor.csproj" />
     <ProjectReference Include="..\AutomationPortal.Ai.Windows\AutomationPortal.Ai.Windows.csproj" />
     <ProjectReference Include="..\AutomationPortal.Host.Wpf\AutomationPortal.Host.Wpf.csproj" />
+    <ProjectReference Include="..\AutomationPortal.PortalTools\AutomationPortal.PortalTools.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\automationportal.ico" />

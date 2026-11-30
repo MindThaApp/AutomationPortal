@@ -170,6 +170,13 @@ public sealed partial class AppHost : IDisposable
         };
 
         BuildIntegration(basePaths, !string.IsNullOrWhiteSpace(dataRoot), args);
+        // Offered to AI Portal on a per-user pipe. A test instance with its own data root never serves it, so it cannot take the name from the real app.
+        if (!_customDataRoot)
+        {
+            _portalTools = new Integration.PortalToolsHost(Settings, () => new AutomationPortal.PortalTools.CommandsToolBackend(Commands, Library, History, Actions),
+                typeof(AppHost).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
+            _portalTools.Start();
+        }
 
         Semantic = new SemanticSearchService(Library, Actions, () => GallerySections().SelectMany(sec => sec.Items).ToList(), AutomationPortal.Actions.Documents.PortalAiHostEmbedder.For(AutomationPortal.Actions.Documents.AiProviderStore.For(Services)));
         QuickRunProviders.Add(new ShortcutQuickRunProvider(Library, UiSettings));
@@ -187,6 +194,7 @@ public sealed partial class AppHost : IDisposable
     }
 
     private bool _customDataRoot, _noGlobalInput;
+    private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
     public void ShowWelcome() => _ = Dialogs.WelcomeDialog.ShowAsync(this, MainWindow);
@@ -409,6 +417,7 @@ public sealed partial class AppHost : IDisposable
         try { Tray?.Dispose(); } catch { }
         try { _syncTimer?.Dispose(); } catch { }
         try { Notifications.Dispose(); } catch { }
+        try { _portalTools?.Dispose(); } catch { }
         try { TriggerHost.Dispose(); } catch { }
         try { LibraryStore.Dispose(); } catch { }
     }

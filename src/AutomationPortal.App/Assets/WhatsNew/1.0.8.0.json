@@ -1,0 +1,11 @@
+{
+  "thanks": "Thank you for your feedback and reports. They make every release better.",
+  "fixes": [],
+  "cards": [
+    {
+      "title": "Use your automations from AI Portal",
+      "body": "AI Portal on the same PC can now list your automations, show their run history and run one for you. It only runs after you allow it, and Automation Portal asks you again first. You can turn this off in Settings.",
+      "image": "Assets/automationportal.png"
+    }
+  ]
+}

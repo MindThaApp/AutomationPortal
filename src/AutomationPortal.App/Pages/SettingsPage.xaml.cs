@@ -139,6 +139,7 @@ public partial class SettingsPage : UserControl, IAppPage
         LibraryPathText.Text = _host.Paths.LibraryFolder;
         AdvancedToggle.IsChecked = s.ShowAdvancedActions;
         CrashReportsToggle.IsChecked = s.SendCrashReports;
+        PortalToolsToggle.IsChecked = s.ShareWithPortalApps;
         if (TopicBox.Text.Trim() != (s.NtfyTopic ?? "")) TopicBox.Text = s.NtfyTopic ?? "";
         NotifyToggle.IsChecked = s.NotifyOnHotkeyRuns;
         SoundDescription.Text = Strings.Get("SettingsPage_PlaySoundDescription");
@@ -491,6 +492,7 @@ public partial class SettingsPage : UserControl, IAppPage
     // ---- notifications / links / about ----------------------------------------------------
 
     private void OnSoundToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.UiSettings.Update(d => d.PlayRunSounds = SoundToggle.IsChecked == true); }
+    private void OnPortalToolsToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.ShareWithPortalApps = PortalToolsToggle.IsChecked == true); }
     private void OnCrashReportsToggle(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
