@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Automation Portal's tools for AI Portal. Kept apart from the UI so the provider can be tested without a window. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>AutomationPortal.PortalTools</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Portal.Tools\Portal.Tools.csproj" />
+    <ProjectReference Include="..\AutomationPortal.Core\AutomationPortal.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AutomationPortal.PortalTools.Tests" />
+  </ItemGroup>
+</Project>

@@ -24,6 +24,7 @@ public static class Callers
         "deskpal" => "Desk Pal",
         "powerplanmanager" or "ppm" => "Power Plan Manager",
         "automationportal" => "Automation Portal",
+        "aiportal" => "AI Portal",
         "cli" => "The ap command",
         _ => id,
     };
