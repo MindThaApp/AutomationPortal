@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Tautan dibagikan: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Izinkan aplikasi Portal lain menggunakan otomatisasi saya</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Nonaktif secara default. Aktifkan agar AI Portal di PC ini dapat melihat otomatisasi Anda. Aplikasi hanya dapat menjalankannya setelah Anda mengizinkan.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Saat aktif, AI Portal di PC ini yang masuk dengan akun Anda dapat melihat daftar otomatisasi dan riwayat berjalannya. Aplikasi hanya dapat menjalankannya setelah Anda mengizinkan, dan Automation Portal akan meminta konfirmasi Anda lagi terlebih dahulu. Matikan untuk berhenti berbagi.</value>
+  </data>
 </root>

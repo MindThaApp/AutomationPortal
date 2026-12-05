@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>साझा किया गया लिंक: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>अन्य Portal ऐप्स को मेरे ऑटोमेशन उपयोग करने दें</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>डिफ़ॉल्ट रूप से बंद है। इस पीसी पर AI Portal को अपने ऑटोमेशन देखने देने के लिए इसे चालू करें। यह आपकी अनुमति के बाद ही कोई ऑटोमेशन चला सकता है।</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>चालू होने पर, इस पीसी पर आपके नाम से साइन-इन किया गया AI Portal आपके ऑटोमेशन की सूची और उनका रन इतिहास देख सकता है। यह आपकी अनुमति के बाद ही किसी को चला सकता है, और Automation Portal पहले आपसे दोबारा पूछेगा। साझा करना बंद करने के लिए इसे बंद करें।</value>
+  </data>
 </root>

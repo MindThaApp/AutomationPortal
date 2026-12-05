@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Geteilter Link: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Anderen Portal-Apps erlauben, meine Automatisierungen zu nutzen</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Standardmäßig deaktiviert. Aktivieren Sie dies, damit AI Portal auf diesem PC Ihre Automatisierungen sehen kann. Eine Ausführung ist erst nach Ihrer Erlaubnis möglich.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Wenn aktiviert, kann AI Portal auf diesem PC (mit Ihrem Konto angemeldet) Ihre Automatisierungen auflisten und deren Ausführungsverlauf einsehen. Es kann eine Automatisierung erst ausführen, nachdem Sie dies erlauben, und Automation Portal fragt Sie zuvor erneut. Deaktivieren Sie die Option, um das Teilen zu beenden.</value>
+  </data>
 </root>

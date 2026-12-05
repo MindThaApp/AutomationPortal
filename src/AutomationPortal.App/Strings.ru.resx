@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Переданная ссылка: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Разрешить другим приложениям Portal использовать мои автоматизации</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>По умолчанию отключено. Включите, чтобы AI Portal на этом ПК мог видеть ваши автоматизации. Запуск возможен только после вашего разрешения.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Когда включено, AI Portal на этом ПК под вашей учётной записью может получать список ваших автоматизаций и историю их запусков. Запустить автоматизацию можно только с вашего разрешения, и Automation Portal сначала спросит вас снова. Отключите, чтобы прекратить общий доступ.</value>
+  </data>
 </root>

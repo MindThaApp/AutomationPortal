@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>共享的链接:{0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>允许其他 Portal 应用使用我的自动化</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>默认关闭。开启后可让此电脑上的 AI Portal 查看您的自动化。只有在您允许后它才能运行。</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>开启后，在此电脑上以您的身份登录的 AI Portal 可以列出您的自动化并查看其运行历史记录。只有在您允许后才能运行，且 Automation Portal 会先再次向您确认。关闭即可停止共享。</value>
+  </data>
 </root>

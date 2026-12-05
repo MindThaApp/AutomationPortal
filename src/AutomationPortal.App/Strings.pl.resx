@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Udostępniony link: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Zezwalaj innym aplikacjom Portal na korzystanie z moich automatyzacji</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Domyślnie wyłączone. Włącz, aby AI Portal na tym komputerze mógł widzieć Twoje automatyzacje. Uruchomienie jest możliwe dopiero po Twojej zgodzie.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Po włączeniu AI Portal na tym komputerze, zalogowany na Twoje konto, może wyświetlać listę Twoich automatyzacji oraz ich historię uruchomień. Może uruchomić automatyzację dopiero po Twojej zgodzie, a Automation Portal wcześniej zapyta Cię ponownie. Wyłącz, aby przestać udostępniać.</value>
+  </data>
 </root>

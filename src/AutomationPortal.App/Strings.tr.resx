@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Paylaşılan bağlantı: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Diğer Portal uygulamalarının otomasyonlarımı kullanmasına izin ver</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Varsayılan olarak kapalıdır. Bu bilgisayardaki AI Portal'ın otomasyonlarınızı görebilmesi için açın. Yalnızca siz izin verdikten sonra çalıştırabilir.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Açık olduğunda, bu bilgisayarda sizin hesabınızla oturum açmış AI Portal otomasyonlarınızı listeleyebilir ve çalıştırma geçmişini görebilir. Yalnızca siz izin verdikten sonra çalıştırabilir ve Automation Portal önce size yeniden sorar. Paylaşımı durdurmak için kapatın.</value>
+  </data>
 </root>

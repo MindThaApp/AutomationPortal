@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>رابط مُشارَك: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>السماح لتطبيقات Portal الأخرى باستخدام أتمتتي</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>متوقف افتراضياً. فعّله للسماح لـ AI Portal على هذا الكمبيوتر برؤية أتمتاتك. لا يمكنه تشغيل أيٍّ منها إلا بعد سماحك.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>عند التفعيل، يمكن لـ AI Portal على هذا الكمبيوتر، والمسجّل الدخول باسمك، عرض قائمة أتمتاتك وسجل تشغيلها. لا يمكنه تشغيل أيٍّ منها إلا بعد سماحك، وسيطلب Automation Portal تأكيدك مرة أخرى أولاً. أوقفه لإيقاف المشاركة.</value>
+  </data>
 </root>

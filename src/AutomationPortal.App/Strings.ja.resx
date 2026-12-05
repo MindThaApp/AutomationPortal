@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>共有されたリンク: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>他の Portal アプリにオートメーションの使用を許可する</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>既定ではオフです。この PC 上の AI Portal からオートメーションを参照できるようにするにはオンにしてください。許可した場合にのみ実行できます。</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>オンにすると、この PC であなたとしてサインインしている AI Portal がオートメーションの一覧や実行履歴を確認できるようになります。実行できるのはあなたが許可した後のみで、Automation Portal が事前に再度確認します。共有を停止するにはオフにしてください。</value>
+  </data>
 </root>

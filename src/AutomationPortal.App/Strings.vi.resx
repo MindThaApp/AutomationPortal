@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Liên kết đã chia sẻ: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Cho phép các ứng dụng Portal khác sử dụng tự động hóa của tôi</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Mặc định đang tắt. Bật tùy chọn này để AI Portal trên máy tính này xem được các tự động hóa của bạn. Ứng dụng chỉ có thể chạy một tự động hóa sau khi bạn cho phép.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Khi bật, AI Portal trên máy tính này đăng nhập bằng tài khoản của bạn có thể xem danh sách tự động hóa và lịch sử chạy của chúng. Ứng dụng chỉ có thể chạy sau khi bạn cho phép, và Automation Portal sẽ hỏi lại bạn trước. Tắt để ngừng chia sẻ.</value>
+  </data>
 </root>

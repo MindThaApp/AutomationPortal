@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Gedeelde link: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Andere Portal-apps mijn automatiseringen laten gebruiken</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Standaard uitgeschakeld. Schakel dit in zodat AI Portal op deze pc uw automatiseringen kan zien. Een automatisering kan pas worden uitgevoerd nadat u toestemming geeft.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Wanneer ingeschakeld kan AI Portal op deze pc, aangemeld met uw account, uw automatiseringen bekijken en de uitvoeringsgeschiedenis zien. Er kan er pas een worden uitgevoerd nadat u toestemming geeft en Automation Portal vraagt het eerst nogmaals. Schakel uit om te stoppen met delen.</value>
+  </data>
 </root>

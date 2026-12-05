@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>ลิงก์ที่แชร์: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>อนุญาตให้แอป Portal อื่นใช้การทำงานอัตโนมัติของฉัน</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>ปิดไว้โดยค่าเริ่มต้น เปิดใช้เพื่อให้ AI Portal บนพีซีเครื่องนี้มองเห็นการทำงานอัตโนมัติของคุณ โดยจะสั่งทำงานได้ก็ต่อเมื่อคุณอนุญาตแล้วเท่านั้น</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>เมื่อเปิดอยู่ AI Portal บนพีซีเครื่องนี้ที่ลงชื่อเข้าใช้ด้วยบัญชีของคุณจะสามารถดูรายการการทำงานอัตโนมัติและประวัติการทำงานได้ โดยจะสั่งทำงานได้หลังจากที่คุณอนุญาตเท่านั้น และ Automation Portal จะถามยืนยันจากคุณอีกครั้งก่อน ปิดสวิตช์นี้เพื่อหยุดการแชร์</value>
+  </data>
 </root>

@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Link condiviso: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Consenti ad altre app Portal di usare le mie automazioni</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Disattivato per impostazione predefinita. Attivalo per consentire ad AI Portal su questo PC di vedere le tue automazioni. Può eseguirne una solo dopo la tua autorizzazione.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>Se attivato, AI Portal su questo PC, connesso con il tuo account, può elencare le tue automazioni e vederne la cronologia di esecuzione. Può eseguirne una solo dopo la tua autorizzazione e Automation Portal ti chiederà comunque conferma prima. Disattivalo per interrompere la condivisione.</value>
+  </data>
 </root>

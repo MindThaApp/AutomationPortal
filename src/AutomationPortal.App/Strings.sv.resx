@@ -2718,4 +2718,13 @@
   <data name="Share_SharedLink" xml:space="preserve">
     <value>Delad länk: {0}</value>
   </data>
+  <data name="SettingsPage_PortalToolsTitle" xml:space="preserve">
+    <value>Tillåt att andra Portal-appar använder mina automatiseringar</value>
+  </data>
+  <data name="SettingsPage_PortalToolsTip" xml:space="preserve">
+    <value>Avstängt som standard. Aktivera för att låta AI Portal på den här datorn se dina automatiseringar. Den kan bara köra en efter att du tillåter det.</value>
+  </data>
+  <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
+    <value>När detta är på kan AI Portal på den här datorn, inloggad som du, lista dina automatiseringar och se deras körningshistorik. Den kan bara köra en efter att du tillåter det, och Automation Portal frågar dig igen först. Stäng av för att sluta dela.</value>
+  </data>
 </root>
