@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>चालू होने पर, इस पीसी पर आपके नाम से साइन-इन किया गया AI Portal आपके ऑटोमेशन की सूची और उनका रन इतिहास देख सकता है। यह आपकी अनुमति के बाद ही किसी को चला सकता है, और Automation Portal पहले आपसे दोबारा पूछेगा। साझा करना बंद करने के लिए इसे बंद करें।</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>लिंक और डेटा हटाएँ</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Automation Portal द्वारा जोड़े गए शॉर्टकट, स्टार्ट मेन्यू प्रविष्टियाँ, राइट-क्लिक मेन्यू आइटम और फ़ाइल प्रकार हटाता है, और वैकल्पिक रूप से आपका डेटा भी। आपकी अपनी फ़ाइलों को कभी नहीं छुआ जाता।</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>लिंक हटाएँ…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>लिंक और डेटा हटाएँ…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>यह Automation Portal द्वारा जोड़े गए डेस्कटॉप और स्टार्ट मेन्यू शॉर्टकट, राइट-क्लिक मेन्यू आइटम और फ़ाइल प्रकार हटाता है। आपके शॉर्टकट, सेटिंग और फ़ाइलें बनी रहती हैं।</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>लिंक हटा दिए गए।</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>यह लिंक हटाता है, फिर आपका Automation Portal डेटा (शॉर्टकट, सेटिंग, इतिहास और पिछले संस्करण) दस्तावेज़ में एक नए फ़ोल्डर में कॉपी करता है, कॉपी की जाँच करता है, और उसके बाद ही मूल फ़ाइलें हटाता है। आपकी अपनी फ़ाइलों को कभी नहीं छुआ जाता, और इसके बाद ऐप बंद हो जाएगा। जारी रखें?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>हटाने के लिए कोई डेटा नहीं था।</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>हो गया। आपका डेटा हटाने से पहले {0} में कॉपी किया गया।</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>कुछ गलत हो गया, इसलिए आपका कोई डेटा नहीं हटाया गया। {0}</value></data>
 </root>

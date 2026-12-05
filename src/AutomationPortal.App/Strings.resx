@@ -907,4 +907,15 @@
   <data name="SettingsPage_PortalToolsTitle" xml:space="preserve"><value>Let other Portal apps use my automations</value></data>
   <data name="SettingsPage_PortalToolsTip" xml:space="preserve"><value>Off by default. Turn it on to let AI Portal on this PC see your automations. It can only run one after you allow it.</value></data>
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve"><value>When on, AI Portal on this PC, signed in as you, can list your automations and see their run history. It can only run one after you allow it, and Automation Portal asks you again first. Turn it off to stop sharing.</value></data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Remove links and data</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Take away the shortcuts, Start menu entries, right-click menu items and file type Automation Portal added, and optionally your data. Your own files are never touched.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Remove links…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Remove links and data…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Remove</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>This removes the desktop and Start menu shortcuts, the right-click menu items and the file type Automation Portal added. Your shortcuts, settings and files stay.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>The links were removed.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>This removes the links, then copies your Automation Portal data (shortcuts, settings, history and earlier versions) to a new folder in Documents, checks the copy, and only then removes the originals. Your own files are never touched, and the app closes afterwards. Continue?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>There was no data to remove.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Done. Your data was copied to {0} before it was removed.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Something went wrong, so nothing was removed from your data. {0}</value></data>
 </root>

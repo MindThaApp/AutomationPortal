@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>عند التفعيل، يمكن لـ AI Portal على هذا الكمبيوتر، والمسجّل الدخول باسمك، عرض قائمة أتمتاتك وسجل تشغيلها. لا يمكنه تشغيل أيٍّ منها إلا بعد سماحك، وسيطلب Automation Portal تأكيدك مرة أخرى أولاً. أوقفه لإيقاف المشاركة.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>إزالة الروابط والبيانات</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>يزيل الاختصارات وعناصر قائمة ابدأ وعناصر قائمة النقر بزر الماوس الأيمن ونوع الملف التي أضافها Automation Portal، ويمكنه أيضًا إزالة بياناتك اختياريًا. لا تُمَسّ ملفاتك الخاصة أبدًا.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>إزالة الروابط…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>إزالة الروابط والبيانات…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>إزالة</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>سيؤدي هذا إلى إزالة اختصارات سطح المكتب وقائمة ابدأ وعناصر قائمة النقر بزر الماوس الأيمن ونوع الملف التي أضافها Automation Portal. تبقى اختصاراتك وإعداداتك وملفاتك.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>تمت إزالة الروابط.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>سيزيل هذا الروابط، ثم ينسخ بيانات Automation Portal (الاختصارات والإعدادات والسجل والإصدارات السابقة) إلى مجلد جديد في المستندات، ويتحقق من النسخة، وبعد ذلك فقط يزيل الأصول. لا تُمَسّ ملفاتك الخاصة أبدًا، وسيُغلق التطبيق بعد ذلك. هل تريد المتابعة؟</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>لم تكن هناك بيانات لإزالتها.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>تم. نُسخت بياناتك إلى {0} قبل إزالتها.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>حدث خطأ، لذا لم تتم إزالة أي من بياناتك. {0}</value></data>
 </root>

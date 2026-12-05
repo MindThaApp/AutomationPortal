@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>Açık olduğunda, bu bilgisayarda sizin hesabınızla oturum açmış AI Portal otomasyonlarınızı listeleyebilir ve çalıştırma geçmişini görebilir. Yalnızca siz izin verdikten sonra çalıştırabilir ve Automation Portal önce size yeniden sorar. Paylaşımı durdurmak için kapatın.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Bağlantıları ve verileri kaldır</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Automation Portal'ın eklediği kısayolları, Başlat menüsü girdilerini, sağ tık menüsü öğelerini ve dosya türünü, isteğe bağlı olarak da verilerinizi kaldırır. Kendi dosyalarınıza asla dokunulmaz.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Bağlantıları kaldır…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Bağlantıları ve verileri kaldır…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Bu işlem, Automation Portal'ın eklediği masaüstü ve Başlat menüsü kısayollarını, sağ tık menüsü öğelerini ve dosya türünü kaldırır. Kısayollarınız, ayarlarınız ve dosyalarınız kalır.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Bağlantılar kaldırıldı.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Bu işlem bağlantıları kaldırır, ardından Automation Portal verilerinizi (kısayollar, ayarlar, geçmiş ve önceki sürümler) Belgeler içinde yeni bir klasöre kopyalar, kopyayı denetler ve ancak sonra özgün dosyaları kaldırır. Kendi dosyalarınıza asla dokunulmaz ve uygulama sonra kapanır. Devam edilsin mi?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Kaldırılacak veri yoktu.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Tamam. Verileriniz kaldırılmadan önce {0} konumuna kopyalandı.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Bir sorun oluştu, bu yüzden verilerinizden hiçbiri kaldırılmadı. {0}</value></data>
 </root>

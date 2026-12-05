@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>Quando ativado, o AI Portal neste PC, conectado à sua conta, pode listar suas automações e ver o histórico de execuções. Ele só pode executar uma após a sua permissão, e o Automation Portal pergunta novamente antes. Desative para parar de compartilhar.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Remover links e dados</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Remove os atalhos, as entradas do menu Iniciar, os itens do menu de contexto e o tipo de arquivo que o Automation Portal adicionou e, opcionalmente, seus dados. Seus próprios arquivos nunca são tocados.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Remover links…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Remover links e dados…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Remover</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Isso remove os atalhos da área de trabalho e do menu Iniciar, os itens do menu de contexto e o tipo de arquivo que o Automation Portal adicionou. Seus atalhos, configurações e arquivos permanecem.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Os links foram removidos.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Isso remove os links, depois copia seus dados do Automation Portal (atalhos, configurações, histórico e versões anteriores) para uma nova pasta em Documentos, verifica a cópia e só então remove os originais. Seus próprios arquivos nunca são tocados e o aplicativo é fechado depois. Continuar?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Não havia dados para remover.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Pronto. Seus dados foram copiados para {0} antes de serem removidos.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Algo deu errado, então nada dos seus dados foi removido. {0}</value></data>
 </root>

@@ -492,6 +492,27 @@ public partial class SettingsPage : UserControl, IAppPage
     // ---- notifications / links / about ----------------------------------------------------
 
     private void OnSoundToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.UiSettings.Update(d => d.PlayRunSounds = SoundToggle.IsChecked == true); }
+    private async void OnRemoveLinks(object sender, RoutedEventArgs e)
+    {
+        var owner = Owner;
+        if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinks"), Strings.Get("SettingsPage_RemoveLinksConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
+        _host.RemoveLinks();
+        await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RemoveLinksDone"));
+    }
+
+    private async void OnRemoveLinksAndData(object sender, RoutedEventArgs e)
+    {
+        var owner = Owner;
+        if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinksAndData"), Strings.Get("SettingsPage_RemoveDataConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
+        var r = _host.RemoveLinksAndData();
+        var text = r.Completed
+            ? (r.BackupFolder is null ? Strings.Get("SettingsPage_RemoveDataNothing") : string.Format(Strings.Get("SettingsPage_RemoveDataDone"), r.BackupFolder))
+            : string.Format(Strings.Get("SettingsPage_RemoveDataProblem"), string.Join(Environment.NewLine, r.Problems));
+        if (r.Kept.Count > 0) text += Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, r.Kept);
+        await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), text);
+        if (r.Completed) _host.Exit();
+    }
+
     private void OnPortalToolsToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.ShareWithPortalApps = PortalToolsToggle.IsChecked == true); }
     private void OnCrashReportsToggle(object sender, RoutedEventArgs e)
     {

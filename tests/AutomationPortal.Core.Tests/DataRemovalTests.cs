@@ -1,0 +1,83 @@
+using AutomationPortal.Core;
+using Xunit;
+
+namespace AutomationPortal.Core.Tests;
+
+public sealed class DataRemovalTests : IDisposable
+{
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "ap-dr-" + Guid.NewGuid().ToString("N")[..8]);
+    public DataRemovalTests() => Directory.CreateDirectory(_root);
+    public void Dispose() { try { Directory.Delete(_root, true); } catch { } }
+
+    private AutomationPortalPaths Paths(string? library = null) =>
+        new(Path.Combine(_root, "roam"), Path.Combine(_root, "local"), library, null, null);
+
+    private static void Write(string path, string text) { Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, text); }
+
+    [Fact]
+    public void Copies_verifies_then_removes_only_known_files()
+    {
+        var p = Paths();
+        Write(p.SettingsFile, "s"); Write(p.ShortcutFile(Guid.NewGuid()), "sc"); Write(Path.Combine(p.HistoryFolder, "runs-2026-12.jsonl"), "h");
+        var stranger = Path.Combine(p.RoamingRoot, "notes-from-user.txt"); Write(stranger, "mine");
+        var backupParent = Path.Combine(_root, "docs");
+
+        var r = DataRemoval.BackupAndRemove(p, backupParent, new DateTime(2026, 12, 5));
+
+        Assert.True(r.Completed);
+        Assert.Equal(3, r.FilesCopied); Assert.Equal(3, r.FilesRemoved);
+        Assert.True(File.Exists(Path.Combine(r.BackupFolder!, "settings.json")));
+        Assert.False(File.Exists(p.SettingsFile));
+        Assert.True(File.Exists(stranger));           // unknown file is never touched
+        Assert.False(Directory.Exists(p.ShortcutsFolder)); // emptied folder removed non-recursively
+    }
+
+    [Fact]
+    public void Backup_folder_is_never_reused()
+    {
+        var p = Paths(); Write(p.SettingsFile, "s");
+        var parent = Path.Combine(_root, "docs");
+        var first = DataRemoval.UniqueBackupFolder(parent, new DateTime(2026, 12, 5));
+        Directory.CreateDirectory(first);
+        var second = DataRemoval.UniqueBackupFolder(parent, new DateTime(2026, 12, 5));
+        Assert.NotEqual(first, second);
+        Assert.EndsWith("(2)", second);
+    }
+
+    [Fact]
+    public void Library_outside_the_app_folder_is_left_alone()
+    {
+        var lib = Path.Combine(_root, "OneDrive", "MyLib");
+        var p = Paths(lib);
+        Write(p.SettingsFile, "s"); Write(p.ShortcutFile(Guid.NewGuid()), "sc");
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now);
+        Assert.True(r.Completed);
+        Assert.Single(Directory.GetFiles(p.ShortcutsFolder));
+        Assert.Contains(r.Kept, k => k.Contains("library folder"));
+    }
+
+    [Fact]
+    public void Nothing_is_removed_when_the_copy_cannot_be_made()
+    {
+        var p = Paths(); Write(p.SettingsFile, "s");
+        var blocker = Path.Combine(_root, "blocker"); File.WriteAllText(blocker, "x"); // a file where the parent folder must go
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(blocker, "docs"), DateTime.Now);
+        Assert.False(r.Completed);
+        Assert.True(File.Exists(p.SettingsFile));
+    }
+
+    [Fact]
+    public void Nothing_to_remove_makes_no_backup_folder()
+    {
+        var r = DataRemoval.BackupAndRemove(Paths(), Path.Combine(_root, "docs"), DateTime.Now);
+        Assert.Null(r.BackupFolder); Assert.False(Directory.Exists(Path.Combine(_root, "docs")));
+    }
+
+    [Fact]
+    public void IsInside_rejects_sibling_prefixes()
+    {
+        Assert.True(DataRemoval.IsInside(@"C:\a\b\Library", @"C:\a\b"));
+        Assert.False(DataRemoval.IsInside(@"C:\a\bb\Library", @"C:\a\b"));
+        Assert.False(DataRemoval.IsInside(@"C:\a\b", @"C:\a\b"));
+    }
+}

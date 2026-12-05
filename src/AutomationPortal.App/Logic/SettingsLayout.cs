@@ -57,6 +57,7 @@ public static class SettingsLayout
         new SettingsItem(Strings.Get("SettingsLayout_ShowAdvancedActions"), SettingsSection.Advanced),
         new SettingsItem(Strings.Get("SettingsPage_CrashReportsTitle"), SettingsSection.Privacy),
         new SettingsItem(Strings.Get("SettingsPage_PortalToolsTitle"), SettingsSection.Privacy),
+        new SettingsItem(Strings.Get("SettingsPage_RemoveTitle"), SettingsSection.Privacy),
         new SettingsItem("VersionText", SettingsSection.About),
     };
 

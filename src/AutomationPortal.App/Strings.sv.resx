@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>När detta är på kan AI Portal på den här datorn, inloggad som du, lista dina automatiseringar och se deras körningshistorik. Den kan bara köra en efter att du tillåter det, och Automation Portal frågar dig igen först. Stäng av för att sluta dela.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Ta bort länkar och data</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Tar bort genvägarna, Start-menyposterna, högerklicksmenyposterna och filtypen som Automation Portal lade till, och om du vill dina data. Dina egna filer rörs aldrig.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Ta bort länkar…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Ta bort länkar och data…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Detta tar bort genvägarna på skrivbordet och i Start-menyn, högerklicksmenyposterna och filtypen som Automation Portal lade till. Dina genvägar, inställningar och filer finns kvar.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Länkarna har tagits bort.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Detta tar bort länkarna, kopierar sedan dina Automation Portal-data (genvägar, inställningar, historik och tidigare versioner) till en ny mapp i Dokument, kontrollerar kopian och tar först därefter bort originalen. Dina egna filer rörs aldrig, och appen stängs efteråt. Fortsätta?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Det fanns inga data att ta bort.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Klart. Dina data kopierades till {0} innan de togs bort.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Något gick fel, så inga av dina data togs bort. {0}</value></data>
 </root>

@@ -1,0 +1,192 @@
+using System.Security.Cryptography;
+
+namespace AutomationPortal.Core;
+
+/// <summary>What <see cref="DataRemoval.BackupAndRemove"/> did.</summary>
+/// <param name="BackupFolder">The new folder holding the copy, or null when nothing was copied.</param>
+/// <param name="FilesCopied">Files copied and verified.</param>
+/// <param name="FilesRemoved">Original files removed after the copy was verified.</param>
+/// <param name="Kept">Things that were left alone on purpose (with the reason).</param>
+/// <param name="Problems">Anything that went wrong. When the copy failed, nothing was removed.</param>
+public sealed record DataRemovalResult(string? BackupFolder, int FilesCopied, int FilesRemoved, IReadOnlyList<string> Kept, IReadOnlyList<string> Problems)
+{
+    public bool Completed => Problems.Count == 0;
+}
+
+/// <summary>
+/// "Remove links and data": the data half. It never deletes first. It copies the app's own data into a new folder, checks every copy
+/// (length and SHA-256), and only then removes the originals one file at a time, again checking each file is still exactly what was copied.
+/// Nothing is removed recursively, so a file the app didn't know about stays where it is.
+/// Only places the app itself creates are touched: its settings and data files and its history, versions, deleted-shortcuts, file-change,
+/// log and icon folders. A library folder the user moved somewhere else is never touched. Symbolic links and junctions are never followed.
+/// </summary>
+public static class DataRemoval
+{
+    /// <summary>The folders and files that make up the app's own data, by group, as (name inside the backup, path, isFolder).</summary>
+    internal static IReadOnlyList<(string Name, string Path, bool IsFolder)> Targets(AutomationPortalPaths p, List<string>? kept = null)
+    {
+        var list = new List<(string, string, bool)>
+        {
+            ("settings.json", p.SettingsFile, false),
+            ("reminders.json", p.RemindersFile, false),
+            ("saved-values.json", p.SavedValuesFile, false),
+            ("Deleted", p.DeletedFolder, true),
+            ("Versions", p.VersionsFolder, true),
+            ("history", p.HistoryFolder, true),
+            ("file-changes", p.JournalFolder, true),
+        };
+        // The library: only when it lives inside the app's own folder. A library the user placed elsewhere (OneDrive, a drive of their own) is theirs.
+        if (IsInside(p.LibraryFolder, p.RoamingRoot))
+        {
+            list.Add(("Library\\shortcuts", p.ShortcutsFolder, true));
+            list.Add(("Library\\folders.json", p.FoldersFile, false));
+            list.Add(("Library\\automations.json", p.AutomationsFile, false));
+        }
+        else kept?.Add($"Your library folder ({p.LibraryFolder}) is outside the app's own folder, so it was left exactly as it is.");
+        return list;
+    }
+
+    /// <summary>True when <paramref name="path"/> is strictly inside <paramref name="root"/> (full paths compared, no symbolic-link tricks).</summary>
+    internal static bool IsInside(string path, string root)
+    {
+        var p = Path.GetFullPath(path).TrimEnd('\\', '/') + "\\";
+        var r = Path.GetFullPath(root).TrimEnd('\\', '/') + "\\";
+        return p.Length > r.Length && p.StartsWith(r, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>A folder name that doesn't exist yet: "Automation Portal backup 2026-12-05", then "... (2)", "... (3)".</summary>
+    internal static string UniqueBackupFolder(string parent, DateTime now)
+    {
+        var baseName = $"Automation Portal backup {now:yyyy-MM-dd}";
+        var candidate = Path.Combine(parent, baseName);
+        for (var i = 2; Directory.Exists(candidate) || File.Exists(candidate); i++) candidate = Path.Combine(parent, $"{baseName} ({i})");
+        return candidate;
+    }
+
+    private static bool IsReparsePoint(string path)
+    {
+        try { return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+    }
+
+    private static string Hash(string path)
+    {
+        using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        return Convert.ToHexString(SHA256.HashData(fs));
+    }
+
+    private sealed record Item(string Source, string Copy, long Length, string Hash);
+
+    /// <summary>
+    /// Copies the app's data into a new folder inside <paramref name="backupParent"/>, verifies it, then removes the originals.
+    /// If anything in the copy can't be verified, nothing is removed.
+    /// </summary>
+    public static DataRemovalResult BackupAndRemove(AutomationPortalPaths paths, string backupParent, DateTime now)
+    {
+        var kept = new List<string>();
+        var problems = new List<string>();
+        var items = new List<Item>();
+        var dirs = new List<string>();
+        var targets = Targets(paths, kept);
+        if (File.Exists(paths.SecretsFile)) kept.Add("Saved keys (secrets.dat) were not copied or removed. They are encrypted for this PC only; delete the file by hand if you want them gone.");
+
+        // 1. List what exists. Links and junctions are never followed or copied.
+        var plan = new List<(string Source, string RelName)>();
+        foreach (var (name, path, isFolder) in targets)
+        {
+            if (isFolder)
+            {
+                if (!Directory.Exists(path)) continue;
+                if (IsReparsePoint(path)) { kept.Add($"{path} is a link, so it was left alone."); continue; }
+                dirs.Add(path);
+                var stack = new Stack<string>(); stack.Push(path);
+                while (stack.Count > 0)
+                {
+                    var d = stack.Pop();
+                    try
+                    {
+                        foreach (var sub in Directory.EnumerateDirectories(d))
+                        {
+                            if (IsReparsePoint(sub)) { kept.Add($"{sub} is a link, so it was left alone."); continue; }
+                            dirs.Add(sub); stack.Push(sub);
+                        }
+                        foreach (var f in Directory.EnumerateFiles(d))
+                        {
+                            if (IsReparsePoint(f)) { kept.Add($"{f} is a link, so it was left alone."); continue; }
+                            plan.Add((f, Path.Combine(name, Path.GetRelativePath(path, f))));
+                        }
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problems.Add($"Couldn't list {d}: {ex.Message}"); }
+                }
+            }
+            else if (File.Exists(path))
+            {
+                if (IsReparsePoint(path)) { kept.Add($"{path} is a link, so it was left alone."); continue; }
+                plan.Add((path, name));
+            }
+        }
+        if (problems.Count > 0) return new DataRemovalResult(null, 0, 0, kept, problems);
+        if (plan.Count == 0) return new DataRemovalResult(null, 0, 0, kept, problems);
+
+        // 2. Copy into a brand-new folder (never into an existing one, never over a file).
+        string backup;
+        try
+        {
+            Directory.CreateDirectory(backupParent);
+            backup = UniqueBackupFolder(backupParent, now);
+            Directory.CreateDirectory(backup);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return new DataRemovalResult(null, 0, 0, kept, new[] { $"Couldn't create the backup folder: {ex.Message}. Nothing was removed." });
+        }
+        foreach (var (src, rel) in plan)
+        {
+            try
+            {
+                var dest = Path.Combine(backup, rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                File.Copy(src, dest, overwrite: false);
+                var len = new FileInfo(src).Length;
+                var h = Hash(src);
+                // 3. Verify the copy before anything is removed.
+                if (new FileInfo(dest).Length != len || Hash(dest) != h) { problems.Add($"The copy of {src} didn't match."); break; }
+                items.Add(new Item(src, dest, len, h));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                problems.Add($"Couldn't copy {src}: {ex.Message}");
+                break;
+            }
+        }
+        if (problems.Count > 0)
+        {
+            problems.Add("Nothing was removed. The partial backup was left in " + backup + ".");
+            return new DataRemovalResult(backup, items.Count, 0, kept, problems);
+        }
+
+        // 4. Remove originals one by one, only if each is still exactly what was copied. No recursive deletes.
+        var removed = 0;
+        foreach (var it in items)
+        {
+            try
+            {
+                if (!File.Exists(it.Source)) continue;
+                if (new FileInfo(it.Source).Length != it.Length || Hash(it.Source) != it.Hash) { kept.Add($"{it.Source} changed after the copy, so it was kept."); continue; }
+                File.Delete(it.Source);
+                removed++;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                kept.Add($"{it.Source} is in use, so it was kept ({ex.Message}).");
+            }
+        }
+        // Empty folders only (non-recursive), deepest first.
+        foreach (var d in dirs.OrderByDescending(x => x.Length))
+        {
+            try { if (Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any()) Directory.Delete(d, recursive: false); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        return new DataRemovalResult(backup, items.Count, removed, kept, problems);
+    }
+}

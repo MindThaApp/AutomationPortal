@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>开启后，在此电脑上以您的身份登录的 AI Portal 可以列出您的自动化并查看其运行历史记录。只有在您允许后才能运行，且 Automation Portal 会先再次向您确认。关闭即可停止共享。</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>移除链接和数据</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>移除 Automation Portal 添加的快捷方式、开始菜单项、右键菜单项和文件类型，也可选择移除您的数据。您自己的文件绝不会被触及。</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>移除链接…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>移除链接和数据…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>这将移除 Automation Portal 添加的桌面和开始菜单快捷方式、右键菜单项和文件类型。您的快捷方式、设置和文件会保留。</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>链接已移除。</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>这将先移除链接，然后把您的 Automation Portal 数据（快捷方式、设置、历史记录和早期版本）复制到“文档”中的新文件夹，核对副本后才会移除原件。您自己的文件绝不会被触及，之后应用会关闭。要继续吗？</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>没有可移除的数据。</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>完成。您的数据在移除之前已复制到 {0}。</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>出了点问题，因此没有移除您的任何数据。{0}</value></data>
 </root>

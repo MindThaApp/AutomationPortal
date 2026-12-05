@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>Wenn aktiviert, kann AI Portal auf diesem PC (mit Ihrem Konto angemeldet) Ihre Automatisierungen auflisten und deren Ausführungsverlauf einsehen. Es kann eine Automatisierung erst ausführen, nachdem Sie dies erlauben, und Automation Portal fragt Sie zuvor erneut. Deaktivieren Sie die Option, um das Teilen zu beenden.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Verknüpfungen und Daten entfernen</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Entfernt die von Automation Portal hinzugefügten Verknüpfungen, Startmenü-Einträge, Kontextmenü-Einträge und den Dateityp, auf Wunsch auch Ihre Daten. Ihre eigenen Dateien werden nie angetastet.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Verknüpfungen entfernen…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Verknüpfungen und Daten entfernen…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Dies entfernt die Desktop- und Startmenü-Verknüpfungen, die Kontextmenü-Einträge und den Dateityp, die Automation Portal hinzugefügt hat. Ihre Shortcuts, Einstellungen und Dateien bleiben erhalten.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Die Verknüpfungen wurden entfernt.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Dies entfernt die Verknüpfungen, kopiert dann Ihre Automation-Portal-Daten (Shortcuts, Einstellungen, Verlauf und frühere Versionen) in einen neuen Ordner unter Dokumente, prüft die Kopie und entfernt erst danach die Originale. Ihre eigenen Dateien werden nie angetastet, und die App wird anschließend geschlossen. Fortfahren?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Es gab keine Daten zu entfernen.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Fertig. Ihre Daten wurden vor dem Entfernen nach {0} kopiert.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Etwas ist schiefgegangen, daher wurde nichts von Ihren Daten entfernt. {0}</value></data>
 </root>

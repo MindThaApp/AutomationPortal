@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>เมื่อเปิดอยู่ AI Portal บนพีซีเครื่องนี้ที่ลงชื่อเข้าใช้ด้วยบัญชีของคุณจะสามารถดูรายการการทำงานอัตโนมัติและประวัติการทำงานได้ โดยจะสั่งทำงานได้หลังจากที่คุณอนุญาตเท่านั้น และ Automation Portal จะถามยืนยันจากคุณอีกครั้งก่อน ปิดสวิตช์นี้เพื่อหยุดการแชร์</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>ลบลิงก์และข้อมูล</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>ลบทางลัด รายการเมนูเริ่ม รายการเมนูคลิกขวา และชนิดไฟล์ที่ Automation Portal เพิ่มไว้ และลบข้อมูลของคุณได้ตามต้องการ ไฟล์ของคุณเองจะไม่ถูกแตะต้อง</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>ลบลิงก์…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>ลบลิงก์และข้อมูล…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>ลบ</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>การดำเนินการนี้จะลบทางลัดบนเดสก์ท็อปและเมนูเริ่ม รายการเมนูคลิกขวา และชนิดไฟล์ที่ Automation Portal เพิ่มไว้ ทางลัด การตั้งค่า และไฟล์ของคุณจะยังอยู่</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>ลบลิงก์แล้ว</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>การดำเนินการนี้จะลบลิงก์ จากนั้นคัดลอกข้อมูล Automation Portal ของคุณ (ทางลัด การตั้งค่า ประวัติ และเวอร์ชันก่อนหน้า) ไปยังโฟลเดอร์ใหม่ในเอกสาร ตรวจสอบสำเนา แล้วจึงลบต้นฉบับ ไฟล์ของคุณเองจะไม่ถูกแตะต้อง และแอปจะปิดหลังจากนั้น ดำเนินการต่อไหม</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>ไม่มีข้อมูลให้ลบ</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>เสร็จแล้ว ข้อมูลของคุณถูกคัดลอกไปที่ {0} ก่อนที่จะถูกลบ</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>เกิดข้อผิดพลาด จึงไม่มีข้อมูลของคุณถูกลบ {0}</value></data>
 </root>

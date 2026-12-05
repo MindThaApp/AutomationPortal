@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>Khi bật, AI Portal trên máy tính này đăng nhập bằng tài khoản của bạn có thể xem danh sách tự động hóa và lịch sử chạy của chúng. Ứng dụng chỉ có thể chạy sau khi bạn cho phép, và Automation Portal sẽ hỏi lại bạn trước. Tắt để ngừng chia sẻ.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Xóa liên kết và dữ liệu</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Xóa các lối tắt, mục menu Start, mục menu chuột phải và loại tệp mà Automation Portal đã thêm, và tùy chọn xóa cả dữ liệu của bạn. Tệp của riêng bạn không bao giờ bị đụng đến.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Xóa liên kết…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Xóa liên kết và dữ liệu…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Xóa</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Thao tác này xóa các lối tắt trên màn hình nền và menu Start, các mục menu chuột phải và loại tệp mà Automation Portal đã thêm. Lối tắt, cài đặt và tệp của bạn vẫn được giữ lại.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Đã xóa các liên kết.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Thao tác này xóa các liên kết, sau đó sao chép dữ liệu Automation Portal của bạn (lối tắt, cài đặt, lịch sử và các phiên bản trước) vào một thư mục mới trong Documents, kiểm tra bản sao, rồi mới xóa bản gốc. Tệp của riêng bạn không bao giờ bị đụng đến, và ứng dụng sẽ đóng sau đó. Tiếp tục?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Không có dữ liệu để xóa.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Xong. Dữ liệu của bạn đã được sao chép vào {0} trước khi bị xóa.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Đã xảy ra sự cố nên không có dữ liệu nào của bạn bị xóa. {0}</value></data>
 </root>

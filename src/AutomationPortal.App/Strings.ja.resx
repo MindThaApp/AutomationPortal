@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>オンにすると、この PC であなたとしてサインインしている AI Portal がオートメーションの一覧や実行履歴を確認できるようになります。実行できるのはあなたが許可した後のみで、Automation Portal が事前に再度確認します。共有を停止するにはオフにしてください。</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>リンクとデータを削除</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Automation Portal が追加したショートカット、スタート メニューの項目、右クリック メニューの項目、ファイルの種類を削除します。必要に応じてデータも削除できます。ご自身のファイルには一切触れません。</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>リンクを削除…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>リンクとデータを削除…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>削除</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Automation Portal が追加したデスクトップとスタート メニューのショートカット、右クリック メニューの項目、ファイルの種類を削除します。ショートカット、設定、ファイルは残ります。</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>リンクを削除しました。</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>リンクを削除した後、Automation Portal のデータ (ショートカット、設定、履歴、以前のバージョン) をドキュメント内の新しいフォルダーにコピーし、コピーを確認してから元のデータを削除します。ご自身のファイルには一切触れず、完了後にアプリを閉じます。続行しますか?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>削除するデータはありませんでした。</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>完了しました。データは削除する前に {0} にコピーされました。</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>問題が発生したため、データは何も削除されていません。{0}</value></data>
 </root>

@@ -2727,4 +2727,15 @@
   <data name="SettingsPage_PortalToolsDescription" xml:space="preserve">
     <value>Wanneer ingeschakeld kan AI Portal op deze pc, aangemeld met uw account, uw automatiseringen bekijken en de uitvoeringsgeschiedenis zien. Er kan er pas een worden uitgevoerd nadat u toestemming geeft en Automation Portal vraagt het eerst nogmaals. Schakel uit om te stoppen met delen.</value>
   </data>
+  <data name="SettingsPage_RemoveTitle" xml:space="preserve"><value>Koppelingen en gegevens verwijderen</value></data>
+  <data name="SettingsPage_RemoveDescription" xml:space="preserve"><value>Verwijdert de snelkoppelingen, Start-menu-items, contextmenu-items en het bestandstype die Automation Portal heeft toegevoegd, en desgewenst uw gegevens. Uw eigen bestanden worden nooit aangeraakt.</value></data>
+  <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Koppelingen verwijderen…</value></data>
+  <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Koppelingen en gegevens verwijderen…</value></data>
+  <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Dit verwijdert de snelkoppelingen op het bureaublad en in het Start-menu, de contextmenu-items en het bestandstype die Automation Portal heeft toegevoegd. Uw snelkoppelingen, instellingen en bestanden blijven staan.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>De koppelingen zijn verwijderd.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Dit verwijdert de koppelingen, kopieert daarna uw Automation Portal-gegevens (snelkoppelingen, instellingen, geschiedenis en eerdere versies) naar een nieuwe map in Documenten, controleert de kopie en verwijdert pas daarna de originelen. Uw eigen bestanden worden nooit aangeraakt en de app sluit daarna af. Doorgaan?</value></data>
+  <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Er waren geen gegevens om te verwijderen.</value></data>
+  <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Klaar. Uw gegevens zijn gekopieerd naar {0} voordat ze zijn verwijderd.</value></data>
+  <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Er is iets misgegaan, dus er zijn geen gegevens verwijderd. {0}</value></data>
 </root>
