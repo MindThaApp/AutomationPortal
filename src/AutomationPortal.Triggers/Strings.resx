@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal is shutting down.</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} is already used by {1}. Choose a different keyboard shortcut.</value></data>
+  <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>another Automation Portal feature</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Another app already uses {0}. Choose a different keyboard shortcut.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows wouldn't let Automation Portal use {0} (error {1}). Choose a different keyboard shortcut.</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Keyboard shortcuts aren't available right now. Restart Automation Portal and try again.</value></data>
+  <data name="Hotkey_CantUse" xml:space="preserve"><value>This keyboard shortcut can't be used.</value></data>
+  <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} didn't finish</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Something went wrong. Open Run History for details.</value></data>
+  <data name="Hotkey_Done" xml:space="preserve"><value>Done.</value></data>
+</root>
