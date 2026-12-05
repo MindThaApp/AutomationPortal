@@ -148,4 +148,30 @@ public sealed class DataRemovalTests : IDisposable
         Assert.False(r.Completed);
         Assert.True(File.Exists(p.SettingsFile));
     }
+
+    [Fact]
+    public void A_failed_copy_cleans_up_its_unfinished_backup_and_removes_nothing()
+    {
+        var p = Paths(); Write(p.SettingsFile, "s"); Write(p.RemindersFile, "r");
+        var docs = Path.Combine(_root, "docs");
+        using var lockIt = new FileStream(p.RemindersFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None);   // can't be copied
+        var r = DataRemoval.BackupAndRemove(p, docs, new DateTime(2026, 12, 5));
+        Assert.False(r.Completed);
+        Assert.True(File.Exists(p.SettingsFile));
+        Assert.Null(r.BackupFolder);
+        Assert.False(Directory.Exists(Path.Combine(docs, "Automation Portal backup 2026-12-05")));
+    }
+
+    [Fact]
+    public void Cleanup_never_touches_a_file_the_run_did_not_create()
+    {
+        var p = Paths(); Write(p.SettingsFile, "s"); Write(p.RemindersFile, "r");
+        var docs = Path.Combine(_root, "docs");
+        var stray = Path.Combine(docs, "Automation Portal backup 2026-12-05", "someone-elses.txt");  // only possible if the folder were reused
+        using var lockIt = new FileStream(p.RemindersFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+        Write(stray, "keep me");
+        var r = DataRemoval.BackupAndRemove(p, docs, new DateTime(2026, 12, 5));
+        Assert.True(File.Exists(stray));
+        Assert.True(File.Exists(p.SettingsFile));
+    }
 }

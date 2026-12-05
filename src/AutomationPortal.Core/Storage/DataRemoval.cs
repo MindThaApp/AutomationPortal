@@ -98,6 +98,24 @@ public static class DataRemoval
         return Convert.ToHexString(SHA256.HashData(fs));
     }
 
+    /// <summary>Deletes the files this run copied into <paramref name="backup"/>, then the emptied folders. Returns the backup folder if anything is still in it.</summary>
+    private static string? RemovePartialBackup(string backup, IEnumerable<string> created)
+    {
+        var dirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { backup };
+        foreach (var f in created)
+        {
+            if (!IsInside(f, backup)) continue;
+            try { File.Delete(f); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            for (var d = Path.GetDirectoryName(f); d is not null && IsInside(d, backup); d = Path.GetDirectoryName(d)) dirs.Add(d);
+        }
+        foreach (var d in dirs.OrderByDescending(x => x.Length))
+        {
+            try { if (Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any()) Directory.Delete(d, recursive: false); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        return Directory.Exists(backup) ? backup : null;
+    }
+
     private sealed record Item(string Source, string Copy, long Length, string Hash);
 
     /// <summary>
@@ -175,6 +193,7 @@ public static class DataRemoval
         {
             return new DataRemovalResult(null, 0, 0, kept, new[] { $"Couldn't create the backup folder: {ex.Message}. Nothing was removed." });
         }
+        var created = new List<string>();
         foreach (var (src, rel) in plan)
         {
             try
@@ -182,6 +201,7 @@ public static class DataRemoval
                 var dest = Path.Combine(backup, rel);
                 Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
                 File.Copy(src, dest, overwrite: false);
+                created.Add(dest);
                 // Make sure the copy is on the disk, not only in the system cache, before the original is touched.
                 using (var fs = new FileStream(dest, FileMode.Open, FileAccess.ReadWrite, FileShare.Read)) fs.Flush(true);
                 var len = new FileInfo(src).Length;
@@ -198,8 +218,10 @@ public static class DataRemoval
         }
         if (problems.Count > 0)
         {
-            problems.Add("Nothing was removed. The partial backup was left in " + backup + ".");
-            return new DataRemovalResult(backup, items.Count, 0, kept, problems);
+            // Take back only what this run just created: its own copies, then the folders they sat in (never recursively).
+            var leftover = RemovePartialBackup(backup, created);
+            problems.Add(leftover is null ? "Nothing was removed, and the unfinished backup was cleaned up." : "Nothing was removed. Part of an unfinished backup was left in " + leftover + ".");
+            return new DataRemovalResult(leftover, 0, 0, kept, problems);
         }
 
         // 4. Remove originals one by one, only if each is still exactly what was copied. No recursive deletes.

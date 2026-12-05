@@ -450,11 +450,15 @@ public sealed class WindowsShellIntegration : IShellIntegration
             if (!_o.Packaged)
             {
                 foreach (var root in CascadeRoots) DeleteClasses($@"{root}\shell\{VerbKey}");
+                // The file type and the link protocol are removed only while they still start this copy of the app. Another installed copy
+                // (Store, unpackaged or beta) that registered them since keeps them.
+                var ownsFileType = PointsAtThisApp(ClassesDefault(ProgId + @"\shell\open\command"));
+                var ownsProtocol = PointsAtThisApp(ClassesDefault(@"automationportal\shell\open\command"));
                 using (var ext = Registry.CurrentUser.OpenSubKey(_o.ClassesKey + @"\.autoportal", writable: true))
-                    if (ext?.GetValue(null) as string == ProgId) DeleteClasses(".autoportal");
-                if (ClassesDefault(LegacyExtension) == ProgId) DeleteClasses(LegacyExtension);
-                DeleteClasses(ProgId);
-                DeleteClasses("automationportal");
+                    if (ownsFileType && ext?.GetValue(null) as string == ProgId) DeleteClasses(".autoportal");
+                if (ownsFileType && ClassesDefault(LegacyExtension) == ProgId) DeleteClasses(LegacyExtension);
+                if (ownsFileType) DeleteClasses(ProgId);
+                if (ownsProtocol) DeleteClasses("automationportal");
                 if (_o.NotifyShell) NotifyAssociationsChanged();
             }
             try { if (Directory.Exists(_o.IconsFolder)) Directory.Delete(_o.IconsFolder, true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }

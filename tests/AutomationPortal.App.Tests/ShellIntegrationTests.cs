@@ -83,6 +83,19 @@ public sealed class ShellIntegrationTests : IDisposable
     }
 
     [Fact]
+    public void A_file_type_and_link_another_copy_registered_are_not_removed()
+    {
+        var other = Path.Combine(_root, "OtherCopy", "AutomationPortal.exe");
+        using (var k = Registry.CurrentUser.CreateSubKey(Classes(".autoportal"))) k.SetValue(null, "AutomationPortal.Shortcut");
+        using (var k = Registry.CurrentUser.CreateSubKey(Classes(@"AutomationPortal.Shortcut\shell\open\command"))) k.SetValue(null, $"\"{other}\" \"%1\"");
+        using (var k = Registry.CurrentUser.CreateSubKey(Classes(@"automationportal\shell\open\command"))) k.SetValue(null, $"\"{other}\" --link \"%1\"");
+        _shell.UnregisterAll();
+        Assert.Equal("AutomationPortal.Shortcut", ReadDefault(Classes(".autoportal")));
+        Assert.NotNull(ReadDefault(Classes(@"AutomationPortal.Shortcut\shell\open\command")));
+        Assert.NotNull(ReadDefault(Classes(@"automationportal\shell\open\command")));
+    }
+
+    [Fact]
     public void Another_apps_automationportal_file_type_is_not_removed()
     {
         using (var k = Registry.CurrentUser.CreateSubKey(Classes(".autoportal"))) k.SetValue(null, "SomethingElse.File");
