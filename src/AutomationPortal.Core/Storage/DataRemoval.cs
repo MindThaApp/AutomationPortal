@@ -17,8 +17,8 @@ public sealed record DataRemovalResult(string? BackupFolder, int FilesCopied, in
 /// "Remove links and data": the data half. It never deletes first. It copies the app's own data into a new folder, checks every copy
 /// (length and SHA-256), and only then removes the originals one file at a time, again checking each file is still exactly what was copied.
 /// Nothing is removed recursively, so a file the app didn't know about stays where it is.
-/// Only places the app itself creates are touched: its settings and data files and its history, versions, deleted-shortcuts, file-change,
-/// log and icon folders. A library folder the user moved somewhere else is never touched. Symbolic links and junctions are never followed.
+/// Only places the app itself creates are touched: its settings and data files and its history, versions, deleted-shortcuts, file-change
+/// and log folders (the undo copies inside the file-changes folder are left alone). A library folder the user moved somewhere else is never touched. Symbolic links and junctions are never followed.
 /// </summary>
 public static class DataRemoval
 {
@@ -28,12 +28,14 @@ public static class DataRemoval
         var list = new List<(string, string, bool)>
         {
             ("settings.json", p.SettingsFile, false),
+            ("app-ui.json", Path.Combine(p.RoamingRoot, "app-ui.json"), false),
             ("reminders.json", p.RemindersFile, false),
             ("saved-values.json", p.SavedValuesFile, false),
             ("Deleted", p.DeletedFolder, true),
             ("Versions", p.VersionsFolder, true),
             ("history", p.HistoryFolder, true),
             ("file-changes", p.JournalFolder, true),
+            ("logs", p.LogsFolder, true),
         };
         // The library: only when it lives inside the app's own folder. A library the user placed elsewhere (OneDrive, a drive of their own) is theirs.
         if (IsInside(p.LibraryFolder, p.RoamingRoot))
@@ -41,13 +43,14 @@ public static class DataRemoval
             list.Add(("Library\\shortcuts", p.ShortcutsFolder, true));
             list.Add(("Library\\folders.json", p.FoldersFile, false));
             list.Add(("Library\\automations.json", p.AutomationsFile, false));
+            list.Add(("Library\\snippets.json", Path.Combine(p.LibraryFolder, "snippets.json"), false));
         }
         else kept?.Add($"Your library folder ({p.LibraryFolder}) is outside the app's own folder, so it was left exactly as it is.");
         return list;
     }
 
     /// <summary>True when <paramref name="path"/> is strictly inside <paramref name="root"/> (full paths compared, no symbolic-link tricks).</summary>
-    internal static bool IsInside(string path, string root)
+    public static bool IsInside(string path, string root)
     {
         var p = Path.GetFullPath(path).TrimEnd('\\', '/') + "\\";
         var r = Path.GetFullPath(root).TrimEnd('\\', '/') + "\\";
@@ -67,6 +70,26 @@ public static class DataRemoval
     {
         try { return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+    }
+
+    /// <summary>
+    /// True when the path, or any folder above it up to and including the app's own root, is a link or junction. A link higher up would send
+    /// a delete somewhere else (a synced folder, another drive), so such a path is never touched. A path outside both roots is never touched either.
+    /// </summary>
+    internal static bool ChainHasLink(string path, AutomationPortalPaths p)
+    {
+        var root = IsInside(path, p.RoamingRoot) ? p.RoamingRoot : IsInside(path, p.LocalRoot) ? p.LocalRoot : null;
+        if (root is null) return true;
+        var cur = Path.GetFullPath(path).TrimEnd('\\', '/');
+        var stop = Path.GetFullPath(root).TrimEnd('\\', '/');
+        while (true)
+        {
+            if ((Directory.Exists(cur) || File.Exists(cur)) && IsReparsePoint(cur)) return true;
+            if (string.Equals(cur, stop, StringComparison.OrdinalIgnoreCase)) return false;
+            var parent = Path.GetDirectoryName(cur);
+            if (parent is null) return true;
+            cur = parent;
+        }
     }
 
     private static string Hash(string path)
@@ -92,13 +115,15 @@ public static class DataRemoval
 
         // 1. List what exists. Links and junctions are never followed or copied.
         var plan = new List<(string Source, string RelName)>();
+        var keptUndo = false;
         foreach (var (name, path, isFolder) in targets)
         {
             if (isFolder)
             {
                 if (!Directory.Exists(path)) continue;
-                if (IsReparsePoint(path)) { kept.Add($"{path} is a link, so it was left alone."); continue; }
+                if (ChainHasLink(path, paths)) { kept.Add($"{path} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
                 dirs.Add(path);
+                var isJournal = string.Equals(path, paths.JournalFolder, StringComparison.OrdinalIgnoreCase);
                 var stack = new Stack<string>(); stack.Push(path);
                 while (stack.Count > 0)
                 {
@@ -108,6 +133,12 @@ public static class DataRemoval
                         foreach (var sub in Directory.EnumerateDirectories(d))
                         {
                             if (IsReparsePoint(sub)) { kept.Add($"{sub} is a link, so it was left alone."); continue; }
+                            // The undo copies of files an automation replaced are the user's own files. They stay where they are.
+                            if (isJournal && sub.EndsWith(".backup", StringComparison.OrdinalIgnoreCase))
+                            {
+                                if (!keptUndo) { keptUndo = true; kept.Add("The saved copies that let you undo file changes (the .backup folders in " + path + ") were left where they are, because they hold your own files."); }
+                                continue;
+                            }
                             dirs.Add(sub); stack.Push(sub);
                         }
                         foreach (var f in Directory.EnumerateFiles(d))
@@ -119,10 +150,14 @@ public static class DataRemoval
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problems.Add($"Couldn't list {d}: {ex.Message}"); }
                 }
             }
-            else if (File.Exists(path))
+            else
             {
-                if (IsReparsePoint(path)) { kept.Add($"{path} is a link, so it was left alone."); continue; }
-                plan.Add((path, name));
+                foreach (var (file, rel) in new[] { (path, name), (path + ".bak", name + ".bak") })
+                {
+                    if (!File.Exists(file)) continue;
+                    if (ChainHasLink(file, paths)) { kept.Add($"{file} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
+                    plan.Add((file, rel));
+                }
             }
         }
         if (problems.Count > 0) return new DataRemovalResult(null, 0, 0, kept, problems);
@@ -136,7 +171,7 @@ public static class DataRemoval
             backup = UniqueBackupFolder(backupParent, now);
             Directory.CreateDirectory(backup);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
             return new DataRemovalResult(null, 0, 0, kept, new[] { $"Couldn't create the backup folder: {ex.Message}. Nothing was removed." });
         }
@@ -147,6 +182,8 @@ public static class DataRemoval
                 var dest = Path.Combine(backup, rel);
                 Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
                 File.Copy(src, dest, overwrite: false);
+                // Make sure the copy is on the disk, not only in the system cache, before the original is touched.
+                using (var fs = new FileStream(dest, FileMode.Open, FileAccess.ReadWrite, FileShare.Read)) fs.Flush(true);
                 var len = new FileInfo(src).Length;
                 var h = Hash(src);
                 // 3. Verify the copy before anything is removed.

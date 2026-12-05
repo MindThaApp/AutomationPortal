@@ -238,6 +238,32 @@ public sealed class ShellIntegrationTests : IDisposable
     }
 
     [Fact]
+    public void A_link_the_user_replaced_with_their_own_file_is_kept_on_unregister()
+    {
+        var s = Sc("Mine");
+        _library.Add(s);
+        _shell.AddToDesktop(s);
+        var link = Path.Combine(_root, "Desktop", "Mine.lnk");
+        Assert.True(File.Exists(link));
+        File.WriteAllText(link, "the user's own file, saved over our link");
+        _shell.UnregisterAll();
+        Assert.Equal("the user's own file, saved over our link", File.ReadAllText(link));
+    }
+
+    [Fact]
+    public void Nothing_is_registered_again_after_the_links_were_removed()
+    {
+        var s = Sc("Zap");
+        _library.Add(s);
+        _shell.UnregisterAll();
+        _shell.Suspended = true;
+        _shell.AddToDesktop(s);   // an explicit request still works
+        _shell.Sync(new[] { s });
+        _shell.EnsureRegistered();
+        Assert.Null(ReadDefault(Classes(".autoportal")));
+    }
+
+    [Fact]
     public void A_file_that_is_not_ours_is_never_overwritten_or_removed()
     {
         Directory.CreateDirectory(Path.Combine(_root, "Desktop"));

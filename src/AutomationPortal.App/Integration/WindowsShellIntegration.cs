@@ -36,6 +36,9 @@ public sealed class WindowsShellIntegration : IShellIntegration
     }
 
     private readonly ShellOptions _o;
+
+    /// <summary>When set, nothing is registered or synced any more (after the links were removed on purpose, until the app closes).</summary>
+    public volatile bool Suspended;
     private readonly ShortcutIcons _icons;
     private readonly Func<IReadOnlyList<Shortcut>> _all;
     private readonly object _gate = new();
@@ -115,7 +118,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
     /// </summary>
     public void EnsureRegistered()
     {
-        if (!_o.Enabled || _o.Packaged) return;
+        if (!_o.Enabled || _o.Packaged || Suspended) return;
         RemoveLegacyRegistrations();
         var open = $"\"{_o.ExePath}\" \"%1\"";
         // Links pass through the link switch: Automation Portal then trusts only the link, however its text splits into arguments.
@@ -320,7 +323,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
     /// </summary>
     public void Sync(IReadOnlyList<Shortcut> shortcuts)
     {
-        if (!_o.Enabled) return;
+        if (!_o.Enabled || Suspended) return;
         var byId = shortcuts.ToDictionary(s => s.Id);
         if (!_o.WriteStartAndSendTo && !_loggedNoStartSendTo)
         {
@@ -434,7 +437,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
         lock (_gate)
         {
             var state = LoadState();
-            foreach (var l in state.Links) DeleteFileQuietly(l.Path);
+            foreach (var l in state.Links) DeleteOwnLink(l.Path);
             state.Links.Clear();
             try
             {
@@ -473,6 +476,34 @@ public sealed class WindowsShellIntegration : IShellIntegration
     {
         try { AtomicFile.WriteAllText(_o.StateFile, JsonSerializer.Serialize(state, new JsonSerializerOptions { WriteIndented = true })); }
         catch (IOException) { }
+    }
+
+    /// <summary>
+    /// Deletes one link this app made, and only that: it must be a .lnk file inside Send to, the desktop or the Start menu programs folder,
+    /// and it must still point at this app. A file the user put there under the same name is left alone.
+    /// </summary>
+    private bool DeleteOwnLink(string path)
+    {
+        try
+        {
+            if (!path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) return false;
+            if (!(DataRemoval.IsInside(path, _o.SendToFolder) || DataRemoval.IsInside(path, _o.DesktopFolder) || DataRemoval.IsInside(path, _o.ProgramsFolder))) return false;
+            if (!File.Exists(path) || !LooksLikeOurLink(path)) return false;
+            File.Delete(path);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return false; }
+    }
+
+    /// <summary>A shortcut file stores its target as text; ours always names AutomationPortal or ap.exe.</summary>
+    private static bool LooksLikeOurLink(string path)
+    {
+        var info = new FileInfo(path);
+        if (info.Length is 0 or > 256 * 1024) return false;
+        var bytes = File.ReadAllBytes(path);
+        foreach (var text in new[] { System.Text.Encoding.Unicode.GetString(bytes), System.Text.Encoding.Latin1.GetString(bytes) })
+            if (text.Contains("AutomationPortal", StringComparison.OrdinalIgnoreCase) || text.Contains("ap.exe", StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
     private static bool DeleteFileQuietly(string path)

@@ -504,13 +504,13 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         var owner = Owner;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinksAndData"), Strings.Get("SettingsPage_RemoveDataConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
-        var r = _host.RemoveLinksAndData();
+        var r = await Task.Run(() => _host.RemoveLinksAndData());
         var text = r.Completed
             ? (r.BackupFolder is null ? Strings.Get("SettingsPage_RemoveDataNothing") : string.Format(Strings.Get("SettingsPage_RemoveDataDone"), r.BackupFolder))
             : string.Format(Strings.Get("SettingsPage_RemoveDataProblem"), string.Join(Environment.NewLine, r.Problems));
         if (r.Kept.Count > 0) text += Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, r.Kept);
         await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), text);
-        if (r.Completed) _host.Exit();
+        if (r.Completed) _host.ExitWithoutSaving();
     }
 
     private void OnPortalToolsToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.ShareWithPortalApps = PortalToolsToggle.IsChecked == true); }

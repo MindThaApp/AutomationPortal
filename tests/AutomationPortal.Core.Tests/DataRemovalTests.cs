@@ -80,4 +80,72 @@ public sealed class DataRemovalTests : IDisposable
         Assert.False(DataRemoval.IsInside(@"C:\a\bb\Library", @"C:\a\b"));
         Assert.False(DataRemoval.IsInside(@"C:\a\b", @"C:\a\b"));
     }
+
+    private static void Junction(string link, string target)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(link)!);
+        var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true };
+        using var proc = System.Diagnostics.Process.Start(psi)!; proc.WaitForExit();
+        Assert.True(Directory.Exists(link));
+    }
+
+    [Fact]
+    public void A_junction_on_a_parent_folder_is_never_followed()
+    {
+        // roam\Library is a junction to a folder outside the app (think OneDrive). Nothing inside it may be touched.
+        var outside = Path.Combine(_root, "outside"); Write(Path.Combine(outside, "shortcuts", "a.json"), "x"); Write(Path.Combine(outside, "folders.json"), "f");
+        var roam = Path.Combine(_root, "roam"); Directory.CreateDirectory(roam);
+        Junction(Path.Combine(roam, "Library"), outside);
+        var p = Paths(); Write(p.SettingsFile, "s");
+
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now);
+
+        Assert.True(File.Exists(Path.Combine(outside, "shortcuts", "a.json")));
+        Assert.True(File.Exists(Path.Combine(outside, "folders.json")));
+        Assert.Contains(r.Kept, k => k.Contains("link"));
+    }
+
+    [Fact]
+    public void A_junction_on_the_app_folder_itself_means_nothing_is_touched()
+    {
+        var outside = Path.Combine(_root, "synced"); Write(Path.Combine(outside, "settings.json"), "mine");
+        Junction(Path.Combine(_root, "roam"), outside);
+        var r = DataRemoval.BackupAndRemove(Paths(), Path.Combine(_root, "docs"), DateTime.Now);
+        Assert.True(File.Exists(Path.Combine(outside, "settings.json")));
+        Assert.Null(r.BackupFolder);
+    }
+
+    [Fact]
+    public void Undo_copies_of_changed_files_are_left_where_they_are()
+    {
+        var p = Paths(); Write(p.SettingsFile, "s");
+        var undo = Path.Combine(p.JournalFolder, "run1.backup", "report.docx"); Write(undo, "the user's old file");
+        Write(Path.Combine(p.JournalFolder, "run1.jsonl"), "j");
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now);
+        Assert.True(File.Exists(undo));
+        Assert.False(File.Exists(Path.Combine(p.JournalFolder, "run1.jsonl")));
+        Assert.Contains(r.Kept, k => k.Contains("undo file changes"));
+    }
+
+    [Fact]
+    public void Backup_files_snippets_and_ui_settings_are_removed_too()
+    {
+        var p = Paths();
+        Write(p.SettingsFile, "s"); Write(p.SettingsFile + ".bak", "sb"); Write(Path.Combine(p.RoamingRoot, "app-ui.json"), "u");
+        Write(Path.Combine(p.LibraryFolder, "snippets.json"), "sn");
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now);
+        Assert.True(r.Completed);
+        Assert.False(File.Exists(p.SettingsFile + ".bak"));
+        Assert.False(File.Exists(Path.Combine(p.RoamingRoot, "app-ui.json")));
+        Assert.False(File.Exists(Path.Combine(p.LibraryFolder, "snippets.json")));
+    }
+
+    [Fact]
+    public void An_empty_backup_location_removes_nothing()
+    {
+        var p = Paths(); Write(p.SettingsFile, "s");
+        var r = DataRemoval.BackupAndRemove(p, "", DateTime.Now);
+        Assert.False(r.Completed);
+        Assert.True(File.Exists(p.SettingsFile));
+    }
 }
