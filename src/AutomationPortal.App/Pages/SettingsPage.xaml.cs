@@ -521,6 +521,11 @@ public partial class SettingsPage : UserControl, IAppPage
         _removing = true;
         DataRemovalResult r;
         try { r = await Task.Run(() => _host.RemoveLinksAndData()); }
+        catch (Exception ex)
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), string.Format(Strings.Get("SettingsPage_RemoveDataProblem"), ex.Message));
+            return;
+        }
         finally { _removing = false; }
         var text = r.Completed
             ? (r.BackupFolder is null ? Strings.Get("SettingsPage_RemoveDataNothing") : string.Format(Strings.Get("SettingsPage_RemoveDataDone"), r.BackupFolder))

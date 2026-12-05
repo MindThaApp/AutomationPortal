@@ -173,6 +173,20 @@ public sealed class WindowsShellIntegration : IShellIntegration
     }
 
     /// <summary>True when the command starts this app: its own exe, or the exe it had before the rename, in the same folder.</summary>
+    /// <summary>The Run entry is ours when it is missing or starts this copy of the app.</summary>
+    private bool StartValueIsOurs()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(_o.RunKey);
+        return key?.GetValue(ShellOptions.RunValueName) is not string value || PointsAtThisApp(value);
+    }
+
+    /// <summary>The right-click menu is ours when its first entry starts this copy of the app (or it has no entries).</summary>
+    private bool VerbIsOurs(string root)
+    {
+        var first = ClassesDefault($@"{root}\shell\{VerbKey}\shell\001\command");
+        return first is null || PointsAtThisApp(first);
+    }
+
     internal bool PointsAtThisApp(string? command)
     {
         var program = ProgramOf(command);
@@ -264,6 +278,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
         if (!_o.Enabled) throw new NotSupportedException("This copy of Automation Portal is running in a test mode that doesn't change Windows.");
         lock (_gate)
         {
+            if (Suspended) throw new NotSupportedException("Links are turned off. Choose Put links back in Settings > Privacy first.");
             var state = LoadState();
             state.Links.RemoveAll(l => l.Kind == kind && l.ShortcutId == shortcut.Id && DropLink(l.Path));
             var path = UniquePath(FolderFor(kind), shortcut.Name, "", state);
@@ -336,6 +351,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
 
         lock (_gate)
         {
+            if (Suspended) return;   // links were removed between the check above and now
             var state = LoadState();
 
             // Send To: exactly the shortcuts that ask for it. Skipped when this package can't write there.
@@ -447,10 +463,11 @@ public sealed class WindowsShellIntegration : IShellIntegration
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
 
-            try { SetStartWithWindows(false); } catch (Exception) { }
+            // Start with Windows: the packaged build's startup task is ours; an unpackaged Run value only when it starts this copy.
+            if (_o.Packaged || StartValueIsOurs()) { try { SetStartWithWindows(false); } catch (Exception) { } }
             if (!_o.Packaged)
             {
-                foreach (var root in CascadeRoots) DeleteClasses($@"{root}\shell\{VerbKey}");
+                foreach (var root in CascadeRoots) if (VerbIsOurs(root)) DeleteClasses($@"{root}\shell\{VerbKey}");
                 // The file type and the link protocol are removed only while they still start this copy of the app. Another installed copy
                 // (Store, unpackaged or beta) that registered them since keeps them.
                 var ownsFileType = PointsAtThisApp(ClassesDefault(ProgId + @"\shell\open\command"));

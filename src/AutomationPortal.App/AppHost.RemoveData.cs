@@ -47,12 +47,14 @@ public sealed partial class AppHost
         if (Shell is WindowsShellIntegration w) w.Suspended = true;
         // Nothing may start while the data is being taken away. The previous state is put back if this does not complete.
         var wasPaused = (Settings.Current.AutomationsPaused, Settings.Current.AutomationsPausedUntil);
-        Settings.Update(s => { s.AutomationsPaused = true; s.AutomationsPausedUntil = null; });
         void Undo()
         {
             if (Shell is WindowsShellIntegration wu) wu.Suspended = Settings.Current.ShellLinksOff;
-            Settings.Update(s => { s.AutomationsPaused = wasPaused.AutomationsPaused; s.AutomationsPausedUntil = wasPaused.AutomationsPausedUntil; });
+            try { Settings.Update(s => { s.AutomationsPaused = wasPaused.AutomationsPaused; s.AutomationsPausedUntil = wasPaused.AutomationsPausedUntil; }); }
+            catch (Exception ex) { AppLog.Write("Remove data: couldn't restore the automation pause: " + ex.Message); }
         }
+        try { Settings.Update(s => { s.AutomationsPaused = true; s.AutomationsPausedUntil = null; }); }
+        catch (Exception ex) { Undo(); return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Couldn't pause your automations first ({ex.Message}). Nothing was removed." }); }
         DataRemovalResult result;
         try
         {

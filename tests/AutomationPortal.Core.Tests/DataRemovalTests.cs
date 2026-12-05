@@ -12,6 +12,8 @@ public sealed class DataRemovalTests : IDisposable
     private AutomationPortalPaths Paths(string? library = null) =>
         new(Path.Combine(_root, "roam"), Path.Combine(_root, "local"), library, null, null);
 
+    private const string OurSettings = "{\"StartWithWindows\":true,\"CopilotKeyOpensQuickRun\":true,\"AutomationsPaused\":false}";
+
     private static void Write(string path, string text) { Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, text); }
 
     [Fact]
@@ -181,7 +183,7 @@ public sealed class DataRemovalTests : IDisposable
         var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
         var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
         Write(p.SettingsFile, "s");
-        Write(Path.Combine(rp, "Flowmate", "settings.json"), "old"); Write(Path.Combine(rp, "Flowmate", "Library", "shortcuts", "x.json"), "x");
+        Write(Path.Combine(rp, "Flowmate", "settings.json"), OurSettings); Write(Path.Combine(rp, "Flowmate", "Library", "shortcuts", "x.json"), "x");
         Write(Path.Combine(lp, "Flowmate", "history", "runs.jsonl"), "h");
         var stranger = Path.Combine(rp, "Flowmate", "mine.txt"); Write(stranger, "unknown file");
 
@@ -213,7 +215,7 @@ public sealed class DataRemovalTests : IDisposable
         var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
         var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
         Write(p.SettingsFile, "s");
-        Write(Path.Combine(rp, "Flowmate", "settings.json"), "old"); var secrets = Path.Combine(rp, "Flowmate", "secrets.dat"); Write(secrets, "key");
+        Write(Path.Combine(rp, "Flowmate", "settings.json"), OurSettings); var secrets = Path.Combine(rp, "Flowmate", "secrets.dat"); Write(secrets, "key");
         var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
         Assert.True(File.Exists(secrets));
         Assert.False(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data", "secrets.dat")));
@@ -235,9 +237,45 @@ public sealed class DataRemovalTests : IDisposable
         var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
         var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
         Write(p.SettingsFile, "s");
-        var outside = Path.Combine(_root, "elsewhere"); Write(Path.Combine(outside, "precious.txt"), "p");
+        var outside = Path.Combine(_root, "elsewhere"); Write(Path.Combine(outside, "precious.txt"), "p"); Write(Path.Combine(outside, "settings.json"), OurSettings);
         Junction(Path.Combine(rp, "Flowmate"), outside);
         DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
         Assert.True(File.Exists(Path.Combine(outside, "precious.txt")));
+    }
+
+    [Fact]
+    public void Another_products_Flowmate_folder_with_a_settings_file_is_not_taken()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
+        Write(p.SettingsFile, "s");
+        var theirs = Path.Combine(rp, "Flowmate", "settings.json"); Write(theirs, "{\"theme\":\"dark\",\"volume\":3}");
+        var theirsHistory = Path.Combine(lp, "Flowmate", "history", "x.log"); Write(theirsHistory, "theirs");
+        DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
+        Assert.True(File.Exists(theirs)); Assert.True(File.Exists(theirsHistory));
+    }
+
+    [Fact]
+    public void A_library_inside_the_Flowmate_folder_is_left_alone()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var lib = Path.Combine(rp, "Flowmate", "MyLibrary");
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), lib, null, null);
+        Write(p.SettingsFile, "s"); Write(Path.Combine(rp, "Flowmate", "settings.json"), OurSettings);
+        Write(Path.Combine(lib, "shortcuts", "a.json"), "a");
+        DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
+        Assert.True(File.Exists(Path.Combine(lib, "shortcuts", "a.json")));
+    }
+
+    [Fact]
+    public void The_current_folder_being_a_junction_into_Flowmate_means_nothing_is_taken()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var old = Path.Combine(rp, "Flowmate"); Write(Path.Combine(old, "settings.json"), OurSettings); Write(Path.Combine(old, "Library", "shortcuts", "a.json"), "a");
+        Junction(Path.Combine(rp, "Automation Portal"), old);
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
+        DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
+        Assert.True(File.Exists(Path.Combine(old, "settings.json")));
+        Assert.True(File.Exists(Path.Combine(old, "Library", "shortcuts", "a.json")));
     }
 }

@@ -35,7 +35,6 @@ public static class DataRemoval
             ("Versions", p.VersionsFolder, true),
             ("history", p.HistoryFolder, true),
             ("file-changes", p.JournalFolder, true),
-            ("logs", p.LogsFolder, true),
         };
         // The old Flowmate folders (the app's earlier name), still there after the data was copied to the current folders.
         // Only the files and folders the app is known to have made are taken from them, never anything else that happens to be in there.
@@ -56,7 +55,7 @@ public static class DataRemoval
             }
             else
             {
-                foreach (var f in new[] { "Versions", "history", "file-changes", "logs" }) list.Add((Path.Combine(Old + " (local)", f), Path.Combine(path, f), true));
+                foreach (var f in new[] { "Versions", "history", "file-changes" }) list.Add((Path.Combine(Old + " (local)", f), Path.Combine(path, f), true));
             }
         }
         // The library: only when it lives inside the app's own folder. A library the user placed elsewhere (OneDrive, a drive of their own) is theirs.
@@ -75,6 +74,7 @@ public static class DataRemoval
     internal static IReadOnlyList<(string Label, string Path)> LegacyFolders(AutomationPortalPaths p, string? roamingParent, string? localParent)
     {
         var result = new List<(string, string)>();
+        var roamingProven = false;   // the local folder is only taken when the roaming one proved to be ours
         foreach (var (label, active, expectedParent) in new[] { ("Old Flowmate data (roaming)", p.RoamingRoot, roamingParent), ("Old Flowmate data (local)", p.LocalRoot, localParent) })
         {
             try
@@ -87,9 +87,12 @@ public static class DataRemoval
                 // Proof that the folder is this app's old data: the files the old version always made. A folder of some other product is never touched.
                 var isRoaming = label.Contains("roaming");
                 var proven = isRoaming
-                    ? File.Exists(Path.Combine(legacy, "settings.json")) || Directory.Exists(Path.Combine(legacy, "Library", "shortcuts"))
-                    : Directory.Exists(Path.Combine(legacy, "history")) || Directory.Exists(Path.Combine(legacy, "Versions")) || Directory.Exists(Path.Combine(legacy, "file-changes"));
+                    ? LooksLikeOurSettings(Path.Combine(legacy, "settings.json"))
+                    : roamingProven && (Directory.Exists(Path.Combine(legacy, "history")) || Directory.Exists(Path.Combine(legacy, "Versions")) || Directory.Exists(Path.Combine(legacy, "file-changes")));
                 if (!proven) continue;
+                if (isRoaming) roamingProven = true;
+                // A link anywhere in the way (the current folders, the library, or the old folder's own path) makes the text comparison below unreliable: leave it all alone.
+                if (AnyLinkAbove(p.RoamingRoot) || AnyLinkAbove(p.LocalRoot) || AnyLinkAbove(p.LibraryFolder)) continue;
                 // Never when it is the folder the app is using, or holds it, or sits inside it, or holds the library.
                 if (IsInside(active, legacy) || IsInside(legacy, active) || string.Equals(Path.GetFullPath(legacy).TrimEnd('\\'), Path.GetFullPath(active).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
                 if (IsInside(p.LibraryFolder, legacy) || string.Equals(Path.GetFullPath(p.LibraryFolder).TrimEnd('\\'), Path.GetFullPath(legacy).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
@@ -98,6 +101,32 @@ public static class DataRemoval
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { }
         }
         return result;
+    }
+
+    /// <summary>settings.json of this app: a JSON object with some of the app's own setting names. Another product's settings file does not qualify.</summary>
+    private static bool LooksLikeOurSettings(string file)
+    {
+        try
+        {
+            if (!File.Exists(file) || new FileInfo(file).Length > 4 * 1024 * 1024) return false;
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
+            if (doc.RootElement.ValueKind != System.Text.Json.JsonValueKind.Object) return false;
+            var ours = new HashSet<string>(typeof(AppSettings).GetProperties().Select(x => x.Name), StringComparer.OrdinalIgnoreCase);
+            return doc.RootElement.EnumerateObject().Count(x => ours.Contains(x.Name)) >= 3;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { return false; }
+    }
+
+    /// <summary>True when the path or any existing folder above it is a link or junction.</summary>
+    private static bool AnyLinkAbove(string path)
+    {
+        var cur = Path.GetFullPath(path).TrimEnd('\\', '/');
+        while (cur is not null)
+        {
+            if ((Directory.Exists(cur) || File.Exists(cur)) && IsReparsePoint(cur)) return true;
+            cur = Path.GetDirectoryName(cur);
+        }
+        return false;
     }
 
     /// <summary>True when <paramref name="path"/> is strictly inside <paramref name="root"/> (full paths compared, no symbolic-link tricks).</summary>
@@ -182,6 +211,7 @@ public static class DataRemoval
         var dirs = new List<string>();
         var legacy = LegacyFolders(paths, roamingParent ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), localParent ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         var targets = Targets(paths, legacy, kept);
+        if (Directory.Exists(paths.LogsFolder)) kept.Add($"The log files in {paths.LogsFolder} were left in place because the app is writing to them. Delete that folder by hand if you want them gone.");
         if (File.Exists(paths.SecretsFile)) kept.Add("Saved keys (secrets.dat) were not copied or removed. They are encrypted for this PC only; delete the file by hand if you want them gone.");
 
         // 1. List what exists. Links and junctions are never followed or copied.
