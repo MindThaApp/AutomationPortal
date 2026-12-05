@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>karakter kontrol</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Misalnya: ringkas PDF ini dalam tiga kalimat, atau sarankan nama dan folder yang jelas</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Dimatikan di pengaturan Windows. Aktifkan fitur AI untuk Automation Portal agar dapat menggunakannya.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Tidak ada file untuk ditanyakan.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Tidak dapat menyelesaikan {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Baca teks di {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>pindahkan</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>salin</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>ganti nama</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>hapus</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>ganti</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>penerima</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Memerlukan PC Copilot+</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows tidak dapat menyiapkan fitur gambar di perangkat. Coba lagi sebentar lagi.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Hapus Latar Belakang</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Potong subjek dari {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Memotong subjek utama dan menyimpan PNG baru dengan latar belakang transparan di samping aslinya. Berjalan di PC Anda dan memerlukan PC Copilot+.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Gambar hasil potongan</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Tidak ditemukan subjek untuk dipotong di {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Baca Teks di Gambar</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Membaca teks pada gambar atau tangkapan layar di PC Anda dan mengembalikannya sebagai teks. Memerlukan PC Copilot+.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Teks dari gambar</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Tanya AI tentang file baru</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Tanya AI tentang {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Membaca setiap file yang masuk, mengajukan instruksi yang Anda tulis kepada AI Anda, lalu menyimpan jawabannya di file catatan baru. AI juga dapat menyarankan nama dan folder yang lebih jelas. Tidak ada yang diganti namanya atau dipindahkan sampai Anda menyetujuinya di notifikasi, kecuali Anda mencentang "Lakukan tanpa bertanya".</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Catatan dan file yang dipindahkan</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>File</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Apa yang harus dilakukan AI?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Simpan catatan di</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Setiap file mendapat file catatan barunya sendiri di sini. Biarkan kosong untuk memakai Dokumen\Catatan AI. Catatan yang ada tidak pernah diubah.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Lakukan tanpa bertanya</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Mati secara default. Saat mati, saran penggantian nama atau pemindahan menunggu persetujuan Anda di notifikasi. Saat hidup, file langsung diganti namanya atau dipindahkan (tetap berada di foldernya sendiri dan tidak pernah menggantikan file lain).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Ketik apa yang Anda ingin AI lakukan dengan file.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>Catatan AI</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} masih ditulis, jadi dilewati.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} masih ditulis, jadi dilewati untuk sementara. Pemantauan folder akan menawarkannya lagi setelah selesai.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>"Tanya AI tentang file baru" menangani hingga {0} file sekaligus. Gunakan "Saat file masuk" untuk folder yang menerima banyak file.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} adalah tautan, bukan file sebenarnya, jadi dilewati.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Dipindahkan ke {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Lakukan</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Biarkan</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Rapikan {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI menyarankan nama "{0}" di {1}. Tidak ada yang berubah kecuali Anda memilih Lakukan.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

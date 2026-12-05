@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Microsoft Store-versionen har inga länkar i startmenyn eller Skicka till, och steget för mörkt läge öppnar Inställningar i stället.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Detta kan ta bort eller ersätta saker</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Dessa steg kan ta bort, ersätta, tvångsstänga eller köra saker: {0}. Ingenting körs än, och du kan granska varje steg i redigeraren först.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Jag förstår, öppna så att jag kan granska det</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Markera rutan ovan för att bekräfta att du har läst varningen</value></data>
 </root>

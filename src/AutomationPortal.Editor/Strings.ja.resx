@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Microsoft Store 版には、スタート メニューのリンクと送るがなく、ダークモードの手順は設定を開きます。</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>この操作は項目を削除または置き換える可能性があります</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>これらの手順は、項目の削除、置き換え、強制終了、または実行を行う可能性があります: {0}。まだ何も実行されません。事前にエディターで各手順を確認できます。</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>理解しました。確認できるように開く</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>警告を読んだことを確認するには、上のチェックボックスをオンにしてください</value></data>
 </root>

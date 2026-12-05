@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>znak sterujący</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Na przykład: podsumuj ten plik PDF w trzech zdaniach lub zaproponuj jasną nazwę i folder</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Wyłączono w ustawieniach systemu Windows. Włącz funkcje AI dla Automation Portal, aby z tego korzystać.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Nie ma pliku, o który można zapytać.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Nie udało się ukończyć {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Odczytaj tekst z {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>przenieś</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>kopiuj</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>zmień nazwę</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>usuń</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>zastąp</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>odbiorca</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Wymaga komputera Copilot+</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>System Windows nie mógł skonfigurować funkcji obrazów na urządzeniu. Spróbuj ponownie za chwilę.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Usuń tło</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Wytnij obiekt z {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Wycina główny obiekt i zapisuje nowy plik PNG z przezroczystym tłem obok oryginału. Działa na Twoim komputerze i wymaga komputera Copilot+.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Wycięte obrazy</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Nie znaleziono obiektu do wycięcia w {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Odczytaj tekst z obrazu</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Odczytuje tekst z obrazu lub zrzutu ekranu na Twoim komputerze i zwraca go jako tekst. Wymaga komputera Copilot+.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Tekst z obrazów</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Zapytaj AI o nowy plik</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Zapytaj AI o {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Odczytuje każdy nowy plik, przekazuje Twojemu AI napisane przez Ciebie polecenie i zapisuje odpowiedź w nowym pliku notatek. Może też zaproponować jaśniejszą nazwę i folder. Nic nie jest zmieniane ani przenoszone, dopóki nie zatwierdzisz tego w powiadomieniu, chyba że zaznaczysz „Wykonaj bez pytania”.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Notatki i przeniesione pliki</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Plik</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Co ma zrobić AI?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Zapisz notatki w</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Każdy plik dostaje tutaj własny nowy plik notatek. Pozostaw puste, aby użyć Dokumenty\Notatki AI. Istniejące notatki nigdy nie są zmieniane.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Wykonaj bez pytania</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Domyślnie wyłączone. Gdy wyłączone, proponowana zmiana nazwy lub przeniesienie czeka na Twoje potwierdzenie w powiadomieniu. Gdy włączone, plik jest od razu przemianowywany lub przenoszony (zostaje w swoim folderze i nigdy nie zastępuje innego pliku).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Wpisz, co AI ma zrobić z plikiem.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>Notatki AI</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} jest nadal zapisywany, więc został pominięty.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} jest nadal zapisywany, więc na razie został pominięty. Obserwowanie folderu zaproponuje go ponownie po zakończeniu.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>„Zapytaj AI o nowy plik” obsługuje do {0} plików naraz. Dla folderów, do których trafia wiele plików, użyj „Gdy pojawi się plik”.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} jest łączem, a nie prawdziwym plikiem, więc został pominięty.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Przeniesiono do {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Wykonaj</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Zostaw</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Uporządkować {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI sugeruje nazwę „{0}” w {1}. Nic się nie zmieni, dopóki nie wybierzesz Wykonaj.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

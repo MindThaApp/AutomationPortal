@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>制御文字</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>例: このPDFを3文で要約する、または分かりやすい名前とフォルダーを提案する</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Windowsの設定でオフになっています。これを使うには、Automation PortalのAI機能をオンにしてください。</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>質問の対象となるファイルがありません。</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>{0} を完了できませんでした: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>{images} 内のテキストを読み取る</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>移動</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>名前の変更</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>置換</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>宛先</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Copilot+ PC が必要です</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows がデバイス上の画像機能を設定できませんでした。しばらくしてからもう一度お試しください。</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>背景を削除</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>{images} から被写体を切り抜く</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>メインの被写体を切り抜き、透明な背景の新しい PNG を元のファイルの隣に保存します。お使いの PC 上で実行され、Copilot+ PC が必要です。</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>切り抜いた画像</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>{0} に切り抜く被写体が見つかりませんでした。</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>画像内のテキストを読み取る</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>お使いの PC 上の画像やスクリーンショット内のテキストを読み取り、テキストとして返します。Copilot+ PC が必要です。</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>画像のテキスト</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>新しいファイルについて AI に質問</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>{file} について AI に質問: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>届いた各ファイルを読み取り、入力した指示を AI に渡して、回答を新しいメモファイルに保存します。より分かりやすい名前とフォルダーを提案することもできます。「確認せずに実行」をオンにしない限り、通知で承認するまで名前の変更や移動は行われません。</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>メモと移動したファイル</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>ファイル</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>AI に何をさせますか?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>メモの保存先</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>ファイルごとに、ここに新しいメモファイルが作成されます。空欄にすると ドキュメント\AI メモ を使います。既存のメモは変更されません。</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>確認せずに実行</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>既定ではオフです。オフの場合、提案された名前の変更や移動は通知での承認を待ちます。オンの場合、ファイルはすぐに名前が変更または移動されます (同じフォルダー内にとどまり、他のファイルを置き換えることはありません)。</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>ファイルに対して AI にさせたいことを入力してください。</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI メモ</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} はまだ書き込み中のため、スキップしました。</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} はまだ書き込み中のため、今回はスキップしました。完了すると、フォルダーの監視が再度提案します。</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>「新しいファイルについて AI に質問」は一度に最大 {0} 個のファイルを処理します。ファイルが多く届くフォルダーには「ファイルが届いたとき」を使ってください。</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} は実際のファイルではなくリンクのため、スキップしました。</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>{0} に移動しました</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>実行</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>そのままにする</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} を整理しますか?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI は {1} 内の名前「{0}」を提案しています。「実行」を選ばない限り何も変更されません。</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

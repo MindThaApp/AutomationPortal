@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Microsoft Store sürümünde Başlat menüsü bağlantıları ve Gönder yok; karanlık mod adımı bunun yerine Ayarlar'ı açar.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Bu işlem öğeleri silebilir veya değiştirebilir</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Bu adımlar öğeleri silebilir, değiştirebilir, zorla kapatabilir veya çalıştırabilir: {0}. Henüz hiçbir şey çalışmaz ve her adımı önce düzenleyicide inceleyebilirsiniz.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Anladım, inceleyebilmem için aç</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Uyarıyı okuduğunuzu onaylamak için yukarıdaki kutuyu işaretleyin</value></data>
 </root>

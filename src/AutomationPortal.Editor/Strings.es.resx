@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>La versión de Microsoft Store no tiene vínculos en el menú Inicio ni la opción Enviar a, y el paso del modo oscuro abre Configuración.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Este puede eliminar o reemplazar cosas</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Estos pasos pueden eliminar, reemplazar, cerrar a la fuerza o ejecutar cosas: {0}. Todavía no se ejecuta nada y puede revisar cada paso en el editor antes.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Lo entiendo, ábrelo para que pueda revisarlo</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Marque la casilla de arriba para confirmar que ha leído la advertencia</value></data>
 </root>

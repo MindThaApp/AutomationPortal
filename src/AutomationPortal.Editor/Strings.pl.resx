@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Wersja ze Sklepu Microsoft nie ma linków w menu Start ani opcji Wyślij do, a krok ciemnego motywu otwiera zamiast tego Ustawienia.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Ta czynność może usuwać lub zastępować elementy</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Te kroki mogą usuwać, zastępować, wymuszać zamknięcie lub uruchamiać elementy: {0}. Nic jeszcze nie jest uruchamiane, a każdy krok możesz najpierw sprawdzić w edytorze.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Rozumiem, otwórz, abym mógł to sprawdzić</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Zaznacz pole powyżej, aby potwierdzić, że przeczytano ostrzeżenie</value></data>
 </root>

@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>La versione di Microsoft Store non ha collegamenti nel menu Start né Invia a, e il passaggio della modalità scura apre Impostazioni.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Questo può eliminare o sostituire elementi</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Questi passaggi possono eliminare, sostituire, chiudere forzatamente o eseguire elementi: {0}. Per ora non viene eseguito nulla e puoi rivedere ogni passaggio nell'editor prima.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Ho capito, aprilo così posso rivederlo</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Seleziona la casella sopra per confermare di aver letto l'avviso</value></data>
 </root>

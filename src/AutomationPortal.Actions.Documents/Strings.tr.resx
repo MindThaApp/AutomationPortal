@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>denetim karakteri</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Örneğin: bu PDF'yi üç cümleyle özetle veya anlaşılır bir ad ve klasör öner</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Windows ayarlarında kapatılmış. Bunu kullanmak için Automation Portal için yapay zeka özelliklerini açın.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Hakkında soru sorulacak dosya yok.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>{0} tamamlanamadı: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>{images} içindeki metni oku</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>taşı</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>kopyala</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>yeniden adlandır</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>sil</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>değiştir</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>alıcı</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Copilot+ PC gerekir</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows, cihaz üzerindeki resim özelliklerini kuramadı. Birazdan tekrar deneyin.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Arka Planı Kaldır</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>{images} içindeki konuyu kes</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Ana konuyu keser ve orijinalin yanına saydam arka planlı yeni bir PNG kaydeder. Bilgisayarınızda çalışır ve Copilot+ PC gerektirir.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Kesilmiş resimler</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>{0} içinde kesilecek bir konu bulunamadı.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Resimdeki Metni Oku</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Bilgisayarınızdaki bir resim veya ekran görüntüsündeki metni okur ve metin olarak döndürür. Copilot+ PC gerektirir.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Resimlerden metin</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Yeni bir dosya hakkında yapay zekaya sor</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>{file} hakkında yapay zekaya sor: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Gelen her dosyayı okur, yazdığınız talimatı yapay zekanıza iletir ve yanıtı yeni bir not dosyasına kaydeder. Daha net bir ad ve klasör de önerebilir. "Sormadan yap" seçeneğini işaretlemediğiniz sürece, bir bildirimde onaylamadan hiçbir şey yeniden adlandırılmaz veya taşınmaz.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Notlar ve taşınan dosyalar</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Dosya</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Yapay zeka ne yapsın?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Notları şuraya kaydet</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Her dosya burada kendi yeni not dosyasını alır. Belgeler\Yapay zeka notları klasörünü kullanmak için boş bırakın. Mevcut notlar asla değiştirilmez.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Sormadan yap</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Kapalıyken önerilen yeniden adlandırma veya taşıma, bir bildirimde onayınızı bekler. Açıkken dosya hemen yeniden adlandırılır veya taşınır (kendi klasöründe kalır ve başka bir dosyanın yerine asla geçmez).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Yapay zekanın dosyayla ne yapmasını istediğinizi yazın.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>Yapay zeka notları</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} hâlâ yazılıyor, bu yüzden atlandı.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} hâlâ yazılıyor, bu yüzden şimdilik atlandı. Klasör izleme, bittiğinde onu yeniden sunar.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>"Yeni bir dosya hakkında yapay zekaya sor" aynı anda en fazla {0} dosyayı işler. Çok dosya alan klasörler için "Bir dosya geldiğinde" kullanın.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} gerçek bir dosya değil, bir bağlantı olduğu için atlandı.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>{0} konumuna taşındı</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Yap</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Bırak</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} düzenlensin mi?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>Yapay zeka {1} içinde "{0}" adını öneriyor. Yap'ı seçmediğiniz sürece hiçbir şey değişmez.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

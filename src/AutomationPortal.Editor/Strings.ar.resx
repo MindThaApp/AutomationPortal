@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>لا تحتوي نسخة Microsoft Store على روابط في قائمة ابدأ أو "إرسال إلى"، وتفتح خطوة الوضع الداكن الإعدادات بدلًا من ذلك.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>هذا الإجراء قد يحذف عناصر أو يستبدلها</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>قد تحذف هذه الخطوات عناصر أو تستبدلها أو تفرض إغلاقها أو تشغّلها: {0}. لم يتم تشغيل أي شيء بعد، ويمكنك مراجعة كل خطوة في المحرر أولاً.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>فهمت، افتحه لأراجعه</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>حدد المربع أعلاه للتأكيد أنك قرأت التحذير</value></data>
 </root>

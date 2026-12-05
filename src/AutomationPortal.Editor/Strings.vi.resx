@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Phiên bản Microsoft Store không có liên kết menu Start hay Gửi đến, và bước chế độ tối mở Cài đặt thay thế.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Thao tác này có thể xóa hoặc thay thế mục</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Các bước này có thể xóa, thay thế, buộc đóng hoặc chạy các mục: {0}. Chưa có gì chạy, và bạn có thể xem lại từng bước trong trình chỉnh sửa trước.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Tôi hiểu, hãy mở để tôi xem lại</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Chọn hộp ở trên để xác nhận bạn đã đọc cảnh báo</value></data>
 </root>

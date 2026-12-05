@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>styrtecken</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Till exempel: sammanfatta den här PDF:en i tre meningar, eller föreslå ett tydligt namn och en mapp</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Avstängt i Windows-inställningarna. Aktivera AI-funktioner för Automation Portal för att använda detta.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Det finns ingen fil att fråga om.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Kunde inte slutföra {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Läs texten i {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>flytta</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>kopiera</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>byt namn på</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>ta bort</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>ersätt</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>mottagare</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Kräver en Copilot+-dator</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows kunde inte konfigurera bildfunktionerna på enheten. Försök igen om en stund.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Ta bort bakgrund</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Frilägg motivet i {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Friläggar huvudmotivet och sparar en ny PNG med transparent bakgrund bredvid originalet. Körs på din dator och kräver en Copilot+-dator.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Friställda bilder</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Hittade inget motiv att frilägga i {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Läs text i bild</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Läser texten i en bild eller skärmdump på din dator och returnerar den som text. Kräver en Copilot+-dator.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Text från bilder</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Fråga AI om en ny fil</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Fråga AI om {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Läser varje fil som kommit in, ställer instruktionen du skrev till din AI och sparar svaret i en ny anteckningsfil. Den kan också föreslå ett tydligare namn och en mapp. Inget byter namn eller flyttas förrän du godkänner det i en avisering, om du inte kryssar i ”Gör det utan att fråga”.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Anteckningar och flyttade filer</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Fil</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Vad ska AI göra?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Spara anteckningar i</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Varje fil får sin egen nya anteckningsfil här. Lämna tomt för att använda Dokument\AI-anteckningar. Befintliga anteckningar ändras aldrig.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Gör det utan att fråga</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Av som standard. När det är av väntar ett föreslaget namnbyte eller en flytt på ditt OK i en avisering. När det är på byter filen namn eller flyttas direkt (den stannar i sin egen mapp och ersätter aldrig en annan fil).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Skriv vad du vill att AI ska göra med filen.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI-anteckningar</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} skrivs fortfarande, så den hoppades över.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} skrivs fortfarande, så den hoppades över tills vidare. Mappbevakningen erbjuder den igen när den är klar.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>”Fråga AI om en ny fil” hanterar upp till {0} filer åt gången. Använd ”När en fil kommer in” för mappar som får många filer.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} är en länk, inte en riktig fil, så den hoppades över.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Flyttad till {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Gör det</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Låt den vara</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Städa upp {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI föreslår namnet ”{0}” i {1}. Inget ändras om du inte väljer Gör det.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

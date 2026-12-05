@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>besturingsteken</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Bijvoorbeeld: vat deze pdf samen in drie zinnen, of stel een duidelijke naam en map voor</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Uitgeschakeld in de Windows-instellingen. Schakel AI-functies in voor Automation Portal om dit te gebruiken.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Er is geen bestand om naar te vragen.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Kon {0} niet voltooien: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Tekst in {images} lezen</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>verplaatsen</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>kopiëren</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>hernoemen</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>verwijderen</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>vervangen</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>ontvanger</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Vereist een Copilot+-pc</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows kon de afbeeldingsfuncties op het apparaat niet instellen. Probeer het zo meteen opnieuw.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Achtergrond verwijderen</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Onderwerp uit {images} uitknippen</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Knipt het hoofdonderwerp uit en slaat een nieuwe PNG met transparante achtergrond op naast het origineel. Draait op uw pc en vereist een Copilot+-pc.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Uitgeknipte afbeeldingen</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Geen onderwerp om uit te knippen gevonden in {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Tekst in afbeelding lezen</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Leest de tekst in een afbeelding of screenshot op uw pc en geeft die terug als tekst. Vereist een Copilot+-pc.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Tekst uit afbeeldingen</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>AI vragen over een nieuw bestand</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>AI vragen over {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Leest elk binnengekomen bestand, legt uw AI de opdracht voor die u schreef en bewaart het antwoord in een nieuw notitiebestand. Het kan ook een duidelijkere naam en map voorstellen. Er wordt niets hernoemd of verplaatst tot u het goedkeurt in een melding, tenzij u 'Uitvoeren zonder te vragen' aanvinkt.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Notities en verplaatste bestanden</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Bestand</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Wat moet de AI doen?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Notities opslaan in</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Elk bestand krijgt hier een eigen nieuw notitiebestand. Laat leeg om Documenten\AI-notities te gebruiken. Bestaande notities worden nooit gewijzigd.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Uitvoeren zonder te vragen</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Standaard uit. Als dit uit staat, wacht een voorgestelde hernoeming of verplaatsing op uw akkoord in een melding. Als het aan staat, wordt het bestand direct hernoemd of verplaatst (het blijft in zijn eigen map en vervangt nooit een ander bestand).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Typ wat de AI met het bestand moet doen.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI-notities</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} wordt nog geschreven en is daarom overgeslagen.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} wordt nog geschreven en is daarom voorlopig overgeslagen. De mapbewaking biedt het opnieuw aan zodra het klaar is.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>'AI vragen over een nieuw bestand' verwerkt maximaal {0} bestanden tegelijk. Gebruik 'Wanneer een bestand binnenkomt' voor mappen met veel bestanden.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} is een koppeling, geen echt bestand, en is daarom overgeslagen.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Verplaatst naar {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Uitvoeren</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Laten staan</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} opruimen?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>De AI stelt de naam '{0}' voor in {1}. Er verandert niets tenzij u Uitvoeren kiest.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

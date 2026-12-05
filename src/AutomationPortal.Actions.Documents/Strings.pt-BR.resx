@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>caractere de controle</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Por exemplo: resuma este PDF em três frases ou sugira um nome e uma pasta claros</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Desativado nas configurações do Windows. Ative os recursos de IA para o Automation Portal para usar isto.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Não há nenhum arquivo para perguntar sobre.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Não foi possível concluir {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Ler o texto em {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>mover</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>copiar</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>renomear</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>excluir</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>substituir</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>destinatário</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Requer um PC Copilot+</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>O Windows não conseguiu configurar os recursos de imagem no dispositivo. Tente novamente em instantes.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Remover plano de fundo</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Recortar o assunto de {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Recorta o assunto principal e salva um novo PNG com fundo transparente, ao lado do original. É executado no seu PC e requer um PC Copilot+.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Imagens recortadas</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Não foi encontrado nenhum assunto para recortar em {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Ler texto na imagem</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Lê o texto em uma imagem ou captura de tela no seu PC e o retorna como texto. Requer um PC Copilot+.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Texto das imagens</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Perguntar à IA sobre um novo arquivo</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Perguntar à IA sobre {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Lê cada arquivo que chegou, faz à sua IA a instrução que você escreveu e salva a resposta em um novo arquivo de anotações. Também pode sugerir um nome e uma pasta mais claros. Nada é renomeado ou movido até você aprovar em uma notificação, a menos que marque “Fazer sem perguntar”.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Anotações e arquivos movidos</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Arquivo</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>O que a IA deve fazer?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Salvar anotações em</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Cada arquivo recebe aqui o seu próprio arquivo de anotações. Deixe vazio para usar Documentos\Anotações de IA. As anotações existentes nunca são alteradas.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Fazer sem perguntar</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Desativado por padrão. Quando desativado, uma renomeação ou movimentação sugerida aguarda seu OK em uma notificação. Quando ativado, o arquivo é renomeado ou movido imediatamente (ele permanece na própria pasta e nunca substitui outro arquivo).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Digite o que você quer que a IA faça com o arquivo.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>Anotações de IA</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} ainda está sendo gravado, por isso foi ignorado.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} ainda está sendo gravado, por isso foi ignorado por enquanto. A observação da pasta o oferece de novo quando terminar.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>“Perguntar à IA” processa até {0} arquivos por vez. Use “Quando um arquivo chegar” para pastas que recebem muitos arquivos.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} é um link, não um arquivo real, por isso foi ignorado.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Movido para {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Fazer</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Deixar</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Organizar {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>A IA sugere o nome “{0}” em {1}. Nada muda, a menos que você escolha Fazer.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

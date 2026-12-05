@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>A versão da Microsoft Store não tem links no Menu Iniciar nem Enviar para, e a etapa de modo escuro abre as Configurações no lugar.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Este pode excluir ou substituir itens</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Estas etapas podem excluir, substituir, forçar o fechamento ou executar itens: {0}. Nada é executado ainda, e você pode revisar cada etapa no editor antes.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Entendi, abrir para eu revisar</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Marque a caixa acima para confirmar que você leu o aviso</value></data>
 </root>
