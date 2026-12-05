@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>управляющий символ</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Например: кратко опиши этот PDF в трёх предложениях или предложи понятное имя и папку</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Отключено в настройках Windows. Включите функции ИИ для Automation Portal, чтобы использовать это.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Нет файла, о котором можно спросить.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Не удалось завершить {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Прочитать текст в {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>переместить</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>копировать</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>переименовать</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>удалить</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>заменить</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>получатель</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Требуется компьютер Copilot+</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows не удалось настроить функции обработки изображений на устройстве. Повторите попытку через минуту.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Удалить фон</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Вырезать объект из {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Вырезает основной объект и сохраняет новый PNG с прозрачным фоном рядом с оригиналом. Работает на вашем компьютере и требует компьютер Copilot+.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Вырезанные изображения</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>В {0} не найден объект для вырезания.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Прочитать текст на изображении</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Считывает текст с изображения или снимка экрана на вашем компьютере и возвращает его как текст. Требуется компьютер Copilot+.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Текст с изображений</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Спросить ИИ о новом файле</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Спросить ИИ о {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Читает каждый поступивший файл, передаёт вашему ИИ написанную вами инструкцию и сохраняет ответ в новый файл заметок. Также может предложить более понятное имя и папку. Ничего не переименовывается и не перемещается, пока вы не подтвердите это в уведомлении, если только не включён параметр «Выполнять без запроса».</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Заметки и перемещённые файлы</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Файл</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Что должен сделать ИИ?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Сохранять заметки в</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Для каждого файла здесь создаётся отдельный файл заметок. Оставьте пустым, чтобы использовать Документы\Заметки ИИ. Существующие заметки никогда не изменяются.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Выполнять без запроса</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>По умолчанию выключено. Когда выключено, предложенное переименование или перемещение ждёт вашего подтверждения в уведомлении. Когда включено, файл переименовывается или перемещается сразу (он остаётся в своей папке и никогда не заменяет другой файл).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Введите, что ИИ должен сделать с файлом.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>Заметки ИИ</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>Файл {0} ещё записывается, поэтому он пропущен.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>Файл {0} ещё записывается, поэтому пока пропущен. Наблюдение за папкой предложит его снова, когда запись завершится.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>«Спросить ИИ о новом файле» обрабатывает до {0} файлов за раз. Для папок, в которые поступает много файлов, используйте «Когда поступает файл».</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} — это ссылка, а не настоящий файл, поэтому он пропущен.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Перемещено в {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Выполнить</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Оставить</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Упорядочить {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>ИИ предлагает имя «{0}» в {1}. Ничего не изменится, пока вы не выберете «Выполнить».</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

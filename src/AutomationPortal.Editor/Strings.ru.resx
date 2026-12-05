@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>В версии из Microsoft Store нет ссылок в меню «Пуск» и пункта «Отправить», а шаг тёмной темы открывает вместо этого Параметры.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Это может удалять или заменять данные</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Эти шаги могут удалять, заменять, принудительно закрывать или запускать объекты: {0}. Пока ничего не выполняется, и вы можете сначала проверить каждый шаг в редакторе.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Понятно, открыть для проверки</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Установите флажок выше, чтобы подтвердить, что вы прочитали предупреждение</value></data>
 </root>

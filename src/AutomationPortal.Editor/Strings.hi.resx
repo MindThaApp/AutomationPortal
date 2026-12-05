@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Microsoft Store संस्करण में स्टार्ट मेन्यू लिंक या Send to नहीं है, और डार्क मोड चरण सेटिंग्स खोलता है।</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>यह चीज़ें हटा या बदल सकता है</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>ये चरण चीज़ों को हटा सकते हैं, बदल सकते हैं, ज़बरदस्ती बंद कर सकते हैं या चला सकते हैं: {0}। अभी कुछ नहीं चलता, और आप पहले संपादक में हर चरण की समीक्षा कर सकते हैं।</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>समझ गया, इसे खोलें ताकि मैं समीक्षा कर सकूँ</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>यह पुष्टि करने के लिए ऊपर का बॉक्स चुनें कि आपने चेतावनी पढ़ ली है</value></data>
 </root>

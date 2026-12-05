@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>De Microsoft Store-versie heeft geen links in het Startmenu of Verzenden naar, en de stap voor donkere modus opent Instellingen.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Dit kan dingen verwijderen of vervangen</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Deze stappen kunnen dingen verwijderen, vervangen, geforceerd sluiten of uitvoeren: {0}. Er wordt nog niets uitgevoerd en u kunt eerst elke stap in de editor bekijken.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Begrepen, open het zodat ik het kan nakijken</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Vink het vakje hierboven aan om te bevestigen dat u de waarschuwing hebt gelezen</value></data>
 </root>

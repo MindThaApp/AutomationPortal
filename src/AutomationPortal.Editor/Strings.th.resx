@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>เวอร์ชัน Microsoft Store ไม่มีลิงก์ในเมนูเริ่มหรือ ส่งไปยัง และขั้นตอนโหมดมืดจะเปิดการตั้งค่าแทน</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>การทำงานนี้อาจลบหรือแทนที่รายการ</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>ขั้นตอนเหล่านี้อาจลบ แทนที่ บังคับปิด หรือเรียกใช้รายการ: {0} ตอนนี้ยังไม่มีอะไรทำงาน และคุณตรวจสอบทุกขั้นตอนในตัวแก้ไขได้ก่อน</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>เข้าใจแล้ว เปิดเพื่อให้ฉันตรวจสอบ</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>ทำเครื่องหมายในช่องด้านบนเพื่อยืนยันว่าคุณอ่านคำเตือนแล้ว</value></data>
 </root>

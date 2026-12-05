@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>控制字符</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>例如：用三句话总结这份 PDF，或建议一个清晰的名称和文件夹</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>已在 Windows 设置中关闭。请为 Automation Portal 开启 AI 功能以使用此功能。</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>没有可供询问的文件。</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>无法完成 {0}：{1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>读取 {images} 中的文字</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>移动</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>替换</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>收件人</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>需要 Copilot+ PC</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows 无法设置设备上的图片功能。请稍后重试。</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>移除背景</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>从 {images} 中抠出主体</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>抠出主要主体，并在原图旁边保存一个背景透明的新 PNG。在您的电脑上运行，需要 Copilot+ PC。</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>抠图结果</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>在 {0} 中找不到可抠出的主体。</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>读取图片中的文字</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>读取您电脑上图片或截图中的文字，并以文本形式返回。需要 Copilot+ PC。</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>图片中的文字</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>就新文件询问 AI</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>就 {file} 询问 AI：{instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>读取每个到达的文件，将您写的指令交给您的 AI，并把回答保存到新的笔记文件中。它还可以建议更清晰的名称和文件夹。除非勾选“无需询问直接执行”，否则在您于通知中批准之前，不会重命名或移动任何内容。</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>笔记和已移动的文件</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>文件</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>AI 应该做什么？</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>笔记保存到</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>每个文件在此处都有自己的新笔记文件。留空则使用 文档\AI 笔记。现有笔记不会被更改。</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>无需询问直接执行</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>默认关闭。关闭时，建议的重命名或移动会在通知中等待您确认。开启时，文件会立即重命名或移动（它会留在自己的文件夹内，且绝不会替换其他文件）。</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>请输入您希望 AI 对该文件执行的操作。</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI 笔记</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} 仍在写入中，因此已跳过。</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} 仍在写入中，因此暂时跳过。文件夹监视会在其完成后再次提供它。</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>“就新文件询问 AI”一次最多处理 {0} 个文件。对于会收到大量文件的文件夹，请使用“文件到达时”。</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} 是链接，不是真实文件，因此已跳过。</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>已移动到 {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>执行</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>保持原样</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>整理 {0}？</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI 建议在 {1} 中使用名称“{0}”。除非您选择“执行”，否则不会有任何更改。</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

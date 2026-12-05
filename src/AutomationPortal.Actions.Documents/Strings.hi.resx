@@ -2857,4 +2857,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>नियंत्रण वर्ण</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>उदाहरण: इस PDF का तीन वाक्यों में सारांश दो, या कोई स्पष्ट नाम और फ़ोल्डर सुझाओ</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Windows सेटिंग में बंद है। इसे उपयोग करने के लिए Automation Portal के लिए AI सुविधाएँ चालू करें।</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>पूछने के लिए कोई फ़ाइल नहीं है।</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>{0} पूरा नहीं हो सका: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>{images} में टेक्स्ट पढ़ें</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>स्थानांतरित करें</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>कॉपी करें</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>नाम बदलें</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>बदलें</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>प्राप्तकर्ता</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Copilot+ PC चाहिए</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows डिवाइस पर चित्र सुविधाएँ सेट नहीं कर सका। थोड़ी देर में फिर कोशिश करें।</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>पृष्ठभूमि हटाएँ</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>{images} से मुख्य विषय काटें</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>मुख्य विषय को काटता है और मूल फ़ाइल के बगल में पारदर्शी पृष्ठभूमि वाली नई PNG सहेजता है। आपके PC पर चलता है और Copilot+ PC चाहिए।</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>कटे हुए चित्र</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>{0} में काटने के लिए कोई विषय नहीं मिला।</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>चित्र में टेक्स्ट पढ़ें</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>आपके PC पर किसी चित्र या स्क्रीनशॉट का टेक्स्ट पढ़कर उसे टेक्स्ट के रूप में लौटाता है। Copilot+ PC चाहिए।</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>चित्रों से टेक्स्ट</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>नई फ़ाइल के बारे में AI से पूछें</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>{file} के बारे में AI से पूछें: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>आई हुई हर फ़ाइल को पढ़ता है, आपके लिखे निर्देश को आपके AI से पूछता है और उत्तर को नई नोट्स फ़ाइल में सहेजता है। यह बेहतर नाम और फ़ोल्डर भी सुझा सकता है। जब तक आप सूचना में स्वीकृति नहीं देते, कुछ भी नाम नहीं बदला या स्थानांतरित नहीं किया जाता, जब तक आप "बिना पूछे करें" नहीं चुनते।</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>नोट्स और स्थानांतरित फ़ाइलें</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>फ़ाइल</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>AI को क्या करना चाहिए?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>नोट्स यहाँ सहेजें</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>हर फ़ाइल को यहाँ अपनी नई नोट्स फ़ाइल मिलती है। दस्तावेज़\AI नोट्स उपयोग करने के लिए खाली छोड़ें। मौजूदा नोट्स कभी नहीं बदले जाते।</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>बिना पूछे करें</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>डिफ़ॉल्ट रूप से बंद। बंद होने पर सुझाया गया नाम बदलना या स्थानांतरण सूचना में आपकी स्वीकृति का इंतज़ार करता है। चालू होने पर फ़ाइल का नाम तुरंत बदल जाता है या वह स्थानांतरित हो जाती है (वह अपने ही फ़ोल्डर में रहती है और किसी अन्य फ़ाइल को कभी नहीं बदलती)।</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>टाइप करें कि आप AI से फ़ाइल के साथ क्या करवाना चाहते हैं।</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI नोट्स</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} अभी लिखी जा रही है, इसलिए छोड़ दी गई।</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} अभी लिखी जा रही है, इसलिए फ़िलहाल छोड़ दी गई। पूरी होने पर फ़ोल्डर निगरानी इसे फिर सुझाएगी।</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>"नई फ़ाइल के बारे में AI से पूछें" एक बार में अधिकतम {0} फ़ाइलें संभालता है। बहुत फ़ाइलें पाने वाले फ़ोल्डरों के लिए "जब कोई फ़ाइल आए" उपयोग करें।</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} एक लिंक है, असली फ़ाइल नहीं, इसलिए छोड़ दी गई।</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>{0} में स्थानांतरित किया गया</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>करें</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>रहने दें</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} व्यवस्थित करें?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI {1} में नाम "{0}" सुझाता है। जब तक आप करें नहीं चुनते, कुछ नहीं बदलता।</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

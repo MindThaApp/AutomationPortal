@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Die Microsoft Store-Version hat keine Startmenü-Links und keinen Eintrag „Senden an“. Der Schritt zum Dunklen Modus öffnet stattdessen die Einstellungen.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Dieses kann Dinge löschen oder ersetzen</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Diese Schritte können Dinge löschen, ersetzen, zwangsweise schließen oder ausführen: {0}. Noch wird nichts ausgeführt, und Sie können jeden Schritt vorher im Editor prüfen.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Verstanden, öffnen, damit ich es prüfen kann</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Setzen Sie oben das Häkchen, um zu bestätigen, dass Sie die Warnung gelesen haben</value></data>
 </root>

@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>อักขระควบคุม</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>ตัวอย่าง: สรุป PDF นี้ในสามประโยค หรือแนะนำชื่อและโฟลเดอร์ที่ชัดเจน</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>ปิดอยู่ในการตั้งค่า Windows เปิดฟีเจอร์ AI สำหรับ Automation Portal เพื่อใช้งานสิ่งนี้</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>ไม่มีไฟล์ให้สอบถาม</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>ไม่สามารถทำ {0} ให้เสร็จได้: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>อ่านข้อความใน {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>ย้าย</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>เปลี่ยนชื่อ</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>ลบ</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>แทนที่</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>ผู้รับ</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>ต้องใช้พีซี Copilot+</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows ไม่สามารถตั้งค่าฟีเจอร์รูปภาพบนอุปกรณ์ได้ ลองอีกครั้งในอีกสักครู่</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>ลบพื้นหลัง</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>ตัดวัตถุหลักออกจาก {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>ตัดวัตถุหลักและบันทึก PNG ใหม่ที่มีพื้นหลังโปร่งใสไว้ข้างไฟล์ต้นฉบับ ทำงานบนพีซีของคุณและต้องใช้พีซี Copilot+</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>รูปภาพที่ตัดแล้ว</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>ไม่พบวัตถุให้ตัดใน {0}</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>อ่านข้อความในรูปภาพ</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>อ่านข้อความในรูปภาพหรือภาพหน้าจอบนพีซีของคุณแล้วส่งกลับเป็นข้อความ ต้องใช้พีซี Copilot+</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>ข้อความจากรูปภาพ</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>ถาม AI เกี่ยวกับไฟล์ใหม่</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>ถาม AI เกี่ยวกับ {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>อ่านแต่ละไฟล์ที่เข้ามา ส่งคำสั่งที่คุณเขียนให้ AI ของคุณ และบันทึกคำตอบในไฟล์บันทึกใหม่ นอกจากนี้ยังแนะนำชื่อและโฟลเดอร์ที่ชัดเจนขึ้นได้ จะไม่มีการเปลี่ยนชื่อหรือย้ายจนกว่าคุณจะอนุมัติในการแจ้งเตือน เว้นแต่คุณเลือก "ทำโดยไม่ถาม"</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>บันทึกและไฟล์ที่ย้าย</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>ไฟล์</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>AI ควรทำอะไร</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>บันทึกลงใน</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>ไฟล์แต่ละไฟล์จะได้ไฟล์บันทึกใหม่ของตัวเองที่นี่ เว้นว่างไว้เพื่อใช้ เอกสาร\บันทึก AI บันทึกที่มีอยู่จะไม่ถูกเปลี่ยนแปลง</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>ทำโดยไม่ถาม</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>ปิดไว้เป็นค่าเริ่มต้น เมื่อปิด การเปลี่ยนชื่อหรือการย้ายที่แนะนำจะรอการอนุมัติของคุณในการแจ้งเตือน เมื่อเปิด ไฟล์จะถูกเปลี่ยนชื่อหรือย้ายทันที (อยู่ในโฟลเดอร์ของตัวเองและไม่แทนที่ไฟล์อื่น)</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>พิมพ์สิ่งที่คุณต้องการให้ AI ทำกับไฟล์</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>บันทึก AI</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} ยังถูกเขียนอยู่ จึงข้ามไป</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} ยังถูกเขียนอยู่ จึงข้ามไปก่อน การเฝ้าดูโฟลเดอร์จะเสนอใหม่เมื่อเสร็จ</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>"ถาม AI เกี่ยวกับไฟล์ใหม่" จัดการได้ครั้งละไม่เกิน {0} ไฟล์ สำหรับโฟลเดอร์ที่ได้รับไฟล์จำนวนมาก ให้ใช้ "เมื่อมีไฟล์เข้ามา"</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} เป็นลิงก์ ไม่ใช่ไฟล์จริง จึงข้ามไป</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>ย้ายไปที่ {0} แล้ว</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>ทำ</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>ปล่อยไว้</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>จัดระเบียบ {0} ไหม</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI แนะนำชื่อ "{0}" ใน {1} จะไม่มีอะไรเปลี่ยนแปลงเว้นแต่คุณเลือกทำ</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

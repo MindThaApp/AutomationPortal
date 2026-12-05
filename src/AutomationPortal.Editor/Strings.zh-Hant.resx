@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Microsoft Store 版本沒有開始功能表連結或「傳送到」，深色模式步驟會改為開啟「設定」。</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>此動作可能會刪除或取代內容</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>這些步驟可能會刪除、取代、強制關閉或執行內容：{0}。目前不會執行任何內容，您可以先在編輯器中檢視每個步驟。</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>我了解，開啟以便我檢視</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>請勾選上方核取方塊，確認您已閱讀警告</value></data>
 </root>

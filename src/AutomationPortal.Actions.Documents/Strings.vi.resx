@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>ký tự điều khiển</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Ví dụ: tóm tắt PDF này trong ba câu, hoặc đề xuất tên và thư mục rõ ràng</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Đã tắt trong cài đặt Windows. Hãy bật các tính năng AI cho Automation Portal để dùng tính năng này.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Không có tệp nào để hỏi.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>Không thể hoàn tất {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Đọc văn bản trong {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>di chuyển</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>sao chép</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>đổi tên</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>xóa</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>thay thế</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>người nhận</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Cần PC Copilot+</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows không thể thiết lập các tính năng hình ảnh trên thiết bị. Hãy thử lại sau giây lát.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Xóa nền</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Tách chủ thể khỏi {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Tách chủ thể chính và lưu một tệp PNG mới có nền trong suốt ngay cạnh bản gốc. Chạy trên PC của bạn và cần PC Copilot+.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Ảnh đã tách nền</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>Không tìm thấy chủ thể để tách trong {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Đọc văn bản trong ảnh</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Đọc văn bản trong ảnh hoặc ảnh chụp màn hình trên PC của bạn và trả về dưới dạng văn bản. Cần PC Copilot+.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Văn bản từ ảnh</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>Hỏi AI về tệp mới</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>Hỏi AI về {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Đọc từng tệp mới đến, gửi chỉ dẫn bạn đã viết cho AI và lưu câu trả lời vào một tệp ghi chú mới. AI cũng có thể đề xuất tên và thư mục rõ ràng hơn. Không có gì được đổi tên hoặc di chuyển cho đến khi bạn chấp thuận trong thông báo, trừ khi bạn chọn "Thực hiện mà không hỏi".</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Ghi chú và tệp đã di chuyển</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Tệp</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>AI nên làm gì?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Lưu ghi chú vào</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Mỗi tệp có một tệp ghi chú mới riêng tại đây. Để trống để dùng Tài liệu\Ghi chú AI. Ghi chú hiện có không bao giờ bị thay đổi.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Thực hiện mà không hỏi</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Mặc định tắt. Khi tắt, đề xuất đổi tên hoặc di chuyển sẽ chờ bạn đồng ý trong thông báo. Khi bật, tệp được đổi tên hoặc di chuyển ngay (tệp vẫn ở trong thư mục của nó và không bao giờ thay thế tệp khác).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Nhập điều bạn muốn AI làm với tệp.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>Ghi chú AI</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} vẫn đang được ghi nên đã bị bỏ qua.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} vẫn đang được ghi nên tạm thời bị bỏ qua. Theo dõi thư mục sẽ đề xuất lại khi hoàn tất.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>"Hỏi AI về tệp mới" xử lý tối đa {0} tệp mỗi lần. Hãy dùng "Khi có tệp đến" cho các thư mục nhận nhiều tệp.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} là liên kết, không phải tệp thật nên đã bị bỏ qua.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Đã di chuyển tới {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Để nguyên</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Dọn dẹp {0}?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI đề xuất tên "{0}" trong {1}. Sẽ không có gì thay đổi trừ khi bạn chọn Thực hiện.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

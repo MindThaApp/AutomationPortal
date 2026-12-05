@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>제어 문자</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>예: 이 PDF를 세 문장으로 요약하기, 또는 알맞은 이름과 폴더 제안하기</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>Windows 설정에서 꺼져 있습니다. 이 기능을 사용하려면 Automation Portal의 AI 기능을 켜세요.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>질문할 파일이 없습니다.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>{0}을(를) 완료하지 못했습니다: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>{images}의 텍스트 읽기</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>이동</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>복사</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>바꾸기</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>받는 사람</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Copilot+ PC가 필요합니다</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows에서 온디바이스 이미지 기능을 설정하지 못했습니다. 잠시 후 다시 시도하세요.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>배경 제거</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>{images}에서 피사체 오려내기</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>주요 피사체를 오려내어 투명 배경의 새 PNG를 원본 옆에 저장합니다. 사용자의 PC에서 실행되며 Copilot+ PC가 필요합니다.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>오려낸 사진</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>{0}에서 오려낼 피사체를 찾지 못했습니다.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>이미지 속 텍스트 읽기</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>PC에 있는 사진이나 스크린샷의 텍스트를 읽어 텍스트로 반환합니다. Copilot+ PC가 필요합니다.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>사진 속 텍스트</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>새 파일에 대해 AI에게 질문</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>{file}에 대해 AI에게 질문: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>도착한 각 파일을 읽고, 작성한 지시를 AI에게 전달한 다음 답변을 새 메모 파일에 저장합니다. 더 알아보기 쉬운 이름과 폴더를 제안할 수도 있습니다. "묻지 않고 실행"을 선택하지 않는 한, 알림에서 승인하기 전에는 이름 변경이나 이동이 이루어지지 않습니다.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>메모 및 이동된 파일</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>파일</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>AI가 무엇을 해야 하나요?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>메모 저장 위치</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>각 파일마다 여기에 새 메모 파일이 만들어집니다. 비워 두면 문서\AI 메모를 사용합니다. 기존 메모는 절대 변경되지 않습니다.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>묻지 않고 실행</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>기본적으로 꺼져 있습니다. 꺼져 있으면 제안된 이름 변경이나 이동이 알림에서 승인을 기다립니다. 켜져 있으면 파일이 즉시 이름이 바뀌거나 이동됩니다(자체 폴더 안에 머물며 다른 파일을 덮어쓰지 않습니다).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>파일에 대해 AI가 무엇을 하길 원하는지 입력하세요.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>AI 메모</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0}이(가) 아직 기록 중이어서 건너뛰었습니다.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0}이(가) 아직 기록 중이어서 지금은 건너뛰었습니다. 완료되면 폴더 감시가 다시 제안합니다.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>"새 파일에 대해 AI에게 질문"은 한 번에 최대 {0}개의 파일을 처리합니다. 파일이 많이 들어오는 폴더에는 "파일이 도착할 때"를 사용하세요.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0}은(는) 실제 파일이 아니라 링크여서 건너뛰었습니다.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>{0}(으)로 이동함</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>실행</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>그대로 두기</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0}을(를) 정리할까요?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI가 {1}에 "{0}" 이름을 제안합니다. 실행을 선택하지 않으면 아무것도 변경되지 않습니다.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

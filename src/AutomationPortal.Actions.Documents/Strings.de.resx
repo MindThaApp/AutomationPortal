@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>Steuerzeichen</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>Zum Beispiel: Fasse dieses PDF in drei Sätzen zusammen, oder schlage einen klaren Namen und Ordner vor</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>In den Windows-Einstellungen deaktiviert. Aktivieren Sie die KI-Funktionen für Automation Portal, um dies zu nutzen.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>Es gibt keine Datei, zu der gefragt werden kann.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>{0} konnte nicht abgeschlossen werden: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>Text in {images} lesen</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>verschieben</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>kopieren</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>umbenennen</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>löschen</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>ersetzen</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>Empfänger</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>Benötigt einen Copilot+ PC</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>Windows konnte die KI-Bildfunktionen auf dem Gerät nicht einrichten. Versuchen Sie es gleich noch einmal.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>Hintergrund entfernen</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>Motiv aus {images} ausschneiden</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>Schneidet das Hauptmotiv aus und speichert ein neues PNG mit transparentem Hintergrund direkt neben dem Original. Läuft auf Ihrem PC und benötigt einen Copilot+ PC.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>Freigestellte Bilder</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>In {0} wurde kein Motiv zum Ausschneiden gefunden.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>Text im Bild lesen</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>Liest den Text in einem Bild oder Screenshot auf Ihrem PC und gibt ihn als Text zurück. Benötigt einen Copilot+ PC.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>Text aus Bildern</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>KI zu einer neuen Datei fragen</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>KI zu {file} fragen: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>Liest jede eingetroffene Datei, stellt Ihrer KI die von Ihnen geschriebene Anweisung und speichert die Antwort in einer neuen Notizdatei. Sie kann auch einen klareren Namen und Ordner vorschlagen. Nichts wird umbenannt oder verschoben, bevor Sie es in einer Benachrichtigung bestätigen, außer Sie aktivieren „Ohne Rückfrage ausführen“.</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>Notizen und verschobene Dateien</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>Datei</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>Was soll die KI tun?</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>Notizen speichern in</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>Jede Datei erhält hier ihre eigene neue Notizdatei. Leer lassen, um Dokumente\KI-Notizen zu verwenden. Vorhandene Notizen werden nie geändert.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>Ohne Rückfrage ausführen</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>Standardmäßig aus. Ist die Option aus, wartet ein vorgeschlagenes Umbenennen oder Verschieben in einer Benachrichtigung auf Ihre Bestätigung. Ist sie an, wird die Datei sofort umbenannt oder verschoben (sie bleibt in ihrem eigenen Ordner und ersetzt nie eine andere Datei).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>Geben Sie ein, was die KI mit der Datei tun soll.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>KI-Notizen</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>{0} wird noch geschrieben und wurde daher übersprungen.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>{0} wird noch geschrieben und wurde vorerst übersprungen. Die Ordnerüberwachung bietet sie erneut an, sobald sie fertig ist.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>„KI zu einer neuen Datei fragen“ verarbeitet bis zu {0} Dateien auf einmal. Verwenden Sie „Wenn eine Datei eintrifft“ für Ordner mit vielen Dateien.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} ist eine Verknüpfung, keine echte Datei, und wurde daher übersprungen.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>Verschoben nach {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>Ausführen</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Belassen</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} aufräumen?</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>Die KI schlägt den Namen „{0}“ in {1} vor. Es ändert sich nichts, wenn Sie nicht „Ausführen“ wählen.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

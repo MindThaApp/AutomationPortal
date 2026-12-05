@@ -2865,4 +2865,47 @@
   <data name="BulkRenamer_Noun_ControlCharacter" xml:space="preserve">
     <value>حرف تحكم</value>
   </data>
+  <data name="AskAiAboutFileAction_Param_instruction_Placeholder" xml:space="preserve"><value>مثال: لخّص ملف PDF هذا في ثلاث جمل، أو اقترح اسمًا ومجلدًا واضحين</value></data>
+  <data name="OnDeviceImaging_Reason_Disabled" xml:space="preserve"><value>تم إيقافه في إعدادات Windows. شغّل ميزات الذكاء الاصطناعي لـ Automation Portal لاستخدام هذا.</value></data>
+  <data name="AskAiAboutFileAction_Error_ThereIsNoFile" xml:space="preserve"><value>لا يوجد ملف للسؤال عنه.</value></data>
+  <data name="AskAiAboutFileAction_Progress_FileFailed" xml:space="preserve"><value>تعذّر إكمال {0}: {1}</value></data>
+  <data name="ReadTextInImageAction_Summary" xml:space="preserve"><value>قراءة النص في {images}</value></data>
+  <data name="FileVerb_Move" xml:space="preserve"><value>نقل</value></data>
+  <data name="FileVerb_Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="FileVerb_Rename" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="FileVerb_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="FileVerb_Replace" xml:space="preserve"><value>استبدال</value></data>
+  <data name="MailTo_Noun_Recipient" xml:space="preserve"><value>المستلم</value></data>
+  <data name="OnDeviceImaging_Reason_NeedsCopilotPc" xml:space="preserve"><value>يتطلب جهاز Copilot+‎ PC</value></data>
+  <data name="OnDeviceImaging_Reason_SetupFailed" xml:space="preserve"><value>تعذّر على Windows إعداد ميزات الصور على الجهاز. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="RemoveBackgroundAction_Title" xml:space="preserve"><value>إزالة الخلفية</value></data>
+  <data name="RemoveBackgroundAction_Summary" xml:space="preserve"><value>اقتطاع العنصر الرئيسي من {images}</value></data>
+  <data name="RemoveBackgroundAction_Description" xml:space="preserve"><value>يقتطع العنصر الرئيسي ويحفظ ملف PNG جديدًا بخلفية شفافة بجوار الأصل. يعمل على جهازك ويتطلب جهاز Copilot+‎ PC.</value></data>
+  <data name="RemoveBackgroundAction_OutputName" xml:space="preserve"><value>الصور المقتطعة</value></data>
+  <data name="RemoveBackgroundAction_Error_NoSubject" xml:space="preserve"><value>لم يُعثر على عنصر للاقتطاع في {0}.</value></data>
+  <data name="ReadTextInImageAction_Title" xml:space="preserve"><value>قراءة النص في الصورة</value></data>
+  <data name="ReadTextInImageAction_Description" xml:space="preserve"><value>يقرأ النص في صورة أو لقطة شاشة على جهازك ويعيده كنص. يتطلب جهاز Copilot+‎ PC.</value></data>
+  <data name="ReadTextInImageAction_OutputName" xml:space="preserve"><value>نص من الصور</value></data>
+  <data name="AskAiAboutFileAction_Title" xml:space="preserve"><value>اسأل الذكاء الاصطناعي عن ملف جديد</value></data>
+  <data name="AskAiAboutFileAction_Summary" xml:space="preserve"><value>اسأل الذكاء الاصطناعي عن {file}: {instruction}</value></data>
+  <data name="AskAiAboutFileAction_Description" xml:space="preserve"><value>يقرأ كل ملف وصل، ويعطي الذكاء الاصطناعي التعليمات التي كتبتها، ويحفظ الإجابة في ملف ملاحظات جديد. ويمكنه أيضًا اقتراح اسم ومجلد أوضح. لا تتم إعادة تسمية أو نقل أي شيء حتى توافق عليه في إشعار، ما لم تحدد "نفّذ دون سؤال".</value></data>
+  <data name="AskAiAboutFileAction_OutputName" xml:space="preserve"><value>الملاحظات والملفات المنقولة</value></data>
+  <data name="AskAiAboutFileAction_Param_file_Label" xml:space="preserve"><value>الملف</value></data>
+  <data name="AskAiAboutFileAction_Param_instruction_Label" xml:space="preserve"><value>ماذا ينبغي أن يفعل الذكاء الاصطناعي؟</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Label" xml:space="preserve"><value>حفظ الملاحظات في</value></data>
+  <data name="AskAiAboutFileAction_Param_notesFolder_Hint" xml:space="preserve"><value>يحصل كل ملف هنا على ملف ملاحظات جديد خاص به. اتركه فارغًا لاستخدام المستندات\ملاحظات الذكاء الاصطناعي. لا تتغير الملاحظات الموجودة أبدًا.</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Label" xml:space="preserve"><value>نفّذ دون سؤال</value></data>
+  <data name="AskAiAboutFileAction_Param_applyWithoutAsking_Hint" xml:space="preserve"><value>متوقف افتراضيًا. عند إيقافه، تنتظر إعادة التسمية أو النقل المقترح موافقتك في إشعار. عند تشغيله، تتم إعادة تسمية الملف أو نقله فورًا (يبقى داخل مجلده ولا يستبدل ملفًا آخر أبدًا).</value></data>
+  <data name="AskAiAboutFileAction_Error_TypeWhatYouWant" xml:space="preserve"><value>اكتب ما تريد أن يفعله الذكاء الاصطناعي بالملف.</value></data>
+  <data name="AskAiAboutFileAction_DefaultNotesFolder" xml:space="preserve"><value>ملاحظات الذكاء الاصطناعي</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWritten" xml:space="preserve"><value>ما زال {0} قيد الكتابة، لذا تم تخطيه.</value></data>
+  <data name="AskAiAboutFileAction_Progress_StillBeingWrittenRetry" xml:space="preserve"><value>ما زال {0} قيد الكتابة، لذا تم تخطيه حاليًا. ستعرضه مراقبة المجلد مرة أخرى عند الانتهاء.</value></data>
+  <data name="AskAiAboutFileAction_Error_TooManyFiles" xml:space="preserve"><value>يعالج "اسأل الذكاء الاصطناعي عن ملف جديد" ما يصل إلى {0} ملفات في المرة الواحدة. استخدم "عند وصول ملف" للمجلدات التي تستقبل ملفات كثيرة.</value></data>
+  <data name="AskAiAboutFileAction_Progress_SkippedLink" xml:space="preserve"><value>{0} رابط وليس ملفًا فعليًا، لذا تم تخطيه.</value></data>
+  <data name="AskAiAboutFileAction_Progress_Moved" xml:space="preserve"><value>تم النقل إلى {0}</value></data>
+  <data name="AskAiAboutFileAction_Approve" xml:space="preserve"><value>نفّذ</value></data>
+  <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>اتركه</value></data>
+  <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>هل تريد ترتيب {0}؟</value></data>
+  <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>يقترح الذكاء الاصطناعي الاسم "{0}" في {1}. لن يتغير شيء ما لم تختر تنفيذ.</value></data>
+  <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
 </root>

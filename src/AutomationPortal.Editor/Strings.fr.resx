@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>La version Microsoft Store n'a pas de liens du menu Démarrer ni d'Envoyer vers, et l'étape du mode sombre ouvre Paramètres à la place.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Celui-ci peut supprimer ou remplacer des éléments</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Ces étapes peuvent supprimer, remplacer, fermer de force ou exécuter des éléments : {0}. Rien ne s'exécute encore, et vous pouvez vérifier chaque étape dans l'éditeur au préalable.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>J'ai compris, l'ouvrir pour que je puisse le vérifier</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Cochez la case ci-dessus pour confirmer que vous avez lu l'avertissement</value></data>
 </root>

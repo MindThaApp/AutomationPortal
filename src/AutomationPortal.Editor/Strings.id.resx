@@ -795,4 +795,8 @@
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve">
     <value>Versi Microsoft Store tidak memiliki tautan menu Start atau Kirim ke, dan langkah mode gelap membuka Pengaturan sebagai gantinya.</value>
   </data>
+  <data name="DescribeIt_DeleteWarningTitle" xml:space="preserve"><value>Ini dapat menghapus atau mengganti item</value></data>
+  <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Langkah-langkah ini dapat menghapus, mengganti, menutup paksa, atau menjalankan item: {0}. Belum ada yang dijalankan, dan Anda dapat meninjau setiap langkah di editor terlebih dahulu.</value></data>
+  <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Saya mengerti, buka agar saya bisa meninjaunya</value></data>
+  <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Centang kotak di atas untuk mengonfirmasi bahwa Anda telah membaca peringatan</value></data>
 </root>
