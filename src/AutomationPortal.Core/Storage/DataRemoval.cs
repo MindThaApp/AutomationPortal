@@ -134,6 +134,7 @@ public static class DataRemoval
         // 1. List what exists. Links and junctions are never followed or copied.
         var plan = new List<(string Source, string RelName)>();
         var keptUndo = false;
+        var keptUndoIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var (name, path, isFolder) in targets)
         {
             if (isFolder)
@@ -154,7 +155,8 @@ public static class DataRemoval
                             // The undo copies of files an automation replaced are the user's own files. They stay where they are.
                             if (isJournal && sub.EndsWith(".backup", StringComparison.OrdinalIgnoreCase))
                             {
-                                if (!keptUndo) { keptUndo = true; kept.Add("The saved copies that let you undo file changes (the .backup folders in " + path + ") were left where they are, because they hold your own files."); }
+                                keptUndoIds.Add(Path.GetFileNameWithoutExtension(sub));
+                                if (!keptUndo) { keptUndo = true; kept.Add("The saved copies that let you undo file changes (the .backup folders in " + path + ") were left where they are, because they hold your own files. Their journals were kept with them."); }
                                 continue;
                             }
                             dirs.Add(sub); stack.Push(sub);
@@ -162,6 +164,8 @@ public static class DataRemoval
                         foreach (var f in Directory.EnumerateFiles(d))
                         {
                             if (IsReparsePoint(f)) { kept.Add($"{f} is a link, so it was left alone."); continue; }
+                            // A kept undo folder is cleaned up later if its journal is gone, so the journal stays with it.
+                            if (isJournal && keptUndoIds.Count > 0 && (keptUndoIds.Contains(Path.GetFileNameWithoutExtension(f)) || Path.GetFileName(f).StartsWith("purge-state.dat", StringComparison.OrdinalIgnoreCase))) continue;
                             plan.Add((f, Path.Combine(name, Path.GetRelativePath(path, f))));
                         }
                     }
@@ -203,7 +207,7 @@ public static class DataRemoval
                 File.Copy(src, dest, overwrite: false);
                 created.Add(dest);
                 // Make sure the copy is on the disk, not only in the system cache, before the original is touched.
-                using (var fs = new FileStream(dest, FileMode.Open, FileAccess.ReadWrite, FileShare.Read)) fs.Flush(true);
+                using (var fs = new FileStream(dest, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite)) fs.Flush(true);
                 var len = new FileInfo(src).Length;
                 var h = Hash(src);
                 // 3. Verify the copy before anything is removed.
@@ -231,6 +235,7 @@ public static class DataRemoval
             try
             {
                 if (!File.Exists(it.Source)) continue;
+                if (!File.Exists(it.Copy) || new FileInfo(it.Copy).Length != it.Length) { kept.Add($"{it.Source} was kept because its backup copy is no longer there."); continue; }
                 if (new FileInfo(it.Source).Length != it.Length || Hash(it.Source) != it.Hash) { kept.Add($"{it.Source} changed after the copy, so it was kept."); continue; }
                 File.Delete(it.Source);
                 removed++;

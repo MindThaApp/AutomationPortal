@@ -123,7 +123,7 @@ public sealed class DataRemovalTests : IDisposable
         Write(Path.Combine(p.JournalFolder, "run1.jsonl"), "j");
         var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now);
         Assert.True(File.Exists(undo));
-        Assert.False(File.Exists(Path.Combine(p.JournalFolder, "run1.jsonl")));
+        Assert.True(File.Exists(Path.Combine(p.JournalFolder, "run1.jsonl")));   // the journal stays with its undo folder, or a later purge would delete the folder
         Assert.Contains(r.Kept, k => k.Contains("undo file changes"));
     }
 

@@ -264,7 +264,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
         lock (_gate)
         {
             var state = LoadState();
-            state.Links.RemoveAll(l => l.Kind == kind && l.ShortcutId == shortcut.Id && DeleteFileQuietly(l.Path));
+            state.Links.RemoveAll(l => l.Kind == kind && l.ShortcutId == shortcut.Id && DropLink(l.Path));
             var path = UniquePath(FolderFor(kind), shortcut.Name, "", state);
             WriteLink(kind, shortcut, path);
             state.Links.Add(new LinkEntry { Kind = kind, ShortcutId = shortcut.Id, Path = path, Signature = SignatureOf(shortcut) });
@@ -340,13 +340,13 @@ public sealed class WindowsShellIntegration : IShellIntegration
             // Send To: exactly the shortcuts that ask for it. Skipped when this package can't write there.
             if (_o.WriteStartAndSendTo)
             foreach (var stale in state.Links.Where(l => l.Kind == "sendto" && !sendTo.Any(s => s.Id == l.ShortcutId)).ToList())
-            { DeleteFileQuietly(stale.Path); state.Links.Remove(stale); }
+            { DropLink(stale.Path); state.Links.Remove(stale); }
             foreach (var s in sendTo) Refresh(state, "sendto", s, failures);
 
             // Desktop / Start menu links the user added: follow renames, icon and color changes; drop deleted shortcuts.
             foreach (var l in state.Links.Where(l => l.Kind != "sendto" && (_o.WriteStartAndSendTo || l.Kind != "start")).ToList())
             {
-                if (!byId.TryGetValue(l.ShortcutId, out var s)) { DeleteFileQuietly(l.Path); state.Links.Remove(l); continue; }
+                if (!byId.TryGetValue(l.ShortcutId, out var s)) { DropLink(l.Path); state.Links.Remove(l); continue; }
                 Refresh(state, l.Kind, s, failures, l);
             }
 
@@ -379,7 +379,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
             var oldPath = existing?.Path;
             var path = UniquePath(FolderFor(kind), s.Name, kind == "sendto" ? "Automation Portal - " : "", state);
             if (existing is not null) state.Links.Remove(existing);
-            if (oldPath is not null && !string.Equals(oldPath, path, StringComparison.OrdinalIgnoreCase)) DeleteFileQuietly(oldPath);
+            if (oldPath is not null && !string.Equals(oldPath, path, StringComparison.OrdinalIgnoreCase)) DropLink(oldPath);
             WriteLink(kind, s, path);
             state.Links.Add(new LinkEntry { Kind = kind, ShortcutId = s.Id, Path = path, Signature = signature });
         }
@@ -500,19 +500,28 @@ public sealed class WindowsShellIntegration : IShellIntegration
     }
 
     /// <summary>A shortcut file stores its target as text; ours always names AutomationPortal or ap.exe.</summary>
-    private static bool LooksLikeOurLink(string path)
+    private bool LooksLikeOurLink(string path)
     {
         var info = new FileInfo(path);
         if (info.Length is 0 or > 256 * 1024) return false;
         var bytes = File.ReadAllBytes(path);
+        // The link must name this app's own program: its full path, or its exact file name as a whole word (so "Snap.exe" never matches "ap.exe").
+        var needles = new List<string>();
+        foreach (var f in new[] { _o.ExePath, _o.LauncherPath })
+            if (!string.IsNullOrEmpty(f)) { needles.Add(f); needles.Add(Path.GetFileName(f)); }
         foreach (var text in new[] { System.Text.Encoding.Unicode.GetString(bytes), System.Text.Encoding.Latin1.GetString(bytes) })
-            if (text.Contains("AutomationPortal", StringComparison.OrdinalIgnoreCase) || text.Contains("ap.exe", StringComparison.OrdinalIgnoreCase)) return true;
+            foreach (var n in needles)
+                if (text.Contains(n, StringComparison.OrdinalIgnoreCase)
+                    && System.Text.RegularExpressions.Regex.IsMatch(text, "(?<![A-Za-z0-9])" + System.Text.RegularExpressions.Regex.Escape(n) + "(?![A-Za-z0-9])", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                    return true;
         return false;
     }
 
-    private static bool DeleteFileQuietly(string path)
+    /// <summary>Forgets a recorded link: deletes the file only when it is still our own link, and always drops the record.</summary>
+    private bool DropLink(string path)
     {
-        try { File.Delete(path); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        DeleteOwnLink(path);
         return true;
     }
+
 }

@@ -30,12 +30,16 @@ public sealed partial class AppHost
         {
             var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             if (string.IsNullOrWhiteSpace(docs))
+            {
+                if (Shell is WindowsShellIntegration w0) w0.Suspended = false;
                 return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { "Windows didn't say where your Documents folder is, so there is nowhere to put the backup. Nothing was removed." });
+            }
             result = DataRemoval.BackupAndRemove(Paths, docs, DateTime.Now);
         }
         catch (Exception ex)
         {
-            return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Something went wrong ({ex.Message}). Nothing was removed." });
+            if (Shell is WindowsShellIntegration w1) w1.Suspended = false;
+            return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Something unexpected went wrong ({ex.Message}). Check the Documents folder for a backup, and look at what is still in the app's data folder before trying again." });
         }
         if (result.Completed)
         {

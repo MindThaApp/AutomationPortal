@@ -264,6 +264,18 @@ public sealed class ShellIntegrationTests : IDisposable
     }
 
     [Fact]
+    public void A_users_link_to_a_program_that_only_ends_in_ap_exe_is_kept()
+    {
+        var s = Sc("Snap");
+        _library.Add(s);
+        _shell.AddToDesktop(s);
+        var link = Path.Combine(_root, "Desktop", "Snap.lnk");
+        File.WriteAllText(link, @"C:\Program Files\MindMap\Snap.exe and Bootstrap.exe");
+        _shell.UnregisterAll();
+        Assert.True(File.Exists(link));
+    }
+
+    [Fact]
     public void Nothing_is_registered_again_after_the_links_were_removed()
     {
         var s = Sc("Zap");

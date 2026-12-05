@@ -500,11 +500,17 @@ public partial class SettingsPage : UserControl, IAppPage
         await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RemoveLinksDone"));
     }
 
+    private bool _removing;
+
     private async void OnRemoveLinksAndData(object sender, RoutedEventArgs e)
     {
+        if (_removing) return;
         var owner = Owner;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinksAndData"), Strings.Get("SettingsPage_RemoveDataConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
-        var r = await Task.Run(() => _host.RemoveLinksAndData());
+        _removing = true;
+        DataRemovalResult r;
+        try { r = await Task.Run(() => _host.RemoveLinksAndData()); }
+        finally { _removing = false; }
         var text = r.Completed
             ? (r.BackupFolder is null ? Strings.Get("SettingsPage_RemoveDataNothing") : string.Format(Strings.Get("SettingsPage_RemoveDataDone"), r.BackupFolder))
             : string.Format(Strings.Get("SettingsPage_RemoveDataProblem"), string.Join(Environment.NewLine, r.Problems));
