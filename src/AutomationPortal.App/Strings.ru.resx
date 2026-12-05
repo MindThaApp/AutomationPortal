@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Готово. Данные были скопированы в {0} перед удалением.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Что-то пошло не так, поэтому ваши данные не были удалены. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Вернуть ссылки</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Возвращает удалённые ярлыки на рабочем столе и в меню «Пуск», пункты контекстного меню, пункты «Отправить» и тип файла.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Возвращает удалённые пункты контекстного меню, пункты «Отправить» и тип файла. Ярлыки на рабочем столе и в меню «Пуск» нужно добавить заново.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Ссылки возвращены.</value></data>
 </root>

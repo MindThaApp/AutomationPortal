@@ -38,7 +38,27 @@ public static class DataRemoval
             ("logs", p.LogsFolder, true),
         };
         // The old Flowmate folders (the app's earlier name), still there after the data was copied to the current folders.
-        foreach (var (label, path) in legacy) list.Add((label, path, true));
+        // Only the files and folders the app is known to have made are taken from them, never anything else that happens to be in there.
+        foreach (var (label, path) in legacy)
+        {
+            const string Old = "Old Flowmate data";
+            if (label.Contains("roaming"))
+            {
+                list.Add((Path.Combine(Old, "settings.json"), Path.Combine(path, "settings.json"), false));
+                list.Add((Path.Combine(Old, "reminders.json"), Path.Combine(path, "reminders.json"), false));
+                list.Add((Path.Combine(Old, "saved-values.json"), Path.Combine(path, "saved-values.json"), false));
+                list.Add((Path.Combine(Old, "app-ui.json"), Path.Combine(path, "app-ui.json"), false));
+                list.Add((Path.Combine(Old, "Deleted"), Path.Combine(path, "Deleted"), true));
+                list.Add((Path.Combine(Old, "Library", "shortcuts"), Path.Combine(path, "Library", "shortcuts"), true));
+                list.Add((Path.Combine(Old, "Library", "folders.json"), Path.Combine(path, "Library", "folders.json"), false));
+                list.Add((Path.Combine(Old, "Library", "automations.json"), Path.Combine(path, "Library", "automations.json"), false));
+                list.Add((Path.Combine(Old, "Library", "snippets.json"), Path.Combine(path, "Library", "snippets.json"), false));
+            }
+            else
+            {
+                foreach (var f in new[] { "Versions", "history", "file-changes", "logs" }) list.Add((Path.Combine(Old + " (local)", f), Path.Combine(path, f), true));
+            }
+        }
         // The library: only when it lives inside the app's own folder. A library the user placed elsewhere (OneDrive, a drive of their own) is theirs.
         if (IsInside(p.LibraryFolder, p.RoamingRoot))
         {
@@ -51,7 +71,7 @@ public static class DataRemoval
         return list;
     }
 
-    /// <summary>The app's old data folders (<c>Flowmate</c> next to the current roaming and local folders), when they exist and are not the folders in use.</summary>
+    /// <summary>The app's old data folders (<c>Flowmate</c> next to the current roaming and local folders), when they exist, look like this app's old data, and are not the folders in use.</summary>
     internal static IReadOnlyList<(string Label, string Path)> LegacyFolders(AutomationPortalPaths p, string? roamingParent, string? localParent)
     {
         var result = new List<(string, string)>();
@@ -64,6 +84,12 @@ public static class DataRemoval
                 if (parent is null || expectedParent is null || !string.Equals(parent, Path.GetFullPath(expectedParent).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)) continue;
                 var legacy = Path.Combine(parent, DataRootMigration.LegacyFolderName);
                 if (!Directory.Exists(legacy)) continue;
+                // Proof that the folder is this app's old data: the files the old version always made. A folder of some other product is never touched.
+                var isRoaming = label.Contains("roaming");
+                var proven = isRoaming
+                    ? File.Exists(Path.Combine(legacy, "settings.json")) || Directory.Exists(Path.Combine(legacy, "Library", "shortcuts"))
+                    : Directory.Exists(Path.Combine(legacy, "history")) || Directory.Exists(Path.Combine(legacy, "Versions")) || Directory.Exists(Path.Combine(legacy, "file-changes"));
+                if (!proven) continue;
                 // Never when it is the folder the app is using, or holds it, or sits inside it, or holds the library.
                 if (IsInside(active, legacy) || IsInside(legacy, active) || string.Equals(Path.GetFullPath(legacy).TrimEnd('\\'), Path.GetFullPath(active).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
                 if (IsInside(p.LibraryFolder, legacy) || string.Equals(Path.GetFullPath(p.LibraryFolder).TrimEnd('\\'), Path.GetFullPath(legacy).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;

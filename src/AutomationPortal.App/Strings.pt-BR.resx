@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Pronto. Seus dados foram copiados para {0} antes de serem removidos.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Algo deu errado, então nada dos seus dados foi removido. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Restaurar os links</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Restaura os atalhos da área de trabalho e do menu Iniciar, os itens do menu de contexto, as entradas de Enviar para e o tipo de arquivo que foram removidos.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Restaura os itens do menu de contexto, as entradas de Enviar para e o tipo de arquivo que foram removidos. Os atalhos da área de trabalho e do menu Iniciar precisam ser adicionados de novo.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Os links voltaram.</value></data>
 </root>

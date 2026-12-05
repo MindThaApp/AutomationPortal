@@ -14,7 +14,14 @@ public sealed partial class AppHost
     {
         Settings.Update(s => s.ShellLinksOff = true);   // lasts across restarts until the user puts the links back
         if (Shell is WindowsShellIntegration w) w.Suspended = true;
+        // Start with Windows is not a link: keep it as the user had it.
+        var startWithWindows = Shell.IsStartWithWindowsEnabled;
         Shell.UnregisterAll();
+        if (startWithWindows)
+        {
+            try { Shell.SetStartWithWindows(true); }
+            catch (Exception ex) { AppLog.Write("Remove links: couldn't keep Start with Windows on: " + ex.Message); }
+        }
     }
 
     /// <summary>True after "Remove links", until the user puts them back.</summary>
@@ -38,20 +45,28 @@ public sealed partial class AppHost
     {
         // Nothing may put links back or write files while this runs.
         if (Shell is WindowsShellIntegration w) w.Suspended = true;
+        // Nothing may start while the data is being taken away. The previous state is put back if this does not complete.
+        var wasPaused = (Settings.Current.AutomationsPaused, Settings.Current.AutomationsPausedUntil);
+        Settings.Update(s => { s.AutomationsPaused = true; s.AutomationsPausedUntil = null; });
+        void Undo()
+        {
+            if (Shell is WindowsShellIntegration wu) wu.Suspended = Settings.Current.ShellLinksOff;
+            Settings.Update(s => { s.AutomationsPaused = wasPaused.AutomationsPaused; s.AutomationsPausedUntil = wasPaused.AutomationsPausedUntil; });
+        }
         DataRemovalResult result;
         try
         {
             var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             if (string.IsNullOrWhiteSpace(docs))
             {
-                if (Shell is WindowsShellIntegration w0) w0.Suspended = Settings.Current.ShellLinksOff;
+                Undo();
                 return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { "Windows didn't say where your Documents folder is, so there is nowhere to put the backup. Nothing was removed." });
             }
             result = DataRemoval.BackupAndRemove(Paths, docs, DateTime.Now);
         }
         catch (Exception ex)
         {
-            if (Shell is WindowsShellIntegration w1) w1.Suspended = Settings.Current.ShellLinksOff;
+            Undo();
             return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Something unexpected went wrong ({ex.Message}). Check the Documents folder for a backup, and look at what is still in the app's data folder before trying again." });
         }
         if (result.Completed)
@@ -59,7 +74,7 @@ public sealed partial class AppHost
             try { Shell.UnregisterAll(); }
             catch (Exception ex) { AppLog.Write("Remove links: " + ex.Message); }
         }
-        else if (Shell is WindowsShellIntegration w2) w2.Suspended = Settings.Current.ShellLinksOff;
+        else Undo();
         return result;
     }
 

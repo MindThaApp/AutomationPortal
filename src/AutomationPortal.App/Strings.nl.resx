@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Klaar. Uw gegevens zijn gekopieerd naar {0} voordat ze zijn verwijderd.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Er is iets misgegaan, dus er zijn geen gegevens verwijderd. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Koppelingen terugzetten</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Zet de verwijderde snelkoppelingen op het bureaublad en in het Startmenu, de items in het rechtermuisknopmenu, de Verzenden naar-items en het bestandstype terug.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Zet de verwijderde items in het rechtermuisknopmenu, de Verzenden naar-items en het bestandstype terug. Snelkoppelingen op het bureaublad en in het Startmenu moet je opnieuw toevoegen.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>De koppelingen zijn terug.</value></data>
 </root>

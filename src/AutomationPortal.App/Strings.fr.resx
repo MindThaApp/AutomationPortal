@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Terminé. Vos données ont été copiées dans {0} avant d'être supprimées.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Un problème est survenu ; aucune de vos données n'a été supprimée. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Remettre les liens</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Remet les raccourcis du bureau et du menu Démarrer, les éléments du menu contextuel, les entrées Envoyer vers et le type de fichier qui ont été supprimés.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Remet les éléments du menu contextuel, les entrées Envoyer vers et le type de fichier supprimés. Les raccourcis du bureau et du menu Démarrer doivent être ajoutés à nouveau.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Les liens sont revenus.</value></data>
 </root>

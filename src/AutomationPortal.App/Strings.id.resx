@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Selesai. Data Anda disalin ke {0} sebelum dihapus.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Terjadi masalah, sehingga tidak ada data Anda yang dihapus. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Pulihkan tautan</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Memulihkan pintasan desktop dan menu Start, item menu klik kanan, entri Kirim ke, dan jenis file yang dihapus.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Memulihkan item menu klik kanan, entri Kirim ke, dan jenis file yang dihapus. Pintasan desktop dan menu Start harus ditambahkan lagi.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Tautan sudah kembali.</value></data>
 </root>

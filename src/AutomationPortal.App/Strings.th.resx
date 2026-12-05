@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>เสร็จแล้ว ข้อมูลของคุณถูกคัดลอกไปที่ {0} ก่อนที่จะถูกลบ</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>เกิดข้อผิดพลาด จึงไม่มีข้อมูลของคุณถูกลบ {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>นำลิงก์กลับมา</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>นำทางลัดบนเดสก์ท็อปและเมนูเริ่ม รายการเมนูคลิกขวา รายการส่งไปยัง และชนิดไฟล์ที่ถูกลบออกกลับมา</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>นำรายการเมนูคลิกขวา รายการส่งไปยัง และชนิดไฟล์ที่ถูกลบออกกลับมา ต้องเพิ่มทางลัดบนเดสก์ท็อปและเมนูเริ่มใหม่อีกครั้ง</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>นำลิงก์กลับมาแล้ว</value></data>
 </root>

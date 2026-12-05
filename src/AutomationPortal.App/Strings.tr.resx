@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Tamam. Verileriniz kaldırılmadan önce {0} konumuna kopyalandı.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Bir sorun oluştu, bu yüzden verilerinizden hiçbiri kaldırılmadı. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Bağlantıları geri koy</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Kaldırılan masaüstü ve Başlat menüsü kısayollarını, sağ tık menüsü öğelerini, Gönder öğelerini ve dosya türünü geri koyar.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Kaldırılan sağ tık menüsü öğelerini, Gönder öğelerini ve dosya türünü geri koyar. Masaüstü ve Başlat menüsü kısayolları yeniden eklenmelidir.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Bağlantılar geri geldi.</value></data>
 </root>

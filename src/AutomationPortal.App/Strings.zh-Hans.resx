@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>完成。您的数据在移除之前已复制到 {0}。</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>出了点问题，因此没有移除您的任何数据。{0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>恢复链接</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>恢复已删除的桌面和“开始”菜单快捷方式、右键菜单项、“发送到”项和文件类型。</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>恢复已删除的右键菜单项、“发送到”项和文件类型。桌面和“开始”菜单快捷方式需要重新添加。</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>链接已恢复。</value></data>
 </root>

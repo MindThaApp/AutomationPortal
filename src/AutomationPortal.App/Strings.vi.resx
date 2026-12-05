@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Xong. Dữ liệu của bạn đã được sao chép vào {0} trước khi bị xóa.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Đã xảy ra sự cố nên không có dữ liệu nào của bạn bị xóa. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Khôi phục liên kết</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Khôi phục các lối tắt trên màn hình nền và menu Start, mục menu chuột phải, mục Send to và loại tệp đã bị gỡ.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Khôi phục các mục menu chuột phải, mục Send to và loại tệp đã bị gỡ. Lối tắt trên màn hình nền và menu Start cần được thêm lại.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Các liên kết đã trở lại.</value></data>
 </root>

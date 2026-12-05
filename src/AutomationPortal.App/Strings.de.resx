@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Fertig. Ihre Daten wurden vor dem Entfernen nach {0} kopiert.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Etwas ist schiefgegangen, daher wurde nichts von Ihren Daten entfernt. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Verknüpfungen wiederherstellen</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Stellt die entfernten Desktop- und Startmenü-Verknüpfungen, Kontextmenüeinträge, „Senden an“-Einträge und den Dateityp wieder her.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Stellt die entfernten Kontextmenüeinträge, „Senden an“-Einträge und den Dateityp wieder her. Desktop- und Startmenü-Verknüpfungen müssen neu hinzugefügt werden.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Die Verknüpfungen sind wieder da.</value></data>
 </root>

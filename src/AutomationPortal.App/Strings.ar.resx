@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>تم. نُسخت بياناتك إلى {0} قبل إزالتها.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>حدث خطأ، لذا لم تتم إزالة أي من بياناتك. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>إعادة الروابط</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>يعيد اختصارات سطح المكتب وقائمة ابدأ المُزالة وعناصر قائمة النقر بزر الماوس الأيمن وعناصر «إرسال إلى» ونوع الملف.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>يعيد عناصر قائمة النقر بزر الماوس الأيمن وعناصر «إرسال إلى» ونوع الملف التي أُزيلت. يجب إضافة اختصارات سطح المكتب وقائمة ابدأ من جديد.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>عادت الروابط.</value></data>
 </root>

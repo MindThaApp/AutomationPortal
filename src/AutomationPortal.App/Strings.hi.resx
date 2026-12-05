@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>हो गया। आपका डेटा हटाने से पहले {0} में कॉपी किया गया।</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>कुछ गलत हो गया, इसलिए आपका कोई डेटा नहीं हटाया गया। {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>लिंक वापस लगाएँ</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>हटाए गए डेस्कटॉप और स्टार्ट मेनू शॉर्टकट, राइट-क्लिक मेनू आइटम, Send to प्रविष्टियाँ और फ़ाइल प्रकार वापस लगाता है।</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>हटाए गए राइट-क्लिक मेनू आइटम, Send to प्रविष्टियाँ और फ़ाइल प्रकार वापस लगाता है। डेस्कटॉप और स्टार्ट मेनू शॉर्टकट फिर से जोड़ने होंगे।</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>लिंक वापस आ गए हैं।</value></data>
 </root>

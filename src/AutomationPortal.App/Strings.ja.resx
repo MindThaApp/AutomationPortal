@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>完了しました。データは削除する前に {0} にコピーされました。</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>問題が発生したため、データは何も削除されていません。{0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>リンクを元に戻す</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>削除したデスクトップとスタートメニューのショートカット、右クリックメニューの項目、「送る」の項目、ファイルの種類を元に戻します。</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>削除した右クリックメニューの項目、「送る」の項目、ファイルの種類を元に戻します。デスクトップとスタートメニューのショートカットは、もう一度追加する必要があります。</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>リンクを元に戻しました。</value></data>
 </root>

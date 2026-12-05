@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Klart. Dina data kopierades till {0} innan de togs bort.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Något gick fel, så inga av dina data togs bort. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Återställ länkar</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Återställer de borttagna genvägarna på skrivbordet och i Start-menyn, objekten i högerklicksmenyn, Skicka till-posterna och filtypen.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Återställer de borttagna objekten i högerklicksmenyn, Skicka till-posterna och filtypen. Genvägar på skrivbordet och i Start-menyn måste läggas till igen.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Länkarna är tillbaka.</value></data>
 </root>

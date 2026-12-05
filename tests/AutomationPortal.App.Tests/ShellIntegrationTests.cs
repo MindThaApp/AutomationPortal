@@ -282,7 +282,7 @@ public sealed class ShellIntegrationTests : IDisposable
         _library.Add(s);
         _shell.UnregisterAll();
         _shell.Suspended = true;
-        _shell.AddToDesktop(s);   // an explicit request still works
+        Assert.Throws<NotSupportedException>(() => _shell.AddToDesktop(s));   // links are off until the user puts them back
         _shell.Sync(new[] { s });
         _shell.EnsureRegistered();
         Assert.Null(ReadDefault(Classes(".autoportal")));

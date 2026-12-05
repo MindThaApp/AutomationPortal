@@ -260,6 +260,7 @@ public sealed class WindowsShellIntegration : IShellIntegration
 
     private void AddLink(string kind, Shortcut shortcut)
     {
+        if (Suspended) throw new NotSupportedException("Links are turned off. Choose Put links back in Settings > Privacy first.");
         if (!_o.Enabled) throw new NotSupportedException("This copy of Automation Portal is running in a test mode that doesn't change Windows.");
         lock (_gate)
         {

@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Fatto. I tuoi dati sono stati copiati in {0} prima di essere rimossi.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Qualcosa è andato storto, quindi nessuno dei tuoi dati è stato rimosso. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Ripristina i collegamenti</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Ripristina i collegamenti sul desktop e nel menu Start, le voci del menu contestuale, le voci di Invia a e il tipo di file che erano stati rimossi.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Ripristina le voci del menu contestuale, le voci di Invia a e il tipo di file rimossi. I collegamenti sul desktop e nel menu Start vanno aggiunti di nuovo.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>I collegamenti sono tornati.</value></data>
 </root>

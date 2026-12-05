@@ -188,10 +188,35 @@ public sealed class DataRemovalTests : IDisposable
         var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), new DateTime(2026, 12, 5), rp, lp);
 
         Assert.True(r.Completed);
-        Assert.True(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data (roaming)", "settings.json")));
+        Assert.True(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data", "settings.json")));
         Assert.True(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data (local)", "history", "runs.jsonl")));
         Assert.False(File.Exists(Path.Combine(rp, "Flowmate", "settings.json")));
         Assert.False(File.Exists(Path.Combine(lp, "Flowmate", "history", "runs.jsonl")));
+        Assert.True(File.Exists(stranger));   // a file the app never made stays where it is
+    }
+
+    [Fact]
+    public void A_Flowmate_folder_that_does_not_look_like_ours_is_never_touched()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
+        Write(p.SettingsFile, "s");
+        var other = Path.Combine(rp, "Flowmate", "OtherProduct", "data.db"); Write(other, "theirs");
+        var othersSettings = Path.Combine(lp, "Flowmate", "cache", "x.bin"); Write(othersSettings, "theirs");
+        DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
+        Assert.True(File.Exists(other)); Assert.True(File.Exists(othersSettings));
+    }
+
+    [Fact]
+    public void Old_saved_keys_are_never_copied_or_removed()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
+        Write(p.SettingsFile, "s");
+        Write(Path.Combine(rp, "Flowmate", "settings.json"), "old"); var secrets = Path.Combine(rp, "Flowmate", "secrets.dat"); Write(secrets, "key");
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
+        Assert.True(File.Exists(secrets));
+        Assert.False(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data", "secrets.dat")));
     }
 
     [Fact]

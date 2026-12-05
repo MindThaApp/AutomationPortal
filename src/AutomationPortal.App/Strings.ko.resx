@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>완료되었습니다. 데이터를 제거하기 전에 {0}에 복사했습니다.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>문제가 발생하여 데이터는 아무것도 제거되지 않았습니다. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>링크 되돌리기</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>제거한 바탕 화면 및 시작 메뉴 바로 가기, 오른쪽 클릭 메뉴 항목, 보내기 항목, 파일 형식을 되돌립니다.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>제거한 오른쪽 클릭 메뉴 항목, 보내기 항목, 파일 형식을 되돌립니다. 바탕 화면 및 시작 메뉴 바로 가기는 다시 추가해야 합니다.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>링크를 되돌렸습니다.</value></data>
 </root>

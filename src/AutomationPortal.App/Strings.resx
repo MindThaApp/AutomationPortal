@@ -919,6 +919,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Done. Your data was copied to {0} before it was removed.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Something went wrong, so nothing was removed from your data. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Put links back</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Puts back the desktop and Start menu shortcuts, right-click menu items, Send to entries and file type that were removed.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Puts back the right-click menu items, Send to entries and file type that were removed. Desktop and Start menu shortcuts have to be added again.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>The links are back.</value></data>
 </root>

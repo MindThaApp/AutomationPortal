@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Listo. Sus datos se copiaron en {0} antes de quitarlos.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Algo salió mal, así que no se quitó nada de sus datos. {0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Restaurar los vínculos</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Restaura los accesos directos del escritorio y del menú Inicio, los elementos del menú contextual, las entradas de Enviar a y el tipo de archivo que se quitaron.</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Restaura los elementos del menú contextual, las entradas de Enviar a y el tipo de archivo que se quitaron. Los accesos directos del escritorio y del menú Inicio hay que volver a añadirlos.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Los vínculos han vuelto.</value></data>
 </root>

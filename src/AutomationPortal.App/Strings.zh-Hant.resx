@@ -2739,6 +2739,6 @@
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>完成。您的資料在移除之前已複製到 {0}。</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>發生問題，因此沒有移除您的任何資料。{0}</value></data>
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>還原連結</value></data>
-  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>還原已移除的桌面和「開始」功能表捷徑、右鍵功能表項目、「傳送到」項目和檔案類型。</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>還原已移除的右鍵功能表項目、「傳送到」項目和檔案類型。桌面和「開始」功能表捷徑需要重新加入。</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>連結已還原。</value></data>
 </root>
