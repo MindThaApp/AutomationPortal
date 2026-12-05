@@ -71,7 +71,7 @@ public sealed class HotkeyService : IDisposable
 
         lock (_gate)
         {
-            if (_disposed) return new(false, "Automation Portal is shutting down.");
+            if (_disposed) return new(false, Strings.Get("Hotkey_ShuttingDown"));
             UnregisterLocked(ownerId);
 
             var handler = new Handler { Owner = ownerId, Label = label, Callback = callback, OnlyInApp = onlyInApp };
@@ -79,7 +79,7 @@ public sealed class HotkeyService : IDisposable
             {
                 var clash = existing.Handlers.FirstOrDefault(h => h.OnlyInApp is null || onlyInApp is null || SameApp(h.OnlyInApp, onlyInApp));
                 if (clash is not null)
-                    return new(false, $"{pretty} is already used by {clash.Label ?? "another Automation Portal feature"}. Choose a different keyboard shortcut.");
+                    return new(false, Strings.Format("Hotkey_UsedByFeature", pretty, clash.Label ?? Strings.Get("Hotkey_AnotherFeature")));
                 existing.Handlers.Add(handler);
                 _byOwner[ownerId] = existing;
                 Publish();
@@ -98,12 +98,12 @@ public sealed class HotkeyService : IDisposable
                 });
                 if (ok != 0)
                     return new(false, ok == Win32.ERROR_HOTKEY_ALREADY_REGISTERED
-                        ? $"Another app already uses {pretty}. Choose a different keyboard shortcut."
-                        : $"Windows wouldn't let Automation Portal use {pretty} (error {ok}). Choose a different keyboard shortcut.");
+                        ? Strings.Format("Hotkey_UsedByApp", pretty)
+                        : Strings.Format("Hotkey_WindowsRefused", pretty, ok));
             }
             catch (Exception ex) when (ex is InvalidOperationException or TimeoutException)
             {
-                return new(false, "Keyboard shortcuts aren't available right now. Restart Automation Portal and try again.");
+                return new(false, Strings.Get("Hotkey_Unavailable"));
             }
             _byId[entry.Id] = entry;
             _byChord[chord] = entry;

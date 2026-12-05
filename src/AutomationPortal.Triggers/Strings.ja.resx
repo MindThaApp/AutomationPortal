@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal を終了しています。</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} は {1} で既に使われています。別のキーボードショートカットを選んでください。</value></data>
+  <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>Automation Portal の別の機能</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>別のアプリが既に {0} を使っています。別のキーボードショートカットを選んでください。</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows が Automation Portal による {0} の使用を許可しませんでした (エラー {1})。別のキーボードショートカットを選んでください。</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>キーボードショートカットは現在使用できません。Automation Portal を再起動してもう一度お試しください。</value></data>
+  <data name="Hotkey_CantUse" xml:space="preserve"><value>このキーボードショートカットは使用できません。</value></data>
+  <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} は完了しませんでした</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>問題が発生しました。詳細は実行履歴を開いて確認してください。</value></data>
+  <data name="Hotkey_Done" xml:space="preserve"><value>完了しました。</value></data>
+</root>

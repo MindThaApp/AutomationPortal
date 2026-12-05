@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal wird beendet.</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} wird bereits von {1} verwendet. Wähle eine andere Tastenkombination.</value></data>
+  <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>einer anderen Funktion von Automation Portal</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Eine andere App verwendet {0} bereits. Wähle eine andere Tastenkombination.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows erlaubt Automation Portal die Nutzung von {0} nicht (Fehler {1}). Wähle eine andere Tastenkombination.</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Tastenkombinationen sind gerade nicht verfügbar. Starte Automation Portal neu und versuche es erneut.</value></data>
+  <data name="Hotkey_CantUse" xml:space="preserve"><value>Diese Tastenkombination kann nicht verwendet werden.</value></data>
+  <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} wurde nicht abgeschlossen</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Etwas ist schiefgelaufen. Öffne den Ausführungsverlauf für Details.</value></data>
+  <data name="Hotkey_Done" xml:space="preserve"><value>Fertig.</value></data>
+</root>

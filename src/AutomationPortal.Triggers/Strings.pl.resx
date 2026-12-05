@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal zamyka się.</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} jest już używany przez: {1}. Wybierz inny skrót klawiaturowy.</value></data>
+  <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>inna funkcja Automation Portal</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Inna aplikacja już używa {0}. Wybierz inny skrót klawiaturowy.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>System Windows nie zezwolił Automation Portal na użycie {0} (błąd {1}). Wybierz inny skrót klawiaturowy.</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Skróty klawiaturowe są teraz niedostępne. Uruchom ponownie Automation Portal i spróbuj jeszcze raz.</value></data>
+  <data name="Hotkey_CantUse" xml:space="preserve"><value>Nie można użyć tego skrótu klawiaturowego.</value></data>
+  <data name="Hotkey_DidntFinish" xml:space="preserve"><value>Nie ukończono: {0}</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Coś poszło nie tak. Szczegóły znajdziesz w historii uruchomień.</value></data>
+  <data name="Hotkey_Done" xml:space="preserve"><value>Gotowe.</value></data>
+</root>

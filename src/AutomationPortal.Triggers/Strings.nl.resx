@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal wordt afgesloten.</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} wordt al gebruikt door {1}. Kies een andere sneltoets.</value></data>
+  <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>een andere functie van Automation Portal</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Een andere app gebruikt {0} al. Kies een andere sneltoets.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows staat niet toe dat Automation Portal {0} gebruikt (fout {1}). Kies een andere sneltoets.</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Sneltoetsen zijn nu niet beschikbaar. Start Automation Portal opnieuw op en probeer het nog eens.</value></data>
+  <data name="Hotkey_CantUse" xml:space="preserve"><value>Deze sneltoets kan niet worden gebruikt.</value></data>
+  <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} is niet voltooid</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Er ging iets mis. Open de uitvoergeschiedenis voor details.</value></data>
+  <data name="Hotkey_Done" xml:space="preserve"><value>Klaar.</value></data>
+</root>

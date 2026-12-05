@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal si sta chiudendo.</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} è già usato da {1}. Scegli un'altra scorciatoia da tastiera.</value></data>
+  <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>un'altra funzione di Automation Portal</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Un'altra app usa già {0}. Scegli un'altra scorciatoia da tastiera.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows non consente ad Automation Portal di usare {0} (errore {1}). Scegli un'altra scorciatoia da tastiera.</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Le scorciatoie da tastiera non sono disponibili al momento. Riavvia Automation Portal e riprova.</value></data>
+  <data name="Hotkey_CantUse" xml:space="preserve"><value>Questa scorciatoia da tastiera non può essere usata.</value></data>
+  <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} non è terminato</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Qualcosa è andato storto. Apri la cronologia delle esecuzioni per i dettagli.</value></data>
+  <data name="Hotkey_Done" xml:space="preserve"><value>Fatto.</value></data>
+</root>
