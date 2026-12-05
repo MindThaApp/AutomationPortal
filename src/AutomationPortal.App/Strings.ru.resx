@@ -2732,10 +2732,13 @@
   <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Удалить ссылки…</value></data>
   <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Удалить ссылки и данные…</value></data>
   <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Удалить</value></data>
-  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Будут удалены ярлыки на рабочем столе и в меню «Пуск», элементы контекстного меню и тип файла, добавленные Automation Portal. Ваши сценарии, параметры и файлы сохранятся.</value></data>
-  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Ссылки удалены.</value></data>
-  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Будут удалены ссылки, затем данные Automation Portal (сценарии, параметры, журнал и прежние версии) скопируются в новую папку в «Документах», копия будет проверена, и только после этого удалятся оригиналы. Ваши собственные файлы никогда не затрагиваются, а приложение после этого закроется. Продолжить?</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Это удалит ярлыки на рабочем столе и в меню «Пуск», пункты контекстного меню и тип файла, добавленные Automation Portal, и оставит их выключенными, пока вы не выберете «Вернуть ссылки». Ваши ярлыки, настройки и файлы сохранятся.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Ссылки удалены. Они остаются выключенными, в том числе после перезапуска, пока вы не выберете «Вернуть ссылки».</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Данные Automation Portal (ярлыки, настройки, журнал и прежние версии, а также старые папки Flowmate, если они ещё есть) будут скопированы в новую папку в «Документах», и копия будет проверена. Только после этого будут удалены оригиналы, а в самом конце — ссылки. Сохранённые копии, позволяющие отменить изменения файлов, останутся на месте. Ваши собственные файлы не затрагиваются, после этого приложение закроется. Продолжить?</value></data>
   <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Данных для удаления не было.</value></data>
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Готово. Данные были скопированы в {0} перед удалением.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Что-то пошло не так, поэтому ваши данные не были удалены. {0}</value></data>
+  <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Вернуть ссылки</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Возвращает удалённые ярлыки на рабочем столе и в меню «Пуск», пункты контекстного меню, пункты «Отправить» и тип файла.</value></data>
+  <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Ссылки возвращены.</value></data>
 </root>

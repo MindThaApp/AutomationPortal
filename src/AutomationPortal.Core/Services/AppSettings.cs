@@ -12,6 +12,8 @@ public sealed class AppSettings
 {
     // General
     public bool StartWithWindows { get; set; }
+    /// <summary>Set by "Remove links": the app then no longer registers its links, file type, right-click menu or Send to entries until "Put links back".</summary>
+    public bool ShellLinksOff { get; set; }
     /// <summary>When Windows' Copilot key is set to this app, pressing it opens Quick Run. On by default; it does nothing unless the user chose this app for the key.</summary>
     public bool CopilotKeyOpensQuickRun { get; set; } = true;
     /// <summary>Set once the "turn Start with Windows on again" notice has been shown (the packaged build starts with it off).</summary>

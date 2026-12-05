@@ -23,7 +23,7 @@ public sealed record DataRemovalResult(string? BackupFolder, int FilesCopied, in
 public static class DataRemoval
 {
     /// <summary>The folders and files that make up the app's own data, by group, as (name inside the backup, path, isFolder).</summary>
-    internal static IReadOnlyList<(string Name, string Path, bool IsFolder)> Targets(AutomationPortalPaths p, List<string>? kept = null)
+    internal static IReadOnlyList<(string Name, string Path, bool IsFolder)> Targets(AutomationPortalPaths p, IReadOnlyList<(string Label, string Path)> legacy, List<string>? kept = null)
     {
         var list = new List<(string, string, bool)>
         {
@@ -37,6 +37,8 @@ public static class DataRemoval
             ("file-changes", p.JournalFolder, true),
             ("logs", p.LogsFolder, true),
         };
+        // The old Flowmate folders (the app's earlier name), still there after the data was copied to the current folders.
+        foreach (var (label, path) in legacy) list.Add((label, path, true));
         // The library: only when it lives inside the app's own folder. A library the user placed elsewhere (OneDrive, a drive of their own) is theirs.
         if (IsInside(p.LibraryFolder, p.RoamingRoot))
         {
@@ -47,6 +49,29 @@ public static class DataRemoval
         }
         else kept?.Add($"Your library folder ({p.LibraryFolder}) is outside the app's own folder, so it was left exactly as it is.");
         return list;
+    }
+
+    /// <summary>The app's old data folders (<c>Flowmate</c> next to the current roaming and local folders), when they exist and are not the folders in use.</summary>
+    internal static IReadOnlyList<(string Label, string Path)> LegacyFolders(AutomationPortalPaths p, string? roamingParent, string? localParent)
+    {
+        var result = new List<(string, string)>();
+        foreach (var (label, active, expectedParent) in new[] { ("Old Flowmate data (roaming)", p.RoamingRoot, roamingParent), ("Old Flowmate data (local)", p.LocalRoot, localParent) })
+        {
+            try
+            {
+                var parent = Path.GetDirectoryName(Path.GetFullPath(active).TrimEnd('\\', '/'));
+                // Only next to the real AppData folders, and only when the app's data is there too: a test or custom data root never reaches the real ones.
+                if (parent is null || expectedParent is null || !string.Equals(parent, Path.GetFullPath(expectedParent).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)) continue;
+                var legacy = Path.Combine(parent, DataRootMigration.LegacyFolderName);
+                if (!Directory.Exists(legacy)) continue;
+                // Never when it is the folder the app is using, or holds it, or sits inside it, or holds the library.
+                if (IsInside(active, legacy) || IsInside(legacy, active) || string.Equals(Path.GetFullPath(legacy).TrimEnd('\\'), Path.GetFullPath(active).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
+                if (IsInside(p.LibraryFolder, legacy) || string.Equals(Path.GetFullPath(p.LibraryFolder).TrimEnd('\\'), Path.GetFullPath(legacy).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
+                if (!result.Any(r => string.Equals(r.Item2, legacy, StringComparison.OrdinalIgnoreCase))) result.Add((label, legacy));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { }
+        }
+        return result;
     }
 
     /// <summary>True when <paramref name="path"/> is strictly inside <paramref name="root"/> (full paths compared, no symbolic-link tricks).</summary>
@@ -76,9 +101,10 @@ public static class DataRemoval
     /// True when the path, or any folder above it up to and including the app's own root, is a link or junction. A link higher up would send
     /// a delete somewhere else (a synced folder, another drive), so such a path is never touched. A path outside both roots is never touched either.
     /// </summary>
-    internal static bool ChainHasLink(string path, AutomationPortalPaths p)
+    internal static bool ChainHasLink(string path, AutomationPortalPaths p, IReadOnlyList<(string Label, string Path)> legacyFolders)
     {
         var root = IsInside(path, p.RoamingRoot) ? p.RoamingRoot : IsInside(path, p.LocalRoot) ? p.LocalRoot : null;
+        if (root is null) foreach (var (_, legacy) in legacyFolders) if (string.Equals(Path.GetFullPath(path).TrimEnd('\\'), Path.GetFullPath(legacy).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase) || IsInside(path, legacy)) { root = legacy; break; }
         if (root is null) return true;
         var cur = Path.GetFullPath(path).TrimEnd('\\', '/');
         var stop = Path.GetFullPath(root).TrimEnd('\\', '/');
@@ -122,13 +148,14 @@ public static class DataRemoval
     /// Copies the app's data into a new folder inside <paramref name="backupParent"/>, verifies it, then removes the originals.
     /// If anything in the copy can't be verified, nothing is removed.
     /// </summary>
-    public static DataRemovalResult BackupAndRemove(AutomationPortalPaths paths, string backupParent, DateTime now)
+    public static DataRemovalResult BackupAndRemove(AutomationPortalPaths paths, string backupParent, DateTime now, string? roamingParent = null, string? localParent = null)
     {
         var kept = new List<string>();
         var problems = new List<string>();
         var items = new List<Item>();
         var dirs = new List<string>();
-        var targets = Targets(paths, kept);
+        var legacy = LegacyFolders(paths, roamingParent ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), localParent ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+        var targets = Targets(paths, legacy, kept);
         if (File.Exists(paths.SecretsFile)) kept.Add("Saved keys (secrets.dat) were not copied or removed. They are encrypted for this PC only; delete the file by hand if you want them gone.");
 
         // 1. List what exists. Links and junctions are never followed or copied.
@@ -140,13 +167,13 @@ public static class DataRemoval
             if (isFolder)
             {
                 if (!Directory.Exists(path)) continue;
-                if (ChainHasLink(path, paths)) { kept.Add($"{path} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
+                if (ChainHasLink(path, paths, legacy)) { kept.Add($"{path} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
                 dirs.Add(path);
-                var isJournal = string.Equals(path, paths.JournalFolder, StringComparison.OrdinalIgnoreCase);
                 var stack = new Stack<string>(); stack.Push(path);
                 while (stack.Count > 0)
                 {
                     var d = stack.Pop();
+                    var isJournal = string.Equals(Path.GetFileName(d), "file-changes", StringComparison.OrdinalIgnoreCase);
                     try
                     {
                         foreach (var sub in Directory.EnumerateDirectories(d))
@@ -177,7 +204,7 @@ public static class DataRemoval
                 foreach (var (file, rel) in new[] { (path, name), (path + ".bak", name + ".bak") })
                 {
                     if (!File.Exists(file)) continue;
-                    if (ChainHasLink(file, paths)) { kept.Add($"{file} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
+                    if (ChainHasLink(file, paths, legacy)) { kept.Add($"{file} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
                     plan.Add((file, rel));
                 }
             }

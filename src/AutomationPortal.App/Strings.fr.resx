@@ -2732,10 +2732,13 @@
   <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Supprimer les liens…</value></data>
   <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Supprimer les liens et les données…</value></data>
   <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Supprimer</value></data>
-  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Cela supprime les raccourcis du Bureau et du menu Démarrer, les éléments du menu contextuel et le type de fichier ajoutés par Automation Portal. Vos raccourcis, paramètres et fichiers restent en place.</value></data>
-  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Les liens ont été supprimés.</value></data>
-  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Cela supprime les liens, puis copie vos données Automation Portal (raccourcis, paramètres, historique et versions antérieures) dans un nouveau dossier de Documents, vérifie la copie, et ne supprime les originaux qu'ensuite. Vos propres fichiers ne sont jamais touchés, et l'application se ferme ensuite. Continuer ?</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Cela supprime les raccourcis du bureau et du menu Démarrer, les éléments du menu contextuel et le type de fichier ajoutés par Automation Portal, et les laisse désactivés jusqu'à ce que vous choisissiez Remettre les liens. Vos raccourcis, paramètres et fichiers sont conservés.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>Les liens ont été supprimés. Ils restent désactivés, même après un redémarrage, jusqu'à ce que vous choisissiez Remettre les liens.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Cela copie vos données Automation Portal (raccourcis, paramètres, historique et versions antérieures, ainsi que les anciens dossiers Flowmate s'ils sont encore là) dans un nouveau dossier de Documents et vérifie la copie. Ce n'est qu'ensuite que les originaux sont supprimés, et les liens en dernier. Les copies enregistrées qui permettent d'annuler des modifications de fichiers restent là où elles sont. Vos propres fichiers ne sont jamais touchés, et l'application se ferme ensuite. Continuer ?</value></data>
   <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Il n'y avait aucune donnée à supprimer.</value></data>
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Terminé. Vos données ont été copiées dans {0} avant d'être supprimées.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Un problème est survenu ; aucune de vos données n'a été supprimée. {0}</value></data>
+  <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Remettre les liens</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Remet les raccourcis du bureau et du menu Démarrer, les éléments du menu contextuel, les entrées Envoyer vers et le type de fichier qui ont été supprimés.</value></data>
+  <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Les liens sont revenus.</value></data>
 </root>

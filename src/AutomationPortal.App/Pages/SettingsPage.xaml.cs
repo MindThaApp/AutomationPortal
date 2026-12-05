@@ -158,6 +158,7 @@ public partial class SettingsPage : UserControl, IAppPage
         HomeLatBox.Text = s.HomeLatitude?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
         HomeLonBox.Text = s.HomeLongitude?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
         if (s.HomeLatitude is not null || s.HomeLongitude is not null) ShowCoordinates();
+        RestoreLinksButton.Visibility = _host.LinksAreOff ? Visibility.Visible : Visibility.Collapsed;
         _loading = false;
     }
 
@@ -497,7 +498,15 @@ public partial class SettingsPage : UserControl, IAppPage
         var owner = Owner;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinks"), Strings.Get("SettingsPage_RemoveLinksConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
         _host.RemoveLinks();
+        RestoreLinksButton.Visibility = Visibility.Visible;
         await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RemoveLinksDone"));
+    }
+
+    private async void OnRestoreLinks(object sender, RoutedEventArgs e)
+    {
+        await Task.Run(() => _host.RestoreLinks());
+        RestoreLinksButton.Visibility = Visibility.Collapsed;
+        await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RestoreLinksDone"));
     }
 
     private bool _removing;

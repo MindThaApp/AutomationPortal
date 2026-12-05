@@ -116,6 +116,7 @@ public sealed partial class AppHost
             JumpListSink = entries => Dispatcher.BeginInvoke(() => JumpListApplier.Apply(entries, options.ExePath)),
         };
         Shell = shell;
+        if (Settings.Current.ShellLinksOff) shell.Suspended = true;   // the user removed the links on purpose
         Library.Changed += (_, e) => { if ((e.What & LibraryChange.Shortcuts) != 0) ScheduleShellSync(TimeSpan.FromSeconds(1.5)); };
         // A shortcut that appears while the app runs gets the current "Links" setting as its own; shortcuts that were already here keep following the global one.
         var knownShortcuts = Library.All.Select(s => s.Id).ToHashSet();

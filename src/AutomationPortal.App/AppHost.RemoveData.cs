@@ -12,8 +12,21 @@ public sealed partial class AppHost
     /// </summary>
     public void RemoveLinks()
     {
+        Settings.Update(s => s.ShellLinksOff = true);   // lasts across restarts until the user puts the links back
         if (Shell is WindowsShellIntegration w) w.Suspended = true;
         Shell.UnregisterAll();
+    }
+
+    /// <summary>True after "Remove links", until the user puts them back.</summary>
+    public bool LinksAreOff => Settings.Current.ShellLinksOff;
+
+    /// <summary>Turns links, the file type, the right-click menu and Send to back on, as if the app had just been installed.</summary>
+    public void RestoreLinks()
+    {
+        Settings.Update(s => s.ShellLinksOff = false);
+        if (Shell is WindowsShellIntegration w) w.Suspended = false;
+        Shell.EnsureRegistered();
+        Shell.Sync(Library.All);
     }
 
     /// <summary>
@@ -31,14 +44,14 @@ public sealed partial class AppHost
             var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             if (string.IsNullOrWhiteSpace(docs))
             {
-                if (Shell is WindowsShellIntegration w0) w0.Suspended = false;
+                if (Shell is WindowsShellIntegration w0) w0.Suspended = Settings.Current.ShellLinksOff;
                 return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { "Windows didn't say where your Documents folder is, so there is nowhere to put the backup. Nothing was removed." });
             }
             result = DataRemoval.BackupAndRemove(Paths, docs, DateTime.Now);
         }
         catch (Exception ex)
         {
-            if (Shell is WindowsShellIntegration w1) w1.Suspended = false;
+            if (Shell is WindowsShellIntegration w1) w1.Suspended = Settings.Current.ShellLinksOff;
             return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Something unexpected went wrong ({ex.Message}). Check the Documents folder for a backup, and look at what is still in the app's data folder before trying again." });
         }
         if (result.Completed)
@@ -46,7 +59,7 @@ public sealed partial class AppHost
             try { Shell.UnregisterAll(); }
             catch (Exception ex) { AppLog.Write("Remove links: " + ex.Message); }
         }
-        else if (Shell is WindowsShellIntegration w2) w2.Suspended = false;
+        else if (Shell is WindowsShellIntegration w2) w2.Suspended = Settings.Current.ShellLinksOff;
         return result;
     }
 

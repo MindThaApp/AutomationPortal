@@ -382,6 +382,7 @@
                     </StackPanel>
                 </ui:CardControl.Header>
                 <StackPanel Orientation="Horizontal">
+                    <ui:Button x:Name="RestoreLinksButton" Visibility="Collapsed" Content="{local:Str SettingsPage_RestoreLinks}" Click="OnRestoreLinks" Margin="0,0,8,0" Icon="{ui:SymbolIcon ArrowUndo24}" ToolTip="{local:Str SettingsPage_RestoreLinksTip}" AutomationProperties.Name="{local:Str SettingsPage_RestoreLinks}" AutomationProperties.HelpText="{local:Str SettingsPage_RestoreLinksTip}" />
                     <ui:Button Content="{local:Str SettingsPage_RemoveLinks}" Click="OnRemoveLinks" Margin="0,0,8,0" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinks}" />
                     <ui:Button Content="{local:Str SettingsPage_RemoveLinksAndData}" Click="OnRemoveLinksAndData" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinksAndData}" />
                 </StackPanel>

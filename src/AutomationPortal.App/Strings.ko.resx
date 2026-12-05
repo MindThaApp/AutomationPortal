@@ -2732,10 +2732,13 @@
   <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>링크 제거…</value></data>
   <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>링크 및 데이터 제거…</value></data>
   <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>제거</value></data>
-  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Automation Portal이 추가한 바탕 화면 및 시작 메뉴 바로 가기, 오른쪽 클릭 메뉴 항목, 파일 형식을 제거합니다. 바로 가기, 설정, 파일은 그대로 유지됩니다.</value></data>
-  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>링크를 제거했습니다.</value></data>
-  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>링크를 제거한 다음 Automation Portal 데이터(바로 가기, 설정, 기록, 이전 버전)를 문서의 새 폴더로 복사하고, 복사본을 확인한 후에 원본을 제거합니다. 사용자의 파일은 절대 건드리지 않으며, 끝나면 앱이 닫힙니다. 계속할까요?</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Automation Portal이 추가한 바탕 화면 및 시작 메뉴 바로 가기, 오른쪽 클릭 메뉴 항목, 파일 형식을 제거하고 링크 되돌리기를 선택할 때까지 꺼 둡니다. 바로 가기, 설정, 파일은 그대로 유지됩니다.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>링크를 제거했습니다. 링크 되돌리기를 선택할 때까지 다시 시작한 후에도 꺼진 상태로 유지됩니다.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Automation Portal 데이터(바로 가기, 설정, 기록, 이전 버전, 그리고 아직 있다면 이전 Flowmate 폴더)를 문서의 새 폴더에 복사하고 복사본을 확인합니다. 그런 다음에야 원본을 제거하고 마지막으로 링크를 제거합니다. 파일 변경을 되돌릴 수 있도록 저장된 복사본은 그대로 둡니다. 사용자의 파일은 절대 건드리지 않으며 이후 앱이 닫힙니다. 계속할까요?</value></data>
   <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>제거할 데이터가 없었습니다.</value></data>
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>완료되었습니다. 데이터를 제거하기 전에 {0}에 복사했습니다.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>문제가 발생하여 데이터는 아무것도 제거되지 않았습니다. {0}</value></data>
+  <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>링크 되돌리기</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>제거한 바탕 화면 및 시작 메뉴 바로 가기, 오른쪽 클릭 메뉴 항목, 보내기 항목, 파일 형식을 되돌립니다.</value></data>
+  <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>링크를 되돌렸습니다.</value></data>
 </root>

@@ -2732,10 +2732,13 @@
   <data name="SettingsPage_RemoveLinks" xml:space="preserve"><value>Rimuovi collegamenti…</value></data>
   <data name="SettingsPage_RemoveLinksAndData" xml:space="preserve"><value>Rimuovi collegamenti e dati…</value></data>
   <data name="SettingsPage_RemoveOk" xml:space="preserve"><value>Rimuovi</value></data>
-  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Questo rimuove i collegamenti sul desktop e nel menu Start, le voci del menu contestuale e il tipo di file aggiunti da Automation Portal. Le tue scorciatoie, impostazioni e i tuoi file restano.</value></data>
-  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>I collegamenti sono stati rimossi.</value></data>
-  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Questo rimuove i collegamenti, poi copia i tuoi dati di Automation Portal (scorciatoie, impostazioni, cronologia e versioni precedenti) in una nuova cartella in Documenti, controlla la copia e solo dopo rimuove gli originali. I tuoi file non vengono mai toccati e l'app si chiude al termine. Continuare?</value></data>
+  <data name="SettingsPage_RemoveLinksConfirm" xml:space="preserve"><value>Questo rimuove i collegamenti sul desktop e nel menu Start, le voci del menu contestuale e il tipo di file aggiunti da Automation Portal, e li tiene disattivati finché non scegli Ripristina i collegamenti. Scorciatoie, impostazioni e file restano.</value></data>
+  <data name="SettingsPage_RemoveLinksDone" xml:space="preserve"><value>I collegamenti sono stati rimossi. Restano disattivati, anche dopo un riavvio, finché non scegli Ripristina i collegamenti.</value></data>
+  <data name="SettingsPage_RemoveDataConfirm" xml:space="preserve"><value>Questo copia i dati di Automation Portal (scorciatoie, impostazioni, cronologia e versioni precedenti, e le vecchie cartelle Flowmate se ci sono ancora) in una nuova cartella in Documenti e controlla la copia. Solo dopo rimuove gli originali e, per ultimi, i collegamenti. Le copie salvate che permettono di annullare le modifiche ai file restano dove sono. I tuoi file non vengono mai toccati e l'app si chiude al termine. Continuare?</value></data>
   <data name="SettingsPage_RemoveDataNothing" xml:space="preserve"><value>Non c'erano dati da rimuovere.</value></data>
   <data name="SettingsPage_RemoveDataDone" xml:space="preserve"><value>Fatto. I tuoi dati sono stati copiati in {0} prima di essere rimossi.</value></data>
   <data name="SettingsPage_RemoveDataProblem" xml:space="preserve"><value>Qualcosa è andato storto, quindi nessuno dei tuoi dati è stato rimosso. {0}</value></data>
+  <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Ripristina i collegamenti</value></data>
+  <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Ripristina i collegamenti sul desktop e nel menu Start, le voci del menu contestuale, le voci di Invia a e il tipo di file che erano stati rimossi.</value></data>
+  <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>I collegamenti sono tornati.</value></data>
 </root>

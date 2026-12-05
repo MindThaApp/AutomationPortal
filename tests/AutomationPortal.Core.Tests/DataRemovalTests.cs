@@ -174,4 +174,45 @@ public sealed class DataRemovalTests : IDisposable
         Assert.True(File.Exists(stray));
         Assert.True(File.Exists(p.SettingsFile));
     }
+
+    [Fact]
+    public void The_old_Flowmate_folders_are_backed_up_and_removed_like_the_rest()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
+        Write(p.SettingsFile, "s");
+        Write(Path.Combine(rp, "Flowmate", "settings.json"), "old"); Write(Path.Combine(rp, "Flowmate", "Library", "shortcuts", "x.json"), "x");
+        Write(Path.Combine(lp, "Flowmate", "history", "runs.jsonl"), "h");
+        var stranger = Path.Combine(rp, "Flowmate", "mine.txt"); Write(stranger, "unknown file");
+
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), new DateTime(2026, 12, 5), rp, lp);
+
+        Assert.True(r.Completed);
+        Assert.True(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data (roaming)", "settings.json")));
+        Assert.True(File.Exists(Path.Combine(r.BackupFolder!, "Old Flowmate data (local)", "history", "runs.jsonl")));
+        Assert.False(File.Exists(Path.Combine(rp, "Flowmate", "settings.json")));
+        Assert.False(File.Exists(Path.Combine(lp, "Flowmate", "history", "runs.jsonl")));
+    }
+
+    [Fact]
+    public void A_Flowmate_folder_is_never_touched_when_the_data_root_is_somewhere_else()
+    {
+        // e.g. a test run with its own data root: a "Flowmate" folder next to the real AppData is not in play.
+        var p = Paths(); Write(p.SettingsFile, "s");
+        var realish = Path.Combine(_root, "realappdata"); Write(Path.Combine(realish, "Flowmate", "settings.json"), "keep");
+        var r = DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, realish, realish);
+        Assert.True(File.Exists(Path.Combine(realish, "Flowmate", "settings.json")));
+    }
+
+    [Fact]
+    public void A_Flowmate_folder_that_is_a_link_is_left_alone()
+    {
+        var rp = Path.Combine(_root, "r"); var lp = Path.Combine(_root, "l");
+        var p = new AutomationPortalPaths(Path.Combine(rp, "Automation Portal"), Path.Combine(lp, "Automation Portal"), null, null, null);
+        Write(p.SettingsFile, "s");
+        var outside = Path.Combine(_root, "elsewhere"); Write(Path.Combine(outside, "precious.txt"), "p");
+        Junction(Path.Combine(rp, "Flowmate"), outside);
+        DataRemoval.BackupAndRemove(p, Path.Combine(_root, "docs"), DateTime.Now, rp, lp);
+        Assert.True(File.Exists(Path.Combine(outside, "precious.txt")));
+    }
 }
