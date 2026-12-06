@@ -43,7 +43,11 @@ public sealed class PortalAiHostTests : IDisposable
     {
         var h = new StubHandler { Respond = r => r.RequestUri!.Port == 50000 ? Ping() : new HttpResponseMessage(HttpStatusCode.NotFound) };
         var found = await Discovery(new HttpClient(h), env: "http://127.0.0.1:50000").DiscoverAsync();
+#if DEBUG
         Assert.Equal("http://127.0.0.1:50000", found?.BaseUrl);
+#else
+        Assert.Null(found);   // the override is honoured in debug builds only, so a release build never trusts it
+#endif
 
         var elsewhere = new StubHandler { Respond = _ => Ping() };
         var remote = await Discovery(new HttpClient(elsewhere), env: "http://example.com:50000").DiscoverAsync();

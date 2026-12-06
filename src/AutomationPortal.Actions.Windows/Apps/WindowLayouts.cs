@@ -118,6 +118,7 @@ internal static class WindowLayouts
                 box = new Box(r.Left, r.Top, r.Width, r.Height);
             }
             else box = DisplayService.ToBox(WindowService.GetRect(w.Handle));
+            if (box.Width <= 0 || box.Height <= 0) continue;   // helper windows with no size (e.g. PickerHost) can't be placed again
             layout.Windows.Add(new SavedWindow
             {
                 AppId = GetAppId(w.Handle), ExePath = w.ExePath, ProcessName = w.ProcessName, Title = w.Title,
