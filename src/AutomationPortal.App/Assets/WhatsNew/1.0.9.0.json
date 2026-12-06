@@ -1,0 +1,13 @@
+{
+  "thanks": "Thank you for your feedback and reports. They make every release better.",
+  "fixes": [
+    "Keyboard shortcut messages and more of the app now appear in your language."
+  ],
+  "cards": [
+    {
+      "title": "Remove links, or everything",
+      "body": "In Settings > Privacy, Remove links takes away the shortcuts, Start menu entries and right-click items the app added, and keeps them off until you choose Put links back. Remove links and data first copies your data into a new folder in Documents, checks the copy, and only then removes the originals.",
+      "image": "Assets/automationportal.png"
+    }
+  ]
+}
