@@ -15,7 +15,17 @@ public static class WpfWindowActivation
     /// </summary>
     public static void Install()
     {
-        Window.ShowActivatedProperty.OverrideMetadata(typeof(Window), new FrameworkPropertyMetadata(
-            true, null, (_, value) => WindowActivation.Suppressed ? false : value));
+        // Only the test switch needs this, and Window owns ShowActivated, so overriding its metadata for Window itself throws
+        // "PropertyMetadata is already registered" and stopped the whole app from starting. Never let it take startup down.
+        if (!WindowActivation.Suppressed) return;
+        try
+        {
+            Window.ShowActivatedProperty.OverrideMetadata(typeof(Window), new FrameworkPropertyMetadata(
+                true, null, (_, value) => WindowActivation.Suppressed ? false : value));
+        }
+        catch (ArgumentException)
+        {
+            // Windows are still not activated by our own code (TryActivate honours the switch).
+        }
     }
 }
