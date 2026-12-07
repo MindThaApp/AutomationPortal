@@ -370,3 +370,5 @@ static AutomationPortal.Core.ErrorPolicy.ClampRetries(int retries) -> int
 static AutomationPortal.Core.ErrorPolicy.ClampDelaySeconds(double seconds) -> double
 AutomationPortal.Core.ErrorPolicy.EffectiveRetries.get -> int
 AutomationPortal.Core.ErrorPolicy.EffectiveRetryDelay.get -> System.TimeSpan
+AutomationPortal.Core.JsonShortcutLibrary.StartWatching() -> void
+AutomationPortal.Core.ActionRegistry.RegisterAssemblies(params System.Reflection.Assembly[] assemblies) -> void

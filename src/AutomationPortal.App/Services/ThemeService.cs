@@ -74,6 +74,7 @@ public sealed class ThemeService
     /// <summary>Call for a window that was just created so its title bar and backdrop match the current theme and material.</summary>
     public void Refresh(Window window, ApplicationTheme? theme = null)
     {
+        if (!window.IsLoaded && new System.Windows.Interop.WindowInteropHelper(window).Handle == IntPtr.Zero) return;
         theme ??= Effective;
         try
         {

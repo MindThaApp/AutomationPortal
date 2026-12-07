@@ -14,6 +14,7 @@ public static class DesignTokens
     private const string Folder = "pack://application:,,,/AutomationPortal.Editor;component/Resources/";
 
     private static bool _attached;
+    private static (ResourceDictionary? Resources, string Set, Color? Override, Color? Accent)? _lastApplied;
 
     /// <summary>Merges the token dictionaries and follows theme changes. Safe to call more than once.</summary>
     public static void Attach(Application app)
@@ -36,13 +37,17 @@ public static class DesignTokens
     {
         var merged = app.Resources.MergedDictionaries;
         var set = CurrentSet;
+        var accent = set == "HighContrast" ? null : app.TryFindResource("AccentFillColorDefaultBrush") as SolidColorBrush;
+        var key = (app.Resources, set, AccentOverride, accent?.Color);
+        if (_lastApplied == key) return;
+        _lastApplied = key;
         var current = merged.FirstOrDefault(d => d.Source is { } s && s.OriginalString.Contains("/Tokens.", StringComparison.Ordinal) && !IsNamed(d, "Tokens"));
         if (current is null || !IsNamed(current, "Tokens." + set))
         {
             if (current is not null) merged.Remove(current);
             merged.Add(new ResourceDictionary { Source = new Uri(Folder + "Tokens." + set + ".xaml", UriKind.Absolute) });
         }
-        ApplyAccent(app, set == "HighContrast");
+        ApplyAccent(app, set == "HighContrast", accent);
     }
 
     private static bool IsNamed(ResourceDictionary d, string name) =>
@@ -50,7 +55,7 @@ public static class DesignTokens
 
     private static readonly string[] AccentKeys = { "DsAccentBrush", "DsAccentTextBrush", "DsFocusRingBrush", "DsSelectionFillBrush", "DsSelectionHoverFillBrush" };
 
-    private static void ApplyAccent(Application app, bool highContrast)
+    private static void ApplyAccent(Application app, bool highContrast, SolidColorBrush? accent)
     {
         var r = app.Resources;
         if (highContrast)
@@ -58,7 +63,6 @@ public static class DesignTokens
             foreach (var k in AccentKeys) r.Remove(k);
             return;
         }
-        var accent = app.TryFindResource("AccentFillColorDefaultBrush") as SolidColorBrush;
         if (accent is null) return;
         var dark = ApplicationThemeManager.GetAppTheme() == ApplicationTheme.Dark;
         if (AccentOverride is { } preset) accent = Frozen(preset);

@@ -37,7 +37,7 @@ public sealed class TrayService : IDisposable
         var uri = new Uri("pack://application:,,,/Assets/automationportal.ico");
         using var stream = Application.GetResourceStream(uri)!.Stream;
         _normalIcon = new System.Drawing.Icon(stream);
-        _icon = new TaskbarIcon
+        var icon = new TaskbarIcon
         {
             Icon = _normalIcon,
             ToolTipText = Strings.Get("App_AutomationPortal"),
@@ -45,9 +45,16 @@ public sealed class TrayService : IDisposable
             NoLeftClickDelay = true,
             ContextMenu = BuildMenu(),
         };
+        if (_host.IsCustomDataRoot)
+        {
+            var pathKey = Environment.ProcessPath ?? AppContext.BaseDirectory;
+            icon.Id = new Guid(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(pathKey)).AsSpan(0, 16));
+        }
+        _icon = icon;
         _icon.TrayLeftMouseUp += (_, _) => _host.ShowQuickPanel(atPointer: false);
         _icon.TrayContextMenuOpen += (_, _) => { ResumeIfDue(); RefreshMenu(); };
-        _icon.ForceCreate(enablesEfficiencyMode: false);
+        try { _icon.ForceCreate(enablesEfficiencyMode: false); }
+        catch (Exception ex) { AppLog.Write("Tray icon failed: " + ex.Message); }
         _host.Settings.Changed += (_, _) => _host.Dispatcher.BeginInvoke(UpdateTooltip);
         _host.Runs.StateChanged += OnRunStateChanged;
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };

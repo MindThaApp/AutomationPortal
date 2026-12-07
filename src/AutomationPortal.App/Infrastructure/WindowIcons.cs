@@ -12,13 +12,17 @@ public static class WindowIcons
 {
     private const string IconUri = "pack://application:,,,/AutomationPortal;component/Assets/automationportal.ico";
 
-    /// <summary>Call once, from Application.OnStartup, before any window is created.</summary>
-    public static void Register()
+    private static readonly Lazy<BitmapFrame> Icon = new(() =>
     {
         var icon = BitmapFrame.Create(new Uri(IconUri, UriKind.Absolute));
         icon.Freeze();
+        return icon;
+    });
 
+    /// <summary>Call once, from Application.OnStartup, before any window is created.</summary>
+    public static void Register()
+    {
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
-            new RoutedEventHandler((s, _) => { if (s is Window w && w.Icon is null) w.Icon = icon; }));
+            new RoutedEventHandler((s, _) => { if (s is Window w && w.Icon is null) w.Icon = Icon.Value; }));
     }
 }

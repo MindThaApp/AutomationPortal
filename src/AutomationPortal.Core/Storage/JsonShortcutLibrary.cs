@@ -46,7 +46,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         RecentlyDeleted.RemovedForGood = OnRemovedForGood;
         Directory.CreateDirectory(paths.ShortcutsFolder);
         Load();
-        if (watch) { StartWatching(); bool retry; lock (Gate) retry = _unsafe.Count > 0; if (retry) ScheduleReload(5000); }
+        if (watch) StartWatching();
     }
 
     private string SnippetsFile => Path.Combine(_paths.LibraryFolder, "snippets.json");
@@ -464,14 +464,22 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     protected override void PersistAutomations() => Write(_paths.AutomationsFile, AutomationPortalJson.Serialize(AutomationList, indented: true), backup: true);
     protected override void PersistSnippets() => Write(SnippetsFile, AutomationPortalJson.Serialize(SnippetList, indented: true), backup: true);
 
-    private void StartWatching()
+    /// <summary>Starts watching the library folder for external edits. Safe to call more than once.</summary>
+    public void StartWatching()
     {
-        Directory.CreateDirectory(_paths.LibraryFolder);
-        _watcher = new FileSystemWatcher(_paths.LibraryFolder, "*.json") { IncludeSubdirectories = true, EnableRaisingEvents = true };
-        FileSystemEventHandler h = (_, e) => OnFileEvent(e.FullPath);
-        _watcher.Changed += h; _watcher.Created += h; _watcher.Deleted += h;
-        _watcher.Renamed += (_, e) => OnFileEvent(e.FullPath);
-        _watcher.Error += (_, e) => { StoreDiagnostics.Report("The library folder watcher stopped.", e.GetException()); ScheduleReload(400); };
+        lock (_timerGate)
+        {
+            if (_disposed || _watcher is not null) return;
+            Directory.CreateDirectory(_paths.LibraryFolder);
+            _watcher = new FileSystemWatcher(_paths.LibraryFolder, "*.json") { IncludeSubdirectories = true, EnableRaisingEvents = true };
+            FileSystemEventHandler h = (_, e) => OnFileEvent(e.FullPath);
+            _watcher.Changed += h; _watcher.Created += h; _watcher.Deleted += h;
+            _watcher.Renamed += (_, e) => OnFileEvent(e.FullPath);
+            _watcher.Error += (_, e) => { StoreDiagnostics.Report("The library folder watcher stopped.", e.GetException()); ScheduleReload(400); };
+        }
+        bool retry;
+        lock (Gate) retry = _unsafe.Count > 0;
+        if (retry) ScheduleReload(5000);
     }
 
     private bool IsOurOwnWrite(string path)

@@ -33,6 +33,13 @@ public partial class MainWindow : FluentWindow
         InitializeComponent();
         FitToWorkArea();
         RestoreSavedPlace();
+        if (_host.OffScreen)
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = -32000;
+            Top = -32000;
+        }
+        ContentRendered += OnFirstContentRendered;
 
         _all = Item(Strings.Get("MainWindow_AllShortcuts"), "Apps24", new NavTarget(AppPage.Library));
         _pinned = Item("Pinned", "Pin24", new NavTarget(AppPage.Pinned));
@@ -53,19 +60,87 @@ public partial class MainWindow : FluentWindow
         EventHandler onUpdateNotice = (_, _) => ShowUpdateBanner();
         _host.UpdateNoticeChanged += onUpdateNotice;
         Closed += (_, _) => _host.UpdateNoticeChanged -= onUpdateNotice;
-        ShowUpdateBanner();
-
         RebuildNav();
         _host.Library.Changed += OnLibraryChanged;
+        Closed += OnMainWindowClosed;
         WatchLongRuns();
         Loaded += (_, _) => NavigateTo(_current);
         PreviewKeyDown += OnWindowKeyDown;
         StateChanged += (_, _) => RememberNormalRect();
         LocationChanged += (_, _) => RememberNormalRect();
         SizeChanged += (_, _) => RememberNormalRect();
+        if (_host.UpdateNoticeVersion is not null) ShowUpdateBanner();
     }
 
-    private void ShowUpdateBanner() => UpdateBanner.Visibility = _host.UpdateNoticeVersion is null ? Visibility.Collapsed : Visibility.Visible;
+    private Border? _updateBanner;
+
+    private void OnFirstContentRendered(object? sender, EventArgs e)
+    {
+        ContentRendered -= OnFirstContentRendered;
+        StartupPerfProbe.MarkFirstPaint(Dispatcher);
+        _host.NotifyFirstPaint();
+    }
+
+    private void OnMainWindowClosed(object? sender, EventArgs e)
+    {
+        ContentRendered -= OnFirstContentRendered;
+        _host.Library.Changed -= OnLibraryChanged;
+        _host.Runs.StateChanged -= OnRunStateChangedForTaskbar;
+        _host.Runs.ProgressChanged -= OnRunProgressChangedForTaskbar;
+        _relatedSuggestCts?.Cancel();
+    }
+
+    private void ShowUpdateBanner()
+    {
+        if (_host.UpdateNoticeVersion is null)
+        {
+            if (_updateBanner is not null) _updateBanner.Visibility = Visibility.Collapsed;
+            return;
+        }
+        if (_updateBanner is null)
+        {
+            _updateBanner = BuildUpdateBanner();
+            if (Content is Grid root) root.Children.Add(_updateBanner);
+        }
+        _updateBanner.Visibility = Visibility.Visible;
+    }
+
+    private Border BuildUpdateBanner()
+    {
+        var icon = new SymbolIcon(SymbolRegular.ArrowDownload24) { Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
+        icon.SetResourceReference(Control.ForegroundProperty, "DsAccentBrush");
+        var text = new System.Windows.Controls.TextBlock { Text = Strings.Get("Update_Ready"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
+        text.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "DsTextPrimaryBrush");
+        var now = new Wpf.Ui.Controls.Button { Name = "UpdateNowButton", Content = Strings.Get("Update_Update"), Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 0, 8, 0), ToolTip = Strings.Get("Update_UpdateTip") };
+        AutomationProperties.SetName(now, Strings.Get("Update_Update"));
+        AutomationProperties.SetHelpText(now, Strings.Get("Update_UpdateTip"));
+        now.Click += OnUpdateNow;
+        var later = new Wpf.Ui.Controls.Button { Name = "UpdateLaterButton", Content = Strings.Get("Update_Later"), ToolTip = Strings.Get("Update_LaterTip") };
+        AutomationProperties.SetName(later, Strings.Get("Update_Later"));
+        AutomationProperties.SetHelpText(later, Strings.Get("Update_LaterTip"));
+        later.Click += OnUpdateLater;
+        var row = new StackPanel { Orientation = Orientation.Horizontal };
+        row.Children.Add(icon);
+        row.Children.Add(text);
+        row.Children.Add(now);
+        row.Children.Add(later);
+        var banner = new Border
+        {
+            Name = "UpdateBanner",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(16, 0, 16, 16),
+            Padding = new Thickness(16, 10, 16, 10),
+            CornerRadius = new CornerRadius(8),
+            BorderThickness = new Thickness(1),
+            Child = row,
+        };
+        Grid.SetRow(banner, 1);
+        banner.SetResourceReference(Border.BackgroundProperty, "DsCardBrush");
+        banner.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
+        return banner;
+    }
+
     private void OnUpdateNow(object sender, RoutedEventArgs e) => _host.OpenStorePage();
     private void OnUpdateLater(object sender, RoutedEventArgs e) => _host.DismissUpdateNotice();
 
@@ -112,6 +187,12 @@ public partial class MainWindow : FluentWindow
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
+        if (_host.OffScreen)
+        {
+            var offscreenHwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            Native.SetWindowPos(offscreenHwnd, IntPtr.Zero, -32000, -32000, 0, 0, Native.SWP_NOZORDER | Native.SWP_NOACTIVATE | Native.SWP_NOSIZE);
+            return;
+        }
         if (_restore is not { } r) { KeepOnScreen(); return; }
         var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
         Native.SetWindowPos(hwnd, IntPtr.Zero, r.X, r.Y, r.Width, r.Height, Native.SWP_NOZORDER | Native.SWP_NOACTIVATE);
@@ -139,6 +220,7 @@ public partial class MainWindow : FluentWindow
 
     private void SavePlace()
     {
+        if (_host.OffScreen) return;
         var maximized = WindowState == WindowState.Maximized;
         RememberNormalRect();
         var rect = _normalRect;
@@ -175,7 +257,7 @@ public partial class MainWindow : FluentWindow
         System.Windows.Controls.Grid.SetColumn(add, 1);
         row.Children.Add(add);
         var header = new NavigationViewItemHeader { Text = "Folders", Tag = row };
-        header.Template = (System.Windows.Controls.ControlTemplate)System.Windows.Markup.XamlReader.Parse(
+        header.Template = _foldersHeaderTemplate ??= (System.Windows.Controls.ControlTemplate)System.Windows.Markup.XamlReader.Parse(
             "<ControlTemplate xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" TargetType=\"Control\"><ContentPresenter Content=\"{TemplateBinding Tag}\" /></ControlTemplate>");
         System.Windows.Automation.AutomationProperties.SetName(header, "Folders");
         return header;
@@ -485,20 +567,37 @@ public partial class MainWindow : FluentWindow
 
     // ---- taskbar progress ------------------------------------------------------------------
 
+    private static System.Windows.Controls.ControlTemplate? _foldersHeaderTemplate;
     private readonly Logic.LongRunTaskbar _longRuns = new();
 
     /// <summary>While a run the person started is long-running, the taskbar button shows its progress; it clears when the run ends.</summary>
     private void WatchLongRuns()
     {
-        TaskbarItemInfo = new System.Windows.Shell.TaskbarItemInfo();
-        _host.Runs.StateChanged += (_, e) => { _longRuns.OnState(e.ShortcutId, e.Source, e.State); ApplyTaskbar(); };
-        _host.Runs.ProgressChanged += (_, e) => { _longRuns.OnProgress(e.ShortcutId, e.Count); ApplyTaskbar(); };
+        _host.Runs.StateChanged += OnRunStateChangedForTaskbar;
+        _host.Runs.ProgressChanged += OnRunProgressChangedForTaskbar;
+    }
+
+    private void OnRunStateChangedForTaskbar(object? sender, RunStateChangedEventArgs e)
+    {
+        _longRuns.OnState(e.ShortcutId, e.Source, e.State);
+        ApplyTaskbar();
+    }
+
+    private void OnRunProgressChangedForTaskbar(object? sender, RunProgressEventArgs e)
+    {
+        _longRuns.OnProgress(e.ShortcutId, e.Count);
+        ApplyTaskbar();
     }
 
     private void ApplyTaskbar()
     {
         var state = _longRuns.Current;
-        if (TaskbarItemInfo is not { } info) return;
+        if (TaskbarItemInfo is null)
+        {
+            if (state.Kind == Logic.TaskbarProgressKind.None) return;
+            TaskbarItemInfo = new System.Windows.Shell.TaskbarItemInfo();
+        }
+        var info = TaskbarItemInfo;
         info.ProgressState = state.Kind switch
         {
             Logic.TaskbarProgressKind.Normal => System.Windows.Shell.TaskbarItemProgressState.Normal,

@@ -40,10 +40,31 @@ public sealed class ActionRegistry
     }
 
     /// <summary>Registers every public non-abstract <see cref="ShortcutAction"/> with a public parameterless constructor.</summary>
-    public int RegisterAssembly(Assembly assembly)
+    public int RegisterAssembly(Assembly assembly) =>
+        RegisterInstances(RegistryScanner.Instantiate<ShortcutAction>(assembly));
+
+    /// <summary>Scans multiple assemblies concurrently and registers their actions in the given order.</summary>
+    public void RegisterAssemblies(params Assembly[] assemblies)
+    {
+        if (assemblies.Length <= 1)
+        {
+            foreach (var a in assemblies) RegisterAssembly(a);
+            return;
+        }
+        var tasks = new Task<List<ShortcutAction>>[assemblies.Length];
+        for (var i = 0; i < assemblies.Length; i++)
+        {
+            var asm = assemblies[i];
+            tasks[i] = Task.Run(() => RegistryScanner.Instantiate<ShortcutAction>(asm).ToList());
+        }
+        Task.WaitAll(tasks);
+        foreach (var t in tasks) RegisterInstances(t.Result);
+    }
+
+    internal int RegisterInstances(IEnumerable<ShortcutAction> actions)
     {
         var n = 0;
-        foreach (var a in RegistryScanner.Instantiate<ShortcutAction>(assembly))
+        foreach (var a in actions)
         {
             try { Register(a); n++; }
             catch (Exception ex) { Diagnostics.Add($"{a.GetType().FullName}: {ex.Message}"); }

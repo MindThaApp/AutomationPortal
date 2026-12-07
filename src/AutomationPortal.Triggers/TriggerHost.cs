@@ -11,6 +11,8 @@ public sealed class TriggerHostOptions
     public bool EnableTextExpansion { get; set; } = true;
     /// <summary>For test harnesses: no global hotkeys, no low-level keyboard or mouse hooks, no recording. Default false.</summary>
     public bool GlobalInputDisabled { get; set; }
+    /// <summary>When true, defer scanning the triggers assembly for providers until <see cref="TriggerHost.Start"/> (or explicit registration). Default false.</summary>
+    public bool DeferProviderRegistration { get; set; }
 }
 
 /// <summary>
@@ -36,7 +38,7 @@ public sealed class TriggerHost : IDisposable
         _triggers = triggers;
         _conditions = conditions;
         _options = options ?? new TriggerHostOptions();
-        RegisterProviders(triggers, conditions);
+        if (!_options.DeferProviderRegistration) RegisterProviders(triggers, conditions);
 
         _env = new TriggerEnvironment(services, _hub);
         if (_options.GlobalInputDisabled) TriggerLog.Write("Global input is off: no global hotkeys, keyboard hooks or recording.");
@@ -76,6 +78,7 @@ public sealed class TriggerHost : IDisposable
     {
         if (_started || _disposed) return;
         _started = true;
+        RegisterProviders(_triggers, _conditions);
         TriggerLog.FilePath = Path.Combine(_services.Paths.LogsFolder, "triggers.log");
         TriggerEnvironment.Current = _env;
         try { _hub.Start(); }

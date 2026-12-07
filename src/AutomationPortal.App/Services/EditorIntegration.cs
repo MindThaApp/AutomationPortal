@@ -16,7 +16,14 @@ public sealed class EditorLauncher : IShortcutEditorLauncher
 
     public EditorLauncher(AppHost host) { _host = host; }
 
-    private EditorContext Context => _context ??= new EditorContext(_host.Services, _host.Actions, new EditorHost(_host));
+    private EditorContext Context
+    {
+        get
+        {
+            _host.EnsureProvidersRegistered();
+            return _context ??= new EditorContext(_host.Services, _host.Actions, new EditorHost(_host));
+        }
+    }
 
     private static Window? ActiveWindow() =>
         Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive && w.IsVisible)

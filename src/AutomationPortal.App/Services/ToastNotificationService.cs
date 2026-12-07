@@ -25,11 +25,18 @@ public sealed class ToastNotificationService : INotificationService, IDisposable
     private readonly Func<IUserInteraction> _interaction;
     private readonly Action<string, string>? _balloonFallback;
 
+    private int _activatedHooked;
+
     public ToastNotificationService(IUiThread ui, Func<IUserInteraction> interaction, Action<string, string>? balloonFallback = null)
     {
         _ui = ui;
         _interaction = interaction;
         _balloonFallback = balloonFallback;
+    }
+
+    public void EnsureActivated()
+    {
+        if (Interlocked.Exchange(ref _activatedHooked, 1) == 1) return;
         try { ToastNotificationManagerCompat.OnActivated += OnActivated; }
         catch (Exception) { /* toasts unavailable: handled when showing */ }
     }
@@ -59,6 +66,7 @@ public sealed class ToastNotificationService : INotificationService, IDisposable
 
     public void Show(string title, string body, string? imagePath = null, Action? openOnClick = null, bool silent = false)
     {
+        EnsureActivated();
         var id = Guid.NewGuid().ToString("N");
         try
         {
@@ -83,6 +91,7 @@ public sealed class ToastNotificationService : INotificationService, IDisposable
     /// </summary>
     public void ShowWithActions(string title, string body, IReadOnlyList<(string Label, Action OnClick)> actions, Action? openOnClick = null)
     {
+        EnsureActivated();
         var id = Guid.NewGuid().ToString("N");
         try
         {
@@ -104,6 +113,7 @@ public sealed class ToastNotificationService : INotificationService, IDisposable
     public async Task<NotificationResponse> ShowInteractiveAsync(string title, string body, IReadOnlyList<string> buttons, bool allowReply,
         string? imagePath = null, TimeSpan? timeout = null, CancellationToken ct = default)
     {
+        EnsureActivated();
         var id = Guid.NewGuid().ToString("N");
         var tcs = new TaskCompletionSource<NotificationResponse>(TaskCreationOptions.RunContinuationsAsynchronously);
         ToastNotification? toast = null;

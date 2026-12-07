@@ -26,9 +26,14 @@ public sealed partial class AppHost : IDisposable
     // ---- core services ---------------------------------------------------------------------
     public AutomationPortalPaths Paths { get; private set; } = null!;
     public AutomationPortalServices Services { get; private set; } = null!;
-    public ActionRegistry Actions { get; private set; } = null!;
-    public TriggerRegistry Triggers { get; private set; } = null!;
-    public ConditionRegistry Conditions { get; private set; } = null!;
+    private ActionRegistry _actions = null!;
+    private Task? _actionsLoadTask;
+    private int _actionsReady;
+    public ActionRegistry Actions { get { EnsureActionsReady(); return _actions; } }
+    private TriggerRegistry _triggers = null!;
+    private ConditionRegistry _conditions = null!;
+    public TriggerRegistry Triggers { get { EnsureProvidersRegistered(); return _triggers; } private set => _triggers = value; }
+    public ConditionRegistry Conditions { get { EnsureProvidersRegistered(); return _conditions; } private set => _conditions = value; }
     public ShortcutRunner Runner { get; private set; } = null!;
     public JsonShortcutLibrary LibraryStore { get; private set; } = null!;
     public IShortcutLibrary Library => LibraryStore;
@@ -47,14 +52,16 @@ public sealed partial class AppHost : IDisposable
     public ToastNotificationService Notifications { get; private set; } = null!;
     public GalleryService Gallery { get; private set; } = null!;
     /// <summary>"Related by meaning" search; does nothing unless Portal AI Host is ready and can embed.</summary>
-    public SemanticSearchService Semantic { get; private set; } = null!;
+    private Lazy<SemanticSearchService> _semantic = null!;
+    public SemanticSearchService Semantic => _semantic.Value;
 
     // ---- pieces integration swaps ----------------------------------------------------------
     public IShortcutEditorLauncher EditorLauncher { get; set; } = null!;
     public IShellIntegration Shell { get; set; } = null!;
     public IParameterFormFactory ParameterForms { get; set; } = null!;
     /// <summary>Quick Run results sources. Index 0 is the built-in shortcut matcher.</summary>
-    public List<IQuickRunProvider> QuickRunProviders { get; } = new();
+    private List<IQuickRunProvider>? _quickRunProviders;
+    public List<IQuickRunProvider> QuickRunProviders => _quickRunProviders ??= CreateQuickRunProviders();
 
     // ---- windows ---------------------------------------------------------------------------
     public MainWindow? MainWindow { get; private set; }
@@ -62,9 +69,13 @@ public sealed partial class AppHost : IDisposable
     private QuickRunWindow? _quickRun;
     private QuickPanelWindow? _quickPanel;
     private IReadOnlyList<GallerySection>? _gallerySections;
+    private readonly object _galleryGate = new();
+    private StartupDeferrer _startupDeferrer = null!;
+    private int _providersRegistered;
 
     public bool IsExiting { get; private set; }
     public bool StartInBackground { get; private set; }
+    public bool OffScreen { get; private set; }
     public Dispatcher Dispatcher { get; private set; } = null!;
 
     private AppHost() { }
@@ -91,6 +102,8 @@ public sealed partial class AppHost : IDisposable
         _args = args;
         SubscribeDiagnostics();
         StartInBackground = args.Any(a => a.Equals("--background", StringComparison.OrdinalIgnoreCase));
+        OffScreen = args.Any(a => a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase))
+            || Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_OFFSCREEN") == "1";
 
         // A throwaway data root (tests, demos) keeps everything away from the user's real %APPDATA%.
         var dataRoot = ArgValue(args, "--data-root") ?? Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT");
@@ -106,32 +119,34 @@ public sealed partial class AppHost : IDisposable
         if (Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG") is not { Length: > 0 })
             AppLog.FilePath = Path.Combine(basePaths.LogsFolder, "app.log");
 
+        _startupDeferrer = new StartupDeferrer(
+            work => Dispatcher.BeginInvoke(DispatcherPriority.Background, work),
+            onError: ex => AppLog.Write("Deferred startup task failed: " + ex.Message));
         UiThread = new DispatcherUiThread(Dispatcher);
         Settings = new JsonSettingsStore(basePaths);
         Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
+        _actions = new ActionRegistry();
+        Services = new AutomationPortalServices { Paths = Paths, UiThread = UiThread };
+        Runner = new ShortcutRunner(_actions, Services);
+        // Scan all four action assemblies concurrently in the background while stores, theme, and MainWindow initialize.
+        _actionsLoadTask = Task.Run(() =>
+        {
+            WpfHost.InstallBackends();
+            Services.Clipboard = new ClipboardService(UiThread, Paths);
+            _actions.RegisterAssemblies(
+                typeof(ActionRegistry).Assembly,
+                typeof(AutomationPortal.Actions.Content.Utilities.ExpressionEvaluator).Assembly,
+                typeof(AutomationPortal.Actions.Windows.Apps.InstalledApps).Assembly,
+                typeof(AutomationPortal.Actions.Documents.AiService).Assembly);
+        });
+
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);
-
-        // Engine: Core's built-in actions plus the action libraries, the runner, and the WPF UI thread, clipboard and imaging.
-        var engine = AutomationPortalEngine.CreateBuilder()
-            .UsePaths(Paths)
-            .AddActions(typeof(AutomationPortal.Actions.Content.Utilities.ExpressionEvaluator).Assembly)
-            .AddActions(typeof(AutomationPortal.Actions.Windows.Apps.InstalledApps).Assembly)
-            .AddActions(typeof(AutomationPortal.Actions.Documents.AiService).Assembly)
-            .UseWpf(UiThread)
-            .Build();
-        Actions = engine.Actions;
-        Services = engine.Services;
-        Runner = engine.Runner;   // registered as Services.Runner
-        Triggers = new TriggerRegistry();
-        Conditions = new ConditionRegistry();
-        AutomationPortal.Ai.Windows.WindowsAiProvider.Register();
-        AutomationPortal.Ai.Windows.WindowsImaging.Register();
-        TriggerHost.RegisterProviders(Triggers, Conditions);
-        foreach (var d in Actions.Diagnostics.Concat(Triggers.Diagnostics).Concat(Conditions.Diagnostics)) AppLog.Write("Registry: " + d);
+        _triggers = new TriggerRegistry();
+        _conditions = new ConditionRegistry();
         UiSettings.MigrateHotkeys(Settings);
 
-        LibraryStore = new JsonShortcutLibrary(Paths, Actions);
+        LibraryStore = new JsonShortcutLibrary(Paths, _actions, watch: false);
         foreach (var problem in LibraryStore.LoadErrors) AppLog.Write("Library: " + problem);
         History = new JsonlRunHistory(Paths);
         Reminders = new ReminderStore(Paths);
@@ -146,8 +161,10 @@ public sealed partial class AppHost : IDisposable
         Services.UserInteraction = Interaction;
         Notifications = new ToastNotificationService(UiThread, () => Services.UserInteraction, (t, b) => Tray?.ShowBalloon(t, b));
         Services.Notifications = Notifications;
+        Gallery = new GalleryService();
+        Theme = new ThemeService();
 
-        TriggerHost = new TriggerHost(Services, Triggers, Conditions, new TriggerHostOptions { ReminderStore = Reminders, GlobalInputDisabled = _noGlobalInput });
+        TriggerHost = new TriggerHost(Services, _triggers, _conditions, new TriggerHostOptions { ReminderStore = Reminders, GlobalInputDisabled = _noGlobalInput, DeferProviderRegistration = true });
         Services.Reminders = TriggerHost.Reminders;
         var fakeRecorder = args.Any(a => a.Equals("--fake-recorder", StringComparison.OrdinalIgnoreCase));
         RecorderSourceFactory = target => fakeRecorder ? new FakeRecorderSource() : new AppRecorderSource(target, _noGlobalInput);
@@ -156,8 +173,6 @@ public sealed partial class AppHost : IDisposable
         Runs.StateChanged += OnRunStateChanged;
         TriggerHost.Automations.AutomationRan += OnAutomationRan;
         Runs.ReportsOwnResult = r => DescribeRun(r) is not null;
-        Gallery = new GalleryService();
-        Theme = new ThemeService();
 
         MainWindowOwner = () => MainWindow is { IsVisible: true } w ? w : null;
         EditorLauncher = new EditorLauncher(this);
@@ -175,16 +190,11 @@ public sealed partial class AppHost : IDisposable
         {
             _portalTools = new Integration.PortalToolsHost(Settings, () => new AutomationPortal.PortalTools.CommandsToolBackend(Commands, Library, History, Actions),
                 typeof(AppHost).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
-            _portalTools.Start();
         }
 
-        Semantic = new SemanticSearchService(Library, Actions, () => GallerySections().SelectMany(sec => sec.Items).ToList(), AutomationPortal.Actions.Documents.PortalAiHostEmbedder.For(AutomationPortal.Actions.Documents.AiProviderStore.For(Services)));
-        QuickRunProviders.Add(new ShortcutQuickRunProvider(Library, UiSettings));
-        QuickRunProviders.Add(new CalculatorQuickRunProvider(this));
-        QuickRunProviders.Add(new UnitQuickRunProvider(this));
-        QuickRunProviders.Add(new CurrencyQuickRunProvider(this));
-        QuickRunProviders.Add(new DateQuickRunProvider(this));
-        QuickRunProviders.Add(new WebSearchQuickRunProvider());
+        _semantic = new Lazy<SemanticSearchService>(() => new SemanticSearchService(
+            Library, Actions, () => GallerySections().SelectMany(sec => sec.Items).ToList(),
+            AutomationPortal.Actions.Documents.PortalAiHostEmbedder.For(AutomationPortal.Actions.Documents.AiProviderStore.For(Services))));
 
         Settings.Changed += (_, s) =>
         {
@@ -194,6 +204,7 @@ public sealed partial class AppHost : IDisposable
     }
 
     private bool _customDataRoot, _noGlobalInput;
+    internal bool IsCustomDataRoot => _customDataRoot;
     private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
@@ -269,19 +280,80 @@ public sealed partial class AppHost : IDisposable
     {
         Theme.Apply(Settings.Current);
         Tray = new TrayService(this);
-        Tray.Show();
-        TriggerHost.Start();   // reminders, per-shortcut hotkeys, text expansion, automations
-        _started = true;
-        StartPlan();
-        ApplyAppHotkeys();
         TriggerHost.ShortcutHotkeys.ConflictsChanged += (_, _) => HotkeyProblemsChanged?.Invoke(this, EventArgs.Empty);
-        if (!StartInBackground) ShowMainWindow();
-        ShowRequestedWindow();
-        var welcomeShowing = Logic.FirstRun.ShouldShowWelcome(Settings.Current, StartInBackground, _customDataRoot, ArgValue(_args, "--show") is not null, Library.All.Count());
-        if (welcomeShowing) Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowWelcome);
-        ScheduleWhatsNew(welcomeShowing);
-        StartIntegration();
+        if (StartInBackground)
+        {
+            Tray.Show();
+            EnsureProvidersRegistered();
+            TriggerHost.Start();   // reminders, per-shortcut hotkeys, text expansion, automations
+            _started = true;
+            StartPlan();
+            ApplyAppHotkeys();
+            StartIntegration();
+            LibraryStore.StartWatching();
+            Notifications.EnsureActivated();
+            _portalTools?.Start();
+            _startupDeferrer.MarkFirstPaint();
+            return;
+        }
+
+        _startupDeferrer.QueueUi(_ =>
+        {
+            Tray.Show();
+            EnsureProvidersRegistered();
+            TriggerHost.Start();
+            _started = true;
+            ApplyAppHotkeys();
+            StartPlan();
+            ShowRequestedWindow();
+            var welcomeShowing = Logic.FirstRun.ShouldShowWelcome(Settings.Current, StartInBackground, _customDataRoot, ArgValue(_args, "--show") is not null, Library.All.Count());
+            if (welcomeShowing) Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowWelcome);
+            ScheduleWhatsNew(welcomeShowing);
+            StartIntegration();
+        });
+        _startupDeferrer.QueueBackground(ct =>
+        {
+            if (ct.IsCancellationRequested) return Task.CompletedTask;
+            LibraryStore.StartWatching();
+            Notifications.EnsureActivated();
+            _portalTools?.Start();
+            BeginUpdateCheck(ct);
+            return Task.CompletedTask;
+        });
+        ShowMainWindow();
     }
+
+    internal void DeferBackground(Func<CancellationToken, Task> work) => _startupDeferrer.QueueBackground(work);
+    internal void DeferUi(Action<CancellationToken> work) => _startupDeferrer.QueueUi(work);
+    internal void NotifyFirstPaint() => _startupDeferrer.MarkFirstPaint();
+
+    internal void EnsureActionsReady()
+    {
+        if (Volatile.Read(ref _actionsReady) == 1) return;
+        _actionsLoadTask?.GetAwaiter().GetResult();
+        if (Interlocked.Exchange(ref _actionsReady, 1) == 0)
+            foreach (var d in _actions.Diagnostics) AppLog.Write("Registry: " + d);
+    }
+
+    internal void EnsureProvidersRegistered()
+    {
+        EnsureActionsReady();
+        if (Interlocked.Exchange(ref _providersRegistered, 1) == 1) return;
+        AutomationPortal.Ai.Windows.WindowsAiProvider.Register();
+        AutomationPortal.Ai.Windows.WindowsImaging.Register();
+        TriggerHost.RegisterProviders(_triggers, _conditions);
+        foreach (var d in _triggers.Diagnostics.Concat(_conditions.Diagnostics)) AppLog.Write("Registry: " + d);
+    }
+
+    private List<IQuickRunProvider> CreateQuickRunProviders() => new()
+    {
+        new ShortcutQuickRunProvider(Library, UiSettings),
+        new CalculatorQuickRunProvider(this),
+        new UnitQuickRunProvider(this),
+        new CurrencyQuickRunProvider(this),
+        new DateQuickRunProvider(this),
+        new WebSearchQuickRunProvider(),
+    };
 
     // ---- global hotkeys -----------------------------------------------------------
 
@@ -414,6 +486,8 @@ public sealed partial class AppHost : IDisposable
 
     public void Dispose()
     {
+        try { _startupDeferrer?.Dispose(); } catch { }
+        try { _actionsLoadTask?.Wait(TimeSpan.FromSeconds(1)); } catch { }
         try { Tray?.Dispose(); } catch { }
         try { _syncTimer?.Dispose(); } catch { }
         try { Notifications.Dispose(); } catch { }
@@ -427,17 +501,19 @@ public sealed partial class AppHost : IDisposable
     public void ShowMainWindow(NavTarget? target = null)
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        Dispatcher.BeginInvoke(() =>
+        void ShowOnUi()
         {
             if (MainWindow is null)
             {
                 MainWindow = new MainWindow(this);
+                StartupPerfProbe.Mark("mainwindow_created");
                 RenderHealth.Watch(MainWindow, Paths, RecreateMainWindow);
-                Theme.Refresh(MainWindow);
             }
+            if (target?.Page is AppPage.Settings or AppPage.Automations) EnsureProvidersRegistered();
             if (target is not null && MainWindow.IsLoaded) MainWindow.NavigateTo(target);
             else if (target is not null) MainWindow.Loaded += (_, _) => MainWindow.NavigateTo(target);
             if (!MainWindow.IsVisible) MainWindow.Show();
+            StartupPerfProbe.Mark("window_shown");
             if (MainWindow.WindowState == WindowState.Minimized) MainWindow.WindowState = WindowState.Normal;
             WindowActivation.Run(() =>
             {
@@ -451,9 +527,11 @@ public sealed partial class AppHost : IDisposable
                 {
                     Infrastructure.SpeedBudget.Log("main window shown", watch, Infrastructure.SpeedBudget.WindowShownMs);
                     Infrastructure.SpeedBudget.LogColdStart();
-                    BeginUpdateCheck();
                 });
-        });
+        }
+
+        if (Dispatcher.CheckAccess()) ShowOnUi();
+        else Dispatcher.BeginInvoke(ShowOnUi);
     }
 
     // ---- update notice (Store build only) ------------------------------------------------------
@@ -468,7 +546,7 @@ public sealed partial class AppHost : IDisposable
     public event EventHandler? UpdateNoticeChanged;
 
     /// <summary>After the first window is up: a short wait, then one Store check off the UI thread. Packaged builds only, once per session.</summary>
-    private void BeginUpdateCheck()
+    private void BeginUpdateCheck(CancellationToken ct = default)
     {
         if (!PackageIdentity.IsPackaged || Interlocked.Exchange(ref _updateCheckStarted, 1) == 1) return;
         var nudge = new Logic.UpdateNudge(true, new Services.StoreUpdateProbe(),
@@ -478,12 +556,14 @@ public sealed partial class AppHost : IDisposable
         {
             try
             {
-                await Task.Delay(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
-                if (await nudge.CheckAsync().ConfigureAwait(false) is not null)
+                await Task.Delay(TimeSpan.FromSeconds(10), ct).ConfigureAwait(false);
+                if (ct.IsCancellationRequested) return;
+                if (await nudge.CheckAsync().ConfigureAwait(false) is not null && !ct.IsCancellationRequested)
                     await Dispatcher.BeginInvoke(() => UpdateNoticeChanged?.Invoke(this, EventArgs.Empty));
             }
+            catch (OperationCanceledException) { }
             catch (Exception ex) { AppLog.Write("Update notice: " + ex.Message); }
-        });
+        }, ct);
     }
 
     /// <summary>"Update": opens this app's Microsoft Store page.</summary>
@@ -548,10 +628,18 @@ public sealed partial class AppHost : IDisposable
 
     // ---- gallery ---------------------------------------------------------------------------
 
+    internal bool TryGetCachedGallerySections(out IReadOnlyList<GallerySection>? sections)
+    {
+        lock (_galleryGate) { sections = _gallerySections; return sections is not null; }
+    }
+
     public IReadOnlyList<GallerySection> GallerySections(bool reload = false)
     {
-        if (reload || _gallerySections is null) _gallerySections = Gallery.Load();
-        return _gallerySections;
+        lock (_galleryGate)
+        {
+            if (reload || _gallerySections is null) _gallerySections = Gallery.Load();
+            return _gallerySections;
+        }
     }
 
     // ---- helpers integration can use -------------------------------------------------------

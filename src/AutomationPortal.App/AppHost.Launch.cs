@@ -97,7 +97,7 @@ public sealed partial class AppHost
             Consent = new CallerConsent(Settings, AskCallerAsync),
             ChangesFiles = s => Logic.FileChangeCheck.FileChangingSteps(s, Actions).Count > 0,
             ControlsApps = s => Logic.FileChangeCheck.ControlsApps(s, Actions),
-            Actions = Actions,
+            Actions = _actions,
             RunChanges = id => new FileJournal(Paths).Read(id)?.Changes,
             DescribeStep = x => Actions.Describe(x.ActionId) is { } d ? Logic.AutomationSentence.RenderSummary(d.SummarySegments, d.Parameters, x.Parameters) : null,
             LogRequest = entry => AppLog.Write(entry.Describe()),
@@ -106,8 +106,6 @@ public sealed partial class AppHost
         };
 
         var options = ShellOptionsFor(basePaths, customDataRoot, ArgValue(args, "--shell-sandbox"));
-        try { if (CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
-        catch (Exception ex) { AppLog.Write("Allowed apps migration: " + ex.Message); }
         _tokens = new LaunchTokens(Secrets);
         var shell = new WindowsShellIntegration(options, () => Library.All)
         {
@@ -144,6 +142,11 @@ public sealed partial class AppHost
     private void StartIntegration()
     {
         FlushDiagnostics();
+        Task.Run(() =>
+        {
+            try { if (CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
+            catch (Exception ex) { AppLog.Write("Allowed apps migration: " + ex.Message); }
+        });
         Task.Run(() => { try { TempSweeper.Sweep(Paths); } catch (Exception ex) { AppLog.Write("Temp sweep: " + ex.Message); } });
         Task.Run(() =>
         {
@@ -197,7 +200,7 @@ public sealed partial class AppHost
     /// <summary>Everything that arrives over the pipe: a second launch's command line, or an ap.exe command.</summary>
     public Task<PipeResponse> HandlePipeAsync(PipeRequest request, CancellationToken ct)
     {
-        if (request.Kind != "launch") return Commands.ExecuteAsync(request, ct);
+        if (request.Kind != "launch") { EnsureActionsReady(); return Commands.ExecuteAsync(request, ct); }
         // "launch" hands over a whole command line: only a second AutomationPortal.exe or ap.exe from this app's own folder may send it.
         var image = PipeClients.ImagePathOf(request.ClientProcessId);
         if (!PipeClients.IsOwnLauncher(image, AppContext.BaseDirectory))

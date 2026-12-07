@@ -15,6 +15,7 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        StartupPerfProbe.Initialize();
         base.OnStartup(e);
         AutomationPortal.Editor.WpfWindowActivation.Install();
         if (System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft)
@@ -73,10 +74,13 @@ public partial class App : Application
         try
         {
             _host = AppHost.Create(args, Dispatcher);
+            StartupPerfProbe.Mark("host_built");
             var reporter = CrashReporting.Create(dataRoot, AppHost.ArgValue(args, "--shell-sandbox") is not null);
-            reporter.Update(_host.Settings.Current.SendCrashReports);
+            reporter.SetWanted(_host.Settings.Current.SendCrashReports);
+            _host.DeferBackground(_ => { reporter.Apply(); return Task.CompletedTask; });
             RenderHealth.ApplyRememberedMode(_host.Paths);
             _host.Start();
+            StartupPerfProbe.Mark("host_started");
             _ready.TrySetResult(_host);
         }
         catch (Exception ex)

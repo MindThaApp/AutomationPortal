@@ -20,6 +20,7 @@ public sealed class AiSettingsPanel : UserControl
     public AiSettingsPanel(AppHost host)
     {
         _host = host;
+        _host.EnsureProvidersRegistered();
         Content = _root;
         Rebuild();
         _ = RefreshWindowsAiAsync();

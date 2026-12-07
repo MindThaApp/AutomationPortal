@@ -41,8 +41,11 @@ public sealed class AutomationPortalEngineBuilder
     /// <summary>Creates the registry (Core's built-in actions plus every added assembly), applies the service setup and creates the runner.</summary>
     public AutomationPortalEngine Build()
     {
-        var actions = ActionRegistry.CreateWithBuiltIns();
-        foreach (var a in _assemblies) actions.RegisterAssembly(a);
+        var actions = new ActionRegistry();
+        var allAssemblies = new Assembly[1 + _assemblies.Count];
+        allAssemblies[0] = typeof(ActionRegistry).Assembly;
+        for (var i = 0; i < _assemblies.Count; i++) allAssemblies[i + 1] = _assemblies[i];
+        actions.RegisterAssemblies(allAssemblies);
         foreach (var c in _configure) c(Services);
         return new AutomationPortalEngine(actions, Services);
     }
