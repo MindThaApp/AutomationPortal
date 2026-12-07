@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Si esto falla</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Si este paso falla, el atajo continúa.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>Si falla, reintentar</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Cuántas veces más intentar, de 1 a 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Intentos extra</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Reintento ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>Si falla, intenta {0} veces más con {1} s de espera. Haz clic para editar.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>Si falla, intenta 1 vez más con {0} s de espera. Haz clic para editar.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Reintentar ({0} veces más)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Reintentar (1 vez más)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Detener el atajo</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Segundos de espera antes de reintentar, de 0 a 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Espera (segundos)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Mostrar en el Explorador de archivos</value>
   </data>

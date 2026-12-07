@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Si cela échoue</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Si cette étape échoue, le raccourci continue.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>En cas d&apos;échec, réessayer</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Nombre d&apos;essais supplémentaires, de 1 à 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Essais supplémentaires</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Réessayer ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>En cas d&apos;échec, réessaie {0} fois avec {1} s d&apos;attente. Cliquer pour modifier.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>En cas d&apos;échec, réessaie 1 fois avec {0} s d&apos;attente. Cliquer pour modifier.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Réessayer ({0} fois de plus)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Réessayer (1 fois de plus)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Arrêter le raccourci</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Secondes d&apos;attente avant de réessayer, de 0 à 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Attente (secondes)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Afficher dans l'Explorateur de fichiers</value>
   </data>

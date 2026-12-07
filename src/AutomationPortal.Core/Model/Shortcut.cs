@@ -77,9 +77,31 @@ public sealed class ImportQuestion
 
 public sealed class ErrorPolicy
 {
+    public const int DefaultRetries = 2;
+    public const int MinRetries = 1;
+    public const int MaxRetries = 10;
+    public const double DefaultRetryDelaySeconds = 1;
+    public const double MinRetryDelaySeconds = 0;
+    public const double MaxRetryDelaySeconds = 60;
+
     public ErrorMode Mode { get; set; } = ErrorMode.Stop;
-    public int Retries { get; set; } = 2;
-    public double RetryDelaySeconds { get; set; } = 1;
+    public int Retries { get; set; } = DefaultRetries;
+    public double RetryDelaySeconds { get; set; } = DefaultRetryDelaySeconds;
+
+    /// <summary>Clamps an editable retry count to the supported 1..10 range.</summary>
+    public static int ClampRetries(int retries) => Math.Clamp(retries, MinRetries, MaxRetries);
+
+    /// <summary>Clamps a retry delay to 0..60 seconds, falling back to the default for NaN or infinity.</summary>
+    public static double ClampDelaySeconds(double seconds) =>
+        double.IsNaN(seconds) || double.IsInfinity(seconds)
+            ? DefaultRetryDelaySeconds
+            : Math.Clamp(seconds, MinRetryDelaySeconds, MaxRetryDelaySeconds);
+
+    /// <summary>Extra attempts the runner will make after the first failure (0 when not in Retry mode).</summary>
+    public int EffectiveRetries => Mode == ErrorMode.Retry ? Math.Clamp(Retries, 0, MaxRetries) : 0;
+
+    /// <summary>Clamped pause between attempts (zero when not in Retry mode).</summary>
+    public TimeSpan EffectiveRetryDelay => Mode == ErrorMode.Retry ? TimeSpan.FromSeconds(ClampDelaySeconds(RetryDelaySeconds)) : TimeSpan.Zero;
 }
 
 /// <summary>Marks an action as part of a control-flow group (If / Menu / Repeat).</summary>

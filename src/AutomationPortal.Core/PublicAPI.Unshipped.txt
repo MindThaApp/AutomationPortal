@@ -360,3 +360,13 @@ AutomationPortal.Core.RunResult.IsDryRun.get -> bool
 AutomationPortal.Core.RunResult.IsDryRun.init -> void
 AutomationPortal.Core.StepLog.DryRunNote.get -> string?
 AutomationPortal.Core.StepLog.DryRunNote.set -> void
+const AutomationPortal.Core.ErrorPolicy.DefaultRetries = 2 -> int
+const AutomationPortal.Core.ErrorPolicy.MinRetries = 1 -> int
+const AutomationPortal.Core.ErrorPolicy.MaxRetries = 10 -> int
+const AutomationPortal.Core.ErrorPolicy.DefaultRetryDelaySeconds = 1 -> double
+const AutomationPortal.Core.ErrorPolicy.MinRetryDelaySeconds = 0 -> double
+const AutomationPortal.Core.ErrorPolicy.MaxRetryDelaySeconds = 60 -> double
+static AutomationPortal.Core.ErrorPolicy.ClampRetries(int retries) -> int
+static AutomationPortal.Core.ErrorPolicy.ClampDelaySeconds(double seconds) -> double
+AutomationPortal.Core.ErrorPolicy.EffectiveRetries.get -> int
+AutomationPortal.Core.ErrorPolicy.EffectiveRetryDelay.get -> System.TimeSpan

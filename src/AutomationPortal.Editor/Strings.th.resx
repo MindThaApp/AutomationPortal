@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>หากขั้นตอนนี้ล้มเหลว</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>ทำต่อ</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>ทำต่อ</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>หากขั้นตอนนี้ล้มเหลว ทางลัดจะทำงานต่อไป</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>หากล้มเหลว ให้ลองอีกครั้ง</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>จำนวนครั้งที่ลองเพิ่ม ตั้งแต่ 1 ถึง 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>ลองเพิ่ม (ครั้ง)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>ลองใหม่ ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>หากล้มเหลว จะลองเพิ่มอีก {0} ครั้งโดยรอ {1} วินาที คลิกเพื่อแก้ไข</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>หากล้มเหลว จะลองเพิ่มอีก 1 ครั้งโดยรอ {0} วินาที คลิกเพื่อแก้ไข</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>ลองอีกครั้ง (อีก {0} ครั้ง)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>ลองอีกครั้ง (อีก 1 ครั้ง)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>หยุดทางลัด</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>วินาทีที่รอก่อนลองใหม่ ตั้งแต่ 0 ถึง 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>รอ (วินาที)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>แสดงใน File Explorer</value>
   </data>

@@ -485,7 +485,7 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         var scope = rs.Scope;
         var descriptor = _registry.Describe(a.ActionId) ?? UnknownDescriptor(a.ActionId);
-        var attempts = a.OnError.Mode == ErrorMode.Retry && scope.Options.Preview is null && !scope.Options.DryRun ? 1 + Math.Max(0, a.OnError.Retries) : 1;
+        var attempts = a.OnError.Mode == ErrorMode.Retry && scope.Options.Preview is null && !scope.Options.DryRun ? 1 + a.OnError.EffectiveRetries : 1;
         if (scope.Options.BeforeStep is { } before)
         {
             await before(new BeforeStepInfo(a.Uid, a.ActionId, descriptor.Title)).ConfigureAwait(false);
@@ -519,7 +519,7 @@ public sealed class ShortcutRunner : IShortcutRunner
                 if (attempt < attempts)
                 {
                     scope.Observer?.OnLog($"{descriptor.Title} failed ({message}). Trying again ({attempt}/{attempts - 1})…");
-                    await Task.Delay(TimeSpan.FromSeconds(Math.Max(0, a.OnError.RetryDelaySeconds)), scope.Token).ConfigureAwait(false);
+                    await Task.Delay(a.OnError.EffectiveRetryDelay, scope.Token).ConfigureAwait(false);
                     continue;
                 }
                 Log(rs, a, descriptor, sw.Elapsed, ContentValue.Empty, message, null);
