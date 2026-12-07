@@ -1,0 +1,11 @@
+{
+  "thanks": "Thank you for your feedback and reports. They make every release better.",
+  "fixes": [],
+  "cards": [
+    {
+      "title": "Everything is one click away",
+      "body": "A new Actions button next to the search box opens the command palette (Ctrl+K), which now lists every page, setting section and folder. Settings > Keyboard has a Keyboard shortcuts card, and Settings > General has a switch to turn the file-change prompt back on.",
+      "image": "Assets/automationportal.png"
+    }
+  ]
+}
