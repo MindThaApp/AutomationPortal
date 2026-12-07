@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace AutomationPortal.Actions.Documents;
 
@@ -8,6 +10,49 @@ public sealed record TransferResult(IReadOnlyList<string> Paths, int Skipped)
 {
     /// <summary>Things the user should know although everything arrived (originals that couldn't be removed after a move).</summary>
     public IReadOnlyList<string> Notes { get; init; } = Array.Empty<string>();
+}
+
+internal sealed class TransferRetryContext
+{
+    public bool IsRetry { get; set; }
+    public bool HasAttemptOneSnapshot { get; set; }
+    public string StepToken { get; }
+    public Dictionary<string, MoveItemState> Items { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public TransferRetryContext(string? stepToken = null)
+    {
+        StepToken = string.IsNullOrEmpty(stepToken) ? Guid.NewGuid().ToString("N")[..8] : stepToken;
+    }
+
+    public static string TokenFor(string runId, string stepUid)
+    {
+        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes($"{runId}\0{stepUid}"));
+        return Convert.ToHexString(bytes).ToLowerInvariant()[..8];
+    }
+
+    public MoveItemState GetOrCreate(string key, string sourcePath)
+    {
+        if (!Items.TryGetValue(key, out var state))
+        {
+            state = new MoveItemState { SourcePath = sourcePath };
+            Items[key] = state;
+        }
+        return state;
+    }
+}
+
+internal sealed class MoveItemState
+{
+    public required string SourcePath { get; init; }
+    public bool InitialExisted { get; set; }
+    public bool IsDirectory { get; set; }
+    public FileFingerprint? SourceFingerprint { get; set; }
+    public string? TargetPath { get; set; }
+    public string? StagingPath { get; set; }
+    public bool PlacedAtTarget { get; set; }
+    public bool Completed { get; set; }
+    public bool Journaled { get; set; }
+    public string? Note { get; set; }
 }
 
 /// <summary>Move / copy files and folders into a destination, optionally sorted into subfolders by {kind} {year} {month} {day} {ext}.</summary>
@@ -49,7 +94,12 @@ public static class Transfer
     /// </summary>
     public static TransferResult Run(IEnumerable<string> sources, string destinationRoot, string subfolderTemplate,
         ConflictMode mode, bool move, CancellationToken ct = default, RunFileJournal? journal = null, List<string>? preview = null,
-        Func<string, bool>? recycle = null, FileChangePlan? plan = null, string step = "")
+        Func<string, bool>? recycle = null, FileChangePlan? plan = null, string step = "") =>
+        Run(sources, destinationRoot, subfolderTemplate, mode, move, ct, journal, preview, recycle, plan, step, retry: null);
+
+    internal static TransferResult Run(IEnumerable<string> sources, string destinationRoot, string subfolderTemplate,
+        ConflictMode mode, bool move, CancellationToken ct, RunFileJournal? journal, List<string>? preview,
+        Func<string, bool>? recycle, FileChangePlan? plan, string step, TransferRetryContext? retry)
     {
         var dryRun = preview is not null || plan is not null;
         if (!dryRun) { TestRootGuard.Check(destinationRoot); Directory.CreateDirectory(destinationRoot); }
@@ -58,13 +108,27 @@ public static class Transfer
         var planned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var skipped = 0;
         var verb = (move ? FileVerb.Move : FileVerb.Copy).Text();
+        var index = -1;
         foreach (var src in sources)
         {
+            index++;
             ct.ThrowIfCancellationRequested();
+            var itemKey = $"{index}:{SafeFullPath(src)}";
+            var itemState = move && !dryRun ? retry?.GetOrCreate(itemKey, src) : null;
             var isDir = Directory.Exists(src);
-            if (!isDir && !File.Exists(src))
+            var isFile = !isDir && File.Exists(src);
+            if (!isDir && !isFile)
+            {
+                if (move && !dryRun && retry is { IsRetry: true } && TryHandleAlreadyMoved(src, destinationRoot, subfolderTemplate, itemState, retry.HasAttemptOneSnapshot, journal, results, notes))
+                    continue;
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTFindCheck", Path.GetFileName(src)));
+            }
             if (move) ProtectedPaths.Ensure(src, FileVerb.Move);
+            if (itemState is not null)
+            {
+                itemState.IsDirectory = isDir;
+                itemState.SourceFingerprint ??= FileFingerprint.Of(src);
+            }
 
             var sub = ExpandSubfolder(subfolderTemplate, src);
             var destDir = sub.Length == 0 ? destinationRoot : Path.Combine(destinationRoot, sub);
@@ -126,6 +190,10 @@ public static class Transfer
                 continue;
             }
 
+            if (move && retry is { IsRetry: true } && itemState is { PlacedAtTarget: true, TargetPath: { } placedTarget }
+                && TryFinishPlacedMove(src, isDir, placedTarget, itemState, journal, results, notes))
+                continue;
+
             TestRootGuard.Check(destDir);
             Directory.CreateDirectory(destDir);
             string? aside = null, backup = null;
@@ -149,16 +217,25 @@ public static class Transfer
                 }
             }
 
+            if (itemState is not null)
+            {
+                itemState.TargetPath = target;
+                itemState.StagingPath ??= isDir
+                    ? Path.Combine(destDir, "." + Path.GetFileName(target.TrimEnd('\\', '/')) + ".autoportal-copying-" + retry!.StepToken + "-" + index)
+                    : target + ".autoportal-new-" + retry!.StepToken + "-" + index;
+            }
+
             string? note = null;
             var links = new List<string>();
+            Action? onPlaced = itemState is null ? null : () => itemState.PlacedAtTarget = true;
             try
             {
                 if (isDir)
                 {
-                    if (move) note = MoveFolder(src, target);
+                    if (move) note = MoveFolder(src, target, itemState?.StagingPath, onPlaced);
                     else CopyDirectoryFresh(src, target, skipped: links);
                 }
-                else if (move) note = MoveFile(src, target);
+                else if (move) note = MoveFile(src, target, itemState?.StagingPath, onPlaced);
                 else CopyFileFresh(src, target);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -174,19 +251,147 @@ public static class Transfer
                 throw;
             }
             if (aside is not null) DiscardAside(aside, destDir, recycle);
-            if (journal is not null)
+            if (journal is not null && itemState is not { Journaled: true })
             {
                 if (aside is not null) journal.Replaced(target, backup);
                 // A move whose original stayed behind (it changed meanwhile, or couldn't be removed) left a copy, not a move.
                 if (move && !isDir && File.Exists(src)) { if (aside is null) journal.Copied(src, target); }
                 else if (move) journal.Moved(src, target);
                 else if (aside is null) journal.Copied(src, target);
+                if (itemState is not null) itemState.Journaled = true;
+            }
+            if (itemState is not null)
+            {
+                itemState.Completed = true;
+                itemState.Note = note;
             }
             results.Add(target);
             if (note is not null) notes.Add(note);
             if (links.Count > 0) notes.Add(SkippedLinksNote(Path.GetFileName(src.TrimEnd('\\', '/')), links));
         }
         return new TransferResult(results, skipped) { Notes = notes };
+    }
+
+    internal static string SafeFullPath(string path)
+    {
+        try { return Path.GetFullPath(path); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return path; }
+    }
+
+    private static bool TryHandleAlreadyMoved(string src, string destinationRoot, string subfolderTemplate, MoveItemState? itemState,
+        bool hasAttemptOneSnapshot, RunFileJournal? journal, List<string> results, List<string> notes)
+    {
+        if (hasAttemptOneSnapshot && itemState is { InitialExisted: false }) return false;
+        var candidate = itemState?.TargetPath;
+        if (string.IsNullOrEmpty(candidate))
+        {
+            var sub = ExpandSubfolder(subfolderTemplate, src);
+            var destDir = sub.Length == 0 ? destinationRoot : Path.Combine(destinationRoot, sub);
+            candidate = Path.Combine(destDir, Path.GetFileName(src.TrimEnd('\\', '/')));
+        }
+        if (!File.Exists(candidate) && !Directory.Exists(candidate)) return false;
+        if (itemState?.SourceFingerprint is { } fp && !MatchesMovedTarget(fp, candidate)) return false;
+
+        if (itemState is not null)
+        {
+            itemState.TargetPath = candidate;
+            itemState.Completed = true;
+        }
+        if (journal is not null && itemState is not { Journaled: true })
+        {
+            journal.Moved(src, candidate);
+            if (itemState is not null) itemState.Journaled = true;
+        }
+        results.Add(candidate);
+        if (itemState?.Note is { } savedNote) notes.Add(savedNote);
+        return true;
+    }
+
+    private static bool TryFinishPlacedMove(string src, bool isDir, string placedTarget, MoveItemState itemState,
+        RunFileJournal? journal, List<string> results, List<string> notes)
+    {
+        if (isDir)
+        {
+            if (!Directory.Exists(placedTarget)) return false;
+            var fp = itemState.SourceFingerprint ?? FileFingerprint.Of(src);
+            if (fp is null || !MatchesMovedTarget(fp, placedTarget)) return false;
+            var listed = ListFiles(src);
+            string? problem = null;
+            foreach (var (relative, (length, written)) in listed)
+            {
+                var destFile = new FileInfo(Path.Combine(placedTarget, relative));
+                if (!destFile.Exists || destFile.Length != length) continue;
+                try
+                {
+                    var original = new FileInfo(Path.Combine(src, relative));
+                    if (original.Exists && original.Length == length && original.LastWriteTimeUtc == written) original.Delete();
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problem ??= ex.Message; }
+            }
+            RemoveEmptyFolders(new DirectoryInfo(src));
+            string? dirNote = null;
+            if (Directory.Exists(src))
+            {
+                var name = Path.GetFileName(src.TrimEnd('\\', '/'));
+                dirNote = problem is null
+                    ? Strings.Format("Transfer_Message_MovedToButSome", name, placedTarget, src)
+                    : Strings.Format("Transfer_Message_MovedToButSomeProblem", name, placedTarget, src, problem);
+            }
+            itemState.Completed = true;
+            itemState.Note = dirNote;
+            if (journal is not null && !itemState.Journaled)
+            {
+                journal.Moved(src, placedTarget);
+                itemState.Journaled = true;
+            }
+            results.Add(placedTarget);
+            if (dirNote is not null) notes.Add(dirNote);
+            return true;
+        }
+
+        if (!File.Exists(placedTarget)) return false;
+        var srcFp = itemState.SourceFingerprint ?? FileFingerprint.Of(src);
+        if (srcFp is null || !MatchesMovedTarget(srcFp, placedTarget)) return false;
+
+        string? fileNote = null;
+        try { File.Delete(src); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            var before = new FileInfo(src);
+            fileNote = Strings.Format("Transfer_Message_CopiedToButThe", before.Name, placedTarget, before.DirectoryName, ex.Message);
+        }
+        itemState.Completed = true;
+        itemState.Note = fileNote;
+        if (journal is not null && !itemState.Journaled)
+        {
+            if (File.Exists(src)) journal.Copied(src, placedTarget);
+            else journal.Moved(src, placedTarget);
+            itemState.Journaled = true;
+        }
+        results.Add(placedTarget);
+        if (fileNote is not null) notes.Add(fileNote);
+        return true;
+    }
+
+    internal static bool MatchesMovedTarget(FileFingerprint expected, string targetPath)
+    {
+        try
+        {
+            if (!expected.IsFolder)
+            {
+                if (!File.Exists(targetPath)) return false;
+                var info = new FileInfo(targetPath);
+                if (info.Length != expected.Length) return false;
+                return expected.Sha256 is null
+                    ? info.LastWriteTimeUtc == expected.LastWriteUtc
+                    : string.Equals(Sha256Hex(targetPath), expected.Sha256, StringComparison.OrdinalIgnoreCase);
+            }
+            if (!Directory.Exists(targetPath)) return false;
+            var actual = FileFingerprint.Of(targetPath);
+            if (actual is null || !actual.IsFolder || actual.Length != expected.Length || actual.Files != expected.Files) return false;
+            return expected.Sha256 is null || string.Equals(actual.Sha256, expected.Sha256, StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 
     internal static string MoveAside(string target)
@@ -250,17 +455,40 @@ public static class Transfer
     /// <summary>
     /// Copies a file to <paramref name="target"/>, which must not exist: the copy is made under a new unique name next to it and then
     /// renamed into place without replacing anything. On failure only that new file is removed, never a file something else made
-    /// at <paramref name="target"/> meanwhile.
+    /// at <paramref name="target"/> meanwhile. When <paramref name="stagingPath"/> is supplied for a retried step, a complete matching
+    /// staging artifact is promoted and an incomplete one is replaced without touching <paramref name="target"/>.
     /// </summary>
-    private static void CopyFileFresh(string src, string target, Action<string>? check = null)
+    private static void CopyFileFresh(string src, string target, Action<string>? check = null,
+        string? stagingPath = null, Func<string, bool>? canReuseStaging = null, Action? onPlaced = null)
     {
-        var temp = target + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8];
-        if (File.Exists(temp) || Directory.Exists(temp)) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", temp));
+        var temp = stagingPath ?? (target + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8]);
+        if (Directory.Exists(temp)) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", temp));
+        if (File.Exists(temp))
+        {
+            if (stagingPath is null) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", temp));
+            if (canReuseStaging is not null && canReuseStaging(temp))
+            {
+                try
+                {
+                    check?.Invoke(temp);
+                    File.Move(temp, target, overwrite: false);
+                    onPlaced?.Invoke();
+                    return;
+                }
+                catch
+                {
+                    TryDeleteFile(temp);
+                    throw;
+                }
+            }
+            TryDeleteFile(temp);
+        }
         try
         {
             File.Copy(src, temp);
             check?.Invoke(temp);
             File.Move(temp, target, overwrite: false);
+            onPlaced?.Invoke();
         }
         catch
         {
@@ -286,27 +514,33 @@ public static class Transfer
         return c.StartsWith(f, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Tests can override drive comparison on this async flow to exercise copy+verify+delete moves in a single temp folder.</summary>
+    internal static readonly AsyncLocal<Func<string, string, bool>?> TestSameDrive = new();
+
     /// <summary>Moves a folder; across drives it copies, checks the copy, then removes the original. Returns a note for the user, or null.</summary>
-    internal static string? MoveFolder(string src, string target)
+    internal static string? MoveFolder(string src, string target, string? stagingPath = null, Action? onPlaced = null)
     {
-        try { Directory.Move(src, target); return null; }
+        if (TestSameDrive.Value is not null && !SameDrive(src, target))
+            return MoveByCopy(src, target, stagingPath: stagingPath, onPlaced: onPlaced);
+        try { Directory.Move(src, target); onPlaced?.Invoke(); return null; }
         catch (IOException) when (!SameDrive(src, target) && !Directory.Exists(target) && !File.Exists(target))
         {
-            return MoveByCopy(src, target);
+            return MoveByCopy(src, target, stagingPath: stagingPath, onPlaced: onPlaced);
         }
     }
 
     /// <summary>The real volume decides, not the drive letter: a junction or a mounted folder can lead to another volume. Unknown counts as different.</summary>
-    private static bool SameDrive(string a, string b) => PathSafety.SameVolume(a, b);
+    private static bool SameDrive(string a, string b) => (TestSameDrive.Value ?? PathSafety.SameVolume)(a, b);
 
     /// <summary>
     /// Moves a file to <paramref name="target"/>, which must not exist. On the same drive it is a rename; across drives it is
     /// copy, verify, then delete (see <see cref="MoveFileByCopy"/>). Returns a note for the user, or null.
     /// </summary>
-    internal static string? MoveFile(string src, string target)
+    internal static string? MoveFile(string src, string target, string? stagingPath = null, Action? onPlaced = null)
     {
-        if (!SameDrive(src, target)) return MoveFileByCopy(src, target);
+        if (!SameDrive(src, target)) return MoveFileByCopy(src, target, stagingPath: stagingPath, onPlaced: onPlaced);
         File.Move(src, target, overwrite: false);
+        onPlaced?.Invoke();
         return null;
     }
 
@@ -315,7 +549,8 @@ public static class Transfer
     /// and only then deletes the original, and only if it didn't change meanwhile. Returns a note when the original stayed.
     /// </summary>
     /// <param name="afterCopy">Tests only: called with the unverified copy.</param>
-    internal static string? MoveFileByCopy(string src, string target, Action<string>? afterCopy = null)
+    internal static string? MoveFileByCopy(string src, string target, Action<string>? afterCopy = null,
+        string? stagingPath = null, Action? onPlaced = null)
     {
         var before = new FileInfo(src);
         // Held open without write sharing from hashing until the original is deleted, so nothing can change it in between.
@@ -324,12 +559,20 @@ public static class Transfer
         {
             var length = hold.Length;
             var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(hold));
-            CopyFileFresh(src, target, copy =>
-            {
-                afterCopy?.Invoke(copy);
-                if (new FileInfo(copy).Length != length || !string.Equals(Sha256Hex(copy), hash, StringComparison.OrdinalIgnoreCase))
-                    throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe", before.Name));
-            });
+            CopyFileFresh(src, target,
+                copy =>
+                {
+                    afterCopy?.Invoke(copy);
+                    if (new FileInfo(copy).Length != length || !string.Equals(Sha256Hex(copy), hash, StringComparison.OrdinalIgnoreCase))
+                        throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe", before.Name));
+                },
+                stagingPath: stagingPath,
+                canReuseStaging: existing =>
+                {
+                    try { return new FileInfo(existing).Length == length && string.Equals(Sha256Hex(existing), hash, StringComparison.OrdinalIgnoreCase); }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+                },
+                onPlaced: onPlaced);
             try { File.Delete(src); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -350,7 +593,8 @@ public static class Transfer
     /// and afterwards only those files are removed from the original, each only if it is unchanged since it was listed. Files added
     /// or changed meanwhile, and folders that aren't empty then, stay where they are. Returns a note for the user, or null.
     /// </summary>
-    internal static string? MoveByCopy(string src, string target, Action? beforeRemovingOriginals = null)
+    internal static string? MoveByCopy(string src, string target, Action? beforeRemovingOriginals = null,
+        string? stagingPath = null, Action? onPlaced = null)
     {
         var name = Path.GetFileName(src.TrimEnd('\\', '/'));
         var listed = ListFiles(src);
@@ -359,7 +603,7 @@ public static class Transfer
             var missing = listed.Count(f => new FileInfo(Path.Combine(staging, f.Key)) is not { Exists: true } c || c.Length != f.Value.Length);
             if (missing > 0)
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe2", name, missing, listed.Count));
-        });
+        }, stagingPath: stagingPath, onPlaced: onPlaced);
 
         beforeRemovingOriginals?.Invoke();
         string? problem = null;
@@ -409,17 +653,24 @@ public static class Transfer
     /// renamed into place, so a folder something else creates at that name meanwhile is never merged into or deleted. <paramref name="check"/>
     /// can look at the copy before it is renamed and throw to stop. On failure only that new folder is removed.
     /// </summary>
-    private static void CopyDirectoryFresh(string src, string target, Action<string>? check = null, List<string>? skipped = null)
+    private static void CopyDirectoryFresh(string src, string target, Action<string>? check = null, List<string>? skipped = null,
+        string? stagingPath = null, Action? onPlaced = null)
     {
         var full = Path.GetFullPath(target).TrimEnd('\\', '/');
         var parent = Path.GetDirectoryName(full)!;
-        var staging = Path.Combine(parent, "." + Path.GetFileName(full) + ".autoportal-copying-" + Guid.NewGuid().ToString("N")[..8]);
-        if (Directory.Exists(staging) || File.Exists(staging)) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", staging));
+        var staging = stagingPath ?? Path.Combine(parent, "." + Path.GetFileName(full) + ".autoportal-copying-" + Guid.NewGuid().ToString("N")[..8]);
+        if (File.Exists(staging)) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", staging));
+        if (Directory.Exists(staging))
+        {
+            if (stagingPath is null) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", staging));
+            TryDeleteDirectory(staging);
+        }
         try
         {
             CopyTree(src, staging, skipped);
             check?.Invoke(staging);
             Directory.Move(staging, full);
+            onPlaced?.Invoke();
         }
         catch
         {

@@ -24,6 +24,28 @@ public sealed class CountingFlakyAction : ShortcutAction
     }
 }
 
+public sealed class RetryContextProbeAction : ShortcutAction
+{
+    public static readonly List<(int Attempt, bool IsRetry, int SeenCount)> Observations = new();
+
+    public override ActionDescriptor Descriptor { get; } = new()
+    {
+        Id = "test.retryContextProbe",
+        Title = "Retry Context Probe",
+        Category = ActionCategories.Advanced,
+    };
+
+    public override Task<ContentValue> RunAsync(ActionContext ctx)
+    {
+        var count = ctx.RetryState.TryGetValue("count", out var v) && v is int i ? i : 0;
+        count++;
+        ctx.RetryState["count"] = count;
+        Observations.Add((ctx.Attempt, ctx.IsRetry, count));
+        if (ctx.Attempt < 3) throw new ActionException($"Fail attempt {ctx.Attempt}");
+        return Task.FromResult(ContentValue.Text($"attempt-{ctx.Attempt}-count-{count}"));
+    }
+}
+
 public class ErrorPolicyTests : IDisposable
 {
     private readonly TestHost _host = new TestHost().With(typeof(ErrorPolicyTests).Assembly);
@@ -140,5 +162,24 @@ public class ErrorPolicyTests : IDisposable
         var result = await _host.Runner.RunAsync(shortcut, ContentValue.Empty, new RunOptions { Source = RunSource.Editor, CancellationToken = cts.Token });
         Assert.Equal(RunStatus.Cancelled, result.Status);
         Assert.Equal(1, CountingFlakyAction.Calls);
+    }
+
+    [Fact]
+    public async Task Runner_PassesAttemptAndSharedRetryStatePerStepExecution()
+    {
+        RetryContextProbeAction.Observations.Clear();
+        var shortcut = new ShortcutBuilder("ProbeRetryContext")
+            .Also(b => b.Add(ActionInstance.Create("test.retryContextProbe").OnErrorRetry(retries: 2, delaySeconds: 0)))
+            .Build();
+
+        var first = await _host.Runner.RunAsync(shortcut, ContentValue.Empty, new RunOptions { Source = RunSource.Editor });
+        Assert.Equal(RunStatus.Succeeded, first.Status);
+        Assert.Equal("attempt-3-count-3", first.Output.AsText());
+        Assert.Equal(new[] { (1, false, 1), (2, true, 2), (3, true, 3) }, RetryContextProbeAction.Observations);
+
+        RetryContextProbeAction.Observations.Clear();
+        var second = await _host.Runner.RunAsync(shortcut, ContentValue.Empty, new RunOptions { Source = RunSource.Editor });
+        Assert.Equal(RunStatus.Succeeded, second.Status);
+        Assert.Equal(new[] { (1, false, 1), (2, true, 2), (3, true, 3) }, RetryContextProbeAction.Observations);
     }
 }

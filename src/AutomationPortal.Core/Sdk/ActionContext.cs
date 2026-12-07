@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 
 namespace AutomationPortal.Core;
@@ -12,16 +13,30 @@ public sealed class ActionContext
     private readonly RunScope _scope;
 
     public ActionContext(RunScope scope, ActionInstance step, ActionDescriptor descriptor, ContentValue input)
+        : this(scope, step, descriptor, input, attempt: 1, retryState: new ConcurrentDictionary<string, object?>(StringComparer.Ordinal))
+    {
+    }
+
+    internal ActionContext(RunScope scope, ActionInstance step, ActionDescriptor descriptor, ContentValue input, int attempt, IDictionary<string, object?> retryState)
     {
         _scope = scope;
         Step = step;
         Descriptor = descriptor;
         Input = input;
+        Attempt = Math.Max(1, attempt);
+        RetryState = retryState;
     }
 
     public ActionInstance Step { get; }
     public ActionDescriptor Descriptor { get; }
     public RunScope Scope => _scope;
+
+    /// <summary>1-based attempt number for this step execution (2 or higher on a retry).</summary>
+    public int Attempt { get; }
+    /// <summary>True when re-running a step after a previous attempt failed.</summary>
+    public bool IsRetry => Attempt > 1;
+    /// <summary>Per-step-execution state shared across retry attempts of the same step.</summary>
+    public IDictionary<string, object?> RetryState { get; }
 
     /// <summary>Output of the previous action (empty for the first one: then it is the shortcut input).</summary>
     public ContentValue Input { get; }

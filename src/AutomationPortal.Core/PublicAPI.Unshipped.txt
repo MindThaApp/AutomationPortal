@@ -370,3 +370,6 @@ static AutomationPortal.Core.ErrorPolicy.ClampRetries(int retries) -> int
 static AutomationPortal.Core.ErrorPolicy.ClampDelaySeconds(double seconds) -> double
 AutomationPortal.Core.ErrorPolicy.EffectiveRetries.get -> int
 AutomationPortal.Core.ErrorPolicy.EffectiveRetryDelay.get -> System.TimeSpan
+AutomationPortal.Core.ActionContext.Attempt.get -> int
+AutomationPortal.Core.ActionContext.IsRetry.get -> bool
+AutomationPortal.Core.ActionContext.RetryState.get -> System.Collections.Generic.IDictionary<string!, object?>!

@@ -493,13 +493,14 @@ public sealed class ShortcutRunner : IShortcutRunner
         }
         Observe(o => o.OnStepStarted(a.Uid), scope);
 
+        var retryState = new System.Collections.Concurrent.ConcurrentDictionary<string, object?>(StringComparer.Ordinal);
         for (var attempt = 1; ; attempt++)
         {
             scope.Token.ThrowIfCancellationRequested();
             var sw = Stopwatch.StartNew();
             try
             {
-                var ctx = new ActionContext(scope, a, descriptor, input);
+                var ctx = new ActionContext(scope, a, descriptor, input, attempt, retryState);
                 var output = await body(ctx).ConfigureAwait(false);
                 output ??= ContentValue.Empty;
                 scope.Outputs[a.Uid] = output;

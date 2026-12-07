@@ -163,14 +163,55 @@ internal static class TransferParams
         ParameterDescriptor.Bool("previewOnly", Strings.Get("TransferParams_Param_previewOnly_Label"), false),
     };
 
+    private const string MoveRetryStateKey = "file.move";
+
+    private static TransferRetryContext GetOrCreateMoveRetry(ActionContext ctx)
+    {
+        if (ctx.RetryState.TryGetValue(MoveRetryStateKey, out var existing) && existing is TransferRetryContext rc)
+            return rc;
+        var created = new TransferRetryContext(TransferRetryContext.TokenFor(ctx.RunId, ctx.Step.Uid));
+        ctx.RetryState[MoveRetryStateKey] = created;
+        return created;
+    }
+
     public static async Task<ContentValue> RunAsync(ActionContext ctx, bool move)
     {
-        var files = await FileParams.RequireFilesAsync(ctx, "files", true);
+        var previewOnly = await ctx.GetBoolAsync("previewOnly");
+        IReadOnlyList<PathItem> files;
+        TransferRetryContext? retry = null;
+        if (!move || previewOnly)
+        {
+            files = await FileParams.RequireFilesAsync(ctx, "files", true);
+        }
+        else
+        {
+            files = await ctx.GetFilesAsync("files", true);
+            if (files.Count == 0) throw new ActionException(Strings.Format("FileParams_Error_ThereAreNoTo", "files"));
+            retry = GetOrCreateMoveRetry(ctx);
+            retry.IsRetry = ctx.IsRetry;
+            if (!ctx.IsRetry && !retry.HasAttemptOneSnapshot)
+            {
+                retry.HasAttemptOneSnapshot = true;
+                for (var i = 0; i < files.Count; i++)
+                {
+                    var f = files[i];
+                    var key = $"{i}:{Transfer.SafeFullPath(f.Path)}";
+                    var item = retry.GetOrCreate(key, f.Path);
+                    var isDir = Directory.Exists(f.Path);
+                    var exists = isDir || File.Exists(f.Path);
+                    item.InitialExisted = exists;
+                    item.IsDirectory = isDir;
+                    item.SourceFingerprint = exists ? FileFingerprint.Of(f.Path) : null;
+                }
+                foreach (var f in files)
+                    if (!f.Exists) throw new ActionException(Strings.Format("AiInput_Error_CouldnTFindCheck", f.FullName));
+            }
+        }
         var dest = await ctx.GetPathAsync("folder");
         if (string.IsNullOrWhiteSpace(dest)) throw new ActionException(Strings.Get("TransferParams_Error_ChooseTheFolderTo"));
         var sub = await ctx.GetTextAsync("subfolder");
         var mode = Transfer.ParseMode(await ctx.GetChoiceAsync("ifExists", "keep"));
-        if (await ctx.GetBoolAsync("previewOnly"))
+        if (previewOnly)
         {
             var planned = new List<string>();
             Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, preview: planned);
@@ -178,7 +219,12 @@ internal static class TransferParams
         }
         TransferResult result;
         // With nobody watching, a replaced file on a drive without a Recycle Bin is kept as "name (replaced)" instead of the shell asking.
-        try { result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, ctx.Journal, recycle: ctx.Unattended ? p => RecycleBin.TrySendUnattended(p, ctx.CancellationToken) : null); }
+        try
+        {
+            result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, ctx.Journal,
+                preview: null, recycle: ctx.Unattended ? p => RecycleBin.TrySendUnattended(p, ctx.CancellationToken) : null,
+                plan: null, step: "", retry: retry);
+        }
         catch (IOException ex) { throw new ActionException(Strings.Format("TransferParams_Error_CouldnTUseThe", dest, ex.Message), ex); }
         if (result.Skipped > 0) ctx.ReportProgress(Strings.Format("TransferParams_Progress_SkippedThatAlreadyExisted", result.Skipped));
         foreach (var note in result.Notes)
@@ -257,20 +303,74 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
     };
     public override ActionDescriptor Descriptor => D;
 
+    private const string RetryStateKey = "file.delete";
+
+    private sealed class DeleteRetryState
+    {
+        public bool HasInitialSnapshot { get; set; }
+        public Dictionary<string, bool> InitialExisted { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public HashSet<string> Attempted { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public HashSet<string> Journaled { get; } = new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    private static DeleteRetryState GetOrCreateRetryState(ActionContext ctx)
+    {
+        if (ctx.RetryState.TryGetValue(RetryStateKey, out var existing) && existing is DeleteRetryState state)
+            return state;
+        var created = new DeleteRetryState();
+        ctx.RetryState[RetryStateKey] = created;
+        return created;
+    }
+
     public override async Task<ContentValue> RunAsync(ActionContext ctx)
     {
-        var files = await FileParams.RequireFilesAsync(ctx, "files", true);
+        var files = await ctx.GetFilesAsync("files", true);
+        if (files.Count == 0) throw new ActionException(Strings.Format("FileParams_Error_ThereAreNoTo", "files"));
+        var state = GetOrCreateRetryState(ctx);
+        if (!ctx.IsRetry && !state.HasInitialSnapshot)
+        {
+            state.HasInitialSnapshot = true;
+            foreach (var f in files)
+                state.InitialExisted[f.Path] = Directory.Exists(f.Path) || File.Exists(f.Path);
+            foreach (var f in files)
+                if (!f.Exists) throw new ActionException(Strings.Format("AiInput_Error_CouldnTFindCheck", f.FullName));
+        }
+
         var permanently = await ctx.GetBoolAsync("permanently");
         foreach (var f in files) ProtectedPaths.Ensure(f.Path, FileVerb.Delete);
         var handled = 0;
         foreach (var f in files)
         {
             ctx.CancellationToken.ThrowIfCancellationRequested();
+            var isDir = Directory.Exists(f.Path);
+            var isFile = !isDir && File.Exists(f.Path);
+            if (!isDir && !isFile)
+            {
+                if (ctx.IsRetry && (!state.HasInitialSnapshot || !state.InitialExisted.TryGetValue(f.Path, out var existed) || existed))
+                {
+                    if (state.Attempted.Contains(f.Path) && state.Journaled.Add(f.Path))
+                    {
+                        if (permanently) ctx.Journal.Deleted(f.Path); else ctx.Journal.Recycled(f.Path);
+                    }
+                    ctx.ReportProgress($"Already deleted {f.FullName}");
+                    ctx.ReportCount(++handled, files.Count);
+                    continue;
+                }
+                throw new ActionException(Strings.Format("AiInput_Error_CouldnTFindCheck", f.FullName));
+            }
+
+            state.Attempted.Add(f.Path);
             try
             {
-                if (f is FolderItem)
+                if (isDir)
                 {
-                    if (permanently) Directory.Delete(f.Path, true);
+                    if (f is not FolderItem)
+                        throw new ActionException(Strings.Format("DeleteFilesAction_Error_CouldnTDeleteIt", f.FullName));
+                    if (permanently)
+                    {
+                        var isLink = (File.GetAttributes(f.Path) & FileAttributes.ReparsePoint) != 0;
+                        Directory.Delete(f.Path, recursive: !isLink);
+                    }
                     else RecycleBin.Send(f.Path, ctx.Unattended, ctx.CancellationToken);
                 }
                 else
@@ -278,7 +378,10 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
                     if (permanently) File.Delete(f.Path);
                     else RecycleBin.Send(f.Path, ctx.Unattended, ctx.CancellationToken);
                 }
-                if (permanently) ctx.Journal.Deleted(f.Path); else ctx.Journal.Recycled(f.Path);
+                if (state.Journaled.Add(f.Path))
+                {
+                    if (permanently) ctx.Journal.Deleted(f.Path); else ctx.Journal.Recycled(f.Path);
+                }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or OperationCanceledException)
             {
