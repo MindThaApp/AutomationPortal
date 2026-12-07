@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>अगर यह विफल हो</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>जारी रखें</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>जारी रखें</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>यदि यह चरण विफल हो, तो शॉर्टकट जारी रहेगा।</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>विफल होने पर फिर कोशिश करें</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>कितनी बार और कोशिश करनी है, 1 से 10 तक</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>अतिरिक्त प्रयास</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>पुनः प्रयास ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>विफल होने पर {1} सेकंड रुककर {0} बार और कोशिश करता है। संपादित करने के लिए क्लिक करें।</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>विफल होने पर {0} सेकंड रुककर 1 बार और कोशिश करता है। संपादित करने के लिए क्लिक करें।</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>फिर कोशिश करें ({0} बार और)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>फिर कोशिश करें (1 बार और)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>शॉर्टकट रोकें</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>फिर कोशिश करने से पहले प्रतीक्षा के सेकंड, 0 से 60 तक</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>प्रतीक्षा (सेकंड)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>फ़ाइल एक्सप्लोरर में दिखाएँ</value>
   </data>

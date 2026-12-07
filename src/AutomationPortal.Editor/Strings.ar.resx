@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>إذا فشلت هذه الخطوة</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>المتابعة</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>إذا فشلت هذه الخطوة، يتابع الاختصار التنفيذ.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>إذا فشل هذا، حاول مرة أخرى</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>عدد المحاولات الإضافية، من 1 إلى 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>محاولات إضافية</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>إعادة ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>إذا فشل هذا، يحاول {0} مرات إضافية مع انتظار {1} ث. انقر للتعديل.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>إذا فشل هذا، يحاول مرة واحدة إضافية مع انتظار {0} ث. انقر للتعديل.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>المحاولة مرة أخرى ({0} مرات إضافية)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>المحاولة مرة أخرى (مرة إضافية)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>إيقاف الاختصار</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>الثواني للانتظار قبل المحاولة مجدداً، من 0 إلى 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>الانتظار (ثوانٍ)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>إظهار في مستكشف الملفات</value>
   </data>

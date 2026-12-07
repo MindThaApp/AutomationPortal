@@ -248,11 +248,14 @@ public sealed class EditorDocument
         Raise(new DocChange(DocChangeKind.Item, action.Uid, "outputName"));
     }
 
-    public void SetOnError(ActionInstance action, ErrorMode mode, int retries = 2, double delaySeconds = 1)
+    public void SetOnError(ActionInstance action, ErrorMode mode, int retries = ErrorPolicy.DefaultRetries, double delaySeconds = ErrorPolicy.DefaultRetryDelaySeconds, bool coalesce = false)
     {
-        Checkpoint();
-        action.OnError = new ErrorPolicy { Mode = mode, Retries = retries, RetryDelaySeconds = delaySeconds };
-        Raise(new DocChange(DocChangeKind.Item, action.Uid));
+        if (coalesce) Checkpoint($"e:{action.Uid}");
+        else Checkpoint();
+        var clampedRetries = ErrorPolicy.ClampRetries(retries);
+        var clampedDelay = Math.Round(ErrorPolicy.ClampDelaySeconds(delaySeconds), 1);
+        action.OnError = new ErrorPolicy { Mode = mode, Retries = clampedRetries, RetryDelaySeconds = clampedDelay };
+        Raise(new DocChange(DocChangeKind.Item, action.Uid, coalesce ? "onError" : null));
     }
 
     public void SetDisabled(IEnumerable<ActionInstance> actions, bool disabled)
