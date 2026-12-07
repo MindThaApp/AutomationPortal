@@ -141,9 +141,9 @@ public static class RecentlyDeletedDialog
             {
                 try
                 {
-                    AppLog.Write("Empty Recently deleted failed: " + ex);
+                    if (ex is not LibraryException) AppLog.Write("Empty Recently deleted failed: " + ex);
                     Refresh();
-                    await Prompts.MessageAsync(dlg, "Couldn't empty Recently deleted", Strings.Get("Error_SomethingWentWrong"));
+                    await Prompts.MessageAsync(dlg, "Couldn't empty Recently deleted", ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
                 }
                 catch (Exception) { }
             }
