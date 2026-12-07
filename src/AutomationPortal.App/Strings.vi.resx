@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Tự động hóa mới</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Lời nhắc</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Lời nhắc ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Lời nhắc sắp tới</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Xem các lời nhắc và bộ hẹn giờ đã lên lịch, hoặc hủy chúng</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Hủy tất cả</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Hủy tất cả {0} lời nhắc sắp tới? Chúng sẽ không thông báo hoặc chạy phím tắt liên kết.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Hủy lời nhắc này? Nó sẽ không thông báo hoặc chạy phím tắt liên kết.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Hủy tất cả lời nhắc</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Hủy lời nhắc "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Hủy lời nhắc này trước khi kích hoạt</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Không thể hủy lời nhắc</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Lời nhắc</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Đến hạn ngay bây giờ</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Không có lời nhắc hoặc bộ hẹn giờ sắp tới. Các phím tắt dùng lời nhắc hoặc hẹn giờ sẽ xuất hiện ở đây.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Trong chưa đầy một phút</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>Trong {0} phút · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Các lời nhắc và bộ hẹn giờ do phím tắt của bạn tạo. Hủy bất kỳ mục nào để dừng trước khi kích hoạt.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Chạy "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Phím tắt liên kết đã bị xóa</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Im lặng</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Lời nhắc sắp tới</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Hôm nay lúc {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Ngày mai lúc {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Tất cả tự động hóa đang tạm dừng. Sẽ không có gì chạy tự động cho đến khi bạn tắt tùy chọn này.</value>
   </data>

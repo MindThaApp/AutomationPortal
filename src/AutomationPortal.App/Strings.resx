@@ -492,6 +492,31 @@
   <data name="AutomationsPage_StopsEveryAutomationFrom_Tip" xml:space="preserve"><value>Stops every automation from running until you turn this off</value></data>
   <data name="AutomationsPage_NewAutomation" xml:space="preserve"><value>_New Automation</value></data>
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve"><value>New Automation</value></data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Reminders</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Reminders ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Upcoming reminders</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>See scheduled reminders and timers, or cancel them</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Cancel all</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Cancel all {0} upcoming reminders? They won't notify you or run their shortcuts.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Cancel this reminder? It won't notify you or run its shortcut.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Cancel all reminders</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Cancel reminder "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Cancel this reminder before it fires</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Couldn't cancel reminder</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Reminder</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Due now</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>No upcoming reminders or timers. Shortcuts that use Remind Me or Start Timer appear here.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>In less than a minute</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>In {0} min · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Scheduled reminders and timers created by your shortcuts. Cancel any item to stop it before it fires.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Runs "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Linked shortcut was deleted</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Silent</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Upcoming reminders</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Today at {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Tomorrow at {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve"><value>All automations are paused. Nothing will run on its own until you turn this off.</value></data>
   <data name="AutomationsPage_SeeDetails" xml:space="preserve"><value>See _details</value></data>
   <data name="AutomationsPage_SeeDetails_Name" xml:space="preserve"><value>See details</value></data>

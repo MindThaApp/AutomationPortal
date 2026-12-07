@@ -29,6 +29,8 @@ public sealed class ReminderService : IReminderService, IDisposable
     public event EventHandler<Reminder>? Due;
     /// <summary>Raised when the notification for a reminder was shown. The flag says whether it was missed.</summary>
     public event EventHandler<(Reminder Reminder, bool Missed)>? Fired;
+    /// <summary>Raised whenever the list of upcoming reminders changes (scheduled, cancelled, or fired).</summary>
+    public event EventHandler? Changed;
 
     public void Start()
     {
@@ -38,8 +40,20 @@ public sealed class ReminderService : IReminderService, IDisposable
         (_store as ReminderStore)?.Start();
     }
 
-    public Reminder Schedule(Reminder reminder) => _store.Schedule(reminder);
-    public bool Cancel(Guid id) => _store.Cancel(id);
+    public Reminder Schedule(Reminder reminder)
+    {
+        var saved = _store.Schedule(reminder);
+        RaiseChanged();
+        return saved;
+    }
+
+    public bool Cancel(Guid id)
+    {
+        var removed = _store.Cancel(id);
+        if (removed) RaiseChanged();
+        return removed;
+    }
+
     public IReadOnlyList<Reminder> List() => _store.List();
 
     private void OnStoreDue(object? sender, Reminder reminder)
@@ -80,6 +94,12 @@ public sealed class ReminderService : IReminderService, IDisposable
 
         Fired?.Invoke(this, (reminder, missed));
         Due?.Invoke(this, reminder);
+        RaiseChanged();
+    }
+
+    private void RaiseChanged()
+    {
+        try { Changed?.Invoke(this, EventArgs.Empty); } catch { }
     }
 
     public void Dispose()

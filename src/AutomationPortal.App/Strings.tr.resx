@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Yeni otomasyon</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Hatırlatıcılar</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Hatırlatıcılar ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Yaklaşan hatırlatıcılar</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Zamanlanmış hatırlatıcıları ve zamanlayıcıları görün veya iptal edin</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>İptal et</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Tümünü iptal et</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Yaklaşan {0} hatırlatıcının tümü iptal edilsin mi? Bildirim vermez ve kısayollarını çalıştırmazlar.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Bu hatırlatıcı iptal edilsin mi? Bildirim vermez ve kısayolunu çalıştırmaz.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Tüm hatırlatıcıları iptal et</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>"{0}" hatırlatıcısını iptal et</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Bu hatırlatıcıyı tetiklenmeden önce iptal et</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Hatırlatıcı iptal edilemedi</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Hatırlatıcı</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Şimdi zamanı geldi</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Yaklaşan hatırlatıcı veya zamanlayıcı yok. Hatırlatıcı ya da zamanlayıcı kullanan kısayollar burada görünür.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Bir dakikadan az kaldı</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>{0} dk sonra · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Kısayollarınızın oluşturduğu zamanlanmış hatırlatıcılar ve zamanlayıcılar. Tetiklenmeden durdurmak için herhangi bir öğeyi iptal edin.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>"{0}" kısayolunu çalıştırır</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Bağlı kısayol silinmiş</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Sessiz</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Yaklaşan hatırlatıcılar</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Bugün {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Yarın {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Tüm otomasyonlar duraklatıldı. Bunu kapatana kadar hiçbir şey kendiliğinden çalışmaz.</value>
   </data>

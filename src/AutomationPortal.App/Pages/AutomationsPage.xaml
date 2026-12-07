@@ -20,6 +20,8 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <ui:ToggleSwitch x:Name="PauseToggle" Content="{local:Str AutomationsPage_PauseAllAutomations}" OffContent="Pause all automations" OnContent="Paused" Click="OnPauseToggle" Margin="0,0,16,0"
                                  ToolTip="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_PauseAllAutomations}" AutomationProperties.HelpText="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" />
+                <ui:Button x:Name="RemindersButton" Content="{local:Str AutomationsPage_Reminders}" Icon="{ui:SymbolIcon Clock24}" Margin="0,0,8,0" Click="OnReminders"
+                           ToolTip="{local:Str AutomationsPage_Reminders_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_Reminders_Name}" AutomationProperties.HelpText="{local:Str AutomationsPage_Reminders_Tip}" />
                 <ui:Button Content="{local:Str AutomationsPage_NewAutomation}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
             </StackPanel>
         </Grid>

@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>新建自动化</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>提醒</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>提醒 ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>即将到来的提醒</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>查看已安排的提醒和计时器，或将其取消</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>全部取消</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>要取消全部 {0} 个即将到来的提醒吗？它们将不会通知你，也不会运行关联的快捷指令。</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>要取消此提醒吗？它将不会通知你，也不会运行关联的快捷指令。</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>取消全部提醒</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>取消提醒“{0}”</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>在触发前取消此提醒</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>无法取消提醒</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>提醒</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>即将触发</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>没有即将到来的提醒或计时器。使用提醒或计时器的快捷指令会显示在这里。</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>不到 1 分钟后</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>{0} 分钟后 · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>由你的快捷指令创建的已安排提醒和计时器。取消任意项目即可在触发前停止它。</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>运行“{0}”</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>关联的快捷指令已被删除</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>静音</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>即将到来的提醒</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>今天 {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>明天 {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>所有自动化均已暂停。在你关闭此项之前，不会自动运行任何内容。</value>
   </data>

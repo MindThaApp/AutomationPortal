@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Новая автоматизация</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Напоминания</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Напоминания ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Предстоящие напоминания</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Просмотреть запланированные напоминания и таймеры или отменить их</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Отменить</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Отменить все</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Отменить все предстоящие напоминания ({0})? Они не покажут уведомление и не запустят свои команды.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Отменить это напоминание? Оно не покажет уведомление и не запустит свою команду.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Отменить все напоминания</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Отменить напоминание "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Отменить это напоминание до срабатывания</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Не удалось отменить напоминание</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Напоминание</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Сработает сейчас</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Нет предстоящих напоминаний или таймеров. Здесь отображаются команды, использующие напоминания или таймер.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Менее чем через минуту</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>Через {0} мин · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Запланированные напоминания и таймеры, созданные вашими командами. Отмените любой пункт, чтобы остановить его до срабатывания.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Запускает "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Связанная команда удалена</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Без звука</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Предстоящие напоминания</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Сегодня в {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Завтра в {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Все автоматизации приостановлены. Ничего не будет запускаться само, пока вы это не выключите.</value>
   </data>

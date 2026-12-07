@@ -291,6 +291,8 @@ public sealed class ReminderStore : IReminderService, IDisposable
     }
 
     public event EventHandler<Reminder>? Due;
+    /// <summary>Raised when a reminder is scheduled, cancelled, or fires.</summary>
+    public event EventHandler? Changed;
 
     public Reminder Schedule(Reminder reminder)
     {
@@ -302,17 +304,20 @@ public sealed class ReminderStore : IReminderService, IDisposable
             Save();
             Arm();
         }
+        RaiseChanged();
         return reminder;
     }
 
     public bool Cancel(Guid id)
     {
+        bool removed;
         lock (_gate)
         {
-            var removed = _items.RemoveAll(r => r.Id == id) > 0;
+            removed = _items.RemoveAll(r => r.Id == id) > 0;
             if (removed) { Save(); Arm(); }
-            return removed;
         }
+        if (removed) RaiseChanged();
+        return removed;
     }
 
     public IReadOnlyList<Reminder> List() { lock (_gate) return _items.OrderBy(r => r.When).ToList(); }
@@ -372,6 +377,12 @@ public sealed class ReminderStore : IReminderService, IDisposable
         {
             try { Due?.Invoke(this, r); } catch { }
         }
+        if (due.Count > 0) RaiseChanged();
+    }
+
+    private void RaiseChanged()
+    {
+        try { Changed?.Invoke(this, EventArgs.Empty); } catch { }
     }
     public void Dispose() { lock (_gate) { _timer?.Dispose(); _timer = null; } }
 }

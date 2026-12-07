@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>新しい自動化</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>リマインダー</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>リマインダー ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>予定されているリマインダー</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>予定されているリマインダーやタイマーを確認またはキャンセルします</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>すべてキャンセル</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>予定されている {0} 件のリマインダーをすべてキャンセルしますか？通知もショートカットの実行も行われません。</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>このリマインダーをキャンセルしますか？通知もショートカットの実行も行われません。</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>すべてのリマインダーをキャンセル</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>リマインダー「{0}」をキャンセル</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>実行前にこのリマインダーをキャンセルします</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>リマインダーをキャンセルできませんでした</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>リマインダー</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>まもなく実行</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>予定されているリマインダーやタイマーはありません。リマインダーやタイマーを使うショートカットがここに表示されます。</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>1 分以内</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>あと {0} 分 · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>ショートカットによって予定されたリマインダーとタイマーです。実行前にキャンセルして停止できます。</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>「{0}」を実行</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>関連付けられたショートカットは削除されました</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>サイレント</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>予定されているリマインダー</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>今日 {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>明日 {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>すべての自動化が一時停止中です。オフにするまで、自動では何も実行されません。</value>
   </data>

@@ -16,6 +16,7 @@ public partial class AutomationsPage : UserControl, IAppPage
     private readonly AppHost _host;
     private bool _loading;
     private bool _reloadQueued;
+    private bool _remindersSubscribed;
     private RunResult? _testResult;
 
     public AutomationsPage(AppHost host)
@@ -32,6 +33,37 @@ public partial class AutomationsPage : UserControl, IAppPage
         _host.TriggerHost.Automations.AutomationRan += (_, _) => Dispatcher.BeginInvoke(Reload);
         _host.TriggerHost.Automations.StatusChanged += (_, _) => Dispatcher.BeginInvoke(Reload);
         _host.Runs.StateChanged += (_, e) => { if (e.Source == RunSource.Automation && e.State is TileRunState.Succeeded or TileRunState.Failed) Dispatcher.BeginInvoke(Reload); };
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (!_remindersSubscribed)
+        {
+            _host.TriggerHost.Reminders.Changed += OnRemindersChanged;
+            _remindersSubscribed = true;
+        }
+        UpdateRemindersBadge();
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        if (_remindersSubscribed)
+        {
+            _host.TriggerHost.Reminders.Changed -= OnRemindersChanged;
+            _remindersSubscribed = false;
+        }
+    }
+
+    private void OnRemindersChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(UpdateRemindersBadge);
+
+    private void UpdateRemindersBadge()
+    {
+        var count = _host.TriggerHost.Reminders.List().Count;
+        var label = ReminderFormatting.ButtonLabel(count, ReminderFormatStrings.FromResources());
+        RemindersButton.Content = label;
+        System.Windows.Automation.AutomationProperties.SetName(RemindersButton, label);
     }
 
     private Window? Owner => Window.GetWindow(this);
@@ -63,6 +95,7 @@ public partial class AutomationsPage : UserControl, IAppPage
     private void Reload()
     {
         RefreshPaused();
+        UpdateRemindersBadge();
         var automations = _host.Library.Automations.OrderBy(a => a.CreatedAt).ToList();
         RowsHost.Children.Clear();
         EmptyReveal.Set(EmptyState, automations.Count == 0);
@@ -228,6 +261,12 @@ public partial class AutomationsPage : UserControl, IAppPage
     private Task EditAsync(Automation a) => AutomationWizardWindow.ShowAsync(_host, Owner, null, a);
 
     private void OnNewAutomation(object sender, RoutedEventArgs e) => _ = AutomationWizardWindow.ShowAsync(_host, Owner);
+
+    private async void OnReminders(object sender, RoutedEventArgs e)
+    {
+        await RemindersDialog.ShowAsync(Owner, _host);
+        UpdateRemindersBadge();
+    }
 
     private void OnBrowseGallery(object sender, RoutedEventArgs e) => (Owner as MainWindow)?.NavigateTo(new NavTarget(AppPage.Gallery));
 

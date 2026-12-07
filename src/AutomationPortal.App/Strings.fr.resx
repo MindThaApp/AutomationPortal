@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Nouvelle automatisation</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Rappels</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Rappels ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Rappels à venir</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Afficher les rappels et minuteurs programmés, ou les annuler</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Tout annuler</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Annuler les {0} rappels à venir ? Ils ne vous avertiront pas et n'exécuteront pas leurs raccourcis.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Annuler ce rappel ? Il ne vous avertira pas et n'exécutera pas son raccourci.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Annuler tous les rappels</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Annuler le rappel "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Annuler ce rappel avant qu'il ne se déclenche</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Impossible d'annuler le rappel</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Rappel</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Maintenant</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Aucun rappel ni minuteur à venir. Les raccourcis qui utilisent un rappel ou un minuteur apparaissent ici.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Dans moins d'une minute</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>Dans {0} min · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Rappels et minuteurs programmés par vos raccourcis. Annulez un élément pour l'arrêter avant son déclenchement.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Exécute "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Le raccourci associé a été supprimé</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Silencieux</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Rappels à venir</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Aujourd'hui à {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Demain à {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Toutes les automatisations sont suspendues. Rien ne s'exécutera seul tant que vous ne désactivez pas cette option.</value>
   </data>

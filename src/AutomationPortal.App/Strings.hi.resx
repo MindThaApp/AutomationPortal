@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>नया ऑटोमेशन</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>रिमाइंडर</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>रिमाइंडर ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>आने वाले रिमाइंडर</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>शेड्यूल किए गए रिमाइंडर और टाइमर देखें या रद्द करें</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>सभी रद्द करें</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>क्या सभी {0} आने वाले रिमाइंडर रद्द करें? वे आपको सूचित नहीं करेंगे और न ही अपने शॉर्टकट चलाएंगे।</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>क्या यह रिमाइंडर रद्द करें? यह आपको सूचित नहीं करेगा और न ही अपना शॉर्टकट चलाएगा।</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>सभी रिमाइंडर रद्द करें</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>"{0}" रिमाइंडर रद्द करें</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>इस रिमाइंडर के सक्रिय होने से पहले रद्द करें</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>बंद करें</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>रिमाइंडर रद्द नहीं हो सका</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>रिमाइंडर</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>अभी देय</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>कोई आने वाला रिमाइंडर या टाइमर नहीं है। रिमाइंडर या टाइमर वाले शॉर्टकट यहाँ दिखाई देते हैं।</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>एक मिनट से कम में</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>{0} मि. में · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>आपके शॉर्टकट द्वारा बनाए गए शेड्यूल किए गए रिमाइंडर और टाइमर। किसी भी आइटम को चलने से पहले रोकने के लिए रद्द करें।</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>"{0}" चलाता है</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>लिंक किया गया शॉर्टकट हटा दिया गया था</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>साइलेंट</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>आने वाले रिमाइंडर</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>आज {0} बजे</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>कल {0} बजे</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>सभी ऑटोमेशन रुके हुए हैं। इसे बंद करने तक कुछ भी अपने आप नहीं चलेगा।</value>
   </data>

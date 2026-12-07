@@ -350,3 +350,4 @@ static AutomationPortal.Core.PackageCapabilities.ManifestTextDeclaresUnvirtualiz
 static AutomationPortal.Core.PackageCapabilities.Override.get -> bool?
 static AutomationPortal.Core.PackageCapabilities.Override.set -> void
 static AutomationPortal.Core.PackageCapabilities.UnvirtualizedWritesAllowed.get -> bool
+AutomationPortal.Core.ReminderStore.Changed -> System.EventHandler

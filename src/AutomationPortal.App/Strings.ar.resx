@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>أتمتة جديدة</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>التذكيرات</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>التذكيرات ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>التذكيرات القادمة</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>اعرض التذكيرات والمؤقتات المجدولة أو ألغها</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>إلغاء الكل</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>هل تريد إلغاء جميع التذكيرات القادمة ({0})؟ لن يتم إشعارك ولن تعمل اختصاراتها.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>هل تريد إلغاء هذا التذكير؟ لن يتم إشعارك ولن يعمل اختصاره.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>إلغاء جميع التذكيرات</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>إلغاء التذكير "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>ألغِ هذا التذكير قبل موعده</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>تعذر إلغاء التذكير</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>تذكير</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>مستحق الآن</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>لا توجد تذكيرات أو مؤقتات قادمة. تظهر هنا الاختصارات التي تستخدم التذكير أو المؤقت.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>خلال أقل من دقيقة</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>خلال {0} د · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>التذكيرات والمؤقتات المجدولة التي أنشأتها اختصاراتك. ألغِ أي عنصر لإيقافه قبل موعده.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>يشغّل "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>تم حذف الاختصار المرتبط</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>صامت</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>التذكيرات القادمة</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>اليوم الساعة {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>غداً الساعة {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>كل الأتمتة متوقفة مؤقتًا. لن يعمل شيء من تلقاء نفسه حتى توقف هذا الخيار.</value>
   </data>

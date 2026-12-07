@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>สร้างการทำงานอัตโนมัติ</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>การเตือนความจำ</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>การเตือนความจำ ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>การเตือนความจำที่กำลังจะมาถึง</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>ดูการเตือนความจำและตัวจับเวลาที่ตั้งไว้ หรือยกเลิก</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>ยกเลิกทั้งหมด</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>ยกเลิกการเตือนความจำที่กำลังจะมาถึงทั้งหมด {0} รายการหรือไม่? ระบบจะไม่แจ้งเตือนและไม่เรียกใช้คำสั่งลัดของรายการเหล่านั้น</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>ยกเลิกการเตือนความจำนี้หรือไม่? ระบบจะไม่แจ้งเตือนและไม่เรียกใช้คำสั่งลัดของรายการนี้</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>ยกเลิกการเตือนความจำทั้งหมด</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>ยกเลิกการเตือนความจำ "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>ยกเลิกการเตือนความจำนี้ก่อนถึงเวลา</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>ปิด</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>ไม่สามารถยกเลิกการเตือนความจำได้</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>การเตือนความจำ</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>ถึงเวลาแล้ว</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>ไม่มีการเตือนความจำหรือตัวจับเวลาที่กำลังจะมาถึง คำสั่งลัดที่ใช้การเตือนหรือตัวจับเวลาจะแสดงที่นี่</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>ในอีกไม่ถึง 1 นาที</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>ในอีก {0} นาที · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>การเตือนความจำและตัวจับเวลาที่สร้างโดยคำสั่งลัดของคุณ ยกเลิกรายการใดก็ได้เพื่อหยุดก่อนถึงเวลา</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>เรียกใช้ "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>คำสั่งลัดที่เชื่อมโยงถูกลบแล้ว</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>เงียบ</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>การเตือนความจำที่กำลังจะมาถึง</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>วันนี้เวลา {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>พรุ่งนี้เวลา {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>การทำงานอัตโนมัติทั้งหมดถูกหยุดชั่วคราว จะไม่มีอะไรทำงานเองจนกว่าคุณจะปิดตัวเลือกนี้</value>
   </data>

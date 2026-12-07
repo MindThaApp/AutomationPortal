@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Ny automatisering</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Påminnelser</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Påminnelser ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Kommande påminnelser</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Visa schemalagda påminnelser och timers, eller avbryt dem</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Avbryt alla</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Avbryta alla {0} kommande påminnelser? De meddelar dig inte och kör inte sina genvägar.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Avbryta den här påminnelsen? Den meddelar dig inte och kör inte sin genväg.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Avbryt alla påminnelser</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Avbryt påminnelsen "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Avbryt den här påminnelsen innan den utlöses</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Stäng</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Det gick inte att avbryta påminnelsen</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Påminnelse</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Förfaller nu</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Inga kommande påminnelser eller timers. Genvägar som använder påminnelser eller timer visas här.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Om mindre än en minut</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>Om {0} min · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Schemalagda påminnelser och timers skapade av dina genvägar. Avbryt valfri post för att stoppa den innan den utlöses.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Kör "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Kopplad genväg har tagits bort</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Tyst</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Kommande påminnelser</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Idag kl. {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Imorgon kl. {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Alla automatiseringar är pausade. Inget körs av sig självt tills du slår av det här.</value>
   </data>

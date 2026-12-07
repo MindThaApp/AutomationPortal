@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>새 자동화</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>알림</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>알림 ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>예정된 알림</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>예약된 알림과 타이머를 보거나 취소합니다</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>모두 취소</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>예정된 알림 {0}개를 모두 취소할까요? 알림이 울리지 않고 단축어도 실행되지 않습니다.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>이 알림을 취소할까요? 알림이 울리지 않고 단축어도 실행되지 않습니다.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>모든 알림 취소</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>"{0}" 알림 취소</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>실행되기 전에 이 알림을 취소합니다</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>닫기</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>알림을 취소할 수 없습니다</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>알림</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>지금 예정됨</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>예정된 알림이나 타이머가 없습니다. 알림이나 타이머를 사용하는 단축어가 여기에 표시됩니다.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>1분 미만 후</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>{0}분 후 · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>단축어에서 예약한 알림과 타이머입니다. 실행되기 전에 항목을 취소하여 중지할 수 있습니다.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>"{0}" 실행</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>연결된 단축어가 삭제되었습니다</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>무음</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>예정된 알림</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>오늘 {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>내일 {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>모든 자동화가 일시 중지되었습니다. 이 설정을 끌 때까지 저절로 실행되는 것이 없습니다.</value>
   </data>

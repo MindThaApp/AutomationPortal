@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Nuova automazione</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Promemoria</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Promemoria ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Prossimi promemoria</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Visualizza i promemoria e i timer programmati o annullali</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Annulla tutti</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Annullare tutti i {0} prossimi promemoria? Non invieranno notifiche né eseguiranno i relativi comandi rapidi.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Annullare questo promemoria? Non invierà notifiche né eseguirà il relativo comando rapido.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Annulla tutti i promemoria</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Annulla promemoria "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Annulla questo promemoria prima che si attivi</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Impossibile annullare il promemoria</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Promemoria</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>In scadenza ora</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Nessun promemoria o timer in programma. I comandi rapidi che usano promemoria o timer appaiono qui.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Tra meno di un minuto</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>Tra {0} min · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Promemoria e timer programmati creati dai tuoi comandi rapidi. Annulla qualsiasi elemento per fermarlo prima che si attivi.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Esegue "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Il comando rapido collegato è stato eliminato</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Silenzioso</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Prossimi promemoria</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Oggi alle {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Domani alle {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Tutte le automazioni sono sospese. Nulla verrà eseguito da solo finché non disattivi questa opzione.</value>
   </data>

@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Nueva automatización</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Recordatorios</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Recordatorios ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Próximos recordatorios</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Ver los recordatorios y temporizadores programados, o cancelarlos</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Cancelar todos</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>¿Cancelar los {0} próximos recordatorios? No te avisarán ni ejecutarán sus atajos.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>¿Cancelar este recordatorio? No te avisará ni ejecutará su atajo.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Cancelar todos los recordatorios</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Cancelar el recordatorio "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Cancelar este recordatorio antes de que suene</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>No se pudo cancelar el recordatorio</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Recordatorio</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Vence ahora</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>No hay próximos recordatorios ni temporizadores. Aquí aparecen los atajos que usan recordar o temporizador.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>En menos de un minuto</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>En {0} min · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Recordatorios y temporizadores programados por tus atajos. Cancela cualquier elemento para detenerlo antes de que se active.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Ejecuta "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Se eliminó el atajo vinculado</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Silencioso</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Próximos recordatorios</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Hoy a las {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Mañana a las {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Todas las automatizaciones están en pausa. Nada se ejecutará solo hasta que desactive esta opción.</value>
   </data>

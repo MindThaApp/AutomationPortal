@@ -1482,6 +1482,31 @@
   <data name="AutomationsPage_NewAutomation_Name" xml:space="preserve">
     <value>Otomasi Baru</value>
   </data>
+  <data name="AutomationsPage_Reminders" xml:space="preserve"><value>Pengingat</value></data>
+  <data name="AutomationsPage_RemindersCount" xml:space="preserve"><value>Pengingat ({0})</value></data>
+  <data name="AutomationsPage_Reminders_Name" xml:space="preserve"><value>Pengingat mendatang</value></data>
+  <data name="AutomationsPage_Reminders_Tip" xml:space="preserve"><value>Lihat pengingat dan timer terjadwal, atau batalkan</value></data>
+  <data name="RemindersDialog_Cancel" xml:space="preserve"><value>Batalkan</value></data>
+  <data name="RemindersDialog_CancelAll" xml:space="preserve"><value>Batalkan semua</value></data>
+  <data name="RemindersDialog_CancelAllConfirmMany" xml:space="preserve"><value>Batalkan semua {0} pengingat mendatang? Pengingat tidak akan memberi tahu Anda atau menjalankan pintasannya.</value></data>
+  <data name="RemindersDialog_CancelAllConfirmOne" xml:space="preserve"><value>Batalkan pengingat ini? Pengingat tidak akan memberi tahu Anda atau menjalankan pintasannya.</value></data>
+  <data name="RemindersDialog_CancelAllTitle" xml:space="preserve"><value>Batalkan semua pengingat</value></data>
+  <data name="RemindersDialog_Cancel_Name" xml:space="preserve"><value>Batalkan pengingat "{0}"</value></data>
+  <data name="RemindersDialog_Cancel_Tip" xml:space="preserve"><value>Batalkan pengingat ini sebelum aktif</value></data>
+  <data name="RemindersDialog_Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="RemindersDialog_CouldntCancel" xml:space="preserve"><value>Tidak dapat membatalkan pengingat</value></data>
+  <data name="RemindersDialog_DefaultTitle" xml:space="preserve"><value>Pengingat</value></data>
+  <data name="RemindersDialog_DueNow" xml:space="preserve"><value>Jatuh tempo sekarang</value></data>
+  <data name="RemindersDialog_Empty" xml:space="preserve"><value>Tidak ada pengingat atau timer mendatang. Pintasan yang memakai pengingat atau timer muncul di sini.</value></data>
+  <data name="RemindersDialog_InLessThanMinute" xml:space="preserve"><value>Kurang dari satu menit lagi</value></data>
+  <data name="RemindersDialog_InMinutes" xml:space="preserve"><value>Dalam {0} mnt · {1}</value></data>
+  <data name="RemindersDialog_Intro" xml:space="preserve"><value>Pengingat dan timer terjadwal yang dibuat oleh pintasan Anda. Batalkan item mana pun untuk menghentikannya sebelum aktif.</value></data>
+  <data name="RemindersDialog_RunsShortcut" xml:space="preserve"><value>Menjalankan "{0}"</value></data>
+  <data name="RemindersDialog_ShortcutDeleted" xml:space="preserve"><value>Pintasan tertaut telah dihapus</value></data>
+  <data name="RemindersDialog_Silent" xml:space="preserve"><value>Senyap</value></data>
+  <data name="RemindersDialog_Title" xml:space="preserve"><value>Pengingat mendatang</value></data>
+  <data name="RemindersDialog_TodayAt" xml:space="preserve"><value>Hari ini pukul {0}</value></data>
+  <data name="RemindersDialog_TomorrowAt" xml:space="preserve"><value>Besok pukul {0}</value></data>
   <data name="AutomationsPage_AllAutomationsArePaused" xml:space="preserve">
     <value>Semua otomasi dijeda. Tidak ada yang akan berjalan sendiri sampai Anda mematikan ini.</value>
   </data>
