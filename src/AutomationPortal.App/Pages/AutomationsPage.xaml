@@ -50,7 +50,7 @@
             </Grid>
         </Border>
 
-        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" IsTabStop="False">
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24">
             <Grid>
                 <StackPanel x:Name="RowsHost" Margin="0,0,8,0" />
                 <StackPanel x:Name="EmptyState" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,50,24,0" MaxWidth="460">

@@ -24,7 +24,7 @@
             <TextBlock x:Name="PausedNote" Text="{local:Str QuickPanelWindow_AutomationsPaused}" Foreground="{DynamicResource DsCautionBrush}" FontSize="{DynamicResource DsFontSizeReadable}" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed" />
         </Grid>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420" IsTabStop="False">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420">
             <Grid>
                 <ItemsControl x:Name="TileList" KeyboardNavigation.DirectionalNavigation="Contained">
                     <ItemsControl.ItemsPanel>

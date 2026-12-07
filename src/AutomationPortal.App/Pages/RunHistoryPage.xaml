@@ -68,7 +68,7 @@
 
                 <!-- details -->
                 <Border x:Name="DetailsCard" Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="0">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" IsTabStop="False">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="DetailsPanel" Margin="22,18,22,22" />
                     </ScrollViewer>
                 </Border>

@@ -64,7 +64,7 @@
 
                 <!-- editor -->
                 <Border Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="0">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" IsTabStop="False">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="EditorPanel" Margin="22,18,22,22">
                             <Grid>
                                 <Grid.ColumnDefinitions>
