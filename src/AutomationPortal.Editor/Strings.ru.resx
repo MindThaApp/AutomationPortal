@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить этот ярлык. Повторите попытку.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Выполнить этот шаг и приостановиться перед следующим</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Больше не приостанавливаться и выполнить остальное (на шагах с пометкой «Приостановить здесь» остановка сохраняется)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Приостановлено. Выберите «Следующий шаг», чтобы продолжить.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Приостановлено перед «{0}». Выберите «Следующий шаг», чтобы продолжить.</value></data>
 </root>

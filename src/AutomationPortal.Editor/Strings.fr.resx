@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossible d&apos;enregistrer ce raccourci. Réessayez.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Exécute cette étape, puis s’arrête avant la suivante</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Ne plus s’arrêter et exécuter le reste (s’arrête encore aux étapes marquées « Suspendre ici »)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>En pause. Choisissez « Étape suivante » pour continuer.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>En pause avant « {0} ». Choisissez « Étape suivante » pour continuer.</value></data>
 </root>

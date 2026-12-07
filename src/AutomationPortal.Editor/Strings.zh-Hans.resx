@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>无法保存此快捷方式。请重试。</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>运行此步骤，然后在下一步之前暂停</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>不再暂停并运行其余步骤（标有“在此暂停”的步骤仍会暂停）</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>已暂停。选择“下一步”继续。</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>已在“{0}”之前暂停。选择“下一步”继续。</value></data>
 </root>

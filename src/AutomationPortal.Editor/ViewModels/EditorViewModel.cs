@@ -721,7 +721,7 @@ internal sealed partial class EditorViewModel : ObservableObject
             if (Run.IsDryRun)
                 StatusText = title is null ? Strings.Get("DryRun_PausedGeneric") : Strings.Format("DryRun_PausedBefore", title);
             else
-                StatusText = title is null ? "Paused. Press Next step to continue." : $"Paused before \"{title}\". Press Next step to continue.";
+                StatusText = title is null ? Strings.Get("StepThrough_PausedGeneric") : Strings.Format("StepThrough_PausedBefore", title);
             if (pausedRow is not null) RequestScrollTo?.Invoke(pausedRow.Action);
         }
         else if (Run.IsRunning) StatusText = Run.IsDryRun ? Strings.Get("DryRun_Running") : "Running…";

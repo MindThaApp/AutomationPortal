@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Não foi possível salvar este atalho. Tente novamente.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Executa esta etapa e pausa antes da próxima</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Parar de pausar e executar o restante (ainda pausa nas etapas marcadas com “Pausar aqui”)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Em pausa. Escolha “Próxima etapa” para continuar.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Em pausa antes de “{0}”. Escolha “Próxima etapa” para continuar.</value></data>
 </root>

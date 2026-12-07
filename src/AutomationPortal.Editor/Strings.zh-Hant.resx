@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>無法儲存此捷徑。請再試一次。</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>執行此步驟，然後在下一步之前暫停</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>不再暫停並執行其餘步驟（標示「在這裡暫停」的步驟仍會暫停）</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>已暫停。選擇「下一步」繼續。</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>已在「{0}」之前暫停。選擇「下一步」繼續。</value></data>
 </root>

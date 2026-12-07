@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Det gick inte att spara genvägen. Försök igen.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Kör det här steget och pausa före nästa</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Sluta pausa och kör resten (pausar fortfarande vid steg markerade ”Pausa här”)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Pausad. Välj ”Nästa steg” för att fortsätta.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Pausad före ”{0}”. Välj ”Nästa steg” för att fortsätta.</value></data>
 </root>

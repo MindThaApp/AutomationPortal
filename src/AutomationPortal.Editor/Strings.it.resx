@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossibile salvare questa scorciatoia. Riprova.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Esegue questo passaggio, poi si ferma prima del successivo</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Smetti di fare pausa ed esegui il resto (si ferma comunque ai passaggi con «Pausa qui»)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>In pausa. Scegli «Passaggio successivo» per continuare.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>In pausa prima di «{0}». Scegli «Passaggio successivo» per continuare.</value></data>
 </root>

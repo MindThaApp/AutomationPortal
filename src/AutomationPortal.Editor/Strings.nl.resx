@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Deze snelkoppeling kon niet worden opgeslagen. Probeer het opnieuw.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Voer deze stap uit en pauzeer vóór de volgende</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Stop met pauzeren en voer de rest uit (pauzeert nog steeds bij stappen met ‘Hier pauzeren’)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Gepauzeerd. Kies ‘Volgende stap’ om door te gaan.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Gepauzeerd vóór ‘{0}’. Kies ‘Volgende stap’ om door te gaan.</value></data>
 </root>

@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>تشغيل هذه الخطوة ثم التوقف مؤقتًا قبل التالية</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>إيقاف التوقف المؤقت وتشغيل الباقي (مع الإيقاف عند الخطوات المعلّمة بـ «إيقاف مؤقت هنا»)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>متوقف مؤقتًا. اختر «الخطوة التالية» للمتابعة.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>متوقف مؤقتًا قبل «{0}». اختر «الخطوة التالية» للمتابعة.</value></data>
 </root>

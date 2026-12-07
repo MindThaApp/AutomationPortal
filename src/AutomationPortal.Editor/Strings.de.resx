@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Diesen Schritt ausführen und vor dem nächsten pausieren</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Nicht mehr pausieren und den Rest ausführen (hält weiterhin bei Schritten mit „Hier pausieren“)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Pausiert. Wählen Sie „Nächster Schritt“, um fortzufahren.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Pausiert vor „{0}“. Wählen Sie „Nächster Schritt“, um fortzufahren.</value></data>
 </root>

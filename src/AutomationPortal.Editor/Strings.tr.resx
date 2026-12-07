@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Bu kısayol kaydedilemedi. Tekrar deneyin.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Bu adımı çalıştırır, sonraki adımdan önce duraklar</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Duraklamayı bırakıp kalanı çalıştırın (“Burada duraklat” işaretli adımlarda yine duraklar)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Duraklatıldı. Devam etmek için “Sonraki adım” seçin.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>“{0}” öncesinde duraklatıldı. Devam etmek için “Sonraki adım” seçin.</value></data>
 </root>

@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać tego skrótu. Spróbuj ponownie.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Uruchom ten krok, a potem wstrzymaj przed następnym</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Przestań wstrzymywać i uruchom resztę (nadal wstrzymuje przy krokach oznaczonych „Wstrzymaj tutaj”)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Wstrzymano. Wybierz „Następny krok”, aby kontynuować.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Wstrzymano przed „{0}”. Wybierz „Następny krok”, aby kontynuować.</value></data>
 </root>

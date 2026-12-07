@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Pintasan ini tidak dapat disimpan. Coba lagi.</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Jalankan langkah ini, lalu jeda sebelum langkah berikutnya</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Berhenti menjeda dan jalankan sisanya (tetap berhenti di langkah bertanda “Jeda di sini”)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Dijeda. Pilih “Langkah berikutnya” untuk melanjutkan.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Dijeda sebelum “{0}”. Pilih “Langkah berikutnya” untuk melanjutkan.</value></data>
 </root>

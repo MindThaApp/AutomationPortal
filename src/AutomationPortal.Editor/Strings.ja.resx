@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>このステップを実行し、次のステップの前で一時停止します</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>一時停止をやめて残りを実行します（「ここで一時停止」を設定したステップでは引き続き停止します）</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>一時停止中です。続けるには「次のステップ」を選んでください。</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>「{0}」の前で一時停止中です。続けるには「次のステップ」を選んでください。</value></data>
 </root>

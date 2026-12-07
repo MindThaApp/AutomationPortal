@@ -106,10 +106,10 @@
                 <ui:Button x:Name="DryRunButton" Grid.Column="2" Appearance="Secondary" Content="{local:Str DryRun_Button}" AutomationProperties.Name="{local:Str DryRun_Button}"
                            Icon="{ui:SymbolIcon Eye24}" Margin="0,0,8,0" Padding="14,7"
                            ToolTip="{local:Str DryRun_ButtonTip}" AutomationProperties.HelpText="{local:Str DryRun_ButtonTip}" />
-                <ui:Button x:Name="NextStepButton" Grid.Column="3" Appearance="Primary" Content="_Next step" Margin="0,0,8,0" Padding="14,7" Visibility="Collapsed"
-                           ToolTip="Run this step, then pause before the next one" AutomationProperties.Name="Next step" />
-                <ui:Button x:Name="RunToEndButton" Grid.Column="4" Appearance="Secondary" Content="Run _to end" Margin="0,0,8,0" Padding="14,7" Visibility="Collapsed"
-                           ToolTip="Stop pausing and run the rest (still pauses at steps marked Pause here)" AutomationProperties.Name="Run to end" />
+                <ui:Button x:Name="NextStepButton" Grid.Column="3" Appearance="Primary" Content="{local:Str DryRun_NextStep}" Margin="0,0,8,0" Padding="14,7" Visibility="Collapsed"
+                           ToolTip="{local:Str StepThrough_NextTip}" AutomationProperties.Name="{local:Str DryRun_NextStepName}" />
+                <ui:Button x:Name="RunToEndButton" Grid.Column="4" Appearance="Secondary" Content="{local:Str DryRun_RunToEnd}" Margin="0,0,8,0" Padding="14,7" Visibility="Collapsed"
+                           ToolTip="{local:Str StepThrough_RunToEndTip}" AutomationProperties.Name="{local:Str DryRun_RunToEndName}" />
                 <ui:Button x:Name="DetailsButton" Grid.Column="5" Appearance="Secondary" Content="_Details" AutomationProperties.Name="Details" Icon="{ui:SymbolIcon Info24}" Margin="0,0,8,0" Padding="14,7"
                            ToolTip="Name, hotkey, automations and more" />
                 <ui:Button x:Name="MoreButton" Grid.Column="6" Appearance="Transparent" Icon="{ui:SymbolIcon MoreHorizontal24}" Width="38" Height="36" Padding="0"

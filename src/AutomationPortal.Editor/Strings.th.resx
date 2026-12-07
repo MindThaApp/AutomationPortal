@@ -908,4 +908,8 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>บันทึกทางลัดนี้ไม่ได้ ลองอีกครั้ง</value>
   </data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>รันขั้นตอนนี้ แล้วหยุดชั่วคราวก่อนขั้นตอนถัดไป</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>เลิกหยุดชั่วคราวและรันส่วนที่เหลือ (ยังหยุดที่ขั้นตอนที่ตั้ง “หยุดชั่วคราวตรงนี้” ไว้)</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>หยุดชั่วคราว เลือก “ขั้นตอนถัดไป” เพื่อดำเนินการต่อ</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>หยุดชั่วคราวก่อน “{0}” เลือก “ขั้นตอนถัดไป” เพื่อดำเนินการต่อ</value></data>
 </root>

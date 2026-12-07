@@ -310,4 +310,8 @@
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Run the shortcut to see each step here as it starts and finishes.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copy the activity log</value></data>
   <data name="EditorViewModel_SaveFailed" xml:space="preserve"><value>Couldn&apos;t save this shortcut. Try again.</value></data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Run this step, then pause before the next one</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Stop pausing and run the rest (still pauses at steps marked "Pause here")</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Paused. Choose Next step to continue.</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Paused before "{0}". Choose Next step to continue.</value></data>
 </root>
