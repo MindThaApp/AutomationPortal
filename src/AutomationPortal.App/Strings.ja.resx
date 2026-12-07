@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>リンクと Automation Portal のデータを削除します。先に確認が表示されます。</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>ショートカットを自動で実行するオートメーションを作成します。</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>表示</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>問題が発生しました。しばらくしてからもう一度お試しください。</value>
+  </data>
 </root>

@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>活动</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>运行快捷方式后，每个步骤的开始和结束会显示在这里。</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>复制活动日志</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>无法保存此快捷方式。请重试。</value>
+  </data>
 </root>

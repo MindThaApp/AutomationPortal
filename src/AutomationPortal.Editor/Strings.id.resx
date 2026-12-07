@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktivitas</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Jalankan pintasan untuk melihat setiap langkah di sini saat dimulai dan selesai.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Salin log aktivitas</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>Pintasan ini tidak dapat disimpan. Coba lagi.</value>
+  </data>
 </root>

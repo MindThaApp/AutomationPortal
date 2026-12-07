@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>링크와 Automation Portal 데이터를 제거합니다. 먼저 확인을 요청합니다.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>바로 가기를 자동으로 실행하는 자동화를 만듭니다.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>표시</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>문제가 발생했습니다. 잠시 후 다시 시도하세요.</value>
+  </data>
 </root>

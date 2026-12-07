@@ -425,7 +425,7 @@ internal sealed partial class EditorViewModel : ObservableObject
             return true;
         }
         catch (LibraryException ex) { SaveError = ex.Message; SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
-        catch (Exception ex) { SaveError = "Couldn't save this shortcut: " + ex.Message; SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
+        catch (Exception ex) { StoreDiagnostics.Report("Save failed: " + ex.Message, ex); SaveError = Strings.Get("EditorViewModel_SaveFailed"); SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
         finally { _saving = false; }
     }
 

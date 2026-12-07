@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Die Verknüpfungen und die Daten von Automation Portal entfernen. Vorher wirst du gefragt.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Eine Automatisierung erstellen, die einen Kurzbefehl von selbst ausführt.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Anzeigen</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Etwas ist schiefgelaufen. Versuche es gleich noch einmal.</value>
+  </data>
 </root>

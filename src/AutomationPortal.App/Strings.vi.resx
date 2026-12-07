@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Xóa các liên kết và dữ liệu của Automation Portal. Bạn sẽ được hỏi trước.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Tạo tự động hóa tự chạy một lối tắt.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Hiện</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Đã xảy ra lỗi. Hãy thử lại sau giây lát.</value>
+  </data>
 </root>

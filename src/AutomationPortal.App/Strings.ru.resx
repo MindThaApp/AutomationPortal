@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Удалить ссылки и данные Automation Portal. Сначала будет запрос подтверждения.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Создать автоматизацию, которая сама запускает ярлык.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Показать</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Что-то пошло не так. Повторите попытку чуть позже.</value>
+  </data>
 </root>

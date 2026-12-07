@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktivitet</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Kör genvägen för att se varje steg här när det startar och slutar.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Kopiera aktivitetsloggen</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>Det gick inte att spara genvägen. Försök igen.</value>
+  </data>
 </root>

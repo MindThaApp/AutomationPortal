@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>กิจกรรม</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>เรียกใช้ทางลัดเพื่อดูแต่ละขั้นตอนที่นี่เมื่อเริ่มและเสร็จสิ้น</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>คัดลอกบันทึกกิจกรรม</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>บันทึกทางลัดนี้ไม่ได้ ลองอีกครั้ง</value>
+  </data>
 </root>

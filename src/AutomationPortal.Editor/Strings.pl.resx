@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktywność</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Uruchom skrót, aby zobaczyć tutaj każdy krok na początku i na końcu.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Kopiuj dziennik aktywności</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>Nie udało się zapisać tego skrótu. Spróbuj ponownie.</value>
+  </data>
 </root>

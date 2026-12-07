@@ -151,7 +151,7 @@ public sealed class ExplainFixPanel : StackPanel
             else ShowProblem(r.Error ?? Strings.Get("ExplainFix_NoAnswer"), r.NeedsSetup);
         }
         catch (OperationCanceledException) { }
-        catch (Exception ex) { ShowProblem(Strings.Get("ExplainFix_CouldntReach") + " " + ex.Message, false); }
+        catch (Exception ex) { StoreDiagnostics.Report("Explain failed: " + ex.Message, ex); ShowProblem(Strings.Get("ExplainFix_CouldntReach"), false); }
         finally { End(); }
     }
 
@@ -172,7 +172,7 @@ public sealed class ExplainFixPanel : StackPanel
             else ShowProblem(r.Error ?? Strings.Get("ExplainFix_NoFix"), !_source.AiReady());
         }
         catch (OperationCanceledException) { }
-        catch (Exception ex) { ShowProblem(Strings.Get("ExplainFix_CouldntReach") + " " + ex.Message, false); }
+        catch (Exception ex) { StoreDiagnostics.Report("Fix failed: " + ex.Message, ex); ShowProblem(Strings.Get("ExplainFix_CouldntReach"), false); }
         finally { End(); }
     }
 

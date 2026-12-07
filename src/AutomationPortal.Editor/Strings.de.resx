@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktivität</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Führen Sie die Verknüpfung aus, um hier jeden Schritt beim Start und Ende zu sehen.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Aktivitätsprotokoll kopieren</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
+  </data>
 </root>

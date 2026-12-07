@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Actividad</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Ejecuta el atajo para ver aquí cada paso cuando empieza y termina.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copiar el registro de actividad</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar este atajo. Inténtalo de nuevo.</value>
+  </data>
 </root>

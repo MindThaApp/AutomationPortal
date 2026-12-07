@@ -90,7 +90,8 @@ public static class RecentlyDeletedDialog
             try { r = library.Restore(item); }
             catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException)
             {
-                await Prompts.MessageAsync(dlg, "Couldn't restore the shortcut", ex.Message);
+                if (ex is not LibraryException) AppLog.Write("Restore from Recently deleted failed: " + ex);
+                await Prompts.MessageAsync(dlg, "Couldn't restore the shortcut", ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
                 Refresh();
                 return;
             }
@@ -140,8 +141,9 @@ public static class RecentlyDeletedDialog
             {
                 try
                 {
+                    AppLog.Write("Empty Recently deleted failed: " + ex);
                     Refresh();
-                    await Prompts.MessageAsync(dlg, "Couldn't empty Recently deleted", ex.Message);
+                    await Prompts.MessageAsync(dlg, "Couldn't empty Recently deleted", Strings.Get("Error_SomethingWentWrong"));
                 }
                 catch (Exception) { }
             }

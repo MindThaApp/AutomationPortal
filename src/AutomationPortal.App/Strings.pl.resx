@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Usuń linki i dane Automation Portal. Najpierw zostaniesz zapytany.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Utwórz automatyzację, która sama uruchamia skrót.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Pokaż</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Coś poszło nie tak. Spróbuj ponownie za chwilę.</value>
+  </data>
 </root>

@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>गतिविधि</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>शॉर्टकट चलाएँ, तो हर चरण शुरू और पूरा होते ही यहाँ दिखेगा।</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>गतिविधि लॉग कॉपी करें</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>यह शॉर्टकट सहेजा नहीं जा सका। फिर से कोशिश करें।</value>
+  </data>
 </root>

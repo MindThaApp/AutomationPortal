@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>أزل الروابط وبيانات Automation Portal. سيُطلب منك التأكيد أولاً.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>أنشئ أتمتة تشغّل اختصارًا من تلقاء نفسها.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>عرض</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>حدث خطأ ما. حاول مرة أخرى بعد قليل.</value>
+  </data>
 </root>

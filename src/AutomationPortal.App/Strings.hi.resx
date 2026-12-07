@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>लिंक और Automation Portal का डेटा हटाएँ। पहले आपसे पूछा जाएगा।</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>ऐसा ऑटोमेशन बनाएँ जो अपने आप कोई शॉर्टकट चलाए।</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>दिखाएँ</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>कुछ गड़बड़ हो गई। थोड़ी देर बाद फिर कोशिश करें।</value>
+  </data>
 </root>

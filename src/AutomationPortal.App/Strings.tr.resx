@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Bağlantıları ve Automation Portal verilerini kaldırın. Önce size sorulur.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Bir kısayolu kendiliğinden çalıştıran bir otomasyon oluşturun.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Göster</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Bir şeyler ters gitti. Birazdan tekrar deneyin.</value>
+  </data>
 </root>

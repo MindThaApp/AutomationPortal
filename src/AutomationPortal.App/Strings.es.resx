@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Quitar los vínculos y los datos de Automation Portal. Se te preguntará antes.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Crear una automatización que ejecute un acceso directo por sí sola.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Mostrar</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Algo salió mal. Inténtalo de nuevo en un momento.</value>
+  </data>
 </root>

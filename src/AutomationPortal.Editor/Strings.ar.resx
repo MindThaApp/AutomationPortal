@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>النشاط</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>شغّل الاختصار لترى هنا كل خطوة عند بدئها وانتهائها.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>نسخ سجل النشاط</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
+  </data>
 </root>

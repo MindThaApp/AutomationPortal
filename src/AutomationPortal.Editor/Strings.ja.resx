@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>アクティビティ</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>ショートカットを実行すると、各ステップの開始と終了がここに表示されます。</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>アクティビティログをコピー</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
+  </data>
 </root>

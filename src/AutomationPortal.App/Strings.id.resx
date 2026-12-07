@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Hapus tautan dan data Automation Portal. Anda akan ditanya dulu.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Buat otomatisasi yang menjalankan pintasan dengan sendirinya.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Tampilkan</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Terjadi kesalahan. Coba lagi sebentar lagi.</value>
+  </data>
 </root>

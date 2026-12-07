@@ -577,7 +577,7 @@ public sealed class WelcomeWindow : FluentWindow
                 }
                 else resultText.Text = Strings.Get("Welcome2_TryFailed") + (r.ErrorMessage is { Length: > 0 } m ? " " + m : "");
             }
-            catch (Exception ex) { resultText.Text = Strings.Get("Welcome2_TryFailed") + " " + ex.Message; }
+            catch (Exception ex) { AppLog.Write("Welcome try-it failed: " + ex); resultText.Text = Strings.Get("Welcome2_TryFailed") + " " + Strings.Get("Error_SomethingWentWrong"); }
             run.IsEnabled = true;
             run.Content = Strings.Get("Welcome2_TryAgain");
         }

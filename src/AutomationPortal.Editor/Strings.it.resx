@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Attività</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Esegui il collegamento per vedere qui ogni passaggio all'inizio e alla fine.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copia il registro attività</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare questa scorciatoia. Riprova.</value>
+  </data>
 </root>

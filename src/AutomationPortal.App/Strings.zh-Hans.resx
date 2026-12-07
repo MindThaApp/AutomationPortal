@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>删除链接和 Automation Portal 的数据。会先询问你。</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>创建一个自动运行快捷方式的自动化。</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>显示</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>出了点问题。请稍后重试。</value>
+  </data>
 </root>

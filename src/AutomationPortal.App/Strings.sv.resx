@@ -2767,4 +2767,7 @@
   <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Ta bort länkarna och Automation Portals data. Du får frågan först.</value></data>
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Skapa en automatisering som kör en genväg av sig själv.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Visa</value></data>
+  <data name="Error_SomethingWentWrong" xml:space="preserve">
+    <value>Något gick fel. Försök igen om en stund.</value>
+  </data>
 </root>

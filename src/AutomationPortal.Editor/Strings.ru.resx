@@ -806,4 +806,7 @@
   <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Активность</value></data>
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Запустите ярлык, и здесь появится каждый шаг при начале и завершении.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Копировать журнал активности</value></data>
+  <data name="EditorViewModel_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить этот ярлык. Повторите попытку.</value>
+  </data>
 </root>
