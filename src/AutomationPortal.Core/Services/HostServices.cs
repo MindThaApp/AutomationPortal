@@ -225,6 +225,9 @@ public sealed class StepLog
     /// <summary>Up to 200 characters of the step's output.</summary>
     public string OutputPreview { get; set; } = "";
     public string? Error { get; set; }
+    /// <summary>Dry-run explanation when simulated or planned without side effects.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? DryRunNote { get; set; }
 }
 
 public sealed class RunRecord

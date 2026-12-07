@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>複製區塊內容</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>步驟 {0}：{1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>試執行 — 不會變更任何檔案、應用程式或訊息</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>試執行</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>逐步偵錯或模擬此捷徑，不會變更檔案、啟動應用程式或傳送訊息</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>試執行於 {0} 完成 — 未作任何變更</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>試執行（不變更）</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>逐步試執行</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>下一步(_N)</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>試執行已暫停於「{0}」之前。請選擇「下一步」以模擬該步驟。</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>試執行已暫停。請選擇「下一步」以繼續。</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>執行至結束(_T)</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>執行至結束</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>停止暫停並模擬其餘步驟</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>正在試執行…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>停止試執行</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>試執行已停止</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>試執行 — 您電腦上的任何內容皆未變更。</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>開啟</value>
   </data>

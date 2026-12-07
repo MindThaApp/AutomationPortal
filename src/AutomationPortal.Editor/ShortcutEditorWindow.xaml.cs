@@ -21,11 +21,13 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     private readonly EditorViewModel _vm;
     private readonly ResultsDrawer _drawer;
+    private readonly Action _onDeletedExternally;
     private Point _pressPoint;
     private ActionRowViewModel? _pressedRow;
     private bool _pressedInteractive;
     private bool _startedBlank;
     private bool _describing;
+    private bool _unwired;
 
     public ShortcutEditorWindow(EditorViewModel vm)
     {
@@ -48,7 +50,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         InitRowMotion();
         vm.RequestScrollTo += ScrollTo;
         vm.StepAdded += FocusNewStep;
-        vm.DeletedExternally += () => Dispatcher.BeginInvoke(new Action(Close));
+        _onDeletedExternally = () => Dispatcher.BeginInvoke(new Action(Close));
+        vm.DeletedExternally += _onDeletedExternally;
         UpdateRunButton();
         UpdateEmptyState();
 
@@ -62,8 +65,12 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         RunButton.Click += (_, _) => { if (_vm.IsRunning) _vm.Stop(); else _ = _vm.RunAsync(); };
         RunMenuButton.Click += (_, _) => ShowRunMenu();
         HoverOpen.Attach(RunMenuButton, () => _runMenu, ShowRunMenu);
-        NextStepButton.Click += (_, _) => _vm.NextStep();
-        RunToEndButton.Click += (_, _) => _vm.RunToEnd();
+        DryRunButton.Click += OnDryRunClick;
+        NextStepButton.Click += OnNextStepClick;
+        RunToEndButton.Click += OnRunToEndClick;
+        DryRunNextButton.Click += OnNextStepClick;
+        DryRunContinueButton.Click += OnRunToEndClick;
+        DryRunStopButton.Click += OnStopClick;
         DetailsButton.Click += (_, _) => ShowDetails();
         MoreButton.Click += (_, _) => ShowMoreMenu();
         AddActionButton.Click += (_, _) => QuickInsert.Show(AddActionButton, _vm, _vm.Doc.Actions.Count);
@@ -75,6 +82,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         ActionList.Drop += OnDrop;
         PreviewKeyDown += OnKeyDown;
         Closing += OnClosing;
+        Unloaded += (_, _) => UnwireHandlers();
         Loaded += (_, _) =>
         {
             if (_vm.IsNew && _vm.IsEmpty) NameBox.Focus(); else ActionList.Focus();
@@ -213,6 +221,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             return mi;
         }
         menu.Items.Add(Item("Run", SymbolRegular.Play24, () => { if (!_vm.IsRunning) _ = _vm.RunAsync(); }, "F5"));
+        menu.Items.Add(Item(Strings.Get("DryRun_MenuDryRun"), SymbolRegular.Eye24, () => { if (!_vm.IsRunning) _ = _vm.RunDryRunAsync(); }));
+        menu.Items.Add(Item(Strings.Get("DryRun_MenuStepThrough"), SymbolRegular.ArrowStepIn24, () => { if (!_vm.IsRunning) _ = _vm.RunDryRunStepByStepAsync(); }));
         menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_RunStepByStep"), SymbolRegular.ArrowStepIn24, () => { if (!_vm.IsRunning) _ = _vm.RunStepByStepAsync(); }));
         menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_RunFromTheSelected"), SymbolRegular.Play24, () => { if (!_vm.IsRunning) _ = _vm.RunAsync(selected); }, null, selected >= 0));
         menu.Items.Add(new Separator());
@@ -318,6 +328,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
                 break;
             case nameof(EditorViewModel.IsRunning):
             case nameof(EditorViewModel.IsPaused):
+            case nameof(EditorViewModel.IsDryRun):
+            case nameof(EditorViewModel.StatusText):
                 UpdateRunButton();
                 break;
             case nameof(EditorViewModel.IsEmpty):
@@ -329,10 +341,26 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         }
     }
 
+    private void OnDryRunClick(object sender, RoutedEventArgs e)
+    {
+        if (!_vm.IsRunning) _ = _vm.RunDryRunStepByStepAsync();
+    }
+
+    private void OnNextStepClick(object sender, RoutedEventArgs e) => _vm.NextStep();
+    private void OnRunToEndClick(object sender, RoutedEventArgs e) => _vm.RunToEnd();
+    private void OnStopClick(object sender, RoutedEventArgs e) => _vm.Stop();
+
     private void UpdateRunButton()
     {
         RunMenuButton.Visibility = _vm.IsRunning ? Visibility.Collapsed : Visibility.Visible;
-        NextStepButton.Visibility = RunToEndButton.Visibility = _vm.IsRunning && _vm.IsPaused ? Visibility.Visible : Visibility.Collapsed;
+        DryRunButton.IsEnabled = !_vm.IsRunning;
+        NextStepButton.Visibility = RunToEndButton.Visibility = _vm.IsRunning && _vm.IsPaused && !_vm.IsDryRun ? Visibility.Visible : Visibility.Collapsed;
+        DryRunBar.Visibility = _vm.IsRunning && _vm.IsDryRun ? Visibility.Visible : Visibility.Collapsed;
+        if (_vm.IsRunning && _vm.IsDryRun)
+        {
+            DryRunStatusText.Text = _vm.IsPaused ? _vm.StatusText : Strings.Get("DryRun_BarTitle");
+            DryRunNextButton.Visibility = DryRunContinueButton.Visibility = _vm.IsPaused ? Visibility.Visible : Visibility.Collapsed;
+        }
         if (_vm.IsRunning)
         {
             RunButton.Content = "_Stop";
@@ -602,6 +630,24 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             if (answer != DialogChoice.Primary) { e.Cancel = true; return; }
         }
         _describeCts?.Cancel();
+        UnwireHandlers();
         _vm.Detach();
+    }
+
+    private void UnwireHandlers()
+    {
+        if (_unwired) return;
+        _unwired = true;
+        _vm.MetadataChanged -= ApplyMetadata;
+        _vm.PropertyChanged -= OnVmChanged;
+        _vm.RequestScrollTo -= ScrollTo;
+        _vm.StepAdded -= FocusNewStep;
+        _vm.DeletedExternally -= _onDeletedExternally;
+        DryRunButton.Click -= OnDryRunClick;
+        NextStepButton.Click -= OnNextStepClick;
+        RunToEndButton.Click -= OnRunToEndClick;
+        DryRunNextButton.Click -= OnNextStepClick;
+        DryRunContinueButton.Click -= OnRunToEndClick;
+        DryRunStopButton.Click -= OnStopClick;
     }
 }

@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Copiar bloco</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Etapa {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Simulação — nenhum arquivo, aplicativo ou mensagem é alterado</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Simular</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Avance etapa por etapa ou simule este atalho sem alterar arquivos, abrir apps ou enviar mensagens</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Simulação concluída em {0} — nada foi alterado</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Simular (sem alterações)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Simular etapa por etapa</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Próxima etapa</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Próxima etapa</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Simulação pausada antes de "{0}". Escolha Próxima etapa para simulá-la.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Simulação pausada. Escolha Próxima etapa para continuar.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Executar _até o fim</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Executar até o fim</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Parar de pausar e simular as etapas restantes</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Simulando…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Parar a simulação</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Simulação interrompida</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Simulação — nada foi alterado no seu PC.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Ativar</value>
   </data>

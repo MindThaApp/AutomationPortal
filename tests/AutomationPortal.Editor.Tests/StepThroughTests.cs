@@ -110,4 +110,39 @@ public class StepThroughTests
         rc.SetBreakpoint("t2", false);
         Assert.False(rc.HasBreakpoint("t2"));
     }
+
+    [Fact]
+    public async Task Dry_run_step_by_step_pauses_without_recording_history()
+    {
+        using var host = new TestHost();
+        var rc = new RunController { StepByStep = true };
+        var run = rc.RunAsync(Three(), host.Runner, dryRun: true);
+
+        await WaitPausedAsync(rc, "t1");
+        Assert.True(rc.IsDryRun);
+        rc.NextStep();
+
+        await WaitPausedAsync(rc, "t2");
+        Assert.Equal("t1", rc.Outputs()["t1"].AsText());
+        rc.RunToEnd();
+
+        var r = await run.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal(RunStatus.Succeeded, r.Status);
+        Assert.True(r.IsDryRun);
+        Assert.False(rc.IsDryRun);
+        Assert.Empty(host.History.Records);
+    }
+
+    [Fact]
+    public async Task Dry_run_step_note_appears_in_activity_log_formatting()
+    {
+        var log = new RunActivityLog();
+        log.Started("u1");
+        log.Finished("u1", TimeSpan.FromMilliseconds(2), null, "Dry run: skipped \"Delete Files\"");
+
+        var templates = new RunActivityLog.Templates("Step {0}: {1} - running", "Step {0}: {1} - done in {2}", "Step {0}: {1} - failed: {2}", "Step {0}: {1} - {2}");
+        var line = RunActivityLog.Format(log.Snapshot()[0], 1, "Delete Files", templates, d => $"{d.TotalMilliseconds:0} ms");
+
+        Assert.Equal("Step 1: Delete Files - Dry run: skipped \"Delete Files\"", line);
+    }
 }

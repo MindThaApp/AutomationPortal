@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Copiar bloque</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Paso {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Prueba en seco: no se modifican archivos, aplicaciones ni mensajes</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Prueba en seco</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Avanza paso a paso o simula este atajo sin cambiar archivos, abrir aplicaciones ni enviar mensajes</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Prueba en seco finalizada en {0} — no se cambió nada</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Prueba en seco (sin cambios)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Prueba en seco paso a paso</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Siguiente paso</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Siguiente paso</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Prueba en seco en pausa antes de «{0}». Elige Siguiente paso para simularlo.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Prueba en seco en pausa. Elige Siguiente paso para continuar.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Simular hasta el _final</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Simular hasta el final</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Dejar de pausar y simular los pasos restantes</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Ejecutando prueba en seco…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Detener la prueba en seco</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Prueba en seco detenida</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Prueba en seco: no se modificó nada en tu PC.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Activar</value>
   </data>

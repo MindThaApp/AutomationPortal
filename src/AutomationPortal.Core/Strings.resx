@@ -18,6 +18,10 @@
   <data name="FlowTree_AnIfCanOnly" xml:space="preserve"><value>An If can only have one 'Otherwise'.</value></data>
   <data name="FlowTree_RepeatBlocksDonT" xml:space="preserve"><value>Repeat blocks don't have separate parts. Remove this item.</value></data>
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve"><value>Found {0} without a matching start. Delete it or add the start back.</value></data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve"><value>Dry run: skipped "{0}" (no side effects)</value></data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve"><value>Dry run: would ask to choose ({0})</value></data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve"><value>Dry run: would save "{0}"</value></data>
+  <data name="DryRun_WouldWait" xml:space="preserve"><value>Dry run: would wait {0} s</value></data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve"><value>That shortcut doesn't exist any more. It may have been deleted.</value></data>
   <data name="ShortcutRunner_ShortcutsAreNestedToo" xml:space="preserve"><value>Shortcuts are nested too deeply (more than {0} levels). Check whether a shortcut runs itself.</value></data>
   <data name="ShortcutRunner_TooManyShortcutsAre" xml:space="preserve"><value>Too many shortcuts are running at once ({0}). Finish or cancel one, then try again.</value></data>

@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Block kopieren</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Schritt {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Probelauf – keine Dateien, Apps oder Nachrichten werden geändert</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Probelauf</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Diese Verknüpfung schrittweise testen oder simulieren, ohne Dateien zu ändern, Apps zu starten oder Nachrichten zu senden</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Probelauf in {0} beendet – nichts wurde geändert</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Probelauf (keine Änderungen)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Probelauf Schritt für Schritt</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Nächster Schritt</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Nächster Schritt</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Probelauf vor „{0}“ pausiert. Wählen Sie Nächster Schritt, um ihn zu simulieren.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Probelauf pausiert. Wählen Sie Nächster Schritt, um fortzufahren.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>_Bis zum Ende</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Bis zum Ende</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Pausen beenden und die übrigen Schritte simulieren</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Probelauf läuft…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Probelauf beenden</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Probelauf beendet</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Probelauf – auf Ihrem PC wurde nichts geändert.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Einschalten</value>
   </data>

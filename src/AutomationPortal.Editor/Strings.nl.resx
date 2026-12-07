@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Blok kopiëren</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Stap {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Proefrun — geen bestanden, apps of berichten worden gewijzigd</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Proefrun</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Stap voor stap uitvoeren of simuleren zonder bestanden te wijzigen, apps te starten of berichten te verzenden</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Proefrun voltooid in {0} — niets gewijzigd</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Proefrun (geen wijzigingen)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Proefrun stap voor stap</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Volgende stap</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Volgende stap</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Proefrun gepauzeerd vóór "{0}". Kies Volgende stap om te simuleren.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Proefrun gepauzeerd. Kies Volgende stap om door te gaan.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Tot het _einde</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Tot het einde</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Stoppen met pauzeren en de resterende stappen simuleren</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Proefrun uitvoeren…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>De proefrun stoppen</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Proefrun gestopt</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Proefrun — er is niets op uw pc gewijzigd.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Inschakelen</value>
   </data>

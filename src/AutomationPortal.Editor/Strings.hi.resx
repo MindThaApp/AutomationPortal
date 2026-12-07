@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>ब्लॉक कॉपी करें</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>चरण {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>ड्राई रन — कोई फ़ाइल, ऐप या संदेश नहीं बदला जाता</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>ड्राई रन</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>फ़ाइलें बदले, ऐप खोले या संदेश भेजे बिना इस शॉर्टकट को चरण-दर-चरण चलाएँ या सिमुलेट करें</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>ड्राई रन {0} में पूरा हुआ — कुछ भी नहीं बदला गया</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>ड्राई रन (कोई बदलाव नहीं)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>चरण-दर-चरण ड्राई रन</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>अगला चरण (_N)</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>अगला चरण</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>"{0}" से पहले ड्राई रन रुका है। इसे सिमुलेट करने के लिए अगला चरण चुनें।</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>ड्राई रन रुका है। जारी रखने के लिए अगला चरण चुनें।</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>अंत तक चलाएँ (_T)</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>अंत तक चलाएँ</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>रुकना बंद करें और शेष चरणों को सिमुलेट करें</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>ड्राई रन चल रहा है…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>ड्राई रन रोकें</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>ड्राई रन रोका गया</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>ड्राई रन — आपके पीसी पर कुछ भी नहीं बदला गया।</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>चालू करें</value>
   </data>

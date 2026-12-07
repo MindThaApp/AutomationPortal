@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>发现 {0}，但没有匹配的开头。请删除它，或重新添加开头。</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>试运行：已跳过“{0}”（无副作用）</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>试运行：将提示选择（{0}）</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>试运行：将保存“{0}”</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>试运行：将等待 {0} 秒</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>该快捷方式已不存在，可能已被删除。</value>
   </data>

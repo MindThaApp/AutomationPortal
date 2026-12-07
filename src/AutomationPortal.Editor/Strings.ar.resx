@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>نسخ الكتلة</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>الخطوة {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>تشغيل تجريبي — لا يتم تغيير أي ملفات أو تطبيقات أو رسائل</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>تشغيل تجريبي</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>تنفيذ الاختصار خطوة بخطوة أو محاكاته دون تغيير الملفات أو تشغيل التطبيقات أو إرسال الرسائل</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>انتهى التشغيل التجريبي خلال {0} — لم يتغير شيء</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>تشغيل تجريبي (دون تغييرات)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>تشغيل تجريبي خطوة بخطوة</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>الخطوة _التالية</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>الخطوة التالية</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>توقف التشغيل التجريبي مؤقتًا قبل "{0}". اختر الخطوة التالية لمحاكاتها.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>توقف التشغيل التجريبي مؤقتًا. اختر الخطوة التالية للمتابعة.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>التشغيل حتى ال_نهاية</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>التشغيل حتى النهاية</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>إيقاف التوقف المؤقت ومحاكاة الخطوات المتبقية</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>جارٍ التشغيل التجريبي…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>إيقاف التشغيل التجريبي</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>تم إيقاف التشغيل التجريبي</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>تشغيل تجريبي — لم يتم تغيير أي شيء على جهازك.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>تشغيل</value>
   </data>

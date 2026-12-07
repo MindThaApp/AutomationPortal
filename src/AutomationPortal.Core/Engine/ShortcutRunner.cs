@@ -29,6 +29,7 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         public required RunScope Scope;
         public readonly List<StepLog> Steps = new();
+        public readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> StepDryRunNotes = new();
         public bool Truncated;
     }
 
@@ -91,6 +92,7 @@ public sealed class ShortcutRunner : IShortcutRunner
         var started = DateTimeOffset.Now;
         var sw = Stopwatch.StartNew();
         var scope = new RunScope(_services, shortcut.Name, input, options, shortcut.Id);
+        if (options.DryRun && options.Preview is null) scope.DryRunPlan = new FileChangePlan();
         var rs = new RunState { Scope = scope };
         var status = RunStatus.Succeeded;
         var output = ContentValue.Empty;
@@ -162,9 +164,10 @@ public sealed class ShortcutRunner : IShortcutRunner
             RunId = scope.RunId, TempFolder = options.KeepTemp ? scope.CreatedTempFolder : null, ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Source = options.Source,
             Status = status, Output = output, ErrorMessage = error, FailedStepUid = failedUid,
             Started = started, Duration = sw.Elapsed, Steps = rs.Steps.ToList(), StepsTruncated = rs.Truncated,
+            IsDryRun = options.DryRun, DryRunPlan = options.DryRun ? scope.ActivePlan : null,
         };
 
-        if (options.RecordHistory && options.Depth == 0 && options.Source != RunSource.Nested && _services.HistoryOrNull is { } history)
+        if (options.RecordHistory && !options.DryRun && options.Preview is null && options.Depth == 0 && options.Source != RunSource.Nested && _services.HistoryOrNull is { } history)
         {
             try { history.Add(result.ToRecord()); } catch { /* history must never break a run */ }
         }
@@ -240,7 +243,7 @@ public sealed class ShortcutRunner : IShortcutRunner
                     return clip;
                 }
             case WhenNoInput.StopAndSay:
-                if (_services.UserInteractionOrNull is { } ui)
+                if (!scope.Options.DryRun && _services.UserInteractionOrNull is { } ui)
                     await ui.ShowAlertAsync(shortcut.Name, "This shortcut needs something to work on. Select something first, then run it again.", false, scope.Token).ConfigureAwait(false);
                 return null;
             default: return input;
@@ -278,11 +281,84 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         if (a.Disabled || a.ActionId == FlowIds.Comment) return Task.FromResult(input);
         var action = _registry.Get(a.ActionId);
+        if (rs.Scope.Options.DryRun) return DryRunActionAsync(a, action, input, rs);
         if (rs.Scope.Options.Preview is { } plan) return PreviewActionAsync(a, action, input, rs, plan);
         return ExecStepAsync(a, input, rs, ctx =>
         {
             if (action is null) throw new ActionException(Strings.Format("ShortcutRunner_ThisStepUsesAn", a.ActionId));
             return action.RunAsync(ctx);
+        });
+    }
+
+    /// <summary>
+    /// Dry-run mode: every step runs through <see cref="ExecStepAsync"/> (so step-through hooks and observers see each step),
+    /// read-only steps and file planners evaluate without mutating anything, <c>var.saveValue</c>/<c>flow.wait</c> simulate safely,
+    /// and mutating/external/UI steps are skipped without side effects.
+    /// </summary>
+    private Task<ContentValue> DryRunActionAsync(ActionInstance a, ShortcutAction? action, ContentValue input, RunState rs)
+    {
+        return ExecStepAsync(a, input, rs, async ctx =>
+        {
+            if (action is null) throw new ActionException(Strings.Format("ShortcutRunner_ThisStepUsesAn", a.ActionId));
+
+            if (a.ActionId.Equals(FlowIds.Wait, StringComparison.OrdinalIgnoreCase))
+            {
+                var time = await ctx.GetDurationAsync("seconds", TimeSpan.FromSeconds(1)).ConfigureAwait(false);
+                var sec = Math.Max(0, time.TotalSeconds).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                var note = Strings.Format("DryRun_WouldWait", sec);
+                rs.StepDryRunNotes[a.Uid] = note;
+                ctx.Log(note);
+                return ctx.Input;
+            }
+
+            if (a.ActionId.Equals("var.saveValue", StringComparison.OrdinalIgnoreCase))
+            {
+                var key = (await ctx.GetTextAsync("key")).Trim();
+                if (key.Length == 0) throw new ActionException(Strings.Get("VariableAndUiActions_GiveTheSavedValue"));
+                var val = await ctx.GetContentAsync("value").ConfigureAwait(false);
+                ctx.Scope.DryRunSavedValues[key] = val;
+                var note = Strings.Format("DryRun_WouldSaveValue", key);
+                rs.StepDryRunNotes[a.Uid] = note;
+                ctx.Log(note);
+                return ctx.Input;
+            }
+
+            if (a.ActionId.Equals("var.loadValue", StringComparison.OrdinalIgnoreCase))
+            {
+                var key = (await ctx.GetTextAsync("key")).Trim();
+                if (ctx.Scope.DryRunSavedValues.TryGetValue(key, out var sim)) return sim;
+                return ctx.Services.KeyValuesOrNull?.Get(key) ?? await ctx.GetContentAsync("fallback").ConfigureAwait(false);
+            }
+
+            if (a.ActionId.Equals(FlowIds.RunShortcut, StringComparison.OrdinalIgnoreCase))
+                return await action.RunAsync(ctx).ConfigureAwait(false);
+
+            if (action is IPlansFileChanges planner)
+            {
+                var plan = rs.Scope.ActivePlan!;
+                var beforeCount = plan.Changes.Count;
+                var planned = await planner.PlanAsync(ctx, plan).ConfigureAwait(false);
+                var added = plan.Changes.Skip(beforeCount).ToList();
+                if (added.Count > 0)
+                {
+                    var note = string.Join("; ", added.Take(3).Select(c => c.Describe()));
+                    if (added.Count > 3) note += $" (+{added.Count - 3})";
+                    rs.StepDryRunNotes[a.Uid] = note;
+                    ctx.Log(note);
+                }
+                return planned;
+            }
+
+            if (FilePreview.ReadOnlyActionIds.Contains(a.ActionId))
+                return await action.RunAsync(ctx).ConfigureAwait(false);
+
+            var title = _registry.Describe(a.ActionId)?.Title ?? a.ActionId;
+            var doesNotChangeFiles = FilePreview.DoesNotChangeFiles(a.ActionId);
+            rs.Scope.ActivePlan?.Add(new PlannedChange(doesNotChangeFiles ? PlannedChangeKind.NotRun : PlannedChangeKind.CantPreview, title));
+            var skipNote = Strings.Format("DryRun_SkippedSideEffects", title);
+            rs.StepDryRunNotes[a.Uid] = skipNote;
+            ctx.Log(skipNote);
+            return ContentValue.Empty;
         });
     }
 
@@ -314,6 +390,19 @@ public sealed class ShortcutRunner : IShortcutRunner
     private async Task<ContentValue> ExecMenuAsync(MenuNode n, ContentValue input, RunState rs)
     {
         if (n.Start.Disabled || n.Branches.Count == 0) return input;
+        if (rs.Scope.Options.DryRun)
+        {
+            var labelsDry = string.Join(", ", n.Branches.Select(b => b.Label));
+            return await ExecStepAsync(n.Start, input, rs, ctx =>
+            {
+                var title = _registry.Describe(n.Start.ActionId)?.Title ?? "Choose from Menu";
+                rs.Scope.ActivePlan?.Add(new PlannedChange(PlannedChangeKind.CantPreview, title, Note: "it asks you to choose"));
+                var note = Strings.Format("DryRun_WouldChooseMenu", labelsDry);
+                rs.StepDryRunNotes[n.Start.Uid] = note;
+                ctx.Log(note);
+                return Task.FromResult(ContentValue.Empty);
+            }).ConfigureAwait(false);
+        }
         if (rs.Scope.Options.Preview is { } plan)
         {
             // A preview never asks; what the chosen branch would do can't be known.
@@ -396,7 +485,7 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         var scope = rs.Scope;
         var descriptor = _registry.Describe(a.ActionId) ?? UnknownDescriptor(a.ActionId);
-        var attempts = a.OnError.Mode == ErrorMode.Retry && scope.Options.Preview is null ? 1 + Math.Max(0, a.OnError.Retries) : 1;
+        var attempts = a.OnError.Mode == ErrorMode.Retry && scope.Options.Preview is null && !scope.Options.DryRun ? 1 + Math.Max(0, a.OnError.Retries) : 1;
         if (scope.Options.BeforeStep is { } before)
         {
             await before(new BeforeStepInfo(a.Uid, a.ActionId, descriptor.Title)).ConfigureAwait(false);
@@ -415,7 +504,9 @@ public sealed class ShortcutRunner : IShortcutRunner
                 output ??= ContentValue.Empty;
                 scope.Outputs[a.Uid] = output;
                 if (descriptor.SensitiveOutput) scope.SensitiveOutputs[a.Uid] = 0;
-                Log(rs, a, descriptor, sw.Elapsed, output, null);
+                var dryNote = rs.StepDryRunNotes.TryRemove(a.Uid, out var n) ? n : null;
+                Log(rs, a, descriptor, sw.Elapsed, output, null, dryNote);
+                if (dryNote is not null) Observe(o => o.OnStepNote(a.Uid, dryNote), scope);
                 Observe(o => o.OnStepFinished(a.Uid, output, sw.Elapsed, null), scope);
                 return output;
             }
@@ -431,7 +522,7 @@ public sealed class ShortcutRunner : IShortcutRunner
                     await Task.Delay(TimeSpan.FromSeconds(Math.Max(0, a.OnError.RetryDelaySeconds)), scope.Token).ConfigureAwait(false);
                     continue;
                 }
-                Log(rs, a, descriptor, sw.Elapsed, ContentValue.Empty, message);
+                Log(rs, a, descriptor, sw.Elapsed, ContentValue.Empty, message, null);
                 Observe(o => o.OnStepFinished(a.Uid, ContentValue.Empty, sw.Elapsed, message), scope);
                 if (a.OnError.Mode == ErrorMode.Continue)
                 {
@@ -452,7 +543,7 @@ public sealed class ShortcutRunner : IShortcutRunner
         try { call(o); } catch { /* observers must not break runs */ }
     }
 
-    private static void Log(RunState rs, ActionInstance a, ActionDescriptor d, TimeSpan time, ContentValue output, string? error)
+    private static void Log(RunState rs, ActionInstance a, ActionDescriptor d, TimeSpan time, ContentValue output, string? error, string? dryRunNote)
     {
         lock (rs.Steps)
         {
@@ -461,6 +552,7 @@ public sealed class ShortcutRunner : IShortcutRunner
             {
                 Uid = a.Uid, ActionId = a.ActionId, Title = d.Title, DurationMs = time.TotalMilliseconds,
                 OutputPreview = d.SensitiveOutput && !output.IsEmpty ? "(hidden)" : ContentFormat.Truncate(output.AsText(), 200), Error = error,
+                DryRunNote = dryRunNote,
             });
         }
     }

@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Copier le bloc</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Étape {0} : {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Test à blanc — aucun fichier, application ou message modifié</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Test à blanc</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Exécuter pas à pas ou simuler ce raccourci sans modifier de fichiers, lancer d’applications ni envoyer de messages</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Test à blanc terminé en {0} — rien n’a été modifié</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Test à blanc (aucune modification)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Test à blanc pas à pas</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Étape suivante</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Étape suivante</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Test à blanc en pause avant « {0} ». Choisissez Étape suivante pour la simuler.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Test à blanc en pause. Choisissez Étape suivante pour continuer.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Continuer jusqu’à la _fin</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Continuer jusqu’à la fin</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Ne plus marquer de pause et simuler les étapes restantes</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Test à blanc en cours…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Arrêter le test à blanc</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Test à blanc arrêté</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Test à blanc — rien n’a été modifié sur votre PC.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Activer</value>
   </data>

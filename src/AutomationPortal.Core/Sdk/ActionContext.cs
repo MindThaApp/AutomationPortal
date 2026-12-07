@@ -31,8 +31,10 @@ public sealed class ActionContext
     public string RunId => _scope.RunId;
     public RunSource Source => _scope.Options.Source;
 
-    /// <summary>The plan being filled when the shortcut runs in preview ("Show what it would do"); null in a real run.</summary>
-    public FileChangePlan? Preview => _scope.Options.Preview;
+    /// <summary>The plan being filled when the shortcut runs in preview or dry-run; null in a normal run.</summary>
+    public FileChangePlan? Preview => _scope.ActivePlan;
+    /// <summary>True when running in non-mutating <see cref="RunOptions.DryRun"/> mode.</summary>
+    public bool IsDryRun => _scope.Options.DryRun;
 
     /// <summary>Nobody is watching: the run was started by a schedule, a trigger or a reminder.</summary>
     public bool Unattended => Source is RunSource.Automation or RunSource.Reminder;
@@ -200,8 +202,8 @@ public sealed class ActionContext
     /// <summary>Downloads a URL into the run's temp folder using the shared HttpClient.</summary>
     public async Task<PathItem> DownloadAsync(Uri url)
     {
-        // A preview never reaches the web.
-        if (Preview is not null) throw new ActionException(Strings.Format("ActionContext_CanTPreviewIt", url));
+        // A preview or dry run never reaches the web.
+        if (Preview is not null || IsDryRun) throw new ActionException(Strings.Format("ActionContext_CanTPreviewIt", url));
         try
         {
             using var response = await Services.Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, CancellationToken).ConfigureAwait(false);

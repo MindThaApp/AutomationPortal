@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Найдено {0} без соответствующего начала. Удалите его или добавьте начало обратно.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Пробный запуск: «{0}» пропущено (без побочных эффектов)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Пробный запуск: запросил бы выбор ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Пробный запуск: сохранил бы «{0}»</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Пробный запуск: ожидал бы {0} с</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Такого ярлыка больше нет. Возможно, он был удалён.</value>
   </data>

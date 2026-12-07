@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>ブロックをコピー</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>ステップ {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>ドライラン — ファイル、アプリ、メッセージは変更されません</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>ドライラン</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>ファイルを変更せず、アプリを起動せず、メッセージを送信せずにこのショートカットをステップ実行またはシミュレートします</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>ドライランが {0} で完了しました — 何も変更されませんでした</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>ドライラン（変更なし）</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>ドライランをステップ実行</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>次のステップ(_N)</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>次のステップ</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>「{0}」の前でドライランを一時停止しています。「次のステップ」を選んでシミュレートしてください。</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>ドライランを一時停止しています。「次のステップ」を選んで続行してください。</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>最後まで実行(_T)</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>最後まで実行</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>一時停止を解除して残りのステップをシミュレートします</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>ドライランを実行中…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>ドライランを停止</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>ドライランを停止しました</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>ドライラン — PC 上のものは何も変更されませんでした。</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>オンにする</value>
   </data>

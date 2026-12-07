@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>發現沒有對應開頭的 {0}。請刪除它或重新加回開頭。</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>試執行：已略過「{0}」（無副作用）</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>試執行：將提示選擇（{0}）</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>試執行：將儲存「{0}」</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>試執行：將等待 {0} 秒</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>該捷徑已不存在，可能已被刪除。</value>
   </data>

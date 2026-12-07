@@ -21,6 +21,10 @@ internal sealed partial class EditorViewModel : ObservableObject
     private readonly DispatcherTimer _saveTimer;
     private readonly DispatcherTimer _validateTimer;
     private readonly DispatcherTimer _runTimer;
+    private readonly Action<string> _onRunStepChanged;
+    private readonly Action _onRunVarsChanged;
+    private readonly Action _onRunStateChangedAsync;
+    private readonly Action _onRunPausedChangedAsync;
     private readonly Dictionary<ActionInstance, ActionRowViewModel> _rowByAction = new();
     private readonly Dictionary<string, ActionRowViewModel> _rowByUid = new();
     private readonly HashSet<string> _pendingStepUids = new();
@@ -53,10 +57,14 @@ internal sealed partial class EditorViewModel : ObservableObject
         _runTimer.Tick += (_, _) => FlushRunUpdates();
 
         Doc.Changed += OnDocChanged;
-        Run.StepChanged += uid => { lock (_pendingGate) _pendingStepUids.Add(uid); };
-        Run.VariablesChanged += () => _varsDirty = true;
-        Run.RunStateChanged += () => _ui.BeginInvoke(new System.Action(OnRunStateChanged));
-        Run.PausedChanged += () => _ui.BeginInvoke(new System.Action(OnPausedChanged));
+        _onRunStepChanged = uid => { lock (_pendingGate) _pendingStepUids.Add(uid); };
+        _onRunVarsChanged = () => _varsDirty = true;
+        _onRunStateChangedAsync = () => _ui.BeginInvoke(new System.Action(OnRunStateChanged));
+        _onRunPausedChangedAsync = () => _ui.BeginInvoke(new System.Action(OnPausedChanged));
+        Run.StepChanged += _onRunStepChanged;
+        Run.VariablesChanged += _onRunVarsChanged;
+        Run.RunStateChanged += _onRunStateChangedAsync;
+        Run.PausedChanged += _onRunPausedChangedAsync;
         context.Library.Changed += OnLibraryChanged;
 
         Reconcile();
@@ -89,6 +97,7 @@ internal sealed partial class EditorViewModel : ObservableObject
     [ObservableProperty] private string _saveStatus = "";
     [ObservableProperty] private string? _saveError;
     [ObservableProperty] private bool _isRunning;
+    [ObservableProperty] private bool _isDryRun;
     /// <summary>The run is waiting before a step (step by step, or a Pause here step).</summary>
     [ObservableProperty] private bool _isPaused;
     [ObservableProperty] private string _statusText = "Ready";
@@ -628,6 +637,11 @@ internal sealed partial class EditorViewModel : ObservableObject
     public void Detach()
     {
         _saveTimer.Stop(); _validateTimer.Stop(); _runTimer.Stop();
+        Doc.Changed -= OnDocChanged;
+        Run.StepChanged -= _onRunStepChanged;
+        Run.VariablesChanged -= _onRunVarsChanged;
+        Run.RunStateChanged -= _onRunStateChangedAsync;
+        Run.PausedChanged -= _onRunPausedChangedAsync;
         Context.Library.Changed -= OnLibraryChanged;
         Run.Cancel();
         Run.DiscardTemp();
@@ -637,15 +651,33 @@ internal sealed partial class EditorViewModel : ObservableObject
 
     /// <param name="input">What to run on instead of the sample files.</param>
     /// <param name="previewPicks">The files and folders picked for a preview just before; the run uses them instead of asking again.</param>
-    public async Task RunAsync(int? fromIndex = null, ContentValue? input = null, PreviewPicks? previewPicks = null)
+    public Task RunAsync(int? fromIndex = null, ContentValue? input = null, PreviewPicks? previewPicks = null) =>
+        RunCoreAsync(fromIndex, input, previewPicks, dryRun: false);
+
+    /// <summary>Runs the shortcut in non-mutating dry-run mode (no files, apps, messages or history changed).</summary>
+    public Task RunDryRunAsync(int? fromIndex = null, ContentValue? input = null) =>
+        RunCoreAsync(fromIndex, input, previewPicks: null, dryRun: true);
+
+    /// <summary>Runs the shortcut in dry-run mode with a pause before every step.</summary>
+    public Task RunDryRunStepByStepAsync(int? fromIndex = null, ContentValue? input = null)
+    {
+        if (Run.IsRunning) return Task.CompletedTask;
+        Run.StepByStep = true;
+        return RunDryRunAsync(fromIndex, input);
+    }
+
+    private async Task RunCoreAsync(int? fromIndex, ContentValue? input, PreviewPicks? previewPicks, bool dryRun)
     {
         if (Run.IsRunning) return;
         SaveNow();
         var working = Doc.Shortcut.Clone();
+        IsDryRun = dryRun;
         IsRunning = true;
-        StatusText = fromIndex is null ? "Running…" : Strings.Get("EditorViewModel_RunningFromHere");
+        StatusText = dryRun
+            ? Strings.Get("DryRun_Running")
+            : fromIndex is null ? "Running…" : Strings.Get("EditorViewModel_RunningFromHere");
         _runTimer.Start();
-        try { await Run.RunAsync(working, Context.Runner, fromIndex, input ?? SampleInput, previewPicks).ConfigureAwait(true); }
+        try { await Run.RunAsync(working, Context.Runner, fromIndex, input ?? SampleInput, previewPicks, dryRun).ConfigureAwait(true); }
         finally
         {
             _runTimer.Stop();
@@ -684,10 +716,15 @@ internal sealed partial class EditorViewModel : ObservableObject
         IsPaused = Run.IsPaused;
         if (Run.IsPaused)
         {
-            var title = Run.PausedUid is { } u && _rowByUid.TryGetValue(u, out var row) ? row.Descriptor?.Title : null;
-            StatusText = title is null ? "Paused. Press Next step to continue." : $"Paused before \"{title}\". Press Next step to continue.";
+            var pausedRow = Run.PausedUid is { } u && _rowByUid.TryGetValue(u, out var row) ? row : null;
+            var title = pausedRow?.Descriptor?.Title;
+            if (Run.IsDryRun)
+                StatusText = title is null ? Strings.Get("DryRun_PausedGeneric") : Strings.Format("DryRun_PausedBefore", title);
+            else
+                StatusText = title is null ? "Paused. Press Next step to continue." : $"Paused before \"{title}\". Press Next step to continue.";
+            if (pausedRow is not null) RequestScrollTo?.Invoke(pausedRow.Action);
         }
-        else if (Run.IsRunning) StatusText = "Running…";
+        else if (Run.IsRunning) StatusText = Run.IsDryRun ? Strings.Get("DryRun_Running") : "Running…";
         FlushRunUpdates();
     }
 
@@ -696,11 +733,24 @@ internal sealed partial class EditorViewModel : ObservableObject
     private void OnRunStateChanged()
     {
         IsRunning = Run.IsRunning;
+        IsDryRun = Run.IsDryRun;
         if (!Run.IsRunning) { Run.StepByStep = false; IsPaused = false; }
         var r = Run.LastResult;
         if (Run.IsRunning) return;
         LastResult = r;
         if (r is null) { StatusText = "Ready"; return; }
+        if (r.IsDryRun)
+        {
+            StatusText = r.Status switch
+            {
+                RunStatus.Succeeded => Strings.Format("DryRun_Finished", ActionRowViewModel.FormatDuration(r.Duration)),
+                RunStatus.Failed => r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"),
+                RunStatus.Cancelled => Strings.Get("DryRun_Stopped"),
+                RunStatus.Stopped => Strings.Get("DryRun_Stopped"),
+                _ => Strings.Get("DryRun_Stopped"),
+            };
+            return;
+        }
         StatusText = r.Status switch
         {
             RunStatus.Succeeded => $"Finished in {ActionRowViewModel.FormatDuration(r.Duration)}",
@@ -717,7 +767,7 @@ internal sealed partial class EditorViewModel : ObservableObject
     /// <summary>The activity lines, oldest first, such as "Step 3: Rename files - done in 0.4 s".</summary>
     public IReadOnlyList<string> ActivityLines()
     {
-        var templates = new RunActivityLog.Templates(Strings.Get("Activity_StepRunning"), Strings.Get("Activity_StepDone"), Strings.Get("Activity_StepFailed"));
+        var templates = new RunActivityLog.Templates(Strings.Get("Activity_StepRunning"), Strings.Get("Activity_StepDone"), Strings.Get("Activity_StepFailed"), Strings.Get("Activity_StepDryRun"));
         return Run.Activity.Snapshot().Select(e =>
         {
             var index = Doc.Actions.FindIndex(a => a.Uid == e.Uid);

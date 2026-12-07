@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Kopiuj blok</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Krok {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Próbne uruchomienie — żadne pliki, aplikacje ani wiadomości nie są zmieniane</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Próbny bieg</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Wykonuj krok po kroku lub symuluj ten skrót bez zmieniania plików, uruchamiania aplikacji i wysyłania wiadomości</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Próbne uruchomienie zakończone w {0} — nic nie zmieniono</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Próbne uruchomienie (bez zmian)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Próbne uruchomienie krok po kroku</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Następny krok</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Następny krok</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Próbne uruchomienie wstrzymane przed „{0}”. Wybierz Następny krok, aby go zasymulować.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Próbne uruchomienie wstrzymane. Wybierz Następny krok, aby kontynuować.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Uruchom _do końca</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Uruchom do końca</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Przestań wstrzymywać i zasymuluj pozostałe kroki</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Trwa próbne uruchomienie…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Zatrzymaj próbne uruchomienie</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Próbne uruchomienie zatrzymane</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Próbne uruchomienie — nic nie zmieniono na komputerze.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Włącz</value>
   </data>

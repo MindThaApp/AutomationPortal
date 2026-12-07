@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Копировать блок</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Шаг {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Пробный запуск — файлы, программы и сообщения не изменяются</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Пробный запуск</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Пошагово или целиком симулировать быструю команду без изменения файлов, запуска программ и отправки сообщений</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Пробный запуск завершён за {0} — ничего не изменено</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Пробный запуск (без изменений)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Пробный запуск по шагам</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Следующий шаг</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Следующий шаг</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Пробный запуск приостановлен перед «{0}». Нажмите «Следующий шаг» для симуляции.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Пробный запуск приостановлен. Нажмите «Следующий шаг», чтобы продолжить.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>До _конца</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>До конца</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Снять паузу и симулировать оставшиеся шаги</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Выполняется пробный запуск…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Остановить пробный запуск</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Пробный запуск остановлен</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Пробный запуск — на вашем ПК ничего не изменено.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Включить</value>
   </data>

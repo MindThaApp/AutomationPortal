@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Copia blocco</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Passaggio {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Prova a vuoto — nessun file, app o messaggio modificato</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Prova a vuoto</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Esegui passo passo o simula questo comando rapido senza modificare file, avviare app o inviare messaggi</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Prova a vuoto completata in {0} — nessuna modifica effettuata</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Prova a vuoto (nessuna modifica)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Prova a vuoto passo passo</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Passaggio successivo</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Passaggio successivo</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Prova a vuoto in pausa prima di «{0}». Scegli Passaggio successivo per simularlo.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Prova a vuoto in pausa. Scegli Passaggio successivo per continuare.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Esegui _fino alla fine</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Esegui fino alla fine</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Interrompi la pausa e simula i passaggi rimanenti</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Prova a vuoto in corso…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Ferma</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Interrompi la prova a vuoto</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Prova a vuoto interrotta</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Prova a vuoto — nulla è stato modificato sul PC.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Attiva</value>
   </data>

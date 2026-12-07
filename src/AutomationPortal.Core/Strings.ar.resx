@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>تم العثور على {0} بدون بداية مطابقة. احذفه أو أعد إضافة البداية.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>تشغيل تجريبي: تم تخطي "{0}" (دون آثار جانبية)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>تشغيل تجريبي: سيطلب الاختيار ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>تشغيل تجريبي: سيحفظ "{0}"</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>تشغيل تجريبي: سينتظر {0} ث</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>هذا الاختصار لم يعد موجودًا. ربما تم حذفه.</value>
   </data>

@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>{0} मिला, लेकिन उसकी मेल खाती शुरुआत नहीं है। इसे हटाएँ या शुरुआत वापस जोड़ें।</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>ड्राई रन: "{0}" छोड़ा गया (कोई दुष्प्रभाव नहीं)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>ड्राई रन: चुनने के लिए कहेगा ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>ड्राई रन: "{0}" सहेजेगा</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>ड्राई रन: {0} से. प्रतीक्षा करेगा</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>वह शॉर्टकट अब मौजूद नहीं है। शायद उसे हटा दिया गया है।</value>
   </data>

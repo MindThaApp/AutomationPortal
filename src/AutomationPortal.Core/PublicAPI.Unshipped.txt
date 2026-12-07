@@ -350,3 +350,13 @@ static AutomationPortal.Core.PackageCapabilities.ManifestTextDeclaresUnvirtualiz
 static AutomationPortal.Core.PackageCapabilities.Override.get -> bool?
 static AutomationPortal.Core.PackageCapabilities.Override.set -> void
 static AutomationPortal.Core.PackageCapabilities.UnvirtualizedWritesAllowed.get -> bool
+AutomationPortal.Core.ActionContext.IsDryRun.get -> bool
+AutomationPortal.Core.IRunObserver.OnStepNote(string! uid, string! note) -> void
+AutomationPortal.Core.RunOptions.DryRun.get -> bool
+AutomationPortal.Core.RunOptions.DryRun.set -> void
+AutomationPortal.Core.RunResult.DryRunPlan.get -> AutomationPortal.Core.FileChangePlan?
+AutomationPortal.Core.RunResult.DryRunPlan.init -> void
+AutomationPortal.Core.RunResult.IsDryRun.get -> bool
+AutomationPortal.Core.RunResult.IsDryRun.init -> void
+AutomationPortal.Core.StepLog.DryRunNote.get -> string?
+AutomationPortal.Core.StepLog.DryRunNote.set -> void

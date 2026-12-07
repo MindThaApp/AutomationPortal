@@ -140,6 +140,25 @@
   <data name="ActionRowView_DeleteWholeBlock" xml:space="preserve"><value>Delete whole block</value></data>
   <data name="ActionRowView_DuplicateBlock" xml:space="preserve"><value>Duplicate block</value></data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve"><value>Copy block</value></data>
+  <data name="Activity_StepDryRun" xml:space="preserve"><value>Step {0}: {1} - {2}</value></data>
+  <data name="DryRun_BarTitle" xml:space="preserve"><value>Dry run — no files, apps or messages are changed</value></data>
+  <data name="DryRun_Button" xml:space="preserve"><value>Dry run</value></data>
+  <data name="DryRun_ButtonTip" xml:space="preserve"><value>Step through or simulate this shortcut without changing files, launching apps or sending messages</value></data>
+  <data name="DryRun_Finished" xml:space="preserve"><value>Dry run finished in {0} — nothing was changed</value></data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve"><value>Dry run (no changes)</value></data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve"><value>Dry run step by step</value></data>
+  <data name="DryRun_NextStep" xml:space="preserve"><value>_Next step</value></data>
+  <data name="DryRun_NextStepName" xml:space="preserve"><value>Next step</value></data>
+  <data name="DryRun_PausedBefore" xml:space="preserve"><value>Dry run paused before "{0}". Choose Next step to simulate it.</value></data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve"><value>Dry run paused. Choose Next step to continue.</value></data>
+  <data name="DryRun_RunToEnd" xml:space="preserve"><value>Run _to end</value></data>
+  <data name="DryRun_RunToEndName" xml:space="preserve"><value>Run to end</value></data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve"><value>Stop pausing and simulate the remaining steps</value></data>
+  <data name="DryRun_Running" xml:space="preserve"><value>Dry running…</value></data>
+  <data name="DryRun_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="DryRun_StopTip" xml:space="preserve"><value>Stop the dry run</value></data>
+  <data name="DryRun_Stopped" xml:space="preserve"><value>Dry run stopped</value></data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve"><value>Dry run — nothing on your PC was changed.</value></data>
   <data name="ActionRowView_TurnOn" xml:space="preserve"><value>Turn on</value></data>
   <data name="ActionRowView_TurnOff" xml:space="preserve"><value>Turn off</value></data>
   <data name="ActionRowView_RenameResult" xml:space="preserve"><value>Rename result…</value></data>

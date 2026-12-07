@@ -18,6 +18,8 @@ public interface IRunObserver
     bool OnFileNotHandled(string path) => false;
     /// <summary>A file change the run recorded in its journal (made, moved, renamed, replaced, changed or deleted). Observation only.</summary>
     void OnFileRecorded(FileChangeKind kind, string path, string? from) { }
+    /// <summary>Optional dry-run note for a step (e.g. simulated skip or planned file change). Observation only.</summary>
+    void OnStepNote(string uid, string note) { }
 }
 
 public sealed class RunOptions
@@ -61,6 +63,11 @@ public sealed class RunOptions
     /// </summary>
     public PreviewPicks? PreviewPicks { get; set; }
     /// <summary>
+    /// Dry-run mode: evaluates control flow, variables, and read-only steps (plus file-change plans) step-by-step without modifying
+    /// files, launching programs, sending messages or requests, writing saved values, or recording run history.
+    /// </summary>
+    public bool DryRun { get; set; }
+    /// <summary>
     /// Who the host runs this for. A caller of kind "ai" is asked about first through <see cref="IUserInteraction.ShowAlertAsync"/>
     /// (top-level runs only); without an answer of yes, or with no way to ask, nothing runs. Null changes nothing.
     /// </summary>
@@ -94,6 +101,10 @@ public sealed class RunResult
     public IReadOnlyList<StepLog> Steps { get; init; } = Array.Empty<StepLog>();
     /// <summary>True when more than 500 steps ran and the log was cut short.</summary>
     public bool StepsTruncated { get; init; }
+    /// <summary>True when this run was executed in <see cref="RunOptions.DryRun"/> mode.</summary>
+    public bool IsDryRun { get; init; }
+    /// <summary>Planned file changes collected during a dry-run (null for normal runs).</summary>
+    public FileChangePlan? DryRunPlan { get; init; }
 
     public bool Succeeded => Status == RunStatus.Succeeded;
 

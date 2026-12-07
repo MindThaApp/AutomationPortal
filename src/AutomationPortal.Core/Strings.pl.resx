@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Znaleziono {0} bez pasującego początku. Usuń go lub przywróć początek.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Próbne uruchomienie: pominięto „{0}” (bez skutków ubocznych)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Próbne uruchomienie: poproszono by o wybór ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Próbne uruchomienie: zapisano by „{0}”</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Próbne uruchomienie: oczekiwano by {0} s</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Ten skrót już nie istnieje. Mógł zostać usunięty.</value>
   </data>

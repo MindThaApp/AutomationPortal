@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Kopiera block</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Steg {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Testkörning — inga filer, appar eller meddelanden ändras</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Testkör</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Stega igenom eller simulera denna genväg utan att ändra filer, starta appar eller skicka meddelanden</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Testkörningen slutfördes på {0} — inget ändrades</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Testkör (inga ändringar)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Testkör steg för steg</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Nästa steg</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Nästa steg</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Testkörningen pausad före "{0}". Välj Nästa steg för att simulera det.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Testkörningen pausad. Välj Nästa steg för att fortsätta.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Kör _till slutet</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Kör till slutet</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Sluta pausa och simulera återstående steg</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Testkör…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Stoppa</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Stoppa testkörningen</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Testkörningen stoppades</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Testkörning — inget på din dator ändrades.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Slå på</value>
   </data>

@@ -30,6 +30,11 @@ public sealed class RunScope
 
     /// <summary>Named variables (case-insensitive).</summary>
     public ConcurrentDictionary<string, ContentValue> Variables { get; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>In-memory saved values used during a dry-run so <c>var.saveValue</c> never writes to <see cref="IKeyValueStore"/>.</summary>
+    internal ConcurrentDictionary<string, ContentValue> DryRunSavedValues { get; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Planned file changes collected during a dry-run when <see cref="RunOptions.Preview"/> wasn't already supplied.</summary>
+    internal FileChangePlan? DryRunPlan { get; set; }
+    internal FileChangePlan? ActivePlan => Options.Preview ?? DryRunPlan;
     /// <summary>Latest output of each executed action, by uid (magic variables).</summary>
     public ConcurrentDictionary<string, ContentValue> Outputs { get; } = new();
     /// <summary>Uids of the steps whose output is private (<see cref="ActionDescriptor.SensitiveOutput"/>).</summary>

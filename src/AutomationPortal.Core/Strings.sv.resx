@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Hittade {0} utan en matchande början. Ta bort den eller lägg tillbaka början.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Testkörning: hoppade över "{0}" (inga biverkningar)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Testkörning: skulle be dig välja ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Testkörning: skulle spara "{0}"</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Testkörning: skulle vänta {0} s</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Den genvägen finns inte längre. Den kan ha tagits bort.</value>
   </data>

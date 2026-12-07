@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>คัดลอกบล็อก</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>ขั้นตอนที่ {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>การทดสอบรัน — ไม่มีการเปลี่ยนไฟล์ แอป หรือข้อความใดๆ</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>ทดสอบรัน</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>ทำทีละขั้นตอนหรือจำลองทางลัดนี้โดยไม่เปลี่ยนไฟล์ เปิดแอป หรือส่งข้อความ</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>ทดสอบรันเสร็จสิ้นใน {0} — ไม่มีการเปลี่ยนแปลงใดๆ</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>ทดสอบรัน (ไม่เปลี่ยนแปลง)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>ทดสอบรันทีละขั้นตอน</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>ขั้นตอน_ถัดไป</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>ขั้นตอนถัดไป</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>หยุดทดสอบรันชั่วคราวก่อน "{0}" เลือก ขั้นตอนถัดไป เพื่อจำลอง</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>หยุดทดสอบรันชั่วคราว เลือก ขั้นตอนถัดไป เพื่อดำเนินการต่อ</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>รันจน_จบ</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>รันจนจบ</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>หยุดการพักและจำลองขั้นตอนที่เหลือ</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>กำลังทดสอบรัน…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>หยุดการทดสอบรัน</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>หยุดการทดสอบรันแล้ว</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>ทดสอบรัน — ไม่มีการเปลี่ยนแปลงใดๆ บนพีซีของคุณ</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>เปิด</value>
   </data>

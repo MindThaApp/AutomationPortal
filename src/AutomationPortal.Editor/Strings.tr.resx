@@ -420,6 +420,63 @@
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Bloğu kopyala</value>
   </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Adım {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Deneme çalıştırması — hiçbir dosya, uygulama veya ileti değiştirilmez</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Deneme</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Dosyaları değiştirmeden, uygulama başlatmadan veya ileti göndermeden bu kısayolu adım adım deneyin ya da simüle edin</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Deneme çalıştırması {0} içinde tamamlandı — hiçbir şey değiştirilmedi</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Deneme çalıştırması (değişiklik yok)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Adım adım deneme çalıştırması</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Sonraki adım</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Sonraki adım</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Deneme çalıştırması "{0}" öncesinde duraklatıldı. Simüle etmek için Sonraki adım’ı seçin.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Deneme çalıştırması duraklatıldı. Devam etmek için Sonraki adım’ı seçin.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>So_na kadar çalıştır</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Sona kadar çalıştır</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Duraklatmayı bırakın ve kalan adımları simüle edin</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Deneme çalıştırılıyor…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Deneme çalıştırmasını durdur</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Deneme çalıştırması durduruldu</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Deneme çalıştırması — bilgisayarınızda hiçbir şey değiştirilmedi.</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Aç</value>
   </data>
