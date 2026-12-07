@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Te kroki mogą usuwać, zastępować, wymuszać zamknięcie lub uruchamiać elementy: {0}. Nic jeszcze nie jest uruchamiane, a każdy krok możesz najpierw sprawdzić w edytorze.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Rozumiem, otwórz, abym mógł to sprawdzić</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Zaznacz pole powyżej, aby potwierdzić, że przeczytano ostrzeżenie</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Krok {0}: {1} - trwa…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Krok {0}: {1} - gotowe w {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Krok {0}: {1} - niepowodzenie. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(nieznany krok)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktywność</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Uruchom skrót, aby zobaczyć tutaj każdy krok na początku i na końcu.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Kopiuj dziennik aktywności</value></data>
 </root>

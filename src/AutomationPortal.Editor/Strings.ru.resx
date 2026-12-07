@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Эти шаги могут удалять, заменять, принудительно закрывать или запускать объекты: {0}. Пока ничего не выполняется, и вы можете сначала проверить каждый шаг в редакторе.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Понятно, открыть для проверки</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Установите флажок выше, чтобы подтвердить, что вы прочитали предупреждение</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Шаг {0}: {1} - выполняется…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Шаг {0}: {1} - готово за {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Шаг {0}: {1} - сбой. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(неизвестный шаг)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Активность</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Запустите ярлык, и здесь появится каждый шаг при начале и завершении.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Копировать журнал активности</value></data>
 </root>

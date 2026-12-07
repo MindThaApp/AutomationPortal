@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Estas etapas podem excluir, substituir, forçar o fechamento ou executar itens: {0}. Nada é executado ainda, e você pode revisar cada etapa no editor antes.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Entendi, abrir para eu revisar</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Marque a caixa acima para confirmar que você leu o aviso</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Etapa {0}: {1} - em andamento…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Etapa {0}: {1} - concluída em {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Etapa {0}: {1} - falhou. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(etapa desconhecida)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Atividade</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Execute o atalho para ver aqui cada etapa ao começar e terminar.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copiar o registro de atividade</value></data>
 </root>

@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>これらの手順は、項目の削除、置き換え、強制終了、または実行を行う可能性があります: {0}。まだ何も実行されません。事前にエディターで各手順を確認できます。</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>理解しました。確認できるように開く</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>警告を読んだことを確認するには、上のチェックボックスをオンにしてください</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>ステップ {0}: {1} - 実行中…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>ステップ {0}: {1} - {2}で完了</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>ステップ {0}: {1} - 失敗しました。{2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(不明なステップ)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>アクティビティ</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>ショートカットを実行すると、各ステップの開始と終了がここに表示されます。</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>アクティビティログをコピー</value></data>
 </root>

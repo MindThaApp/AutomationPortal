@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Diese Schritte können Dinge löschen, ersetzen, zwangsweise schließen oder ausführen: {0}. Noch wird nichts ausgeführt, und Sie können jeden Schritt vorher im Editor prüfen.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Verstanden, öffnen, damit ich es prüfen kann</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Setzen Sie oben das Häkchen, um zu bestätigen, dass Sie die Warnung gelesen haben</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Schritt {0}: {1} - läuft…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Schritt {0}: {1} - fertig in {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Schritt {0}: {1} - fehlgeschlagen. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(unbekannter Schritt)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktivität</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Führen Sie die Verknüpfung aus, um hier jeden Schritt beim Start und Ende zu sehen.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Aktivitätsprotokoll kopieren</value></data>
 </root>

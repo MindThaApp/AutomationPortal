@@ -26,6 +26,7 @@ internal sealed partial class EditorViewModel : ObservableObject
     private readonly HashSet<string> _pendingStepUids = new();
     private readonly object _pendingGate = new();
     private bool _varsDirty;
+    private int _activityVersion = -1;
     private bool _dirty;
     private bool _saving;
     private bool _existsInLibrary;
@@ -710,8 +711,24 @@ internal sealed partial class EditorViewModel : ObservableObject
         };
     }
 
+    /// <summary>Raised on the UI thread when the run's activity lines changed (a step started or finished, or a new run cleared them).</summary>
+    public event Action? ActivityChanged;
+
+    /// <summary>The activity lines, oldest first, such as "Step 3: Rename files - done in 0.4 s".</summary>
+    public IReadOnlyList<string> ActivityLines()
+    {
+        var templates = new RunActivityLog.Templates(Strings.Get("Activity_StepRunning"), Strings.Get("Activity_StepDone"), Strings.Get("Activity_StepFailed"));
+        return Run.Activity.Snapshot().Select(e =>
+        {
+            var index = Doc.Actions.FindIndex(a => a.Uid == e.Uid);
+            var title = _rowByUid.TryGetValue(e.Uid, out var row) && row.Descriptor?.Title is { Length: > 0 } t ? t : Strings.Get("Activity_UnknownStep");
+            return RunActivityLog.Format(e, index + 1, title, templates, ActionRowViewModel.FormatDuration);
+        }).ToList();
+    }
+
     private void FlushRunUpdates()
     {
+        if (Run.Activity.Version != _activityVersion) { _activityVersion = Run.Activity.Version; ActivityChanged?.Invoke(); }
         string[] uids;
         lock (_pendingGate) { uids = _pendingStepUids.ToArray(); _pendingStepUids.Clear(); }
         foreach (var uid in uids)

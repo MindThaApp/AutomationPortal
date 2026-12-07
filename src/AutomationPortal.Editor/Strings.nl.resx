@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Deze stappen kunnen dingen verwijderen, vervangen, geforceerd sluiten of uitvoeren: {0}. Er wordt nog niets uitgevoerd en u kunt eerst elke stap in de editor bekijken.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Begrepen, open het zodat ik het kan nakijken</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Vink het vakje hierboven aan om te bevestigen dat u de waarschuwing hebt gelezen</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Stap {0}: {1} - bezig…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Stap {0}: {1} - klaar in {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Stap {0}: {1} - mislukt. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(onbekende stap)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Activiteit</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Voer de snelkoppeling uit om hier elke stap te zien bij het starten en afronden.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Activiteitenlogboek kopiëren</value></data>
 </root>

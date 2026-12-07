@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Dessa steg kan ta bort, ersätta, tvångsstänga eller köra saker: {0}. Ingenting körs än, och du kan granska varje steg i redigeraren först.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Jag förstår, öppna så att jag kan granska det</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Markera rutan ovan för att bekräfta att du har läst varningen</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Steg {0}: {1} - pågår…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Steg {0}: {1} - klart på {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Steg {0}: {1} - misslyckades. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(okänt steg)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktivitet</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Kör genvägen för att se varje steg här när det startar och slutar.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Kopiera aktivitetsloggen</value></data>
 </root>

@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>ขั้นตอนเหล่านี้อาจลบ แทนที่ บังคับปิด หรือเรียกใช้รายการ: {0} ตอนนี้ยังไม่มีอะไรทำงาน และคุณตรวจสอบทุกขั้นตอนในตัวแก้ไขได้ก่อน</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>เข้าใจแล้ว เปิดเพื่อให้ฉันตรวจสอบ</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>ทำเครื่องหมายในช่องด้านบนเพื่อยืนยันว่าคุณอ่านคำเตือนแล้ว</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>ขั้นตอนที่ {0}: {1} - กำลังทำงาน…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>ขั้นตอนที่ {0}: {1} - เสร็จใน {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>ขั้นตอนที่ {0}: {1} - ล้มเหลว {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(ขั้นตอนที่ไม่รู้จัก)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>กิจกรรม</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>เรียกใช้ทางลัดเพื่อดูแต่ละขั้นตอนที่นี่เมื่อเริ่มและเสร็จสิ้น</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>คัดลอกบันทึกกิจกรรม</value></data>
 </root>

@@ -23,11 +23,15 @@ internal sealed class ResultsDrawer : Border
     private readonly ContentControl _statusIcon = new() { Focusable = false };
     private readonly ToggleButton _resultTab;
     private readonly ToggleButton _varsTab;
+    private readonly ToggleButton _activityTab;
+    private readonly ScrollViewer _scroll;
     private readonly Wpf.Ui.Controls.Button _details;
     private readonly Wpf.Ui.Controls.Button _undo;
     private readonly HashSet<string> _expandedVars = new();
     private bool _open;
     private bool _showVars;
+    private bool _showActivity;
+    private bool _autoShown;
 
     public ResultsDrawer(EditorViewModel vm)
     {
@@ -84,14 +88,16 @@ internal sealed class ResultsDrawer : Border
         bodyGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         bodyGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         var tabs = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(16, 0, 16, 6) };
-        _resultTab = Tab("Result", () => { _showVars = false; Render(); });
-        _varsTab = Tab("Variables", () => { _showVars = true; Render(); });
+        _resultTab = Tab("Result", () => { _showVars = false; _showActivity = false; Render(); });
+        _varsTab = Tab("Variables", () => { _showVars = true; _showActivity = false; Render(); });
+        _activityTab = Tab(Strings.Get("ResultsDrawer_ActivityTab"), () => { _showVars = false; _showActivity = true; Render(); });
         tabs.Children.Add(_resultTab);
         tabs.Children.Add(_varsTab);
+        tabs.Children.Add(_activityTab);
         bodyGrid.Children.Add(tabs);
-        var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(16, 4, 16, 12), Content = _content, Height = OpenHeight - 46 };
-        Grid.SetRow(scroll, 1);
-        bodyGrid.Children.Add(scroll);
+        _scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(16, 4, 16, 12), Content = _content, Height = OpenHeight - 46 };
+        Grid.SetRow(_scroll, 1);
+        bodyGrid.Children.Add(_scroll);
         _body.Child = bodyGrid;
         Grid.SetRow(_body, 1);
         root.Children.Add(_body);
@@ -99,8 +105,22 @@ internal sealed class ResultsDrawer : Border
 
         _vm.PropertyChanged += OnVmChanged;
         _vm.Inspector.CollectionChanged += (_, _) => { if (_open && _showVars) RenderVariables(); UpdateTabs(); };
+        _vm.ActivityChanged += () => { if (_open && _showActivity) RenderActivity(); };
+        _vm.PropertyChanged += OnPausedForActivity;
         UpdateStatus();
         Render();
+    }
+
+    /// <summary>A step-by-step run waits for the user, so the log opens by itself to show what has happened so far.</summary>
+    private void OnPausedForActivity(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(EditorViewModel.IsRunning) && !_vm.IsRunning) _autoShown = false;
+        if (e.PropertyName != nameof(EditorViewModel.IsPaused) || !_vm.IsPaused || _autoShown) return;
+        _autoShown = true;   // once per run: after that the user's own tab choice stays
+        _showVars = false;
+        _showActivity = true;
+        Render();
+        SetOpen(true);
     }
 
     private ToggleButton Tab(string text, Action click)
@@ -130,6 +150,7 @@ internal sealed class ResultsDrawer : Border
             case nameof(EditorViewModel.LastResult):
                 UpdateStatus();
                 _showVars = false;
+                _showActivity = false;
                 Render();
                 if (_vm.LastResult is { } r && (r.Status == RunStatus.Failed || (r.Status == RunStatus.Succeeded && r.Output.Count > 0))) SetOpen(true);
                 break;
@@ -156,15 +177,43 @@ internal sealed class ResultsDrawer : Border
 
     private void UpdateTabs()
     {
-        _resultTab.IsChecked = !_showVars;
+        _resultTab.IsChecked = !_showVars && !_showActivity;
         _varsTab.IsChecked = _showVars;
+        _activityTab.IsChecked = _showActivity;
         _varsTab.Content = _vm.Inspector.Count > 0 ? $"Variables ({_vm.Inspector.Count})" : "Variables";
     }
 
     private void Render()
     {
         UpdateTabs();
-        if (_showVars) RenderVariables(); else RenderResult();
+        if (_showActivity) RenderActivity();
+        else if (_showVars) RenderVariables();
+        else RenderResult();
+    }
+
+    /// <summary>One line per step as it starts and finishes, newest at the bottom, scrolled to the end as lines arrive.</summary>
+    private void RenderActivity()
+    {
+        var lines = _vm.ActivityLines();
+        var stack = new StackPanel();
+        if (lines.Count == 0)
+        {
+            stack.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ActivityEmpty"), Ui.Secondary, 13.5, wrap: true));
+            _content.Content = stack;
+            return;
+        }
+        var head = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
+        var copy = Ui.IconButton(SymbolRegular.Copy20, Strings.Get("ResultsDrawer_CopyActivity"), () =>
+        {
+            try { Clipboard.SetText(string.Join(Environment.NewLine, _vm.ActivityLines())); } catch { }
+        }, 28, 14);
+        DockPanel.SetDock(copy, Dock.Right);
+        head.Children.Add(copy);
+        head.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ActivityTab"), Ui.Secondary, 12, FontWeights.SemiBold));
+        stack.Children.Add(head);
+        foreach (var line in lines) stack.Children.Add(Ui.Text(line, Ui.Primary, 13, wrap: true));
+        _content.Content = stack;
+        _scroll.Dispatcher.BeginInvoke(new Action(_scroll.ScrollToEnd), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     private void RenderResult()

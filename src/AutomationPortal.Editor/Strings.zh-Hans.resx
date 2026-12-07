@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>这些步骤可能会删除、替换、强制关闭或运行内容：{0}。目前不会运行任何内容，您可以先在编辑器中查看每一步。</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>我明白了，打开以便我查看</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>请勾选上方复选框，确认您已阅读警告</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>步骤 {0}：{1} - 正在运行…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>步骤 {0}：{1} - 用时 {2} 完成</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>步骤 {0}：{1} - 失败。{2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(未知步骤)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>活动</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>运行快捷方式后，每个步骤的开始和结束会显示在这里。</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>复制活动日志</value></data>
 </root>

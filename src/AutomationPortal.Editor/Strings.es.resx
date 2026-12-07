@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Estos pasos pueden eliminar, reemplazar, cerrar a la fuerza o ejecutar cosas: {0}. Todavía no se ejecuta nada y puede revisar cada paso en el editor antes.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Lo entiendo, ábrelo para que pueda revisarlo</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Marque la casilla de arriba para confirmar que ha leído la advertencia</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Paso {0}: {1} - en curso…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Paso {0}: {1} - hecho en {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Paso {0}: {1} - falló. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(paso desconocido)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Actividad</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Ejecuta el atajo para ver aquí cada paso cuando empieza y termina.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copiar el registro de actividad</value></data>
 </root>

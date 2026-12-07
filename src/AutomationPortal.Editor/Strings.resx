@@ -269,4 +269,11 @@
   <data name="DescribeIt_NoFileChanges" xml:space="preserve"><value>No file changes</value></data>
   <data name="DescribeIt_ControlsApps" xml:space="preserve"><value>Clicks and types in other apps</value></data>
   <data name="DetailsSheet_StoreVersionNote" xml:space="preserve"><value>The Microsoft Store version has no Start menu links or Send to, and the dark mode step opens Settings instead.</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Step {0}: {1} - running…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Step {0}: {1} - done in {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Step {0}: {1} - failed. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(unknown step)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Activity</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Run the shortcut to see each step here as it starts and finishes.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copy the activity log</value></data>
 </root>

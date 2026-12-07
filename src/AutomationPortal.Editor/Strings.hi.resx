@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>ये चरण चीज़ों को हटा सकते हैं, बदल सकते हैं, ज़बरदस्ती बंद कर सकते हैं या चला सकते हैं: {0}। अभी कुछ नहीं चलता, और आप पहले संपादक में हर चरण की समीक्षा कर सकते हैं।</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>समझ गया, इसे खोलें ताकि मैं समीक्षा कर सकूँ</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>यह पुष्टि करने के लिए ऊपर का बॉक्स चुनें कि आपने चेतावनी पढ़ ली है</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>चरण {0}: {1} - चल रहा है…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>चरण {0}: {1} - {2} में पूरा हुआ</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>चरण {0}: {1} - विफल रहा। {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(अज्ञात चरण)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>गतिविधि</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>शॉर्टकट चलाएँ, तो हर चरण शुरू और पूरा होते ही यहाँ दिखेगा।</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>गतिविधि लॉग कॉपी करें</value></data>
 </root>

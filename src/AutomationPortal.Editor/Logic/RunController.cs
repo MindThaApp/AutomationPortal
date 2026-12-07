@@ -34,6 +34,9 @@ public sealed class RunController : IRunObserver
     public RunResult? LastResult { get; private set; }
     public string? CurrentUid { get; private set; }
 
+    /// <summary>One line per step as it starts and finishes, for the Activity tab. Cleared when a new run starts.</summary>
+    public RunActivityLog Activity { get; } = new();
+
     /// <summary>Pause before every step (the editor's "Run step by step"). Takes effect for the next step.</summary>
     public bool StepByStep { get { lock (_gate) return _stepByStep; } set { lock (_gate) _stepByStep = value; } }
     /// <summary>The step the run is waiting at, or null. Editor-only: nothing here is saved or used outside editor runs.</summary>
@@ -104,6 +107,7 @@ public sealed class RunController : IRunObserver
     public void ClearResults()
     {
         lock (_gate) { _steps.Clear(); _outputs.Clear(); _named.Clear(); _namedAfter.Clear(); LastResult = null; }
+        Activity.Clear();
         DiscardTemp();
         RunStateChanged?.Invoke();
         VariablesChanged?.Invoke();
@@ -137,6 +141,7 @@ public sealed class RunController : IRunObserver
             LastResult = null;
             CurrentUid = null;
         }
+        Activity.Clear();
         _cts = new CancellationTokenSource();
         IsRunning = true;
         RunStateChanged?.Invoke();
@@ -216,6 +221,7 @@ public sealed class RunController : IRunObserver
             if (!_steps.TryGetValue(uid, out var s)) _steps[uid] = s = new StepInfo();
             s.State = StepState.Running; s.Error = null;
         }
+        Activity.Started(uid);
         StepChanged?.Invoke(uid);
     }
 
@@ -229,6 +235,7 @@ public sealed class RunController : IRunObserver
             _outputs[uid] = output;
             _namedAfter[uid] = new(_named);
         }
+        Activity.Finished(uid, duration, error);
         StepChanged?.Invoke(uid);
         VariablesChanged?.Invoke();
     }

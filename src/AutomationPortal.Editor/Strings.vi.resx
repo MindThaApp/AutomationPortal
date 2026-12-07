@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Các bước này có thể xóa, thay thế, buộc đóng hoặc chạy các mục: {0}. Chưa có gì chạy, và bạn có thể xem lại từng bước trong trình chỉnh sửa trước.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Tôi hiểu, hãy mở để tôi xem lại</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Chọn hộp ở trên để xác nhận bạn đã đọc cảnh báo</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Bước {0}: {1} - đang chạy…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Bước {0}: {1} - xong sau {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Bước {0}: {1} - không thành công. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(bước không xác định)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Hoạt động</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Chạy lối tắt để xem từng bước ở đây khi bắt đầu và kết thúc.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Sao chép nhật ký hoạt động</value></data>
 </root>

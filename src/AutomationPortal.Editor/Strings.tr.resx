@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Bu adımlar öğeleri silebilir, değiştirebilir, zorla kapatabilir veya çalıştırabilir: {0}. Henüz hiçbir şey çalışmaz ve her adımı önce düzenleyicide inceleyebilirsiniz.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Anladım, inceleyebilmem için aç</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Uyarıyı okuduğunuzu onaylamak için yukarıdaki kutuyu işaretleyin</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Adım {0}: {1} - çalışıyor…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Adım {0}: {1} - {2} içinde bitti</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Adım {0}: {1} - başarısız. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(bilinmeyen adım)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Etkinlik</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Her adımı başlarken ve biterken burada görmek için kısayolu çalıştırın.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Etkinlik günlüğünü kopyala</value></data>
 </root>

@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Ces étapes peuvent supprimer, remplacer, fermer de force ou exécuter des éléments : {0}. Rien ne s'exécute encore, et vous pouvez vérifier chaque étape dans l'éditeur au préalable.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>J'ai compris, l'ouvrir pour que je puisse le vérifier</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Cochez la case ci-dessus pour confirmer que vous avez lu l'avertissement</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Étape {0} : {1} - en cours…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Étape {0} : {1} - terminée en {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Étape {0} : {1} - échec. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(étape inconnue)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Activité</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Exécutez le raccourci pour voir ici chaque étape au début et à la fin.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copier le journal d'activité</value></data>
 </root>

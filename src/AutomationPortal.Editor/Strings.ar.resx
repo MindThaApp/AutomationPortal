@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>قد تحذف هذه الخطوات عناصر أو تستبدلها أو تفرض إغلاقها أو تشغّلها: {0}. لم يتم تشغيل أي شيء بعد، ويمكنك مراجعة كل خطوة في المحرر أولاً.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>فهمت، افتحه لأراجعه</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>حدد المربع أعلاه للتأكيد أنك قرأت التحذير</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>الخطوة {0}: {1} - قيد التنفيذ…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>الخطوة {0}: {1} - اكتملت خلال {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>الخطوة {0}: {1} - فشلت. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(خطوة غير معروفة)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>النشاط</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>شغّل الاختصار لترى هنا كل خطوة عند بدئها وانتهائها.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>نسخ سجل النشاط</value></data>
 </root>

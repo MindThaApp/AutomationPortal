@@ -799,4 +799,11 @@
   <data name="DescribeIt_DeleteWarningBody" xml:space="preserve"><value>Langkah-langkah ini dapat menghapus, mengganti, menutup paksa, atau menjalankan item: {0}. Belum ada yang dijalankan, dan Anda dapat meninjau setiap langkah di editor terlebih dahulu.</value></data>
   <data name="DescribeIt_DeleteConfirm" xml:space="preserve"><value>Saya mengerti, buka agar saya bisa meninjaunya</value></data>
   <data name="DescribeIt_OpenNeedsConfirm" xml:space="preserve"><value>Centang kotak di atas untuk mengonfirmasi bahwa Anda telah membaca peringatan</value></data>
+  <data name="Activity_StepRunning" xml:space="preserve"><value>Langkah {0}: {1} - berjalan…</value></data>
+  <data name="Activity_StepDone" xml:space="preserve"><value>Langkah {0}: {1} - selesai dalam {2}</value></data>
+  <data name="Activity_StepFailed" xml:space="preserve"><value>Langkah {0}: {1} - gagal. {2}</value></data>
+  <data name="Activity_UnknownStep" xml:space="preserve"><value>(langkah tidak dikenal)</value></data>
+  <data name="ResultsDrawer_ActivityTab" xml:space="preserve"><value>Aktivitas</value></data>
+  <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Jalankan pintasan untuk melihat setiap langkah di sini saat dimulai dan selesai.</value></data>
+  <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Salin log aktivitas</value></data>
 </root>
