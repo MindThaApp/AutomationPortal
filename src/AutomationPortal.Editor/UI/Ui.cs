@@ -67,13 +67,26 @@ internal static class Ui
         return chip;
     }
 
-    public static Wpf.Ui.Controls.Button IconButton(SymbolRegular symbol, string tooltip, Action click, double size = 30, double iconSize = 16)
+    public static Wpf.Ui.Controls.Button IconButton(SymbolRegular symbol, string tooltip, Action click, double size = 0, double iconSize = 0)
     {
         var b = new Wpf.Ui.Controls.Button
         {
-            Icon = Icon(symbol, iconSize), Appearance = ControlAppearance.Transparent,
-            Width = size, Height = size, Padding = new Thickness(0), ToolTip = tooltip, VerticalAlignment = VerticalAlignment.Center,
+            Icon = iconSize > 0 ? Icon(symbol, iconSize) : Icon(symbol).Dyn(Control.FontSizeProperty, "DsFontSizeButtonIcon"),
+            Appearance = ControlAppearance.Transparent,
+            MinHeight = 0,
+            Padding = new Thickness(0),
+            ToolTip = tooltip,
+            VerticalAlignment = VerticalAlignment.Center,
         };
+        if (size > 0)
+        {
+            b.Width = size;
+            b.Height = size;
+        }
+        else
+        {
+            b.Dyn(FrameworkElement.WidthProperty, "DsIconButtonSize").Dyn(FrameworkElement.HeightProperty, "DsIconButtonSize");
+        }
         System.Windows.Automation.AutomationProperties.SetName(b, tooltip);
         b.Click += (_, _) => click();
         return b;
@@ -81,8 +94,11 @@ internal static class Ui
 
     public static Wpf.Ui.Controls.Button TextButton(string text, Action click, SymbolRegular? icon = null, ControlAppearance appearance = ControlAppearance.Secondary)
     {
-        var b = new Wpf.Ui.Controls.Button { Content = text, Appearance = appearance, Padding = new Thickness(10, 4, 10, 4) };
-        if (icon is { } i) b.Icon = Icon(i, 14);
+        var b = new Wpf.Ui.Controls.Button { Content = text, Appearance = appearance };
+        b.Dyn(Control.PaddingProperty, "DsToolbarCompactPadding")
+         .Dyn(FrameworkElement.MinHeightProperty, "DsToolbarButtonHeight")
+         .Dyn(Control.FontSizeProperty, "DsFontSizeButton");
+        if (icon is { } i) b.Icon = Icon(i).Dyn(Control.FontSizeProperty, "DsFontSizeButtonIcon");
         b.Click += (_, _) => click();
         return b;
     }

@@ -72,6 +72,10 @@ public class SettingsLayoutTests
         foreach (var v in Enum.GetValues<AutomationPortal.Core.MaterialSetting>()) Assert.Contains(v.ToString(), material);
         foreach (var v in Enum.GetValues<AutomationPortal.Core.CornerStyle>()) Assert.Contains(v.ToString(), corners);
         foreach (var v in Enum.GetValues<AutomationPortal.Core.Density>()) Assert.Contains(v.ToString(), density);
+        Assert.Equal(new[] { "Dense", "Compact", "Comfortable", "Spacious" }, density);
+        var densityLine = Regex.Match(xaml, @"<ComboBox x:Name=""DensityBox""[^>]*>").Value;
+        Assert.Contains("ToolTip=", densityLine);
+        Assert.Contains("AutomationProperties.HelpText=", densityLine);
         foreach (var v in Enum.GetValues<AutomationPortal.Core.MotionSetting>()) Assert.Contains(v.ToString(), motion);
         foreach (var v in Enum.GetValues<AutomationPortal.Core.TileLook>()) Assert.Contains(v.ToString(), tiles);
 

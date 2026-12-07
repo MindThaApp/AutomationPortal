@@ -18,6 +18,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(HeaderBar);
         foreach (var step in AppearanceMath.TextScaleSteps)
             TextSizeBox.Items.Add(new ComboBoxItem { Content = step + "%", Tag = step.ToString(System.Globalization.CultureInfo.InvariantCulture) });
         _host.Settings.Changed += (_, _) => Dispatcher.BeginInvoke(Load);
@@ -314,7 +315,7 @@ public partial class SettingsPage : UserControl, IAppPage
         var preset = accent is not null && accent != "Windows";
         var material = Pick(MaterialBox, MaterialSetting.Mica);
         var corners = Pick(CornerBox, CornerStyle.Rounded);
-        var density = Pick(DensityBox, Density.Standard);
+        var density = Pick(DensityBox, Density.Compact);
         var motion = Pick(MotionBox, MotionSetting.FollowWindows);
         var tiles = Pick(TileLookBox, TileLook.Cards);
         var text = int.TryParse(TagOf(TextSizeBox), out var pct) ? AppearanceMath.ClampTextScale(pct) : AppearanceMath.DefaultTextScale;

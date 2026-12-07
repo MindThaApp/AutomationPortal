@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Компактная</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Стандартная (по умолчанию)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Просторная</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Компактная выбрана по умолчанию. Нажмите правой кнопкой мыши по любой панели или заголовку для переключения.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Плотная</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Расширенная</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Размер текста</value>

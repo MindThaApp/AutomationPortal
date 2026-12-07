@@ -34,12 +34,12 @@ public sealed class JsonSettingsStore : ISettingsStore
                 _unreadable = true;
                 LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
                 StoreDiagnostics.Report(LoadError);
-                return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+                return new AppSettings { SettingsVersion = AppSettings.CurrentVersion, DensityVersion = AppSettings.CurrentDensityVersion };
             case StoreReadStatus.Ok:
                 try
                 {
                     var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? new AppSettings();
-                    if (Migrate(loaded)) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
+                    if (Migrate(loaded) | loaded.MigrateLegacyDensity()) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
                     return loaded;
                 }
                 catch (JsonException ex)
@@ -50,7 +50,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                     break;
                 }
         }
-        return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+        return new AppSettings { SettingsVersion = AppSettings.CurrentVersion, DensityVersion = AppSettings.CurrentDensityVersion };
     }
     /// <summary>Moves defaults forward, but only for people still on the old default. Returns true when something changed.</summary>
     private static bool Migrate(AppSettings s)
@@ -74,6 +74,8 @@ public sealed class JsonSettingsStore : ISettingsStore
                 if (!_unreadable) _current = again;
             }
             change(_current);
+            if (_current.DensityVersion is null or < AppSettings.CurrentDensityVersion)
+                _current.DensityVersion = AppSettings.CurrentDensityVersion;
             if (!_unreadable) StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(_current, indented: true));
             snapshot = _current;
         }

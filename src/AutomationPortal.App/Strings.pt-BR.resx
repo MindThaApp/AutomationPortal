@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Compacta</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Padrão</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Confortável</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Compacta é o padrão. Clique com o botão direito em qualquer barra de ferramentas ou cabeçalho para alternar.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Densa</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Espaçosa</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Tamanho do texto</value>

@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>ขั้นตอนที่ {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>สบายตา</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>กะทัดรัด</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>หนาแน่น</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>ความหนาแน่นของปุ่มและแถบเครื่องมือ</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>กว้างขวาง</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>เลือกระดับความกะทัดรัดของปุ่มและแถบเครื่องมือ (ค่าเริ่มต้นคือ กะทัดรัด)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>ความหนาแน่นของปุ่มและแถบเครื่องมือ</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>การทดสอบรัน — ไม่มีการเปลี่ยนไฟล์ แอป หรือข้อความใดๆ</value>
   </data>

@@ -191,10 +191,13 @@ public sealed partial class AppHost : IDisposable
             Dispatcher.BeginInvoke(() => Theme.Apply(s));
             if (_started) Task.Run(ApplyAppHotkeys);
         };
+        _onDensityRequested = (_, density) => Dispatcher.BeginInvoke(() => Settings.Update(s => s.Density = density));
+        AutomationPortal.Editor.DensityPreference.ChangeRequested += _onDensityRequested;
     }
 
     private bool _customDataRoot, _noGlobalInput;
     private Integration.PortalToolsHost? _portalTools;
+    private EventHandler<Density>? _onDensityRequested;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
     public void ShowWelcome() => _ = Dialogs.WelcomeDialog.ShowAsync(this, MainWindow);
@@ -414,6 +417,7 @@ public sealed partial class AppHost : IDisposable
 
     public void Dispose()
     {
+        if (_onDensityRequested is not null) AutomationPortal.Editor.DensityPreference.ChangeRequested -= _onDensityRequested;
         try { Tray?.Dispose(); } catch { }
         try { _syncTimer?.Dispose(); } catch { }
         try { Notifications.Dispose(); } catch { }

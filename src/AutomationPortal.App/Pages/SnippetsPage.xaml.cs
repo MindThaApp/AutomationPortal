@@ -66,6 +66,7 @@ public partial class SnippetsPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(HeaderBar);
         SnippetList.ItemsSource = _rows;
         _saveTimer.Tick += (_, _) => { _saveTimer.Stop(); SaveEditing(); };
         _host.Library.Changed += (_, e) =>

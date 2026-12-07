@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Kompakt</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Standard (Standardeinstellung)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Komfortabel</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Kompakt ist der Standard. Klicken Sie zum Wechseln mit der rechten Maustaste auf eine Symbol- oder Titelleiste.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Sehr kompakt</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Großzügig</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Textgröße</value>

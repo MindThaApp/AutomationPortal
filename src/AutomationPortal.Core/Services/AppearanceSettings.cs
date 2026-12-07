@@ -7,19 +7,48 @@ namespace AutomationPortal.Core;
 public enum AccentMode { Windows, Preset }
 public enum MaterialSetting { Mica, Acrylic, Solid }
 public enum CornerStyle { Rounded, Square, ExtraRound }
-public enum Density { Standard, Compact, Comfortable }
+public enum Density { Dense, Compact, Comfortable, Spacious }
+
+/// <summary>Toolbar, button, header, and layout sizing tokens for a <see cref="Density"/> preset.</summary>
+public sealed record DensityTokens(
+    double Factor,
+    double TitleBarHeight,
+    double ToolbarButtonHeight,
+    double ToolbarButtonPaddingX,
+    double ToolbarButtonPaddingY,
+    double ToolbarCompactPaddingX,
+    double ToolbarCompactPaddingY,
+    double SplitChevronWidth,
+    double IconButtonSize,
+    double ButtonIconSize,
+    double ButtonFontSize,
+    double ButtonSpacing,
+    double EditorHeaderMarginX,
+    double EditorHeaderMarginTop,
+    double EditorHeaderMarginBottom,
+    double EditorIconChipSize,
+    double EditorHeaderIconSize,
+    double DrawerHeaderHeight,
+    double InputControlHeight,
+    double PagePaddingX,
+    double PagePaddingTop,
+    double PageHeaderMarginBottom,
+    double TileActionButtonPaddingX,
+    double TileActionButtonPaddingY);
 public enum MotionSetting { FollowWindows, Reduced, Off }
 public enum TileLook { Cards, Compact }
 
 /// <summary>Reads an enum from its name (or number) and falls back to the first member for anything else, so a settings file written by another version still loads.</summary>
 public sealed class TolerantEnumConverter<T> : JsonConverter<T> where T : struct, Enum
 {
+    private static readonly T Fallback = typeof(T) == typeof(Density) ? (T)(object)Density.Compact : default;
+
     public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.String && Enum.TryParse<T>(reader.GetString(), ignoreCase: true, out var named) && Enum.IsDefined(named)) return named;
         if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out var n) && Enum.IsDefined(typeof(T), n)) return (T)Enum.ToObject(typeof(T), n);
         reader.Skip();
-        return default;
+        return Fallback;
     }
 
     public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
@@ -46,13 +75,121 @@ public static class AppearanceMath
         _ => (4, 8),
     };
 
-    /// <summary>Multiplier for paddings and row heights.</summary>
-    public static double DensityFactor(Density density) => density switch
+    private static readonly DensityTokens DenseTokens = new(
+        Factor: 0.72,
+        TitleBarHeight: 36,
+        ToolbarButtonHeight: 24,
+        ToolbarButtonPaddingX: 8,
+        ToolbarButtonPaddingY: 2,
+        ToolbarCompactPaddingX: 8,
+        ToolbarCompactPaddingY: 2,
+        SplitChevronWidth: 24,
+        IconButtonSize: 24,
+        ButtonIconSize: 13,
+        ButtonFontSize: 12,
+        ButtonSpacing: 4,
+        EditorHeaderMarginX: 16,
+        EditorHeaderMarginTop: 2,
+        EditorHeaderMarginBottom: 6,
+        EditorIconChipSize: 38,
+        EditorHeaderIconSize: 20,
+        DrawerHeaderHeight: 32,
+        InputControlHeight: 28,
+        PagePaddingX: 20,
+        PagePaddingTop: 12,
+        PageHeaderMarginBottom: 6,
+        TileActionButtonPaddingX: 4,
+        TileActionButtonPaddingY: 1);
+
+    private static readonly DensityTokens CompactTokens = new(
+        Factor: 0.85,
+        TitleBarHeight: 40,
+        ToolbarButtonHeight: 27,
+        ToolbarButtonPaddingX: 10,
+        ToolbarButtonPaddingY: 3,
+        ToolbarCompactPaddingX: 9,
+        ToolbarCompactPaddingY: 2.5,
+        SplitChevronWidth: 26,
+        IconButtonSize: 28,
+        ButtonIconSize: 14,
+        ButtonFontSize: 13,
+        ButtonSpacing: 6,
+        EditorHeaderMarginX: 18,
+        EditorHeaderMarginTop: 3,
+        EditorHeaderMarginBottom: 8,
+        EditorIconChipSize: 42,
+        EditorHeaderIconSize: 22,
+        DrawerHeaderHeight: 36,
+        InputControlHeight: 30,
+        PagePaddingX: 24,
+        PagePaddingTop: 14,
+        PageHeaderMarginBottom: 8,
+        TileActionButtonPaddingX: 5,
+        TileActionButtonPaddingY: 2);
+
+    private static readonly DensityTokens ComfortableTokens = new(
+        Factor: 1.00,
+        TitleBarHeight: 46,
+        ToolbarButtonHeight: 32,
+        ToolbarButtonPaddingX: 13,
+        ToolbarButtonPaddingY: 5,
+        ToolbarCompactPaddingX: 12,
+        ToolbarCompactPaddingY: 5,
+        SplitChevronWidth: 32,
+        IconButtonSize: 34,
+        ButtonIconSize: 16,
+        ButtonFontSize: 14,
+        ButtonSpacing: 8,
+        EditorHeaderMarginX: 22,
+        EditorHeaderMarginTop: 4,
+        EditorHeaderMarginBottom: 12,
+        EditorIconChipSize: 50,
+        EditorHeaderIconSize: 26,
+        DrawerHeaderHeight: 42,
+        InputControlHeight: 35,
+        PagePaddingX: 32,
+        PagePaddingTop: 20,
+        PageHeaderMarginBottom: 12,
+        TileActionButtonPaddingX: 6,
+        TileActionButtonPaddingY: 3);
+
+    private static readonly DensityTokens SpaciousTokens = new(
+        Factor: 1.20,
+        TitleBarHeight: 52,
+        ToolbarButtonHeight: 38,
+        ToolbarButtonPaddingX: 16,
+        ToolbarButtonPaddingY: 8,
+        ToolbarCompactPaddingX: 15,
+        ToolbarCompactPaddingY: 7,
+        SplitChevronWidth: 38,
+        IconButtonSize: 40,
+        ButtonIconSize: 18,
+        ButtonFontSize: 15,
+        ButtonSpacing: 12,
+        EditorHeaderMarginX: 26,
+        EditorHeaderMarginTop: 6,
+        EditorHeaderMarginBottom: 14,
+        EditorIconChipSize: 58,
+        EditorHeaderIconSize: 30,
+        DrawerHeaderHeight: 48,
+        InputControlHeight: 40,
+        PagePaddingX: 40,
+        PagePaddingTop: 24,
+        PageHeaderMarginBottom: 16,
+        TileActionButtonPaddingX: 8,
+        TileActionButtonPaddingY: 5);
+
+    /// <summary>Toolbar, button, header, and layout sizing tokens for a density preset (strictly increasing Dense &lt; Compact &lt; Comfortable &lt; Spacious).</summary>
+    public static DensityTokens Tokens(Density density) => density switch
     {
-        Density.Compact => 0.85,
-        Density.Comfortable => 1.15,
-        _ => 1.0,
+        Density.Dense => DenseTokens,
+        Density.Comfortable => ComfortableTokens,
+        Density.Spacious => SpaciousTokens,
+        _ => CompactTokens,
     };
+
+    /// <summary>Multiplier for paddings and row heights.</summary>
+    public static double DensityFactor(Density density) => Tokens(density).Factor;
 
     public static double Scaled(double value, Density density) => Math.Round(value * DensityFactor(density), 1);
 

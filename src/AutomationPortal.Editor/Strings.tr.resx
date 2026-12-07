@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Adım {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Rahat</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Sıkı</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Çok sıkı</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Araç çubuğu ve düğme yoğunluğu</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Geniş</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Düğmelerin ve araç çubuklarının ne kadar sıkı görüneceğini seçin (varsayılan Sıkı)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Araç çubuğu ve düğme yoğunluğu</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Deneme çalıştırması — hiçbir dosya, uygulama veya ileti değiştirilmez</value>
   </data>

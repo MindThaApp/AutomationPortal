@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Rapat</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Standar (bawaan)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Lapang</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Rapat adalah bawaan. Klik kanan bilah alat atau bilah judul mana saja untuk mengganti.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Padat</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Sangat lapang</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Ukuran teks</value>

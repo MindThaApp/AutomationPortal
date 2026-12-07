@@ -34,11 +34,35 @@ public static class AppearanceTokens
         t["ControlCornerRadius"] = new CornerRadius(control);   // WPF-UI controls read these two keys
         t["OverlayCornerRadius"] = new CornerRadius(card);
 
-        var d = s.Density;
+        var d = Enum.IsDefined(s.Density) ? s.Density : Density.Compact;
+        var dt = AppearanceMath.Tokens(d);
+        t["DsDensityFactor"] = dt.Factor;
         t["DsCardPadding"] = new Thickness(AppearanceMath.Scaled(16, d), AppearanceMath.Scaled(12, d), AppearanceMath.Scaled(16, d), AppearanceMath.Scaled(12, d));
         t["DsCardGap"] = new Thickness(0, 0, 0, AppearanceMath.Scaled(6, d));
         t["DsListItemMargin"] = new Thickness(0, 0, 8, AppearanceMath.Scaled(3, d));
         foreach (var (key, space) in Spacing) t[key] = AppearanceMath.Scaled(space, d);
+
+        t["DsTitleBarHeight"] = dt.TitleBarHeight;
+        t["DsToolbarButtonHeight"] = dt.ToolbarButtonHeight;
+        t["DsToolbarButtonPadding"] = new Thickness(dt.ToolbarButtonPaddingX, dt.ToolbarButtonPaddingY, dt.ToolbarButtonPaddingX, dt.ToolbarButtonPaddingY);
+        t["DsToolbarCompactPadding"] = new Thickness(dt.ToolbarCompactPaddingX, dt.ToolbarCompactPaddingY, dt.ToolbarCompactPaddingX, dt.ToolbarCompactPaddingY);
+        t["DsSplitChevronWidth"] = dt.SplitChevronWidth;
+        t["DsIconButtonSize"] = dt.IconButtonSize;
+        t["DsFontSizeButtonIcon"] = dt.ButtonIconSize;
+        t["DsFontSizeButton"] = AppearanceMath.FontSize(dt.ButtonFontSize, s.TextScale);
+        t["DsButtonSpacing"] = dt.ButtonSpacing;
+        t["DsButtonGap"] = new Thickness(0, 0, dt.ButtonSpacing, 0);
+        t["DsButtonGapLeft"] = new Thickness(dt.ButtonSpacing, 0, 0, 0);
+        t["DsEditorHeaderMargin"] = new Thickness(dt.EditorHeaderMarginX, dt.EditorHeaderMarginTop, dt.EditorHeaderMarginX, dt.EditorHeaderMarginBottom);
+        t["DsEditorIconChipSize"] = dt.EditorIconChipSize;
+        t["DsFontSizeEditorHeaderIcon"] = dt.EditorHeaderIconSize;
+        t["DsDrawerHeaderHeight"] = dt.DrawerHeaderHeight;
+        t["DsInputHeight"] = dt.InputControlHeight;
+        t["DsPageMargin"] = new Thickness(dt.PagePaddingX, dt.PagePaddingTop, 8, 0);
+        t["DsPageMarginSymmetric"] = new Thickness(dt.PagePaddingX, dt.PagePaddingTop, dt.PagePaddingX, 16);
+        t["DsPageHeaderMargin"] = new Thickness(0, 0, 24, dt.PageHeaderMarginBottom);
+        t["DsPageHeaderMarginFlush"] = new Thickness(0, 0, 0, dt.PageHeaderMarginBottom);
+        t["DsTileActionButtonPadding"] = new Thickness(dt.TileActionButtonPaddingX, dt.TileActionButtonPaddingY, dt.TileActionButtonPaddingX, dt.TileActionButtonPaddingY);
 
         foreach (var (key, size) in Ramp) t[key] = AppearanceMath.FontSize(size, s.TextScale);
 
@@ -66,12 +90,65 @@ public static class AppearanceTokens
         _ => MotionMode.FollowWindows,
     };
 
+    private static Style? s_buttonDensityStyle;
+
     /// <summary>Applies the token values and the motion mode now.</summary>
     public static void Apply(Application app, AppSettings s)
     {
         foreach (var (key, value) in Tokens(s)) app.Resources[key] = value;
+        EnsureButtonDensityStyle(app);
+        DensityPreference.Set(s.Density);
         Motion.Mode = ToMotion(s.MotionMode);
         MenuMotion.Register();
+    }
+
+    private static void EnsureButtonDensityStyle(Application app)
+    {
+        if (app.Resources[typeof(Wpf.Ui.Controls.Button)] is Style existing && existing == s_buttonDensityStyle) return;
+        var baseStyle = app.TryFindResource(typeof(Wpf.Ui.Controls.Button)) as Style;
+        if (baseStyle == s_buttonDensityStyle) baseStyle = baseStyle?.BasedOn;
+        if (baseStyle is null) return;
+        var style = new Style(typeof(Wpf.Ui.Controls.Button), baseStyle);
+        style.Setters.Add(new Setter(System.Windows.Controls.Control.PaddingProperty, new DynamicResourceExtension("DsToolbarButtonPadding")));
+        style.Setters.Add(new Setter(FrameworkElement.MinHeightProperty, new DynamicResourceExtension("DsToolbarButtonHeight")));
+        style.Setters.Add(new Setter(System.Windows.Controls.Control.FontSizeProperty, new DynamicResourceExtension("DsFontSizeButton")));
+        s_buttonDensityStyle = style;
+        app.Resources[typeof(Wpf.Ui.Controls.Button)] = style;
+    }
+}
+
+/// <summary>Live button &amp; toolbar density state shared across the app and editor windows.</summary>
+public static class DensityPreference
+{
+    public static Density Current { get; private set; } = Density.Compact;
+
+    public static DensityTokens Tokens => AppearanceMath.Tokens(Current);
+
+    public static event EventHandler? Changed;
+
+    /// <summary>Raised when a toolbar/header context menu requests a density change (the host persists and applies it).</summary>
+    public static event EventHandler<Density>? ChangeRequested;
+
+    public static void Set(Density density)
+    {
+        var normalised = Enum.IsDefined(density) ? density : Density.Compact;
+        if (normalised == Current) return;
+        Current = normalised;
+        Changed?.Invoke(null, EventArgs.Empty);
+    }
+
+    public static void RequestChange(Density density)
+    {
+        var normalised = Enum.IsDefined(density) ? density : Density.Compact;
+        if (ChangeRequested is { } handlers)
+        {
+            handlers.Invoke(null, normalised);
+        }
+        else
+        {
+            Set(normalised);
+            if (Application.Current is { } app) AppearanceTokens.Apply(app, new AppSettings { Density = normalised });
+        }
     }
 }
 

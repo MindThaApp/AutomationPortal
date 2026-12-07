@@ -37,6 +37,7 @@ public partial class LibraryPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(HeaderBar);
         TileList.ItemsSource = _items;
         _host.Library.Changed += OnLibraryChanged;
         _host.Runs.StateChanged += OnRunStateChanged;

@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Kompakt</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Standard (förval)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Luftig</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Kompakt är standard. Högerklicka på valfritt verktygsfält eller rubrikfält för att växla.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Tät</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Rymlig</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Textstorlek</value>

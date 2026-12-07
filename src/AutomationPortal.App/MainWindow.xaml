@@ -15,21 +15,23 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar x:Name="TitleBar" Grid.Row="0" Title="{local:Str MainWindow_AutomationPortal}" ShowMaximize="True" ShowMinimize="True" CloseWindowByDoubleClickOnIcon="False">
+        <ui:TitleBar x:Name="TitleBar" Grid.Row="0" Title="{local:Str MainWindow_AutomationPortal}" ShowMaximize="True" ShowMinimize="True" CloseWindowByDoubleClickOnIcon="False" Height="{DynamicResource DsTitleBarHeight}" MinHeight="{DynamicResource DsTitleBarHeight}">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/Assets/automationportal.png" />
             </ui:TitleBar.Icon>
             <ui:TitleBar.CenterContent>
-<StackPanel Orientation="Horizontal">
-                <ui:AutoSuggestBox x:Name="SearchBox" Width="380" Margin="16,0,0,0" PlaceholderText="{local:Str MainWindow_SearchShortcutsAndThe}"
+<StackPanel x:Name="TitleBarCenterPanel" Orientation="Horizontal" Background="Transparent" VerticalAlignment="Center">
+                <ui:AutoSuggestBox x:Name="SearchBox" Width="380" Margin="16,0,0,0" Height="{DynamicResource DsInputHeight}" MinHeight="0" Padding="10,2" PlaceholderText="{local:Str MainWindow_SearchShortcutsAndThe}"
                                    TextChanged="OnSearchTextChanged" SuggestionChosen="OnSearchChosen" QuerySubmitted="OnSearchSubmitted"
                                    AutomationProperties.Name="{local:Str MainWindow_Search_Name}" AutomationProperties.HelpText="{local:Str MainWindow_SearchShortcutsAndThe_Tip}" ToolTip="{local:Str MainWindow_SearchShortcutsAndThe_Tip}">
                     <ui:AutoSuggestBox.Icon>
                         <ui:SymbolIcon Symbol="Search20" />
                     </ui:AutoSuggestBox.Icon>
                 </ui:AutoSuggestBox>
-<ui:Button x:Name="ActionsButton" Icon="{ui:SymbolIcon Flash24}" Appearance="Transparent" Margin="6,0,0,0" Click="OnActionsClick"
-           ToolTip="{local:Str MainWindow_Actions_Tip}" AutomationProperties.Name="{local:Str MainWindow_Actions_Name}" AutomationProperties.HelpText="{local:Str MainWindow_Actions_Tip}" />
+<ui:Button x:Name="ActionsButton" Width="{DynamicResource DsIconButtonSize}" Height="{DynamicResource DsIconButtonSize}" MinHeight="0" Padding="0" Appearance="Transparent" Margin="{DynamicResource DsButtonGapLeft}" Click="OnActionsClick"
+           ToolTip="{local:Str MainWindow_Actions_Tip}" AutomationProperties.Name="{local:Str MainWindow_Actions_Name}" AutomationProperties.HelpText="{local:Str MainWindow_Actions_Tip}">
+    <ui:Button.Icon><ui:SymbolIcon Symbol="Flash24" FontSize="{DynamicResource DsFontSizeButtonIcon}" /></ui:Button.Icon>
+</ui:Button>
 <ctl:NewBadge Introduced="1.0.9" Margin="4,0,0,0" />
 </StackPanel>
             </ui:TitleBar.CenterContent>

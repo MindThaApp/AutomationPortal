@@ -31,6 +31,8 @@ public partial class MainWindow : FluentWindow
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(TitleBar);
+        AutomationPortal.Editor.UI.DensityMenu.Attach(TitleBarCenterPanel);
         FitToWorkArea();
         RestoreSavedPlace();
 

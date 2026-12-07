@@ -23,7 +23,7 @@ public sealed class AppearanceSettingsTests : IDisposable
         Assert.Equal(AccentMode.Windows, s.AccentMode);
         Assert.Equal(MaterialSetting.Mica, s.Material);
         Assert.Equal(CornerStyle.Rounded, s.CornerStyle);
-        Assert.Equal(Density.Standard, s.Density);
+        Assert.Equal(Density.Compact, s.Density);
         Assert.Equal(100, s.TextScale);
         Assert.Equal(MotionSetting.FollowWindows, s.MotionMode);
         Assert.Equal(TileLook.Cards, s.TileLook);
@@ -58,7 +58,7 @@ public sealed class AppearanceSettingsTests : IDisposable
         Assert.Equal(ThemeSetting.Light, s.Theme);
         Assert.Equal("Ctrl+Alt+Q", s.QuickRunHotkey);
         Assert.Equal("mine", s.NtfyTopic);
-        Assert.Equal(Density.Standard, s.Density);
+        Assert.Equal(Density.Compact, s.Density);
         Assert.Equal(100, s.TextScale);
         Assert.Equal(MaterialSetting.Mica, s.Material);
     }
@@ -70,7 +70,7 @@ public sealed class AppearanceSettingsTests : IDisposable
         var store = new JsonSettingsStore(Paths);
         Assert.Null(store.LoadError);
         Assert.Equal(MaterialSetting.Mica, store.Current.Material);
-        Assert.Equal(Density.Standard, store.Current.Density);
+        Assert.Equal(Density.Compact, store.Current.Density);
         Assert.Equal(CornerStyle.Square, store.Current.CornerStyle);
         Assert.Equal(TileLook.Cards, store.Current.TileLook);
         Assert.Equal("mine", store.Current.NtfyTopic);
@@ -82,7 +82,7 @@ public sealed class AppearanceSettingsTests : IDisposable
         var s = new AppSettings
         {
             Theme = ThemeSetting.Dark, AccentMode = AccentMode.Preset, AccentPreset = "Red", Material = MaterialSetting.Acrylic, CornerStyle = CornerStyle.Square,
-            Density = Density.Compact, TextScale = 150, MotionMode = MotionSetting.Reduced, TileLook = TileLook.Compact, NtfyTopic = "mine", QuickRunHotkey = "Ctrl+Alt+Q",
+            Density = Density.Spacious, TextScale = 150, MotionMode = MotionSetting.Reduced, TileLook = TileLook.Compact, NtfyTopic = "mine", QuickRunHotkey = "Ctrl+Alt+Q",
         };
         s.ResetAppearance();
         var d = new AppSettings();
@@ -105,11 +105,14 @@ public sealed class AppearanceSettingsTests : IDisposable
         Assert.Equal((4.0, 8.0), AppearanceMath.Radii(CornerStyle.Rounded));
         Assert.Equal((0.0, 2.0), AppearanceMath.Radii(CornerStyle.Square));
         Assert.Equal((8.0, 16.0), AppearanceMath.Radii(CornerStyle.ExtraRound));
-        Assert.Equal(1.0, AppearanceMath.DensityFactor(Density.Standard));
+        Assert.Equal(0.72, AppearanceMath.DensityFactor(Density.Dense));
         Assert.Equal(0.85, AppearanceMath.DensityFactor(Density.Compact));
-        Assert.Equal(1.15, AppearanceMath.DensityFactor(Density.Comfortable));
+        Assert.Equal(1.00, AppearanceMath.DensityFactor(Density.Comfortable));
+        Assert.Equal(1.20, AppearanceMath.DensityFactor(Density.Spacious));
+        Assert.Equal(11.5, AppearanceMath.Scaled(16, Density.Dense));
         Assert.Equal(13.6, AppearanceMath.Scaled(16, Density.Compact));
-        Assert.Equal(18.4, AppearanceMath.Scaled(16, Density.Comfortable));
+        Assert.Equal(16.0, AppearanceMath.Scaled(16, Density.Comfortable));
+        Assert.Equal(19.2, AppearanceMath.Scaled(16, Density.Spacious));
         Assert.Equal(14.0, AppearanceMath.FontSize(14, 100));
         Assert.Equal(21.0, AppearanceMath.FontSize(14, 150));
         Assert.Equal(10.8, AppearanceMath.FontSize(12, 90));   // the 12 px floor scales with the step
@@ -158,5 +161,82 @@ public sealed class AppearanceSettingsTests : IDisposable
         foreach (var card in new[] { ((byte)255, (byte)255, (byte)255), ((byte)0x2B, (byte)0x2B, (byte)0x2B) })
             foreach (var (name, c) in tokens)
                 Assert.True(AppearanceMath.ContrastRatio(AppearanceMath.EnsureContrast(c, card), card) >= 4.5, name);
+    }
+
+    [Fact]
+    public void Density_tokens_are_strictly_increasing_and_compact_is_smaller_than_legacy()
+    {
+        var dense = AppearanceMath.Tokens(Density.Dense);
+        var compact = AppearanceMath.Tokens(Density.Compact);
+        var comfy = AppearanceMath.Tokens(Density.Comfortable);
+        var spacious = AppearanceMath.Tokens(Density.Spacious);
+
+        Assert.True(dense.Factor < compact.Factor && compact.Factor < comfy.Factor && comfy.Factor < spacious.Factor);
+        Assert.True(dense.TitleBarHeight < compact.TitleBarHeight && compact.TitleBarHeight < comfy.TitleBarHeight && comfy.TitleBarHeight < spacious.TitleBarHeight);
+        Assert.True(dense.ToolbarButtonHeight < compact.ToolbarButtonHeight && compact.ToolbarButtonHeight < comfy.ToolbarButtonHeight && comfy.ToolbarButtonHeight < spacious.ToolbarButtonHeight);
+        Assert.True(dense.ToolbarButtonPaddingX < compact.ToolbarButtonPaddingX && compact.ToolbarButtonPaddingX < comfy.ToolbarButtonPaddingX && comfy.ToolbarButtonPaddingX < spacious.ToolbarButtonPaddingX);
+        Assert.True(dense.ToolbarButtonPaddingY < compact.ToolbarButtonPaddingY && compact.ToolbarButtonPaddingY < comfy.ToolbarButtonPaddingY && comfy.ToolbarButtonPaddingY < spacious.ToolbarButtonPaddingY);
+        Assert.True(dense.SplitChevronWidth < compact.SplitChevronWidth && compact.SplitChevronWidth < comfy.SplitChevronWidth && comfy.SplitChevronWidth < spacious.SplitChevronWidth);
+        Assert.True(dense.IconButtonSize < compact.IconButtonSize && compact.IconButtonSize < comfy.IconButtonSize && comfy.IconButtonSize < spacious.IconButtonSize);
+        Assert.True(dense.ButtonIconSize < compact.ButtonIconSize && compact.ButtonIconSize < comfy.ButtonIconSize && comfy.ButtonIconSize < spacious.ButtonIconSize);
+        Assert.True(dense.ButtonFontSize < compact.ButtonFontSize && compact.ButtonFontSize < comfy.ButtonFontSize && comfy.ButtonFontSize < spacious.ButtonFontSize);
+        Assert.True(dense.ButtonSpacing < compact.ButtonSpacing && compact.ButtonSpacing < comfy.ButtonSpacing && comfy.ButtonSpacing < spacious.ButtonSpacing);
+        Assert.True(dense.EditorIconChipSize < compact.EditorIconChipSize && compact.EditorIconChipSize < comfy.EditorIconChipSize && comfy.EditorIconChipSize < spacious.EditorIconChipSize);
+        Assert.True(dense.EditorHeaderIconSize < compact.EditorHeaderIconSize && compact.EditorHeaderIconSize < comfy.EditorHeaderIconSize && comfy.EditorHeaderIconSize < spacious.EditorHeaderIconSize);
+        Assert.True(dense.DrawerHeaderHeight < compact.DrawerHeaderHeight && compact.DrawerHeaderHeight < comfy.DrawerHeaderHeight && comfy.DrawerHeaderHeight < spacious.DrawerHeaderHeight);
+        Assert.True(dense.InputControlHeight < compact.InputControlHeight && compact.InputControlHeight < comfy.InputControlHeight && comfy.InputControlHeight < spacious.InputControlHeight);
+        Assert.True(dense.PagePaddingX < compact.PagePaddingX && compact.PagePaddingX < comfy.PagePaddingX && comfy.PagePaddingX < spacious.PagePaddingX);
+
+        // Compact (default) is measurably smaller than legacy origin/main sizes (TitleBar 48, Button 32-35, SplitChevron 32, EditorChip 52, Drawer 42, Input 36, Spacing 8, Font 14)
+        Assert.True(compact.TitleBarHeight < 48);
+        Assert.True(compact.ToolbarButtonHeight < 32);
+        Assert.True(compact.SplitChevronWidth < 32);
+        Assert.True(compact.IconButtonSize < 30);
+        Assert.True(compact.EditorIconChipSize < 52);
+        Assert.True(compact.EditorHeaderIconSize < 28);
+        Assert.True(compact.DrawerHeaderHeight < 42);
+        Assert.True(compact.InputControlHeight < 36);
+        Assert.True(compact.ButtonFontSize < 14);
+        Assert.True(compact.ButtonSpacing < 8);
+        Assert.True(compact.Factor < 1.0);
+
+        foreach (var d in Enum.GetValues<Density>())
+            Assert.True(AppearanceMath.Tokens(d).ButtonFontSize >= 12, $"{d} violates 12 px text floor");
+    }
+
+    [Theory]
+    [InlineData(Density.Dense)]
+    [InlineData(Density.Compact)]
+    [InlineData(Density.Comfortable)]
+    [InlineData(Density.Spacious)]
+    public void Every_density_preset_round_trips_through_settings_file(Density preset)
+    {
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.Density = preset);
+        var reloaded = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(preset, reloaded.Density);
+        Assert.Equal(AppSettings.CurrentDensityVersion, reloaded.DensityVersion);
+    }
+
+    [Fact]
+    public void Legacy_settings_migration_preserves_prior_choices_and_migrates_standard_to_compact()
+    {
+        WriteSettings("{ \"theme\": \"Dark\", \"density\": \"standard\", \"ntfyTopic\": \"alerts\", \"settingsVersion\": 1 }");
+        var fromStandard = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(Density.Compact, fromStandard.Density);
+        Assert.Equal(AppSettings.CurrentDensityVersion, fromStandard.DensityVersion);
+        Assert.Equal(ThemeSetting.Dark, fromStandard.Theme);
+        Assert.Equal("alerts", fromStandard.NtfyTopic);
+
+        WriteSettings("{ \"theme\": \"Light\", \"density\": \"comfortable\", \"ntfyTopic\": \"alerts\", \"settingsVersion\": 1 }");
+        var fromComfortable = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(Density.Comfortable, fromComfortable.Density);
+        Assert.Equal(AppSettings.CurrentDensityVersion, fromComfortable.DensityVersion);
+        Assert.Equal("alerts", fromComfortable.NtfyTopic);
+
+        WriteSettings("{ \"density\": \"compact\", \"settingsVersion\": 1 }");
+        var fromCompact = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(Density.Compact, fromCompact.Density);
+        Assert.Equal(AppSettings.CurrentDensityVersion, fromCompact.DensityVersion);
     }
 }

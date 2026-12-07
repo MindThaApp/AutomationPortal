@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>مدمجة</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>قياسية (افتراضي)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>مريحة</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>الوضع المدمج هو الافتراضي. انقر بزر الماوس الأيمن على أي شريط أدوات أو عنوان للتبديل.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>كثيف</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>واسعة</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>حجم النص</value>

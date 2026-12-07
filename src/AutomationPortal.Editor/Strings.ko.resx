@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>{0}단계: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>넓게</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>좁게</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>조밀하게</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>도구 모음 및 단추 밀도</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>여유롭게</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>단추와 도구 모음의 조밀한 정도를 선택합니다(기본값: 좁게)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>도구 모음 및 단추 밀도</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>모의 실행 — 파일, 앱 또는 메시지가 변경되지 않습니다</value>
   </data>

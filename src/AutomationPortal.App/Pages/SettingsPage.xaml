@@ -20,10 +20,12 @@
 
     <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto" IsTabStop="False">
         <StackPanel x:Name="SettingsStack" Margin="32,20,32,32" MaxWidth="860" HorizontalAlignment="Left">
-            <TextBlock Text="{local:Str SettingsPage_Settings}" Style="{StaticResource PageTitle}" />
-            <ItemsControl x:Name="SectionJump" Margin="0,0,0,4" AutomationProperties.Name="{local:Str SettingsPage_JumpToASection_Name}">
-                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-            </ItemsControl>
+            <StackPanel x:Name="HeaderBar" Background="Transparent">
+                <TextBlock Text="{local:Str SettingsPage_Settings}" Style="{StaticResource PageTitle}" />
+                <ItemsControl x:Name="SectionJump" Margin="0,0,0,4" AutomationProperties.Name="{local:Str SettingsPage_JumpToASection_Name}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
 
             <!-- Appearance -->
@@ -95,10 +97,14 @@
                         <TextBlock Text="{local:Str SettingsPage_Density_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="DensityBox" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Density_Name}">
+                <ComboBox x:Name="DensityBox" Width="220" SelectionChanged="OnAppearanceChanged"
+                          AutomationProperties.Name="{local:Str SettingsPage_Density_Name}"
+                          AutomationProperties.HelpText="{local:Str SettingsPage_Density_Tip}"
+                          ToolTip="{local:Str SettingsPage_Density_Tip}">
+                    <ComboBoxItem Content="{local:Str SettingsPage_DensityDense}" Tag="Dense" />
                     <ComboBoxItem Content="{local:Str SettingsPage_DensityCompact}" Tag="Compact" />
-                    <ComboBoxItem Content="{local:Str SettingsPage_DensityStandard}" Tag="Standard" />
                     <ComboBoxItem Content="{local:Str SettingsPage_DensityComfortable}" Tag="Comfortable" />
+                    <ComboBoxItem Content="{local:Str SettingsPage_DensitySpacious}" Tag="Spacious" />
                 </ComboBox>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon TextFontSize24}">

@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Шаг {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Просторная</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Компактная</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Плотная</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Плотность кнопок и панелей</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Расширенная</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Выберите плотность кнопок и панелей инструментов (Компактная по умолчанию)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Плотность кнопок и панелей</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Пробный запуск — файлы, программы и сообщения не изменяются</value>
   </data>

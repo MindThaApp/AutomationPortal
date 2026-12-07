@@ -74,6 +74,10 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         DetailsButton.Click += (_, _) => ShowDetails();
         MoreButton.Click += (_, _) => ShowMoreMenu();
         AddActionButton.Click += (_, _) => QuickInsert.Show(AddActionButton, _vm, _vm.Doc.Actions.Count);
+        DensityMenu.Attach(TitleBar);
+        DensityMenu.Attach(HeaderBar);
+        DensityMenu.Attach(DryRunBar);
+        DensityMenu.Attach(BottomActionBar);
 
         ActionList.PreviewMouseLeftButtonDown += OnListMouseDown;
         ActionList.PreviewMouseMove += OnListMouseMove;
@@ -275,6 +279,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         menu.Items.Add(Item(Strings.Get("DetailsSheet_AddToStartMenu"), SymbolRegular.Apps24, () => { _vm.SaveNow(); _vm.Context.Host.AddToStartMenu(_vm.Shortcut); }));
         menu.Items.Add(Item("Export…", SymbolRegular.ArrowExportLtr24, () => { _vm.SaveNow(); _vm.Context.Host.Export(_vm.Shortcut); }));
         menu.Items.Add(new Separator());
+        menu.Items.Add(DensityMenu.CreateSubmenu());
+        menu.Items.Add(new Separator());
         menu.Items.Add(Item(Strings.Get("KeySheet_KeyboardShortcuts"), SymbolRegular.Keyboard24, () => UI.KeySheet.Show(this), "F1"));
         menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_ClearRunResults"), SymbolRegular.Broom24, _vm.ClearResults, null, _vm.LastResult is not null));
         menu.IsOpen = true;
@@ -364,7 +370,9 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         if (_vm.IsRunning)
         {
             RunButton.Content = "_Stop";
-            RunButton.Icon = new SymbolIcon { Symbol = SymbolRegular.Stop24 };
+            var stopIcon = new SymbolIcon { Symbol = SymbolRegular.Stop24 };
+            stopIcon.SetResourceReference(FontSizeProperty, "DsFontSizeButtonIcon");
+            RunButton.Icon = stopIcon;
             RunButton.Appearance = ControlAppearance.Danger;
             RunButton.ToolTip = Strings.Get("ShortcutEditorWindow_StopThisRunShiftF5");
             RunButton.SetValue(System.Windows.Automation.AutomationProperties.NameProperty, "Stop");
@@ -373,7 +381,9 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         {
             RunButton.Content = "_Run";
             RunButton.SetValue(System.Windows.Automation.AutomationProperties.NameProperty, "Run");
-            RunButton.Icon = new SymbolIcon { Symbol = SymbolRegular.Play24 };
+            var playIcon = new SymbolIcon { Symbol = SymbolRegular.Play24 };
+            playIcon.SetResourceReference(FontSizeProperty, "DsFontSizeButtonIcon");
+            RunButton.Icon = playIcon;
             RunButton.Appearance = ControlAppearance.Primary;
             RunButton.ToolTip = Strings.Get("ShortcutEditorWindow_RunThisShortcutF5");
             RunButton.SetValue(System.Windows.Automation.AutomationProperties.NameProperty, "Run");

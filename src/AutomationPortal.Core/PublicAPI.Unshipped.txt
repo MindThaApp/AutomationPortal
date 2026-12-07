@@ -370,3 +370,14 @@ static AutomationPortal.Core.ErrorPolicy.ClampRetries(int retries) -> int
 static AutomationPortal.Core.ErrorPolicy.ClampDelaySeconds(double seconds) -> double
 AutomationPortal.Core.ErrorPolicy.EffectiveRetries.get -> int
 AutomationPortal.Core.ErrorPolicy.EffectiveRetryDelay.get -> System.TimeSpan
+AutomationPortal.Core.Density.Dense = 0 -> AutomationPortal.Core.Density
+AutomationPortal.Core.Density.Compact = 1 -> AutomationPortal.Core.Density
+AutomationPortal.Core.Density.Comfortable = 2 -> AutomationPortal.Core.Density
+AutomationPortal.Core.Density.Spacious = 3 -> AutomationPortal.Core.Density
+AutomationPortal.Core.DensityTokens
+AutomationPortal.Core.DensityTokens.DensityTokens(double Factor, double TitleBarHeight, double ToolbarButtonHeight, double ToolbarButtonPaddingX, double ToolbarButtonPaddingY, double ToolbarCompactPaddingX, double ToolbarCompactPaddingY, double SplitChevronWidth, double IconButtonSize, double ButtonIconSize, double ButtonFontSize, double ButtonSpacing, double EditorHeaderMarginX, double EditorHeaderMarginTop, double EditorHeaderMarginBottom, double EditorIconChipSize, double EditorHeaderIconSize, double DrawerHeaderHeight, double InputControlHeight, double PagePaddingX, double PagePaddingTop, double PageHeaderMarginBottom, double TileActionButtonPaddingX, double TileActionButtonPaddingY) -> void
+const AutomationPortal.Core.AppSettings.CurrentDensityVersion = 2 -> int
+AutomationPortal.Core.AppSettings.DensityVersion.get -> int?
+AutomationPortal.Core.AppSettings.DensityVersion.set -> void
+AutomationPortal.Core.AppSettings.MigrateLegacyDensity() -> bool
+static AutomationPortal.Core.AppearanceMath.Tokens(AutomationPortal.Core.Density density) -> AutomationPortal.Core.DensityTokens!

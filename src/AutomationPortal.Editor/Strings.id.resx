@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Langkah {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Lapang</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Rapat</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Padat</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Kepadatan tombol &amp; bilah alat</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Sangat lapang</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Pilih seberapa rapat tampilan tombol dan bilah alat (Rapat adalah bawaan)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Kepadatan tombol &amp; bilah alat</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Uji coba — tidak ada file, aplikasi, atau pesan yang diubah</value>
   </data>

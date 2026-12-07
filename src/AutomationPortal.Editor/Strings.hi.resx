@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>चरण {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>आरामदायक</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>संक्षिप्त</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>अत्यंत सघन</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>टूलबार और बटन घनत्व</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>विस्तृत</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>चुनें कि बटन और टूलबार कितने संक्षिप्त दिखें (संक्षिप्त डिफ़ॉल्ट है)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>टूलबार और बटन घनत्व</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>ड्राई रन — कोई फ़ाइल, ऐप या संदेश नहीं बदला जाता</value>
   </data>

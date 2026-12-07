@@ -22,6 +22,7 @@ public partial class AutomationsPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(HeaderBar);
         _host.Library.Changed += (_, e) =>
         {
             if (!(e.What.HasFlag(LibraryChange.Automations) || e.What.HasFlag(LibraryChange.Shortcuts)) || _reloadQueued) return;

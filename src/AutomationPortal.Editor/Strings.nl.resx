@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Stap {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Ruim</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Dicht</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Werkbalk- en knopdichtheid</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Extra ruim</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Kies hoe compact knoppen en werkbalken zijn (Compact is standaard)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Werkbalk- en knopdichtheid</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Proefrun — geen bestanden, apps of berichten worden gewijzigd</value>
   </data>

@@ -4,13 +4,13 @@
              xmlns:local="clr-namespace:AutomationPortal.App"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              Focusable="False" Foreground="{DynamicResource DsTextPrimaryBrush}">
-    <Grid Margin="32,20,24,16">
+    <Grid Margin="{DynamicResource DsPageMarginSymmetric}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Margin="0,0,0,12">
+        <Grid x:Name="HeaderBar" Margin="{DynamicResource DsPageHeaderMarginFlush}" Background="Transparent">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str SnippetsPage_Snippets}" Style="{StaticResource PageTitle}" />
                 <TextBlock Text="{local:Str SnippetsPage_TypeAShortCode}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
@@ -36,8 +36,8 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ui:TextBox x:Name="SearchBox" PlaceholderText="{local:Str SnippetsPage_SearchSnippets}" AutomationProperties.Name="{local:Str SnippetsPage_SearchSnippets}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
-                        <ComboBox x:Name="FolderFilter" Grid.Column="1" Width="130" Margin="8,0,0,0" SelectionChanged="OnFolderFilterChanged" AutomationProperties.Name="{local:Str SnippetsPage_Folder_Name}" />
+                        <ui:TextBox x:Name="SearchBox" Height="{DynamicResource DsInputHeight}" MinHeight="0" Padding="10,2" PlaceholderText="{local:Str SnippetsPage_SearchSnippets}" AutomationProperties.Name="{local:Str SnippetsPage_SearchSnippets}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
+                        <ComboBox x:Name="FolderFilter" Grid.Column="1" Width="130" Height="{DynamicResource DsInputHeight}" MinHeight="0" Padding="10,2" Margin="8,0,0,0" SelectionChanged="OnFolderFilterChanged" AutomationProperties.Name="{local:Str SnippetsPage_Folder_Name}" />
                     </Grid>
                     <ListBox x:Name="SnippetList" Grid.Row="1" BorderThickness="0" Background="Transparent" SelectionChanged="OnSnippetSelected"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{local:Str SnippetsPage_Snippets_Name}">

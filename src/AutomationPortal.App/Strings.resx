@@ -734,8 +734,10 @@
   <data name="SettingsPage_Density_Desc" xml:space="preserve"><value>How much space there is around text and between rows.</value></data>
   <data name="SettingsPage_Density_Name" xml:space="preserve"><value>Density</value></data>
   <data name="SettingsPage_DensityCompact" xml:space="preserve"><value>Compact</value></data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve"><value>Standard (default)</value></data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve"><value>Comfortable</value></data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve"><value>Compact is the default. Right-click any toolbar or header bar to switch.</value></data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve"><value>Dense</value></data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve"><value>Spacious</value></data>
   <data name="SettingsPage_TextSize" xml:space="preserve"><value>Text size</value></data>
   <data name="SettingsPage_TextSize_Desc" xml:space="preserve"><value>Makes text bigger or smaller, on top of the Windows text size setting.</value></data>
   <data name="SettingsPage_TextSize_Name" xml:space="preserve"><value>Text size</value></data>

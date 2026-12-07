@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Sıkı</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Standart (varsayılan)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Rahat</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Varsayılan Sıkı&apos;dır. Değiştirmek için herhangi bir araç çubuğuna veya üst bilgi çubuğuna sağ tıklayın.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Çok sıkı</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Geniş</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Metin boyutu</value>

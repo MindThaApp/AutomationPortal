@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>กะทัดรัด</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>มาตรฐาน (ค่าเริ่มต้น)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>สบายตา</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>กะทัดรัดเป็นค่าเริ่มต้น คลิกขวาที่แถบเครื่องมือหรือแถบส่วนหัวใดก็ได้เพื่อสลับ</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>หนาแน่น</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>กว้างขวาง</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>ขนาดข้อความ</value>

@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>संक्षिप्त</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>सामान्य (डिफ़ॉल्ट)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>आरामदायक</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>संक्षिप्त डिफ़ॉल्ट है। बदलने के लिए किसी भी टूलबार या शीर्ष पट्टी पर राइट-क्लिक करें।</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>अत्यंत सघन</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>विस्तृत</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>टेक्स्ट का आकार</value>

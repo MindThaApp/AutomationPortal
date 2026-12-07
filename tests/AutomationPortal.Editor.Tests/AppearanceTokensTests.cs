@@ -12,8 +12,10 @@ public class AppearanceTokensTests
         var t = AppearanceTokens.Tokens(new AppSettings());
         Assert.Equal(new CornerRadius(4), t["DsRadiusControl"]);
         Assert.Equal(new CornerRadius(8), t["DsRadiusCard"]);
-        Assert.Equal(new Thickness(16, 12, 16, 12), t["DsCardPadding"]);
-        Assert.Equal(new Thickness(0, 0, 0, 6), t["DsCardGap"]);
+        Assert.Equal(new Thickness(13.6, 10.2, 13.6, 10.2), t["DsCardPadding"]);
+        Assert.Equal(new Thickness(0, 0, 0, 5.1), t["DsCardGap"]);
+        Assert.Equal(27.0, t["DsToolbarButtonHeight"]);
+        Assert.Equal(40.0, t["DsTitleBarHeight"]);
         Assert.Equal(14.0, t["DsFontSizeBody"]);
         Assert.Equal(12.0, t["DsFontSizeCaption"]);
         Assert.Equal(182.0, t["DsTileWidth"]);
@@ -33,16 +35,100 @@ public class AppearanceTokensTests
     }
 
     [Fact]
-    public void Density_scales_paddings_and_gaps_only()
+    public void Density_scales_paddings_buttons_and_gaps_only()
     {
+        var dense = AppearanceTokens.Tokens(new AppSettings { Density = Density.Dense });
+        Assert.Equal(24.0, dense["DsToolbarButtonHeight"]);
+        Assert.Equal(36.0, dense["DsTitleBarHeight"]);
         var compact = AppearanceTokens.Tokens(new AppSettings { Density = Density.Compact });
         Assert.Equal(new Thickness(13.6, 10.2, 13.6, 10.2), compact["DsCardPadding"]);
         Assert.Equal(new Thickness(0, 0, 0, 5.1), compact["DsCardGap"]);
+        Assert.Equal(27.0, compact["DsToolbarButtonHeight"]);
+        Assert.Equal(40.0, compact["DsTitleBarHeight"]);
         Assert.Equal(14.0, compact["DsFontSizeBody"]);
         Assert.Equal(182.0, compact["DsTileWidth"]);
         var comfy = AppearanceTokens.Tokens(new AppSettings { Density = Density.Comfortable });
-        Assert.Equal(new Thickness(18.4, 13.8, 18.4, 13.8), comfy["DsCardPadding"]);
-        Assert.Equal(9.2, comfy["DsSpace8"]);
+        Assert.Equal(new Thickness(16.0, 12.0, 16.0, 12.0), comfy["DsCardPadding"]);
+        Assert.Equal(8.0, comfy["DsSpace8"]);
+        Assert.Equal(32.0, comfy["DsToolbarButtonHeight"]);
+        var spacious = AppearanceTokens.Tokens(new AppSettings { Density = Density.Spacious });
+        Assert.Equal(38.0, spacious["DsToolbarButtonHeight"]);
+        Assert.Equal(52.0, spacious["DsTitleBarHeight"]);
+        Assert.Equal(9.6, spacious["DsSpace8"]);
+    }
+
+    [Fact]
+    public void Density_preference_defaults_to_compact_and_notifies_listeners()
+    {
+        var previous = DensityPreference.Current;
+        var changedCount = 0;
+        Density? requested = null;
+        EventHandler onChanged = (_, _) => changedCount++;
+        EventHandler<Density> onRequested = (_, d) => requested = d;
+        DensityPreference.Changed += onChanged;
+        DensityPreference.ChangeRequested += onRequested;
+        try
+        {
+            DensityPreference.Set(Density.Compact);
+            changedCount = 0;
+            DensityPreference.Set(Density.Spacious);
+            Assert.Equal(Density.Spacious, DensityPreference.Current);
+            Assert.Equal(1, changedCount);
+            DensityPreference.RequestChange(Density.Dense);
+            Assert.Equal(Density.Dense, requested);
+        }
+        finally
+        {
+            DensityPreference.Changed -= onChanged;
+            DensityPreference.ChangeRequested -= onRequested;
+            DensityPreference.Set(previous);
+        }
+    }
+
+    [Fact]
+    public void Density_menu_builds_four_checkable_items_with_accessible_names_and_requests_change()
+    {
+        var prev = DensityPreference.Current;
+        Density? requested = null;
+        EventHandler<Density> onRequested = (_, d) => requested = d;
+        DensityPreference.ChangeRequested += onRequested;
+        try
+        {
+            DensityPreference.Set(Density.Compact);
+            Exception? staErr = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var menu = AutomationPortal.Editor.UI.DensityMenu.Create();
+                    var items = menu.Items.OfType<System.Windows.Controls.MenuItem>().Where(m => m.IsCheckable).ToList();
+                    Assert.Equal(4, items.Count);
+                    Assert.All(items, item =>
+                    {
+                        Assert.False(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(item)));
+                        Assert.False(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetHelpText(item)));
+                    });
+                    Assert.True(items[1].IsChecked);
+                    Assert.False(items[0].IsChecked);
+
+                    items[3].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.MenuItem.ClickEvent));
+                    Assert.Equal(Density.Spacious, requested);
+
+                    var sub = AutomationPortal.Editor.UI.DensityMenu.CreateSubmenu();
+                    Assert.Equal(4, sub.Items.OfType<System.Windows.Controls.MenuItem>().Count(m => m.IsCheckable));
+                }
+                catch (Exception ex) { staErr = ex; }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            if (staErr is not null) throw staErr;
+        }
+        finally
+        {
+            DensityPreference.ChangeRequested -= onRequested;
+            DensityPreference.Set(prev);
+        }
     }
 
     [Fact]

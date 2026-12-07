@@ -155,6 +155,13 @@
   <data name="ActionRowView_DuplicateBlock" xml:space="preserve"><value>Duplicate block</value></data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve"><value>Copy block</value></data>
   <data name="Activity_StepDryRun" xml:space="preserve"><value>Step {0}: {1} - {2}</value></data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve"><value>Comfortable</value></data>
+  <data name="DensityMenu_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="DensityMenu_Dense" xml:space="preserve"><value>Dense</value></data>
+  <data name="DensityMenu_Header" xml:space="preserve"><value>Toolbar &amp; button density</value></data>
+  <data name="DensityMenu_Spacious" xml:space="preserve"><value>Spacious</value></data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve"><value>Choose how compact buttons and toolbars look (Compact is default)</value></data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve"><value>Toolbar &amp; button density</value></data>
   <data name="DryRun_BarTitle" xml:space="preserve"><value>Dry run — no files, apps or messages are changed</value></data>
   <data name="DryRun_Button" xml:space="preserve"><value>Dry run</value></data>
   <data name="DryRun_ButtonTip" xml:space="preserve"><value>Step through or simulate this shortcut without changing files, launching apps or sending messages</value></data>

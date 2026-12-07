@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Schritt {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Komfortabel</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Sehr kompakt</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Symbolleisten- &amp; Schaltflächendichte</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Großzügig</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Wählen Sie, wie kompakt Schaltflächen und Symbolleisten dargestellt werden (Kompakt ist Standard)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Symbolleisten- &amp; Schaltflächendichte</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Probelauf – keine Dateien, Apps oder Nachrichten werden geändert</value>
   </data>

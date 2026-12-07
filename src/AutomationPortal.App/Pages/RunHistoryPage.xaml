@@ -4,23 +4,25 @@
              xmlns:local="clr-namespace:AutomationPortal.App"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              Focusable="False" Foreground="{DynamicResource DsTextPrimaryBrush}">
-    <Grid Margin="32,20,24,16">
+    <Grid Margin="{DynamicResource DsPageMarginSymmetric}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Margin="0,0,0,12">
+        <Grid x:Name="HeaderBar" Margin="{DynamicResource DsPageHeaderMarginFlush}" Background="Transparent">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str RunHistoryPage_RunHistory}" Style="{StaticResource PageTitle}" />
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
                 <TextBlock x:Name="TimeSavedText" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" Visibility="Collapsed" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <ui:TextBox x:Name="FilterBox" Width="200" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
-                <ComboBox x:Name="StatusBox" Width="150" Margin="8,0,0,0" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsThat_Name}" />
-                <ComboBox x:Name="SourceBox" Width="190" Margin="8,0,0,0" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsStartedBy_Name}" />
-                <ui:Button x:Name="ClearButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon MoreHorizontal24}" Click="OnMore" ToolTip="{local:Str RunHistoryPage_More_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_MoreClearHistory_Name}" />
+                <ui:TextBox x:Name="FilterBox" Width="200" Height="{DynamicResource DsInputHeight}" MinHeight="0" Padding="10,2" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
+                <ComboBox x:Name="StatusBox" Width="150" Height="{DynamicResource DsInputHeight}" MinHeight="0" Padding="10,2" Margin="{DynamicResource DsButtonGapLeft}" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsThat_Name}" />
+                <ComboBox x:Name="SourceBox" Width="190" Height="{DynamicResource DsInputHeight}" MinHeight="0" Padding="10,2" Margin="{DynamicResource DsButtonGapLeft}" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsStartedBy_Name}" />
+                <ui:Button x:Name="ClearButton" Width="{DynamicResource DsIconButtonSize}" Height="{DynamicResource DsIconButtonSize}" MinHeight="0" Padding="0" Margin="{DynamicResource DsButtonGapLeft}" Click="OnMore" ToolTip="{local:Str RunHistoryPage_More_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_MoreClearHistory_Name}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="MoreHorizontal24" FontSize="{DynamicResource DsFontSizeButtonIcon}" /></ui:Button.Icon>
+                </ui:Button>
             </StackPanel>
         </Grid>
 

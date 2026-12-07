@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>步骤 {0}：{1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>宽松</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>紧凑</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>高密度</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>工具栏和按钮密度</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>宽敞</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>选择按钮和工具栏的紧凑程度（默认为紧凑）</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>工具栏和按钮密度</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>试运行 — 不会更改任何文件、应用或消息</value>
   </data>

@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>좁게</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>표준(기본값)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>넓게</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>좁게가 기본값입니다. 전환하려면 도구 모음이나 헤더 표시줄을 마우스 오른쪽 단추로 클릭하세요.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>조밀하게</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>여유롭게</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>텍스트 크기</value>

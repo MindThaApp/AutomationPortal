@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Krok {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Wygodna</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Kompaktowa</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Gęsta</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Gęstość przycisków i pasków</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Przestronna</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Wybierz stopień zwartości przycisków i pasków narzędzi (domyślnie Kompaktowa)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Gęstość przycisków i pasków</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Próbne uruchomienie — żadne pliki, aplikacje ani wiadomości nie są zmieniane</value>
   </data>

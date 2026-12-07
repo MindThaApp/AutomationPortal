@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>Gọn</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>Tiêu chuẩn (mặc định)</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>Thoải mái</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>Gọn là mặc định. Nhấp chuột phải vào bất kỳ thanh công cụ hoặc thanh tiêu đề nào để chuyển đổi.</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>Dày đặc</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>Rộng rãi</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>Cỡ chữ</value>

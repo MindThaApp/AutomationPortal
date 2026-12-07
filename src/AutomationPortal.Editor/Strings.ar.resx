@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>الخطوة {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>مريحة</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>مدمجة</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>كثيف</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>كثافة شريط الأدوات والأزرار</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>واسعة</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>اختر مدى تدمج الأزرار وأشرطة الأدوات (المدمجة هي الافتراضية)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>كثافة شريط الأدوات والأزرار</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>تشغيل تجريبي — لا يتم تغيير أي ملفات أو تطبيقات أو رسائل</value>
   </data>

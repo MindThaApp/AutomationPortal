@@ -78,6 +78,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(HeaderBar);
         _loading = true;
         StatusBox.ItemsSource = new[] { Strings.Get("RunHistoryPage_AllRuns"), "Finished", "Didn't finish", Strings.Get("RunHistoryPage_YouStoppedIt"), Strings.Get("RunHistoryPage_StoppedItself") };
         StatusBox.SelectedIndex = 0;

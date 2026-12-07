@@ -47,8 +47,13 @@ public sealed class AppSettings
     public MaterialSetting Material { get; set; }
     [JsonConverter(typeof(TolerantEnumConverter<CornerStyle>))]
     public CornerStyle CornerStyle { get; set; }
+    public const int CurrentDensityVersion = 2;
+
     [JsonConverter(typeof(TolerantEnumConverter<Density>))]
-    public Density Density { get; set; }
+    public Density Density { get; set; } = Density.Compact;
+
+    /// <summary>Schema version for <see cref="Density"/>; legacy files without it migrate uncustomized defaults to Compact.</summary>
+    public int? DensityVersion { get; set; }
     /// <summary>Extra text size in percent on top of Windows text scaling (90 to 150).</summary>
     public int TextScale { get; set; } = AppearanceMath.DefaultTextScale;
     [JsonConverter(typeof(TolerantEnumConverter<MotionSetting>))]
@@ -64,10 +69,19 @@ public sealed class AppSettings
         AccentPreset = "Blue";
         Material = MaterialSetting.Mica;
         CornerStyle = CornerStyle.Rounded;
-        Density = Density.Standard;
+        Density = Density.Compact;
         TextScale = AppearanceMath.DefaultTextScale;
         MotionMode = MotionSetting.FollowWindows;
         TileLook = TileLook.Cards;
+    }
+
+    /// <summary>Migrates settings saved before the 4-preset button density scale existed (preserving explicit user choices).</summary>
+    public bool MigrateLegacyDensity()
+    {
+        if (DensityVersion is >= CurrentDensityVersion) return false;
+        if (!Enum.IsDefined(Density)) Density = Density.Compact;
+        DensityVersion = CurrentDensityVersion;
+        return true;
     }
 
     /// <summary>The "Start here" row on the library has been hidden.</summary>

@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Etapa {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Confortável</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Compacta</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Densa</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Densidade dos botões e barras</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Espaçosa</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Escolha o quão compactos os botões e barras de ferramentas aparecem (Compacta é o padrão)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Densidade dos botões e barras</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Simulação — nenhum arquivo, aplicativo ou mensagem é alterado</value>
   </data>

@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>Bước {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>Thoải mái</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>Gọn</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>Dày đặc</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>Mật độ nút &amp; thanh công cụ</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>Rộng rãi</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>Chọn mức độ gọn của các nút và thanh công cụ (mặc định là Gọn)</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>Mật độ nút &amp; thanh công cụ</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>Chạy thử — không thay đổi tệp, ứng dụng hay tin nhắn nào</value>
   </data>

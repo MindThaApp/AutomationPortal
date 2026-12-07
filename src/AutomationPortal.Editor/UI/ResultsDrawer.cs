@@ -46,7 +46,9 @@ internal sealed class ResultsDrawer : Border
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-        var header = new Grid { Height = 42, Background = System.Windows.Media.Brushes.Transparent, Cursor = Cursors.Hand };
+        var header = new Grid { Background = System.Windows.Media.Brushes.Transparent, Cursor = Cursors.Hand };
+        header.Dyn(FrameworkElement.HeightProperty, "DsDrawerHeaderHeight");
+        DensityMenu.Attach(header);
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         header.ColumnDefinitions.Add(new ColumnDefinition());
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });

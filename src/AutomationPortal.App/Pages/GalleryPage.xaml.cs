@@ -21,6 +21,7 @@ public partial class GalleryPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        AutomationPortal.Editor.UI.DensityMenu.Attach(HeaderBar);
     }
 
     private Window? Owner => Window.GetWindow(this);

@@ -465,6 +465,27 @@
   <data name="Activity_StepDryRun" xml:space="preserve">
     <value>ステップ {0}: {1} - {2}</value>
   </data>
+  <data name="DensityMenu_Comfortable" xml:space="preserve">
+    <value>ゆったり</value>
+  </data>
+  <data name="DensityMenu_Compact" xml:space="preserve">
+    <value>コンパクト</value>
+  </data>
+  <data name="DensityMenu_Dense" xml:space="preserve">
+    <value>高密度</value>
+  </data>
+  <data name="DensityMenu_Header" xml:space="preserve">
+    <value>ツールバーとボタンの密度</value>
+  </data>
+  <data name="DensityMenu_Spacious" xml:space="preserve">
+    <value>広々</value>
+  </data>
+  <data name="DensityMenu_Tooltip" xml:space="preserve">
+    <value>ボタンとツールバーのコンパクトさを選択します（既定はコンパクト）</value>
+  </data>
+  <data name="ShortcutEditorWindow_ButtonDensity" xml:space="preserve">
+    <value>ツールバーとボタンの密度</value>
+  </data>
   <data name="DryRun_BarTitle" xml:space="preserve">
     <value>ドライラン — ファイル、アプリ、メッセージは変更されません</value>
   </data>

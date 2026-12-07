@@ -34,20 +34,44 @@
     <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
     <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
 
-    <!-- Spacing: 4 px base -->
-    <sys:Double x:Key="DsSpace4">4</sys:Double>
-    <sys:Double x:Key="DsSpace8">8</sys:Double>
-    <sys:Double x:Key="DsSpace12">12</sys:Double>
-    <sys:Double x:Key="DsSpace16">16</sys:Double>
-    <sys:Double x:Key="DsSpace20">20</sys:Double>
-    <sys:Double x:Key="DsSpace24">24</sys:Double>
-    <sys:Double x:Key="DsSpace32">32</sys:Double>
-    <sys:Double x:Key="DsSpace48">48</sys:Double>
+    <!-- Spacing: 4 px base (Compact default, 0.85x) -->
+    <sys:Double x:Key="DsSpace4">3.4</sys:Double>
+    <sys:Double x:Key="DsSpace8">6.8</sys:Double>
+    <sys:Double x:Key="DsSpace12">10.2</sys:Double>
+    <sys:Double x:Key="DsSpace16">13.6</sys:Double>
+    <sys:Double x:Key="DsSpace20">17</sys:Double>
+    <sys:Double x:Key="DsSpace24">20.4</sys:Double>
+    <sys:Double x:Key="DsSpace32">27.2</sys:Double>
+    <sys:Double x:Key="DsSpace48">40.8</sys:Double>
 
-    <!-- Density: paddings and row gaps (Standard values; Appearance.cs rewrites them for Compact and Comfortable) -->
-    <Thickness x:Key="DsCardPadding">16,12,16,12</Thickness>
-    <Thickness x:Key="DsCardGap">0,0,0,6</Thickness>
-    <Thickness x:Key="DsListItemMargin">0,0,8,3</Thickness>
+    <!-- Density: paddings and row gaps (Compact default; AppearanceTokens.cs rewrites them for Dense/Compact/Comfortable/Spacious) -->
+    <Thickness x:Key="DsCardPadding">13.6,10.2,13.6,10.2</Thickness>
+    <Thickness x:Key="DsCardGap">0,0,0,5.1</Thickness>
+    <Thickness x:Key="DsListItemMargin">0,0,8,2.6</Thickness>
+
+    <!-- Button & toolbar density (Compact default; smaller than legacy Comfortable/1.0x sizes) -->
+    <sys:Double x:Key="DsDensityFactor">0.85</sys:Double>
+    <sys:Double x:Key="DsTitleBarHeight">40</sys:Double>
+    <sys:Double x:Key="DsToolbarButtonHeight">27</sys:Double>
+    <Thickness x:Key="DsToolbarButtonPadding">10,3,10,3</Thickness>
+    <Thickness x:Key="DsToolbarCompactPadding">9,2.5,9,2.5</Thickness>
+    <sys:Double x:Key="DsSplitChevronWidth">26</sys:Double>
+    <sys:Double x:Key="DsIconButtonSize">28</sys:Double>
+    <sys:Double x:Key="DsFontSizeButtonIcon">14</sys:Double>
+    <sys:Double x:Key="DsFontSizeButton">13</sys:Double>
+    <sys:Double x:Key="DsButtonSpacing">6</sys:Double>
+    <Thickness x:Key="DsButtonGap">0,0,6,0</Thickness>
+    <Thickness x:Key="DsButtonGapLeft">6,0,0,0</Thickness>
+    <Thickness x:Key="DsEditorHeaderMargin">18,3,16,8</Thickness>
+    <sys:Double x:Key="DsEditorIconChipSize">42</sys:Double>
+    <sys:Double x:Key="DsFontSizeEditorHeaderIcon">22</sys:Double>
+    <sys:Double x:Key="DsDrawerHeaderHeight">36</sys:Double>
+    <sys:Double x:Key="DsInputHeight">30</sys:Double>
+    <Thickness x:Key="DsPageMargin">24,14,8,0</Thickness>
+    <Thickness x:Key="DsPageMarginSymmetric">24,14,24,16</Thickness>
+    <Thickness x:Key="DsPageHeaderMargin">0,0,24,8</Thickness>
+    <Thickness x:Key="DsPageHeaderMarginFlush">0,0,0,8</Thickness>
+    <Thickness x:Key="DsTileActionButtonPadding">5,2,5,2</Thickness>
 
     <!-- Library tile size (Cards look; the Compact look is set from Appearance settings) -->
     <sys:Double x:Key="DsTileWidth">182</sys:Double>

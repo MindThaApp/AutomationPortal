@@ -2208,11 +2208,17 @@
   <data name="SettingsPage_DensityCompact" xml:space="preserve">
     <value>緊湊</value>
   </data>
-  <data name="SettingsPage_DensityStandard" xml:space="preserve">
-    <value>標準（預設）</value>
-  </data>
   <data name="SettingsPage_DensityComfortable" xml:space="preserve">
     <value>寬鬆</value>
+  </data>
+  <data name="SettingsPage_Density_Tip" xml:space="preserve">
+    <value>預設為緊湊。在任何工具列或標題列上按右鍵即可切換。</value>
+  </data>
+  <data name="SettingsPage_DensityDense" xml:space="preserve">
+    <value>高密度</value>
+  </data>
+  <data name="SettingsPage_DensitySpacious" xml:space="preserve">
+    <value>寬敞</value>
   </data>
   <data name="SettingsPage_TextSize" xml:space="preserve">
     <value>文字大小</value>

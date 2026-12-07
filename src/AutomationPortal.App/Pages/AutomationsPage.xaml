@@ -4,7 +4,7 @@
              xmlns:local="clr-namespace:AutomationPortal.App"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              Focusable="False" Foreground="{DynamicResource DsTextPrimaryBrush}">
-    <Grid Margin="32,20,8,0">
+    <Grid Margin="{DynamicResource DsPageMargin}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -12,7 +12,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Margin="0,0,24,12">
+        <Grid x:Name="HeaderBar" Margin="{DynamicResource DsPageHeaderMargin}" Background="Transparent">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str AutomationsPage_Automations}" Style="{StaticResource PageTitle}" />
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
@@ -46,7 +46,7 @@
                     <TextBlock x:Name="TestMessage" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" />
                 </StackPanel>
                 <ui:Button x:Name="TestDetails" Grid.Column="2" Content="{local:Str AutomationsPage_SeeDetails}" AutomationProperties.Name="{local:Str AutomationsPage_SeeDetails_Name}" Click="OnTestDetails" Margin="12,0,0,0" Visibility="Collapsed" />
-                <ui:Button Grid.Column="3" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissTest" Margin="4,0,0,0" ToolTip="{local:Str AutomationsPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_Dismiss_Name}" />
+                <ui:Button Grid.Column="3" Width="{DynamicResource DsIconButtonSize}" Height="{DynamicResource DsIconButtonSize}" MinHeight="0" Padding="0" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissTest" Margin="4,0,0,0" ToolTip="{local:Str AutomationsPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_Dismiss_Name}" />
             </Grid>
         </Border>
 
