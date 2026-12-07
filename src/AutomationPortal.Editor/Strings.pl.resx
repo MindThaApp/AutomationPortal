@@ -519,6 +519,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>Próbne uruchomienie — nic nie zmieniono na komputerze.</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Nie wstrzymuj tutaj</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Uruchomiono</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Ukończono w {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Gotowy</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Uruchamianie…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Zatrzymał się sam po {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Zatrzymano przez Ciebie</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>niepowodzenie</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>niepowodzenie: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>ukończono</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>wstrzymuje się tutaj podczas uruchamiania</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>trwa uruchamianie</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>oczekuje na Ciebie</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Uruchom ten krok, a potem wstrzymaj przed następnym</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Wstrzymano przed „{0}”. Wybierz „Następny krok”, aby kontynuować.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Wstrzymano. Wybierz „Następny krok”, aby kontynuować.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Przestań wstrzymywać i uruchom resztę (nadal wstrzymuje przy krokach oznaczonych „Wstrzymaj tutaj”)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Włącz</value>
   </data>
@@ -908,8 +962,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać tego skrótu. Spróbuj ponownie.</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>Uruchom ten krok, a potem wstrzymaj przed następnym</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Przestań wstrzymywać i uruchom resztę (nadal wstrzymuje przy krokach oznaczonych „Wstrzymaj tutaj”)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Wstrzymano. Wybierz „Następny krok”, aby kontynuować.</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Wstrzymano przed „{0}”. Wybierz „Następny krok”, aby kontynuować.</value></data>
 </root>

@@ -519,6 +519,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>Пробный запуск — на вашем ПК ничего не изменено.</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Не приостанавливать здесь</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Выполняется</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Выполнено за {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Выполнение…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Остановилось само через {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Вы остановили выполнение</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>сбой</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>сбой: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>завершено</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>приостанавливается здесь при запуске</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>выполняется</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>ожидает вас</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Выполнить этот шаг и приостановиться перед следующим</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Приостановлено перед «{0}». Выберите «Следующий шаг», чтобы продолжить.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Приостановлено. Выберите «Следующий шаг», чтобы продолжить.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Больше не приостанавливаться и выполнить остальное (на шагах с пометкой «Приостановить здесь» остановка сохраняется)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Включить</value>
   </data>
@@ -908,8 +962,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить этот ярлык. Повторите попытку.</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>Выполнить этот шаг и приостановиться перед следующим</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Больше не приостанавливаться и выполнить остальное (на шагах с пометкой «Приостановить здесь» остановка сохраняется)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Приостановлено. Выберите «Следующий шаг», чтобы продолжить.</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Приостановлено перед «{0}». Выберите «Следующий шаг», чтобы продолжить.</value></data>
 </root>

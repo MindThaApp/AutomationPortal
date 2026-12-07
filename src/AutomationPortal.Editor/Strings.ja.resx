@@ -519,6 +519,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>ドライラン — PC 上のものは何も変更されませんでした。</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>ここで一時停止しない</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>{0} で完了</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>実行中…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>{0} 後に自動停止しました</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>停止しました</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>失敗: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>実行時にここで一時停止します</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>操作待ち</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>このステップを実行し、次のステップの前で一時停止します</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>「{0}」の前で一時停止中です。続けるには「次のステップ」を選んでください。</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>一時停止中です。続けるには「次のステップ」を選んでください。</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>一時停止をやめて残りを実行します（「ここで一時停止」を設定したステップでは引き続き停止します）</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>オンにする</value>
   </data>
@@ -908,8 +962,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>このステップを実行し、次のステップの前で一時停止します</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>一時停止をやめて残りを実行します（「ここで一時停止」を設定したステップでは引き続き停止します）</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>一時停止中です。続けるには「次のステップ」を選んでください。</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>「{0}」の前で一時停止中です。続けるには「次のステップ」を選んでください。</value></data>
 </root>
