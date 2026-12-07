@@ -23,7 +23,7 @@
 <StackPanel Orientation="Horizontal">
                 <ui:AutoSuggestBox x:Name="SearchBox" Width="380" Margin="16,0,0,0" PlaceholderText="{local:Str MainWindow_SearchShortcutsAndThe}"
                                    TextChanged="OnSearchTextChanged" SuggestionChosen="OnSearchChosen" QuerySubmitted="OnSearchSubmitted"
-                                   AutomationProperties.Name="{local:Str MainWindow_Search_Name}" ToolTip="{local:Str MainWindow_SearchShortcutsAndThe_Tip}">
+                                   AutomationProperties.Name="{local:Str MainWindow_Search_Name}" AutomationProperties.HelpText="{local:Str MainWindow_SearchShortcutsAndThe_Tip}" ToolTip="{local:Str MainWindow_SearchShortcutsAndThe_Tip}">
                     <ui:AutoSuggestBox.Icon>
                         <ui:SymbolIcon Symbol="Search20" />
                     </ui:AutoSuggestBox.Icon>
@@ -44,9 +44,9 @@
                 <ui:SymbolIcon Symbol="ArrowDownload24" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource DsAccentBrush}" />
                 <TextBlock Text="{local:Str Update_Ready}" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="{DynamicResource DsTextPrimaryBrush}" />
                 <ui:Button x:Name="UpdateNowButton" Content="{local:Str Update_Update}" Appearance="Primary" Margin="0,0,8,0" Click="OnUpdateNow"
-                           ToolTip="{local:Str Update_UpdateTip}" AutomationProperties.HelpText="{local:Str Update_UpdateTip}" />
+                           ToolTip="{local:Str Update_UpdateTip}" AutomationProperties.Name="{local:Str Update_Update}" AutomationProperties.HelpText="{local:Str Update_UpdateTip}" />
                 <ui:Button x:Name="UpdateLaterButton" Content="{local:Str Update_Later}" Click="OnUpdateLater"
-                           ToolTip="{local:Str Update_LaterTip}" AutomationProperties.HelpText="{local:Str Update_LaterTip}" />
+                           ToolTip="{local:Str Update_LaterTip}" AutomationProperties.Name="{local:Str Update_Later}" AutomationProperties.HelpText="{local:Str Update_LaterTip}" />
             </StackPanel>
         </Border>
     </Grid>

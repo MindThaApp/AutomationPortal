@@ -20,7 +20,7 @@
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" Margin="0,0,8,0" Visibility="Collapsed" Click="OnClearSearch"
+                <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Margin="0,0,8,0" Visibility="Collapsed" Click="OnClearSearch"
                            Icon="{ui:SymbolIcon Dismiss20}" />
                 <ui:Button x:Name="RecentlyDeletedButton" Content="{local:Str LibraryPage_RecentlyDeleted}" AutomationProperties.Name="{local:Str LibraryPage_RecentlyDeleted_Name}" Margin="0,0,8,0" Click="OnRecentlyDeleted" Icon="{ui:SymbolIcon Delete24}"
                            Appearance="Transparent" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" />
@@ -57,7 +57,7 @@
             </Grid>
         </Border>
 
-        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24">
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" IsTabStop="False">
           <StackPanel>
             <!-- Start here: a few ready-made shortcuts from the Gallery -->
             <StackPanel x:Name="StartHerePanel" Visibility="Collapsed" Margin="0,0,0,16">
@@ -65,7 +65,7 @@
                     <TextBlock Text="{local:Str LibraryPage_StartHere}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" VerticalAlignment="Center" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                         <ui:Button Content="{local:Str LibraryPage_SeeTheGallery}" AutomationProperties.Name="{local:Str LibraryPage_SeeTheGallery_Name}" Appearance="Transparent" Click="OnBrowseGallery" />
-                        <ui:Button Content="{local:Str LibraryPage_Hide}" AutomationProperties.Name="{local:Str LibraryPage_Hide_Name}" Appearance="Transparent" Click="OnHideStartHere" ToolTip="{local:Str LibraryPage_HideThisRowThe_Tip}" />
+                        <ui:Button Content="{local:Str LibraryPage_Hide}" AutomationProperties.Name="{local:Str LibraryPage_Hide_Name}" Appearance="Transparent" Click="OnHideStartHere" ToolTip="{local:Str LibraryPage_HideThisRowThe_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_HideThisRowThe_Tip}" />
                     </StackPanel>
                 </Grid>
                 <WrapPanel x:Name="StartHereItems" />
@@ -113,7 +113,7 @@
                         <ui:Button Content="{local:Str LibraryPage_BrowseTheGallery}" AutomationProperties.Name="{local:Str LibraryPage_BrowseTheGallery_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Library24}" Click="OnBrowseGallery" Margin="5,0,5,8" />
                         <ui:Button Content="{local:Str LibraryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str LibraryPage_CreateAShortcut_Name}" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut" Margin="5,0,5,8" />
                         <ui:Button Content="{local:Str LibraryPage_DeScribeIt}" Icon="{ui:SymbolIcon Sparkle24}" Click="OnDescribeIt" Margin="5,0,5,8"
-                                   AutomationProperties.Name="{local:Str LibraryPage_DescribeTheShortcutYou_Name}" ToolTip="{local:Str LibraryPage_SayWhatYouWant_Tip}" />
+                                   AutomationProperties.Name="{local:Str LibraryPage_DescribeTheShortcutYou_Name}" AutomationProperties.HelpText="{local:Str LibraryPage_SayWhatYouWant_Tip}" ToolTip="{local:Str LibraryPage_SayWhatYouWant_Tip}" />
                     </WrapPanel>
                 </StackPanel>
             </Grid>

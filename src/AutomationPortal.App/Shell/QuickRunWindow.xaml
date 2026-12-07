@@ -45,7 +45,7 @@
 
         <Grid Grid.Row="2">
             <ListBox x:Name="ResultList" MaxHeight="450" BorderThickness="0" Background="Transparent" Margin="8,8,8,4" Focusable="False"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionMode="Single">
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionMode="Single" AutomationProperties.Name="{local:Str QuickRunWindow_AutomationPortalQuickRun}">
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource FlowListItem}">
                         <Setter Property="Padding" Value="0" />

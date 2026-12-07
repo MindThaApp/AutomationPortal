@@ -24,7 +24,7 @@
             <TextBlock x:Name="PausedNote" Text="{local:Str QuickPanelWindow_AutomationsPaused}" Foreground="{DynamicResource DsCautionBrush}" FontSize="{DynamicResource DsFontSizeReadable}" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed" />
         </Grid>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420" IsTabStop="False">
             <Grid>
                 <ItemsControl x:Name="TileList" KeyboardNavigation.DirectionalNavigation="Contained">
                     <ItemsControl.ItemsPanel>
@@ -49,7 +49,7 @@
         <WrapPanel Grid.Row="2" Margin="0,2,0,0">
             <ui:Button Content="{local:Str QuickPanelWindow_OpenAutomationPortal}" AutomationProperties.Name="{local:Str QuickPanelWindow_OpenAutomationPortal_Name}" Icon="{ui:SymbolIcon Window24}" Margin="0,8,8,0" Click="OnOpenMain" />
             <ui:Button Content="{local:Str QuickPanelWindow_QuickRun}" AutomationProperties.Name="{local:Str QuickPanelWindow_QuickRun_Name}" Icon="{ui:SymbolIcon Search24}" Margin="0,8,8,0" Click="OnQuickRun" />
-            <ui:Button Content="{local:Str QuickPanelWindow_Record}" AutomationProperties.Name="{local:Str QuickPanelWindow_Record_Name}" Icon="{ui:SymbolIcon Record24}" Margin="0,8,8,0" Click="OnRecord" ToolTip="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" />
+            <ui:Button Content="{local:Str QuickPanelWindow_Record}" AutomationProperties.Name="{local:Str QuickPanelWindow_Record_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" Icon="{ui:SymbolIcon Record24}" Margin="0,8,8,0" Click="OnRecord" ToolTip="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" />
             <ui:Button x:Name="PauseButton" AutomationProperties.Name="{local:Str QuickPanelWindow_PauseAutomations_Name}" Margin="0,8,0,0" Click="OnTogglePause" />
         </WrapPanel>
     </Grid>
