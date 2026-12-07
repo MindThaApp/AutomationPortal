@@ -540,6 +540,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>ทดสอบรัน — ไม่มีการเปลี่ยนแปลงใดๆ บนพีซีของคุณ</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>ไม่ต้องหยุดชั่วคราวตรงนี้</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>กำลังทำงาน</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>เสร็จสิ้นใน {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>พร้อม</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>กำลังทำงาน…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>หยุดตัวเองหลังจาก {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>คุณหยุดการทำงานแล้ว</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>ล้มเหลว</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>ล้มเหลว: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>หยุดชั่วคราวตรงนี้เมื่อรัน</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>กำลังทำงาน</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>กำลังรอคุณ</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>รันขั้นตอนนี้ แล้วหยุดชั่วคราวก่อนขั้นตอนถัดไป</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>หยุดชั่วคราวก่อน “{0}” เลือก “ขั้นตอนถัดไป” เพื่อดำเนินการต่อ</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>หยุดชั่วคราว เลือก “ขั้นตอนถัดไป” เพื่อดำเนินการต่อ</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>เลิกหยุดชั่วคราวและรันส่วนที่เหลือ (ยังหยุดที่ขั้นตอนที่ตั้ง “หยุดชั่วคราวตรงนี้” ไว้)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>เปิด</value>
   </data>
@@ -929,8 +983,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>บันทึกทางลัดนี้ไม่ได้ ลองอีกครั้ง</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>รันขั้นตอนนี้ แล้วหยุดชั่วคราวก่อนขั้นตอนถัดไป</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>เลิกหยุดชั่วคราวและรันส่วนที่เหลือ (ยังหยุดที่ขั้นตอนที่ตั้ง “หยุดชั่วคราวตรงนี้” ไว้)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>หยุดชั่วคราว เลือก “ขั้นตอนถัดไป” เพื่อดำเนินการต่อ</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>หยุดชั่วคราวก่อน “{0}” เลือก “ขั้นตอนถัดไป” เพื่อดำเนินการต่อ</value></data>
 </root>

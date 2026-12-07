@@ -540,6 +540,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>Proefrun — er is niets op uw pc gewijzigd.</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Hier niet pauzeren</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Bezig met uitvoeren</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Voltooid in {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Bezig met uitvoeren…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Zelf gestopt na {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>U hebt het gestopt</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>mislukt</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>mislukt: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>voltooid</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>pauzeert hier bij uitvoeren</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>bezig met uitvoeren</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>wacht op u</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Voer deze stap uit en pauzeer vóór de volgende</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Gepauzeerd vóór ‘{0}’. Kies ‘Volgende stap’ om door te gaan.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Gepauzeerd. Kies ‘Volgende stap’ om door te gaan.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Stop met pauzeren en voer de rest uit (pauzeert nog steeds bij stappen met ‘Hier pauzeren’)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Inschakelen</value>
   </data>
@@ -929,8 +983,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Deze snelkoppeling kon niet worden opgeslagen. Probeer het opnieuw.</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>Voer deze stap uit en pauzeer vóór de volgende</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Stop met pauzeren en voer de rest uit (pauzeert nog steeds bij stappen met ‘Hier pauzeren’)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Gepauzeerd. Kies ‘Volgende stap’ om door te gaan.</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Gepauzeerd vóór ‘{0}’. Kies ‘Volgende stap’ om door te gaan.</value></data>
 </root>

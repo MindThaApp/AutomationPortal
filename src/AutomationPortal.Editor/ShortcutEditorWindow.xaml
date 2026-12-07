@@ -116,10 +116,12 @@
                 </ui:Button>
                 <ui:Button x:Name="NextStepButton" Grid.Column="3" Appearance="Primary" Content="{local:Str DryRun_NextStep}" Margin="{DynamicResource DsButtonGap}"
                            Padding="{DynamicResource DsToolbarButtonPadding}" MinHeight="{DynamicResource DsToolbarButtonHeight}" FontSize="{DynamicResource DsFontSizeButton}" Visibility="Collapsed"
-                           ToolTip="{local:Str StepThrough_NextTip}" AutomationProperties.Name="{local:Str DryRun_NextStepName}" />
+                           ToolTip="{local:Str StepThrough_NextTip}" AutomationProperties.Name="{local:Str DryRun_NextStepName}"
+                           AutomationProperties.HelpText="{local:Str StepThrough_NextTip}" />
                 <ui:Button x:Name="RunToEndButton" Grid.Column="4" Appearance="Secondary" Content="{local:Str DryRun_RunToEnd}" Margin="{DynamicResource DsButtonGap}"
                            Padding="{DynamicResource DsToolbarButtonPadding}" MinHeight="{DynamicResource DsToolbarButtonHeight}" FontSize="{DynamicResource DsFontSizeButton}" Visibility="Collapsed"
-                           ToolTip="{local:Str StepThrough_RunToEndTip}" AutomationProperties.Name="{local:Str DryRun_RunToEndName}" />
+                           ToolTip="{local:Str StepThrough_RunToEndTip}" AutomationProperties.Name="{local:Str DryRun_RunToEndName}"
+                           AutomationProperties.HelpText="{local:Str StepThrough_RunToEndTip}" />
                 <ui:Button x:Name="DetailsButton" Grid.Column="5" Appearance="Secondary" Content="_Details" AutomationProperties.Name="Details" Margin="{DynamicResource DsButtonGap}"
                            Padding="{DynamicResource DsToolbarButtonPadding}" MinHeight="{DynamicResource DsToolbarButtonHeight}" FontSize="{DynamicResource DsFontSizeButton}"
                            ToolTip="Name, hotkey, automations and more">

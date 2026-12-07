@@ -540,6 +540,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>ड्राई रन — आपके पीसी पर कुछ भी नहीं बदला गया।</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>यहाँ न रोकें</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>{0} में पूरा हुआ</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>तैयार</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>चल रहा है…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>{0} के बाद अपने आप रुका</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>आपने इसे रोका</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>विफल</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>विफल: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>पूरा हुआ</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>चलाने पर यहाँ रुकता है</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>आपकी प्रतीक्षा कर रहा है</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>यह चरण चलाएँ, फिर अगले से पहले रुकें</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>“{0}” से पहले रुका है। जारी रखने के लिए “अगला चरण” चुनें।</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>रुका हुआ है। जारी रखने के लिए “अगला चरण” चुनें।</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>रुकना बंद करें और बाकी चलाएँ (“यहाँ रोकें” चिह्नित चरणों पर फिर भी रुकेगा)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>चालू करें</value>
   </data>
@@ -929,8 +983,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>यह शॉर्टकट सहेजा नहीं जा सका। फिर से कोशिश करें।</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>यह चरण चलाएँ, फिर अगले से पहले रुकें</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>रुकना बंद करें और बाकी चलाएँ (“यहाँ रोकें” चिह्नित चरणों पर फिर भी रुकेगा)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>रुका हुआ है। जारी रखने के लिए “अगला चरण” चुनें।</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>“{0}” से पहले रुका है। जारी रखने के लिए “अगला चरण” चुनें।</value></data>
 </root>

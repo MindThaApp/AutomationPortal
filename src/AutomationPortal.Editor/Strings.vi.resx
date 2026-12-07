@@ -540,6 +540,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>Chạy thử — không có gì trên PC của bạn bị thay đổi.</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Không tạm dừng tại đây</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Đang chạy</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Hoàn tất sau {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Đang chạy…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Tự dừng sau {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Bạn đã dừng</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>thất bại</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>thất bại: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>hoàn tất</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>tạm dừng tại đây khi chạy</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>đang chạy</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>đang chờ bạn</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Chạy bước này, rồi tạm dừng trước bước tiếp theo</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Đã tạm dừng trước “{0}”. Chọn “Bước tiếp theo” để tiếp tục.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Đã tạm dừng. Chọn “Bước tiếp theo” để tiếp tục.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Ngừng tạm dừng và chạy phần còn lại (vẫn dừng ở các bước đã đặt “Tạm dừng tại đây”)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Bật</value>
   </data>
@@ -929,8 +983,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Không thể lưu lối tắt này. Hãy thử lại.</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>Chạy bước này, rồi tạm dừng trước bước tiếp theo</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Ngừng tạm dừng và chạy phần còn lại (vẫn dừng ở các bước đã đặt “Tạm dừng tại đây”)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Đã tạm dừng. Chọn “Bước tiếp theo” để tiếp tục.</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Đã tạm dừng trước “{0}”. Chọn “Bước tiếp theo” để tiếp tục.</value></data>
 </root>
