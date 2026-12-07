@@ -23,6 +23,7 @@ public sealed class RunController : IRunObserver
     private readonly Dictionary<string, ContentValue> _outputs = new();
     private readonly Dictionary<string, ContentValue> _named = new();
     private readonly Dictionary<string, Dictionary<string, ContentValue>> _namedAfter = new();
+    private readonly Dictionary<string, string> _stepNotes = new();
     private readonly List<string> _keptTemp = new();
     private readonly HashSet<string> _breakpoints = new();
     private CancellationTokenSource? _cts;
@@ -31,6 +32,7 @@ public sealed class RunController : IRunObserver
     private bool _stepByStep;
 
     public bool IsRunning { get; private set; }
+    public bool IsDryRun { get; private set; }
     public RunResult? LastResult { get; private set; }
     public string? CurrentUid { get; private set; }
 
@@ -106,14 +108,14 @@ public sealed class RunController : IRunObserver
     /// <summary>Clears the recorded results of all steps (e.g. after a big edit).</summary>
     public void ClearResults()
     {
-        lock (_gate) { _steps.Clear(); _outputs.Clear(); _named.Clear(); _namedAfter.Clear(); LastResult = null; }
+        lock (_gate) { _steps.Clear(); _outputs.Clear(); _named.Clear(); _namedAfter.Clear(); _stepNotes.Clear(); LastResult = null; }
         Activity.Clear();
         DiscardTemp();
         RunStateChanged?.Invoke();
         VariablesChanged?.Invoke();
     }
 
-    public async Task<RunResult> RunAsync(Shortcut working, IShortcutRunner runner, int? startIndex = null, ContentValue? input = null, PreviewPicks? previewPicks = null)
+    public async Task<RunResult> RunAsync(Shortcut working, IShortcutRunner runner, int? startIndex = null, ContentValue? input = null, PreviewPicks? previewPicks = null, bool dryRun = false)
     {
         if (IsRunning) throw new InvalidOperationException("A run is already in progress.");
         Dictionary<string, ContentValue>? seed = null, seedVars = null;
@@ -134,8 +136,8 @@ public sealed class RunController : IRunObserver
 
         lock (_gate)
         {
-            if (startUid is null) { _steps.Clear(); _outputs.Clear(); _namedAfter.Clear(); }
-            else foreach (var u in resetUids) { _steps.Remove(u); _outputs.Remove(u); _namedAfter.Remove(u); }
+            if (startUid is null) { _steps.Clear(); _outputs.Clear(); _namedAfter.Clear(); _stepNotes.Clear(); }
+            else foreach (var u in resetUids) { _steps.Remove(u); _outputs.Remove(u); _namedAfter.Remove(u); _stepNotes.Remove(u); }
             _named.Clear();
             if (seedVars is not null) foreach (var (k, v) in seedVars) _named[k] = v;
             LastResult = null;
@@ -144,6 +146,7 @@ public sealed class RunController : IRunObserver
         Activity.Clear();
         _cts = new CancellationTokenSource();
         IsRunning = true;
+        IsDryRun = dryRun;
         RunStateChanged?.Invoke();
         VariablesChanged?.Invoke();
         foreach (var u in resetUids) StepChanged?.Invoke(u);
@@ -159,9 +162,11 @@ public sealed class RunController : IRunObserver
                 StartAtUid = startUid,
                 SeedOutputs = seed,
                 SeedVariables = seedVars,
-                KeepTemp = true,
+                KeepTemp = !dryRun,
                 BeforeStep = BeforeStepAsync,
                 PreviewPicks = previewPicks,
+                DryRun = dryRun,
+                RecordHistory = !dryRun,
             };
             result = await runner.RunAsync(working, input ?? ContentValue.Empty, options).ConfigureAwait(false);
         }
@@ -171,11 +176,13 @@ public sealed class RunController : IRunObserver
             {
                 Status = RunStatus.Failed, ShortcutId = working.Id, ShortcutName = working.Name,
                 ErrorMessage = "Something went wrong while running: " + ex.Message, Started = DateTimeOffset.Now,
+                IsDryRun = dryRun,
             };
         }
         finally
         {
             IsRunning = false;
+            IsDryRun = false;
             CurrentUid = null;
         }
         LastResult = result;
@@ -225,8 +232,14 @@ public sealed class RunController : IRunObserver
         StepChanged?.Invoke(uid);
     }
 
+    public void OnStepNote(string uid, string note)
+    {
+        lock (_gate) _stepNotes[uid] = note;
+    }
+
     public void OnStepFinished(string uid, ContentValue output, TimeSpan duration, string? error)
     {
+        string? note;
         lock (_gate)
         {
             if (!_steps.TryGetValue(uid, out var s)) _steps[uid] = s = new StepInfo();
@@ -234,8 +247,9 @@ public sealed class RunController : IRunObserver
             s.Duration = duration; s.Error = error;
             _outputs[uid] = output;
             _namedAfter[uid] = new(_named);
+            _stepNotes.Remove(uid, out note);
         }
-        Activity.Finished(uid, duration, error);
+        Activity.Finished(uid, duration, error, note);
         StepChanged?.Invoke(uid);
         VariablesChanged?.Invoke();
     }

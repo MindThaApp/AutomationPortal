@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Trovato {0} senza un inizio corrispondente. Eliminalo o aggiungi di nuovo l'inizio.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Prova a vuoto: «{0}» saltato (nessun effetto collaterale)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Prova a vuoto: chiederebbe di scegliere ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Prova a vuoto: salverebbe «{0}»</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Prova a vuoto: attenderebbe {0} s</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Quella scorciatoia non esiste più. Potrebbe essere stata eliminata.</value>
   </data>

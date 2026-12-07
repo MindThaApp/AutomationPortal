@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Se isto falhar</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Se esta etapa falhar, o atalho continua.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>Se falhar, tentar novamente</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Quantas vezes mais tentar, de 1 a 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Tentativas extras</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Tentar ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>Se falhar, tenta mais {0} vezes com espera de {1} s. Clique para editar.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>Se falhar, tenta mais 1 vez com espera de {0} s. Clique para editar.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Tentar novamente (mais {0} vezes)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Tentar novamente (mais 1 vez)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Parar o atalho</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Segundos de espera antes de tentar novamente, de 0 a 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Espera (segundos)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Mostrar no Explorador de Arquivos</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Copiar bloco</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Etapa {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Simulação — nenhum arquivo, aplicativo ou mensagem é alterado</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Simular</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Avance etapa por etapa ou simule este atalho sem alterar arquivos, abrir apps ou enviar mensagens</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Simulação concluída em {0} — nada foi alterado</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Simular (sem alterações)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Simular etapa por etapa</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Próxima etapa</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Próxima etapa</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Simulação pausada antes de "{0}". Escolha Próxima etapa para simulá-la.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Simulação pausada. Escolha Próxima etapa para continuar.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Executar _até o fim</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Executar até o fim</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Parar de pausar e simular as etapas restantes</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Simulando…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Parar a simulação</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Simulação interrompida</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Simulação — nada foi alterado no seu PC.</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Não pausar aqui</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Em execução</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Concluído em {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Executando…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Parou sozinho após {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Você parou a execução</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>falhou</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>falhou: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>concluído</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>pausa aqui ao executar</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>em execução</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>aguardando você</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Executa esta etapa e pausa antes da próxima</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Em pausa antes de “{0}”. Escolha “Próxima etapa” para continuar.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Em pausa. Escolha “Próxima etapa” para continuar.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Parar de pausar e executar o restante (ainda pausa nas etapas marcadas com “Pausar aqui”)</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Ativar</value>

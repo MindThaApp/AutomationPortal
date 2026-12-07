@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Eşleşen başlangıcı olmayan {0} bulundu. Silin veya başlangıcı geri ekleyin.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Deneme çalıştırması: "{0}" atlandı (yan etki yok)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Deneme çalıştırması: seçim isteyecek ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Deneme çalıştırması: "{0}" kaydedilecek</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Deneme çalıştırması: {0} sn beklenecek</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Bu kısayol artık yok. Silinmiş olabilir.</value>
   </data>

@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Si cela échoue</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Si cette étape échoue, le raccourci continue.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>En cas d&apos;échec, réessayer</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Nombre d&apos;essais supplémentaires, de 1 à 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Essais supplémentaires</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Réessayer ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>En cas d&apos;échec, réessaie {0} fois avec {1} s d&apos;attente. Cliquer pour modifier.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>En cas d&apos;échec, réessaie 1 fois avec {0} s d&apos;attente. Cliquer pour modifier.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Réessayer ({0} fois de plus)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Réessayer (1 fois de plus)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Arrêter le raccourci</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Secondes d&apos;attente avant de réessayer, de 0 à 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Attente (secondes)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Afficher dans l'Explorateur de fichiers</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Copier le bloc</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Étape {0} : {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Test à blanc — aucun fichier, application ou message modifié</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Test à blanc</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Exécuter pas à pas ou simuler ce raccourci sans modifier de fichiers, lancer d’applications ni envoyer de messages</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Test à blanc terminé en {0} — rien n’a été modifié</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Test à blanc (aucune modification)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Test à blanc pas à pas</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Étape suivante</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Étape suivante</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Test à blanc en pause avant « {0} ». Choisissez Étape suivante pour la simuler.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Test à blanc en pause. Choisissez Étape suivante pour continuer.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Continuer jusqu’à la _fin</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Continuer jusqu’à la fin</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Ne plus marquer de pause et simuler les étapes restantes</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Test à blanc en cours…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Arrêter le test à blanc</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Test à blanc arrêté</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Test à blanc — rien n’a été modifié sur votre PC.</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Ne pas suspendre ici</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>En cours d’exécution</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Terminé en {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Exécution…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>S’est arrêté tout seul après {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Vous l’avez arrêté</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>échec</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>échec : {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>terminé</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>se suspend ici à l’exécution</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>en cours</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>en attente de votre action</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Exécute cette étape, puis s’arrête avant la suivante</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>En pause avant « {0} ». Choisissez « Étape suivante » pour continuer.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>En pause. Choisissez « Étape suivante » pour continuer.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Ne plus s’arrêter et exécuter le reste (s’arrête encore aux étapes marquées « Suspendre ici »)</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Activer</value>

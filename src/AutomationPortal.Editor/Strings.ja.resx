@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>失敗した場合</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>続行</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>続行</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>このステップが失敗しても、ショートカットを続行します。</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>失敗時は再試行</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>追加の試行回数（1〜10回）</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>追加の試行回数</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>再試行 ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>失敗時に{1}秒待ってあと{0}回試します。クリックして編集。</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>失敗時に{0}秒待ってあと1回試します。クリックして編集。</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>再試行（あと{0}回）</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>再試行（あと1回）</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>ショートカットを停止</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>再試行までの待機秒数（0〜60秒）</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>待機（秒）</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>エクスプローラーで表示</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>ブロックをコピー</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>ステップ {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>ドライラン — ファイル、アプリ、メッセージは変更されません</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>ドライラン</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>ファイルを変更せず、アプリを起動せず、メッセージを送信せずにこのショートカットをステップ実行またはシミュレートします</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>ドライランが {0} で完了しました — 何も変更されませんでした</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>ドライラン（変更なし）</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>ドライランをステップ実行</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>次のステップ(_N)</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>次のステップ</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>「{0}」の前でドライランを一時停止しています。「次のステップ」を選んでシミュレートしてください。</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>ドライランを一時停止しています。「次のステップ」を選んで続行してください。</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>最後まで実行(_T)</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>最後まで実行</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>一時停止を解除して残りのステップをシミュレートします</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>ドライランを実行中…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>ドライランを停止</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>ドライランを停止しました</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>ドライラン — PC 上のものは何も変更されませんでした。</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>ここで一時停止しない</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>{0} で完了</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>実行中…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>{0} 後に自動停止しました</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>停止しました</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>失敗: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>実行時にここで一時停止します</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>操作待ち</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>このステップを実行し、次のステップの前で一時停止します</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>「{0}」の前で一時停止中です。続けるには「次のステップ」を選んでください。</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>一時停止中です。続けるには「次のステップ」を選んでください。</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>一時停止をやめて残りを実行します（「ここで一時停止」を設定したステップでは引き続き停止します）</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>オンにする</value>

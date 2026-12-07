@@ -1,5 +1,7 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -29,6 +31,7 @@ internal sealed class ActionRowView : Grid
     private ContentControl? _moreHost;
     private TextBlock? _moreLink;
     private ParameterForm? _moreForm;
+    private FrameworkElement? _retryPanel;
     private IReadOnlyList<ParameterDescriptor> _remaining = Array.Empty<ParameterDescriptor>();
     private int _editing;
     private bool _dirtyWhileEditing;
@@ -91,7 +94,7 @@ internal sealed class ActionRowView : Grid
 
     private void OnRefresh()
     {
-        if (_editing > 0 || _moreForm is { IsKeyboardFocusWithin: true } || (_bar is { IsKeyboardFocusWithin: true }))
+        if (_editing > 0 || _moreForm is { IsKeyboardFocusWithin: true } || _retryPanel is { IsKeyboardFocusWithin: true } || (_bar is { IsKeyboardFocusWithin: true }))
         {
             _dirtyWhileEditing = true;
             UpdateTokenValues();
@@ -133,7 +136,7 @@ internal sealed class ActionRowView : Grid
         _dirtyWhileEditing = false;
         _stack.Children.Clear();
         _tokens.Clear();
-        _card = null; _bar = null; _menuButton = null; _statusHost = null; _banners = null; _moreHost = null; _moreLink = null; _moreForm = null;
+        _card = null; _bar = null; _menuButton = null; _statusHost = null; _banners = null; _moreHost = null; _moreLink = null; _moreForm = null; _retryPanel = null;
         _body = _vm.IsUnknown ? BuildUnknown() : _vm.IsBar ? BuildBar() : BuildCard();
         _stack.Children.Add(_body);
         _stack.Children.Add(BuildInsertZone());
@@ -235,7 +238,7 @@ internal sealed class ActionRowView : Grid
         _remaining = d.Parameters
             .Where(p => !summaryKeys.Contains(p.Key) && p.IsVisible(CurrentText) && !(d.FlowKind == FlowKind.Menu && p.Key == "items"))
             .ToList();
-        if (_remaining.Count > 0)
+        if (_remaining.Count > 0 || vm.Action.OnError.Mode == ErrorMode.Retry)
         {
             _moreLink = new TextBlock { FontSize = 13, Margin = new Thickness(4, 2, 0, 0), Cursor = Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
             _moreLink.SetResourceReference(TextBlock.ForegroundProperty, Ui.Secondary);
@@ -264,6 +267,38 @@ internal sealed class ActionRowView : Grid
                 _card.BorderThickness = new Thickness(2);
             }
             right.Children.Add(warn);
+        }
+        if (vm.Action.OnError.Mode == ErrorMode.Retry)
+        {
+            var retries = ErrorPolicy.ClampRetries(vm.Action.OnError.Retries);
+            var delayText = ErrorPolicy.ClampDelaySeconds(vm.Action.OnError.RetryDelaySeconds).ToString("0.#", CultureInfo.CurrentCulture);
+            var retryBadge = new Border
+            {
+                CornerRadius = new CornerRadius(9),
+                Padding = new Thickness(8, 1, 8, 2),
+                Margin = new Thickness(0, 6, 6, 0),
+                Cursor = Cursors.Hand,
+                ToolTip = retries == 1
+                    ? Strings.Format("ActionRowView_OnErrorRetryBadgeTipOne", delayText)
+                    : Strings.Format("ActionRowView_OnErrorRetryBadgeTip", retries, delayText),
+            };
+            retryBadge.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
+            retryBadge.Child = Ui.Text(Strings.Format("ActionRowView_OnErrorRetryBadge", retries), Ui.Secondary, 12);
+            retryBadge.MouseLeftButtonUp += (_, e) => { e.Handled = true; vm.ShowMore = !vm.ShowMore; };
+            right.Children.Add(retryBadge);
+        }
+        else if (vm.Action.OnError.Mode == ErrorMode.Continue)
+        {
+            var contBadge = new Border
+            {
+                CornerRadius = new CornerRadius(9),
+                Padding = new Thickness(8, 1, 8, 2),
+                Margin = new Thickness(0, 6, 6, 0),
+                ToolTip = Strings.Get("ActionRowView_OnErrorContinueBadgeTip"),
+            };
+            contBadge.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
+            contBadge.Child = Ui.Text(Strings.Get("ActionRowView_OnErrorContinueBadge"), Ui.Secondary, 12);
+            right.Children.Add(contBadge);
         }
         if (vm.Action.Disabled)
         {
@@ -448,7 +483,7 @@ internal sealed class ActionRowView : Grid
         switch (_vm.State)
         {
             case StepState.Running:
-                content = new ProgressRing { IsIndeterminate = true, Width = 18, Height = 18, Margin = new Thickness(0, 5, 6, 0), ToolTip = "Running" };
+                content = new ProgressRing { IsIndeterminate = true, Width = 18, Height = 18, Margin = new Thickness(0, 5, 6, 0), ToolTip = Strings.Get("ActionRowView_Running") };
                 break;
             case StepState.Paused:
                 content = new Border { Margin = new Thickness(0, 4, 6, 0), ToolTip = Strings.Get("ActionRowView_WaitingForYouPress"), Child = Ui.Icon(SymbolRegular.PauseCircle20, 18, "DsAccentBrush") };
@@ -509,25 +544,140 @@ internal sealed class ActionRowView : Grid
     {
         if (_vm is null || _moreHost is null) return;
         if (_moreLink is not null) _moreLink.Text = _vm.ShowMore ? "Show Less ▴" : "Show more ▾";
-        if (!_vm.ShowMore || _remaining.Count == 0)
+        var hasRetry = _vm.Action.OnError.Mode == ErrorMode.Retry;
+        if (!_vm.ShowMore || (_remaining.Count == 0 && !hasRetry))
         {
             _moreHost.Content = null;
             _moreForm = null;
+            _retryPanel = null;
             return;
         }
         var vm = _vm;
         var a = vm.Action;
-        var form = new ParameterForm { ApplyChangesToValues = false };
-        form.LoadInternal(_remaining, a.Parameters, vm.Owner.Env, () => vm.Owner.Env.VariablesAt(vm.Owner.Doc.IndexOf(a)));
-        form.ParameterChanged += (_, e) => vm.Owner.Doc.SetParameter(a, e.Key, e.Value);
-        _moreForm = form;
-        var host = new Border { Margin = new Thickness(46, 12, 6, 2), Padding = new Thickness(0, 12, 0, 0), BorderThickness = new Thickness(0, 1, 0, 0), Child = form };
+        var content = new StackPanel();
+        _moreForm = null;
+        _retryPanel = null;
+
+        if (_remaining.Count > 0)
+        {
+            var form = new ParameterForm { ApplyChangesToValues = false };
+            form.LoadInternal(_remaining, a.Parameters, vm.Owner.Env, () => vm.Owner.Env.VariablesAt(vm.Owner.Doc.IndexOf(a)));
+            form.ParameterChanged += (_, e) => vm.Owner.Doc.SetParameter(a, e.Key, e.Value);
+            form.IsKeyboardFocusWithinChanged += (_, e) =>
+            {
+                if (e.NewValue is false && _dirtyWhileEditing) Dispatcher.BeginInvoke(new Action(Rebuild), System.Windows.Threading.DispatcherPriority.Background);
+            };
+            _moreForm = form;
+            content.Children.Add(form);
+        }
+
+        if (hasRetry)
+        {
+            _retryPanel = BuildRetryEditor(vm, a, hasParametersAbove: _remaining.Count > 0);
+            content.Children.Add(_retryPanel);
+        }
+
+        var host = new Border { Margin = new Thickness(46, 12, 6, 2), Padding = new Thickness(0, 12, 0, 0), BorderThickness = new Thickness(0, 1, 0, 0), Child = content };
         host.SetResourceReference(Border.BorderBrushProperty, "DsDividerBrush");
-        form.IsKeyboardFocusWithinChanged += (_, e) =>
+        _moreHost.Content = host;
+    }
+
+    private FrameworkElement BuildRetryEditor(ActionRowViewModel vm, ActionInstance a, bool hasParametersAbove)
+    {
+        var panel = new Grid { Margin = hasParametersAbove ? new Thickness(0, 12, 0, 0) : new Thickness(0) };
+        panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        panel.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        panel.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(20) });
+        panel.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var heading = Ui.Text(Strings.Get("ActionRowView_OnErrorIfFailsHeading"), Ui.Secondary, 13, FontWeights.SemiBold);
+        heading.Margin = new Thickness(0, 0, 0, 8);
+        Grid.SetRow(heading, 0);
+        Grid.SetColumnSpan(heading, 3);
+        panel.Children.Add(heading);
+
+        var retriesLabel = Strings.Get("ActionRowView_OnErrorRetriesLabel");
+        var retriesHint = Strings.Get("ActionRowView_OnErrorRetriesHint");
+        var retriesBox = new Wpf.Ui.Controls.TextBox
+        {
+            Text = ErrorPolicy.ClampRetries(a.OnError.Retries).ToString(CultureInfo.CurrentCulture),
+            Width = 72,
+            MaxLength = 2,
+            ToolTip = retriesHint,
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        AutomationProperties.SetName(retriesBox, retriesLabel);
+        AutomationProperties.SetHelpText(retriesBox, retriesHint);
+
+        var waitLabel = Strings.Get("ActionRowView_OnErrorWaitLabel");
+        var waitHint = Strings.Get("ActionRowView_OnErrorWaitHint");
+        var waitBox = new Wpf.Ui.Controls.TextBox
+        {
+            Text = ErrorPolicy.ClampDelaySeconds(a.OnError.RetryDelaySeconds).ToString("0.#", CultureInfo.CurrentCulture),
+            Width = 72,
+            MaxLength = 5,
+            ToolTip = waitHint,
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        AutomationProperties.SetName(waitBox, waitLabel);
+        AutomationProperties.SetHelpText(waitBox, waitHint);
+
+        var updating = false;
+        void ApplyEdits()
+        {
+            if (updating) return;
+            var retries = int.TryParse(retriesBox.Text.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var r)
+                ? ErrorPolicy.ClampRetries(r)
+                : ErrorPolicy.ClampRetries(a.OnError.Retries);
+            var rawDelay = waitBox.Text.Trim();
+            var delay = double.TryParse(rawDelay, NumberStyles.Float, CultureInfo.CurrentCulture, out var d)
+                || double.TryParse(rawDelay, NumberStyles.Float, CultureInfo.InvariantCulture, out d)
+                ? Math.Round(ErrorPolicy.ClampDelaySeconds(d), 1)
+                : ErrorPolicy.ClampDelaySeconds(a.OnError.RetryDelaySeconds);
+            if (a.OnError.Retries == retries && Math.Abs(a.OnError.RetryDelaySeconds - delay) < 0.001) return;
+            vm.Owner.Doc.SetOnError(a, ErrorMode.Retry, retries, delay, coalesce: true);
+        }
+
+        void NormalizeDisplay()
+        {
+            updating = true;
+            try
+            {
+                retriesBox.Text = ErrorPolicy.ClampRetries(a.OnError.Retries).ToString(CultureInfo.CurrentCulture);
+                waitBox.Text = ErrorPolicy.ClampDelaySeconds(a.OnError.RetryDelaySeconds).ToString("0.#", CultureInfo.CurrentCulture);
+            }
+            finally { updating = false; }
+        }
+
+        retriesBox.TextChanged += (_, _) => ApplyEdits();
+        waitBox.TextChanged += (_, _) => ApplyEdits();
+        retriesBox.LostFocus += (_, _) => NormalizeDisplay();
+        waitBox.LostFocus += (_, _) => NormalizeDisplay();
+
+        var retriesField = new StackPanel();
+        var retriesTitle = Ui.Text(retriesLabel, Ui.Secondary, 13);
+        retriesTitle.Margin = new Thickness(0, 0, 0, 4);
+        retriesField.Children.Add(retriesTitle);
+        retriesField.Children.Add(retriesBox);
+        Grid.SetRow(retriesField, 1);
+        Grid.SetColumn(retriesField, 0);
+        panel.Children.Add(retriesField);
+
+        var waitField = new StackPanel();
+        var waitTitle = Ui.Text(waitLabel, Ui.Secondary, 13);
+        waitTitle.Margin = new Thickness(0, 0, 0, 4);
+        waitField.Children.Add(waitTitle);
+        waitField.Children.Add(waitBox);
+        Grid.SetRow(waitField, 1);
+        Grid.SetColumn(waitField, 2);
+        panel.Children.Add(waitField);
+
+        panel.IsKeyboardFocusWithinChanged += (_, e) =>
         {
             if (e.NewValue is false && _dirtyWhileEditing) Dispatcher.BeginInvoke(new Action(Rebuild), System.Windows.Threading.DispatcherPriority.Background);
         };
-        _moreHost.Content = host;
+        return panel;
     }
 
     private void UpdateChrome()
@@ -616,13 +766,18 @@ internal sealed class ActionRowView : Grid
         if (d is not null)
         {
             var onError = new MenuItem { Header = Strings.Get("ActionRowView_IfThisFails"), Icon = Ui.Icon(SymbolRegular.ShieldError20, 16) };
-            onError.Items.Add(Item("Stop the shortcut", SymbolRegular.Stop24, () => owner.Doc.SetOnError(a, ErrorMode.Stop), null, a.OnError.Mode == ErrorMode.Stop));
-            onError.Items.Add(Item("Carry on", SymbolRegular.ArrowNext24, () => owner.Doc.SetOnError(a, ErrorMode.Continue), null, a.OnError.Mode == ErrorMode.Continue));
-            onError.Items.Add(Item("Try again (2 more times)", SymbolRegular.ArrowRepeatAll24, () => owner.Doc.SetOnError(a, ErrorMode.Retry, 2, 1), null, a.OnError.Mode == ErrorMode.Retry));
+            var retryCount = ErrorPolicy.ClampRetries(a.OnError.Retries);
+            var retryDelay = ErrorPolicy.ClampDelaySeconds(a.OnError.RetryDelaySeconds);
+            var retryHeader = retryCount == 1
+                ? Strings.Get("ActionRowView_OnErrorRetryMenuOne")
+                : Strings.Format("ActionRowView_OnErrorRetryMenu", retryCount);
+            onError.Items.Add(Item(Strings.Get("ActionRowView_OnErrorStop"), SymbolRegular.Stop24, () => owner.Doc.SetOnError(a, ErrorMode.Stop), null, a.OnError.Mode == ErrorMode.Stop));
+            onError.Items.Add(Item(Strings.Get("ActionRowView_OnErrorContinue"), SymbolRegular.ArrowNext24, () => owner.Doc.SetOnError(a, ErrorMode.Continue), null, a.OnError.Mode == ErrorMode.Continue));
+            onError.Items.Add(Item(retryHeader, SymbolRegular.ArrowRepeatAll24, () => { owner.Doc.SetOnError(a, ErrorMode.Retry, retryCount, retryDelay); vm.ShowMore = true; }, null, a.OnError.Mode == ErrorMode.Retry));
             menu.Items.Add(onError);
             menu.Items.Add(new Separator());
             menu.Items.Add(Item(Strings.Get("ActionRowView_RunFromHere"), SymbolRegular.Play24, () => _ = owner.RunAsync(owner.Doc.IndexOf(a))));
-            menu.Items.Add(Item(owner.Run.HasBreakpoint(a.Uid) ? "Don't pause here" : Strings.Get("ActionRowView_PauseHere"), SymbolRegular.PauseCircle20, () => owner.ToggleBreakpoint(a.Uid)));
+            menu.Items.Add(Item(owner.Run.HasBreakpoint(a.Uid) ? Strings.Get("ActionRowView_DontPauseHere") : Strings.Get("ActionRowView_PauseHere"), SymbolRegular.PauseCircle20, () => owner.ToggleBreakpoint(a.Uid)));
         }
         menu.Items.Add(Item("Copy", SymbolRegular.DocumentCopy24, () => owner.CopySelection(), "Ctrl+C"));
         if (d is not null) menu.Items.Add(Item("Help", SymbolRegular.Info24, () => FloatingPanel.Open(_card ?? anchor, HelpCard.Build(d))));

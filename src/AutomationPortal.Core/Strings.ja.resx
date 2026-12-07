@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>対応する開始のない {0} が見つかりました。削除するか、開始を追加し直してください。</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>ドライラン: 「{0}」をスキップしました（副作用なし）</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>ドライラン: 選択を求める予定です ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>ドライラン: 「{0}」を保存する予定です</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>ドライラン: {0} 秒待機する予定です</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>そのショートカットはもう存在しません。削除された可能性があります。</value>
   </data>

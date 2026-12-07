@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>{0} ohne passenden Anfang gefunden. Löschen Sie es oder fügen Sie den Anfang wieder hinzu.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Probelauf: „{0}“ übersprungen (keine Nebenwirkungen)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Probelauf: würde zur Auswahl auffordern ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Probelauf: würde „{0}“ speichern</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Probelauf: würde {0} s warten</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Diese Verknüpfung gibt es nicht mehr. Sie wurde möglicherweise gelöscht.</value>
   </data>

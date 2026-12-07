@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Если это не удастся</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Если этот шаг завершится с ошибкой, команда продолжит работу.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>При ошибке повторить</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Сколько ещё раз повторить, от 1 до 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Доп. попытки</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Повтор ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>При ошибке повторяет {0} раз(а) с паузой {1} с. Нажмите, чтобы изменить.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>При ошибке повторяет 1 раз с паузой {0} с. Нажмите, чтобы изменить.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Повторить (ещё {0} раз)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Повторить (ещё 1 раз)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Остановить команду</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Секунды ожидания перед повтором, от 0 до 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Пауза (секунды)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Показать в проводнике</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Копировать блок</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Шаг {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Пробный запуск — файлы, программы и сообщения не изменяются</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Пробный запуск</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Пошагово или целиком симулировать быструю команду без изменения файлов, запуска программ и отправки сообщений</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Пробный запуск завершён за {0} — ничего не изменено</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Пробный запуск (без изменений)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Пробный запуск по шагам</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Следующий шаг</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Следующий шаг</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Пробный запуск приостановлен перед «{0}». Нажмите «Следующий шаг» для симуляции.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Пробный запуск приостановлен. Нажмите «Следующий шаг», чтобы продолжить.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>До _конца</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>До конца</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Снять паузу и симулировать оставшиеся шаги</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Выполняется пробный запуск…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Остановить пробный запуск</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Пробный запуск остановлен</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Пробный запуск — на вашем ПК ничего не изменено.</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Не приостанавливать здесь</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Выполняется</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Выполнено за {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Выполнение…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Остановилось само через {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Вы остановили выполнение</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>сбой</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>сбой: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>завершено</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>приостанавливается здесь при запуске</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>выполняется</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>ожидает вас</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Выполнить этот шаг и приостановиться перед следующим</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Приостановлено перед «{0}». Выберите «Следующий шаг», чтобы продолжить.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Приостановлено. Выберите «Следующий шаг», чтобы продолжить.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Больше не приостанавливаться и выполнить остальное (на шагах с пометкой «Приостановить здесь» остановка сохраняется)</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Включить</value>

@@ -38,12 +38,12 @@ internal static class RowAutomationName
         foreach (var issue in row.Issues.Take(2)) notes.Add((issue.Severity == IssueSeverity.Error ? "problem: " : "note: ") + issue.Message);
         switch (row.State)
         {
-            case StepState.Running: notes.Add("running"); break;
-            case StepState.Paused: notes.Add("waiting for you"); break;
-            case StepState.Succeeded: notes.Add("finished"); break;
-            case StepState.Failed: notes.Add("failed" + (row.Error is { Length: > 0 } e ? ": " + e : "")); break;
+            case StepState.Running: notes.Add(Strings.Get("RowAutomationName_Running")); break;
+            case StepState.Paused: notes.Add(Strings.Get("RowAutomationName_WaitingForYou")); break;
+            case StepState.Succeeded: notes.Add(Strings.Get("RowAutomationName_Finished")); break;
+            case StepState.Failed: notes.Add(string.IsNullOrWhiteSpace(row.Error) ? Strings.Get("RowAutomationName_Failed") : Strings.Format("RowAutomationName_FailedWithError", row.Error)); break;
         }
-        if (row.HasBreakpoint) notes.Add("pauses here when you run");
+        if (row.HasBreakpoint) notes.Add(Strings.Get("RowAutomationName_PausesHereWhenYouRun"));
         return notes.Count == 0 ? name : $"{name} ({string.Join("; ", notes)})";
     }
 }

@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Jika ini gagal</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Lanjutkan</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Lanjutkan</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Jika langkah ini gagal, pintasan tetap berjalan.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>Jika gagal, coba lagi</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Berapa kali lagi mencoba, dari 1 sampai 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Percobaan tambahan</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Ulangi ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>Jika gagal, mencoba {0} kali lagi dengan jeda {1} dtk. Klik untuk mengedit.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>Jika gagal, mencoba 1 kali lagi dengan jeda {0} dtk. Klik untuk mengedit.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Coba lagi ({0} kali lagi)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Coba lagi (1 kali lagi)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Hentikan pintasan</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Detik jeda sebelum mencoba lagi, dari 0 sampai 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Jeda (detik)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Tampilkan di File Explorer</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Salin blok</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Langkah {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Uji coba — tidak ada file, aplikasi, atau pesan yang diubah</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Uji coba</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Telusuri langkah demi langkah atau simulasikan pintasan ini tanpa mengubah file, membuka aplikasi, atau mengirim pesan</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Uji coba selesai dalam {0} — tidak ada yang diubah</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Uji coba (tanpa perubahan)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Uji coba langkah demi langkah</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>Langkah _berikutnya</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Langkah berikutnya</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Uji coba dijeda sebelum "{0}". Pilih Langkah berikutnya untuk mensimulasikannya.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Uji coba dijeda. Pilih Langkah berikutnya untuk melanjutkan.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Jalankan hingga _selesai</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Jalankan hingga selesai</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Berhenti menjeda dan simulasikan langkah yang tersisa</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Menjalankan uji coba…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>Hentikan uji coba</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Uji coba dihentikan</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Uji coba — tidak ada yang diubah di PC Anda.</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Jangan jeda di sini</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Sedang berjalan</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Selesai dalam {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Menjalankan…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Berhenti sendiri setelah {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>Anda menghentikannya</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>gagal</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>gagal: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>selesai</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>jeda di sini saat dijalankan</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>sedang berjalan</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>menunggu Anda</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Jalankan langkah ini, lalu jeda sebelum langkah berikutnya</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Dijeda sebelum “{0}”. Pilih “Langkah berikutnya” untuk melanjutkan.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Dijeda. Pilih “Langkah berikutnya” untuk melanjutkan.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Berhenti menjeda dan jalankan sisanya (tetap berhenti di langkah bertanda “Jeda di sini”)</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Aktifkan</value>

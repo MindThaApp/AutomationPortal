@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Tìm thấy {0} mà không có phần bắt đầu tương ứng. Hãy xóa nó hoặc thêm lại phần bắt đầu.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Chạy thử: đã bỏ qua "{0}" (không tác dụng phụ)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Chạy thử: sẽ hỏi để chọn ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Chạy thử: sẽ lưu "{0}"</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Chạy thử: sẽ đợi {0} giây</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Phím tắt đó không còn tồn tại nữa. Có thể nó đã bị xóa.</value>
   </data>

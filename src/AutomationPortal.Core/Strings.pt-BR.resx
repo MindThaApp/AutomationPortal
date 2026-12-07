@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Encontrado {0} sem um início correspondente. Exclua-o ou adicione o início de volta.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Simulação: "{0}" ignorado (sem efeitos colaterais)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Simulação: pediria para escolher ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Simulação: salvaria "{0}"</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Simulação: aguardaria {0} s</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Esse atalho não existe mais. Ele pode ter sido excluído.</value>
   </data>

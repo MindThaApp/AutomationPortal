@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>如果失敗</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>繼續執行</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>如果此步驟失敗，捷徑會繼續執行。</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>失敗時重試</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>額外嘗試次數，1 到 10 次</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>額外重試次數</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>重試 ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>失敗時等待 {1} 秒後重試 {0} 次。按一下以編輯。</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>失敗時等待 {0} 秒後重試 1 次。按一下以編輯。</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>重試（再試 {0} 次）</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>重試（再試 1 次）</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>停止捷徑</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>重試前等待的秒數，0 到 60 秒</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>等待（秒）</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>在檔案總管中顯示</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>複製區塊內容</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>步驟 {0}：{1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>試執行 — 不會變更任何檔案、應用程式或訊息</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>試執行</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>逐步偵錯或模擬此捷徑，不會變更檔案、啟動應用程式或傳送訊息</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>試執行於 {0} 完成 — 未作任何變更</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>試執行（不變更）</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>逐步試執行</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>下一步(_N)</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>試執行已暫停於「{0}」之前。請選擇「下一步」以模擬該步驟。</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>試執行已暫停。請選擇「下一步」以繼續。</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>執行至結束(_T)</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>執行至結束</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>停止暫停並模擬其餘步驟</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>正在試執行…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>停止試執行</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>試執行已停止</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>試執行 — 您電腦上的任何內容皆未變更。</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>不要在這裡暫停</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>正在執行</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>在 {0} 內完成</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>就緒</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>正在執行…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>在 {0} 後自行停止</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>你已停止執行</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>失敗：{0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>執行時在此暫停</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>正在執行</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>正在等待你的操作</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>執行此步驟，然後在下一步之前暫停</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>已在「{0}」之前暫停。選擇「下一步」繼續。</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>已暫停。選擇「下一步」繼續。</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>不再暫停並執行其餘步驟（標示「在這裡暫停」的步驟仍會暫停）</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>開啟</value>

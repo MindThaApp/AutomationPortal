@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>{0} trouvé sans début correspondant. Supprimez-le ou rajoutez le début.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Test à blanc : « {0} » ignoré (aucun effet secondaire)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Test à blanc : demanderait de choisir ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Test à blanc : enregistrerait « {0} »</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Test à blanc : attendrait {0} s</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Ce raccourci n'existe plus. Il a peut-être été supprimé.</value>
   </data>

@@ -28,6 +28,9 @@ internal sealed class ResultsDrawer : Border
     private readonly Wpf.Ui.Controls.Button _details;
     private readonly Wpf.Ui.Controls.Button _undo;
     private readonly HashSet<string> _expandedVars = new();
+    private readonly NotifyCollectionChangedEventHandler _onInspectorChanged;
+    private readonly Action _onActivityChanged;
+    private bool _subscribed;
     private bool _open;
     private bool _showVars;
     private bool _showActivity;
@@ -103,12 +106,33 @@ internal sealed class ResultsDrawer : Border
         root.Children.Add(_body);
         Child = root;
 
-        _vm.PropertyChanged += OnVmChanged;
-        _vm.Inspector.CollectionChanged += (_, _) => { if (_open && _showVars) RenderVariables(); UpdateTabs(); };
-        _vm.ActivityChanged += () => { if (_open && _showActivity) RenderActivity(); };
-        _vm.PropertyChanged += OnPausedForActivity;
+        _onInspectorChanged = (_, _) => { if (_open && _showVars) RenderVariables(); UpdateTabs(); };
+        _onActivityChanged = () => { if (_open && _showActivity) RenderActivity(); };
+        Subscribe();
+        Loaded += (_, _) => Subscribe();
+        Unloaded += (_, _) => Unsubscribe();
         UpdateStatus();
         Render();
+    }
+
+    private void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true;
+        _vm.PropertyChanged += OnVmChanged;
+        _vm.Inspector.CollectionChanged += _onInspectorChanged;
+        _vm.ActivityChanged += _onActivityChanged;
+        _vm.PropertyChanged += OnPausedForActivity;
+    }
+
+    private void Unsubscribe()
+    {
+        if (!_subscribed) return;
+        _subscribed = false;
+        _vm.PropertyChanged -= OnVmChanged;
+        _vm.Inspector.CollectionChanged -= _onInspectorChanged;
+        _vm.ActivityChanged -= _onActivityChanged;
+        _vm.PropertyChanged -= OnPausedForActivity;
     }
 
     /// <summary>A step-by-step run waits for the user, so the log opens by itself to show what has happened so far.</summary>
@@ -152,7 +176,7 @@ internal sealed class ResultsDrawer : Border
                 _showVars = false;
                 _showActivity = false;
                 Render();
-                if (_vm.LastResult is { } r && (r.Status == RunStatus.Failed || (r.Status == RunStatus.Succeeded && r.Output.Count > 0))) SetOpen(true);
+                if (_vm.LastResult is { } r && (r.IsDryRun || r.Status == RunStatus.Failed || (r.Status == RunStatus.Succeeded && r.Output.Count > 0))) SetOpen(true);
                 break;
         }
     }
@@ -226,6 +250,22 @@ internal sealed class ResultsDrawer : Border
         }
         else
         {
+            if (r.IsDryRun)
+            {
+                var banner = new Border { CornerRadius = Radius.Card, Padding = new Thickness(12, 8, 12, 8), Margin = new Thickness(0, 0, 0, 10), BorderThickness = new Thickness(1) };
+                banner.SetResourceReference(Border.BackgroundProperty, Ui.CardFill);
+                banner.SetResourceReference(Border.BorderBrushProperty, "DsAccentBrush");
+                var bs = new StackPanel();
+                bs.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5, FontWeights.SemiBold, wrap: true));
+                if (r.DryRunPlan is { } plan)
+                {
+                    bs.Children.Add(Ui.Text(plan.Summary(), Ui.Secondary, 13, wrap: true));
+                    foreach (var c in plan.Changes.Where(c => c.ChangesFiles).Take(20))
+                        bs.Children.Add(Ui.Text("• " + c.Describe(), Ui.Primary, 12.5, wrap: true));
+                }
+                banner.Child = bs;
+                stack.Children.Add(banner);
+            }
             if (r.Status == RunStatus.Failed)
             {
                 var b = new Border { CornerRadius = Radius.Card, Padding = new Thickness(12, 10, 12, 10), Margin = new Thickness(0, 0, 0, 12) };
@@ -250,7 +290,7 @@ internal sealed class ResultsDrawer : Border
                 stack.Children.Add(head);
                 stack.Children.Add(ContentView.Build(r.Output));
             }
-            else if (r.Status != RunStatus.Failed)
+            else if (r.Status != RunStatus.Failed && !r.IsDryRun)
                 stack.Children.Add(Ui.Text(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5, wrap: true));
         }
         _content.Content = stack;

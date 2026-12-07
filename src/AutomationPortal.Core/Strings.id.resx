@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>Ditemukan {0} tanpa awal yang cocok. Hapus atau tambahkan kembali awalnya.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Uji coba: melewati "{0}" (tanpa efek samping)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Uji coba: akan meminta untuk memilih ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Uji coba: akan menyimpan "{0}"</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Uji coba: akan menunggu {0} dtk</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Pintasan itu sudah tidak ada. Mungkin sudah dihapus.</value>
   </data>

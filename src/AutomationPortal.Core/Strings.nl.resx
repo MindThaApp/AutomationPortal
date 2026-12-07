@@ -54,6 +54,18 @@
   <data name="FlowTree_FoundWithoutAMatching" xml:space="preserve">
     <value>{0} gevonden zonder bijbehorende start. Verwijder het of voeg de start weer toe.</value>
   </data>
+  <data name="DryRun_SkippedSideEffects" xml:space="preserve">
+    <value>Proefrun: "{0}" overgeslagen (geen neveneffecten)</value>
+  </data>
+  <data name="DryRun_WouldChooseMenu" xml:space="preserve">
+    <value>Proefrun: zou vragen om te kiezen ({0})</value>
+  </data>
+  <data name="DryRun_WouldSaveValue" xml:space="preserve">
+    <value>Proefrun: zou "{0}" opslaan</value>
+  </data>
+  <data name="DryRun_WouldWait" xml:space="preserve">
+    <value>Proefrun: zou {0} s wachten</value>
+  </data>
   <data name="ShortcutRunner_ThatShortcutDoesnT" xml:space="preserve">
     <value>Die snelkoppeling bestaat niet meer. Mogelijk is hij verwijderd.</value>
   </data>

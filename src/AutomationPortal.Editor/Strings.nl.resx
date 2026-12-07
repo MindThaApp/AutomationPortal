@@ -81,6 +81,48 @@
   <data name="ActionRowView_IfThisFails" xml:space="preserve">
     <value>Als dit mislukt</value>
   </data>
+  <data name="ActionRowView_OnErrorContinue" xml:space="preserve">
+    <value>Doorgaan</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadge" xml:space="preserve">
+    <value>Doorgaan</value>
+  </data>
+  <data name="ActionRowView_OnErrorContinueBadgeTip" xml:space="preserve">
+    <value>Als deze stap mislukt, gaat de opdracht door.</value>
+  </data>
+  <data name="ActionRowView_OnErrorIfFailsHeading" xml:space="preserve">
+    <value>Bij fout opnieuw proberen</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesHint" xml:space="preserve">
+    <value>Hoeveel extra pogingen, van 1 tot 10</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetriesLabel" xml:space="preserve">
+    <value>Extra pogingen</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadge" xml:space="preserve">
+    <value>Opnieuw ×{0}</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTip" xml:space="preserve">
+    <value>Probeert bij fout {0} keer extra met {1} s pauze. Klik om te bewerken.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryBadgeTipOne" xml:space="preserve">
+    <value>Probeert bij fout 1 keer extra met {0} s pauze. Klik om te bewerken.</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenu" xml:space="preserve">
+    <value>Opnieuw proberen ({0} keer extra)</value>
+  </data>
+  <data name="ActionRowView_OnErrorRetryMenuOne" xml:space="preserve">
+    <value>Opnieuw proberen (1 keer extra)</value>
+  </data>
+  <data name="ActionRowView_OnErrorStop" xml:space="preserve">
+    <value>Opdracht stoppen</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitHint" xml:space="preserve">
+    <value>Seconden wachten voor opnieuw proberen, van 0 tot 60</value>
+  </data>
+  <data name="ActionRowView_OnErrorWaitLabel" xml:space="preserve">
+    <value>Wachten (seconden)</value>
+  </data>
   <data name="ContentView_ShowInFileExplorer" xml:space="preserve">
     <value>Weergeven in Verkenner</value>
   </data>
@@ -419,6 +461,117 @@
   </data>
   <data name="ActionRowView_CopyBlock" xml:space="preserve">
     <value>Blok kopiëren</value>
+  </data>
+  <data name="Activity_StepDryRun" xml:space="preserve">
+    <value>Stap {0}: {1} - {2}</value>
+  </data>
+  <data name="DryRun_BarTitle" xml:space="preserve">
+    <value>Proefrun — geen bestanden, apps of berichten worden gewijzigd</value>
+  </data>
+  <data name="DryRun_Button" xml:space="preserve">
+    <value>Proefrun</value>
+  </data>
+  <data name="DryRun_ButtonTip" xml:space="preserve">
+    <value>Stap voor stap uitvoeren of simuleren zonder bestanden te wijzigen, apps te starten of berichten te verzenden</value>
+  </data>
+  <data name="DryRun_Finished" xml:space="preserve">
+    <value>Proefrun voltooid in {0} — niets gewijzigd</value>
+  </data>
+  <data name="DryRun_MenuDryRun" xml:space="preserve">
+    <value>Proefrun (geen wijzigingen)</value>
+  </data>
+  <data name="DryRun_MenuStepThrough" xml:space="preserve">
+    <value>Proefrun stap voor stap</value>
+  </data>
+  <data name="DryRun_NextStep" xml:space="preserve">
+    <value>_Volgende stap</value>
+  </data>
+  <data name="DryRun_NextStepName" xml:space="preserve">
+    <value>Volgende stap</value>
+  </data>
+  <data name="DryRun_PausedBefore" xml:space="preserve">
+    <value>Proefrun gepauzeerd vóór "{0}". Kies Volgende stap om te simuleren.</value>
+  </data>
+  <data name="DryRun_PausedGeneric" xml:space="preserve">
+    <value>Proefrun gepauzeerd. Kies Volgende stap om door te gaan.</value>
+  </data>
+  <data name="DryRun_RunToEnd" xml:space="preserve">
+    <value>Tot het _einde</value>
+  </data>
+  <data name="DryRun_RunToEndName" xml:space="preserve">
+    <value>Tot het einde</value>
+  </data>
+  <data name="DryRun_RunToEndTip" xml:space="preserve">
+    <value>Stoppen met pauzeren en de resterende stappen simuleren</value>
+  </data>
+  <data name="DryRun_Running" xml:space="preserve">
+    <value>Proefrun uitvoeren…</value>
+  </data>
+  <data name="DryRun_Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="DryRun_StopTip" xml:space="preserve">
+    <value>De proefrun stoppen</value>
+  </data>
+  <data name="DryRun_Stopped" xml:space="preserve">
+    <value>Proefrun gestopt</value>
+  </data>
+  <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
+    <value>Proefrun — er is niets op uw pc gewijzigd.</value>
+  </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>Hier niet pauzeren</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>Bezig met uitvoeren</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>Voltooid in {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>Bezig met uitvoeren…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>Zelf gestopt na {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>U hebt het gestopt</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>mislukt</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>mislukt: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>voltooid</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>pauzeert hier bij uitvoeren</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>bezig met uitvoeren</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>wacht op u</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>Voer deze stap uit en pauzeer vóór de volgende</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>Gepauzeerd vóór ‘{0}’. Kies ‘Volgende stap’ om door te gaan.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>Gepauzeerd. Kies ‘Volgende stap’ om door te gaan.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>Stop met pauzeren en voer de rest uit (pauzeert nog steeds bij stappen met ‘Hier pauzeren’)</value>
   </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>Inschakelen</value>

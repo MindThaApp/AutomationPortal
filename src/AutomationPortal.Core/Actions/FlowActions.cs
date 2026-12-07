@@ -158,10 +158,12 @@ public sealed class RunShortcutAction : ShortcutAction
         if (target is null) throw new ActionException($"Couldn't find the shortcut \"{key}\". It may have been renamed or deleted.");
 
         var input = await ctx.GetContentAsync("input");
+        var isDryRun = ctx.IsDryRun;
         var result = await ctx.Services.Runner.RunAsync(target, input, new RunOptions
         {
             Source = RunSource.Nested, Depth = ctx.Depth + 1, CancellationToken = ctx.CancellationToken, RecordHistory = false,
-            SharedTempFolder = ctx.TempFolder, SharedJournal = ctx.Journal,
+            DryRun = isDryRun, Preview = ctx.Preview,
+            SharedTempFolder = isDryRun ? null : ctx.TempFolder, SharedJournal = isDryRun ? null : ctx.Journal,
         });
         return result.Status switch
         {
