@@ -16,7 +16,7 @@ namespace AutomationPortal.Editor.UI;
 /// <param name="FixDisabledReason">When set, "Fix it…" is disabled and this is the tooltip.</param>
 public sealed record ExplainFixSource(Func<CancellationToken, Task<AiExplanation>> Explain, Func<CancellationToken, Task<AiDraftResult>> Fix,
     Action<AiDraftResult> OpenFix, Action OpenAiSettings, Func<bool> AiReady, string PrivacyLine, string? FixDisabledReason = null,
-    string FixPrivacyLine = "");
+    string FixPrivacyLine = "", LocalAiFeedbackStore? FeedbackStore = null);
 
 /// <summary>"Explain" and "Fix it…" for a failed run, with the explanation shown inline (selectable and copyable) and a privacy line.</summary>
 public sealed class ExplainFixPanel : StackPanel
@@ -28,6 +28,7 @@ public sealed class ExplainFixPanel : StackPanel
     private readonly TextBlock _status;
     private readonly System.Windows.Controls.TextBox _text;
     private readonly Wpf.Ui.Controls.Button _copy;
+    private readonly ContentControl _feedbackHost = new() { Focusable = false };
     private readonly TextBlock _problem;
     private readonly TextBlock _setup;
     private CancellationTokenSource? _cts;
@@ -82,6 +83,7 @@ public sealed class ExplainFixPanel : StackPanel
         _copy.HorizontalAlignment = HorizontalAlignment.Left;
         _copy.Visibility = Visibility.Collapsed;
         Children.Add(_copy);
+        Children.Add(_feedbackHost);
 
         _problem = Ui.Text("", Ui.Critical, 12.5, wrap: true);
         _problem.Margin = new Thickness(0, 8, 0, 0);
@@ -147,6 +149,8 @@ public sealed class ExplainFixPanel : StackPanel
                 _text.Text = text;
                 _text.Visibility = Visibility.Visible;
                 _copy.Visibility = Visibility.Visible;
+                if (_source.FeedbackStore is { } feedbackStore)
+                    _feedbackHost.Content = new AiFeedbackBar(feedbackStore, AiFeedbackSourceKind.ExplainError, Strings.Get("AiFeedback_ContextExplain"));
             }
             else ShowProblem(r.Error ?? Strings.Get("ExplainFix_NoAnswer"), r.NeedsSetup);
         }
@@ -168,6 +172,8 @@ public sealed class ExplainFixPanel : StackPanel
             {
                 _source.OpenFix(r);
                 _status.Text = Strings.Get("ExplainFix_Opened");
+                if (_source.FeedbackStore is { } feedbackStore)
+                    _feedbackHost.Content = new AiFeedbackBar(feedbackStore, AiFeedbackSourceKind.FixDraft, Strings.Get("AiFeedback_ContextFix"));
             }
             else ShowProblem(r.Error ?? Strings.Get("ExplainFix_NoFix"), !_source.AiReady());
         }

@@ -381,6 +381,20 @@
   <data name="ShortcutEditorWindow_KeepEditing" xml:space="preserve">
     <value>Terus edit</value>
   </data>
+  <data name="AiFeedback_ContextDraft" xml:space="preserve"><value>AI draft</value></data>
+  <data name="AiFeedback_ContextExplain" xml:space="preserve"><value>Explain failure</value></data>
+  <data name="AiFeedback_ContextExplainShortcut" xml:space="preserve"><value>Explain shortcut</value></data>
+  <data name="AiFeedback_ContextFix" xml:space="preserve"><value>Fix draft</value></data>
+  <data name="AiFeedback_HelpfulName" xml:space="preserve"><value>Helpful</value></data>
+  <data name="AiFeedback_HelpfulTip" xml:space="preserve"><value>Mark this AI result as helpful (saved locally)</value></data>
+  <data name="AiFeedback_NotHelpfulName" xml:space="preserve"><value>Not helpful</value></data>
+  <data name="AiFeedback_NotHelpfulTip" xml:space="preserve"><value>Mark this AI result as not helpful (saved locally)</value></data>
+  <data name="AiFeedback_Prompt" xml:space="preserve"><value>Apakah ini membantu?</value></data>
+  <data name="AiFeedback_ReasonName" xml:space="preserve"><value>Optional reason</value></data>
+  <data name="AiFeedback_ReasonPlaceholder" xml:space="preserve"><value>Optional reason (saved locally)…</value></data>
+  <data name="AiFeedback_Saved" xml:space="preserve"><value>Disimpan secara lokal</value></data>
+  <data name="AiFeedback_SaveReason" xml:space="preserve"><value>Simpan</value></data>
+  <data name="AiFeedback_SaveReasonTip" xml:space="preserve"><value>Save your optional reason locally</value></data>
   <data name="ActionPanelView_RemoveFromFavourites" xml:space="preserve">
     <value>Hapus dari favorit</value>
   </data>

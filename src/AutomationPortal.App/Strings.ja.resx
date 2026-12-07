@@ -741,6 +741,49 @@
   <data name="WhenSummary_OrAnyDeviceThat" xml:space="preserve">
     <value>または、接続されるあらゆるデバイス</value>
   </data>
+  <data name="FeedbackDialog_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="FeedbackDialog_EmailLabel" xml:space="preserve"><value>Contact email (optional)</value></data>
+  <data name="FeedbackDialog_EmailPlaceholder" xml:space="preserve"><value>name@example.com</value></data>
+  <data name="FeedbackDialog_ExamplePlaceholder" xml:space="preserve"><value>Paste or describe an example (paths, secrets, and names are redacted)</value></data>
+  <data name="FeedbackDialog_IncludeExample" xml:space="preserve"><value>Include this example</value></data>
+  <data name="FeedbackDialog_IncludeExampleTip" xml:space="preserve"><value>Optional: include an example snippet. Shortcut steps, secrets, and files are never sent unless you check this box.</value></data>
+  <data name="FeedbackDialog_IncludeScreenshot" xml:space="preserve"><value>Include window screenshot</value></data>
+  <data name="FeedbackDialog_IncludeScreenshotTip" xml:space="preserve"><value>Captures only this Automation Portal window — never your full screen or other apps.</value></data>
+  <data name="FeedbackDialog_MessageLabel" xml:space="preserve"><value>Details</value></data>
+  <data name="FeedbackDialog_MessagePlaceholder" xml:space="preserve"><value>Share an idea, report a problem, or tell us what works well…</value></data>
+  <data name="FeedbackDialog_OptedOutNotice" xml:space="preserve"><value>Feedback sending is turned off because crash &amp; telemetry reporting is disabled in Settings › Privacy.</value></data>
+  <data name="FeedbackDialog_PreviewLabel" xml:space="preserve"><value>Preview of what will be sent</value></data>
+  <data name="FeedbackDialog_ScreenshotFailed" xml:space="preserve"><value>Could not capture the Automation Portal window screenshot.</value></data>
+  <data name="FeedbackDialog_Send" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="FeedbackDialog_SendFailed" xml:space="preserve"><value>Could not send feedback right now. Please try again later.</value></data>
+  <data name="FeedbackDialog_Sending" xml:space="preserve"><value>Sending feedback…</value></data>
+  <data name="FeedbackDialog_SendTip" xml:space="preserve"><value>Send this redacted feedback to the Automation Portal team</value></data>
+  <data name="FeedbackDialog_SentBody" xml:space="preserve"><value>Thank you for helping improve Automation Portal.</value></data>
+  <data name="FeedbackDialog_SentTitle" xml:space="preserve"><value>Feedback sent</value></data>
+  <data name="FeedbackDialog_Title" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="FeedbackDialog_TypeIdea" xml:space="preserve"><value>アイデア</value></data>
+  <data name="FeedbackDialog_TypeIdeaTip" xml:space="preserve"><value>Suggest a new feature or improvement</value></data>
+  <data name="FeedbackDialog_TypeLabel" xml:space="preserve"><value>Type</value></data>
+  <data name="FeedbackDialog_TypePraise" xml:space="preserve"><value>称賛</value></data>
+  <data name="FeedbackDialog_TypePraiseTip" xml:space="preserve"><value>Tell us what you like</value></data>
+  <data name="FeedbackDialog_TypeProblem" xml:space="preserve"><value>問題</value></data>
+  <data name="FeedbackDialog_TypeProblemTip" xml:space="preserve"><value>Report something that isn&apos;t working right</value></data>
+  <data name="FeedbackDialog_UnavailableNotice" xml:space="preserve"><value>Feedback sending is not available in this session.</value></data>
+  <data name="MainWindow_SendFeedback_Name" xml:space="preserve"><value>Send feedback</value></data>
+  <data name="MainWindow_SendFeedback_Tip" xml:space="preserve"><value>Send an idea, problem report, or praise</value></data>
+  <data name="SettingsPage_AiFeedbackClear" xml:space="preserve"><value>クリア</value></data>
+  <data name="SettingsPage_AiFeedbackClearTip" xml:space="preserve"><value>Remove all locally saved AI ratings</value></data>
+  <data name="SettingsPage_AiFeedbackEmpty" xml:space="preserve"><value>No local AI ratings saved yet.</value></data>
+  <data name="SettingsPage_AiFeedbackSourceDraft" xml:space="preserve"><value>AI draft</value></data>
+  <data name="SettingsPage_AiFeedbackSourceExplain" xml:space="preserve"><value>Explain failure</value></data>
+  <data name="SettingsPage_AiFeedbackSourceExplainShortcut" xml:space="preserve"><value>Explain shortcut</value></data>
+  <data name="SettingsPage_AiFeedbackSourceFix" xml:space="preserve"><value>Fix draft</value></data>
+  <data name="SettingsPage_AiFeedbackSummary" xml:space="preserve"><value>{0} saved ({1} helpful, {2} needs work)</value></data>
+  <data name="SettingsPage_AiFeedbackTitle" xml:space="preserve"><value>Local AI ratings</value></data>
+  <data name="SettingsPage_FeedbackAndLearning" xml:space="preserve"><value>フィードバックと学習</value></data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="SettingsPage_SendFeedbackDesc" xml:space="preserve"><value>Share an idea, report a problem, or send praise with a preview before sending.</value></data>
+  <data name="SettingsPage_SendFeedbackTitle" xml:space="preserve"><value>フィードバックを送信</value></data>
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>すべてのショートカット</value>
   </data>

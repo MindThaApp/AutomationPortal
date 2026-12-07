@@ -31,6 +31,8 @@
 <ui:Button x:Name="ActionsButton" Icon="{ui:SymbolIcon Flash24}" Appearance="Transparent" Margin="6,0,0,0" Click="OnActionsClick"
            ToolTip="{local:Str MainWindow_Actions_Tip}" AutomationProperties.Name="{local:Str MainWindow_Actions_Name}" AutomationProperties.HelpText="{local:Str MainWindow_Actions_Tip}" />
 <ctl:NewBadge Introduced="1.0.9" Margin="4,0,0,0" />
+<ui:Button x:Name="FeedbackButton" Icon="{ui:SymbolIcon Chat24}" Appearance="Transparent" Margin="6,0,0,0" Click="OnFeedbackClick"
+           ToolTip="{local:Str MainWindow_SendFeedback_Tip}" AutomationProperties.Name="{local:Str MainWindow_SendFeedback_Name}" AutomationProperties.HelpText="{local:Str MainWindow_SendFeedback_Tip}" />
 </StackPanel>
             </ui:TitleBar.CenterContent>
         </ui:TitleBar>

@@ -26,6 +26,7 @@ public partial class SettingsPage : UserControl, IAppPage
         AiHost.Children.Add(new AiSettingsPanel(host));
         ConnectedHost.Children.Add(new ConnectedAppsPanel());
         PlanHost.Children.Add(new PlanSettingsPanel(host));
+        AiFeedbackHost.Children.Add(new AiFeedbackSettingsPanel(host));
         BuildSectionJump();
         Load();
     }
@@ -571,5 +572,6 @@ public partial class SettingsPage : UserControl, IAppPage
     private void OnShowWelcome(object sender, RoutedEventArgs e) => _host.ShowWelcome();
     private void OnShowWhatsNew(object sender, RoutedEventArgs e) => _host.ShowWhatsNew();
     private void OnShowTour(object sender, RoutedEventArgs e) => _host.ShowTour();
+    private void OnSendFeedback(object sender, RoutedEventArgs e) => _host.ShowFeedback(Owner);
 }
 

@@ -14,7 +14,7 @@ internal sealed partial class ShortcutEditorWindow
     private bool _recording;
 
     private sealed record NoteSpec(SymbolRegular Icon, string Headline, string? Detail, IReadOnlyList<(string Text, string BrushKey)> Extras,
-        IReadOnlyList<SuggestedAutomation> Automations, Action Undo, Action? Keep, string DismissText, Action Dismiss);
+        IReadOnlyList<SuggestedAutomation> Automations, Action Undo, Action? Keep, string DismissText, Action Dismiss, AiFeedbackSourceKind? FeedbackSource = null);
 
     // ---- the note ------------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ internal sealed partial class ShortcutEditorWindow
         if (n.Warnings.Count > 0)
             extras.Add(("Automation Portal noticed: " + string.Join(" ", n.Warnings.Take(3)), Ui.Secondary));
         ShowNote(new NoteSpec(SymbolRegular.Sparkle24, n.Headline, n.Detail, extras, n.Automations,
-            () => _vm.UndoAiResult(), n.IsDraft ? () => _vm.KeepDraft() : null, n.IsDraft ? "Keep" : "Dismiss", () => _vm.DismissAiNote()));
+            () => _vm.UndoAiResult(), n.IsDraft ? () => _vm.KeepDraft() : null, n.IsDraft ? "Keep" : "Dismiss", () => _vm.DismissAiNote(), AiFeedbackSourceKind.AiDraft));
     }
 
     private void ShowNote(NoteSpec spec)
@@ -86,6 +86,14 @@ internal sealed partial class ShortcutEditorWindow
                 row.Children.Add(b);
             }
             stack.Children.Add(row);
+        }
+        if (spec.FeedbackSource is { } sourceKind && _vm.Context.Services.AiFeedback is { } feedbackStore)
+        {
+            var feedbackBar = new AiFeedbackBar(feedbackStore, sourceKind, Strings.Get("AiFeedback_ContextDraft"))
+            {
+                Margin = new Thickness(28, 8, 0, 0),
+            };
+            stack.Children.Add(feedbackBar);
         }
         box.Child = stack;
         NoteHost.Content = box;
@@ -285,6 +293,8 @@ internal sealed partial class ShortcutEditorWindow
         text.SetResourceReference(Control.ForegroundProperty, Ui.Primary);
         System.Windows.Automation.AutomationProperties.SetName(text, Strings.Get("ExplainFix_TextName"));
         stack.Children.Add(text);
+        var explainFeedbackHost = new ContentControl { Focusable = false };
+        stack.Children.Add(explainFeedbackHost);
         var problem = Ui.Text("", Ui.Critical, 12.5, wrap: true);
         problem.Margin = new Thickness(0, 12, 0, 0);
         problem.Visibility = Visibility.Collapsed;
@@ -320,7 +330,14 @@ internal sealed partial class ShortcutEditorWindow
             {
                 var r = await host.ExplainShortcutAsync(_vm.Shortcut.Clone(), cts.Token);
                 busy.Visibility = Visibility.Collapsed;
-                if (r.Text is { Length: > 0 } t) { text.Text = t; text.Visibility = Visibility.Visible; copy.IsEnabled = true; }
+                if (r.Text is { Length: > 0 } t)
+                {
+                    text.Text = t;
+                    text.Visibility = Visibility.Visible;
+                    copy.IsEnabled = true;
+                    if (_vm.Context.Services.AiFeedback is { } feedbackStore)
+                        explainFeedbackHost.Content = new AiFeedbackBar(feedbackStore, AiFeedbackSourceKind.ExplainShortcut, Strings.Get("AiFeedback_ContextExplainShortcut"));
+                }
                 else
                 {
                     problem.Text = r.Error ?? Strings.Get("ExplainFix_NoAnswer");

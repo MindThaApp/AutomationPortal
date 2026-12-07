@@ -1,6 +1,6 @@
 namespace AutomationPortal.App.Logic;
 
-public enum SettingsSection { Appearance, General, Keyboard, LibraryAndBackup, Notifications, AppsAndLinks, Models, Advanced, Privacy, About }
+public enum SettingsSection { Appearance, General, Keyboard, LibraryAndBackup, Notifications, AppsAndLinks, Models, Advanced, Privacy, Feedback, About }
 
 /// <summary>One thing on the Settings page: its card title (or, for lists the page fills in, the name of its host panel) and the section it sits in.</summary>
 public sealed record SettingsItem(string Name, SettingsSection Section);
@@ -22,6 +22,7 @@ public static class SettingsLayout
         new SettingsSectionInfo(SettingsSection.Models, "Models", "AiSection"),
         new SettingsSectionInfo(SettingsSection.Advanced, "Advanced", "SecAdvanced"),
         new SettingsSectionInfo(SettingsSection.Privacy, Strings.Get("SettingsPage_Privacy"), "SecPrivacy"),
+        new SettingsSectionInfo(SettingsSection.Feedback, Strings.Get("SettingsPage_FeedbackAndLearning"), "SecFeedback"),
         new SettingsSectionInfo(SettingsSection.About, "About", "SecAbout"),
     };
 
@@ -62,6 +63,8 @@ new SettingsItem(Strings.Get("SettingsPage_CommandLineTitle"), SettingsSection.A
         new SettingsItem(Strings.Get("SettingsPage_CrashReportsTitle"), SettingsSection.Privacy),
         new SettingsItem(Strings.Get("SettingsPage_PortalToolsTitle"), SettingsSection.Privacy),
         new SettingsItem(Strings.Get("SettingsPage_RemoveTitle"), SettingsSection.Privacy),
+        new SettingsItem(Strings.Get("SettingsPage_SendFeedbackTitle"), SettingsSection.Feedback),
+        new SettingsItem("AiFeedbackHost", SettingsSection.Feedback),
         new SettingsItem("VersionText", SettingsSection.About),
     };
 

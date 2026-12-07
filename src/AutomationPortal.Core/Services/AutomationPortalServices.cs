@@ -37,6 +37,7 @@ public sealed class AutomationPortalServices
     public IRunHistory? HistoryOrNull => _history;
     public IShortcutLibrary? LibraryOrNull => _library;
     public IKeyValueStore? KeyValuesOrNull => _keyValues;
+    public LocalAiFeedbackStore? AiFeedback { get; set; }
 
     /// <summary>Folders on disk (temp folders per run live under <c>Paths.TempRoot</c>).</summary>
     public AutomationPortalPaths Paths { get; set; } = AutomationPortalPaths.Default;

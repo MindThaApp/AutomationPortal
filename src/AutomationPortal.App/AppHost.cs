@@ -36,6 +36,7 @@ public sealed partial class AppHost : IDisposable
     public ISettingsStore Settings { get; private set; } = null!;
     public ISecretStore Secrets { get; private set; } = null!;
     public ReminderStore Reminders { get; private set; } = null!;
+    public LocalAiFeedbackStore AiFeedback { get; private set; } = null!;
     public TriggerHost TriggerHost { get; private set; } = null!;
     public IUiThread UiThread { get; private set; } = null!;
 
@@ -135,12 +136,14 @@ public sealed partial class AppHost : IDisposable
         foreach (var problem in LibraryStore.LoadErrors) AppLog.Write("Library: " + problem);
         History = new JsonlRunHistory(Paths);
         Reminders = new ReminderStore(Paths);
+        AiFeedback = new LocalAiFeedbackStore(Paths);
 
         Services.Library = Library;
         Services.History = History;
         Services.Settings = Settings;
         Services.Secrets = Secrets;
         Services.Reminders = Reminders;
+        Services.AiFeedback = AiFeedback;
         Services.KeyValues = new JsonKeyValueStore(Paths);
         Interaction = new UserInteraction(UiThread);
         Services.UserInteraction = Interaction;
@@ -198,6 +201,10 @@ public sealed partial class AppHost : IDisposable
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
     public void ShowWelcome() => _ = Dialogs.WelcomeDialog.ShowAsync(this, MainWindow);
+
+    /// <summary>Opens the Send feedback dialog (Title bar, Settings › Feedback &amp; learning, About, and command palette).</summary>
+    public void ShowFeedback(Window? owner = null, string? initialExample = null) =>
+        Dialogs.FeedbackDialog.Show(this, owner ?? MainWindow, initialExample);
 
     private Dialogs.WhatsNewWindow? _whatsNew;
 

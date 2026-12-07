@@ -513,6 +513,7 @@ public partial class MainWindow : FluentWindow
     private PaletteCache? _paletteCache;
 
     private void OnActionsClick(object sender, RoutedEventArgs e) => OpenPalette();
+    private void OnFeedbackClick(object sender, RoutedEventArgs e) => _host.ShowFeedback(this);
 
     public void OpenPalette()
     {
@@ -543,6 +544,7 @@ public partial class MainWindow : FluentWindow
         Command("deleted", Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), "Command · bring a shortcut back", "trash", "undo", "restore");
         Command("keys", Strings.Get("MainWindow_KeyboardShortcuts"), "Command · Ctrl+/ or F1", "keys", "help", "cheat sheet");
         Command("whatsnew", Strings.Get("MainWindow_WhatsNew"), "Command · what changed in this version", "release", "update", "changes", "new");
+        Command("feedback", Strings.Get("MainWindow_SendFeedback_Name"), Strings.Get("MainWindow_SendFeedback_Tip"), "feedback", "bug", "idea", "praise", "report");
 foreach (var sec in Logic.SettingsLayout.Sections)
             Command("settings:" + sec.Section, string.Format(Strings.Get("MainWindow_SettingsSection"), sec.Title), "Page · Settings", "options", "preferences");
         Command("settings:Privacy#remove", Strings.Get("SettingsPage_RemoveLinks"), "Command · Settings, Privacy", "privacy", "unlink", "uninstall", "remove");
@@ -590,6 +592,7 @@ foreach (var sec in Logic.SettingsLayout.Sections)
                     case "deleted": _ = Dialogs.RecentlyDeletedDialog.ShowAsync(this, _host.LibraryStore); break;
                     case "keys": AutomationPortal.Editor.UI.KeySheet.Show(this); break;
                     case "whatsnew": _host.ShowWhatsNew(); break;
+                    case "feedback": _host.ShowFeedback(this); break;
                     case "tour": _host.ShowTour(this); break;
                     case var k when k.StartsWith("settings:", StringComparison.Ordinal):
                         NavigateTo(new NavTarget(AppPage.Settings, Item: "section:" + k["settings:".Length..].Split('#')[0]));

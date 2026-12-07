@@ -89,6 +89,8 @@ public sealed class AutomationPortalPaths
     /// <summary>Per-run records of file changes, for "Undo file changes". Only <see cref="FileJournal"/> writes and trims it.</summary>
     public string JournalFolder => Path.Combine(LocalRoot, "file-changes");
     public string IconsFolder => Path.Combine(LocalRoot, "icons");
+    /// <summary>Local per-result AI thumbs up/down feedback. Stays on this PC.</summary>
+    public string AiFeedbackFile => Path.Combine(LocalRoot, "ai-feedback.json");
 
     public string ShortcutFile(Guid id) => Path.Combine(ShortcutsFolder, id.ToString("D") + ".json");
     public string RunTempFolder(string runId) => Path.Combine(TempRoot, runId);

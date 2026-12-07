@@ -429,6 +429,20 @@
                     <ui:Button Content="{local:Str SettingsPage_RemoveLinksAndData}" Click="OnRemoveLinksAndData" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinksAndData}" ToolTip="{local:Str SettingsPage_RemoveLinksAndData_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinksAndData_Tip}" />
                 </StackPanel>
             </ui:CardControl>
+            <!-- Feedback & learning -->
+            <TextBlock Text="{local:Str SettingsPage_FeedbackAndLearning}" x:Name="SecFeedback" Style="{StaticResource SectionTitle}" />
+            <ui:CardControl x:Name="FeedbackCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Chat24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{local:Str SettingsPage_SendFeedbackTitle}" Style="{StaticResource CardTitle}" />
+                        <TextBlock Text="{local:Str SettingsPage_SendFeedbackDesc}" Style="{StaticResource CardDescription}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:Button x:Name="SendFeedbackButton" Content="{local:Str SettingsPage_SendFeedback}" Icon="{ui:SymbolIcon Chat24}" Click="OnSendFeedback"
+                           ToolTip="{local:Str MainWindow_SendFeedback_Tip}" AutomationProperties.Name="{local:Str SettingsPage_SendFeedback}" AutomationProperties.HelpText="{local:Str MainWindow_SendFeedback_Tip}" />
+            </ui:CardControl>
+            <StackPanel x:Name="AiFeedbackHost" Margin="0,4,0,0" />
+
             <!-- About -->
             <TextBlock Text="{local:Str SettingsPage_About}" x:Name="SecAbout" Style="{StaticResource SectionTitle}" />
             <Border Style="{StaticResource SurfaceCard}">
@@ -444,14 +458,15 @@
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Text="{local:Str SettingsPage_AutomationPortalWorksOn}" Style="{StaticResource CardDescription}" Margin="0,12,0,0" />
-                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                        <ui:HyperlinkButton Content="{local:Str SettingsPage_PrivacyPolicy}" AutomationProperties.Name="{local:Str SettingsPage_PrivacyPolicy}" NavigateUri="https://mindthaapp.github.io/automation-portal/privacy.html" Margin="0,0,8,0" />
-                        <ui:Button Content="{local:Str SettingsPage_OpenDataFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenDataFolder_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Click="OnOpenData" ToolTip="{local:Str SettingsPage_OpenDataFolder_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_OpenDataFolder_Tip}" />
-                        <ui:Button Content="{local:Str SettingsPage_OpenLogFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenLogFolder_Name}" Icon="{ui:SymbolIcon DocumentText24}" Margin="8,0,0,0" Click="OnOpenLogs" />
-                        <ui:Button Content="{local:Str SettingsPage_WhatsNew}" Icon="{ui:SymbolIcon Sparkle24}" Margin="8,0,0,0" Click="OnShowWhatsNew" AutomationProperties.Name="{local:Str SettingsPage_WhatsNew_Name}" ToolTip="{local:Str SettingsPage_WhatsNew_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_WhatsNew_Tip}" />
-                        <ui:Button Content="{local:Str SettingsPage_Tour}" Icon="{ui:SymbolIcon Lightbulb24}" Margin="8,0,0,0" Click="OnShowTour" AutomationProperties.Name="{local:Str SettingsPage_Tour_Name}" ToolTip="{local:Str Tour_TakeTip}" AutomationProperties.HelpText="{local:Str Tour_TakeTip}" />
-                        <ui:Button Content="{local:Str SettingsPage_ShowWelcomeAgain}" Icon="{ui:SymbolIcon HandWave24}" Margin="8,0,0,0" Click="OnShowWelcome" AutomationProperties.Name="{local:Str SettingsPage_ShowWelcomeAgain_Name}" ToolTip="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" />
-                    </StackPanel>
+                    <WrapPanel Margin="0,12,0,0">
+                        <ui:HyperlinkButton Content="{local:Str SettingsPage_PrivacyPolicy}" AutomationProperties.Name="{local:Str SettingsPage_PrivacyPolicy}" NavigateUri="https://mindthaapp.github.io/automation-portal/privacy.html" Margin="0,0,8,6" />
+                        <ui:Button Content="{local:Str SettingsPage_SendFeedback}" Icon="{ui:SymbolIcon Chat24}" Margin="0,0,8,6" Click="OnSendFeedback" AutomationProperties.Name="{local:Str SettingsPage_SendFeedback}" ToolTip="{local:Str MainWindow_SendFeedback_Tip}" AutomationProperties.HelpText="{local:Str MainWindow_SendFeedback_Tip}" />
+                        <ui:Button Content="{local:Str SettingsPage_OpenDataFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenDataFolder_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="0,0,8,6" Click="OnOpenData" ToolTip="{local:Str SettingsPage_OpenDataFolder_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_OpenDataFolder_Tip}" />
+                        <ui:Button Content="{local:Str SettingsPage_OpenLogFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenLogFolder_Name}" Icon="{ui:SymbolIcon DocumentText24}" Margin="0,0,8,6" Click="OnOpenLogs" />
+                        <ui:Button Content="{local:Str SettingsPage_WhatsNew}" Icon="{ui:SymbolIcon Sparkle24}" Margin="0,0,8,6" Click="OnShowWhatsNew" AutomationProperties.Name="{local:Str SettingsPage_WhatsNew_Name}" ToolTip="{local:Str SettingsPage_WhatsNew_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_WhatsNew_Tip}" />
+                        <ui:Button Content="{local:Str SettingsPage_Tour}" Icon="{ui:SymbolIcon Lightbulb24}" Margin="0,0,8,6" Click="OnShowTour" AutomationProperties.Name="{local:Str SettingsPage_Tour_Name}" ToolTip="{local:Str Tour_TakeTip}" AutomationProperties.HelpText="{local:Str Tour_TakeTip}" />
+                        <ui:Button Content="{local:Str SettingsPage_ShowWelcomeAgain}" Icon="{ui:SymbolIcon HandWave24}" Margin="0,0,8,6" Click="OnShowWelcome" AutomationProperties.Name="{local:Str SettingsPage_ShowWelcomeAgain_Name}" ToolTip="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" />
+                    </WrapPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

@@ -1,4 +1,5 @@
 using System.Reflection;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 using Sentry;
 using Sentry.Protocol;
@@ -102,7 +103,54 @@ internal sealed class CrashReporting
         options.SetBeforeSend(BeforeSend);
         options.SetBeforeBreadcrumb(static _ => null);
         options.SetBeforeSendTransaction(static _ => null);
-        options.SetBeforeSendFeedback(static _ => null);
+        options.SetBeforeSendFeedback(BeforeSendFeedback);
+    }
+
+    public const string ScreenshotAttachmentName = "window-screenshot.png";
+
+    /// <summary>True when this session is allowed to send user feedback through Sentry (not blocked/sandboxed, DSN set, and user has not opted out).</summary>
+    public bool CanSendFeedback => _wanted && !_blocked && IsAvailable;
+
+    /// <summary>Sends a redacted user feedback payload via Sentry's user-feedback channel, respecting opt-out rules.</summary>
+    public FeedbackSendStatus SendFeedback(BuiltFeedbackPayload payload)
+    {
+        if (payload is null || !payload.IsValid) return FeedbackSendStatus.EmptyMessage;
+        if (!_wanted) return FeedbackSendStatus.OptedOut;
+        if (_blocked || !IsAvailable) return FeedbackSendStatus.Unavailable;
+        if (!IsRunning) Apply();
+        if (!IsRunning) return FeedbackSendStatus.Unavailable;
+
+        try
+        {
+            var feedback = new SentryFeedback(
+                payload.FormattedMessage,
+                payload.ContactEmail,
+                name: null,
+                replayId: null,
+                url: null,
+                associatedEventId: null);
+
+            SentryHint? hint = null;
+            if (payload.ScreenshotPng is { Length: > 0 and <= FeedbackPayloadBuilder.MaxScreenshotBytes } png)
+            {
+                hint = new SentryHint();
+                hint.AddAttachment(png, ScreenshotAttachmentName, AttachmentType.Default, "image/png");
+            }
+
+            SentrySdk.CaptureFeedback(feedback, out var result, scope =>
+            {
+                scope.SetTag("feedback_type", payload.TypeTag);
+                scope.SetTag("app_version", payload.AppVersion);
+            }, hint);
+
+            SentrySdk.Flush(TimeSpan.FromSeconds(2));
+            return result == CaptureFeedbackResult.Success ? FeedbackSendStatus.Sent : FeedbackSendStatus.Failed;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            AppLog.Write("Send feedback failed: " + ex.Message);
+            return FeedbackSendStatus.Failed;
+        }
     }
 
     public void CaptureCrash(Exception exception, string source, bool handled)
@@ -135,6 +183,54 @@ internal sealed class CrashReporting
             // Unsure what is in it: it does not go.
             return null;
         }
+    }
+
+    private SentryEvent? BeforeSendFeedback(SentryEvent evt, SentryHint hint)
+    {
+        if (!_wanted) return null;
+        try
+        {
+            // Only our own window-screenshot PNG attachment (within size cap) may accompany user feedback.
+            var keep = hint.Attachments
+                .Where(a => string.Equals(a.FileName, ScreenshotAttachmentName, StringComparison.Ordinal)
+                    && string.Equals(a.ContentType, "image/png", StringComparison.OrdinalIgnoreCase))
+                .Take(1)
+                .ToList();
+            hint.Attachments.Clear();
+            foreach (var a in keep) hint.Attachments.Add(a);
+
+            RedactFeedback(evt);
+            return evt;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
+
+    internal void RedactFeedback(SentryEvent evt)
+    {
+        evt.ServerName = null;
+        evt.User.Username = null;
+        evt.User.IpAddress = null;
+        evt.User.Id = null;
+        foreach (var key in evt.Contexts.Keys.ToList())
+            if (!KeptContexts.Contains(key) && !string.Equals(key, "feedback", StringComparison.OrdinalIgnoreCase))
+                evt.Contexts.Remove(key);
+        evt.Request = new SentryRequest();
+        evt.Fingerprint = [];
+        evt.Modules.Clear();
+        (evt.Breadcrumbs as ICollection<Breadcrumb>)?.Clear();
+        if (evt.Message is { } message)
+        {
+            message.Message = _redactor.Redact(message.Message);
+            message.Formatted = _redactor.Redact(message.Formatted);
+            message.Params = null;
+        }
+        foreach (var key in evt.Extra.Keys.ToList())
+            evt.SetExtra(key, "<removed>");
+        foreach (var (key, value) in evt.Tags.ToList())
+            evt.SetTag(key, key is "feedback_type" or "app_version" ? _redactor.Redact(value) ?? string.Empty : "<removed>");
     }
 
     // Contexts that say nothing about the person or their PC.

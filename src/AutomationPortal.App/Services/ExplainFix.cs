@@ -22,6 +22,7 @@ internal static class ExplainFix
             host.OpenAiSettings,
             () => ShortcutAiService.IsReady(host.Services),
             ShortcutAiService.PrivacyLine(host.Services),
-            FixPrivacyLine: ShortcutAiService.PrivacyLine(host.Services, forFix: true)));
+            FixPrivacyLine: ShortcutAiService.PrivacyLine(host.Services, forFix: true),
+            FeedbackStore: host.AiFeedback));
     }
 }

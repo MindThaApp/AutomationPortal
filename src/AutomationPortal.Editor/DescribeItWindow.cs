@@ -315,6 +315,8 @@ internal sealed class DescribeItWindow : Window
             stack.Children.Add(card);
         }
         AddPrivacy(stack);
+        if (_context.Services.AiFeedback is { } feedbackStore)
+            stack.Children.Add(new AiFeedbackBar(feedbackStore, AiFeedbackSourceKind.AiDraft, Strings.Get("AiFeedback_ContextDraft")));
 
         var startOver = Ui.TextButton(Strings.Get("DescribeIt_StartOver"), () => ShowDescribe(null));
         var open = Ui.TextButton(Strings.Get("DescribeIt_OpenInEditor"), () => { Outcome = result; Close(); }, SymbolRegular.Open24, ControlAppearance.Primary);

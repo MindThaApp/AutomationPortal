@@ -35,6 +35,7 @@ public static class DataRemoval
             ("Versions", p.VersionsFolder, true),
             ("history", p.HistoryFolder, true),
             ("file-changes", p.JournalFolder, true),
+            ("ai-feedback.json", p.AiFeedbackFile, false),
         };
         // The old Flowmate folders (the app's earlier name), still there after the data was copied to the current folders.
         // Only the files and folders the app is known to have made are taken from them, never anything else that happens to be in there.
