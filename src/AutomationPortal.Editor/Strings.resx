@@ -173,6 +173,24 @@
   <data name="DryRun_StopTip" xml:space="preserve"><value>Stop the dry run</value></data>
   <data name="DryRun_Stopped" xml:space="preserve"><value>Dry run stopped</value></data>
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve"><value>Dry run — nothing on your PC was changed.</value></data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve"><value>Don't pause here</value></data>
+  <data name="ActionRowView_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="EditorViewModel_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve"><value>Finished in {0}</value></data>
+  <data name="EditorViewModel_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="EditorViewModel_Running" xml:space="preserve"><value>Running…</value></data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve"><value>Stopped itself after {0}</value></data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve"><value>You stopped it</value></data>
+  <data name="RowAutomationName_Failed" xml:space="preserve"><value>failed</value></data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve"><value>failed: {0}</value></data>
+  <data name="RowAutomationName_Finished" xml:space="preserve"><value>finished</value></data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve"><value>pauses here when you run</value></data>
+  <data name="RowAutomationName_Running" xml:space="preserve"><value>running</value></data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve"><value>waiting for you</value></data>
+  <data name="StepThrough_NextTip" xml:space="preserve"><value>Run this step, then pause before the next one</value></data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Paused before "{0}". Choose Next step to continue.</value></data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Paused. Choose Next step to continue.</value></data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Stop pausing and run the rest (still pauses at steps marked "Pause here")</value></data>
   <data name="ActionRowView_TurnOn" xml:space="preserve"><value>Turn on</value></data>
   <data name="ActionRowView_TurnOff" xml:space="preserve"><value>Turn off</value></data>
   <data name="ActionRowView_RenameResult" xml:space="preserve"><value>Rename result…</value></data>
@@ -310,8 +328,4 @@
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Run the shortcut to see each step here as it starts and finishes.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copy the activity log</value></data>
   <data name="EditorViewModel_SaveFailed" xml:space="preserve"><value>Couldn&apos;t save this shortcut. Try again.</value></data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>Run this step, then pause before the next one</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>Stop pausing and run the rest (still pauses at steps marked "Pause here")</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>Paused. Choose Next step to continue.</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>Paused before "{0}". Choose Next step to continue.</value></data>
 </root>

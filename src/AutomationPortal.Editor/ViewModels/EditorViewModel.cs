@@ -100,7 +100,7 @@ internal sealed partial class EditorViewModel : ObservableObject
     [ObservableProperty] private bool _isDryRun;
     /// <summary>The run is waiting before a step (step by step, or a Pause here step).</summary>
     [ObservableProperty] private bool _isPaused;
-    [ObservableProperty] private string _statusText = "Ready";
+    [ObservableProperty] private string _statusText = Strings.Get("EditorViewModel_Ready");
     [ObservableProperty] private RunResult? _lastResult;
 
     public event System.Action? MetadataChanged;
@@ -675,7 +675,7 @@ internal sealed partial class EditorViewModel : ObservableObject
         IsRunning = true;
         StatusText = dryRun
             ? Strings.Get("DryRun_Running")
-            : fromIndex is null ? "Running…" : Strings.Get("EditorViewModel_RunningFromHere");
+            : fromIndex is null ? Strings.Get("EditorViewModel_Running") : Strings.Get("EditorViewModel_RunningFromHere");
         _runTimer.Start();
         try { await Run.RunAsync(working, Context.Runner, fromIndex, input ?? SampleInput, previewPicks, dryRun).ConfigureAwait(true); }
         finally
@@ -724,7 +724,7 @@ internal sealed partial class EditorViewModel : ObservableObject
                 StatusText = title is null ? Strings.Get("StepThrough_PausedGeneric") : Strings.Format("StepThrough_PausedBefore", title);
             if (pausedRow is not null) RequestScrollTo?.Invoke(pausedRow.Action);
         }
-        else if (Run.IsRunning) StatusText = Run.IsDryRun ? Strings.Get("DryRun_Running") : "Running…";
+        else if (Run.IsRunning) StatusText = Run.IsDryRun ? Strings.Get("DryRun_Running") : Strings.Get("EditorViewModel_Running");
         FlushRunUpdates();
     }
 
@@ -738,7 +738,7 @@ internal sealed partial class EditorViewModel : ObservableObject
         var r = Run.LastResult;
         if (Run.IsRunning) return;
         LastResult = r;
-        if (r is null) { StatusText = "Ready"; return; }
+        if (r is null) { StatusText = Strings.Get("EditorViewModel_Ready"); return; }
         if (r.IsDryRun)
         {
             StatusText = r.Status switch
@@ -753,11 +753,11 @@ internal sealed partial class EditorViewModel : ObservableObject
         }
         StatusText = r.Status switch
         {
-            RunStatus.Succeeded => $"Finished in {ActionRowViewModel.FormatDuration(r.Duration)}",
+            RunStatus.Succeeded => Strings.Format("EditorViewModel_FinishedIn", ActionRowViewModel.FormatDuration(r.Duration)),
             RunStatus.Failed => r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"),
-            RunStatus.Cancelled => "You stopped it",
-            RunStatus.Stopped => $"Stopped itself after {ActionRowViewModel.FormatDuration(r.Duration)}",
-            _ => "Done",
+            RunStatus.Cancelled => Strings.Get("EditorViewModel_YouStoppedIt"),
+            RunStatus.Stopped => Strings.Format("EditorViewModel_StoppedItselfAfter", ActionRowViewModel.FormatDuration(r.Duration)),
+            _ => Strings.Get("EditorViewModel_Done"),
         };
     }
 

@@ -483,7 +483,7 @@ internal sealed class ActionRowView : Grid
         switch (_vm.State)
         {
             case StepState.Running:
-                content = new ProgressRing { IsIndeterminate = true, Width = 18, Height = 18, Margin = new Thickness(0, 5, 6, 0), ToolTip = "Running" };
+                content = new ProgressRing { IsIndeterminate = true, Width = 18, Height = 18, Margin = new Thickness(0, 5, 6, 0), ToolTip = Strings.Get("ActionRowView_Running") };
                 break;
             case StepState.Paused:
                 content = new Border { Margin = new Thickness(0, 4, 6, 0), ToolTip = Strings.Get("ActionRowView_WaitingForYouPress"), Child = Ui.Icon(SymbolRegular.PauseCircle20, 18, "DsAccentBrush") };
@@ -777,7 +777,7 @@ internal sealed class ActionRowView : Grid
             menu.Items.Add(onError);
             menu.Items.Add(new Separator());
             menu.Items.Add(Item(Strings.Get("ActionRowView_RunFromHere"), SymbolRegular.Play24, () => _ = owner.RunAsync(owner.Doc.IndexOf(a))));
-            menu.Items.Add(Item(owner.Run.HasBreakpoint(a.Uid) ? "Don't pause here" : Strings.Get("ActionRowView_PauseHere"), SymbolRegular.PauseCircle20, () => owner.ToggleBreakpoint(a.Uid)));
+            menu.Items.Add(Item(owner.Run.HasBreakpoint(a.Uid) ? Strings.Get("ActionRowView_DontPauseHere") : Strings.Get("ActionRowView_PauseHere"), SymbolRegular.PauseCircle20, () => owner.ToggleBreakpoint(a.Uid)));
         }
         menu.Items.Add(Item("Copy", SymbolRegular.DocumentCopy24, () => owner.CopySelection(), "Ctrl+C"));
         if (d is not null) menu.Items.Add(Item("Help", SymbolRegular.Info24, () => FloatingPanel.Open(_card ?? anchor, HelpCard.Build(d))));

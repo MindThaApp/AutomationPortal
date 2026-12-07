@@ -519,6 +519,60 @@
   <data name="ResultsDrawer_DryRunBanner" xml:space="preserve">
     <value>تشغيل تجريبي — لم يتم تغيير أي شيء على جهازك.</value>
   </data>
+  <data name="ActionRowView_DontPauseHere" xml:space="preserve">
+    <value>عدم الإيقاف المؤقت هنا</value>
+  </data>
+  <data name="ActionRowView_Running" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="EditorViewModel_Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="EditorViewModel_FinishedIn" xml:space="preserve">
+    <value>اكتمل خلال {0}</value>
+  </data>
+  <data name="EditorViewModel_Ready" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="EditorViewModel_Running" xml:space="preserve">
+    <value>جارٍ التشغيل…</value>
+  </data>
+  <data name="EditorViewModel_StoppedItselfAfter" xml:space="preserve">
+    <value>توقف من تلقاء نفسه بعد {0}</value>
+  </data>
+  <data name="EditorViewModel_YouStoppedIt" xml:space="preserve">
+    <value>أوقفت التشغيل</value>
+  </data>
+  <data name="RowAutomationName_Failed" xml:space="preserve">
+    <value>فشل</value>
+  </data>
+  <data name="RowAutomationName_FailedWithError" xml:space="preserve">
+    <value>فشل: {0}</value>
+  </data>
+  <data name="RowAutomationName_Finished" xml:space="preserve">
+    <value>اكتمل</value>
+  </data>
+  <data name="RowAutomationName_PausesHereWhenYouRun" xml:space="preserve">
+    <value>يتوقف مؤقتًا هنا عند التشغيل</value>
+  </data>
+  <data name="RowAutomationName_Running" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="RowAutomationName_WaitingForYou" xml:space="preserve">
+    <value>في انتظارك</value>
+  </data>
+  <data name="StepThrough_NextTip" xml:space="preserve">
+    <value>تشغيل هذه الخطوة ثم التوقف مؤقتًا قبل التالية</value>
+  </data>
+  <data name="StepThrough_PausedBefore" xml:space="preserve">
+    <value>متوقف مؤقتًا قبل «{0}». اختر «الخطوة التالية» للمتابعة.</value>
+  </data>
+  <data name="StepThrough_PausedGeneric" xml:space="preserve">
+    <value>متوقف مؤقتًا. اختر «الخطوة التالية» للمتابعة.</value>
+  </data>
+  <data name="StepThrough_RunToEndTip" xml:space="preserve">
+    <value>إيقاف التوقف المؤقت وتشغيل الباقي (مع الإيقاف عند الخطوات المعلّمة بـ «إيقاف مؤقت هنا»)</value>
+  </data>
   <data name="ActionRowView_TurnOn" xml:space="preserve">
     <value>تشغيل</value>
   </data>
@@ -908,8 +962,4 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
   </data>
-  <data name="StepThrough_NextTip" xml:space="preserve"><value>تشغيل هذه الخطوة ثم التوقف مؤقتًا قبل التالية</value></data>
-  <data name="StepThrough_RunToEndTip" xml:space="preserve"><value>إيقاف التوقف المؤقت وتشغيل الباقي (مع الإيقاف عند الخطوات المعلّمة بـ «إيقاف مؤقت هنا»)</value></data>
-  <data name="StepThrough_PausedGeneric" xml:space="preserve"><value>متوقف مؤقتًا. اختر «الخطوة التالية» للمتابعة.</value></data>
-  <data name="StepThrough_PausedBefore" xml:space="preserve"><value>متوقف مؤقتًا قبل «{0}». اختر «الخطوة التالية» للمتابعة.</value></data>
 </root>
