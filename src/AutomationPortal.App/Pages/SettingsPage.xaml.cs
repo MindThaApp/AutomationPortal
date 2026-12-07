@@ -250,13 +250,21 @@ public partial class SettingsPage : UserControl, IAppPage
         _host.Settings.Update(s => s.CopilotKeyOpensQuickRun = on);
     }
 
-    private void OnStartToggle(object sender, RoutedEventArgs e)
+    private async void OnStartToggle(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
         var on = StartToggle.IsChecked == true;
-        try { _host.Shell.SetStartWithWindows(on); }
-        catch (Exception ex) { _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message); }
-        _host.Settings.Update(s => s.StartWithWindows = on);
+        // The switch already shows the new position; the registry / startup-task write runs off the UI thread and the switch goes back if it fails.
+        try
+        {
+            await Task.Run(() => _host.Shell.SetStartWithWindows(on));
+            _host.Settings.Update(s => s.StartWithWindows = on);
+        }
+        catch (Exception ex)
+        {
+            StartToggle.IsChecked = !on;
+            _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message);
+        }
     }
 
     private void OnAskFileToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.AskBeforeFileChangingRuns = AskFileToggle.IsChecked == true); }

@@ -27,7 +27,7 @@ public static class ImportRestore
         if (PickerHost.Current.PickPath(new PickRequest(PickKind.OpenFile, Strings.Get("ImportRestore_ChooseABackup"), "Automation Portal backup (*.zip)|*.zip", ExistingFolder(LibraryBackup.DefaultFolder), Owner: owner)) is not { } backupFile) return;
 
         IReadOnlyList<Shortcut> found;
-        try { found = LibraryBackup.ReadShortcuts(backupFile); }
+        try { found = await Task.Run(() => LibraryBackup.ReadShortcuts(backupFile)); }   // reading the zip must not freeze the window
         catch (LibraryException ex) { await Prompts.MessageAsync(owner, "Couldn't open the backup", ex.Message); return; }
         if (found.Count == 0)
         {

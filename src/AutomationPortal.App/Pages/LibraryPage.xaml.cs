@@ -729,7 +729,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task AddToDesktopAsync(Shortcut s)
     {
-        try { _host.Shell.AddToDesktop(s); }
+        try { await Task.Run(() => _host.Shell.AddToDesktop(s)); }   // the link is written off the UI thread
         catch (NotSupportedException ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_NotAvailableYet"), ex.Message); }
         catch (Exception ex) { await Prompts.MessageAsync(Main, "Couldn't add it to the desktop", ex.Message); }
     }

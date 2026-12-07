@@ -88,9 +88,9 @@ public sealed class EditorHost : IEditorHost
     public void AddToDesktop(Shortcut shortcut) => Shell(() => _host.Shell.AddToDesktop(shortcut), "the desktop");
     public void AddToStartMenu(Shortcut shortcut) => Shell(() => _host.Shell.AddToStartMenu(shortcut), "the Start menu");
 
-    private void Shell(Action add, string where)
+    private async void Shell(Action add, string where)
     {
-        try { add(); }
+        try { await Task.Run(add); }   // the link is written off the UI thread
         catch (NotSupportedException ex) { _ = Prompts.MessageAsync(ActiveWindow(), Strings.Get("LibraryPage_NotAvailableYet"), ex.Message); }
         catch (Exception ex) { _ = Prompts.MessageAsync(ActiveWindow(), $"Couldn't add it to {where}", ex.Message); }
     }

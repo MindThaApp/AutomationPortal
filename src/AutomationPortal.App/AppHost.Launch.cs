@@ -112,7 +112,7 @@ public sealed partial class AppHost
         var shell = new WindowsShellIntegration(options, () => Library.All)
         {
             TokenFor = TokenFor,
-            Notify = (title, body) => Notifications.Show(title, body),
+            Notify = (title, body) => _ = UiThread.InvokeAsync(() => Notifications.Show(title, body)),
             JumpListSink = entries => Dispatcher.BeginInvoke(() => JumpListApplier.Apply(entries, options.ExePath)),
         };
         Shell = shell;
@@ -425,7 +425,7 @@ public sealed partial class AppHost
             }
 
             string text;
-            try { text = File.ReadAllText(path); }
+            try { text = await Task.Run(() => File.ReadAllText(path)); }   // a slow or network drive must not freeze the window
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 await Prompts.MessageAsync(null, "Couldn't open the file", $"Automation Portal couldn't read \"{path}\". Check the file still exists.");
@@ -490,11 +490,11 @@ public sealed partial class AppHost
     private async Task<ImportResult?> ReviewImportAsync(string text, string? originNote)
     {
         Shortcut preview;
-        try { preview = ShortcutPackage.Parse(text); }
+        try { preview = await Task.Run(() => ShortcutPackage.Parse(text)); }
         catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); return null; }
         if (!AllowNewShortcut(null)) return null;   // at the plan's limit: nothing is added, the upgrade window says why
 
-        var warnings = ShortcutPackage.Inspect(preview, Actions).Select(w => w.Describe()).Distinct().ToList();
+        var warnings = await Task.Run(() => ShortcutPackage.Inspect(preview, Actions).Select(w => w.Describe()).Distinct().ToList());
         var steps = preview.Actions.Count(a => a.Flow is null or { Role: FlowRole.Start });
         var message = $"\"{preview.Name}\" has {steps} step{(steps == 1 ? "" : "s")}. Add it to your shortcuts?";
         if (warnings.Count > 0) message += $"\n\nHeads up: it includes {string.Join(", ", warnings)}.";
