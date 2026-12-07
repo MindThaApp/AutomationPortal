@@ -114,7 +114,7 @@ public partial class SnippetsPage : UserControl, IAppPage
         _loading = false;
 
         var empty = all.Count == 0;
-        EmptyState.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        AutomationPortal.App.Infrastructure.EmptyReveal.Set(EmptyState, empty);
         MainGrid.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
         SnippetList.SelectedItem = _rows.FirstOrDefault(r => r.Id == keep) ?? _rows.FirstOrDefault();
         if (SnippetList.SelectedItem is null) ShowEditor(null);

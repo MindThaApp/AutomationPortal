@@ -65,7 +65,7 @@ public partial class AutomationsPage : UserControl, IAppPage
         RefreshPaused();
         var automations = _host.Library.Automations.OrderBy(a => a.CreatedAt).ToList();
         RowsHost.Children.Clear();
-        EmptyState.Visibility = automations.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyReveal.Set(EmptyState, automations.Count == 0);
         SubtitleText.Text = automations.Count switch { 0 => "Run shortcuts automatically.", 1 => "1 automation", _ => $"{automations.Count} automations" };
         if (automations.Count == 0) return;
 

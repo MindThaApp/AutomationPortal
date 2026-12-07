@@ -42,7 +42,7 @@ public partial class GalleryPage : UserControl, IAppPage
             .Where(sec => sec.Items.Count > 0).ToList();
         _libraryNames = _host.Library.All.Select(x => x.Name).ToList();
         Sections.Children.Clear();
-        EmptyState.Visibility = sections.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyReveal.Set(EmptyState, sections.Count == 0);
         foreach (var section in sections)
         {
             var heading = new TextBlock { Text = section.Title, Margin = new Thickness(2, 14, 0, 8) };

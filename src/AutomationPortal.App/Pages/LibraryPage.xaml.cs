@@ -177,7 +177,7 @@ public partial class LibraryPage : UserControl, IAppPage
         RefreshStartHere(searching, list.Count);
 
         // Empty state
-        EmptyState.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyReveal.Set(EmptyState, list.Count == 0);
         if (list.Count == 0) ConfigureEmptyState(searching);
     }
 

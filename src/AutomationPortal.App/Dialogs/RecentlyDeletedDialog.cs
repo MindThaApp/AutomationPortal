@@ -20,12 +20,38 @@ public static class RecentlyDeletedDialog
         var dlg = new FlowDialog(Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), body, Strings.Get("RecentlyDeletedDialog_Back"), null, width: 580);
         Wpf.Ui.Controls.Button? emptyButton = null;
 
+        // A small friendly header over the line: a soft tinted square with a glyph, then the existing sentence.
+        static FrameworkElement EmptyNote()
+        {
+            var chip = new System.Windows.Controls.Border { Width = 56, Height = 56, CornerRadius = new CornerRadius(16), HorizontalAlignment = HorizontalAlignment.Center };
+            chip.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "FlowEmptyGradient");
+            var glyph = Ui.Icon("Delete24", 28);
+            glyph.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "FlowChipForeground");
+            glyph.HorizontalAlignment = HorizontalAlignment.Center;
+            glyph.VerticalAlignment = VerticalAlignment.Center;
+            chip.Child = glyph;
+            var text = Ui.Text(Strings.Get("RecentlyDeletedDialog_Empty"), secondary: true);
+            text.TextAlignment = TextAlignment.Center;
+            text.Margin = new Thickness(0, 12, 0, 0);
+            var panel = new StackPanel { Margin = new Thickness(0, 8, 0, 8) };
+            panel.Children.Add(chip);
+            panel.Children.Add(text);
+            Loaded_Reveal(panel);
+            return panel;
+        }
+
+        static void Loaded_Reveal(FrameworkElement panel)
+        {
+            panel.Visibility = Visibility.Collapsed;
+            panel.Dispatcher.BeginInvoke(() => EmptyReveal.Set(panel, true));
+        }
+
         void Refresh()
         {
             list.Children.Clear();
             var items = trash.List();
             if (emptyButton is not null) emptyButton.IsEnabled = items.Count > 0;
-            if (items.Count == 0) { list.Children.Add(Ui.Text(Strings.Get("RecentlyDeletedDialog_Empty"), secondary: true)); return; }
+            if (items.Count == 0) { list.Children.Add(EmptyNote()); return; }
             foreach (var item in items) list.Children.Add(Row(item));
         }
 

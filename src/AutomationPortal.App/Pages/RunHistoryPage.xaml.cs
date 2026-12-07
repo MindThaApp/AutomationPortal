@@ -112,7 +112,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
         var filtered = filter.Text is not null || filter.Status is not null || group != SourceGroup.All;
         ContentGrid.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        EmptyState.Visibility = rows.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
+        EmptyReveal.Set(EmptyState, rows.Count == 0);
         ClearButton.IsEnabled = _host.History.Query(new RunHistoryFilter { Limit = 1 }).Count > 0;
         if (rows.Count == 0)
         {
