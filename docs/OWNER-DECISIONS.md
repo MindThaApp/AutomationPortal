@@ -29,3 +29,7 @@ Only these wait for the owner: Store submits, pricing/money, paid API runs, lega
 - 2026-12-05, owner (in chat): merge `auto/l10n-parity` into main.
 - 2026-12-05, owner (in chat): merges to main may be done on the Orchestrator's command.
 - 2026-12-06, owner (in chat): merge `auto/remove-links-data` now.
+
+## Automation Backlog Progress
+- [x] Workflow loop-iteration safety guard (WorkflowExecutionGuard)
+- [ ] Step-through debugger UI and dry-run preview panel
