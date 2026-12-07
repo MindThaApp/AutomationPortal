@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Verknüpfungen wiederherstellen</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Stellt die entfernten Kontextmenüeinträge, „Senden an“-Einträge und den Dateityp wieder her. Desktop- und Startmenü-Verknüpfungen müssen neu hinzugefügt werden.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Die Verknüpfungen sind wieder da.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Aktionen</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Aktionen (Strg+K): alle Befehle, Seiten und Kurzbefehle durchsuchen</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Alle Tastenkürzel in einer Liste.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Alle Tastenkürzel anzeigen (Strg+/ oder F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Nachfragen, bevor ein Kurzbefehl Dateien ändert</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Wenn ein Kurzbefehl zum ersten Mal Dateien ändert oder verschiebt, zeige zuerst, was passiert, und frage nach.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Einstellungen: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Erste Automatisierung erstellen</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>In letzter Zeit wurde nichts gelöscht. Gelöschte Kurzbefehle warten hier, damit du sie zurückholen kannst.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Zurück zu meinen Kurzbefehlen</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Meine Kurzbefehle öffnen</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Öffne deine Kurzbefehle und führe einen aus. Das Ergebnis erscheint hier.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Neu</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Befehlszeile (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Führe deine Kurzbefehle in einem Terminal oder Skript aus.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Gib das in einem Terminal ein. ap list zeigt deine Kurzbefehle. ap run "Name" führt einen aus.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Tasten zum Beenden der Aufnahme</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Diese Tasten beenden eine Aufnahme immer. Sie lassen sich nicht ändern.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Drücke während der Aufnahme Strg+Alt+S oder Strg+Alt+Esc zum Beenden.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Eine Zip-Kopie deiner ganzen Bibliothek speichern.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Den Ordner öffnen, in dem Automation Portal seine Daten ablegt.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Die Willkommensseiten erneut anzeigen.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Kontextmenüeinträge, Senden-an-Einträge und Dateityp entfernen. Deine Kurzbefehle bleiben.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Die Verknüpfungen und die Daten von Automation Portal entfernen. Vorher wirst du gefragt.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Eine Automatisierung erstellen, die einen Kurzbefehl von selbst ausführt.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Anzeigen</value></data>
 </root>

@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Вернуть ссылки</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Возвращает удалённые пункты контекстного меню, пункты «Отправить» и тип файла. Ярлыки на рабочем столе и в меню «Пуск» нужно добавить заново.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Ссылки возвращены.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Действия</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Действия (Ctrl+K): поиск по всем командам, страницам и ярлыкам</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Все сочетания клавиш в одном списке.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Показать все сочетания клавиш (Ctrl+/ или F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Спрашивать, прежде чем ярлык изменит файлы</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Когда ярлык впервые изменит или переместит ваши файлы, сначала показывать, что он сделает, и спрашивать.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Параметры: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Создайте первую автоматизацию</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Недавно ничего не удалялось. Удалённые ярлыки хранятся здесь, и их можно вернуть.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Назад к моим ярлыкам</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Открыть мои ярлыки</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Откройте свои ярлыки и запустите один из них. Результат появится здесь.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Новое</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Командная строка (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Запускайте ярлыки из терминала или скрипта.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Введите это в терминале. ap list показывает ваши ярлыки, ap run "Имя" запускает один.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Клавиши остановки записи</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Эти клавиши всегда останавливают запись. Их нельзя изменить.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Во время записи нажмите Ctrl+Alt+S или Ctrl+Alt+Esc, чтобы остановить.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Сохранить zip-копию всей библиотеки.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Открыть папку, где Automation Portal хранит свои данные.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Показать приветственные экраны снова.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Удалить пункты контекстного меню, пункты «Отправить» и тип файла. Ваши ярлыки останутся.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Удалить ссылки и данные Automation Portal. Сначала будет запрос подтверждения.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Создать автоматизацию, которая сама запускает ярлык.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Показать</value></data>
 </root>

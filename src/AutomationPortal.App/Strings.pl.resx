@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Przywróć łącza</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Przywraca usunięte pozycje menu kontekstowego, pozycje „Wyślij do” oraz typ pliku. Skróty na pulpicie i w menu Start trzeba dodać ponownie.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Łącza zostały przywrócone.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Akcje</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Akcje (Ctrl+K): szukaj poleceń, stron i skrótów</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Wszystkie skróty klawiszowe na jednej liście.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Pokaż wszystkie skróty klawiszowe (Ctrl+/ lub F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Pytaj, zanim skrót zmieni pliki</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Gdy skrót po raz pierwszy zmieni lub przeniesie Twoje pliki, najpierw pokaż, co zrobi, i zapytaj.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Ustawienia: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Utwórz swoją pierwszą automatyzację</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Ostatnio nic nie usunięto. Usunięte skróty czekają tutaj, więc możesz je przywrócić.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Wróć do moich skrótów</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Otwórz moje skróty</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Przejdź do swoich skrótów i uruchom jeden. Wynik pojawi się tutaj.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Nowe</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Wiersz polecenia (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Uruchamiaj skróty z terminala lub skryptu.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Wpisz to w terminalu. ap list pokazuje Twoje skróty, a ap run "Nazwa" uruchamia jeden.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Klawisze zatrzymania nagrywania</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Te klawisze zawsze zatrzymują nagrywanie. Nie można ich zmienić.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Podczas nagrywania naciśnij Ctrl+Alt+S lub Ctrl+Alt+Esc, aby zatrzymać.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Zapisz kopię zip całej biblioteki.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Otwórz folder, w którym Automation Portal przechowuje dane.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Pokaż ponownie ekrany powitalne.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Usuń pozycje menu kontekstowego, pozycje Wyślij do i typ pliku. Twoje skróty zostaną.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Usuń linki i dane Automation Portal. Najpierw zostaniesz zapytany.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Utwórz automatyzację, która sama uruchamia skrót.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Pokaż</value></data>
 </root>

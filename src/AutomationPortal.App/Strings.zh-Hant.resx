@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>還原連結</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>還原已移除的右鍵功能表項目、「傳送到」項目和檔案類型。桌面和「開始」功能表捷徑需要重新加入。</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>連結已還原。</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>動作</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>動作 (Ctrl+K)：搜尋所有命令、頁面和捷徑</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>在一個清單中查看所有鍵盤快速鍵。</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>顯示所有鍵盤快速鍵 (Ctrl+/ 或 F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>捷徑變更檔案前先詢問</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>捷徑第一次變更或移動你的檔案時，先顯示它將執行的動作並詢問。</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>設定：{0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>建立你的第一個自動化</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>最近沒有刪除任何內容。刪除的捷徑會保留在這裡，你可以找回它們。</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>返回我的捷徑</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>開啟我的捷徑</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>前往你的捷徑並執行一個。結果會顯示在這裡。</value></data>
+  <data name="Common_New" xml:space="preserve"><value>新</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>命令列 (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>在終端機或指令碼中執行你的捷徑。</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>在終端機中輸入。ap list 會顯示你的捷徑，ap run "名稱" 會執行其中一個。</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>停止錄製的按鍵</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>這些按鍵一律可以停止錄製，無法變更。</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>錄製時，按 Ctrl+Alt+S 或 Ctrl+Alt+Esc 即可停止。</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>儲存整個媒體櫃的 zip 副本。</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>開啟 Automation Portal 儲存資料的資料夾。</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>再次顯示歡迎畫面。</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>移除右鍵功能表項目、「傳送到」項目和檔案類型。你的捷徑會保留。</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>移除連結和 Automation Portal 的資料。會先詢問你。</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>建立一個自動執行捷徑的自動化。</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>顯示</value></data>
 </root>

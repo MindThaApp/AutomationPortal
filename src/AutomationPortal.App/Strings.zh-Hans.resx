@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>恢复链接</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>恢复已删除的右键菜单项、“发送到”项和文件类型。桌面和“开始”菜单快捷方式需要重新添加。</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>链接已恢复。</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>操作</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>操作 (Ctrl+K)：搜索所有命令、页面和快捷方式</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>在一个列表中查看所有键盘快捷键。</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>显示所有键盘快捷键 (Ctrl+/ 或 F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>快捷方式更改文件前先询问</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>快捷方式第一次更改或移动你的文件时，先显示它将执行的操作并询问。</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>设置：{0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>创建你的第一个自动化</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>最近没有删除任何内容。删除的快捷方式会保留在这里，你可以找回它们。</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>返回我的快捷方式</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>打开我的快捷方式</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>前往你的快捷方式并运行一个。结果会显示在这里。</value></data>
+  <data name="Common_New" xml:space="preserve"><value>新</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>命令行 (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>在终端或脚本中运行你的快捷方式。</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>在终端中输入。ap list 显示你的快捷方式，ap run "名称" 运行其中一个。</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>停止录制的按键</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>这些按键始终可以停止录制，无法更改。</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>录制时，按 Ctrl+Alt+S 或 Ctrl+Alt+Esc 停止。</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>保存整个库的 zip 副本。</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>打开 Automation Portal 保存数据的文件夹。</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>再次显示欢迎界面。</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>删除右键菜单项、“发送到”项和文件类型。你的快捷方式会保留。</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>删除链接和 Automation Portal 的数据。会先询问你。</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>创建一个自动运行快捷方式的自动化。</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>显示</value></data>
 </root>

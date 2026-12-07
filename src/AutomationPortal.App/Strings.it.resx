@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Ripristina i collegamenti</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Ripristina le voci del menu contestuale, le voci di Invia a e il tipo di file rimossi. I collegamenti sul desktop e nel menu Start vanno aggiunti di nuovo.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>I collegamenti sono tornati.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Azioni</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Azioni (Ctrl+K): cerca ogni comando, pagina e scorciatoia</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Tutte le scorciatoie da tastiera in un unico elenco.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Mostra tutte le scorciatoie da tastiera (Ctrl+/ o F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Chiedi prima che una scorciatoia modifichi dei file</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>La prima volta che una scorciatoia modifica o sposta i tuoi file, mostra cosa farà e chiedi prima.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Impostazioni: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Crea la tua prima automazione</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Di recente non è stato eliminato nulla. Le scorciatoie eliminate restano qui, così puoi ripristinarle.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Torna alle mie scorciatoie</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Apri le mie scorciatoie</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Vai alle tue scorciatoie ed eseguine una. Il risultato comparirà qui.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Novità</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Riga di comando (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Esegui le tue scorciatoie da un terminale o da uno script.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Scrivi questo in un terminale. ap list mostra le tue scorciatoie. ap run "Nome" ne esegue una.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Tasti per interrompere la registrazione</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Questi tasti interrompono sempre una registrazione. Non possono essere modificati.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Durante la registrazione, premi Ctrl+Alt+S o Ctrl+Alt+Esc per interromperla.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Salva una copia zip dell'intera libreria.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Apri la cartella in cui Automation Portal conserva i suoi dati.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Mostra di nuovo le schermate di benvenuto.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Rimuovi le voci del menu contestuale, le voci Invia a e il tipo di file. Le tue scorciatoie restano.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Rimuovi i collegamenti e i dati di Automation Portal. Prima ti viene chiesta conferma.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Crea un'automazione che esegue da sola una scorciatoia.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Mostra</value></data>
 </root>

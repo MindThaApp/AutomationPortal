@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Bağlantıları geri koy</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Kaldırılan sağ tık menüsü öğelerini, Gönder öğelerini ve dosya türünü geri koyar. Masaüstü ve Başlat menüsü kısayolları yeniden eklenmelidir.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Bağlantılar geri geldi.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Eylemler</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Eylemler (Ctrl+K): tüm komutlarda, sayfalarda ve kısayollarda ara</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Tüm klavye kısayolları tek listede.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Tüm klavye kısayollarını göster (Ctrl+/ veya F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Bir kısayol dosyaları değiştirmeden önce sor</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Bir kısayol dosyalarınızı ilk kez değiştirdiğinde veya taşıdığında, ne yapacağını göster ve önce sor.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Ayarlar: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>İlk otomasyonunuzu oluşturun</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Yakın zamanda hiçbir şey silinmedi. Sildiğiniz kısayollar burada bekler, geri getirebilirsiniz.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Kısayollarıma dön</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Kısayollarımı aç</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Kısayollarınıza gidin ve birini çalıştırın. Sonucu burada görünür.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Yeni</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Komut satırı (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Kısayollarınızı bir terminalden veya betikten çalıştırın.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Bunu terminale yazın. ap list kısayollarınızı gösterir, ap run "Ad" birini çalıştırır.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Kaydı durdurma tuşları</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Bu tuşlar kaydı her zaman durdurur. Değiştirilemez.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Kayıt sırasında durdurmak için Ctrl+Alt+S veya Ctrl+Alt+Esc tuşlarına basın.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Tüm kitaplığınızın bir zip kopyasını kaydedin.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Automation Portal'ın verilerini sakladığı klasörü açın.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Karşılama ekranlarını yeniden göster.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Sağ tık menüsü öğelerini, Gönder öğelerini ve dosya türünü kaldırın. Kısayollarınız kalır.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Bağlantıları ve Automation Portal verilerini kaldırın. Önce size sorulur.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Bir kısayolu kendiliğinden çalıştıran bir otomasyon oluşturun.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Göster</value></data>
 </root>

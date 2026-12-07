@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>링크 되돌리기</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>제거한 오른쪽 클릭 메뉴 항목, 보내기 항목, 파일 형식을 되돌립니다. 바탕 화면 및 시작 메뉴 바로 가기는 다시 추가해야 합니다.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>링크를 되돌렸습니다.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>작업</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>작업 (Ctrl+K): 모든 명령, 페이지, 바로 가기 검색</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>모든 키보드 단축키를 한 목록에서 확인합니다.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>모든 키보드 단축키 표시 (Ctrl+/ 또는 F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>바로 가기가 파일을 변경하기 전에 확인</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>바로 가기가 처음으로 파일을 변경하거나 이동할 때, 수행할 작업을 보여 주고 먼저 확인합니다.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>설정: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>첫 자동화 만들기</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>최근에 삭제한 항목이 없습니다. 삭제한 바로 가기는 여기에 보관되어 복원할 수 있습니다.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>내 바로 가기로 돌아가기</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>내 바로 가기 열기</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>바로 가기로 이동해 하나를 실행하세요. 결과가 여기에 표시됩니다.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>새로 추가</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>명령줄 (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>터미널이나 스크립트에서 바로 가기를 실행합니다.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>터미널에 입력하세요. ap list는 바로 가기를 보여 주고, ap run "이름"은 하나를 실행합니다.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>녹화 중지 키</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>이 키는 항상 녹화를 중지합니다. 변경할 수 없습니다.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>녹화 중에 Ctrl+Alt+S 또는 Ctrl+Alt+Esc를 누르면 중지됩니다.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>라이브러리 전체의 zip 사본을 저장합니다.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Automation Portal이 데이터를 보관하는 폴더를 엽니다.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>시작 화면을 다시 표시합니다.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>오른쪽 클릭 메뉴 항목, 보내기 항목, 파일 형식을 제거합니다. 바로 가기는 유지됩니다.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>링크와 Automation Portal 데이터를 제거합니다. 먼저 확인을 요청합니다.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>바로 가기를 자동으로 실행하는 자동화를 만듭니다.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>표시</value></data>
 </root>

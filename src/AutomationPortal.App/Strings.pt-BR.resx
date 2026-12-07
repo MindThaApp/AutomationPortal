@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Restaurar os links</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Restaura os itens do menu de contexto, as entradas de Enviar para e o tipo de arquivo que foram removidos. Os atalhos da área de trabalho e do menu Iniciar precisam ser adicionados de novo.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Os links voltaram.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Ações</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Ações (Ctrl+K): pesquise qualquer comando, página ou atalho</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Todos os atalhos de teclado em uma só lista.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Mostrar todos os atalhos de teclado (Ctrl+/ ou F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Perguntar antes de um atalho alterar arquivos</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Na primeira vez que um atalho alterar ou mover seus arquivos, mostrar o que ele fará e perguntar antes.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Configurações: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Crie sua primeira automação</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Nada foi excluído recentemente. Os atalhos excluídos ficam aqui para você poder recuperá-los.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Voltar para meus atalhos</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Abrir meus atalhos</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Vá até seus atalhos e execute um. O resultado aparecerá aqui.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Novo</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Linha de comando (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Execute seus atalhos em um terminal ou script.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Digite isto em um terminal. ap list mostra seus atalhos. ap run "Nome" executa um.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Teclas para parar a gravação</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Estas teclas sempre param uma gravação. Não podem ser alteradas.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Durante a gravação, pressione Ctrl+Alt+S ou Ctrl+Alt+Esc para parar.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Salvar uma cópia zip de toda a sua biblioteca.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Abrir a pasta onde o Automation Portal guarda seus dados.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Mostrar as telas de boas-vindas novamente.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Remover os itens do menu de contexto, as entradas de Enviar para e o tipo de arquivo. Seus atalhos permanecem.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Remover os vínculos e os dados do Automation Portal. Você será perguntado antes.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Criar uma automação que executa um atalho sozinha.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Mostrar</value></data>
 </root>

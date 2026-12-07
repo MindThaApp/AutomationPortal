@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>リンクを元に戻す</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>削除した右クリックメニューの項目、「送る」の項目、ファイルの種類を元に戻します。デスクトップとスタートメニューのショートカットは、もう一度追加する必要があります。</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>リンクを元に戻しました。</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>アクション</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>アクション (Ctrl+K): すべてのコマンド、ページ、ショートカットを検索</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>すべてのキーボードショートカットを一覧で表示します。</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>すべてのキーボードショートカットを表示 (Ctrl+/ または F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>ショートカットがファイルを変更する前に確認する</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>ショートカットが初めてファイルを変更または移動するとき、実行内容を表示して先に確認します。</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>設定: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>最初のオートメーションを作成</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>最近削除したものはありません。削除したショートカットはここで保管され、元に戻せます。</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>ショートカットに戻る</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>ショートカットを開く</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>ショートカットを開いて 1 つ実行します。結果がここに表示されます。</value></data>
+  <data name="Common_New" xml:space="preserve"><value>新機能</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>コマンドライン (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>ターミナルやスクリプトからショートカットを実行します。</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>ターミナルに入力してください。ap list でショートカット一覧、ap run "名前" で実行します。</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>録画を停止するキー</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>これらのキーはいつでも録画を停止します。変更はできません。</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>録画中に Ctrl+Alt+S または Ctrl+Alt+Esc を押すと停止します。</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>ライブラリ全体の zip コピーを保存します。</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Automation Portal がデータを保存しているフォルダーを開きます。</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>ようこそ画面をもう一度表示します。</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>右クリックメニューの項目、送るの項目、ファイルの種類を削除します。ショートカットは残ります。</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>リンクと Automation Portal のデータを削除します。先に確認が表示されます。</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>ショートカットを自動で実行するオートメーションを作成します。</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>表示</value></data>
 </root>

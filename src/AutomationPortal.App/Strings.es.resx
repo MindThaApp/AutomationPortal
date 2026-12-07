@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Restaurar los vínculos</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Restaura los elementos del menú contextual, las entradas de Enviar a y el tipo de archivo que se quitaron. Los accesos directos del escritorio y del menú Inicio hay que volver a añadirlos.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Los vínculos han vuelto.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Acciones</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Acciones (Ctrl+K): busca cualquier comando, página o acceso directo</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Todos los atajos de teclado en una sola lista.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Mostrar todos los atajos de teclado (Ctrl+/ o F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Preguntar antes de que un acceso directo cambie archivos</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>La primera vez que un acceso directo cambie o mueva tus archivos, mostrar lo que hará y preguntar antes.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Configuración: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Crea tu primera automatización</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>No se ha eliminado nada últimamente. Los accesos directos eliminados esperan aquí para que puedas recuperarlos.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Volver a mis accesos directos</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Abrir mis accesos directos</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Ve a tus accesos directos y ejecuta uno. Su resultado aparecerá aquí.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Nuevo</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Línea de comandos (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Ejecuta tus accesos directos desde un terminal o un script.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Escribe esto en un terminal. ap list muestra tus accesos directos. ap run "Nombre" ejecuta uno.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Teclas para detener la grabación</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Estas teclas siempre detienen una grabación. No se pueden cambiar.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Durante la grabación, pulsa Ctrl+Alt+S o Ctrl+Alt+Esc para detenerla.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Guardar una copia zip de toda tu biblioteca.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Abrir la carpeta donde Automation Portal guarda sus datos.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Mostrar de nuevo las pantallas de bienvenida.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Quitar los elementos del menú contextual, las entradas de Enviar a y el tipo de archivo. Tus accesos directos se conservan.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Quitar los vínculos y los datos de Automation Portal. Se te preguntará antes.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Crear una automatización que ejecute un acceso directo por sí sola.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Mostrar</value></data>
 </root>

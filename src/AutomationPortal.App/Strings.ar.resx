@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>إعادة الروابط</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>يعيد عناصر قائمة النقر بزر الماوس الأيمن وعناصر «إرسال إلى» ونوع الملف التي أُزيلت. يجب إضافة اختصارات سطح المكتب وقائمة ابدأ من جديد.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>عادت الروابط.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>الإجراءات (Ctrl+K): ابحث في كل الأوامر والصفحات والاختصارات</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>كل اختصارات لوحة المفاتيح في قائمة واحدة.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>عرض كل اختصارات لوحة المفاتيح (Ctrl+/ أو F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>اسأل قبل أن يغيّر اختصار الملفات</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>عندما يغيّر اختصار ملفاتك أو ينقلها لأول مرة، اعرض ما سيفعله واسأل أولاً.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>الإعدادات: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>أنشئ أول أتمتة لك</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>لم يُحذف شيء مؤخرًا. تبقى الاختصارات المحذوفة هنا لتتمكن من استعادتها.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>العودة إلى اختصاراتي</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>فتح اختصاراتي</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>انتقل إلى اختصاراتك وشغّل أحدها. ستظهر نتائجه هنا.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>جديد</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>سطر الأوامر (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>شغّل اختصاراتك من الطرفية أو من نص برمجي.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>اكتب هذا في الطرفية. يعرض ap list اختصاراتك، ويشغّل ap run "الاسم" أحدها.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>مفاتيح إيقاف التسجيل</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>توقف هذه المفاتيح التسجيل دائمًا. لا يمكن تغييرها.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>أثناء التسجيل، اضغط Ctrl+Alt+S أو Ctrl+Alt+Esc للإيقاف.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>احفظ نسخة zip من مكتبتك بالكامل.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>افتح المجلد الذي يحفظ فيه Automation Portal بياناته.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>أعد عرض شاشات الترحيب.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>أزل عناصر قائمة النقر بزر الماوس الأيمن وعناصر «إرسال إلى» ونوع الملف. تبقى اختصاراتك.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>أزل الروابط وبيانات Automation Portal. سيُطلب منك التأكيد أولاً.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>أنشئ أتمتة تشغّل اختصارًا من تلقاء نفسها.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>عرض</value></data>
 </root>

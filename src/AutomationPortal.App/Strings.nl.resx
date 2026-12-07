@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Koppelingen terugzetten</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Zet de verwijderde items in het rechtermuisknopmenu, de Verzenden naar-items en het bestandstype terug. Snelkoppelingen op het bureaublad en in het Startmenu moet je opnieuw toevoegen.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>De koppelingen zijn terug.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Acties</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Acties (Ctrl+K): zoek alle opdrachten, pagina's en snelkoppelingen</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Alle sneltoetsen in één lijst.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Alle sneltoetsen tonen (Ctrl+/ of F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Vragen voordat een snelkoppeling bestanden wijzigt</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Toon de eerste keer dat een snelkoppeling je bestanden wijzigt of verplaatst eerst wat er gaat gebeuren en vraag om bevestiging.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Instellingen: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Maak je eerste automatisering</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Er is onlangs niets verwijderd. Verwijderde snelkoppelingen wachten hier, zodat je ze kunt terughalen.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Terug naar mijn snelkoppelingen</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Mijn snelkoppelingen openen</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Ga naar je snelkoppelingen en voer er een uit. Het resultaat verschijnt hier.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Opdrachtregel (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Voer je snelkoppelingen uit vanuit een terminal of script.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Typ dit in een terminal. ap list toont je snelkoppelingen, ap run "Naam" voert er een uit.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Toetsen om opname te stoppen</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Met deze toetsen stop je altijd een opname. Ze kunnen niet worden gewijzigd.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Druk tijdens het opnemen op Ctrl+Alt+S of Ctrl+Alt+Esc om te stoppen.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Een zip-kopie van je hele bibliotheek opslaan.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>De map openen waarin Automation Portal zijn gegevens bewaart.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>De welkomstschermen opnieuw tonen.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Verwijder de contextmenu-items, Verzenden naar-items en het bestandstype. Je snelkoppelingen blijven.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Verwijder de koppelingen en de gegevens van Automation Portal. Eerst wordt het je gevraagd.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Maak een automatisering die zelf een snelkoppeling uitvoert.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Tonen</value></data>
 </root>

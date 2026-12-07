@@ -512,6 +512,8 @@ public partial class MainWindow : FluentWindow
 
     private PaletteCache? _paletteCache;
 
+    private void OnActionsClick(object sender, RoutedEventArgs e) => OpenPalette();
+
     public void OpenPalette()
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -541,6 +543,12 @@ public partial class MainWindow : FluentWindow
         Command("deleted", Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), "Command · bring a shortcut back", "trash", "undo", "restore");
         Command("keys", Strings.Get("MainWindow_KeyboardShortcuts"), "Command · Ctrl+/ or F1", "keys", "help", "cheat sheet");
         Command("whatsnew", Strings.Get("MainWindow_WhatsNew"), "Command · what changed in this version", "release", "update", "changes", "new");
+foreach (var sec in Logic.SettingsLayout.Sections)
+            Command("settings:" + sec.Section, string.Format(Strings.Get("MainWindow_SettingsSection"), sec.Title), "Page · Settings", "options", "preferences");
+        Command("settings:Privacy#remove", Strings.Get("SettingsPage_RemoveLinks"), "Command · Settings, Privacy", "privacy", "unlink", "uninstall", "remove");
+        Command("settings:Privacy#restore", Strings.Get("SettingsPage_RestoreLinks"), "Command · Settings, Privacy", "privacy", "links", "undo", "put back");
+        foreach (var f in _host.Library.Folders)
+            Command("folder:" + f.Id, f.Name, "Folder", "folder", "group");
         Command("tour", Strings.Get("MainWindow_Tour"), "Command · a short look at the app", "explore", "tour", "intro", "help", "learn", "welcome");
         foreach (var s in _host.Library.All.OrderBy(s => s.SortOrder))
             entries.Add(new Logic.PaletteEntry(Logic.PaletteKind.Shortcut, s.Name, "Shortcut · Enter runs, Ctrl+Enter edits", s.Id.ToString(), s.Alias));
@@ -583,6 +591,12 @@ public partial class MainWindow : FluentWindow
                     case "keys": AutomationPortal.Editor.UI.KeySheet.Show(this); break;
                     case "whatsnew": _host.ShowWhatsNew(); break;
                     case "tour": _host.ShowTour(this); break;
+                    case var k when k.StartsWith("settings:", StringComparison.Ordinal):
+                        NavigateTo(new NavTarget(AppPage.Settings, Item: "section:" + k["settings:".Length..].Split('#')[0]));
+                        break;
+                    case var k when k.StartsWith("folder:", StringComparison.Ordinal) && Guid.TryParse(k["folder:".Length..], out var folderId):
+                        NavigateTo(new NavTarget(AppPage.Folder, folderId));
+                        break;
                 }
                 break;
         }

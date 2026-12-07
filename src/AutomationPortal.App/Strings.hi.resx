@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>लिंक वापस लगाएँ</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>हटाए गए राइट-क्लिक मेनू आइटम, Send to प्रविष्टियाँ और फ़ाइल प्रकार वापस लगाता है। डेस्कटॉप और स्टार्ट मेनू शॉर्टकट फिर से जोड़ने होंगे।</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>लिंक वापस आ गए हैं।</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>क्रियाएँ</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>क्रियाएँ (Ctrl+K): हर कमांड, पेज और शॉर्टकट खोजें</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>सभी कीबोर्ड शॉर्टकट एक सूची में देखें।</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>सभी कीबोर्ड शॉर्टकट दिखाएँ (Ctrl+/ या F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>शॉर्टकट के फ़ाइलें बदलने से पहले पूछें</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>जब कोई शॉर्टकट पहली बार आपकी फ़ाइलें बदले या हटाए, तो पहले दिखाएँ कि वह क्या करेगा और पूछें।</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>सेटिंग: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>अपना पहला ऑटोमेशन बनाएँ</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>हाल में कुछ भी हटाया नहीं गया। हटाए गए शॉर्टकट यहाँ रखे जाते हैं, ताकि आप उन्हें वापस ला सकें।</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>मेरे शॉर्टकट पर वापस जाएँ</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>मेरे शॉर्टकट खोलें</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>अपने शॉर्टकट पर जाएँ और कोई एक चलाएँ। उसके नतीजे यहाँ दिखेंगे।</value></data>
+  <data name="Common_New" xml:space="preserve"><value>नया</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>कमांड लाइन (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>अपने शॉर्टकट टर्मिनल या स्क्रिप्ट से चलाएँ।</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>इसे टर्मिनल में लिखें। ap list आपके शॉर्टकट दिखाता है, ap run "नाम" एक को चलाता है।</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>रिकॉर्डिंग रोकने की कुंजियाँ</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>ये कुंजियाँ हमेशा रिकॉर्डिंग रोकती हैं। इन्हें बदला नहीं जा सकता।</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>रिकॉर्डिंग के दौरान रोकने के लिए Ctrl+Alt+S या Ctrl+Alt+Esc दबाएँ।</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>अपनी पूरी लाइब्रेरी की zip कॉपी सहेजें।</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>वह फ़ोल्डर खोलें जहाँ Automation Portal अपना डेटा रखता है।</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>स्वागत स्क्रीन फिर से दिखाएँ।</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>राइट-क्लिक मेनू आइटम, Send to प्रविष्टियाँ और फ़ाइल प्रकार हटाएँ। आपके शॉर्टकट बने रहते हैं।</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>लिंक और Automation Portal का डेटा हटाएँ। पहले आपसे पूछा जाएगा।</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>ऐसा ऑटोमेशन बनाएँ जो अपने आप कोई शॉर्टकट चलाए।</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>दिखाएँ</value></data>
 </root>

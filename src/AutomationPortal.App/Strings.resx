@@ -921,4 +921,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Put links back</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Puts back the right-click menu items, Send to entries and file type that were removed. Desktop and Start menu shortcuts have to be added again.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>The links are back.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Actions</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Actions (Ctrl+K): search every command, page and shortcut</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>See every keyboard shortcut in one list.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Show all keyboard shortcuts (Ctrl+/ or F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Ask before a shortcut changes files</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>The first time a shortcut changes or moves your files, show what it will do and ask first.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Settings: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Create your first automation</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Nothing was deleted lately. Shortcuts you delete wait here, so you can bring them back.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Back to my shortcuts</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Open my shortcuts</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Go to your shortcuts and run one. Its results will appear here.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>New</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Command line (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Run your shortcuts from a terminal or a script.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Type these in a terminal. ap list shows your shortcuts. ap run "Name" runs one.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Stop recording keys</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>These keys always stop a recording. They can't be changed.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>While recording, press Ctrl+Alt+S or Ctrl+Alt+Esc to stop.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Save a zip copy of your whole library.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Open the folder where Automation Portal keeps its data.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Show the welcome screens again.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Remove the right-click menu items, Send to entries and file type. Your shortcuts stay.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Remove the links and Automation Portal's data. You are asked first.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
 </root>

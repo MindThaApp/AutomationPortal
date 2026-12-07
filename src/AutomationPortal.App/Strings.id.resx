@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Pulihkan tautan</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Memulihkan item menu klik kanan, entri Kirim ke, dan jenis file yang dihapus. Pintasan desktop dan menu Start harus ditambahkan lagi.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Tautan sudah kembali.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Tindakan</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Tindakan (Ctrl+K): cari semua perintah, halaman, dan pintasan</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Lihat semua pintasan keyboard dalam satu daftar.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Tampilkan semua pintasan keyboard (Ctrl+/ atau F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Tanya sebelum pintasan mengubah file</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Saat pintasan pertama kali mengubah atau memindahkan file Anda, tampilkan apa yang akan dilakukan dan tanya dulu.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Pengaturan: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Buat otomatisasi pertama Anda</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Belum ada yang dihapus belakangan ini. Pintasan yang Anda hapus menunggu di sini, jadi Anda bisa mengembalikannya.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Kembali ke pintasan saya</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Buka pintasan saya</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Buka pintasan Anda dan jalankan satu. Hasilnya akan muncul di sini.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Baru</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Baris perintah (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Jalankan pintasan Anda dari terminal atau skrip.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Ketik ini di terminal. ap list menampilkan pintasan Anda, ap run "Nama" menjalankan satu.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Tombol penghenti perekaman</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Tombol ini selalu menghentikan perekaman. Tidak dapat diubah.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Saat merekam, tekan Ctrl+Alt+S atau Ctrl+Alt+Esc untuk berhenti.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Simpan salinan zip seluruh pustaka Anda.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Buka folder tempat Automation Portal menyimpan datanya.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Tampilkan layar selamat datang lagi.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Hapus item menu klik kanan, entri Kirim ke, dan tipe file. Pintasan Anda tetap ada.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Hapus tautan dan data Automation Portal. Anda akan ditanya dulu.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Buat otomatisasi yang menjalankan pintasan dengan sendirinya.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Tampilkan</value></data>
 </root>

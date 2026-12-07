@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Återställ länkar</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Återställer de borttagna objekten i högerklicksmenyn, Skicka till-posterna och filtypen. Genvägar på skrivbordet och i Start-menyn måste läggas till igen.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Länkarna är tillbaka.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Åtgärder</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Åtgärder (Ctrl+K): sök bland alla kommandon, sidor och genvägar</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Alla kortkommandon i en lista.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Visa alla kortkommandon (Ctrl+/ eller F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Fråga innan en genväg ändrar filer</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Första gången en genväg ändrar eller flyttar dina filer visas vad den ska göra och du får frågan först.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Inställningar: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Skapa din första automatisering</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Inget har tagits bort på sistone. Borttagna genvägar väntar här så att du kan få tillbaka dem.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Tillbaka till mina genvägar</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Öppna mina genvägar</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Gå till dina genvägar och kör en. Resultatet visas här.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Nytt</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Kommandorad (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Kör dina genvägar från en terminal eller ett skript.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Skriv detta i en terminal. ap list visar dina genvägar, ap run "Namn" kör en.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Tangenter för att stoppa inspelning</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>De här tangenterna stoppar alltid en inspelning. De kan inte ändras.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Tryck Ctrl+Alt+S eller Ctrl+Alt+Esc under inspelningen för att stoppa.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Spara en zip-kopia av hela biblioteket.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Öppna mappen där Automation Portal sparar sina data.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Visa välkomstskärmarna igen.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Ta bort snabbmenyposter, Skicka till-poster och filtypen. Dina genvägar finns kvar.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Ta bort länkarna och Automation Portals data. Du får frågan först.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Skapa en automatisering som kör en genväg av sig själv.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Visa</value></data>
 </root>

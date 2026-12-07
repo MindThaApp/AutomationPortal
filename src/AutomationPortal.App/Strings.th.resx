@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>นำลิงก์กลับมา</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>นำรายการเมนูคลิกขวา รายการส่งไปยัง และชนิดไฟล์ที่ถูกลบออกกลับมา ต้องเพิ่มทางลัดบนเดสก์ท็อปและเมนูเริ่มใหม่อีกครั้ง</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>นำลิงก์กลับมาแล้ว</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>การทำงาน</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>การทำงาน (Ctrl+K): ค้นหาทุกคำสั่ง หน้า และทางลัด</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>ดูแป้นพิมพ์ลัดทั้งหมดในรายการเดียว</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>แสดงแป้นพิมพ์ลัดทั้งหมด (Ctrl+/ หรือ F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>ถามก่อนที่ทางลัดจะเปลี่ยนไฟล์</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>เมื่อทางลัดเปลี่ยนหรือย้ายไฟล์ของคุณเป็นครั้งแรก ให้แสดงสิ่งที่จะทำและถามก่อน</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>การตั้งค่า: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>สร้างระบบอัตโนมัติแรกของคุณ</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>ไม่มีสิ่งใดถูกลบเมื่อเร็วๆ นี้ ทางลัดที่ลบจะรออยู่ที่นี่ เพื่อให้คุณนำกลับมาได้</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>กลับไปที่ทางลัดของฉัน</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>เปิดทางลัดของฉัน</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>ไปที่ทางลัดของคุณแล้วเรียกใช้หนึ่งรายการ ผลลัพธ์จะแสดงที่นี่</value></data>
+  <data name="Common_New" xml:space="preserve"><value>ใหม่</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>บรรทัดคำสั่ง (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>เรียกใช้ทางลัดของคุณจากเทอร์มินัลหรือสคริปต์</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>พิมพ์สิ่งนี้ในเทอร์มินัล ap list แสดงทางลัดของคุณ ap run "ชื่อ" เรียกใช้หนึ่งรายการ</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>ปุ่มหยุดการบันทึก</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>ปุ่มเหล่านี้หยุดการบันทึกได้เสมอ และเปลี่ยนไม่ได้</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>ขณะบันทึก กด Ctrl+Alt+S หรือ Ctrl+Alt+Esc เพื่อหยุด</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>บันทึกสำเนา zip ของคลังทั้งหมดของคุณ</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>เปิดโฟลเดอร์ที่ Automation Portal เก็บข้อมูล</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>แสดงหน้าจอต้อนรับอีกครั้ง</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>ลบรายการเมนูคลิกขวา รายการส่งไปยัง และชนิดไฟล์ ทางลัดของคุณยังอยู่</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>ลบลิงก์และข้อมูลของ Automation Portal ระบบจะถามก่อน</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>สร้างระบบอัตโนมัติที่เรียกใช้ทางลัดเอง</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>แสดง</value></data>
 </root>

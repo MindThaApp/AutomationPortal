@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Remettre les liens</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Remet les éléments du menu contextuel, les entrées Envoyer vers et le type de fichier supprimés. Les raccourcis du bureau et du menu Démarrer doivent être ajoutés à nouveau.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Les liens sont revenus.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Actions</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Actions (Ctrl+K) : rechercher toutes les commandes, pages et raccourcis</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Tous les raccourcis clavier dans une seule liste.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Afficher tous les raccourcis clavier (Ctrl+/ ou F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Demander avant qu'un raccourci modifie des fichiers</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>La première fois qu'un raccourci modifie ou déplace vos fichiers, afficher ce qu'il va faire et demander d'abord.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Paramètres : {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Créez votre première automatisation</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Rien n'a été supprimé récemment. Les raccourcis supprimés attendent ici, pour que vous puissiez les récupérer.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Retour à mes raccourcis</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Ouvrir mes raccourcis</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Allez dans vos raccourcis et lancez-en un. Son résultat apparaîtra ici.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Nouveau</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Ligne de commande (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Lancez vos raccourcis depuis un terminal ou un script.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Saisissez ceci dans un terminal. ap list affiche vos raccourcis. ap run "Nom" en lance un.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Touches d'arrêt de l'enregistrement</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Ces touches arrêtent toujours un enregistrement. Elles ne peuvent pas être modifiées.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Pendant l'enregistrement, appuyez sur Ctrl+Alt+S ou Ctrl+Alt+Échap pour arrêter.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Enregistrer une copie zip de toute votre bibliothèque.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Ouvrir le dossier où Automation Portal conserve ses données.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Afficher à nouveau les écrans de bienvenue.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Supprimer les éléments du menu contextuel, les entrées Envoyer vers et le type de fichier. Vos raccourcis restent.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Supprimer les liens et les données d'Automation Portal. Une confirmation vous est demandée.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Créer une automatisation qui lance un raccourci toute seule.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Afficher</value></data>
 </root>

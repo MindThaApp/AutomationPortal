@@ -2741,4 +2741,30 @@
   <data name="SettingsPage_RestoreLinks" xml:space="preserve"><value>Khôi phục liên kết</value></data>
   <data name="SettingsPage_RestoreLinksTip" xml:space="preserve"><value>Khôi phục các mục menu chuột phải, mục Send to và loại tệp đã bị gỡ. Lối tắt trên màn hình nền và menu Start cần được thêm lại.</value></data>
   <data name="SettingsPage_RestoreLinksDone" xml:space="preserve"><value>Các liên kết đã trở lại.</value></data>
+  <data name="MainWindow_Actions_Name" xml:space="preserve"><value>Hành động</value></data>
+  <data name="MainWindow_Actions_Tip" xml:space="preserve"><value>Hành động (Ctrl+K): tìm mọi lệnh, trang và lối tắt</value></data>
+  <data name="SettingsPage_KeyboardShortcutsHelp" xml:space="preserve"><value>Xem mọi phím tắt trong một danh sách.</value></data>
+  <data name="SettingsPage_KeyboardShortcutsTip" xml:space="preserve"><value>Hiện mọi phím tắt (Ctrl+/ hoặc F1)</value></data>
+  <data name="SettingsPage_AskBeforeFileChanges" xml:space="preserve"><value>Hỏi trước khi lối tắt thay đổi tệp</value></data>
+  <data name="SettingsPage_AskBeforeFileChangesHelp" xml:space="preserve"><value>Lần đầu một lối tắt thay đổi hoặc di chuyển tệp của bạn, hãy hiện nó sẽ làm gì và hỏi trước.</value></data>
+  <data name="MainWindow_SettingsSection" xml:space="preserve"><value>Cài đặt: {0}</value></data>
+  <data name="AutomationsPage_CreateFirst" xml:space="preserve"><value>Tạo tự động hóa đầu tiên của bạn</value></data>
+  <data name="RecentlyDeletedDialog_Empty" xml:space="preserve"><value>Gần đây chưa có gì bị xóa. Các lối tắt đã xóa nằm chờ ở đây để bạn khôi phục.</value></data>
+  <data name="RecentlyDeletedDialog_Back" xml:space="preserve"><value>Quay lại lối tắt của tôi</value></data>
+  <data name="RunHistoryPage_OpenShortcuts" xml:space="preserve"><value>Mở lối tắt của tôi</value></data>
+  <data name="RunHistoryPage_OpenShortcutsTip" xml:space="preserve"><value>Đi tới lối tắt của bạn và chạy một cái. Kết quả sẽ hiện ở đây.</value></data>
+  <data name="Common_New" xml:space="preserve"><value>Mới</value></data>
+  <data name="SettingsPage_CommandLineTitle" xml:space="preserve"><value>Dòng lệnh (ap)</value></data>
+  <data name="SettingsPage_CommandLineHelp" xml:space="preserve"><value>Chạy lối tắt của bạn từ terminal hoặc tập lệnh.</value></data>
+  <data name="SettingsPage_CommandLineTip" xml:space="preserve"><value>Gõ các lệnh này trong terminal. ap list hiện các lối tắt của bạn, ap run "Tên" chạy một cái.</value></data>
+  <data name="SettingsPage_RecordingKeysTitle" xml:space="preserve"><value>Phím dừng ghi</value></data>
+  <data name="SettingsPage_RecordingKeysHelp" xml:space="preserve"><value>Các phím này luôn dừng việc ghi. Không thể thay đổi.</value></data>
+  <data name="SettingsPage_RecordingKeysTip" xml:space="preserve"><value>Khi đang ghi, nhấn Ctrl+Alt+S hoặc Ctrl+Alt+Esc để dừng.</value></data>
+  <data name="SettingsPage_BackUpLibraryNow_Tip" xml:space="preserve"><value>Lưu bản sao zip của toàn bộ thư viện.</value></data>
+  <data name="SettingsPage_OpenDataFolder_Tip" xml:space="preserve"><value>Mở thư mục nơi Automation Portal lưu dữ liệu.</value></data>
+  <data name="SettingsPage_ShowWelcomeAgain_Tip" xml:space="preserve"><value>Hiện lại các màn hình chào mừng.</value></data>
+  <data name="SettingsPage_RemoveLinks_Tip" xml:space="preserve"><value>Xóa các mục menu chuột phải, mục Send to và loại tệp. Lối tắt của bạn vẫn còn.</value></data>
+  <data name="SettingsPage_RemoveLinksAndData_Tip" xml:space="preserve"><value>Xóa các liên kết và dữ liệu của Automation Portal. Bạn sẽ được hỏi trước.</value></data>
+  <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Tạo tự động hóa tự chạy một lối tắt.</value></data>
+  <data name="SettingsPage_Show" xml:space="preserve"><value>Hiện</value></data>
 </root>

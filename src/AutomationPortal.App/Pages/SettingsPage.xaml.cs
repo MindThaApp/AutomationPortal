@@ -66,6 +66,9 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         Load();
         if (target.Item == "ai") AiSection.BringIntoView();
+        if (target.Item is { } item && item.StartsWith("section:", StringComparison.Ordinal)
+            && SettingsLayout.Sections.FirstOrDefault(i => i.Section.ToString() == item["section:".Length..]) is { } sec)
+            Dispatcher.BeginInvoke(new Action(() => JumpTo(sec.Anchor)), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     private void ShowHotkeyProblems()
@@ -131,6 +134,7 @@ public partial class SettingsPage : UserControl, IAppPage
         CopilotKeyToggle.IsChecked = s.CopilotKeyOpensQuickRun;
         CopilotKeyCard.Visibility = PackageIdentity.IsPackaged ? Visibility.Visible : Visibility.Collapsed;   // Windows only offers the key to packaged apps
         TrayToggle.IsChecked = s.KeepRunningInTray;
+        AskFileToggle.IsChecked = s.AskBeforeFileChangingRuns;
         ThemeBox.SelectedIndex = s.Theme switch { ThemeSetting.Light => 1, ThemeSetting.Dark => 2, _ => 0 };
         ShowAppearance(s);
         QuickRunKey.Value = s.QuickRunHotkey;
@@ -254,6 +258,9 @@ public partial class SettingsPage : UserControl, IAppPage
         catch (Exception ex) { _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message); }
         _host.Settings.Update(s => s.StartWithWindows = on);
     }
+
+    private void OnAskFileToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.AskBeforeFileChangingRuns = AskFileToggle.IsChecked == true); }
+    private void OnShowKeys(object sender, RoutedEventArgs e) => AutomationPortal.Editor.UI.KeySheet.Show(Owner);
 
     private void OnTrayToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.KeepRunningInTray = TrayToggle.IsChecked == true); }
 
