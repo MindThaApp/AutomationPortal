@@ -22,7 +22,7 @@ public static class ContentFormat
         string[] units = { "KB", "MB", "GB", "TB" };
         double v = bytes;
         var i = -1;
-        do { v /= 1024; i++; } while (v >= 1024 && i < units.Length - 1);
+        do { v /= 1024; i++; } while (v >= 1023.5 && i < units.Length - 1);
         return $"{v.ToString(v >= 100 ? "0" : "0.#", CultureInfo.CurrentCulture)} {units[i]}";
     }
 
