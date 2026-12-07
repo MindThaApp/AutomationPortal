@@ -36,7 +36,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ui:TextBox x:Name="SearchBox" PlaceholderText="{local:Str SnippetsPage_SearchSnippets}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
+                        <ui:TextBox x:Name="SearchBox" PlaceholderText="{local:Str SnippetsPage_SearchSnippets}" AutomationProperties.Name="{local:Str SnippetsPage_SearchSnippets}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
                         <ComboBox x:Name="FolderFilter" Grid.Column="1" Width="130" Margin="8,0,0,0" SelectionChanged="OnFolderFilterChanged" AutomationProperties.Name="{local:Str SnippetsPage_Folder_Name}" />
                     </Grid>
                     <ListBox x:Name="SnippetList" Grid.Row="1" BorderThickness="0" Background="Transparent" SelectionChanged="OnSnippetSelected"
@@ -55,7 +55,7 @@
                                         <TextBlock Text="{Binding Folder}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextTertiaryBrush}" Visibility="{Binding FolderVisibility}" />
                                     </StackPanel>
                                     <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Enabled, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="{local:Str SnippetsPage_TurnThisSnippetOn_Tip}"
-                                                     AutomationProperties.Name="{local:Str SnippetsPage_Enabled_Name}" />
+                                                     AutomationProperties.Name="{local:Str SnippetsPage_Enabled_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_TurnThisSnippetOn_Tip}" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -64,7 +64,7 @@
 
                 <!-- editor -->
                 <Border Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="0">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" IsTabStop="False">
                         <StackPanel x:Name="EditorPanel" Margin="22,18,22,22">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -89,12 +89,12 @@
 
                             <TextBlock Text="{local:Str SnippetsPage_AddAPlaceholder}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,12,0,6" />
                             <WrapPanel>
-                                <ui:Button Content="{local:Str SnippetsPage_Date}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{date}" ToolTip="{local:Str SnippetsPage_TodaySDate_Tip}" />
-                                <ui:Button Content="{local:Str SnippetsPage_DateFormat2}" Margin="0,0,6,6" Click="OnDateFormat" ToolTip="{local:Str SnippetsPage_TodaySDateIn_Tip}" />
-                                <ui:Button Content="{local:Str SnippetsPage_Time}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{time}" ToolTip="{local:Str SnippetsPage_TheCurrentTime_Tip}" />
-                                <ui:Button Content="{local:Str SnippetsPage_Clipboard}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{clipboard}" ToolTip="{local:Str SnippetsPage_WhateverYouLastCopied_Tip}" />
-                                <ui:Button Content="{local:Str SnippetsPage_CursorSpot}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{cursor}" ToolTip="{local:Str SnippetsPage_WhereTheCursorLands_Tip}" />
-                                <ui:Button Content="{local:Str SnippetsPage_AskMe2}" Margin="0,0,6,6" Click="OnFillIn" ToolTip="{local:Str SnippetsPage_AutomationPortalAsksYou_Tip}" />
+                                <ui:Button Content="{local:Str SnippetsPage_Date}" AutomationProperties.Name="{local:Str SnippetsPage_Date}" AutomationProperties.HelpText="{local:Str SnippetsPage_TodaySDate_Tip}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{date}" ToolTip="{local:Str SnippetsPage_TodaySDate_Tip}" />
+                                <ui:Button Content="{local:Str SnippetsPage_DateFormat2}" AutomationProperties.Name="{local:Str SnippetsPage_DateFormat2}" AutomationProperties.HelpText="{local:Str SnippetsPage_TodaySDateIn_Tip}" Margin="0,0,6,6" Click="OnDateFormat" ToolTip="{local:Str SnippetsPage_TodaySDateIn_Tip}" />
+                                <ui:Button Content="{local:Str SnippetsPage_Time}" AutomationProperties.Name="{local:Str SnippetsPage_Time}" AutomationProperties.HelpText="{local:Str SnippetsPage_TheCurrentTime_Tip}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{time}" ToolTip="{local:Str SnippetsPage_TheCurrentTime_Tip}" />
+                                <ui:Button Content="{local:Str SnippetsPage_Clipboard}" AutomationProperties.Name="{local:Str SnippetsPage_Clipboard}" AutomationProperties.HelpText="{local:Str SnippetsPage_WhateverYouLastCopied_Tip}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{clipboard}" ToolTip="{local:Str SnippetsPage_WhateverYouLastCopied_Tip}" />
+                                <ui:Button Content="{local:Str SnippetsPage_CursorSpot}" AutomationProperties.Name="{local:Str SnippetsPage_CursorSpot}" AutomationProperties.HelpText="{local:Str SnippetsPage_WhereTheCursorLands_Tip}" Margin="0,0,6,6" Click="OnPlaceholder" Tag="{}{cursor}" ToolTip="{local:Str SnippetsPage_WhereTheCursorLands_Tip}" />
+                                <ui:Button Content="{local:Str SnippetsPage_AskMe2}" AutomationProperties.Name="{local:Str SnippetsPage_AskMe2}" AutomationProperties.HelpText="{local:Str SnippetsPage_AutomationPortalAsksYou_Tip}" Margin="0,0,6,6" Click="OnFillIn" ToolTip="{local:Str SnippetsPage_AutomationPortalAsksYou_Tip}" />
                             </WrapPanel>
 
                             <TextBlock Text="{local:Str SnippetsPage_Preview}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,10,0,4" />
@@ -102,7 +102,7 @@
                                 <TextBlock x:Name="PreviewText" TextWrapping="Wrap" MinHeight="20" />
                             </Border>
 
-                            <ui:ToggleSwitch x:Name="MatchCaseToggle" Content="{local:Str SnippetsPage_MatchCapitalLettersExactly}" Margin="0,16,0,0" Click="OnEditorToggle" />
+                            <ui:ToggleSwitch x:Name="MatchCaseToggle" Content="{local:Str SnippetsPage_MatchCapitalLettersExactly}" AutomationProperties.Name="{local:Str SnippetsPage_MatchCapitalLettersExactly}" AutomationProperties.HelpText="{local:Str SnippetsPage_WhenThisIsOff}" Margin="0,16,0,0" Click="OnEditorToggle" />
                             <TextBlock Text="{local:Str SnippetsPage_WhenThisIsOff}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" />
 
                             <ui:Button Content="{local:Str SnippetsPage_DeleteSnippet2}" AutomationProperties.Name="{local:Str SnippetsPage_DeleteSnippet_Name}" Icon="{ui:SymbolIcon Delete20}" Margin="0,20,0,0" Click="OnDelete" HorizontalAlignment="Left" />
@@ -117,7 +117,7 @@
                 </Border>
                 <TextBlock Text="{local:Str SnippetsPage_SaveYourselfSomeTyping}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" />
                 <TextBlock Text="{local:Str SnippetsPage_MakeAShortCode}" Style="{StaticResource SecondaryText}" TextAlignment="Center" />
-                <ui:Button Content="{local:Str SnippetsPage_AddDateAndAddr}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Center" Margin="0,20,0,0" Click="OnAddStarters" ToolTip="{local:Str SnippetsPage_AddsASnippetFor_Tip}" />
+                <ui:Button Content="{local:Str SnippetsPage_AddDateAndAddr}" AutomationProperties.Name="{local:Str SnippetsPage_AddDateAndAddr}" AutomationProperties.HelpText="{local:Str SnippetsPage_AddsASnippetFor_Tip}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Center" Margin="0,20,0,0" Click="OnAddStarters" ToolTip="{local:Str SnippetsPage_AddsASnippetFor_Tip}" />
                 <ui:Button Content="{local:Str SnippetsPage_CreateYourOwn}" AutomationProperties.Name="{local:Str SnippetsPage_CreateYourOwn_Name}" Appearance="Secondary" HorizontalAlignment="Center" Margin="0,8,0,0" Click="OnNewSnippet" />
             </StackPanel>
         </Grid>
