@@ -23,9 +23,9 @@
                 <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" Margin="0,0,8,0" Visibility="Collapsed" Click="OnClearSearch"
                            Icon="{ui:SymbolIcon Dismiss20}" />
                 <ui:Button x:Name="RecentlyDeletedButton" Content="{local:Str LibraryPage_RecentlyDeleted}" AutomationProperties.Name="{local:Str LibraryPage_RecentlyDeleted_Name}" Margin="0,0,8,0" Click="OnRecentlyDeleted" Icon="{ui:SymbolIcon Delete24}"
-                           Appearance="Transparent" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" />
+                           Appearance="Transparent" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" />
                 <ui:Button x:Name="NewButton" Content="{local:Str LibraryPage_NewShortcut}" AutomationProperties.Name="{local:Str LibraryPage_NewShortcut_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut"
-                           ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip}" />
+                           ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_CreateANewShortcut_Tip}" />
             </StackPanel>
         </Grid>
 

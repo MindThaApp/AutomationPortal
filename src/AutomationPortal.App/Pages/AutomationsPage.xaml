@@ -20,7 +20,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <ui:ToggleSwitch x:Name="PauseToggle" Content="{local:Str AutomationsPage_PauseAllAutomations}" OffContent="Pause all automations" OnContent="Paused" Click="OnPauseToggle" Margin="0,0,16,0"
                                  ToolTip="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" />
-                <ui:Button Content="{local:Str AutomationsPage_NewAutomation}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
+                <ui:Button Content="{local:Str AutomationsPage_NewAutomation}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
             </StackPanel>
         </Grid>
 
@@ -62,7 +62,7 @@
                                Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                     <TextBlock Text="{local:Str AutomationsPage_ForExampleWhenI}" Style="{StaticResource SecondaryText}" TextAlignment="Center" FontStyle="Italic" Margin="0,10,0,0" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <ui:Button Content="{local:Str AutomationsPage_NewAutomation2}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
+                        <ui:Button Content="{local:Str AutomationsPage_CreateFirst}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
                         <ui:Button Content="{local:Str AutomationsPage_BrowseTheGallery}" AutomationProperties.Name="{local:Str AutomationsPage_BrowseTheGallery_Name}" Icon="{ui:SymbolIcon Library24}" Margin="10,0,0,0" Click="OnBrowseGallery" />
                     </StackPanel>
                 </StackPanel>

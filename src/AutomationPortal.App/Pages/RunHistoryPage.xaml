@@ -81,6 +81,8 @@
                 <TextBlock x:Name="EmptyTitle" Text="{local:Str RunHistoryPage_NothingHasRunYet2}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" />
                 <TextBlock x:Name="EmptyText" Text="{local:Str RunHistoryPage_WhenYouRunA2}"
                            Style="{StaticResource SecondaryText}" TextAlignment="Center" />
+                <ui:Button x:Name="EmptyOpenButton" Content="{local:Str RunHistoryPage_OpenShortcuts}" Icon="{ui:SymbolIcon Library24}" HorizontalAlignment="Center" Margin="0,16,0,0" Click="OnOpenShortcuts"
+                           ToolTip="{local:Str RunHistoryPage_OpenShortcutsTip}" AutomationProperties.Name="{local:Str RunHistoryPage_OpenShortcuts}" AutomationProperties.HelpText="{local:Str RunHistoryPage_OpenShortcutsTip}" />
             </StackPanel>
         </Grid>
     </Grid>

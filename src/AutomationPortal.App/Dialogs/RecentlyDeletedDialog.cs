@@ -17,7 +17,7 @@ public static class RecentlyDeletedDialog
         var list = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(list);
 
-        var dlg = new FlowDialog(Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), body, "Close", null, width: 580);
+        var dlg = new FlowDialog(Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), body, Strings.Get("RecentlyDeletedDialog_Back"), null, width: 580);
         Wpf.Ui.Controls.Button? emptyButton = null;
 
         void Refresh()
@@ -25,7 +25,7 @@ public static class RecentlyDeletedDialog
             list.Children.Clear();
             var items = trash.List();
             if (emptyButton is not null) emptyButton.IsEnabled = items.Count > 0;
-            if (items.Count == 0) { list.Children.Add(Ui.Text("There's nothing here.", secondary: true)); return; }
+            if (items.Count == 0) { list.Children.Add(Ui.Text(Strings.Get("RecentlyDeletedDialog_Empty"), secondary: true)); return; }
             foreach (var item in items) list.Children.Add(Row(item));
         }
 

@@ -87,6 +87,8 @@ public partial class RunHistoryPage : UserControl, IAppPage
         _host.Runs.StateChanged += (_, e) => { if (e.State is TileRunState.Succeeded or TileRunState.Failed && IsVisible) Dispatcher.BeginInvoke(Reload); };
     }
 
+    private void OnOpenShortcuts(object sender, RoutedEventArgs e) => (Window.GetWindow(this) as MainWindow)?.NavigateTo(new NavTarget(AppPage.Library));
+
     public void Navigated(NavTarget target)
     {
         _wantedRun = target.Item;
@@ -115,6 +117,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         if (rows.Count == 0)
         {
             EmptyTitle.Text = filtered ? Strings.Get("RunHistoryPage_NoRunsMatch") : Strings.Get("RunHistoryPage_NothingHasRunYet");
+            EmptyOpenButton.Visibility = filtered ? Visibility.Collapsed : Visibility.Visible;
             EmptyText.Text = filtered ? Strings.Get("RunHistoryPage_TryADifferentSearch") : Strings.Get("RunHistoryPage_WhenYouRunA");
         }
         SubtitleText.Text = rows.Count == 1 ? "1 run" : $"{rows.Count} runs";
