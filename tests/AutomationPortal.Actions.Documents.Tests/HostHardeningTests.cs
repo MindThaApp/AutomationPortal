@@ -92,11 +92,13 @@ public class HostHardeningTests
     }
 
     [Fact]
-    public void Real_probe_finds_this_process_listening_on_ipv4_and_on_every_address()
+    public void Real_probe_finds_this_process_listening_on_ipv4_loopback_and_a_dual_mode_loopback()
     {
-        foreach (var address in new[] { System.Net.IPAddress.Loopback, System.Net.IPAddress.Any, System.Net.IPAddress.IPv6Any })
+        // Loopback only: binding to any address makes Windows Firewall ask for permission on every new test path.
+        foreach (var address in new[] { System.Net.IPAddress.Loopback, System.Net.IPAddress.Loopback.MapToIPv6() })
         {
             using var listener = new System.Net.Sockets.TcpListener(address, 0);
+            if (address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6) listener.Server.DualMode = true;
             listener.Start();
             var port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
             var owners = new WindowsPortOwnerProbe().Listeners(port);
