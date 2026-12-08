@@ -89,6 +89,17 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
     private void OnOpenShortcuts(object sender, RoutedEventArgs e) => (Window.GetWindow(this) as MainWindow)?.NavigateTo(new NavTarget(AppPage.Library));
 
+    private void OnClearFilters(object sender, RoutedEventArgs e)
+    {
+        _loading = true;
+        FilterBox.Text = "";
+        StatusBox.SelectedIndex = 0;
+        SourceBox.SelectedIndex = 0;
+        _loading = false;
+        Reload();
+        FilterBox.Focus();
+    }
+
     public void Navigated(NavTarget target)
     {
         _wantedRun = target.Item;
@@ -117,6 +128,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         if (rows.Count == 0)
         {
             EmptyTitle.Text = filtered ? Strings.Get("RunHistoryPage_NoRunsMatch") : Strings.Get("RunHistoryPage_NothingHasRunYet");
+            EmptyClearFiltersButton.Visibility = filtered ? Visibility.Visible : Visibility.Collapsed;
             EmptyOpenButton.Visibility = filtered ? Visibility.Collapsed : Visibility.Visible;
             EmptyText.Text = filtered ? Strings.Get("RunHistoryPage_TryADifferentSearch") : Strings.Get("RunHistoryPage_WhenYouRunA");
         }
@@ -151,7 +163,9 @@ public partial class RunHistoryPage : UserControl, IAppPage
         head.Children.Add(new SymbolIcon(row.StatusSymbol) { FontSize = 30, Foreground = row.StatusBrush, Margin = new Thickness(0, 0, 12, 0) });
         var titles = new StackPanel();
         titles.Children.Add(Ui.Text(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
-        titles.Children.Add(Ui.Text($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13));
+        var meta = Ui.Text($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13);
+        System.Windows.Documents.Typography.SetNumeralAlignment(meta, FontNumeralAlignment.Tabular);
+        titles.Children.Add(meta);
         head.Children.Add(titles);
         DetailsPanel.Children.Add(head);
         var src = Ui.Text(row.SourceText, secondary: true, size: 12);
@@ -354,7 +368,9 @@ public partial class RunHistoryPage : UserControl, IAppPage
         grid.Children.Add(text);
 
         var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-        right.Children.Add(Ui.Text(HistoryRowVm.FriendlyDuration(s.DurationMs), secondary: true, size: 12));
+        var durText = Ui.Text(HistoryRowVm.FriendlyDuration(s.DurationMs), secondary: true, size: 12);
+        System.Windows.Documents.Typography.SetNumeralAlignment(durText, FontNumeralAlignment.Tabular);
+        right.Children.Add(durText);
         var mark = new SymbolIcon(failedStep ? SymbolRegular.DismissCircle20 : SymbolRegular.CheckmarkCircle20) { FontSize = 18, Margin = new Thickness(10, 0, 0, 0) };
         mark.Foreground = AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextBrush : failedStep ? new SolidColorBrush(Color.FromRgb(0xE0, 0x31, 0x31)) : new SolidColorBrush(Color.FromRgb(0x2F, 0xB3, 0x44));
         right.Children.Add(mark);

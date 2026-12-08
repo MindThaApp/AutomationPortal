@@ -17,15 +17,15 @@
         <Grid Grid.Row="0" Margin="0,0,24,12">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Name="TitleText" Style="{StaticResource PageTitle}" Text="{local:Str LibraryPage_AllShortcuts}" />
-                <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Margin="0,0,8,0" Visibility="Collapsed" Click="OnClearSearch"
-                           Icon="{ui:SymbolIcon Dismiss20}" />
+                           Icon="{ui:SymbolIcon Dismiss20}" ToolTip="{local:Str LibraryPage_ClearSearch_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_ClearSearch_Tip}" />
                 <ui:Button x:Name="RecentlyDeletedButton" Content="{local:Str LibraryPage_RecentlyDeleted}" AutomationProperties.Name="{local:Str LibraryPage_RecentlyDeleted_Name}" Margin="0,0,8,0" Click="OnRecentlyDeleted" Icon="{ui:SymbolIcon Delete24}"
                            Appearance="Transparent" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" />
                 <ui:Button x:Name="NewButton" Content="{local:Str LibraryPage_NewShortcut}" AutomationProperties.Name="{local:Str LibraryPage_NewShortcut_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut"
-                           ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_CreateANewShortcut_Tip}" />
+                           ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.AcceleratorKey="Ctrl+N" />
             </StackPanel>
         </Grid>
 
@@ -110,9 +110,11 @@
                     <TextBlock x:Name="EmptyTitle" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" />
                     <TextBlock x:Name="EmptyText" Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                     <WrapPanel x:Name="EmptyButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <ui:Button Content="{local:Str LibraryPage_BrowseTheGallery}" AutomationProperties.Name="{local:Str LibraryPage_BrowseTheGallery_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Library24}" Click="OnBrowseGallery" Margin="5,0,5,8" />
-                        <ui:Button Content="{local:Str LibraryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str LibraryPage_CreateAShortcut_Name}" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut" Margin="5,0,5,8" />
-                        <ui:Button Content="{local:Str LibraryPage_DeScribeIt}" Icon="{ui:SymbolIcon Sparkle24}" Click="OnDescribeIt" Margin="5,0,5,8"
+                        <ui:Button x:Name="EmptyClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Appearance="Primary" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearSearch" Margin="5,0,5,8" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_ClearSearch_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_ClearSearch_Tip}" />
+                        <ui:Button x:Name="EmptyShowAllButton" Content="{local:Str LibraryPage_ShowAllShortcuts}" AutomationProperties.Name="{local:Str LibraryPage_ShowAllShortcuts}" Appearance="Primary" Icon="{ui:SymbolIcon Apps24}" Click="OnShowAllShortcuts" Margin="5,0,5,8" Visibility="Collapsed" />
+                        <ui:Button x:Name="EmptyGalleryButton" Content="{local:Str LibraryPage_BrowseTheGallery}" AutomationProperties.Name="{local:Str LibraryPage_BrowseTheGallery_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Library24}" Click="OnBrowseGallery" Margin="5,0,5,8" />
+                        <ui:Button x:Name="EmptyCreateButton" Content="{local:Str LibraryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str LibraryPage_CreateAShortcut_Name}" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut" Margin="5,0,5,8" />
+                        <ui:Button x:Name="EmptyDescribeButton" Content="{local:Str LibraryPage_DeScribeIt}" Icon="{ui:SymbolIcon Sparkle24}" Click="OnDescribeIt" Margin="5,0,5,8"
                                    AutomationProperties.Name="{local:Str LibraryPage_DescribeTheShortcutYou_Name}" AutomationProperties.HelpText="{local:Str LibraryPage_SayWhatYouWant_Tip}" ToolTip="{local:Str LibraryPage_SayWhatYouWant_Tip}" />
                     </WrapPanel>
                 </StackPanel>

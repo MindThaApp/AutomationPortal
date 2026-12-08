@@ -236,11 +236,19 @@ public partial class LibraryPage : UserControl, IAppPage
     private void ConfigureEmptyState(bool searching)
     {
         EmptyButtons.Visibility = Visibility.Visible;
+        EmptyClearSearchButton.Visibility = Visibility.Collapsed;
+        EmptyShowAllButton.Visibility = Visibility.Collapsed;
+        EmptyGalleryButton.Visibility = Visibility.Visible;
+        EmptyGalleryButton.Appearance = ControlAppearance.Primary;
+        EmptyCreateButton.Visibility = Visibility.Visible;
+        EmptyDescribeButton.Visibility = Visibility.Visible;
         if (searching)
         {
             EmptyIcon.Symbol = SymbolRegular.SearchInfo24;
             EmptyTitle.Text = Strings.Get("LibraryPage_NothingMatchesYourSearch");
             EmptyText.Text = Strings.Get("LibraryPage_CheckTheSpellingOr");
+            EmptyClearSearchButton.Visibility = Visibility.Visible;
+            EmptyGalleryButton.Appearance = ControlAppearance.Secondary;
             return;
         }
         switch (_target.Page)
@@ -249,7 +257,10 @@ public partial class LibraryPage : UserControl, IAppPage
                 EmptyIcon.Symbol = SymbolRegular.Pin24;
                 EmptyTitle.Text = Strings.Get("LibraryPage_NothingIsPinnedYet");
                 EmptyText.Text = Strings.Get("LibraryPage_PinTheShortcutsYou");
-                EmptyButtons.Visibility = Visibility.Collapsed;
+                EmptyShowAllButton.Visibility = Visibility.Visible;
+                EmptyGalleryButton.Visibility = Visibility.Collapsed;
+                EmptyCreateButton.Visibility = Visibility.Collapsed;
+                EmptyDescribeButton.Visibility = Visibility.Collapsed;
                 break;
             case AppPage.Folder:
                 EmptyIcon.Symbol = SymbolRegular.Folder24;
@@ -263,6 +274,8 @@ public partial class LibraryPage : UserControl, IAppPage
                 break;
         }
     }
+
+    private void OnShowAllShortcuts(object sender, RoutedEventArgs e) => Main?.NavigateTo(new NavTarget(AppPage.Library));
 
     // ---- run -------------------------------------------------------------------------------
 

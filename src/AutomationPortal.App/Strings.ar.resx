@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>لوحة الأوامر</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>إنشاء &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>ابحث عن الاختصارات والإعدادات والأوامر (Enter للتشغيل، Ctrl+Enter للتحرير، Esc للإغلاق)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>اكتب اختصارًا أو إعدادًا أو أمرًا</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>تجهيزه</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>الافتراضي</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>مقترح</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>استخدام كافتراضي</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>اكتب المدخلات</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>نسخ الإجابة إلى الحافظة</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>اختر اختصارًا لتشغيله عليها</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>كل الاختصارات</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>الأتمتة (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>المعرض (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>إنشاء مجلد جديد</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>أمر · تنظيم الاختصارات في الشريط الجانبي</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>أمر · تسجيل النقرات والكتابة كخطوات</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>سجل التشغيل (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>الإعدادات (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>المقتطفات (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>إظهار كل الاختصارات. اسحب اختصارًا إلى هنا لإزالته من المجلدات.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>اسحب اختصارًا إلى هنا لنقله إلى هذا المجلد.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>إظهار الاختصارات المثبتة. اسحب اختصارًا إلى هنا لتثبيته.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>كل عمليات التشغيل</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>مسح عوامل التصفية</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>أوقفته أنت</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>مسح البحث</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>مسح البحث وإظهار كل الاختصارات</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>إظهار كل الاختصارات</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>ال_محذوفة مؤخرًا</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>الإعدادات</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>الانتقال إلى {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>لا توجد إعدادات تطابق بحثك</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>جرّب كلمة أخرى مثل المظهر أو اختصار لوحة المفاتيح أو النسخ الاحتياطي أو الخصوصية.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>البحث في الإعدادات</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>تصفية الإعدادات حسب الاسم أو الوصف أو القسم</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>الإصدار {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>الانتقال إلى قسم</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>المقتطفات</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>مسح التصفية</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>إنشاء مقتطف نص جديد</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>لا توجد مقتطفات تطابق تصفيتك</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>جرّب بحثًا أو تصفية مجلد مختلفة، أو أنشئ مقتطفًا جديدًا.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>اكتب رمزًا قصيرًا في أي مكان ويستبدله Automation Portal بنص أطول.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_فتح Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>فتح النافذة الرئيسية لـ Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>إيقاف كل الأتمتة مؤقتًا</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>فتح التشغيل السريع</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>استئناف كل الأتمتة</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>فتح Automation Portal</value>
   </data>

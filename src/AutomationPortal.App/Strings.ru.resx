@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Палитра команд</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Очистить поиск</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Создать «{0}»</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Поиск быстрых команд, настроек и команд (Enter — запуск, Ctrl+Enter — правка, Esc — закрыть)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Введите ярлык, параметр или команду</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Подготовить</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Рекомендуется</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Использовать по умолчанию</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Введите данные</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Копировать ответ в буфер обмена</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Выберите ярлык для запуска</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Все ярлыки</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Автоматизации (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Галерея (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Создать новую папку</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Команда · упорядочить быстрые команды на боковой панели</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Команда · записать клики и ввод как шаги</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Журнал запусков (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Настройки (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Фрагменты (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Показать все быстрые команды. Перетащите команду сюда, чтобы убрать её из папок.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Перетащите команду сюда, чтобы переместить её в эту папку.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Показать закреплённые быстрые команды. Перетащите команду сюда, чтобы закрепить её.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Все запуски</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Сбросить фильтры</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Вы остановили</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Очистить поиск</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Очистить поиск и показать все быстрые команды</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Показать все быстрые команды</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_Недавно удалённые</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Параметры</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Очистить поиск</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Перейти к «{0}»</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Нет настроек, соответствующих запросу</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Попробуйте другое слово, например тема, клавиша, резервная копия или конфиденциальность.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Поиск настроек</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Фильтровать настройки по названию, описанию или разделу</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Версия {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Перейти к разделу</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Фрагменты</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Сбросить фильтр</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Создать новый текстовый фрагмент</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Нет фрагментов, соответствующих фильтру</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Попробуйте другой запрос или фильтр папки либо создайте новый фрагмент.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Введите короткий код в любом месте, и Automation Portal заменит его более длинным текстом.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Открыть Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Открыть главное окно Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Приостановить все автоматизации</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Открыть Быстрый запуск</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Возобновить все автоматизации</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Открыть Automation Portal</value>
   </data>

@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Kommandopalett</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Rensa sökning</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Skapa &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Sök genvägar, inställningar och kommandon (Enter kör, Ctrl+Enter redigerar, Esc stänger)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Skriv en genväg, en inställning eller ett kommando</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Förbered den</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Standard</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Föreslagen</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Använd som standard</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Skriv indata</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Kopiera svar till urklipp</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Välj en genväg att köra på det</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alla genvägar</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatiseringar (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galleri (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Skapa en ny mapp</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Kommando · ordna genvägar i sidopanelen</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Kommando · spela in klick och skrivning som steg</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Körningshistorik (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Inställningar (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Textsnuttar (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Visa alla genvägar. Dra en genväg hit för att ta bort den från mappar.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Dra en genväg hit för att flytta den till den här mappen.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Visa fästa genvägar. Dra en genväg hit för att fästa den.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Alla körningar</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Rensa filter</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Du stoppade den</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Rensa sökningen</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Rensa sökning och visa alla genvägar</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Visa alla genvägar</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_Nyligen borttagna</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Inställningar</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Rensa sökning</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Gå till {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Inga inställningar matchar din sökning</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Prova ett annat ord som tema, kortkommando, säkerhetskopia eller integritet.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Sök i inställningar</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filtrera inställningar efter namn, beskrivning eller avsnitt</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Version {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Hoppa till ett avsnitt</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Textsnuttar</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Rensa filter</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Skapa en ny textsnutt</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Inga textsnuttar matchar ditt filter</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Prova en annan sökning eller mappfiltrering, eller skapa en ny textsnutt.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Skriv en kort kod var som helst så ersätter Automation Portal den med längre text.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Öppna Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Öppna huvudfönstret för Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Pausa alla automatiseringar</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Öppna Snabbkörning</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Återuppta alla automatiseringar</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Öppna Automation Portal</value>
   </data>

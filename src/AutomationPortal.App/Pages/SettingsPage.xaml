@@ -21,9 +21,23 @@
     <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto" IsTabStop="False">
         <StackPanel x:Name="SettingsStack" Margin="32,20,32,32" MaxWidth="860" HorizontalAlignment="Left">
             <TextBlock Text="{local:Str SettingsPage_Settings}" Style="{StaticResource PageTitle}" />
+            <ui:TextBox x:Name="SettingsSearchBox" Margin="0,12,0,10" MaxWidth="380" Width="380" HorizontalAlignment="Left"
+                        Icon="{ui:SymbolIcon Search20}" ClearButtonEnabled="True"
+                        PlaceholderText="{local:Str SettingsPage_SearchSettings}"
+                        ToolTip="{local:Str SettingsPage_SearchSettings_Tip}"
+                        AutomationProperties.Name="{local:Str SettingsPage_SearchSettings}"
+                        AutomationProperties.HelpText="{local:Str SettingsPage_SearchSettings_Tip}"
+                        AutomationProperties.AcceleratorKey="Ctrl+F"
+                        TextChanged="OnSettingsSearchChanged" />
             <ItemsControl x:Name="SectionJump" Margin="0,0,0,4" AutomationProperties.Name="{local:Str SettingsPage_JumpToASection_Name}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
             </ItemsControl>
+            <StackPanel x:Name="EmptySettingsState" Visibility="Collapsed" Margin="0,24,0,24" HorizontalAlignment="Left">
+                <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" />
+                <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch_Desc}" Style="{StaticResource SecondaryText}" Margin="0,4,0,12" />
+                <ui:Button x:Name="ClearSettingsSearchButton" Content="{local:Str SettingsPage_ClearSearch}" Appearance="Primary"
+                           AutomationProperties.Name="{local:Str SettingsPage_ClearSearch}" Click="OnClearSettingsSearch" />
+            </StackPanel>
 
 
             <!-- Appearance -->
@@ -328,8 +342,8 @@
 
             <!-- Links -->
             <TextBlock Text="{local:Str SettingsPage_OtherAppsAndLinks}" x:Name="SecApps" Style="{StaticResource SectionTitle}" />
-            <TextBlock Text="{local:Str SettingsPage_Links}" FontWeight="SemiBold" Margin="0,10,0,6" />
-            <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Link24}">
+            <TextBlock Text="{local:Str SettingsPage_Links}" x:Name="SubLinks" FontWeight="SemiBold" Margin="0,10,0,6" />
+            <ui:CardControl x:Name="LinksCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Link24}">
                 <ui:CardControl.Header>
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_AutomationportalLinks}" Style="{StaticResource CardTitle}" />
@@ -344,11 +358,11 @@
             </ui:CardControl>
 
             <!-- Connected apps -->
-            <TextBlock Text="{local:Str SettingsPage_ConnectedApps}" FontWeight="SemiBold" Margin="0,10,0,6" />
+            <TextBlock Text="{local:Str SettingsPage_ConnectedApps}" x:Name="SubConnected" FontWeight="SemiBold" Margin="0,10,0,6" />
             <StackPanel x:Name="ConnectedHost" />
 
             <!-- Apps allowed to run shortcuts -->
-            <TextBlock Text="{local:Str SettingsPage_AppsAllowedToRun}" FontWeight="SemiBold" Margin="0,10,0,6" />
+            <TextBlock Text="{local:Str SettingsPage_AppsAllowedToRun}" x:Name="SubAllowedCallers" FontWeight="SemiBold" Margin="0,10,0,6" />
             <StackPanel x:Name="AllowedCallersHost" />
 
             <TextBlock Text="{local:Str SettingsPage_Models}" Style="{StaticResource SectionTitle}" x:Name="AiSection" />
@@ -431,7 +445,7 @@
             </ui:CardControl>
             <!-- About -->
             <TextBlock Text="{local:Str SettingsPage_About}" x:Name="SecAbout" Style="{StaticResource SectionTitle}" />
-            <Border Style="{StaticResource SurfaceCard}">
+            <Border x:Name="AboutCard" Style="{StaticResource SurfaceCard}">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <Border Width="44" Height="44" CornerRadius="{DynamicResource DsRadiusCard}" Background="{DynamicResource FlowEmptyGradient}" Margin="0,0,14,0">
@@ -439,8 +453,8 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{local:Str SettingsPage_AutomationPortal}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" />
-                            <TextBlock x:Name="VersionText" Style="{StaticResource CardDescription}" />
-                            <TextBlock x:Name="TrialText" Style="{StaticResource CardDescription}" Visibility="Collapsed" />
+                            <TextBlock x:Name="VersionText" Style="{StaticResource CardDescription}" Typography.NumeralAlignment="Tabular" />
+                            <TextBlock x:Name="TrialText" Style="{StaticResource CardDescription}" Typography.NumeralAlignment="Tabular" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Text="{local:Str SettingsPage_AutomationPortalWorksOn}" Style="{StaticResource CardDescription}" Margin="0,12,0,0" />

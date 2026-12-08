@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>แถบคำสั่ง</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>ล้างการค้นหา</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>สร้าง &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>ค้นหาทางลัด การตั้งค่า และคำสั่ง (Enter เพื่อเรียกใช้, Ctrl+Enter เพื่อแก้ไข, Esc เพื่อปิด)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>พิมพ์ทางลัด การตั้งค่า หรือคำสั่ง</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>เตรียมให้พร้อมใช้งาน</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>ค่าเริ่มต้น</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>แนะนำ</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>ใช้เป็นค่าเริ่มต้น</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>พิมพ์ข้อมูลนำเข้า</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>คัดลอกคำตอบไปยังคลิปบอร์ด</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>เลือกทางลัดที่จะเรียกใช้กับข้อมูลนี้</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>ทางลัดทั้งหมด</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>การทำงานอัตโนมัติ (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>แกลเลอรี (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>สร้างโฟลเดอร์ใหม่</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>คำสั่ง · จัดระเบียบทางลัดในแถบด้านข้าง</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>คำสั่ง · บันทึกการคลิกและการพิมพ์เป็นขั้นตอน</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>ประวัติการทำงาน (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>การตั้งค่า (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>ข้อความย่อ (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>แสดงทางลัดทั้งหมด ลากทางลัดมาที่นี่เพื่อนำออกจากโฟลเดอร์</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>ลากทางลัดมาที่นี่เพื่อย้ายไปยังโฟลเดอร์นี้</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>แสดงทางลัดที่ปักหมุดไว้ ลากทางลัดมาที่นี่เพื่อปักหมุด</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>การเรียกใช้ทั้งหมด</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>ล้างตัวกรอง</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>คุณหยุดแล้ว</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>ล้างการค้นหา</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>ล้างการค้นหาและแสดงทางลัดทั้งหมด</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>แสดงทางลัดทั้งหมด</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_ที่ลบล่าสุด</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>การตั้งค่า</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>ล้างการค้นหา</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>ไปที่ {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>ไม่มีการตั้งค่าที่ตรงกับการค้นหาของคุณ</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>ลองคำอื่น เช่น ธีม ปุ่มลัด การสำรองข้อมูล หรือความเป็นส่วนตัว</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>กรองการตั้งค่าตามชื่อ คำอธิบาย หรือส่วน</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>เวอร์ชัน {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>ไปยังส่วน</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>ข้อความลัด</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>ล้างตัวกรอง</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>สร้างข้อความย่อใหม่</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>ไม่มีข้อความย่อที่ตรงกับตัวกรองของคุณ</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>ลองค้นหาหรือใช้ตัวกรองโฟลเดอร์อื่น หรือสร้างข้อความย่อใหม่</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>พิมพ์รหัสสั้น ๆ ที่ไหนก็ได้ แล้ว Automation Portal จะแทนที่ด้วยข้อความที่ยาวกว่า</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_เปิด Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>เปิดหน้าต่างหลักของ Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>หยุดการทำงานอัตโนมัติทั้งหมดชั่วคราว</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>เปิดเรียกใช้ด่วน</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>ดำเนินการทำงานอัตโนมัติทั้งหมดต่อ</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>เปิด Automation Portal</value>
   </data>

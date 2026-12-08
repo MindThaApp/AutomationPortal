@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Bảng lệnh</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Xóa tìm kiếm</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Tạo &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Tìm kiếm phím tắt, cài đặt và lệnh (Enter chạy, Ctrl+Enter sửa, Esc đóng)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Nhập phím tắt, cài đặt hoặc lệnh</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Chuẩn bị sẵn sàng</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Đề xuất</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Dùng làm mặc định</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Nhập dữ liệu đầu vào</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Sao chép câu trả lời vào khay nhớ tạm</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Chọn một phím tắt để chạy trên dữ liệu đó</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tất cả phím tắt</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Tự động hóa (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Thư viện mẫu (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Tạo thư mục mới</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Lệnh · sắp xếp lối tắt ở thanh bên</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Lệnh · ghi lại thao tác nhấp và gõ thành các bước</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Lịch sử chạy (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Cài đặt (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Đoạn văn bản (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Hiện tất cả phím tắt. Kéo phím tắt vào đây để gỡ khỏi thư mục.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Kéo phím tắt vào đây để chuyển vào thư mục này.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Hiện các phím tắt đã ghim. Kéo phím tắt vào đây để ghim.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Tất cả lượt chạy</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Xóa bộ lọc</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Bạn đã dừng nó</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Xóa tìm kiếm</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Xóa tìm kiếm và hiển thị mọi lối tắt</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Hiển thị mọi lối tắt</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_Đã xóa gần đây</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Cài đặt</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Xóa tìm kiếm</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Đi tới {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Không có cài đặt nào khớp với tìm kiếm</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Hãy thử từ khác như giao diện, phím tắt, sao lưu hoặc quyền riêng tư.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Tìm kiếm cài đặt</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Lọc cài đặt theo tên, mô tả hoặc mục</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Phiên bản {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Chuyển đến một mục</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Đoạn mẫu</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Xóa bộ lọc</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Tạo đoạn văn bản mới</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Không có đoạn văn bản nào khớp với bộ lọc</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Hãy thử tìm kiếm hoặc bộ lọc thư mục khác, hoặc tạo đoạn mới.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Gõ một mã ngắn ở bất cứ đâu và Automation Portal sẽ thay bằng đoạn văn bản dài hơn.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Mở Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Mở cửa sổ chính Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Tạm dừng mọi tự động hóa</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Mở Chạy nhanh</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Tiếp tục mọi tự động hóa</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Mở Automation Portal</value>
   </data>

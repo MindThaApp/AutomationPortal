@@ -21,7 +21,9 @@ public sealed class CommandPaletteWindow : LightDismissWindow
     private readonly Action<string>? _create;
     private readonly Wpf.Ui.Controls.TextBox _box;
     private readonly ListBox _list;
+    private readonly StackPanel _emptyPanel;
     private readonly TextBlock _empty;
+    private readonly Wpf.Ui.Controls.Button _emptyAction;
     private readonly TranslateTransform _slide;
     private bool _done;
 
@@ -51,8 +53,15 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.Children.Add(new TitleBar { Title = Strings.Get("CommandPaletteWindow_CommandPalette"), ShowMinimize = false, ShowMaximize = false, CanMaximize = false });
 
-        _box = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("CommandPaletteWindow_TypeAShortcutA"), Margin = new Thickness(16, 4, 16, 8), FontSize = 16 };
+        _box = new Wpf.Ui.Controls.TextBox
+        {
+            PlaceholderText = Strings.Get("CommandPaletteWindow_TypeAShortcutA"),
+            Margin = new Thickness(16, 4, 16, 8),
+            FontSize = 16,
+            ToolTip = Strings.Get("CommandPaletteWindow_Search_Tip"),
+        };
         AutomationProperties.SetName(_box, "Command palette search");
+        AutomationProperties.SetHelpText(_box, Strings.Get("CommandPaletteWindow_Search_Tip"));
         _box.TextChanged += (_, _) => Refresh();
         _box.PreviewKeyDown += OnKeyDown;
         Grid.SetRow(_box, 1);
@@ -67,10 +76,20 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         Grid.SetRow(_list, 2);
         root.Children.Add(_list);
 
-        _empty = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(24, 12, 24, 0), Visibility = Visibility.Collapsed };
+        _emptyPanel = new StackPanel { Margin = new Thickness(24, 12, 24, 0), Visibility = Visibility.Collapsed };
+        _empty = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap };
         _empty.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
-        Grid.SetRow(_empty, 2);
-        root.Children.Add(_empty);
+        _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
+        _emptyAction.Click += (_, _) =>
+        {
+            var typed = _box.Text.Trim();
+            if (_create is not null && typed.Length > 0) { Finish(); _create(typed); }
+            else { _box.Text = ""; _box.Focus(); }
+        };
+        _emptyPanel.Children.Add(_empty);
+        _emptyPanel.Children.Add(_emptyAction);
+        Grid.SetRow(_emptyPanel, 2);
+        root.Children.Add(_emptyPanel);
 
         var hint = new TextBlock { Text = Strings.Get("CommandPaletteWindow_EnterRunOrOpen"), FontSize = 13, Margin = new Thickness(18, 8, 18, 12) };
         hint.SetResourceReference(TextBlock.ForegroundProperty, "DsTextTertiaryBrush");
@@ -157,7 +176,10 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         if (_list.Items.Count > 0) _list.SelectedIndex = 0;
         var typed = _box.Text.Trim();
         _empty.Text = _create is null ? Strings.Format("CommandPaletteWindow_NothingCalled", typed) : Strings.Format("CommandPaletteWindow_CreateOnEnter", typed);
-        _empty.Visibility = typed.Length > 0 && _list.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var label = _create is not null && typed.Length > 0 ? Strings.Format("CommandPaletteWindow_CreateShortcutButton", typed) : Strings.Get("CommandPaletteWindow_ClearSearch");
+        _emptyAction.Content = label;
+        AutomationProperties.SetName(_emptyAction, label);
+        _emptyPanel.Visibility = typed.Length > 0 && _list.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnKeyDown(object sender, KeyEventArgs e)

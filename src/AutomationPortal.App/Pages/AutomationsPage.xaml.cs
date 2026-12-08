@@ -106,8 +106,15 @@ public partial class AutomationsPage : UserControl, IAppPage
         var last = recent.FirstOrDefault(r => r.ShortcutId == a.ShortcutId);
         var (ranCount, ranLast) = RanTimes.For(a.ShortcutId, all);
         var lastLine = AutomationSentence.LastRunText(a.LastRun ?? (last is { Status: RunStatus.Succeeded or RunStatus.Failed } ? last.Started : null), DateTimeOffset.Now);
-        text.Children.Add(Ui.Text(lastLine, secondary: true, size: 12));
-        if (RanTimes.Text(ranCount, ranLast, DateTimeOffset.Now) is { } ranLine) text.Children.Add(Ui.Text(ranLine, secondary: true, size: 12));
+        var lastTb = Ui.Text(lastLine, secondary: true, size: 12);
+        System.Windows.Documents.Typography.SetNumeralAlignment(lastTb, FontNumeralAlignment.Tabular);
+        text.Children.Add(lastTb);
+        if (RanTimes.Text(ranCount, ranLast, DateTimeOffset.Now) is { } ranLine)
+        {
+            var ranTb = Ui.Text(ranLine, secondary: true, size: 12);
+            System.Windows.Documents.Typography.SetNumeralAlignment(ranTb, FontNumeralAlignment.Tabular);
+            text.Children.Add(ranTb);
+        }
         if (last is { Status: RunStatus.Failed, ErrorMessage: { Length: > 0 } err } && (a.LastRun is null || last.Started >= a.LastRun.Value.AddMinutes(-1)))
         {
             var e = Ui.Text("The last run didn't finish: " + err, size: 12);

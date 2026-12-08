@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>Jalankan pintasan ini (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>Cari tindakan untuk ditambahkan di akhir (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>Ubah ikon dan warna</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>Klik untuk mengubah nama</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>Nama, pintasan, otomatisasi, dan lainnya (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>Opsi lainnya (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>Cara lain untuk menjalankan</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>Rekam klik dan pengetikan menjadi langkah baru (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>Tindakan ini bisa mengubah atau menghapus sesuatu. Periksa lagi sebelum menjalankannya.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>Semua tindakan</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>Hapus pencarian</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>Tidak ada tindakan yang cocok dengan pencarian Anda</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>Cari tindakan (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>Tampilkan langkah lanjutan</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Nama Quick Run</value>
   </data>

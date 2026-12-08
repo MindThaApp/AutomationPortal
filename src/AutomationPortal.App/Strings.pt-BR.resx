@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Paleta de comandos</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Limpar pesquisa</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Criar &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Pesquisar atalhos, configurações e comandos (Enter executa, Ctrl+Enter edita, Esc fecha)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Digite um atalho, uma configuração ou um comando</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Preparar</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Padrão</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Sugerido</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Usar como padrão</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Digite a entrada</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Copiar resposta para a área de transferência</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Escolha um atalho para executar nela</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Todos os atalhos</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automações (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeria (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Criar uma nova pasta</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organize atalhos na barra lateral</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Comando · grave cliques e digitação em etapas</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Histórico de Execução (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Configurações (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Trechos (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Mostrar todos os atalhos. Arraste um atalho para cá para removê-lo das pastas.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Arraste um atalho para cá para movê-lo para esta pasta.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Mostrar atalhos fixados. Arraste um atalho para cá para fixá-lo.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Todas as execuções</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Limpar filtros</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Você parou</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Limpar pesquisa</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Limpar pesquisa e mostrar todos os atalhos</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Mostrar todos os atalhos</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>Excluídos _recentemente</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Configurações</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Limpar pesquisa</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Ir para {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Nenhuma configuração corresponde à pesquisa</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Tente outra palavra como tema, tecla de atalho, backup ou privacidade.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Pesquisar configurações</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filtrar configurações por nome, descrição ou seção</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Versão {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Ir para uma seção</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Trechos</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Limpar filtro</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Criar um novo trecho de texto</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Nenhum trecho corresponde ao seu filtro</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Tente outra pesquisa ou filtro de pasta, ou crie um novo trecho.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Digite um código curto em qualquer lugar e o Automation Portal o troca por um texto maior.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Abrir o Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Abrir a janela principal do Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Pausar todas as automações</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Abrir Execução rápida</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Retomar todas as automações</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Abrir o Automation Portal</value>
   </data>

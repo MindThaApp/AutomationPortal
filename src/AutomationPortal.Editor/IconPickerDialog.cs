@@ -146,9 +146,9 @@ internal sealed class IconPickerWindow : FluentWindow
 
     private void Refresh()
     {
-        _preview.Background = Palette.Category(SelectedColor);
+        _preview.Background = HighContrast.ChipFill(Palette.Category(SelectedColor));
         var icon = Ui.Icon(SelectedIcon, 40);
-        icon.Foreground = Brushes.White;
+        icon.SetResourceReference(Control.ForegroundProperty, "FlowChipForeground");
         _preview.Child = icon;
         foreach (Border ring in _swatches.Children)
         {

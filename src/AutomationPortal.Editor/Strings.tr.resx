@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>Bu kısayolu çalıştır (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>Sona eklenecek bir eylem ara (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>Simgeyi ve rengi değiştir</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>Yeniden adlandırmak için tıklayın</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>Ad, kısayol tuşu, otomasyonlar ve daha fazlası (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>Daha fazla seçenek (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>Çalıştırmanın diğer yolları</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>Tıklamaları ve yazmayı yeni adımlara kaydet (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>Bu eylem öğeleri değiştirebilir veya silebilir. Çalıştırmadan önce iki kez kontrol edin.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>Tüm eylemler</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>Aramayı temizle</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>Aramanızla eşleşen eylem yok</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>Eylemleri ara (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>Gelişmiş adımları göster</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Quick Run adı</value>
   </data>

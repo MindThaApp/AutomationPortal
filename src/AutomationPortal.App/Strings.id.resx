@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Palet perintah</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Hapus pencarian</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Buat &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Cari pintasan, pengaturan, dan perintah (Enter jalankan, Ctrl+Enter edit, Esc tutup)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Ketik pintasan, pengaturan, atau perintah</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Siapkan</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Default</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Disarankan</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Jadikan default</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Ketik input</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Salin jawaban ke papan klip</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Pilih pintasan untuk dijalankan padanya</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Semua Pintasan</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomatisasi (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Buat folder baru</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Perintah · atur pintasan di bilah sisi</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Perintah · rekam klik dan pengetikan menjadi langkah</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Riwayat Eksekusi (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Pengaturan (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Cuplikan (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Tampilkan semua pintasan. Seret pintasan ke sini untuk mengeluarkannya dari folder.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Seret pintasan ke sini untuk memindahkannya ke folder ini.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Tampilkan pintasan yang disematkan. Seret pintasan ke sini untuk menyematkannya.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Semua proses</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Hapus filter</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Anda menghentikannya</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Hapus pencarian</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Hapus pencarian dan tampilkan semua pintasan</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Tampilkan semua pintasan</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>Baru _dihapus</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Pengaturan</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Hapus pencarian</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Buka {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Tidak ada pengaturan yang cocok dengan pencarian Anda</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Coba kata lain seperti tema, pintasan, cadangan, atau privasi.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Cari pengaturan</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filter pengaturan menurut nama, deskripsi, atau bagian</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Versi {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Lompat ke bagian</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Cuplikan</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Hapus filter</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Buat cuplikan teks baru</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Tidak ada cuplikan yang cocok dengan filter Anda</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Coba pencarian atau filter folder lain, atau buat cuplikan baru.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Ketik kode pendek di mana saja dan Automation Portal menggantinya dengan teks yang lebih panjang.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Buka Automation Portal</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Buka jendela utama Automation Portal</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Jeda semua otomatisasi</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Buka Jalankan Cepat</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Lanjutkan semua otomatisasi</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Buka Automation Portal</value>
   </data>

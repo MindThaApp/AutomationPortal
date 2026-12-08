@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Komut paleti</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Aramayı temizle</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>&quot;{0}&quot; oluştur</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Kısayolları, ayarları ve komutları ara (Enter çalıştırır, Ctrl+Enter düzenler, Esc kapatır)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Bir kısayol, ayar veya komut yazın</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Hazır hale getirin</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Önerilen</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Varsayılan olarak kullan</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Girdiyi yazın</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Yanıtı panoya kopyala</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Üzerinde çalıştırılacak bir kısayol seçin</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tüm kısayollar</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomasyonlar (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Yeni klasör oluştur</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Komut · kenar çubuğunda kısayolları düzenle</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Komut · tıklamaları ve yazmayı adımlara kaydet</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Çalıştırma Geçmişi (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Ayarlar (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Parçacıklar (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Tüm kısayolları göster. Klasörlerden çıkarmak için bir kısayolu buraya sürükleyin.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Bu klasöre taşımak için bir kısayolu buraya sürükleyin.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Sabitlenmiş kısayolları göster. Sabitlemek için bir kısayolu buraya sürükleyin.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Tüm çalıştırmalar</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Filtreleri temizle</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Siz durdurdunuz</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Aramayı temizle</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Aramayı temizle ve tüm kısayolları göster</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Tüm kısayolları göster</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_Yakında silinenler</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Ayarlar</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Aramayı temizle</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>{0} bölümüne git</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Aramanızla eşleşen ayar yok</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Tema, kısayol tuşu, yedekleme veya gizlilik gibi başka bir kelime deneyin.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Ayarlarda ara</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Ayarları ada, açıklamaya veya bölüme göre filtrele</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Sürüm {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Bir bölüme geç</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Parçacıklar</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Filtreyi temizle</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Yeni metin parçacığı oluştur</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Filtrenizle eşleşen parçacık yok</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Farklı bir arama ya da klasör filtresi deneyin veya yeni bir parçacık oluşturun.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Herhangi bir yere kısa bir kod yazın; Automation Portal bunu daha uzun bir metinle değiştirir.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>Automation Portal'ı _aç</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Automation Portal ana penceresini aç</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Tüm otomasyonları duraklat</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Hızlı Çalıştır&apos;ı aç</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Tüm otomasyonları sürdür</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Automation Portal'ı aç</value>
   </data>

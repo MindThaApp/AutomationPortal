@@ -97,5 +97,11 @@ public static class AppearanceMath
         return (target, target, target);
     }
 
+    /// <summary>Picks white or black text for maximum contrast on <paramref name="background"/>.</summary>
+    public static (byte R, byte G, byte B) ContrastTextOn((byte R, byte G, byte B) background) =>
+        ContrastRatio((255, 255, 255), background) >= ContrastRatio((0, 0, 0), background)
+            ? ((byte)255, (byte)255, (byte)255)
+            : ((byte)0, (byte)0, (byte)0);
+
     private static byte Mix(byte from, byte to, double t) => (byte)Math.Round(from + (to - from) * t);
 }

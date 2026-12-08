@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>Chạy phím tắt này (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>Tìm hành động để thêm vào cuối (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>Thay đổi biểu tượng và màu sắc</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>Nhấp để đổi tên</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>Tên, phím tắt, tự động hóa và hơn thế nữa (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>Tùy chọn khác (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>Các cách chạy khác</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>Ghi lại thao tác nhấp và gõ thành các bước mới (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>Hành động này có thể thay đổi hoặc xóa dữ liệu. Hãy kiểm tra kỹ trước khi chạy.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>Tất cả hành động</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>Xóa tìm kiếm</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>Không có hành động nào khớp với tìm kiếm</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>Tìm hành động (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>Hiển thị các bước nâng cao</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Tên Quick Run</value>
   </data>

@@ -137,6 +137,8 @@ internal sealed partial class ActionPanelViewModel : ObservableObject
     public ObservableCollection<object> Items { get; } = new();
 
     [ObservableProperty] private string _query = "";
+    [ObservableProperty] private bool _hasNoSearchResults;
+    [ObservableProperty] private bool _canRevealAdvanced;
 
     partial void OnQueryChanged(string value) => Rebuild();
 
@@ -196,11 +198,18 @@ internal sealed partial class ActionPanelViewModel : ObservableObject
         if (q.Length > 0)
         {
             var results = ActionSearch.Search(_registry, q, advanced, _prefs.Favorites.ToHashSet(), _prefs.Recents);
-            list.Add(new PanelHeader { Title = results.Count == 0 ? "No actions match" : $"{results.Count} result{(results.Count == 1 ? "" : "s")}" });
-            list.AddRange(results.Select(d => new PanelAction(d, _prefs.Favorites.Contains(d.Id), showDescription: true, showGet: NeedsGet(d))));
+            HasNoSearchResults = results.Count == 0;
+            CanRevealAdvanced = HasNoSearchResults && !advanced && ActionSearch.Search(_registry, q, true, _prefs.Favorites.ToHashSet(), _prefs.Recents).Count > 0;
+            if (results.Count > 0)
+            {
+                list.Add(new PanelHeader { Title = $"{results.Count} result{(results.Count == 1 ? "" : "s")}" });
+                list.AddRange(results.Select(d => new PanelAction(d, _prefs.Favorites.Contains(d.Id), showDescription: true, showGet: NeedsGet(d))));
+            }
         }
         else
         {
+            HasNoSearchResults = false;
+            CanRevealAdvanced = false;
             var suggestions = ActionSearch.Suggest(_registry, _previousKind, _prefs.Recents, _prefs.Favorites.ToHashSet(), advanced, 6);
             if (suggestions.Count > 0)
             {

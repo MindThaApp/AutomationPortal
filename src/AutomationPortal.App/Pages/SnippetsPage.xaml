@@ -15,7 +15,7 @@
                 <TextBlock Text="{local:Str SnippetsPage_Snippets}" Style="{StaticResource PageTitle}" />
                 <TextBlock Text="{local:Str SnippetsPage_TypeAShortCode}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
             </StackPanel>
-            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="OnNewSnippet" />
+            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="OnNewSnippet" />
         </Grid>
 
         <Grid Grid.Row="1">
@@ -60,6 +60,14 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
+                    <StackPanel x:Name="FilteredEmptyState" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,24" MaxWidth="320">
+                        <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch}" FontWeight="SemiBold" FontSize="{DynamicResource DsFontSizeBody}" TextAlignment="Center" TextWrapping="Wrap" />
+                        <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch_Desc}" Style="{StaticResource SecondaryText}" TextAlignment="Center" Margin="0,4,0,12" />
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <ui:Button x:Name="ClearFilterButton" Content="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.Name="{local:Str SnippetsPage_ClearFilter}" Appearance="Primary" Click="OnClearFilter" Margin="4,0,4,6" />
+                            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" Click="OnNewSnippet" Margin="4,0,4,6" />
+                        </WrapPanel>
+                    </StackPanel>
                 </Grid>
 
                 <!-- editor -->

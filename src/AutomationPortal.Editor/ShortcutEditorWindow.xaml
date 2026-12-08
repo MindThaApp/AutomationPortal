@@ -85,7 +85,8 @@
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                 <TextBox x:Name="NameBox" Style="{StaticResource FmTitleBoxStyle}" MaxLength="80"
-                         AutomationProperties.Name="Shortcut name" ToolTip="Click to rename" />
+                         AutomationProperties.Name="{local:Str DetailsSheet_ShortcutName}"
+                         ToolTip="{local:Str ShortcutEditorWindow_ClickToRenameTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_ClickToRenameTip}" />
                 <TextBlock x:Name="SaveText" FontSize="{DynamicResource DsFontSizeReadable}" Margin="6,2,0,0" Foreground="{DynamicResource DsTextSecondaryBrush}" />
             </StackPanel>
 
@@ -100,9 +101,11 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:Button x:Name="RunButton" Grid.Column="0" Appearance="Primary" Content="_Run" AutomationProperties.Name="Run" Icon="{ui:SymbolIcon Play24}" Margin="0,0,1,0" Padding="16,7"
-                           ToolTip="Run this shortcut (F5)" />
+                           ToolTip="{local:Str ShortcutEditorWindow_RunThisShortcutF5}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_RunThisShortcutF5}"
+                           AutomationProperties.AcceleratorKey="F5" />
                 <ui:Button x:Name="RunMenuButton" Grid.Column="1" Appearance="Primary" Icon="{ui:SymbolIcon ChevronDown20}" Margin="0,0,8,0" Padding="8,7" Width="32"
-                           ToolTip="More ways to run" AutomationProperties.Name="More ways to run" />
+                           ToolTip="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}"
+                           AutomationProperties.Name="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}" />
                 <ui:Button x:Name="DryRunButton" Grid.Column="2" Appearance="Secondary" Content="{local:Str DryRun_Button}" AutomationProperties.Name="{local:Str DryRun_Button}"
                            Icon="{ui:SymbolIcon Eye24}" Margin="0,0,8,0" Padding="14,7"
                            ToolTip="{local:Str DryRun_ButtonTip}" AutomationProperties.HelpText="{local:Str DryRun_ButtonTip}" />
@@ -113,9 +116,11 @@
                            ToolTip="{local:Str StepThrough_RunToEndTip}" AutomationProperties.Name="{local:Str DryRun_RunToEndName}"
                            AutomationProperties.HelpText="{local:Str StepThrough_RunToEndTip}" />
                 <ui:Button x:Name="DetailsButton" Grid.Column="5" Appearance="Secondary" Content="_Details" AutomationProperties.Name="Details" Icon="{ui:SymbolIcon Info24}" Margin="0,0,8,0" Padding="14,7"
-                           ToolTip="Name, hotkey, automations and more" />
+                           ToolTip="{local:Str ShortcutEditorWindow_DetailsTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_DetailsTip}"
+                           AutomationProperties.AcceleratorKey="Alt+D" />
                 <ui:Button x:Name="MoreButton" Grid.Column="6" Appearance="Transparent" Icon="{ui:SymbolIcon MoreHorizontal24}" Width="38" Height="36" Padding="0"
-                           ToolTip="More" AutomationProperties.Name="More options" />
+                           ToolTip="{local:Str ShortcutEditorWindow_MoreTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_MoreTip}"
+                           AutomationProperties.AcceleratorKey="F10" AutomationProperties.Name="More options" />
             </Grid>
         </Grid>
 
@@ -195,9 +200,11 @@
 
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,12">
                         <ui:Button x:Name="AddActionButton" Appearance="Secondary" Content="_Add step" AutomationProperties.Name="Add step" Icon="{ui:SymbolIcon Add24}" Padding="18,8"
-                                   ToolTip="Search for an action to add at the end" />
+                                   ToolTip="{local:Str ShortcutEditorWindow_AddStepTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_AddStepTip}"
+                                   AutomationProperties.AcceleratorKey="Alt+A" />
                         <ui:Button x:Name="RecordButton" Appearance="Secondary" Content="Re_cord what you do" AutomationProperties.Name="Record what you do" Icon="{ui:SymbolIcon Record24}" Margin="8,0,0,0" Padding="14,8"
-                                   ToolTip="Record clicks and typing into new steps" Visibility="Collapsed" />
+                                   ToolTip="{local:Str ShortcutEditorWindow_RecordTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_RecordTip}"
+                                   AutomationProperties.AcceleratorKey="Alt+C" Visibility="Collapsed" />
                     </StackPanel>
                 </Grid>
 

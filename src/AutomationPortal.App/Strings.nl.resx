@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>Opdrachtpalet</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Zoekopdracht wissen</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>&quot;{0}&quot; maken</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Zoek snelkoppelingen, instellingen en opdrachten (Enter uitvoeren, Ctrl+Enter bewerken, Esc sluiten)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Typ een snelkoppeling, een instelling of een opdracht</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>Klaarmaken</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Standaard</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Aanbevolen</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>Als standaard gebruiken</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>Typ de invoer</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Antwoord kopiëren naar klembord</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>Kies een snelkoppeling om erop uit te voeren</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alle snelkoppelingen</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatiseringen (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerij (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Een nieuwe map maken</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Opdracht · organiseer snelkoppelingen in de zijbalk</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Opdracht · klikken en typen opnemen als stappen</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Uitvoeringsgeschiedenis (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Instellingen (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmenten (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Alle snelkoppelingen weergeven. Sleep een snelkoppeling hierheen om deze uit mappen te verwijderen.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Sleep een snelkoppeling hierheen om deze naar deze map te verplaatsen.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Vastgezette snelkoppelingen weergeven. Sleep een snelkoppeling hierheen om deze vast te zetten.</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>Alle uitvoeringen</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Filters wissen</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>Je hebt hem gestopt</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>Zoekopdracht wissen</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Zoekopdracht wissen en alle snelkoppelingen tonen</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Alle snelkoppelingen tonen</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_Recent verwijderd</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>Instellingen</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Zoekopdracht wissen</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Ga naar {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Geen instellingen komen overeen met je zoekopdracht</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Probeer een ander woord zoals thema, sneltoets, back-up of privacy.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Instellingen doorzoeken</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filter instellingen op naam, beschrijving of sectie</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Versie {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Naar een onderdeel gaan</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>Fragmenten</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Filter wissen</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Een nieuw tekstfragment maken</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>Geen fragmenten komen overeen met je filter</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Probeer een andere zoekopdracht of mapfilter, of maak een nieuw fragment.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>Typ overal een korte code en Automation Portal vervangt die door langere tekst.</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Automation Portal openen</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Het hoofdvenster van Automation Portal openen</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Alle automatiseringen pauzeren</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Snel uitvoeren openen</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Alle automatiseringen hervatten</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Automation Portal openen</value>
   </data>

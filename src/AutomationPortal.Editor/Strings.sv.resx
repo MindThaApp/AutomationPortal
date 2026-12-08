@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>Kör den här genvägen (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>Sök efter en åtgärd att lägga till sist (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>Ändra ikon och färg</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>Klicka för att byta namn</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>Namn, kortkommando, automatiseringar med mera (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>Fler alternativ (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>Fler sätt att köra</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>Spela in klick och skrivning som nya steg (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>Den här åtgärden kan ändra eller ta bort saker. Kontrollera noga innan du kör den.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>Alla åtgärder</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>Rensa sökning</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>Inga åtgärder matchar din sökning</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>Sök åtgärder (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>Visa avancerade steg</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Quick Run-namn</value>
   </data>

@@ -53,6 +53,7 @@ internal sealed class ResultsDrawer : Border
         _statusIcon.Margin = new Thickness(16, 0, 8, 0);
         header.Children.Add(_statusIcon);
         _status = Ui.Text("Ready", Ui.Primary, 13.5);
+        System.Windows.Documents.Typography.SetNumeralAlignment(_status, FontNumeralAlignment.Tabular);
         Grid.SetColumn(_status, 1);
         header.Children.Add(_status);
         var right = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 10, 0) };
@@ -150,6 +151,7 @@ internal sealed class ResultsDrawer : Border
     private ToggleButton Tab(string text, Action click)
     {
         var b = new ToggleButton { Content = text, Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(0, 0, 6, 0), FontSize = 13 };
+        System.Windows.Documents.Typography.SetNumeralAlignment(b, FontNumeralAlignment.Tabular);
         b.Click += (_, _) => click();
         return b;
     }

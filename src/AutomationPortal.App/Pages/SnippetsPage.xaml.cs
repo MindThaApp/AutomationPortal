@@ -114,10 +114,24 @@ public partial class SnippetsPage : UserControl, IAppPage
         _loading = false;
 
         var empty = all.Count == 0;
+        var filteredEmpty = !empty && _rows.Count == 0;
         AutomationPortal.App.Infrastructure.EmptyReveal.Set(EmptyState, empty);
+        AutomationPortal.App.Infrastructure.EmptyReveal.Set(FilteredEmptyState, filteredEmpty);
+        SnippetList.Visibility = filteredEmpty ? Visibility.Collapsed : Visibility.Visible;
         MainGrid.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
         SnippetList.SelectedItem = _rows.FirstOrDefault(r => r.Id == keep) ?? _rows.FirstOrDefault();
         if (SnippetList.SelectedItem is null) ShowEditor(null);
+    }
+
+    private void OnClearFilter(object sender, RoutedEventArgs e)
+    {
+        FlushSave();
+        _loading = true;
+        SearchBox.Text = "";
+        FolderFilter.SelectedItem = AllFolders;
+        _loading = false;
+        Reload();
+        SearchBox.Focus();
     }
 
     private void OnFilterChanged(object sender, TextChangedEventArgs e) { if (!_loading) { FlushSave(); Reload(); } }

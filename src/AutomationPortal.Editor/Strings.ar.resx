@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>تشغيل هذا الاختصار (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>ابحث عن إجراء لإضافته في النهاية (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>تغيير الأيقونة واللون</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>انقر لإعادة التسمية</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>الاسم ومفتاح الاختصار والأتمتة والمزيد (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>المزيد من الخيارات (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>المزيد من طرق التشغيل</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>تسجيل النقرات والكتابة كخطوات جديدة (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>يمكن لهذا الإجراء تغيير الأشياء أو حذفها. تأكد جيدًا قبل تشغيله.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>كل الإجراءات</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>لا توجد إجراءات تطابق بحثك</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>البحث عن الإجراءات (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>إظهار الخطوات المتقدمة</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>اسم Quick Run</value>
   </data>

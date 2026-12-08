@@ -434,7 +434,7 @@ internal sealed class ActionRowView : Grid
         var circle = new Border { Width = 20, Height = 20, CornerRadius = Radius.Card, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Opacity = 0, Cursor = Cursors.Hand, ToolTip = Strings.Get("ActionRowView_AddAnActionHere") };
         circle.SetResourceReference(Border.BackgroundProperty, "DsAccentBrush");
         var plus = Ui.Icon(SymbolRegular.Add12, 12);
-        plus.SetResourceReference(Control.ForegroundProperty, "TextOnAccentFillColorPrimaryBrush");
+        plus.SetResourceReference(Control.ForegroundProperty, "DsOnAccentTextBrush");
         plus.HorizontalAlignment = HorizontalAlignment.Center;
         circle.Child = plus;
         zone.Children.Add(circle);
@@ -497,6 +497,7 @@ internal sealed class ActionRowView : Grid
                     if (_vm.DurationText is { } dt)
                     {
                         var t = Ui.Text(dt, Ui.Secondary, 12);
+                        System.Windows.Documents.Typography.SetNumeralAlignment(t, FontNumeralAlignment.Tabular);
                         t.Margin = new Thickness(5, 0, 0, 0);
                         s.Children.Add(t);
                     }

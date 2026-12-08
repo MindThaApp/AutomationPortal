@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>运行此快捷方式 (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>搜索要在末尾添加的操作 (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>更改图标和颜色</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>点击重命名</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>名称、快捷键、自动化等 (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>更多选项 (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>更多运行方式</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>将点击和输入录制为新步骤 (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>此操作可能更改或删除内容。运行前请再次确认。</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>所有操作</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>清除搜索</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>没有匹配您搜索的操作</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>搜索操作 (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>显示高级步骤</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Quick Run 名称</value>
   </data>

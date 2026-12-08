@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>이 바로 가기 실행(F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>끝에 추가할 작업 검색 (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>아이콘 및 색 변경</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>클릭하여 이름 바꾸기</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>이름, 단축키, 자동화 등 (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>추가 옵션 (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>다른 실행 방법</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>클릭과 입력을 새 단계로 기록 (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>이 동작은 항목을 변경하거나 삭제할 수 있습니다. 실행하기 전에 다시 확인하세요.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>모든 동작</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>검색 지우기</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>검색과 일치하는 작업이 없습니다</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>작업 검색 (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>고급 단계 표시</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Quick Run 이름</value>
   </data>
