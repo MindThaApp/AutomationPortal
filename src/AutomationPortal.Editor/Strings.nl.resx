@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>Beschrijven</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>Een nieuwe snelkoppeling opnemen</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>Een nieuwe snelkoppeling opnemen uit je klikken en typen</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>Beschrijf een wijziging</value>
   </data>

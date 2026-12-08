@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>설명하기</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>새 바로 가기 녹화</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>클릭과 입력으로 새 바로 가기 녹화</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>변경 사항 설명</value>
   </data>

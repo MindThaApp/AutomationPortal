@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Semua Pintasan</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Tampilkan semua pintasan. Seret pintasan ke sini untuk mengeluarkannya dari folder.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Seret pintasan ke sini untuk memindahkannya ke folder ini.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Tampilkan pintasan yang disematkan. Seret pintasan ke sini untuk menyematkannya.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Folder Baru</value>
   </data>

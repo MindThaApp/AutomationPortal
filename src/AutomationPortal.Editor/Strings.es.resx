@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>Describirlo</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>Grabar un acceso directo nuevo</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>Grabar un acceso directo nuevo a partir de sus clics y lo que escribe</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>Describir un cambio</value>
   </data>

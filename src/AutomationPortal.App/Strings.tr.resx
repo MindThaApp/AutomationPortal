@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tüm kısayollar</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Tüm kısayolları göster. Klasörlerden çıkarmak için bir kısayolu buraya sürükleyin.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Bu klasöre taşımak için bir kısayolu buraya sürükleyin.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Sabitlenmiş kısayolları göster. Sabitlemek için bir kısayolu buraya sürükleyin.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Yeni klasör</value>
   </data>

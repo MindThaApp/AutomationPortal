@@ -106,6 +106,8 @@
   <data name="ShortcutEditorWindow_BuildItYourselfStep" xml:space="preserve"><value>Build it yourself step by step, or describe what you want in a sentence and get a first draft to check and adjust.</value></data>
   <data name="ShortcutEditorWindow_StartBlank" xml:space="preserve"><value>Start blank</value></data>
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve"><value>Describe it</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>Record a new shortcut</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>Record a new shortcut from your clicks and typing</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve"><value>Describe a change</value></data>
   <data name="ShortcutEditorWindow_DescribeTheShortcut" xml:space="preserve"><value>Describe the shortcut</value></data>
   <data name="ShortcutEditorWindow_WhatShouldChange" xml:space="preserve"><value>What should change?</value></data>

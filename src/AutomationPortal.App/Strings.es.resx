@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Todos los accesos directos</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Mostrar todos los atajos. Arrastra un atajo aquí para quitarlo de las carpetas.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Arrastra un atajo aquí para moverlo a esta carpeta.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Mostrar los atajos anclados. Arrastra un atajo aquí para anclarlo.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Nueva carpeta</value>
   </data>

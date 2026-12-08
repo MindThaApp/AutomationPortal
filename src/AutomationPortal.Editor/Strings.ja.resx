@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>説明して作る</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>新しいショートカットを記録</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>クリックと入力から新しいショートカットを記録します</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>変更を説明</value>
   </data>

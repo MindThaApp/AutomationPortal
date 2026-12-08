@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>อธิบายด้วยคำพูด</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>บันทึกทางลัดใหม่</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>บันทึกทางลัดใหม่จากการคลิกและการพิมพ์ของคุณ</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>อธิบายการเปลี่ยนแปลง</value>
   </data>

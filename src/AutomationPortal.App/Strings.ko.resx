@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>모든 바로 가기</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>모든 단축키를 표시합니다. 폴더에서 제거하려면 단축키를 여기로 끌어오세요.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>이 폴더로 이동하려면 단축키를 여기로 끌어오세요.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>고정된 단축키를 표시합니다. 고정하려면 단축키를 여기로 끌어오세요.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>새 폴더</value>
   </data>

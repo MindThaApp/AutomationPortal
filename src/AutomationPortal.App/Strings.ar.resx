@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>كل الاختصارات</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>إظهار كل الاختصارات. اسحب اختصارًا إلى هنا لإزالته من المجلدات.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>اسحب اختصارًا إلى هنا لنقله إلى هذا المجلد.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>إظهار الاختصارات المثبتة. اسحب اختصارًا إلى هنا لتثبيته.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>مجلد جديد</value>
   </data>

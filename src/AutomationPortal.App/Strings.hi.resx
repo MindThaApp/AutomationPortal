@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>सभी शॉर्टकट</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>सभी शॉर्टकट दिखाएँ। फ़ोल्डरों से हटाने के लिए किसी शॉर्टकट को यहाँ खींचें।</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>किसी शॉर्टकट को इस फ़ोल्डर में ले जाने के लिए उसे यहाँ खींचें।</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>पिन किए गए शॉर्टकट दिखाएँ। पिन करने के लिए किसी शॉर्टकट को यहाँ खींचें।</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>नया फ़ोल्डर</value>
   </data>

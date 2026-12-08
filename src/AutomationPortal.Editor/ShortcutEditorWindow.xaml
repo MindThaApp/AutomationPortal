@@ -191,7 +191,7 @@
                                 Background="{DynamicResource DsAccentBrush}" />
                     </Canvas>
 
-                    <StackPanel x:Name="EmptyState" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0,40,60" MaxWidth="420" Visibility="Collapsed" />
+                    <StackPanel x:Name="EmptyState" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0,40,60" MaxWidth="480" Visibility="Collapsed" />
 
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,12">
                         <ui:Button x:Name="AddActionButton" Appearance="Secondary" Content="_Add step" AutomationProperties.Name="Add step" Icon="{ui:SymbolIcon Add24}" Padding="18,8"

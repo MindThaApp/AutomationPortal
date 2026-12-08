@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alla genvägar</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Visa alla genvägar. Dra en genväg hit för att ta bort den från mappar.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Dra en genväg hit för att flytta den till den här mappen.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Visa fästa genvägar. Dra en genväg hit för att fästa den.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Ny mapp</value>
   </data>

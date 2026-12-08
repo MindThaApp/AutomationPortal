@@ -45,7 +45,6 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         InitWhenCard();
         vm.MetadataChanged += ApplyMetadata;
         vm.PropertyChanged += OnVmChanged;
-        RecordButton.Visibility = vm.Context.Host.CanRecord ? Visibility.Visible : Visibility.Collapsed;
         RecordButton.Click += async (_, _) => await RecordAsync();
         InitRowMotion();
         vm.RequestScrollTo += ScrollTo;
@@ -387,6 +386,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         var show = _vm.IsEmpty;
         EmptyState.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         AddActionButton.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        RecordButton.Visibility = EditorStartChoices.ShouldShowBottomRecordButton(show, _vm.Context.Host.CanRecord)
+            ? Visibility.Visible : Visibility.Collapsed;
         if (!show) return;
         EmptyState.Children.Clear();
         var chip = Ui.IconChip(_vm.IsNew && _vm.Context.Host.CanDescribeWithAi && !_startedBlank ? "Sparkle24" : "Add24", "blue", 64, 32, 16);
@@ -406,10 +407,9 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         d.TextAlignment = TextAlignment.Center;
         d.Margin = new Thickness(0, 8, 0, 16);
         EmptyState.Children.Add(d);
-        var find = Ui.TextButton(Strings.Get("QuickInsert_SearchActions"), () => ActionPanel.FocusSearch(), SymbolRegular.Search24, ControlAppearance.Primary);
-        find.HorizontalAlignment = HorizontalAlignment.Center;
-        EmptyState.Children.Add(find);
-        if (_vm.IsNew && !_vm.Context.Host.CanDescribeWithAi) EmptyState.Children.Add(BuildAiHint());
+        var choices = EditorStartChoices.GetChoices(_vm.IsNew, _startedBlank, _vm.Context.Host.CanDescribeWithAi, _vm.Context.Host.CanRecord);
+        EmptyState.Children.Add(BuildStartChoiceRow(choices, openDescribe: null));
+        if (EditorStartChoices.ShouldShowAiHint(_vm.IsNew, _vm.Context.Host.CanDescribeWithAi)) EmptyState.Children.Add(BuildAiHint());
     }
 
     // ---- scrolling -----------------------------------------------------------------------------

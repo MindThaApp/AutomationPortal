@@ -925,7 +925,18 @@ public partial class LibraryPage : UserControl, IAppPage
     /// <summary>Called when a shortcut is dropped on a folder (or All Shortcuts, with null) in the navigation pane.</summary>
     public void MoveToFolder(Guid shortcutId, Guid? folderId)
     {
-        if (_host.Library.GetById(shortcutId) is not { } s || s.FolderId == folderId) return;
-        Mutate(s, c => c.FolderId = folderId);
+        var kind = folderId is null ? SidebarDropKind.AllShortcuts : SidebarDropKind.Folder;
+        ApplySidebarDrop(shortcutId, kind, folderId);
+    }
+
+    /// <summary>Called when a shortcut is dropped on Pinned in the navigation pane.</summary>
+    public void PinShortcut(Guid shortcutId) => ApplySidebarDrop(shortcutId, SidebarDropKind.Pinned, null);
+
+    private void ApplySidebarDrop(Guid shortcutId, SidebarDropKind kind, Guid? folderId)
+    {
+        if (_host.Library.GetById(shortcutId) is not { } s) return;
+        if (SidebarDrop.ApplyDrop(s, kind, folderId) is not { } copy) return;
+        try { _host.Library.Save(copy); }
+        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, "Couldn't save", ex.Message); }
     }
 }

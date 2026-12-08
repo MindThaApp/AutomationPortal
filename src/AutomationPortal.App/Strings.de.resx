@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alle Verknüpfungen</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Alle Verknüpfungen anzeigen. Ziehen Sie eine Verknüpfung hierher, um sie aus Ordnern zu entfernen.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Ziehen Sie eine Verknüpfung hierher, um sie in diesen Ordner zu verschieben.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Angeheftete Verknüpfungen anzeigen. Ziehen Sie eine Verknüpfung hierher, um sie anzuheften.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Neuer Ordner</value>
   </data>

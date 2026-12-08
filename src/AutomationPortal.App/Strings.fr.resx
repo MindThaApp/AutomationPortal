@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tous les raccourcis</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Afficher tous les raccourcis. Faites glisser un raccourci ici pour le retirer des dossiers.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Faites glisser un raccourci ici pour le déplacer dans ce dossier.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Afficher les raccourcis épinglés. Faites glisser un raccourci ici pour l’épingler.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Nouveau dossier</value>
   </data>

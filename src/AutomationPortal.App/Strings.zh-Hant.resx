@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>所有捷徑</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>顯示所有捷徑。將捷徑拖曳到此處即可從資料夾中移除。</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>將捷徑拖曳到此處即可移至此資料夾。</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>顯示已釘選的捷徑。將捷徑拖曳到此處即可釘選。</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>新增資料夾</value>
   </data>

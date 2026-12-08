@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Wszystkie skróty</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Pokaż wszystkie skróty. Przeciągnij tutaj skrót, aby usunąć go z folderów.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Przeciągnij tutaj skrót, aby przenieść go do tego folderu.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Pokaż przypięte skróty. Przeciągnij tutaj skrót, aby go przypiąć.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Nowy folder</value>
   </data>

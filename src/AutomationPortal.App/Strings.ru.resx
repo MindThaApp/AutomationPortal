@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Все ярлыки</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Показать все быстрые команды. Перетащите команду сюда, чтобы убрать её из папок.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Перетащите команду сюда, чтобы переместить её в эту папку.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Показать закреплённые быстрые команды. Перетащите команду сюда, чтобы закрепить её.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Новая папка</value>
   </data>

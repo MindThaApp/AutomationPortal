@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tất cả phím tắt</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Hiện tất cả phím tắt. Kéo phím tắt vào đây để gỡ khỏi thư mục.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Kéo phím tắt vào đây để chuyển vào thư mục này.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Hiện các phím tắt đã ghim. Kéo phím tắt vào đây để ghim.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Thư mục mới</value>
   </data>

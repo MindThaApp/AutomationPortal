@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>वर्णन करें</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>नया शॉर्टकट रिकॉर्ड करें</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>अपने क्लिक और टाइपिंग से नया शॉर्टकट रिकॉर्ड करें</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>कोई बदलाव बताएँ</value>
   </data>
