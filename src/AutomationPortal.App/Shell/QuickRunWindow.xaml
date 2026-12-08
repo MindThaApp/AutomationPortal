@@ -89,7 +89,7 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" Visibility="Collapsed" Margin="24,18,24,18"
+            <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" Visibility="Collapsed" Margin="24,18,24,18" TextWrapping="Wrap"
                        Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
         </Grid>
 
@@ -112,7 +112,7 @@
         </Border>
 
         <Border Grid.Row="4" Padding="22,9" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DsDividerBrush}">
-            <TextBlock x:Name="Hints" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+            <TextBlock x:Name="Hints" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap" />
         </Border>
     </Grid>
 </flyouts:LightDismissWindow>

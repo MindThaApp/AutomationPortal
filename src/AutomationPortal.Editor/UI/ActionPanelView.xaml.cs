@@ -104,7 +104,7 @@ internal sealed partial class ActionPanelView : UserControl
         if (Vm is null || PanelList.SelectedItem is not PanelAction a) { e.Handled = true; return; }
         var item = new MenuItem { Header = a.IsFavourite ? Strings.Get("ActionPanelView_RemoveFromFavourites") : Strings.Get("ActionPanelView_AddToFavourites"), InputGestureText = "Ctrl+D" };
         item.Click += (_, _) => Vm.ToggleFavourite(a);
-        PanelList.ContextMenu = new ContextMenu { Items = { item } };
+        PanelList.ContextMenu = RtlLayout.Apply(new ContextMenu { Items = { item } });
     }
 
     private void OnKeyDown(object sender, KeyEventArgs e)

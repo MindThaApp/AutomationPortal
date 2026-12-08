@@ -43,6 +43,7 @@ internal static class VariablePicker
         if (back is not null)
         {
             var b = Ui.IconButton(SymbolRegular.ArrowLeft24, "Back", back, 28, 14);
+        if (b.Icon is FrameworkElement ic) RtlLayout.SetMirrorInRtl(ic, true);
             DockPanel.SetDock(b, Dock.Left);
             b.Margin = new Thickness(0, 0, 6, 0);
             header.Children.Add(b);

@@ -118,7 +118,7 @@ public static class RecordingReviewDialog
         DockPanel.SetDock(number, Dock.Left);
         top.Children.Add(number);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal };
+        var buttons = new WrapPanel();
         DockPanel.SetDock(buttons, Dock.Right);
         buttons.Children.Add(IconButton(SymbolRegular.ArrowUp24, $"Move step {i + 1} up", i > 0, () => { review.Move(i, i - 1); rebuild(); }));
         buttons.Children.Add(IconButton(SymbolRegular.ArrowDown24, $"Move step {i + 1} down", i < review.Count - 1, () => { review.Move(i, i + 1); rebuild(); }));
@@ -156,7 +156,7 @@ public static class RecordingReviewDialog
         else if (UiSteps.IsSecret(step))
             details.Children.Add(Chip("Password box: asks each time, never recorded", caution: false));
 
-        var wait = new System.Windows.Controls.TextBox { Text = review.TimeoutOf(i).ToString("0.#", CultureInfo.CurrentCulture), Width = 56, Margin = new Thickness(6, 0, 6, 0) };
+        var wait = AutomationPortal.Editor.RtlLayout.KeepLtr(new System.Windows.Controls.TextBox { Text = review.TimeoutOf(i).ToString("0.#", CultureInfo.CurrentCulture), Width = 56, Margin = new Thickness(6, 0, 6, 0) });
         AutomationProperties.SetName(wait, $"Seconds step {i + 1} waits");
         wait.LostKeyboardFocus += (_, _) =>
         {

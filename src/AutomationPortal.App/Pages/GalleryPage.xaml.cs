@@ -21,6 +21,27 @@ public partial class GalleryPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
+        SizeChanged += (_, _) => UpdateCardWidths();
+    }
+
+    private double AvailableCardWidth() => ActualWidth > 80 ? Math.Max(260, ActualWidth - 64) : 486;
+
+    private double TemplateCardWidth() => Math.Min(486, AvailableCardWidth());
+
+    private double TileWidth() => Math.Min(236, AvailableCardWidth());
+
+    private void UpdateCardWidths()
+    {
+        var tw = TemplateCardWidth();
+        var bw = TileWidth();
+        foreach (var wrap in Sections.Children.OfType<WrapPanel>())
+        {
+            foreach (var child in wrap.Children)
+            {
+                if (child is Border b && Equals(b.Tag, "template")) b.Width = tw;
+                else if (child is System.Windows.Controls.Button btn && Equals(btn.Tag, "tile")) btn.Width = bw;
+            }
+        }
     }
 
     private Window? Owner => Window.GetWindow(this);
@@ -62,7 +83,7 @@ public partial class GalleryPage : UserControl, IAppPage
         var s = item.Shortcut;
         var button = new System.Windows.Controls.Button
         {
-            Style = (Style)FindResource("FlowTileButton"), Width = 236, Height = 148, Margin = new Thickness(0, 0, 14, 14),
+            Style = (Style)FindResource("FlowTileButton"), Width = TileWidth(), Height = 148, Margin = new Thickness(0, 0, 14, 14), Tag = "tile",
             ToolTip = string.IsNullOrWhiteSpace(s.Description) ? s.Name : $"{s.Name}\n{s.Description}",
         };
         AutomationProperties.SetName(button, s.Name);
@@ -140,7 +161,7 @@ public partial class GalleryPage : UserControl, IAppPage
     /// <summary>A wide card: icon, name, badge, one sentence, what it will do in three lines, and Set up.</summary>
     private UIElement BuildTemplateCard(GalleryItem? item, TemplateInfo t)
     {
-        var card = new Border { Width = 486, Margin = new Thickness(0, 0, 14, 14), Padding = new Thickness(16), CornerRadius = AutomationPortal.Editor.Radius.Card, BorderThickness = new Thickness(1) };
+        var card = new Border { Width = TemplateCardWidth(), Tag = "template", Margin = new Thickness(0, 0, 14, 14), Padding = new Thickness(16), CornerRadius = AutomationPortal.Editor.Radius.Card, BorderThickness = new Thickness(1) };
         card.SetResourceReference(Border.CornerRadiusProperty, "DsRadiusCard");
         card.SetResourceReference(Border.BackgroundProperty, "DsCardBrush");
         card.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
@@ -228,6 +249,7 @@ public partial class GalleryPage : UserControl, IAppPage
         }
 
         var stepsHeading = Ui.Text(Strings.Get("GalleryPage_WhatItDoes"), size: 14, weight: FontWeights.SemiBold);
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(stepsHeading, System.Windows.Automation.AutomationHeadingLevel.Level2);
         stepsHeading.Margin = new Thickness(0, 20, 0, 8);
         body.Children.Add(stepsHeading);
         var steps = s.Actions.Where(a => a.Flow is null or { Role: FlowRole.Start }).ToList();

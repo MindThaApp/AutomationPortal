@@ -33,8 +33,9 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         _choose = choose;
         _create = create;
         Title = Strings.Get("CommandPaletteWindow_CommandPalette");
-        Width = 620;
-        Height = 480;
+        Width = Math.Min(620, SystemParameters.WorkArea.Width * 0.95);
+        Height = Math.Min(480, SystemParameters.WorkArea.Height * 0.9);
+        AutomationProperties.SetIsDialog(this, true);
         ShowInTaskbar = false;
         ResizeMode = ResizeMode.NoResize;
         // Acrylic like Quick Run and Quick Panel: this surface pops up and goes, so it lets the backdrop show through.
@@ -68,6 +69,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         root.Children.Add(_box);
 
         _list = new ListBox { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Margin = new Thickness(8, 0, 8, 0), Focusable = false };
+        AutomationProperties.SetName(_list, Strings.Get("CommandPaletteWindow_CommandPalette"));
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         _list.PreviewMouseLeftButtonUp += (_, e) =>
         {

@@ -19,9 +19,11 @@ internal sealed class DetailsSheet : FluentWindow
     {
         _vm = vm;
         Title = Strings.Get("DetailsSheet_ShortcutDetails");
-        Width = 560;
-        Height = 760;
-        MinHeight = 480;
+        Width = Math.Min(560, SystemParameters.WorkArea.Width * 0.95);
+        Height = Math.Min(760, SystemParameters.WorkArea.Height * 0.92);
+        MinWidth = Math.Min(400, Width);
+        MinHeight = Math.Min(480, Height);
+        System.Windows.Automation.AutomationProperties.SetIsDialog(this, true);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         WindowBackdropType = WindowBackdropType.Mica;
         ExtendsContentIntoTitleBar = true;
@@ -71,7 +73,7 @@ internal sealed class DetailsSheet : FluentWindow
         desc.TextChanged += (_, _) => { s.Description = string.IsNullOrWhiteSpace(desc.Text) ? null : desc.Text; vm.MetadataEdited(); };
         stack.Children.Add(Field("Description", desc));
 
-        var minutes = new Wpf.Ui.Controls.TextBox { Text = s.MinutesByHand?.ToString() ?? "", PlaceholderText = "Leave empty if you don't know", MaxLength = 4, Width = 220, HorizontalAlignment = HorizontalAlignment.Left };
+        var minutes = RtlLayout.KeepLtr(new Wpf.Ui.Controls.TextBox { Text = s.MinutesByHand?.ToString() ?? "", PlaceholderText = "Leave empty if you don't know", MaxLength = 4, Width = 220, HorizontalAlignment = HorizontalAlignment.Left });
         System.Windows.Automation.AutomationProperties.SetName(minutes, "Minutes it takes by hand");
         minutes.TextChanged += (_, _) =>
         {
@@ -172,7 +174,9 @@ internal sealed class DetailsSheet : FluentWindow
         share.Children.Add(HostButton(Strings.Get("DetailsSheet_AddToDesktop"), SymbolRegular.Desktop24, () => vm.Context.Host.AddToDesktop(s)));
         if (PackageCapabilities.UnvirtualizedWritesAllowed)
         share.Children.Add(HostButton(Strings.Get("DetailsSheet_AddToStartMenu"), SymbolRegular.Apps24, () => vm.Context.Host.AddToStartMenu(s)));
-        share.Children.Add(HostButton("Export…", SymbolRegular.ArrowExportLtr24, () => vm.Context.Host.Export(s)));
+        var exportBtn = HostButton("Export…", SymbolRegular.ArrowExportLtr24, () => vm.Context.Host.Export(s));
+        if (exportBtn.Icon is FrameworkElement expIcon) RtlLayout.SetMirrorInRtl(expIcon, true);
+        share.Children.Add(exportBtn);
         advanced.Children.Add(share);
         if (!PackageCapabilities.UnvirtualizedWritesAllowed)
             advanced.Children.Add(Ui.Text(Strings.Get("DetailsSheet_StoreVersionNote"), Ui.Tertiary, 12, wrap: true));
@@ -192,6 +196,7 @@ internal sealed class DetailsSheet : FluentWindow
     {
         var t = Ui.Text(text, Ui.Primary, 16, FontWeights.SemiBold);
         t.Margin = new Thickness(0, 22, 0, 8);
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(t, System.Windows.Automation.AutomationHeadingLevel.Level2);
         return t;
     }
 
@@ -201,7 +206,7 @@ internal sealed class DetailsSheet : FluentWindow
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var box = new Wpf.Ui.Controls.TextBox { Text = text, IsReadOnly = true };
+        var box = RtlLayout.KeepLtr(new Wpf.Ui.Controls.TextBox { Text = text, IsReadOnly = true });
         System.Windows.Automation.AutomationProperties.SetName(box, label);
         var copy = new Wpf.Ui.Controls.Button { Content = buttonText, Margin = new Thickness(8, 0, 0, 0) };
         copy.Click += (_, _) =>

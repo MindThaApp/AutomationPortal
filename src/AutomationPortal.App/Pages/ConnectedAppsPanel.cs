@@ -98,7 +98,7 @@ public sealed class ConnectedAppsPanel : StackPanel
         text.Children.Add(Ui.Text(statusLine == "Control off" ? statusLine + ". " + ConnectedApps.FixText(status, row.Name) : $"{statusLine}. {row.Blurb}", secondary: true, size: 12));
         grid.Children.Add(text);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(buttons, 1);
         var store = ConnectedApps.StoreUri(row.StoreId);
         if (status == SiblingStatus.NotInstalled && store is not null)

@@ -3,7 +3,10 @@ namespace AutomationPortal.App.Logic;
 public enum PaletteKind { Shortcut, Command, Gallery }
 
 /// <summary>One line in the command palette. <see cref="Key"/> says what to do with it (a shortcut id, a command id or a gallery file name).</summary>
-public sealed record PaletteEntry(PaletteKind Kind, string Title, string? Detail, string Key, string? Alias = null, IReadOnlyList<string>? Keywords = null);
+public sealed record PaletteEntry(PaletteKind Kind, string Title, string? Detail, string Key, string? Alias = null, IReadOnlyList<string>? Keywords = null)
+{
+    public override string ToString() => string.IsNullOrWhiteSpace(Detail) ? Title : $"{Title}, {Detail}";
+}
 
 /// <summary>Ranks palette entries for what was typed: best match first, shortcuts before commands before Gallery items on a tie.</summary>
 public static class PaletteSearch

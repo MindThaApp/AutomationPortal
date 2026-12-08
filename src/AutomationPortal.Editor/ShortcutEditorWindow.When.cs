@@ -32,12 +32,14 @@ internal sealed partial class ShortcutEditorWindow
         head.ColumnDefinitions.Add(new ColumnDefinition());
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var title = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        title.Children.Add(Ui.Text(Strings.Get("ShortcutEditorWindow_WhenItRuns"), Ui.Primary, 14, FontWeights.SemiBold));
+        var whenTitle = Ui.Text(Strings.Get("ShortcutEditorWindow_WhenItRuns"), Ui.Primary, 14, FontWeights.SemiBold);
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(whenTitle, System.Windows.Automation.AutomationHeadingLevel.Level2);
+        title.Children.Add(whenTitle);
         var plain = string.IsNullOrWhiteSpace(s.Hotkey) && automations.Count == 0;
         if (plain) title.Children.Add(Ui.Text(Strings.Get("ShortcutEditorWindow_WhenYouClickIt"), Ui.Secondary, 12.5));
         head.Children.Add(title);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal };
+        var buttons = new WrapPanel();
         if (string.IsNullOrWhiteSpace(s.Hotkey) && !_addingHotkey)
             buttons.Children.Add(Ui.TextButton(Strings.Get("ShortcutEditorWindow_AddHotkey"), () => { _addingHotkey = true; RefreshWhen(); }, SymbolRegular.Keyboard24));
         var add = Ui.TextButton(Strings.Get("ShortcutEditorWindow_AddAutomation"), () =>

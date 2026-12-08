@@ -103,6 +103,7 @@ internal static class ValueEditors
         {
             Placeholder = a.Param.Placeholder ?? (a.Param.Type == ParamType.Url ? "https://" : a.Param.Type == ParamType.Content ? "Type something or choose a variable" : ""),
         };
+        if (RtlLayout.IsTechnicalLtrParameter(a.Param)) tb.Document.FlowDirection = FlowDirection.LeftToRight;
         tb.SetValue(a.Value ?? a.Param.Default);
         tb.ValueEdited += v => a.Commit(v);
         return tb;
@@ -115,7 +116,7 @@ internal static class ValueEditors
         var p = a.Param;
         var step = p.Step is > 0 ? p.Step.Value : 1;
         var current = (a.Value ?? p.Default) is NumberValue n ? n.Value : (double?)null;
-        var box = new UiTextBox { PlaceholderText = p.Placeholder ?? "0", MinWidth = 110, Text = current is { } c ? ContentFormat.Number(c) : "" };
+        var box = RtlLayout.KeepLtr(new UiTextBox { PlaceholderText = p.Placeholder ?? "0", MinWidth = 110, Text = current is { } c ? ContentFormat.Number(c) : "" });
         var hint = Ui.Text("", Ui.Critical, 12);
         hint.Visibility = Visibility.Collapsed;
         var suppress = false;
@@ -271,7 +272,7 @@ internal static class ValueEditors
     {
         var current = (a.Value ?? a.Param.Default) is DateValue d ? d.Value.LocalDateTime : (DateTime?)null;
         var picker = new WpfDatePicker { SelectedDate = current?.Date, MinWidth = 160 };
-        var time = new UiTextBox { PlaceholderText = "09:00", Width = 90, Text = current is { } c && withTime ? c.ToString("HH:mm", CultureInfo.InvariantCulture) : "", Margin = new Thickness(8, 0, 0, 0) };
+        var time = RtlLayout.KeepLtr(new UiTextBox { PlaceholderText = "09:00", Width = 90, Text = current is { } c && withTime ? c.ToString("HH:mm", CultureInfo.InvariantCulture) : "", Margin = new Thickness(8, 0, 0, 0) });
         var error = Ui.Text("Type a time like 09:30.", Ui.Critical, 12);
         error.Visibility = Visibility.Collapsed;
 
@@ -309,7 +310,7 @@ internal static class ValueEditors
     private static FrameworkElement TimeEditor(EditorArgs a)
     {
         var current = (a.Value ?? a.Param.Default) is TimeValue t ? t.Value : (TimeOnly?)null;
-        var box = new UiTextBox { PlaceholderText = "07:30", Width = 110, Text = current?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? "" };
+        var box = RtlLayout.KeepLtr(new UiTextBox { PlaceholderText = "07:30", Width = 110, Text = current?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? "" });
         var error = Ui.Text("Type a time like 07:30.", Ui.Critical, 12);
         error.Visibility = Visibility.Collapsed;
         box.TextChanged += (_, _) =>
@@ -330,7 +331,7 @@ internal static class ValueEditors
         var units = new (string Label, double Factor)[] { ("seconds", 1), ("minutes", 60), ("hours", 3600) };
         var unitIndex = 0;
         if (seconds is { } s && s > 0) unitIndex = s % 3600 == 0 ? 2 : s % 60 == 0 ? 1 : 0;
-        var box = new UiTextBox { Width = 100, PlaceholderText = "0", Text = seconds is { } sv ? ContentFormat.Number(sv / units[unitIndex].Factor) : "" };
+        var box = RtlLayout.KeepLtr(new UiTextBox { Width = 100, PlaceholderText = "0", Text = seconds is { } sv ? ContentFormat.Number(sv / units[unitIndex].Factor) : "" });
         var combo = new WpfComboBox { Width = 110, Margin = new Thickness(8, 0, 0, 0), ItemsSource = units.Select(u => u.Label).ToList(), SelectedIndex = unitIndex };
         void Push()
         {
@@ -353,7 +354,7 @@ internal static class ValueEditors
     {
         var current = (a.Value ?? a.Param.Default) switch { FileValue f => f.Path, TextValue t => t.ToLiteralText(), _ => "" };
         var folder = a.Param.Type == ParamType.Folder;
-        var box = new UiTextBox { PlaceholderText = a.Param.Placeholder ?? (folder ? Strings.Get("ValueEditors_ChooseAFolder") : Strings.Get("ValueEditors_ChooseAFile")), Text = current };
+        var box = RtlLayout.KeepLtr(new UiTextBox { PlaceholderText = a.Param.Placeholder ?? (folder ? Strings.Get("ValueEditors_ChooseAFolder") : Strings.Get("ValueEditors_ChooseAFile")), Text = current });
         box.TextChanged += (_, _) => a.Commit(string.IsNullOrWhiteSpace(box.Text) ? null : ParamValue.File(box.Text.Trim()));
         var browse = Ui.TextButton("Browse…", () =>
         {
@@ -367,7 +368,7 @@ internal static class ValueEditors
             }
         });
         browse.Margin = new Thickness(8, 0, 0, 0);
-        var grid = new Grid { MinWidth = 320 };
+        var grid = new Grid { MinWidth = 220 };
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.Children.Add(box);
@@ -379,7 +380,7 @@ internal static class ValueEditors
     private static FrameworkElement AppPath(EditorArgs a)
     {
         var current = (a.Value ?? a.Param.Default) is AppValue app ? app.Name ?? app.Id : "";
-        var box = new UiTextBox { PlaceholderText = Strings.Get("ValueEditors_AppNameOrProgram"), Text = current };
+        var box = RtlLayout.KeepLtr(new UiTextBox { PlaceholderText = Strings.Get("ValueEditors_AppNameOrProgram"), Text = current });
         box.TextChanged += (_, _) =>
         {
             var text = box.Text.Trim();
@@ -390,7 +391,7 @@ internal static class ValueEditors
             if (PickerHost.Current.PickPath(new PickRequest(PickKind.OpenFile, a.Param.Label, "Programs (*.exe)|*.exe|All files (*.*)|*.*")) is { } file) box.Text = file;
         });
         browse.Margin = new Thickness(8, 0, 0, 0);
-        var grid = new Grid { MinWidth = 320 };
+        var grid = new Grid { MinWidth = 220 };
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.Children.Add(box);
@@ -416,7 +417,7 @@ internal static class ValueEditors
     private static FrameworkElement ColorEditor(EditorArgs a)
     {
         var current = (a.Value ?? a.Param.Default)?.ToLiteralText() ?? "";
-        var hex = new UiTextBox { PlaceholderText = "#RRGGBB", Width = 130, Text = current };
+        var hex = RtlLayout.KeepLtr(new UiTextBox { PlaceholderText = "#RRGGBB", Width = 130, Text = current });
         var wrap = new WrapPanel { Width = 280 };
         void Select(string c) { hex.Text = c; }
         foreach (var c in Swatches)

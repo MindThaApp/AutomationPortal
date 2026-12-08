@@ -45,7 +45,7 @@ public sealed class HotkeyRecorderBox : Border
         row.Children.Add(_icon);
         row.Children.Add(_text);
         Child = row;
-        GotKeyboardFocus += (_, _) => { _hint = null; Refresh(); SetResourceReference(BorderBrushProperty, "DsAccentBrush"); BorderThickness = new Thickness(1, 1, 1, 2); };
+        GotKeyboardFocus += (_, _) => { _hint = null; Refresh(); SetResourceReference(BorderBrushProperty, "DsFocusRingBrush"); BorderThickness = new Thickness(2); };
         LostKeyboardFocus += (_, _) => { _hint = null; Refresh(); SetResourceReference(BorderBrushProperty, "DsStrokeBrush"); BorderThickness = new Thickness(1); };
         MouseLeftButtonDown += (_, e) => { Focus(); e.Handled = true; };
         Refresh();
@@ -68,11 +68,14 @@ public sealed class HotkeyRecorderBox : Border
     {
         if (IsKeyboardFocused)
         {
+            _text.ClearValue(FlowDirectionProperty);
             _text.Text = _hint ?? (_value.Length == 0 ? "Press the keys…" : _value + "   (press new keys to change)");
             _text.SetResourceReference(TextBlock.ForegroundProperty, "DsTextPrimaryBrush");
         }
         else
         {
+            if (_value.Length > 0) _text.FlowDirection = FlowDirection.LeftToRight;
+            else _text.ClearValue(FlowDirectionProperty);
             _text.Text = _value.Length == 0 ? "Click to set" : _value;
             _text.SetResourceReference(TextBlock.ForegroundProperty, _value.Length == 0 ? "DsTextTertiaryBrush" : "DsTextPrimaryBrush");
         }

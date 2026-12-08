@@ -11,25 +11,38 @@
         </Grid.RowDefinitions>
 
         <Grid Margin="0,0,0,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{local:Str RunHistoryPage_RunHistory}" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{local:Str RunHistoryPage_RunHistory}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
                 <TextBlock x:Name="TimeSavedText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" Visibility="Collapsed" />
             </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <ui:TextBox x:Name="FilterBox" Width="200" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
-                <ComboBox x:Name="StatusBox" Width="150" Margin="8,0,0,0" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsThat_Name}" />
-                <ComboBox x:Name="SourceBox" Width="190" Margin="8,0,0,0" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsStartedBy_Name}" />
-                <ui:Button x:Name="ClearButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon MoreHorizontal24}" Click="OnMore" ToolTip="{local:Str RunHistoryPage_More_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_MoreClearHistory_Name}" />
-            </StackPanel>
+            <WrapPanel x:Name="FilterBar" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                <ui:TextBox x:Name="FilterBox" MinWidth="150" MaxWidth="200" Margin="0,2,8,2" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
+                <ComboBox x:Name="StatusBox" MinWidth="120" MaxWidth="160" Margin="0,2,8,2" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsThat_Name}" />
+                <ComboBox x:Name="SourceBox" MinWidth="140" MaxWidth="190" Margin="0,2,8,2" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsStartedBy_Name}" />
+                <ui:Button x:Name="ClearButton" Margin="0,2,0,2" Icon="{ui:SymbolIcon MoreHorizontal24}" Click="OnMore" ToolTip="{local:Str RunHistoryPage_More_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_MoreClearHistory_Name}" />
+            </WrapPanel>
         </Grid>
 
         <Grid Grid.Row="1">
             <Grid x:Name="ContentGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="RunListRow" Height="*" />
+                    <RowDefinition x:Name="RunGapRow" Height="0" />
+                    <RowDefinition x:Name="DetailsRow" Height="0" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="380" MinWidth="280" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="RunListCol" Width="380" MinWidth="280" />
+                    <ColumnDefinition x:Name="RunGapCol" Width="12" />
+                    <ColumnDefinition x:Name="DetailsCol" Width="*" />
                 </Grid.ColumnDefinitions>
 
                 <ListBox x:Name="RunList" BorderThickness="0" Background="Transparent" SelectionChanged="OnRunSelected"
@@ -59,7 +72,7 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                     <ui:SymbolIcon Symbol="{Binding SourceSymbol}" FontSize="14" Foreground="{DynamicResource DsTextTertiaryBrush}" ToolTip="{Binding SourceText}" Margin="0,0,8,0" />
-                                    <TextBlock Text="{Binding Duration}" FontSize="{DynamicResource DsFontSizeReadable}" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding Duration}" FontSize="{DynamicResource DsFontSizeReadable}" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource DsTextSecondaryBrush}" />
                                 </StackPanel>
                             </Grid>
                         </DataTemplate>
@@ -78,15 +91,15 @@
                 <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                     <ui:SymbolIcon Symbol="History24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
-                <TextBlock x:Name="EmptyTitle" Text="{local:Str RunHistoryPage_NothingHasRunYet2}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" />
+                <TextBlock x:Name="EmptyTitle" Text="{local:Str RunHistoryPage_NothingHasRunYet2}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock x:Name="EmptyText" Text="{local:Str RunHistoryPage_WhenYouRunA2}"
                            Style="{StaticResource SecondaryText}" TextAlignment="Center" />
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
-                    <ui:Button x:Name="EmptyClearFiltersButton" Content="{local:Str RunHistoryPage_ClearFilters}" Appearance="Primary" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearFilters" Visibility="Collapsed"
+                <WrapPanel HorizontalAlignment="Center" Margin="0,16,0,0">
+                    <ui:Button x:Name="EmptyClearFiltersButton" Content="{local:Str RunHistoryPage_ClearFilters}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearFilters" Visibility="Collapsed"
                                AutomationProperties.Name="{local:Str RunHistoryPage_ClearFilters}" />
-                    <ui:Button x:Name="EmptyOpenButton" Content="{local:Str RunHistoryPage_OpenShortcuts}" Icon="{ui:SymbolIcon Library24}" Click="OnOpenShortcuts"
+                    <ui:Button x:Name="EmptyOpenButton" Content="{local:Str RunHistoryPage_OpenShortcuts}" Margin="5,0,5,8" Icon="{ui:SymbolIcon Library24}" Click="OnOpenShortcuts"
                                ToolTip="{local:Str RunHistoryPage_OpenShortcutsTip}" AutomationProperties.Name="{local:Str RunHistoryPage_OpenShortcuts}" AutomationProperties.HelpText="{local:Str RunHistoryPage_OpenShortcutsTip}" />
-                </StackPanel>
+                </WrapPanel>
             </StackPanel>
         </Grid>
     </Grid>

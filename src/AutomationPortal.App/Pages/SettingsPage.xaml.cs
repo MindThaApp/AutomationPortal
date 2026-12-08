@@ -27,13 +27,24 @@ public partial class SettingsPage : UserControl, IAppPage
         _onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(Load);
         _onHotkeyProblemsChanged = (_, _) => Dispatcher.BeginInvoke(ShowHotkeyProblems);
         _onPlanChanged = (_, _) => Dispatcher.BeginInvoke(ShowTrialLine);
-        Loaded += (_, _) => Subscribe();
+        Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
         Unloaded += (_, _) => Unsubscribe();
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
         AiHost.Children.Add(new AiSettingsPanel(host));
         ConnectedHost.Children.Add(new ConnectedAppsPanel());
         PlanHost.Children.Add(new PlanSettingsPanel(host));
         BuildSectionJump();
         Load();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var narrow = ActualWidth > 0 && ActualWidth < 560;
+        var boxWidth = narrow ? 150.0 : 220.0;
+        foreach (var c in new FrameworkElement[] { ThemeBox, AccentBox, MaterialBox, CornerBox, DensityBox, TextSizeBox, MotionBox, TileLookBox, QuickRunKey, SelectionKey, PanelKey })
+            c.Width = boxWidth;
+        LinksModeBox.MinWidth = narrow ? 130.0 : 170.0;
+        SettingsStack.Margin = narrow ? new Thickness(16, 16, 16, 24) : new Thickness(32, 20, 32, 32);
     }
 
     private void Subscribe()

@@ -76,8 +76,55 @@ public partial class SnippetsPage : UserControl, IAppPage
             _reloadQueued = true;
             Dispatcher.BeginInvoke(() => { _reloadQueued = false; if (!_saveTimer.IsEnabled) Reload(); });
         };
-        Loaded += (_, _) => Subscribe();
+        Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
         Unloaded += (_, _) => Unsubscribe();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var w = ActualWidth;
+        var narrowHeader = w > 0 && w < 560;
+        Grid.SetRow(NewSnippetButton, narrowHeader ? 1 : 0);
+        Grid.SetColumn(NewSnippetButton, narrowHeader ? 0 : 1);
+        Grid.SetColumnSpan(NewSnippetButton, narrowHeader ? 2 : 1);
+        NewSnippetButton.HorizontalAlignment = narrowHeader ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        NewSnippetButton.Margin = narrowHeader ? new Thickness(0, 8, 0, 0) : new Thickness(12, 0, 0, 0);
+
+        var narrow = w > 0 && w < 740;
+        if (narrow)
+        {
+            ListCol.Width = new GridLength(1, GridUnitType.Star);
+            ListCol.MinWidth = 0;
+            GapCol.Width = new GridLength(0);
+            EditorCol.Width = new GridLength(0);
+            ListRow.Height = GridLength.Auto;
+            GapRow.Height = new GridLength(12);
+            EditorRow.Height = new GridLength(1, GridUnitType.Star);
+            ListPane.MaxHeight = 220;
+            Grid.SetRow(EditorCard, 2);
+            Grid.SetColumn(EditorCard, 0);
+        }
+        else
+        {
+            ListCol.Width = new GridLength(360);
+            ListCol.MinWidth = 260;
+            GapCol.Width = new GridLength(14);
+            EditorCol.Width = new GridLength(1, GridUnitType.Star);
+            ListRow.Height = new GridLength(1, GridUnitType.Star);
+            GapRow.Height = new GridLength(0);
+            EditorRow.Height = new GridLength(0);
+            ListPane.MaxHeight = double.PositiveInfinity;
+            Grid.SetRow(EditorCard, 0);
+            Grid.SetColumn(EditorCard, 2);
+        }
+
+        var stackFields = w > 0 && w < 620;
+        AbbrFolderGap.Width = new GridLength(stackFields ? 0 : 12);
+        FolderCol.Width = stackFields ? new GridLength(0) : new GridLength(200);
+        Grid.SetRow(FolderPanel, stackFields ? 1 : 0);
+        Grid.SetColumn(FolderPanel, stackFields ? 0 : 2);
+        FolderPanel.Margin = stackFields ? new Thickness(0, 10, 0, 0) : new Thickness(0);
     }
 
     private void Subscribe()

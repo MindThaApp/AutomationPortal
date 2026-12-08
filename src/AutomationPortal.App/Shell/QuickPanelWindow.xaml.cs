@@ -105,7 +105,9 @@ public partial class QuickPanelWindow : LightDismissWindow
     private void RefreshPause()
     {
         var paused = _host.Settings.Current.AutomationsPaused;
-        PauseButton.Content = paused ? Strings.Get("QuickPanelWindow_ResumeAutomations") : Strings.Get("TrayService_PauseAutomations");
+        var label = paused ? Strings.Get("QuickPanelWindow_ResumeAutomations") : Strings.Get("TrayService_PauseAutomations");
+        PauseButton.Content = label;
+        System.Windows.Automation.AutomationProperties.SetName(PauseButton, label);
         PauseButton.Icon = new SymbolIcon(paused ? SymbolRegular.Play24 : SymbolRegular.Pause24);
         var tip = Strings.Get(paused ? "QuickPanelWindow_ResumeAutomations_Tip" : "QuickPanelWindow_PauseAutomations_Tip");
         PauseButton.ToolTip = tip;

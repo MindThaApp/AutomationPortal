@@ -137,7 +137,12 @@ public sealed class WhatsNewWindow : FluentWindow
 
     private static FrameworkElement Pad(FrameworkElement e, double l, double t, double r, double b) { e.Margin = new Thickness(l, t, r, b); return e; }
 
-    private System.Windows.Controls.TextBlock Heading(string text) => Ui.Text(text, false, Fs(TypeRamp.PanelTitle), FontWeights.SemiBold);
+    private System.Windows.Controls.TextBlock Heading(string text)
+    {
+        var t = Ui.Text(text, false, Fs(TypeRamp.PanelTitle), FontWeights.SemiBold);
+        AutomationProperties.SetHeadingLevel(t, System.Windows.Automation.AutomationHeadingLevel.Level2);
+        return t;
+    }
 
     private FrameworkElement Bullet(string text)
     {

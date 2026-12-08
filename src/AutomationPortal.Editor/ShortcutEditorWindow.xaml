@@ -5,7 +5,7 @@
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  xmlns:local="clr-namespace:AutomationPortal.Editor"
                  xmlns:views="clr-namespace:AutomationPortal.Editor.UI"
-                 Width="1220" Height="800" MinWidth="860" MinHeight="540"
+                 Width="1220" Height="800" MinWidth="560" MinHeight="500"
                  WindowStartupLocation="CenterOwner"
                  WindowBackdropType="Mica"
                  ExtendsContentIntoTitleBar="True"
@@ -57,6 +57,10 @@
 
         <!-- header -->
         <Grid Grid.Row="1" Margin="22,4,20,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -64,6 +68,7 @@
             </Grid.ColumnDefinitions>
 
             <Button x:Name="IconButton" Grid.Column="0" Padding="0" Margin="0,0,14,0" Width="52" Height="52" Background="Transparent" BorderThickness="0"
+                    FocusVisualStyle="{DynamicResource DsFocusVisual}"
                     ToolTip="Change the icon and color" AutomationProperties.Name="Change icon and color" Cursor="Hand" Focusable="True">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
@@ -90,38 +95,31 @@
                 <TextBlock x:Name="SaveText" FontSize="{DynamicResource DsFontSizeReadable}" Margin="6,2,0,0" Foreground="{DynamicResource DsTextSecondaryBrush}" />
             </StackPanel>
 
-            <Grid Grid.Column="2" VerticalAlignment="Center">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <ui:Button x:Name="RunButton" Grid.Column="0" Appearance="Primary" Content="_Run" AutomationProperties.Name="Run" Icon="{ui:SymbolIcon Play24}" Margin="0,0,1,0" Padding="16,7"
-                           ToolTip="{local:Str ShortcutEditorWindow_RunThisShortcutF5}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_RunThisShortcutF5}"
-                           AutomationProperties.AcceleratorKey="F5" />
-                <ui:Button x:Name="RunMenuButton" Grid.Column="1" Appearance="Primary" Icon="{ui:SymbolIcon ChevronDown20}" Margin="0,0,8,0" Padding="8,7" Width="32"
-                           ToolTip="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}"
-                           AutomationProperties.Name="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}" />
-                <ui:Button x:Name="DryRunButton" Grid.Column="2" Appearance="Secondary" Content="{local:Str DryRun_Button}" AutomationProperties.Name="{local:Str DryRun_Button}"
-                           Icon="{ui:SymbolIcon Eye24}" Margin="0,0,8,0" Padding="14,7"
+            <WrapPanel x:Name="HeaderToolbar" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" Margin="0,2,8,2">
+                    <ui:Button x:Name="RunButton" Appearance="Primary" Content="_Run" AutomationProperties.Name="Run" Icon="{ui:SymbolIcon Play24}" Margin="0,0,1,0" Padding="16,7"
+                               ToolTip="{local:Str ShortcutEditorWindow_RunThisShortcutF5}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_RunThisShortcutF5}"
+                               AutomationProperties.AcceleratorKey="F5" />
+                    <ui:Button x:Name="RunMenuButton" Appearance="Primary" Icon="{ui:SymbolIcon ChevronDown20}" Padding="8,7" Width="32"
+                               ToolTip="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}"
+                               AutomationProperties.Name="{local:Str ShortcutEditorWindow_MoreWaysToRunTip}" />
+                </StackPanel>
+                <ui:Button x:Name="DryRunButton" Appearance="Secondary" Content="{local:Str DryRun_Button}" AutomationProperties.Name="{local:Str DryRun_Button}"
+                           Icon="{ui:SymbolIcon Eye24}" Margin="0,2,8,2" Padding="14,7"
                            ToolTip="{local:Str DryRun_ButtonTip}" AutomationProperties.HelpText="{local:Str DryRun_ButtonTip}" />
-                <ui:Button x:Name="NextStepButton" Grid.Column="3" Appearance="Primary" Content="{local:Str DryRun_NextStep}" Margin="0,0,8,0" Padding="14,7" Visibility="Collapsed"
+                <ui:Button x:Name="NextStepButton" Appearance="Primary" Content="{local:Str DryRun_NextStep}" Margin="0,2,8,2" Padding="14,7" Visibility="Collapsed"
                            ToolTip="{local:Str StepThrough_NextTip}" AutomationProperties.Name="{local:Str DryRun_NextStepName}"
                            AutomationProperties.HelpText="{local:Str StepThrough_NextTip}" />
-                <ui:Button x:Name="RunToEndButton" Grid.Column="4" Appearance="Secondary" Content="{local:Str DryRun_RunToEnd}" Margin="0,0,8,0" Padding="14,7" Visibility="Collapsed"
+                <ui:Button x:Name="RunToEndButton" Appearance="Secondary" Content="{local:Str DryRun_RunToEnd}" Margin="0,2,8,2" Padding="14,7" Visibility="Collapsed"
                            ToolTip="{local:Str StepThrough_RunToEndTip}" AutomationProperties.Name="{local:Str DryRun_RunToEndName}"
                            AutomationProperties.HelpText="{local:Str StepThrough_RunToEndTip}" />
-                <ui:Button x:Name="DetailsButton" Grid.Column="5" Appearance="Secondary" Content="_Details" AutomationProperties.Name="Details" Icon="{ui:SymbolIcon Info24}" Margin="0,0,8,0" Padding="14,7"
+                <ui:Button x:Name="DetailsButton" Appearance="Secondary" Content="_Details" AutomationProperties.Name="Details" Icon="{ui:SymbolIcon Info24}" Margin="0,2,8,2" Padding="14,7"
                            ToolTip="{local:Str ShortcutEditorWindow_DetailsTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_DetailsTip}"
                            AutomationProperties.AcceleratorKey="Alt+D" />
-                <ui:Button x:Name="MoreButton" Grid.Column="6" Appearance="Transparent" Icon="{ui:SymbolIcon MoreHorizontal24}" Width="38" Height="36" Padding="0"
+                <ui:Button x:Name="MoreButton" Appearance="Transparent" Icon="{ui:SymbolIcon MoreHorizontal24}" Width="38" Height="36" Margin="0,2,0,2" Padding="0"
                            ToolTip="{local:Str ShortcutEditorWindow_MoreTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_MoreTip}"
                            AutomationProperties.AcceleratorKey="F10" AutomationProperties.Name="More options" />
-            </Grid>
+            </WrapPanel>
         </Grid>
 
         <!-- dry-run / step-through bar -->
@@ -139,7 +137,7 @@
                 <TextBlock x:Name="DryRunStatusText" Grid.Column="1" Text="{local:Str DryRun_BarTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                            Foreground="{DynamicResource DsTextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="0,0,12,0" />
                 <ui:Button x:Name="DryRunNextButton" Grid.Column="2" Appearance="Primary" Content="{local:Str DryRun_NextStep}" AutomationProperties.Name="{local:Str DryRun_NextStepName}"
-                           Icon="{ui:SymbolIcon ArrowStepIn24}" Margin="0,0,8,0" Padding="12,5" Visibility="Collapsed"
+                           Icon="{ui:SymbolIcon ArrowStepIn24}" local:RtlLayout.MirrorInRtl="True" Margin="0,0,8,0" Padding="12,5" Visibility="Collapsed"
                            ToolTip="{local:Str ActionRowView_WaitingForYouPress}" AutomationProperties.HelpText="{local:Str ActionRowView_WaitingForYouPress}" />
                 <ui:Button x:Name="DryRunContinueButton" Grid.Column="3" Appearance="Secondary" Content="{local:Str DryRun_RunToEnd}" AutomationProperties.Name="{local:Str DryRun_RunToEndName}"
                            Icon="{ui:SymbolIcon Play24}" Margin="0,0,8,0" Padding="12,5" Visibility="Collapsed"
@@ -152,10 +150,15 @@
 
         <!-- body -->
         <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition x:Name="BodyDividerRow" Height="0" />
+                <RowDefinition x:Name="BottomPanelRow" Height="0" />
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="1" />
-                <ColumnDefinition Width="340" MinWidth="260" />
+                <ColumnDefinition x:Name="BodyDividerCol" Width="1" />
+                <ColumnDefinition x:Name="ActionPanelCol" Width="340" MinWidth="260" />
             </Grid.ColumnDefinitions>
 
             <Grid x:Name="LeftArea" Grid.Column="0">
@@ -198,22 +201,22 @@
 
                     <StackPanel x:Name="EmptyState" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0,40,60" MaxWidth="480" Visibility="Collapsed" />
 
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,12">
-                        <ui:Button x:Name="AddActionButton" Appearance="Secondary" Content="_Add step" AutomationProperties.Name="Add step" Icon="{ui:SymbolIcon Add24}" Padding="18,8"
+                    <WrapPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,12">
+                        <ui:Button x:Name="AddActionButton" Appearance="Secondary" Content="_Add step" AutomationProperties.Name="Add step" Icon="{ui:SymbolIcon Add24}" Margin="0,2,0,2" Padding="18,8"
                                    ToolTip="{local:Str ShortcutEditorWindow_AddStepTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_AddStepTip}"
                                    AutomationProperties.AcceleratorKey="Alt+A" />
-                        <ui:Button x:Name="RecordButton" Appearance="Secondary" Content="Re_cord what you do" AutomationProperties.Name="Record what you do" Icon="{ui:SymbolIcon Record24}" Margin="8,0,0,0" Padding="14,8"
+                        <ui:Button x:Name="RecordButton" Appearance="Secondary" Content="Re_cord what you do" AutomationProperties.Name="Record what you do" Icon="{ui:SymbolIcon Record24}" Margin="8,2,0,2" Padding="14,8"
                                    ToolTip="{local:Str ShortcutEditorWindow_RecordTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_RecordTip}"
                                    AutomationProperties.AcceleratorKey="Alt+C" Visibility="Collapsed" />
-                    </StackPanel>
+                    </WrapPanel>
                 </Grid>
 
                 <ContentControl x:Name="DrawerHost" Grid.Row="1" Focusable="False" />
             </Grid>
 
-            <Border Grid.Column="1" Background="{DynamicResource DsStrokeBrush}" />
+            <Border x:Name="BodyDivider" Grid.Column="1" Background="{DynamicResource DsStrokeBrush}" />
 
-            <Border Grid.Column="2" Background="{DynamicResource LayerFillColorDefaultBrush}">
+            <Border x:Name="ActionPanelHost" Grid.Column="2" Background="{DynamicResource LayerFillColorDefaultBrush}">
                 <views:ActionPanelView x:Name="ActionPanel" />
             </Border>
         </Grid>

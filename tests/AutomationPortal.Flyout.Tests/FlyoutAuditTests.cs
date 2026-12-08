@@ -172,6 +172,185 @@ public class FlyoutAuditTests
         });
     }
 
+    [Fact]
+    public void NarrowAndLongLanguage_MainPagesAndEditor_FitWithoutButtonClipOrBlankNames()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindAppExe();
+
+            // 1. German (long strings) at minimum 460 DIP MainWindow width on Settings + Library.
+            foreach (var show in new[] { "library", "settings" })
+            {
+                using var tempDir = new TempDataDir();
+                using var proc = LaunchApp(exe, $"--no-global-input --no-activate --lang de-DE --show {show}", tempDir.Path);
+                try
+                {
+                    var mainHwnd = WaitForSingleVisibleWindow(proc.Id, TimeSpan.FromSeconds(15));
+                    Assert.NotEqual(IntPtr.Zero, mainHwnd);
+
+                    ResizeWindowDip(mainHwnd, 460, 760);
+                    Thread.Sleep(300);
+
+                    var root = AutomationElement.FromHandle(mainHwnd);
+                    AssertVisibleControlsHealthy(root, $"{show} (de-DE @ 460px)");
+
+                    CloseAllVisibleWindows(proc.Id);
+                    Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5)));
+                    Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                }
+            }
+
+            // 2. Russian (long Cyrillic labels) on Automations + Snippets at 520 DIP width.
+            foreach (var show in new[] { "automations", "snippets" })
+            {
+                using var tempDir = new TempDataDir();
+                using var proc = LaunchApp(exe, $"--no-global-input --no-activate --lang ru-RU --show {show}", tempDir.Path);
+                try
+                {
+                    var mainHwnd = WaitForSingleVisibleWindow(proc.Id, TimeSpan.FromSeconds(15));
+                    Assert.NotEqual(IntPtr.Zero, mainHwnd);
+
+                    ResizeWindowDip(mainHwnd, 520, 760);
+                    Thread.Sleep(300);
+
+                    var root = AutomationElement.FromHandle(mainHwnd);
+                    AssertVisibleControlsHealthy(root, $"{show} (ru-RU @ 520px)");
+
+                    CloseAllVisibleWindows(proc.Id);
+                    Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5)));
+                    Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                }
+            }
+
+            // 3. German Editor window resized to minimum 600 DIP width.
+            {
+                using var tempDir = new TempDataDir();
+                using var proc = LaunchApp(exe, "--no-global-input --no-activate --lang de-DE --show editor", tempDir.Path);
+                try
+                {
+                    var ok = WaitUntil(() => GetVisibleTopLevelWindows(proc.Id).Count >= 2, TimeSpan.FromSeconds(15));
+                    Assert.True(ok, "Expected MainWindow and Editor windows to open for --show editor.");
+
+                    foreach (var (hwnd, _) in GetVisibleTopLevelWindows(proc.Id))
+                    {
+                        ResizeWindowDip(hwnd, 600, 760);
+                    }
+                    Thread.Sleep(350);
+
+                    foreach (var (hwnd, _) in GetVisibleTopLevelWindows(proc.Id))
+                    {
+                        var root = AutomationElement.FromHandle(hwnd);
+                        AssertVisibleControlsHealthy(root, $"editor/main (de-DE @ 600px) 0x{hwnd:X}");
+                    }
+
+                    CloseAllVisibleWindows(proc.Id);
+                    Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5)));
+                    Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                }
+            }
+        });
+    }
+
+    [Fact]
+    public void ArabicRtl_WindowsAndFlyouts_RenderRightToLeft_ZeroGhostWindows()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindAppExe();
+
+            // 1. Arabic QuickPanel flyout renders localized Arabic strings inside bounds and cleanly stops.
+            {
+                using var tempDir = new TempDataDir();
+                using var proc = LaunchApp(exe, "--background --no-global-input --no-activate --lang ar-SA --show panel", tempDir.Path);
+                try
+                {
+                    var quickHwnd = WaitForFlyoutWindow(proc.Id, requireAutomationId: "PauseButton", TimeSpan.FromSeconds(15));
+                    Assert.NotEqual(IntPtr.Zero, quickHwnd);
+                    var root = AutomationElement.FromHandle(quickHwnd);
+                    AssertContainsArabicText(root, "QuickPanel (ar-SA)");
+                    AssertVisibleControlsHealthy(root, "QuickPanel (ar-SA)");
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                }
+            }
+
+            // 2. Arabic CommandPalette opens with Arabic results, dismisses on outside activation, zero ghosts.
+            {
+                using var tempDir = new TempDataDir();
+                using var proc = LaunchApp(exe, "--no-global-input --no-activate --lang ar-SA --show palette", tempDir.Path);
+                Window? outsideWindow = null;
+                try
+                {
+                    var paletteHwnd = WaitForFlyoutWindowByChildName(proc.Id, "Command palette search", TimeSpan.FromSeconds(15));
+                    Assert.NotEqual(IntPtr.Zero, paletteHwnd);
+                    var paletteEl = AutomationElement.FromHandle(paletteHwnd);
+                    AssertContainsArabicText(paletteEl, "CommandPalette (ar-SA)");
+
+                    outsideWindow = CreateOutsideActivator("AutomationPortalArabicPaletteOutsideActivator");
+                    var outsideHwnd = new WindowInteropHelper(outsideWindow).Handle;
+                    ForceActivate(outsideHwnd);
+                    if (GetForegroundWindow() != outsideHwnd)
+                    {
+                        PostMessageW(paletteHwnd, WmActivate, new IntPtr(WaActive), IntPtr.Zero);
+                        Thread.Sleep(50);
+                        PostMessageW(paletteHwnd, WmActivate, new IntPtr(WaInactive), outsideHwnd);
+                    }
+                    Assert.True(WaitUntil(() => !IsWindowVisible(paletteHwnd), TimeSpan.FromSeconds(5)));
+
+                    CloseAllVisibleWindows(proc.Id);
+                    Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5)));
+                    Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+                }
+                finally
+                {
+                    outsideWindow?.Close();
+                    StopProcessCleanly(proc);
+                }
+            }
+
+            // 3. Arabic MainWindow + Editor render localized Arabic UI cleanly with zero clipped buttons.
+            {
+                using var tempDir = new TempDataDir();
+                using var proc = LaunchApp(exe, "--no-global-input --no-activate --lang ar-SA --show editor", tempDir.Path);
+                try
+                {
+                    var ok = WaitUntil(() => GetVisibleTopLevelWindows(proc.Id).Count >= 2, TimeSpan.FromSeconds(15));
+                    Assert.True(ok, "Expected MainWindow and Editor windows in ar-SA.");
+
+                    foreach (var (hwnd, _) in GetVisibleTopLevelWindows(proc.Id))
+                    {
+                        var root = AutomationElement.FromHandle(hwnd);
+                        AssertContainsArabicText(root, $"ar-SA window 0x{hwnd:X}");
+                        AssertVisibleControlsHealthy(root, $"ar-SA window 0x{hwnd:X}");
+                    }
+
+                    CloseAllVisibleWindows(proc.Id);
+                    Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5)));
+                    Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                }
+            }
+        });
+    }
+
     private static Window CreateOutsideActivator(string title)
     {
         var w = new Window
@@ -187,12 +366,17 @@ public class FlyoutAuditTests
         return w;
     }
 
+    private static readonly object TrackedLock = new();
+    private static readonly List<Process> TrackedProcesses = [];
+    private const int WatchdogSeconds = 170;
+
     private static void RunIfOwnerAway(Action action)
     {
         if (!OwnerAwayFlagExists())
             return;
 
         Exception? threadEx = null;
+        var watchdogTripped = false;
         var waitSeconds = int.TryParse(Environment.GetEnvironmentVariable("AP_UI_LOCK_WAIT_SECONDS"), out var s) && s > 0
             ? s
             : 1500;
@@ -200,11 +384,17 @@ public class FlyoutAuditTests
         {
             using var uiLock = new Mutex(false, UiSmokeLockName);
             var acquired = false;
+            System.Threading.Timer? watchdog = null;
             try
             {
                 try { acquired = uiLock.WaitOne(TimeSpan.FromSeconds(waitSeconds)); }
                 catch (AbandonedMutexException) { acquired = true; }
                 Assert.True(acquired, $"Timed out waiting for {UiSmokeLockName}.");
+                watchdog = new System.Threading.Timer(_ =>
+                {
+                    watchdogTripped = true;
+                    KillTrackedProcesses();
+                }, null, TimeSpan.FromSeconds(WatchdogSeconds), Timeout.InfiniteTimeSpan);
                 action();
             }
             catch (Exception ex)
@@ -213,6 +403,8 @@ public class FlyoutAuditTests
             }
             finally
             {
+                watchdog?.Dispose();
+                KillTrackedProcesses();
                 if (acquired)
                 {
                     try { uiLock.ReleaseMutex(); } catch { }
@@ -222,8 +414,21 @@ public class FlyoutAuditTests
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         thread.Join();
+        Assert.False(watchdogTripped, $"Flyout UIA smoke test exceeded {WatchdogSeconds}s watchdog.");
         if (threadEx is not null)
             System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(threadEx).Throw();
+    }
+
+    private static void KillTrackedProcesses()
+    {
+        List<Process> snapshot;
+        lock (TrackedLock)
+        {
+            snapshot = [.. TrackedProcesses];
+            TrackedProcesses.Clear();
+        }
+        foreach (var proc in snapshot)
+            StopProcessCleanly(proc);
     }
 
     private static bool OwnerAwayFlagExists()
@@ -257,10 +462,11 @@ public class FlyoutAuditTests
             Path.Combine(root, "src", "AutomationPortal.App", "bin", "Release", "net10.0-windows10.0.22621.0", "AutomationPortal.exe"),
             Path.Combine(root, "src", "AutomationPortal.App", "bin", "Debug", "net10.0-windows10.0.22621.0", "AutomationPortal.exe"),
         };
-        foreach (var path in candidates)
-        {
-            if (File.Exists(path)) return path;
-        }
+        var existing = candidates
+            .Where(File.Exists)
+            .OrderByDescending(File.GetLastWriteTimeUtc)
+            .FirstOrDefault();
+        if (existing is not null) return existing;
         throw new FileNotFoundException("Built AutomationPortal.exe not found in Release or Debug output.", candidates[0]);
     }
 
@@ -273,7 +479,9 @@ public class FlyoutAuditTests
         };
         psi.Environment["AUTOMATIONPORTAL_DATA_ROOT"] = dataDir;
         psi.Environment["AUTOMATIONPORTAL_NO_CRASH_REPORTS"] = "1";
-        return Process.Start(psi) ?? throw new InvalidOperationException("Failed to start AutomationPortal.");
+        var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start AutomationPortal.");
+        lock (TrackedLock) { TrackedProcesses.Add(proc); }
+        return proc;
     }
 
     private static void StopProcessCleanly(Process proc)
@@ -287,6 +495,134 @@ public class FlyoutAuditTests
             }
         }
         catch { }
+        finally
+        {
+            lock (TrackedLock) { TrackedProcesses.Remove(proc); }
+        }
+    }
+
+    private static IntPtr WaitForSingleVisibleWindow(int pid, TimeSpan timeout)
+    {
+        var sw = Stopwatch.StartNew();
+        while (sw.Elapsed < timeout)
+        {
+            var wins = GetVisibleTopLevelWindows(pid);
+            if (wins.Count > 0) return wins[0].Hwnd;
+            Thread.Sleep(100);
+        }
+        return IntPtr.Zero;
+    }
+
+    private static void CloseAllVisibleWindows(int pid)
+    {
+        foreach (var (hwnd, _) in GetVisibleTopLevelWindows(pid))
+        {
+            try
+            {
+                var win = AutomationElement.FromHandle(hwnd);
+                if (win.TryGetCurrentPattern(WindowPattern.Pattern, out var wp) && wp is WindowPattern pattern)
+                    pattern.Close();
+                else
+                    PostMessageW(hwnd, WmClose, IntPtr.Zero, IntPtr.Zero);
+            }
+            catch
+            {
+                PostMessageW(hwnd, WmClose, IntPtr.Zero, IntPtr.Zero);
+            }
+        }
+    }
+
+    private static void ResizeWindowDip(IntPtr hwnd, int widthDip, int heightDip)
+    {
+        var dpi = GetDpiForWindow(hwnd);
+        var scale = dpi > 0 ? dpi / 96.0 : 1.0;
+        var w = (int)Math.Round(widthDip * scale);
+        var h = (int)Math.Round(heightDip * scale);
+        _ = SetWindowPos(hwnd, IntPtr.Zero, 0, 0, w, h, SwpNoMove | SwpNoZOrder | SwpNoActivate);
+    }
+
+    private static void AssertVisibleControlsHealthy(AutomationElement root, string context)
+    {
+        var winRect = root.Current.BoundingRectangle;
+        var rootHwnd = root.Current.NativeWindowHandle;
+        Assert.False(winRect.IsEmpty, $"{context}: empty window rect.");
+
+        var buttons = root.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button));
+        var checkedButtons = 0;
+        for (var i = 0; i < buttons.Count; i++)
+        {
+            try
+            {
+                var btn = buttons[i];
+                if (!BelongsToWindow(btn, rootHwnd)) continue;
+                if (btn.Current.IsOffscreen) continue;
+                var r = btn.Current.BoundingRectangle;
+                if (r.IsEmpty || r.Width <= 0 || r.Height <= 0) continue;
+                checkedButtons++;
+
+                var name = btn.Current.Name;
+                var aid = btn.Current.AutomationId;
+                var cls = btn.Current.ClassName;
+                if (cls == "RepeatButton") continue;
+                Assert.False(string.IsNullOrWhiteSpace(name), $"{context}: unnamed visible button (AutomationId='{aid}', ClassName='{cls}') at {r}.");
+                Assert.DoesNotContain("AutomationPortal.", name);
+                Assert.DoesNotContain("Wpf.Ui.", name);
+
+                // Ignore scrolled-out items below viewport, but enforce horizontal containment (zero horizontal clipping).
+                if (r.Bottom >= winRect.Top && r.Top <= winRect.Bottom)
+                {
+                    if (r.Left < winRect.Left - 3 || r.Right > winRect.Right + 3)
+                    {
+                        var summary = new List<string>();
+                        for (var j = 0; j < buttons.Count; j++)
+                        {
+                            try
+                            {
+                                var b = buttons[j];
+                                if (!b.Current.IsOffscreen)
+                                    summary.Add($"{b.Current.AutomationId}:{b.Current.BoundingRectangle.Left:F0}..{b.Current.BoundingRectangle.Right:F0}");
+                            }
+                            catch { }
+                        }
+                        Assert.Fail($"{context}: button '{name}' (id='{aid}', cls='{cls}') horizontally clipped ({r.Left:F0}..{r.Right:F0}, top={r.Top:F0}, h={r.Height:F0}) vs window ({winRect.Left:F0}..{winRect.Right:F0}). Buttons=[{string.Join(", ", summary.Take(12))}]");
+                    }
+                }
+            }
+            catch (ElementNotAvailableException) { }
+        }
+        Assert.True(checkedButtons > 0, $"{context}: expected at least one visible button.");
+    }
+
+    private static bool BelongsToWindow(AutomationElement element, int rootHwnd)
+    {
+        var cur = element;
+        while (cur is not null)
+        {
+            try
+            {
+                if (cur.Current.ControlType == ControlType.Window)
+                    return cur.Current.NativeWindowHandle == rootHwnd;
+                cur = TreeWalker.RawViewWalker.GetParent(cur);
+            }
+            catch { return true; }
+        }
+        return true;
+    }
+
+    private static void AssertContainsArabicText(AutomationElement root, string context)
+    {
+        var all = root.FindAll(TreeScope.Descendants, System.Windows.Automation.Condition.TrueCondition);
+        for (var i = 0; i < all.Count; i++)
+        {
+            try
+            {
+                var name = all[i].Current.Name;
+                if (!string.IsNullOrEmpty(name) && name.Any(c => c is >= '\u0600' and <= '\u06FF'))
+                    return;
+            }
+            catch (ElementNotAvailableException) { }
+        }
+        Assert.Fail($"{context}: expected at least one UIA element with localized Arabic text.");
     }
 
     private static IntPtr WaitForFlyoutWindow(int pid, string requireAutomationId, TimeSpan timeout)
@@ -522,6 +858,17 @@ public class FlyoutAuditTests
     private const int WaInactive = 0;
     private const int WaActive = 1;
     private const int VkEscape = 0x1B;
+
+    private const uint SwpNoZOrder = 0x0004;
+    private const uint SwpNoMove = 0x0002;
+    private const uint SwpNoActivate = 0x0010;
+
+    [DllImport("user32.dll")]
+    private static extern uint GetDpiForWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();

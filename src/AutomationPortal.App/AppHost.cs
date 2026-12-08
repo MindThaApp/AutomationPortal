@@ -398,6 +398,7 @@ public sealed partial class AppHost : IDisposable
                 case "tour" when _customDataRoot: ShowMainWindow(); ShowTour(); break;
                 case "welcome" when _customDataRoot: ShowMainWindow(); ShowWelcome(); break;
                 case "palette": ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => MainWindow?.OpenPalette()); break;
+                case "editor" when _customDataRoot: ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => EditorLauncher.OpenNew(null)); break;
             }
         });
     }

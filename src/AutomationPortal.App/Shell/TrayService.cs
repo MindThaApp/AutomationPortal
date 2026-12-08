@@ -166,7 +166,7 @@ public sealed class TrayService : IDisposable
 
     private ContextMenu BuildMenu()
     {
-        var menu = new ContextMenu();
+        var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
         Wpf.Ui.Controls.MenuItem Add(ItemsControl parent, string header, SymbolRegular icon, Action action)
         {
             var mi = new Wpf.Ui.Controls.MenuItem { Header = header, Icon = new SymbolIcon(icon) };

@@ -61,7 +61,7 @@ public static class KeySheet
     {
         var win = new FluentWindow
         {
-            Title = Strings.Get("KeySheet_KeyboardShortcuts"), Width = 560, Height = 640, MinWidth = 380, ShowInTaskbar = false, ResizeMode = ResizeMode.CanResize,
+            Title = Strings.Get("KeySheet_KeyboardShortcuts"), Width = Math.Min(560, SystemParameters.WorkArea.Width * 0.95), Height = Math.Min(640, SystemParameters.WorkArea.Height * 0.92), MinWidth = 380, ShowInTaskbar = false, ResizeMode = ResizeMode.CanResize,
             WindowBackdropType = WindowBackdropType.Mica, ExtendsContentIntoTitleBar = true, UseLayoutRounding = true,
         };
         win.SetResourceReference(Control.BackgroundProperty, "ApplicationBackgroundBrush");
@@ -79,6 +79,7 @@ public static class KeySheet
         foreach (var g in Groups)
         {
             var h = Ui.Text(g.Title, Ui.Primary, 16, FontWeights.SemiBold);
+            System.Windows.Automation.AutomationProperties.SetHeadingLevel(h, System.Windows.Automation.AutomationHeadingLevel.Level2);
             h.Margin = new Thickness(0, 14, 0, 6);
             stack.Children.Add(h);
             var grid = new Grid();
@@ -88,7 +89,8 @@ public static class KeySheet
             foreach (var (keys, what) in g.Rows)
             {
                 grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                var k = Ui.Text(keys, Ui.Primary, 13, FontWeights.SemiBold, wrap: true);
+                var k = RtlLayout.KeepLtr(Ui.Text(keys, Ui.Primary, 13, FontWeights.SemiBold, wrap: true));
+                k.HorizontalAlignment = HorizontalAlignment.Left;
                 k.Margin = new Thickness(0, 3, 12, 3);
                 var w = Ui.Text(what, Ui.Secondary, 13, wrap: true);
                 w.Margin = new Thickness(0, 3, 0, 3);

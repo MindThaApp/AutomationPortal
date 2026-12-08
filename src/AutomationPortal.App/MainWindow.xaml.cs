@@ -71,14 +71,67 @@ public partial class MainWindow : FluentWindow
             _relatedSuggestCts?.Dispose();
             _relatedSuggestCts = null;
         };
-        Loaded += (_, _) => NavigateTo(_current);
+        Nav.Loaded += (_, _) => EnsureNavTemplateButtonNames();
+        Loaded += (_, _) => { UpdateResponsiveLayout(); EnsureNavTemplateButtonNames(); NavigateTo(_current); };
         PreviewKeyDown += OnWindowKeyDown;
         StateChanged += (_, _) => RememberNormalRect();
         LocationChanged += (_, _) => RememberNormalRect();
-        SizeChanged += (_, _) => RememberNormalRect();
+        SizeChanged += (_, _) => { RememberNormalRect(); UpdateResponsiveLayout(); };
     }
 
-    private void ShowUpdateBanner() => UpdateBanner.Visibility = _host.UpdateNoticeVersion is null ? Visibility.Collapsed : Visibility.Visible;
+    private void UpdateResponsiveLayout()
+    {
+        var w = ActualWidth > 0 ? ActualWidth : Width;
+        var narrow = w < 820;
+        var targetMode = narrow ? NavigationViewPaneDisplayMode.LeftMinimal : NavigationViewPaneDisplayMode.Left;
+        if (Nav.PaneDisplayMode != targetMode)
+        {
+            Nav.PaneDisplayMode = targetMode;
+            Nav.IsPaneOpen = !narrow;
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, EnsureNavTemplateButtonNames);
+        }
+        if (w < 520)
+        {
+            SearchBox.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            SearchBox.Visibility = Visibility.Visible;
+            SearchBox.Width = Math.Clamp(w - 420, 120, 380);
+        }
+    }
+
+    private void ShowUpdateBanner()
+    {
+        EnsureNavTemplateButtonNames();
+        UpdateBanner.Visibility = _host.UpdateNoticeVersion is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void EnsureNavTemplateButtonNames()
+    {
+        var stack = new Stack<DependencyObject>();
+        stack.Push(Nav);
+        while (stack.Count > 0)
+        {
+            var cur = stack.Pop();
+            if (cur is System.Windows.Controls.Primitives.ButtonBase btn && string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(btn)))
+            {
+                var aid = System.Windows.Automation.AutomationProperties.GetAutomationId(btn);
+                var id = !string.IsNullOrEmpty(aid) ? aid : btn.Name;
+                var label = id switch
+                {
+                    "NavigationToggleButton" or "PART_TogglePaneButton" or "TogglePaneButton" => "Navigation",
+                    "PART_BackButton" or "BackButton" => Strings.Get("Tour_Back"),
+                    _ => null,
+                };
+                if (!string.IsNullOrWhiteSpace(label))
+                    System.Windows.Automation.AutomationProperties.SetName(btn, label);
+            }
+            var count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(cur);
+            for (var i = 0; i < count; i++)
+                stack.Push(System.Windows.Media.VisualTreeHelper.GetChild(cur, i));
+        }
+    }
     private void OnUpdateNow(object sender, RoutedEventArgs e) => _host.OpenStorePage();
     private void OnUpdateLater(object sender, RoutedEventArgs e) => _host.DismissUpdateNotice();
 
@@ -179,7 +232,7 @@ public partial class MainWindow : FluentWindow
             Width = 28, Height = 28, Padding = new Thickness(0), Background = System.Windows.Media.Brushes.Transparent,
             BorderThickness = new Thickness(0), ToolTip = Strings.Get("MainWindow_NewFolder2"), HorizontalAlignment = HorizontalAlignment.Right,
         };
-        System.Windows.Automation.AutomationProperties.SetName(add, "New folder");
+        System.Windows.Automation.AutomationProperties.SetName(add, Strings.Get("MainWindow_NewFolder"));
         add.Click += async (_, _) => await CreateFolderAsync();
         var row = new System.Windows.Controls.Grid { Margin = new Thickness(14, 4, 6, 0) };
         row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition());
@@ -341,7 +394,7 @@ public partial class MainWindow : FluentWindow
 
     private ContextMenu BuildFolderMenu(ShortcutFolder f)
     {
-        var menu = new ContextMenu();
+        var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
         var rename = new Wpf.Ui.Controls.MenuItem { Header = "Rename", Icon = new SymbolIcon(SymbolRegular.Rename24) };
         rename.Click += async (_, _) => await RenameFolderAsync(f.Id);
         var icon = new Wpf.Ui.Controls.MenuItem { Header = Strings.Get("MainWindow_ChangeIcon"), Icon = new SymbolIcon(SymbolRegular.Emoji24) };
@@ -499,7 +552,7 @@ public partial class MainWindow : FluentWindow
             if (_current.Page == AppPage.Settings && !SearchBox.IsKeyboardFocusWithin && GetPage<SettingsPage>() is { } settings)
                 settings.FocusSearch();
             else
-                SearchBox.Focus();
+                if (SearchBox.IsVisible) SearchBox.Focus(); else OpenPalette();
             e.Handled = true;
         }
         else if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.Control)

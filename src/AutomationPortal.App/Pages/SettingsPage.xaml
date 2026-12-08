@@ -19,9 +19,9 @@
     </UserControl.Resources>
 
     <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto" IsTabStop="False">
-        <StackPanel x:Name="SettingsStack" Margin="32,20,32,32" MaxWidth="860" HorizontalAlignment="Left">
-            <TextBlock Text="{local:Str SettingsPage_Settings}" Style="{StaticResource PageTitle}" />
-            <ui:TextBox x:Name="SettingsSearchBox" Margin="0,12,0,10" MaxWidth="380" Width="380" HorizontalAlignment="Left"
+        <StackPanel x:Name="SettingsStack" Margin="32,20,32,32" MaxWidth="860" HorizontalAlignment="Stretch">
+            <TextBlock Text="{local:Str SettingsPage_Settings}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
+            <ui:TextBox x:Name="SettingsSearchBox" Margin="0,12,0,10" MaxWidth="380" HorizontalAlignment="Stretch"
                         Icon="{ui:SymbolIcon Search20}" ClearButtonEnabled="True"
                         PlaceholderText="{local:Str SettingsPage_SearchSettings}"
                         ToolTip="{local:Str SettingsPage_SearchSettings_Tip}"
@@ -33,7 +33,7 @@
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
             </ItemsControl>
             <StackPanel x:Name="EmptySettingsState" Visibility="Collapsed" Margin="0,24,0,24" HorizontalAlignment="Left">
-                <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" />
+                <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch_Desc}" Style="{StaticResource SecondaryText}" Margin="0,4,0,12" />
                 <ui:Button x:Name="ClearSettingsSearchButton" Content="{local:Str SettingsPage_ClearSearch}" Appearance="Primary"
                            AutomationProperties.Name="{local:Str SettingsPage_ClearSearch}" Click="OnClearSettingsSearch" />
@@ -196,16 +196,16 @@
                         <TextBlock Text="{local:Str SettingsPage_UsedForSunriseAnd}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right">
-                  <StackPanel Orientation="Horizontal">
-                    <ui:TextBox x:Name="HomeCityBox" Width="130" PlaceholderText="{local:Str SettingsPage_CityOptional}" AutomationProperties.Name="{local:Str SettingsPage_HomeCity_Name}" LostFocus="OnHomeChanged" />
-                    <StackPanel x:Name="CoordinatesPanel" Orientation="Horizontal" Visibility="Collapsed">
-                      <ui:TextBox x:Name="HomeLatBox" Width="90" Margin="6,0,0,0" PlaceholderText="{local:Str SettingsPage_Latitude}" AutomationProperties.Name="{local:Str SettingsPage_HomeLatitudeFromMinus_Name}" LostFocus="OnHomeChanged" />
-                      <ui:TextBox x:Name="HomeLonBox" Width="90" Margin="6,0,0,0" PlaceholderText="{local:Str SettingsPage_Longitude}" AutomationProperties.Name="{local:Str SettingsPage_HomeLongitudeFromMinus_Name}" LostFocus="OnHomeChanged" />
-                    </StackPanel>
-                    <ui:Button x:Name="UseLocationButton" Content="{local:Str SettingsPage_UseMyCurrentLocation}" Margin="6,0,0,0" Click="OnUseLocation" AutomationProperties.Name="{local:Str SettingsPage_UseMyCurrentLocation_Name}" />
-                    <ui:Button x:Name="EnterCoordinatesButton" Content="{local:Str SettingsPage_EnterCoordinatesInstead}" Appearance="Transparent" Margin="6,0,0,0" Click="OnEnterCoordinates" AutomationProperties.Name="{local:Str SettingsPage_EnterCoordinatesInstead_Name}" />
-                  </StackPanel>
+                <StackPanel HorizontalAlignment="Stretch">
+                  <WrapPanel>
+                    <ui:TextBox x:Name="HomeCityBox" Width="130" Margin="0,2,6,2" PlaceholderText="{local:Str SettingsPage_CityOptional}" AutomationProperties.Name="{local:Str SettingsPage_HomeCity_Name}" LostFocus="OnHomeChanged" />
+                    <WrapPanel x:Name="CoordinatesPanel" Visibility="Collapsed">
+                      <ui:TextBox x:Name="HomeLatBox" Width="90" Margin="0,2,6,2" FlowDirection="LeftToRight" PlaceholderText="{local:Str SettingsPage_Latitude}" AutomationProperties.Name="{local:Str SettingsPage_HomeLatitudeFromMinus_Name}" LostFocus="OnHomeChanged" />
+                      <ui:TextBox x:Name="HomeLonBox" Width="90" Margin="0,2,6,2" FlowDirection="LeftToRight" PlaceholderText="{local:Str SettingsPage_Longitude}" AutomationProperties.Name="{local:Str SettingsPage_HomeLongitudeFromMinus_Name}" LostFocus="OnHomeChanged" />
+                    </WrapPanel>
+                    <ui:Button x:Name="UseLocationButton" Content="{local:Str SettingsPage_UseMyCurrentLocation}" Margin="0,2,6,2" Click="OnUseLocation" AutomationProperties.Name="{local:Str SettingsPage_UseMyCurrentLocation_Name}" />
+                    <ui:Button x:Name="EnterCoordinatesButton" Content="{local:Str SettingsPage_EnterCoordinatesInstead}" Appearance="Transparent" Margin="0,2,0,2" Click="OnEnterCoordinates" AutomationProperties.Name="{local:Str SettingsPage_EnterCoordinatesInstead_Name}" />
+                  </WrapPanel>
                   <TextBlock x:Name="HomeProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="460" HorizontalAlignment="Right" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_LocationProblem_Name}" />
                 </StackPanel>
             </ui:CardControl>
@@ -253,13 +253,13 @@
 
 <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Keyboard24}">
                 <ui:CardControl.Header>
-                    <StackPanel Orientation="Horizontal">
+                    <WrapPanel>
                         <StackPanel>
                             <TextBlock Text="{local:Str MainWindow_KeyboardShortcuts}" Style="{StaticResource CardTitle}" />
                             <TextBlock Text="{local:Str SettingsPage_KeyboardShortcutsHelp}" Style="{StaticResource CardDescription}" />
                         </StackPanel>
                         <ctl:NewBadge Introduced="1.0.9" Margin="8,0,0,0" />
-                    </StackPanel>
+                    </WrapPanel>
                 </ui:CardControl.Header>
                 <ui:Button Content="{local:Str SettingsPage_Show}" Icon="{ui:SymbolIcon Keyboard24}" Click="OnShowKeys" AutomationProperties.Name="{local:Str MainWindow_KeyboardShortcuts}" ToolTip="{local:Str SettingsPage_KeyboardShortcutsTip}" AutomationProperties.HelpText="{local:Str SettingsPage_KeyboardShortcutsTip}" />
             </ui:CardControl>
@@ -270,7 +270,7 @@
                         <TextBlock Text="{local:Str SettingsPage_RecordingKeysHelp}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <TextBlock Text="Ctrl+Alt+S   Ctrl+Alt+Esc" FontFamily="Consolas" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_RecordingKeysTip}" AutomationProperties.Name="{local:Str SettingsPage_RecordingKeysTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_RecordingKeysTip}" />
+                <TextBlock Text="Ctrl+Alt+S   Ctrl+Alt+Esc" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_RecordingKeysTip}" AutomationProperties.Name="{local:Str SettingsPage_RecordingKeysTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_RecordingKeysTip}" />
             </ui:CardControl>
             <!-- Library -->
             <TextBlock Text="{local:Str SettingsPage_LibraryAndBackup}" x:Name="SecLibrary" Style="{StaticResource SectionTitle}" />
@@ -278,13 +278,13 @@
                 <ui:CardControl.Header>
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_WhereYourShortcutsAre}" Style="{StaticResource CardTitle}" />
-                        <TextBlock x:Name="LibraryPathText" Style="{StaticResource CardDescription}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="LibraryPathText" Style="{StaticResource CardDescription}" FlowDirection="LeftToRight" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel Orientation="Horizontal">
-                    <ui:Button Content="{local:Str SettingsPage_Open}" AutomationProperties.Name="{local:Str SettingsPage_Open_Name}" Click="OnOpenLibrary" ToolTip="{local:Str SettingsPage_ShowTheFolderIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowTheFolderIn_Tip}" />
-                    <ui:Button Content="{local:Str SettingsPage_CHange}" AutomationProperties.Name="{local:Str SettingsPage_Change_Name}" Margin="8,0,0,0" Click="OnChangeLibrary" />
-                </StackPanel>
+                <WrapPanel>
+                    <ui:Button Content="{local:Str SettingsPage_Open}" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_Open_Name}" Click="OnOpenLibrary" ToolTip="{local:Str SettingsPage_ShowTheFolderIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowTheFolderIn_Tip}" />
+                    <ui:Button Content="{local:Str SettingsPage_CHange}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_Change_Name}" Click="OnChangeLibrary" />
+                </WrapPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Cloud24}">
                 <ui:CardControl.Header>
@@ -302,10 +302,10 @@
                         <TextBlock Text="{local:Str SettingsPage_SavesYourShortcutsFolders}" Style="{StaticResource CardDescription}" TextWrapping="Wrap" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel Orientation="Horizontal">
-                    <ui:Button Content="{local:Str SettingsPage_BackUpLibraryNow}" AutomationProperties.Name="{local:Str SettingsPage_BackUpLibraryNow_Name}" Click="OnBackUpLibrary" ToolTip="{local:Str SettingsPage_BackUpLibraryNow_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_BackUpLibraryNow_Tip}" />
-                    <ui:Button Content="{local:Str SettingsPage_RestoreFromABackup}" AutomationProperties.Name="{local:Str SettingsPage_RestoreFromABackup_Name}" Click="OnRestoreBackup" Margin="8,0,0,0" ToolTip="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" />
-                </StackPanel>
+                <WrapPanel>
+                    <ui:Button Content="{local:Str SettingsPage_BackUpLibraryNow}" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_BackUpLibraryNow_Name}" Click="OnBackUpLibrary" ToolTip="{local:Str SettingsPage_BackUpLibraryNow_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_BackUpLibraryNow_Tip}" />
+                    <ui:Button Content="{local:Str SettingsPage_RestoreFromABackup}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_RestoreFromABackup_Name}" Click="OnRestoreBackup" ToolTip="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" />
+                </WrapPanel>
             </ui:CardControl>
 
             <!-- Notifications -->
@@ -337,12 +337,12 @@
                         <TextBlock Text="{local:Str SettingsPage_UsedBySendTo}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ui:TextBox x:Name="TopicBox" AutomationProperties.Name="{local:Str SettingsPage_PhoneNotificationsTopic_Name}" Width="240" PlaceholderText="{local:Str SettingsPage_ForExampleMyAutomationportal}" TextChanged="OnTopicChanged" />
+                <ui:TextBox x:Name="TopicBox" AutomationProperties.Name="{local:Str SettingsPage_PhoneNotificationsTopic_Name}" MinWidth="150" MaxWidth="240" PlaceholderText="{local:Str SettingsPage_ForExampleMyAutomationportal}" TextChanged="OnTopicChanged" />
             </ui:CardControl>
 
             <!-- Links -->
             <TextBlock Text="{local:Str SettingsPage_OtherAppsAndLinks}" x:Name="SecApps" Style="{StaticResource SectionTitle}" />
-            <TextBlock Text="{local:Str SettingsPage_Links}" x:Name="SubLinks" FontWeight="SemiBold" Margin="0,10,0,6" />
+            <TextBlock Text="{local:Str SettingsPage_Links}" x:Name="SubLinks" FontWeight="SemiBold" Margin="0,10,0,6" AutomationProperties.HeadingLevel="Level3" />
             <ui:CardControl x:Name="LinksCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Link24}">
                 <ui:CardControl.Header>
                     <StackPanel>
@@ -358,11 +358,11 @@
             </ui:CardControl>
 
             <!-- Connected apps -->
-            <TextBlock Text="{local:Str SettingsPage_ConnectedApps}" x:Name="SubConnected" FontWeight="SemiBold" Margin="0,10,0,6" />
+            <TextBlock Text="{local:Str SettingsPage_ConnectedApps}" x:Name="SubConnected" FontWeight="SemiBold" Margin="0,10,0,6" AutomationProperties.HeadingLevel="Level3" />
             <StackPanel x:Name="ConnectedHost" />
 
             <!-- Apps allowed to run shortcuts -->
-            <TextBlock Text="{local:Str SettingsPage_AppsAllowedToRun}" x:Name="SubAllowedCallers" FontWeight="SemiBold" Margin="0,10,0,6" />
+            <TextBlock Text="{local:Str SettingsPage_AppsAllowedToRun}" x:Name="SubAllowedCallers" FontWeight="SemiBold" Margin="0,10,0,6" AutomationProperties.HeadingLevel="Level3" />
             <StackPanel x:Name="AllowedCallersHost" />
 
             <TextBlock Text="{local:Str SettingsPage_Models}" Style="{StaticResource SectionTitle}" x:Name="AiSection" />
@@ -376,11 +376,11 @@
                         <TextBlock Text="{local:Str SettingsPage_FastCostsLeastAnd}" Style="{StaticResource CardDescription}" TextWrapping="Wrap" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton x:Name="ModelFast" Content="{local:Str SettingsPage_Fast}" AutomationProperties.Name="{local:Str SettingsPage_Fast}" GroupName="model" Margin="0,0,4,0" Click="OnModelChanged" Tag="Fast" MinWidth="70" />
-                    <RadioButton x:Name="ModelSmart" Content="{local:Str SettingsPage_Smart}" AutomationProperties.Name="{local:Str SettingsPage_Smart}" GroupName="model" Margin="0,0,4,0" Click="OnModelChanged" Tag="Smart" MinWidth="70" />
-                    <RadioButton x:Name="ModelBest" Content="{local:Str SettingsPage_Best}" AutomationProperties.Name="{local:Str SettingsPage_Best}" GroupName="model" Click="OnModelChanged" Tag="Best" MinWidth="70" />
-                </StackPanel>
+                <WrapPanel>
+                    <RadioButton x:Name="ModelFast" Content="{local:Str SettingsPage_Fast}" AutomationProperties.Name="{local:Str SettingsPage_Fast}" GroupName="model" Margin="0,2,4,2" Click="OnModelChanged" Tag="Fast" MinWidth="70" />
+                    <RadioButton x:Name="ModelSmart" Content="{local:Str SettingsPage_Smart}" AutomationProperties.Name="{local:Str SettingsPage_Smart}" GroupName="model" Margin="0,2,4,2" Click="OnModelChanged" Tag="Smart" MinWidth="70" />
+                    <RadioButton x:Name="ModelBest" Content="{local:Str SettingsPage_Best}" AutomationProperties.Name="{local:Str SettingsPage_Best}" GroupName="model" Margin="0,2,0,2" Click="OnModelChanged" Tag="Best" MinWidth="70" />
+                </WrapPanel>
             </ui:CardControl>
 
             <!-- Actions -->
@@ -401,7 +401,7 @@
                         <TextBlock Text="{local:Str SettingsPage_CommandLineHelp}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <TextBlock Text="ap run &quot;Name&quot;" FontFamily="Consolas" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_CommandLineTip}" AutomationProperties.Name="{local:Str SettingsPage_CommandLineTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_CommandLineTip}" />
+                <TextBlock Text="ap run &quot;Name&quot;" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_CommandLineTip}" AutomationProperties.Name="{local:Str SettingsPage_CommandLineTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_CommandLineTip}" />
             </ui:CardControl>
             <!-- Privacy -->
             <TextBlock Text="{local:Str SettingsPage_Privacy}" x:Name="SecPrivacy" Style="{StaticResource SectionTitle}" />
@@ -430,18 +430,18 @@
             <ui:CardControl x:Name="RemoveCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Delete24}">
                 <ui:CardControl.Header>
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal">
+                        <WrapPanel>
 <TextBlock Text="{local:Str SettingsPage_RemoveTitle}" Style="{StaticResource CardTitle}" />
 <ctl:NewBadge Introduced="1.0.9" Margin="8,0,0,0" />
-</StackPanel>
+</WrapPanel>
                         <TextBlock Text="{local:Str SettingsPage_RemoveDescription}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel Orientation="Horizontal">
-                    <ui:Button x:Name="RestoreLinksButton" Visibility="Collapsed" Content="{local:Str SettingsPage_RestoreLinks}" Click="OnRestoreLinks" Margin="0,0,8,0" Icon="{ui:SymbolIcon ArrowUndo24}" ToolTip="{local:Str SettingsPage_RestoreLinksTip}" AutomationProperties.Name="{local:Str SettingsPage_RestoreLinks}" AutomationProperties.HelpText="{local:Str SettingsPage_RestoreLinksTip}" />
-                    <ui:Button Content="{local:Str SettingsPage_RemoveLinks}" Click="OnRemoveLinks" Margin="0,0,8,0" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinks}" ToolTip="{local:Str SettingsPage_RemoveLinks_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinks_Tip}" />
-                    <ui:Button Content="{local:Str SettingsPage_RemoveLinksAndData}" Click="OnRemoveLinksAndData" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinksAndData}" ToolTip="{local:Str SettingsPage_RemoveLinksAndData_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinksAndData_Tip}" />
-                </StackPanel>
+                <WrapPanel>
+                    <ui:Button x:Name="RestoreLinksButton" Visibility="Collapsed" Content="{local:Str SettingsPage_RestoreLinks}" Click="OnRestoreLinks" Margin="0,2,8,2" Icon="{ui:SymbolIcon ArrowUndo24}" ToolTip="{local:Str SettingsPage_RestoreLinksTip}" AutomationProperties.Name="{local:Str SettingsPage_RestoreLinks}" AutomationProperties.HelpText="{local:Str SettingsPage_RestoreLinksTip}" />
+                    <ui:Button Content="{local:Str SettingsPage_RemoveLinks}" Click="OnRemoveLinks" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinks}" ToolTip="{local:Str SettingsPage_RemoveLinks_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinks_Tip}" />
+                    <ui:Button Content="{local:Str SettingsPage_RemoveLinksAndData}" Click="OnRemoveLinksAndData" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinksAndData}" ToolTip="{local:Str SettingsPage_RemoveLinksAndData_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinksAndData_Tip}" />
+                </WrapPanel>
             </ui:CardControl>
             <!-- About -->
             <TextBlock Text="{local:Str SettingsPage_About}" x:Name="SecAbout" Style="{StaticResource SectionTitle}" />
@@ -458,14 +458,14 @@
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Text="{local:Str SettingsPage_AutomationPortalWorksOn}" Style="{StaticResource CardDescription}" Margin="0,12,0,0" />
-                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                        <ui:HyperlinkButton Content="{local:Str SettingsPage_PrivacyPolicy}" AutomationProperties.Name="{local:Str SettingsPage_PrivacyPolicy}" NavigateUri="https://mindthaapp.github.io/automation-portal/privacy.html" Margin="0,0,8,0" />
-                        <ui:Button Content="{local:Str SettingsPage_OpenDataFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenDataFolder_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Click="OnOpenData" ToolTip="{local:Str SettingsPage_OpenDataFolder_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_OpenDataFolder_Tip}" />
-                        <ui:Button Content="{local:Str SettingsPage_OpenLogFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenLogFolder_Name}" Icon="{ui:SymbolIcon DocumentText24}" Margin="8,0,0,0" Click="OnOpenLogs" />
-                        <ui:Button Content="{local:Str SettingsPage_WhatsNew}" Icon="{ui:SymbolIcon Sparkle24}" Margin="8,0,0,0" Click="OnShowWhatsNew" AutomationProperties.Name="{local:Str SettingsPage_WhatsNew_Name}" ToolTip="{local:Str SettingsPage_WhatsNew_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_WhatsNew_Tip}" />
-                        <ui:Button Content="{local:Str SettingsPage_Tour}" Icon="{ui:SymbolIcon Lightbulb24}" Margin="8,0,0,0" Click="OnShowTour" AutomationProperties.Name="{local:Str SettingsPage_Tour_Name}" ToolTip="{local:Str Tour_TakeTip}" AutomationProperties.HelpText="{local:Str Tour_TakeTip}" />
-                        <ui:Button Content="{local:Str SettingsPage_ShowWelcomeAgain}" Icon="{ui:SymbolIcon HandWave24}" Margin="8,0,0,0" Click="OnShowWelcome" AutomationProperties.Name="{local:Str SettingsPage_ShowWelcomeAgain_Name}" ToolTip="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" />
-                    </StackPanel>
+                    <WrapPanel Margin="0,12,0,0">
+                        <ui:HyperlinkButton Content="{local:Str SettingsPage_PrivacyPolicy}" AutomationProperties.Name="{local:Str SettingsPage_PrivacyPolicy}" NavigateUri="https://mindthaapp.github.io/automation-portal/privacy.html" Margin="0,2,8,2" />
+                        <ui:Button Content="{local:Str SettingsPage_OpenDataFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenDataFolder_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="0,2,8,2" Click="OnOpenData" ToolTip="{local:Str SettingsPage_OpenDataFolder_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_OpenDataFolder_Tip}" />
+                        <ui:Button Content="{local:Str SettingsPage_OpenLogFolder}" AutomationProperties.Name="{local:Str SettingsPage_OpenLogFolder_Name}" Icon="{ui:SymbolIcon DocumentText24}" Margin="0,2,8,2" Click="OnOpenLogs" />
+                        <ui:Button Content="{local:Str SettingsPage_WhatsNew}" Icon="{ui:SymbolIcon Sparkle24}" Margin="0,2,8,2" Click="OnShowWhatsNew" AutomationProperties.Name="{local:Str SettingsPage_WhatsNew_Name}" ToolTip="{local:Str SettingsPage_WhatsNew_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_WhatsNew_Tip}" />
+                        <ui:Button Content="{local:Str SettingsPage_Tour}" Icon="{ui:SymbolIcon Lightbulb24}" Margin="0,2,8,2" Click="OnShowTour" AutomationProperties.Name="{local:Str SettingsPage_Tour_Name}" ToolTip="{local:Str Tour_TakeTip}" AutomationProperties.HelpText="{local:Str Tour_TakeTip}" />
+                        <ui:Button Content="{local:Str SettingsPage_ShowWelcomeAgain}" Icon="{ui:SymbolIcon HandWave24}" Margin="0,2,0,2" Click="OnShowWelcome" AutomationProperties.Name="{local:Str SettingsPage_ShowWelcomeAgain_Name}" ToolTip="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowWelcomeAgain_Tip}" />
+                    </WrapPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

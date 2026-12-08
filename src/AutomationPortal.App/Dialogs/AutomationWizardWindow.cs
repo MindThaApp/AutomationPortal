@@ -62,7 +62,11 @@ public sealed class AutomationWizardWindow : FluentWindow
         else if (editing is null && _state.ExistingShortcutId is null && _host.Library.All.Count == 1) _state.ExistingShortcutId = _host.Library.All[0].Id;
 
         Title = editing is null ? Strings.Get("AutomationWizardWindow_NewAutomation") : Strings.Get("AutomationWizardWindow_EditAutomation");
-        Width = 640; Height = 700; MinWidth = 560; MinHeight = 520;
+        Width = Math.Min(640, SystemParameters.WorkArea.Width * 0.95);
+        Height = Math.Min(700, SystemParameters.WorkArea.Height * 0.92);
+        MinWidth = Math.Min(460, Width);
+        MinHeight = Math.Min(520, Height);
+        System.Windows.Automation.AutomationProperties.SetIsDialog(this, true);
         ShowInTaskbar = false;
         WindowBackdropType = WindowBackdropType.Mica;
         ExtendsContentIntoTitleBar = true;
@@ -76,7 +80,8 @@ public sealed class AutomationWizardWindow : FluentWindow
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.Children.Add(new TitleBar { Title = Title, ShowMinimize = false, ShowMaximize = false, CanMaximize = false });
 
-        var heading = new TextBlock { Text = Title, FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) };
+        var heading = new TextBlock { Text = Title, FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12), TextWrapping = TextWrapping.Wrap };
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(heading, System.Windows.Automation.AutomationHeadingLevel.Level1);
         heading.SetResourceReference(TextBlock.ForegroundProperty, "DsTextPrimaryBrush");
         heading.FontFamily = (FontFamily)Application.Current.FindResource("FlowDisplayFont");
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(0, 0, 14, 0) };
@@ -93,7 +98,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         _message = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(0, 0, 16, 0) };
         _message.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
         footer.Children.Add(_message);
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal };
+        var buttons = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right };
         var cancel = new Wpf.Ui.Controls.Button { Content = "Cancel", MinWidth = 90, IsCancel = true };
         cancel.Click += (_, _) => Close();
         _turnOn = new Wpf.Ui.Controls.Button
@@ -180,6 +185,7 @@ public sealed class AutomationWizardWindow : FluentWindow
     {
         var t = Ui.Text(text, size: 14, weight: FontWeights.SemiBold);
         t.Margin = new Thickness(0, 18, 0, 8);
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(t, System.Windows.Automation.AutomationHeadingLevel.Level2);
         return t;
     }
 
