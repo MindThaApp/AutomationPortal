@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using AutomationPortal.Actions.Documents;
 using AutomationPortal.App.Dialogs;
 using AutomationPortal.App.Infrastructure;
@@ -12,6 +11,7 @@ using AutomationPortal.App.Integration;
 using AutomationPortal.App.Pages;
 using AutomationPortal.App.Services;
 using AutomationPortal.Core;
+using Portal.Shell.Flyouts;
 using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Shell;
@@ -47,14 +47,13 @@ public sealed class QuickRunRow : System.ComponentModel.INotifyPropertyChanged
 }
 
 /// <summary>The Quick Run palette: borderless search popup in the middle of the active monitor.</summary>
-public partial class QuickRunWindow : FluentWindow
+public partial class QuickRunWindow : LightDismissWindow
 {
     private readonly AppHost _host;
     private readonly ObservableCollection<QuickRunRow> _rows = new();
     private CancellationTokenSource? _cts;
     private string? _preset;
     private QuickRunItem? _locked;
-    private DateTime _openedAt;
 
     private const string NormalHints = "Enter run      Tab give it text      Ctrl+Enter edit      Esc close";
     private const string LockedHints = "Type the input, then press Enter      Backspace go back      Esc close";
@@ -64,13 +63,35 @@ public partial class QuickRunWindow : FluentWindow
         _host = host;
         InitializeComponent();
         ResultList.ItemsSource = _rows;
-        Deactivated += (_, _) => { if ((DateTime.UtcNow - _openedAt).TotalMilliseconds > 400) Hide(); };
-        // Esc closes the window also when the answer text has the keyboard focus.
-        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Hide(); e.Handled = true; } };
+
+        var flyout = InitializeFlyout(
+            RootGrid,
+            FlyoutWindowTeardown.DwmCornerRound,
+            WindowBackdropType.Acrylic,
+            topmost: true,
+            closeOnHide: false);
+        flyout.CancelAnimations = CancelSlideAndFade;
+        flyout.Dismissed += _ => { CancelAsk(); HideAnswer(); };
         IsVisibleChanged += (_, e) => { if (e.NewValue is false) { CancelAsk(); HideAnswer(); } };
+
         // A shortcut that is still running shows the same count the tile shows ("12 of 40"), also when this window is opened mid-run.
-        _host.Runs.ProgressChanged += (_, e) => ShowProgress(e.ShortcutId, e.CountText ?? e.Text);
-        _host.Runs.StateChanged += (_, e) => { if (e.State != Services.TileRunState.Running) ShowProgress(e.ShortcutId, null); };
+        EventHandler<RunProgressEventArgs> onRunProgress = (_, e) => ShowProgress(e.ShortcutId, e.CountText ?? e.Text);
+        EventHandler<RunStateChangedEventArgs> onRunState = (_, e) => { if (e.State != Services.TileRunState.Running) ShowProgress(e.ShortcutId, null); };
+        _host.Runs.ProgressChanged += onRunProgress;
+        _host.Runs.StateChanged += onRunState;
+        Closed += (_, _) =>
+        {
+            _host.Runs.ProgressChanged -= onRunProgress;
+            _host.Runs.StateChanged -= onRunState;
+        };
+    }
+
+    private void CancelSlideAndFade()
+    {
+        BeginAnimation(OpacityProperty, null);
+        Opacity = 1;
+        Slide.BeginAnimation(TranslateTransform.YProperty, null);
+        Slide.Y = 0;
     }
 
     private void ShowProgress(Guid shortcutId, string? text)
@@ -85,15 +106,19 @@ public partial class QuickRunWindow : FluentWindow
         _locked = null;
         Box.Text = "";
         UpdateChrome();
-        _openedAt = DateTime.UtcNow;
-        _host.Theme.Refresh(this);
         _ = RefreshAsync();
 
-        WindowPlacement.ShowCentered(this, w => WindowPlacement.PlaceTopCenter(w, 0.18));
-        AutomationPortal.Editor.Motion.Animate(Slide, TranslateTransform.YProperty, -10, 0, AutomationPortal.Editor.MotionRole.Enter);
-        Box.Focus();
-        Keyboard.Focus(Box);
-        _openedAt = DateTime.UtcNow;
+        Opacity = AutomationPortal.Editor.Motion.Reduced ? 1 : 0;
+        Flyout.Show(
+            layoutBeforeShow: () => WindowPlacement.PlaceTopCenter(this, 0.18),
+            afterShow: () =>
+            {
+                _host.Theme.Refresh(this);
+                AutomationPortal.Editor.Motion.Animate(Slide, TranslateTransform.YProperty, -10, 0, AutomationPortal.Editor.MotionRole.Enter);
+                AutomationPortal.Editor.Motion.Animate(this, OpacityProperty, 0, 1, AutomationPortal.Editor.MotionRole.Enter);
+                Box.Focus();
+                Keyboard.Focus(Box);
+            });
     }
 
     // ---- searching -------------------------------------------------------------------------
@@ -218,7 +243,7 @@ public partial class QuickRunWindow : FluentWindow
         switch (e.Key)
         {
             case Key.Escape:
-                Hide();
+                HideFlyout(FlyoutDismissReason.EscapeKey);
                 e.Handled = true;
                 break;
             case Key.Down:
@@ -226,7 +251,7 @@ public partial class QuickRunWindow : FluentWindow
             case Key.Up:
                 Move(-1); e.Handled = true; break;
             case Key.Enter when Keyboard.Modifiers == ModifierKeys.Control && ResultList.SelectedItem is QuickRunRow { Item.ShortcutId: { } editId }:
-                Hide(); _host.EditorLauncher.Open(editId); e.Handled = true; break;
+                HideFlyout(FlyoutDismissReason.ProgrammaticHide); _host.EditorLauncher.Open(editId); e.Handled = true; break;
             case Key.Enter:
                 _ = ExecuteSelectedAsync(); e.Handled = true; break;
             case Key.Tab:
@@ -274,7 +299,7 @@ public partial class QuickRunWindow : FluentWindow
         var typed = Box.Text;
         var input = _locked is not null ? typed : _preset;
         var item = row.Item;
-        if (!item.KeepsWindowOpen) Hide();
+        if (!item.KeepsWindowOpen) HideFlyout(FlyoutDismissReason.ProgrammaticHide);
         try
         {
             await item.ExecuteAsync(new QuickRunInvocation { Query = typed, Input = input });
@@ -329,7 +354,7 @@ public partial class QuickRunWindow : FluentWindow
             var selected = _preset;
             var result = await Task.Run(() => QuickAskService.AskAsync(_host.Services, question, selected, cts.Token));
             if (cts.IsCancellationRequested) return;
-            if (result.NeedsSetup) { Hide(); GetAiReadySheet.Show(_host); return; }
+            if (result.NeedsSetup) { HideFlyout(FlyoutDismissReason.ProgrammaticHide); GetAiReadySheet.Show(_host); return; }
             ShowAnswer(result.Answer ?? result.Problem ?? "", result.Ok ? result.Privacy : "", result.Ok);
         }
         catch (OperationCanceledException) { }
@@ -351,11 +376,5 @@ public partial class QuickRunWindow : FluentWindow
             CopyAnswer.Content = Strings.Get("QuickRunAnswer_Copied");
         }
         catch (Exception ex) { AppLog.Write("Quick Run copy failed: " + ex.Message); }
-    }
-
-    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
-    {
-        if (!_host.IsExiting) { e.Cancel = true; Hide(); }
-        base.OnClosing(e);
     }
 }

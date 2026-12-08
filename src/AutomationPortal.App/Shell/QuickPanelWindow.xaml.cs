@@ -1,29 +1,37 @@
 using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Input;
-using System.Windows.Media.Animation;
+using System.Windows.Media;
 using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.ViewModels;
+using AutomationPortal.Core;
+using AutomationPortal.Editor;
+using Portal.Shell.Flyouts;
 using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Shell;
 
 /// <summary>Stream Deck style flyout of pinned shortcuts. Opens near the tray or at the mouse pointer.</summary>
-public partial class QuickPanelWindow : FluentWindow
+public partial class QuickPanelWindow : LightDismissWindow
 {
     private readonly AppHost _host;
     private readonly ObservableCollection<ShortcutTileViewModel> _tiles = new();
-    private DateTime _openedAt;
 
     public QuickPanelWindow(AppHost host)
     {
         _host = host;
         InitializeComponent();
         TileList.ItemsSource = _tiles;
-        Deactivated += (_, _) => { if ((DateTime.UtcNow - _openedAt).TotalMilliseconds > 400) Hide(); };
-        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Hide(); e.Handled = true; } };
-        _host.Settings.Changed += (_, _) => Dispatcher.BeginInvoke(RefreshPause);
-        _host.Runs.StateChanged += (_, e) =>
+
+        var flyout = InitializeFlyout(
+            RootGrid,
+            FlyoutWindowTeardown.DwmCornerRound,
+            WindowBackdropType.Acrylic,
+            topmost: true,
+            closeOnHide: false);
+        flyout.CancelAnimations = CancelSlideAndFade;
+
+        EventHandler<AppSettings> onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(RefreshPause);
+        EventHandler<Services.RunStateChangedEventArgs> onRunStateChanged = (_, e) =>
         {
             var tile = _tiles.FirstOrDefault(t => t.Id == e.ShortcutId);
             if (tile is null) return;
@@ -31,10 +39,20 @@ public partial class QuickPanelWindow : FluentWindow
             if (e.State != Services.TileRunState.Running) tile.ProgressText = "";
         };
         // The same step line and "12 of 40" count the library tile shows, once a run has lasted long enough.
-        _host.Runs.ProgressChanged += (_, e) =>
+        EventHandler<Services.RunProgressEventArgs> onRunProgressChanged = (_, e) =>
         {
             var tile = _tiles.FirstOrDefault(t => t.Id == e.ShortcutId);
             if (tile is { State: Services.TileRunState.Running }) tile.ProgressText = e.Text;
+        };
+
+        _host.Settings.Changed += onSettingsChanged;
+        _host.Runs.StateChanged += onRunStateChanged;
+        _host.Runs.ProgressChanged += onRunProgressChanged;
+        Closed += (_, _) =>
+        {
+            _host.Settings.Changed -= onSettingsChanged;
+            _host.Runs.StateChanged -= onRunStateChanged;
+            _host.Runs.ProgressChanged -= onRunProgressChanged;
         };
     }
 
@@ -53,19 +71,35 @@ public partial class QuickPanelWindow : FluentWindow
         }
         EmptyState.Visibility = _tiles.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         RefreshPause();
-        _openedAt = DateTime.UtcNow;
-        _host.Theme.Refresh(this);
-WindowPlacement.ShowCentered(this, w =>
-        {
-            if (atPointer)
+
+        Opacity = Motion.Reduced ? 1 : 0;
+        Flyout.Show(
+            layoutBeforeShow: () =>
             {
-                var (x, y) = Monitors.CursorPixels();
-                WindowPlacement.PlaceAt(w, x, y, centerOnPoint: true);
-            }
-            else WindowPlacement.PlaceAtTray(w);
-        });
-        AutomationPortal.Editor.Motion.Animate(Slide, System.Windows.Media.TranslateTransform.YProperty, 10, 0, AutomationPortal.Editor.MotionRole.EnterLong);
-        _openedAt = DateTime.UtcNow;
+                if (atPointer)
+                {
+                    var (x, y) = Monitors.CursorPixels();
+                    WindowPlacement.PlaceAt(this, x, y, centerOnPoint: true);
+                }
+                else
+                {
+                    WindowPlacement.PlaceAtTray(this);
+                }
+            },
+            afterShow: () =>
+            {
+                _host.Theme.Refresh(this);
+                Motion.Animate(Slide, TranslateTransform.YProperty, 10, 0, MotionRole.EnterLong);
+                Motion.Animate(this, OpacityProperty, 0, 1, MotionRole.Enter);
+            });
+    }
+
+    private void CancelSlideAndFade()
+    {
+        BeginAnimation(OpacityProperty, null);
+        Opacity = 1;
+        Slide.BeginAnimation(TranslateTransform.YProperty, null);
+        Slide.Y = 0;
     }
 
     private void RefreshPause()
@@ -78,12 +112,27 @@ WindowPlacement.ShowCentered(this, w =>
 
     private void OnTileRun(object? sender, ShortcutTileViewModel tile)
     {
-        Hide();
-        _host.Runs.Toggle(tile.Shortcut, AutomationPortal.Core.RunSource.Library);
+        HideFlyout(FlyoutDismissReason.ProgrammaticHide);
+        _host.Runs.Toggle(tile.Shortcut, RunSource.Library);
     }
 
-    private void OnOpenMain(object sender, RoutedEventArgs e) { Hide(); _host.ShowMainWindow(); }
-    private void OnQuickRun(object sender, RoutedEventArgs e) { Hide(); _host.ShowQuickRun(); }
-    private void OnRecord(object sender, RoutedEventArgs e) { Hide(); _host.RecordNewShortcut(); }
+    private void OnOpenMain(object sender, RoutedEventArgs e)
+    {
+        HideFlyout(FlyoutDismissReason.ProgrammaticHide);
+        _host.ShowMainWindow();
+    }
+
+    private void OnQuickRun(object sender, RoutedEventArgs e)
+    {
+        HideFlyout(FlyoutDismissReason.ProgrammaticHide);
+        _host.ShowQuickRun();
+    }
+
+    private void OnRecord(object sender, RoutedEventArgs e)
+    {
+        HideFlyout(FlyoutDismissReason.ProgrammaticHide);
+        _host.RecordNewShortcut();
+    }
+
     private void OnTogglePause(object sender, RoutedEventArgs e) => _host.ToggleAutomationsPaused();
 }
