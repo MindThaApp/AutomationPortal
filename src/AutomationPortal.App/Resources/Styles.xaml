@@ -15,6 +15,7 @@
     <!-- Hover and press borders: invisible normally, a system-colour border in high contrast (HighContrast.cs swaps them), so state never rests on a fill alone. -->
     <SolidColorBrush x:Key="FlowHoverBorderBrush" Color="Transparent" />
     <SolidColorBrush x:Key="FlowPressBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="FlowSelectedBorderBrush" Color="Transparent" />
     <SolidColorBrush x:Key="FlowSuccessBrush" Color="{StaticResource DsCategoryGreenColor}" />
     <SolidColorBrush x:Key="FlowFailBrush" Color="{StaticResource DsCategoryRedColor}" />
     <LinearGradientBrush x:Key="FlowEmptyGradient" StartPoint="0.5,0" EndPoint="0.5,1">
@@ -28,6 +29,7 @@
         <Setter Property="FontSize" Value="{DynamicResource DsFontSizeTitle}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
     </Style>
 
     <Style x:Key="SecondaryText" TargetType="TextBlock">
@@ -40,6 +42,7 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
         <Setter Property="Margin" Value="0,20,0,8" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
     </Style>
 
     <!-- Rounded surface used by rows and cards -->
@@ -227,6 +230,7 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource FlowSelectedBorderBrush}" />
                             <Setter TargetName="Marker" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">

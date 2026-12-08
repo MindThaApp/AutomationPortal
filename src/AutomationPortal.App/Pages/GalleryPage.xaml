@@ -19,16 +19,19 @@
         <Border x:Name="AddedBar" Grid.Row="1" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1"
                 Background="{DynamicResource DsSuccessBackgroundBrush}" BorderBrush="{DynamicResource DsStrokeBrush}">
             <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Symbol="CheckmarkCircle24" FontSize="22" Foreground="{DynamicResource DsSuccessBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock x:Name="AddedText" AutomationProperties.LiveSetting="Polite" Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <ui:Button Grid.Column="2" Content="{local:Str GalleryPage_ShowIt}" AutomationProperties.Name="{local:Str GalleryPage_ShowIt_Name}" Click="OnShowAdded" Margin="12,0,0,0" />
-                <ui:Button Grid.Column="3" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissAdded" Margin="4,0,0,0" ToolTip="{local:Str GalleryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str GalleryPage_Dismiss_Name}" />
+                <ui:Button Grid.Column="2" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissAdded" Margin="4,0,0,0" VerticalAlignment="Top" ToolTip="{local:Str GalleryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str GalleryPage_Dismiss_Name}" />
+                <ui:Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left" Content="{local:Str GalleryPage_ShowIt}" AutomationProperties.Name="{local:Str GalleryPage_ShowIt_Name}" Click="OnShowAdded" Margin="0,8,0,0" />
             </Grid>
         </Border>
 
@@ -39,13 +42,13 @@
                     <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                         <ui:SymbolIcon Symbol="Library24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="{local:Str GalleryPage_NoReadyMadeShortcuts}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" />
+                    <TextBlock Text="{local:Str GalleryPage_NoReadyMadeShortcuts}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                     <TextBlock Text="{local:Str GalleryPage_StarterShortcutsWillShow}"
                                Style="{StaticResource SecondaryText}" TextAlignment="Center" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <ui:Button Content="{local:Str GalleryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str GalleryPage_CreateAShortcut_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnCreate" />
-                        <ui:Button Content="{local:Str GalleryPage_OpenAnAutoportalFile}" AutomationProperties.Name="{local:Str GalleryPage_OpenAnAutoportalFile_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="10,0,0,0" Click="OnOpenFile" />
-                    </StackPanel>
+                    <WrapPanel HorizontalAlignment="Center" Margin="0,20,0,0">
+                        <ui:Button Content="{local:Str GalleryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str GalleryPage_CreateAShortcut_Name}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Add24}" Click="OnCreate" />
+                        <ui:Button Content="{local:Str GalleryPage_OpenAnAutoportalFile}" AutomationProperties.Name="{local:Str GalleryPage_OpenAnAutoportalFile_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="5,0,5,8" Click="OnOpenFile" />
+                    </WrapPanel>
                 </StackPanel>
             </Grid>
         </ScrollViewer>

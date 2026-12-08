@@ -14,19 +14,27 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,24,12">
+        <Grid x:Name="HeaderBar" Grid.Row="0" Margin="0,0,24,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock x:Name="TitleText" Style="{StaticResource PageTitle}" Text="{local:Str LibraryPage_AllShortcuts}" />
+                <TextBlock x:Name="TitleText" Style="{StaticResource PageTitle}" Text="{local:Str LibraryPage_AllShortcuts}" TextWrapping="Wrap" />
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
             </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Margin="0,0,8,0" Visibility="Collapsed" Click="OnClearSearch"
+            <WrapPanel x:Name="HeaderButtons" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Margin="0,2,8,2" Visibility="Collapsed" Click="OnClearSearch"
                            Icon="{ui:SymbolIcon Dismiss20}" ToolTip="{local:Str LibraryPage_ClearSearch_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_ClearSearch_Tip}" />
-                <ui:Button x:Name="RecentlyDeletedButton" Content="{local:Str LibraryPage_RecentlyDeleted}" AutomationProperties.Name="{local:Str LibraryPage_RecentlyDeleted_Name}" Margin="0,0,8,0" Click="OnRecentlyDeleted" Icon="{ui:SymbolIcon Delete24}"
+                <ui:Button x:Name="RecentlyDeletedButton" Content="{local:Str LibraryPage_RecentlyDeleted}" AutomationProperties.Name="{local:Str LibraryPage_RecentlyDeleted_Name}" Margin="0,2,8,2" Click="OnRecentlyDeleted" Icon="{ui:SymbolIcon Delete24}"
                            Appearance="Transparent" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" />
-                <ui:Button x:Name="NewButton" Content="{local:Str LibraryPage_NewShortcut}" AutomationProperties.Name="{local:Str LibraryPage_NewShortcut_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut"
+                <ui:Button x:Name="NewButton" Content="{local:Str LibraryPage_NewShortcut}" AutomationProperties.Name="{local:Str LibraryPage_NewShortcut_Name}" Appearance="Primary" Margin="0,2,0,2" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut"
                            ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.AcceleratorKey="Ctrl+N" />
-            </StackPanel>
+            </WrapPanel>
         </Grid>
 
         <!-- Shown after a run: what it changed with Undo, or why it didn't finish; and after a delete, with Undo -->
@@ -35,11 +43,13 @@
                 Background="{DynamicResource DsCriticalBackgroundBrush}" BorderBrush="{DynamicResource DsStrokeBrush}">
             <Border.RenderTransform><TranslateTransform x:Name="BarSlide" /></Border.RenderTransform>
             <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="ResultIcon" Symbol="ErrorCircle24" FontSize="22" Foreground="{DynamicResource DsCriticalBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
@@ -48,12 +58,12 @@
                     <TextBlock x:Name="ResultMessage" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" />
                     <ContentControl x:Name="ResultExplain" Focusable="False" IsTabStop="False" Visibility="Collapsed" />
                 </StackPanel>
-                <StackPanel Grid.Column="2" Orientation="Horizontal">
-                    <ui:Button x:Name="ResultUndo" Content="{local:Str LibraryPage_Undo}" AutomationProperties.Name="{local:Str LibraryPage_Undo_Name}" Icon="{ui:SymbolIcon ArrowUndo16}" Click="OnResultUndo" Margin="12,0,0,0" Visibility="Collapsed" />
-                    <ui:Button x:Name="ResultHotkey" Content="{local:Str LibraryPage_GiveItAHotkey2}" AutomationProperties.Name="{local:Str LibraryPage_GiveItAHotkey_Name}" Icon="{ui:SymbolIcon Keyboard24}" Click="OnResultHotkey" Margin="8,0,0,0" Visibility="Collapsed" />
-                </StackPanel>
-                <ui:Button x:Name="ResultDetails" Grid.Column="3" Content="{local:Str LibraryPage_SeeDetails}" AutomationProperties.Name="{local:Str LibraryPage_SeeDetails_Name}" Click="OnSeeDetails" Margin="8,0,0,0" />
-                <ui:Button Grid.Column="4" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissResult" Margin="4,0,0,0" ToolTip="{local:Str LibraryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str LibraryPage_Dismiss_Name}" />
+                <ui:Button Grid.Column="2" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissResult" Margin="4,0,0,0" VerticalAlignment="Top" ToolTip="{local:Str LibraryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str LibraryPage_Dismiss_Name}" />
+                <WrapPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                    <ui:Button x:Name="ResultUndo" Content="{local:Str LibraryPage_Undo}" AutomationProperties.Name="{local:Str LibraryPage_Undo_Name}" Icon="{ui:SymbolIcon ArrowUndo16}" Click="OnResultUndo" Margin="0,0,8,4" Visibility="Collapsed" />
+                    <ui:Button x:Name="ResultHotkey" Content="{local:Str LibraryPage_GiveItAHotkey2}" AutomationProperties.Name="{local:Str LibraryPage_GiveItAHotkey_Name}" Icon="{ui:SymbolIcon Keyboard24}" Click="OnResultHotkey" Margin="0,0,8,4" Visibility="Collapsed" />
+                    <ui:Button x:Name="ResultDetails" Content="{local:Str LibraryPage_SeeDetails}" AutomationProperties.Name="{local:Str LibraryPage_SeeDetails_Name}" Click="OnSeeDetails" Margin="0,0,0,4" />
+                </WrapPanel>
             </Grid>
         </Border>
 
@@ -62,11 +72,15 @@
             <!-- Start here: a few ready-made shortcuts from the Gallery -->
             <StackPanel x:Name="StartHerePanel" Visibility="Collapsed" Margin="0,0,0,16">
                 <Grid Margin="0,0,0,8">
-                    <TextBlock Text="{local:Str LibraryPage_StartHere}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{local:Str LibraryPage_StartHere}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+                    <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
                         <ui:Button Content="{local:Str LibraryPage_SeeTheGallery}" AutomationProperties.Name="{local:Str LibraryPage_SeeTheGallery_Name}" Appearance="Transparent" Click="OnBrowseGallery" />
                         <ui:Button Content="{local:Str LibraryPage_Hide}" AutomationProperties.Name="{local:Str LibraryPage_Hide_Name}" Appearance="Transparent" Click="OnHideStartHere" ToolTip="{local:Str LibraryPage_HideThisRowThe_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_HideThisRowThe_Tip}" />
-                    </StackPanel>
+                    </WrapPanel>
                 </Grid>
                 <WrapPanel x:Name="StartHereItems" />
             </StackPanel>
@@ -107,7 +121,7 @@
                     <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                         <ui:SymbolIcon x:Name="EmptyIcon" Symbol="Flash24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock x:Name="EmptyTitle" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" />
+                    <TextBlock x:Name="EmptyTitle" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                     <TextBlock x:Name="EmptyText" Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                     <WrapPanel x:Name="EmptyButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                         <ui:Button x:Name="EmptyClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Appearance="Primary" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearSearch" Margin="5,0,5,8" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_ClearSearch_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_ClearSearch_Tip}" />

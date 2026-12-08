@@ -26,13 +26,13 @@ internal sealed class FloatingPanel
     private FloatingPanel(FrameworkElement anchor, FrameworkElement content, double width, PlacementMode placement)
     {
         EditorResources.Ensure();
-        _frame = new Border
+        _frame = RtlLayout.Apply(new Border
         {
             CornerRadius = Radius.Card, BorderThickness = new Thickness(1), Padding = new Thickness(12),
             Margin = new Thickness(12), MinWidth = 220, Child = _host,
             Effect = HighContrast.Shadow(18, 3, 0.28),
             Tag = this,
-        };
+        });
         _frame.SetResourceReference(Border.BackgroundProperty, Ui.PopupFill);
         _frame.SetResourceReference(Border.BorderBrushProperty, Ui.ControlStroke);
         TextElement.SetFontFamily(_frame, Ui.Font);

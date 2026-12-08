@@ -42,8 +42,9 @@ public partial class LibraryPage : UserControl, IAppPage
         InitializeComponent();
         TileList.ItemsSource = _items;
         _onRunProgressChanged = (_, e) => { if (_tiles.TryGetValue(e.ShortcutId, out var tile) && tile.State == TileRunState.Running) tile.ProgressText = e.Text; };
-        Loaded += (_, _) => Subscribe();
+        Loaded += (_, _) => { Subscribe(); UpdateHeaderLayout(); };
         Unloaded += (_, _) => Unsubscribe();
+        SizeChanged += (_, _) => UpdateHeaderLayout();
         PreviewKeyDown += OnPreviewKeyDown;
         WireBarHold();
         _fileDrop = new TileFileDrop(RunWithDroppedFiles);
@@ -74,6 +75,16 @@ public partial class LibraryPage : UserControl, IAppPage
     private readonly TileFileDrop _fileDrop;
 
     private MainWindow? Main => Window.GetWindow(this) as MainWindow ?? _host.MainWindow;
+
+    private void UpdateHeaderLayout()
+    {
+        var narrow = ActualWidth > 0 && ActualWidth < 560;
+        Grid.SetRow(HeaderButtons, narrow ? 1 : 0);
+        Grid.SetColumn(HeaderButtons, narrow ? 0 : 1);
+        Grid.SetColumnSpan(HeaderButtons, narrow ? 2 : 1);
+        HeaderButtons.HorizontalAlignment = narrow ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        HeaderButtons.Margin = narrow ? new Thickness(0, 8, 0, 0) : new Thickness(12, 0, 0, 0);
+    }
 
     public void Navigated(NavTarget target)
     {
@@ -675,7 +686,7 @@ public partial class LibraryPage : UserControl, IAppPage
     private ContextMenu BuildMenu(ShortcutTileViewModel tile)
     {
         var s = tile.Shortcut;
-        var menu = new ContextMenu();
+        var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
         Wpf.Ui.Controls.MenuItem Add(string header, SymbolRegular icon, Action action, string? gesture = null)
         {
             var mi = new Wpf.Ui.Controls.MenuItem { Header = header, Icon = new SymbolIcon(icon), InputGestureText = gesture ?? "" };
@@ -691,7 +702,9 @@ public partial class LibraryPage : UserControl, IAppPage
         menu.Items.Add(new Separator());
         Add(s.Pinned ? "Unpin" : "Pin", s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned));
 
-        var move = new Wpf.Ui.Controls.MenuItem { Header = Strings.Get("LibraryPage_MoveToFolder"), Icon = new SymbolIcon(SymbolRegular.FolderArrowRight24) };
+        var moveIcon = new SymbolIcon(SymbolRegular.FolderArrowRight24);
+        AutomationPortal.Editor.RtlLayout.SetMirrorInRtl(moveIcon, true);
+        var move = new Wpf.Ui.Controls.MenuItem { Header = Strings.Get("LibraryPage_MoveToFolder"), Icon = moveIcon };
         void AddFolder(string name, Guid? id)
         {
             var mi = new Wpf.Ui.Controls.MenuItem { Header = name, IsCheckable = false };

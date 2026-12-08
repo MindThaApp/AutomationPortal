@@ -102,7 +102,7 @@ public static class LaunchArguments
                 case "--import":
                     if (i + 1 < args.Count) import = args[++i]; else error = Strings.Get("LaunchArguments_ImportNeedsAnAutoportal");
                     continue;
-                case "--data-root": case "--show": case "--log": case "--shell-sandbox":
+                case "--data-root": case "--show": case "--log": case "--shell-sandbox": case "--lang":
                     i++;
                     continue;
                 case "--share-file":

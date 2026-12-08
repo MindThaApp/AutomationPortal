@@ -19,8 +19,9 @@ public sealed class EditorDialog : FluentWindow
     private EditorDialog(Window? owner, string title, string message, string primary, string? secondary, string? cancel, bool danger, DialogChoice enter)
     {
         Title = title;
-        Width = 460;
-        MinWidth = 320;
+        Width = Math.Min(460, SystemParameters.WorkArea.Width * 0.95);
+        MinWidth = Math.Min(320, Width);
+        System.Windows.Automation.AutomationProperties.SetIsDialog(this, true);
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
         ShowInTaskbar = false;
@@ -49,7 +50,7 @@ public sealed class EditorDialog : FluentWindow
         Grid.SetRow(scroll, 1);
         root.Children.Add(scroll);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(24, 0, 24, 20) };
+        var buttons = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(24, 0, 24, 20) };
         var first = new Wpf.Ui.Controls.Button { Content = primary, MinWidth = 96, Appearance = danger ? ControlAppearance.Danger : ControlAppearance.Primary, IsDefault = enter == DialogChoice.Primary };
         first.Click += (_, _) => Finish(DialogChoice.Primary);
         buttons.Children.Add(first);

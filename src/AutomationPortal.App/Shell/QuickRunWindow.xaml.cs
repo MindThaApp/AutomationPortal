@@ -62,6 +62,7 @@ public partial class QuickRunWindow : LightDismissWindow
     {
         _host = host;
         InitializeComponent();
+        Width = Math.Min(680, SystemParameters.WorkArea.Width * 0.95);
         ResultList.ItemsSource = _rows;
 
         var flyout = InitializeFlyout(

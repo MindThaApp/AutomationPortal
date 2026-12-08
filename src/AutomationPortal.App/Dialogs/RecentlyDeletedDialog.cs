@@ -72,7 +72,7 @@ public static class RecentlyDeletedDialog
             text.Children.Add(Ui.Text(detail, secondary: true, size: 12));
             grid.Children.Add(text);
 
-            var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+            var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
             var restore = new Wpf.Ui.Controls.Button { Content = "Restore", MinWidth = 80, IsEnabled = item.CanRestore };
             restore.Click += async (_, _) => await RestoreAsync(item);
             var remove = new Wpf.Ui.Controls.Button { Content = Strings.Get("RecentlyDeletedDialog_DeletePermanently"), Margin = new Thickness(8, 0, 0, 0) };

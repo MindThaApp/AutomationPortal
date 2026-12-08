@@ -136,7 +136,7 @@ public sealed class TemplateSheet
         {
             case ParamType.Choice when param.Choices is { Count: > 0 } choices:
             {
-                var panel = new StackPanel { Orientation = Orientation.Horizontal };
+                var panel = new WrapPanel();
                 var chosenButton = new Wpf.Ui.Controls.Button { Content = "Choose…", Margin = new Thickness(0, 4, 6, 4), Visibility = Visibility.Collapsed };
                 AutomationProperties.SetName(chosenButton, "Choose the folder");
                 var hasChosen = action!.ActionId == "file.getFolder" && choices.Any(c => c.Id == "chosen");
@@ -171,7 +171,7 @@ public sealed class TemplateSheet
             }
             case ParamType.Number:
             {
-                var box = new Wpf.Ui.Controls.TextBox { Text = current is NumberValue n ? n.Value.ToString(CultureInfo.CurrentCulture) : "", Width = 64, Margin = new Thickness(0, 4, 6, 4) };
+                var box = AutomationPortal.Editor.RtlLayout.KeepLtr(new Wpf.Ui.Controls.TextBox { Text = current is NumberValue n ? n.Value.ToString(CultureInfo.CurrentCulture) : "", Width = 64, Margin = new Thickness(0, 4, 6, 4) });
                 AutomationProperties.SetName(box, q.Question);
                 var minimum = Logic.TemplateRules.MinimumFor(action?.ActionId, q.ParameterKey, param?.Min);
                 box.TextChanged += (_, _) =>
@@ -207,7 +207,7 @@ public sealed class TemplateSheet
     private FrameworkElement WhenBlank()
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
-        var time = new Wpf.Ui.Controls.TextBox { Text = _time, Width = 72, Margin = new Thickness(0, 4, 6, 4), Visibility = _repeat == TemplateRepeat.Off ? Visibility.Collapsed : Visibility.Visible };
+        var time = AutomationPortal.Editor.RtlLayout.KeepLtr(new Wpf.Ui.Controls.TextBox { Text = _time, Width = 72, Margin = new Thickness(0, 4, 6, 4), Visibility = _repeat == TemplateRepeat.Off ? Visibility.Collapsed : Visibility.Visible });
         AutomationProperties.SetName(time, "At what time");
         var at = Word("at");
         at.Visibility = time.Visibility;

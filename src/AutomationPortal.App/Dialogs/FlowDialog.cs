@@ -22,8 +22,9 @@ public class FlowDialog : FluentWindow
                       double width = 460, bool danger = false)
     {
         Title = title;
-        Width = width;
-        MinWidth = 320;
+        Width = Math.Min(width, SystemParameters.WorkArea.Width * 0.95);
+        MinWidth = Math.Min(320, Width);
+        System.Windows.Automation.AutomationProperties.SetIsDialog(this, true);
         MaxHeight = Math.Max(300, SystemParameters.WorkArea.Height * 0.9);
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;

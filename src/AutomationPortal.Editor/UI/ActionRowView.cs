@@ -240,11 +240,13 @@ internal sealed class ActionRowView : Grid
             .ToList();
         if (_remaining.Count > 0 || vm.Action.OnError.Mode == ErrorMode.Retry)
         {
-            _moreLink = new TextBlock { FontSize = 13, Margin = new Thickness(4, 2, 0, 0), Cursor = Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
+            _moreLink = new TextBlock { FontSize = 13, Margin = new Thickness(4, 2, 0, 0), Cursor = Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Left, Focusable = true };
+            if (Application.Current?.TryFindResource("DsFocusVisual") is Style fs) _moreLink.FocusVisualStyle = fs;
             _moreLink.SetResourceReference(TextBlock.ForegroundProperty, Ui.Secondary);
             _moreLink.MouseEnter += (_, _) => _moreLink.TextDecorations = TextDecorations.Underline;
             _moreLink.MouseLeave += (_, _) => _moreLink.TextDecorations = null;
             _moreLink.MouseLeftButtonUp += (_, e) => { e.Handled = true; vm.ShowMore = !vm.ShowMore; };
+            _moreLink.KeyDown += (_, e) => { if (e.Key is Key.Enter or Key.Space) { e.Handled = true; vm.ShowMore = !vm.ShowMore; } };
             sentenceBox.Children.Add(_moreLink);
         }
         Grid.SetColumn(sentenceBox, 1);
@@ -277,12 +279,14 @@ internal sealed class ActionRowView : Grid
                 CornerRadius = new CornerRadius(9),
                 Padding = new Thickness(8, 1, 8, 2),
                 Margin = new Thickness(0, 6, 6, 0),
+                BorderThickness = new Thickness(HighContrast.Active ? 1 : 0),
                 Cursor = Cursors.Hand,
                 ToolTip = retries == 1
                     ? Strings.Format("ActionRowView_OnErrorRetryBadgeTipOne", delayText)
                     : Strings.Format("ActionRowView_OnErrorRetryBadgeTip", retries, delayText),
             };
             retryBadge.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
+            retryBadge.SetResourceReference(Border.BorderBrushProperty, Ui.CardStroke);
             retryBadge.Child = Ui.Text(Strings.Format("ActionRowView_OnErrorRetryBadge", retries), Ui.Secondary, 12);
             retryBadge.MouseLeftButtonUp += (_, e) => { e.Handled = true; vm.ShowMore = !vm.ShowMore; };
             right.Children.Add(retryBadge);
@@ -294,16 +298,19 @@ internal sealed class ActionRowView : Grid
                 CornerRadius = new CornerRadius(9),
                 Padding = new Thickness(8, 1, 8, 2),
                 Margin = new Thickness(0, 6, 6, 0),
+                BorderThickness = new Thickness(HighContrast.Active ? 1 : 0),
                 ToolTip = Strings.Get("ActionRowView_OnErrorContinueBadgeTip"),
             };
             contBadge.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
+            contBadge.SetResourceReference(Border.BorderBrushProperty, Ui.CardStroke);
             contBadge.Child = Ui.Text(Strings.Get("ActionRowView_OnErrorContinueBadge"), Ui.Secondary, 12);
             right.Children.Add(contBadge);
         }
         if (vm.Action.Disabled)
         {
-            var off = new Border { CornerRadius = new CornerRadius(9), Padding = new Thickness(8, 1, 8, 2), Margin = new Thickness(0, 6, 6, 0), ToolTip = Strings.Get("ActionRowView_ThisActionIsTurned") };
+            var off = new Border { CornerRadius = new CornerRadius(9), Padding = new Thickness(8, 1, 8, 2), Margin = new Thickness(0, 6, 6, 0), BorderThickness = new Thickness(HighContrast.Active ? 1 : 0), ToolTip = Strings.Get("ActionRowView_ThisActionIsTurned") };
             off.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
+            off.SetResourceReference(Border.BorderBrushProperty, Ui.CardStroke);
             off.Child = Ui.Text("Off", Ui.Secondary, 12);
             right.Children.Add(off);
         }
@@ -376,7 +383,7 @@ internal sealed class ActionRowView : Grid
         FrameworkElement label;
         if (vm.Role == FlowRole.Middle && kind == FlowKind.Menu)
         {
-            var stack = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            var stack = new WrapPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             stack.Children.Add(Ui.Text("Option", Ui.Secondary, 13));
             var box = new System.Windows.Controls.TextBox
             {
@@ -496,7 +503,7 @@ internal sealed class ActionRowView : Grid
                     s.Children.Add(Ui.Icon(ok ? SymbolRegular.CheckmarkCircle20 : SymbolRegular.DismissCircle20, 18, ok ? Ui.Success : Ui.Critical));
                     if (_vm.DurationText is { } dt)
                     {
-                        var t = Ui.Text(dt, Ui.Secondary, 12);
+                        var t = RtlLayout.KeepLtr(Ui.Text(dt, Ui.Secondary, 12));
                         System.Windows.Documents.Typography.SetNumeralAlignment(t, FontNumeralAlignment.Tabular);
                         t.Margin = new Thickness(5, 0, 0, 0);
                         s.Children.Add(t);
@@ -544,7 +551,12 @@ internal sealed class ActionRowView : Grid
     private void UpdateShowMore()
     {
         if (_vm is null || _moreHost is null) return;
-        if (_moreLink is not null) _moreLink.Text = _vm.ShowMore ? "Show Less ▴" : "Show more ▾";
+        if (_moreLink is not null)
+        {
+            var moreLabel = _vm.ShowMore ? "Show Less ▴" : "Show more ▾";
+            _moreLink.Text = moreLabel;
+            AutomationProperties.SetName(_moreLink, _vm.ShowMore ? "Show less options" : "Show more options");
+        }
         var hasRetry = _vm.Action.OnError.Mode == ErrorMode.Retry;
         if (!_vm.ShowMore || (_remaining.Count == 0 && !hasRetry))
         {
@@ -738,11 +750,13 @@ internal sealed class ActionRowView : Grid
         var owner = vm.Owner;
         var a = vm.Action;
         var d = vm.Descriptor;
-        var menu = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.Bottom };
+        var menu = RtlLayout.Apply(new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.Bottom });
 
-        MenuItem Item(string header, SymbolRegular icon, Action click, string? gesture = null, bool check = false)
+        MenuItem Item(string header, SymbolRegular icon, Action click, string? gesture = null, bool check = false, bool mirrorRtl = false)
         {
-            var mi = new MenuItem { Header = header, Icon = Ui.Icon(icon, 16), InputGestureText = gesture ?? "", IsChecked = check };
+            var ic = Ui.Icon(icon, 16);
+            if (mirrorRtl) RtlLayout.SetMirrorInRtl(ic, true);
+            var mi = new MenuItem { Header = header, Icon = ic, InputGestureText = gesture ?? "", IsChecked = check };
             mi.Click += (_, _) => click();
             return mi;
         }
@@ -773,7 +787,7 @@ internal sealed class ActionRowView : Grid
                 ? Strings.Get("ActionRowView_OnErrorRetryMenuOne")
                 : Strings.Format("ActionRowView_OnErrorRetryMenu", retryCount);
             onError.Items.Add(Item(Strings.Get("ActionRowView_OnErrorStop"), SymbolRegular.Stop24, () => owner.Doc.SetOnError(a, ErrorMode.Stop), null, a.OnError.Mode == ErrorMode.Stop));
-            onError.Items.Add(Item(Strings.Get("ActionRowView_OnErrorContinue"), SymbolRegular.ArrowNext24, () => owner.Doc.SetOnError(a, ErrorMode.Continue), null, a.OnError.Mode == ErrorMode.Continue));
+            onError.Items.Add(Item(Strings.Get("ActionRowView_OnErrorContinue"), SymbolRegular.ArrowNext24, () => owner.Doc.SetOnError(a, ErrorMode.Continue), null, a.OnError.Mode == ErrorMode.Continue, mirrorRtl: true));
             onError.Items.Add(Item(retryHeader, SymbolRegular.ArrowRepeatAll24, () => { owner.Doc.SetOnError(a, ErrorMode.Retry, retryCount, retryDelay); vm.ShowMore = true; }, null, a.OnError.Mode == ErrorMode.Retry));
             menu.Items.Add(onError);
             menu.Items.Add(new Separator());

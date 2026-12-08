@@ -6,7 +6,11 @@ using AutomationPortal.Editor.Logic;
 namespace AutomationPortal.Editor.ViewModels;
 
 internal abstract class PanelItem { }
-internal sealed class PanelHeader : PanelItem { public required string Title { get; init; } }
+internal sealed class PanelHeader : PanelItem
+{
+    public required string Title { get; init; }
+    public override string ToString() => Title;
+}
 internal sealed class PanelCategory : PanelItem
 {
     public required string Name { get; init; }
@@ -14,6 +18,7 @@ internal sealed class PanelCategory : PanelItem
     public required string Icon { get; init; }
     public int Count { get; init; }
     public bool Expanded { get; init; }
+    public override string ToString() => $"{Name} ({Count})";
 }
 internal sealed partial class PanelAction : ObservableObject
 {
@@ -26,6 +31,7 @@ internal sealed partial class PanelAction : ObservableObject
     public ActionDescriptor Descriptor { get; }
     [ObservableProperty] private bool _isFavourite;
     public string ColorKey => Descriptor.Color;
+    public override string ToString() => ShowDescription && !string.IsNullOrWhiteSpace(OneLine) ? $"{Descriptor.Title}, {OneLine}" : Descriptor.Title;
 }
 
 /// <summary>Whether Power Plan Manager is installed, found through its link scheme in the registry. Checked once, off the UI thread.</summary>

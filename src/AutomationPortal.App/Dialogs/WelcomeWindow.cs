@@ -133,7 +133,7 @@ public sealed class WelcomeWindow : FluentWindow
         AutomationProperties.SetAutomationId(_tour, "WelcomeTakeTour");
         left.Children.Add(_tour);
         row.Children.Add(left);
-        var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+        var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(8, 0, 0, 0) };
         _back.MinWidth = 88;
         _back.Margin = new Thickness(0, 0, 8, 0);
         _back.Click += (_, _) => { if (_flow.Back()) ShowStep(false); };

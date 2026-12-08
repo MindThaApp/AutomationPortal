@@ -56,7 +56,7 @@ internal sealed class ResultsDrawer : Border
         System.Windows.Documents.Typography.SetNumeralAlignment(_status, FontNumeralAlignment.Tabular);
         Grid.SetColumn(_status, 1);
         header.Children.Add(_status);
-        var right = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 10, 0) };
+        var right = new WrapPanel { Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
         _details = Ui.TextButton(Strings.Get("ResultsDrawer_SeeRunDetails"), () =>
         {
             if (_vm.LastResult is { } r) _vm.Context.Host.ShowRunDetails(r.RunId);
@@ -91,7 +91,7 @@ internal sealed class ResultsDrawer : Border
         var bodyGrid = new Grid();
         bodyGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         bodyGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-        var tabs = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(16, 0, 16, 6) };
+        var tabs = new WrapPanel { Margin = new Thickness(16, 0, 16, 6) };
         _resultTab = Tab("Result", () => { _showVars = false; _showActivity = false; Render(); });
         _varsTab = Tab("Variables", () => { _showVars = true; _showActivity = false; Render(); });
         _activityTab = Tab(Strings.Get("ResultsDrawer_ActivityTab"), () => { _showVars = false; _showActivity = true; Render(); });

@@ -25,6 +25,9 @@ public static class PickShortcutDialog
         body.Children.Add(Ui.Text("A link or another app wants to run one of your shortcuts on these files and folders. Nothing runs until you choose one."));
         body.Children.Add(Ui.Text(Describe(items), secondary: true, size: 12));
         var box = new ListBox { MaxHeight = 280, Margin = new Thickness(0, 12, 0, 0), DisplayMemberPath = nameof(Shortcut.Name), ItemsSource = list };
+        var itemStyle = new Style(typeof(ListBoxItem));
+        itemStyle.Setters.Add(new Setter(System.Windows.Automation.AutomationProperties.NameProperty, new System.Windows.Data.Binding(nameof(Shortcut.Name))));
+        box.ItemContainerStyle = itemStyle;
         if (list.Count == 0) body.Children.Add(Ui.Text("You don't have any shortcuts yet.", secondary: true));
         else { body.Children.Add(box); box.SelectedIndex = 0; }
 

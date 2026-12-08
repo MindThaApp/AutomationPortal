@@ -16,9 +16,9 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        AutomationPortal.Editor.RtlLayout.ApplyCultureOverride(AutomationPortal.Editor.RtlLayout.CultureOverrideFromArgs(e.Args));
         AutomationPortal.Editor.WpfWindowActivation.Install();
-        if (System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft)
-            FrameworkElement.FlowDirectionProperty.OverrideMetadata(typeof(Window), new FrameworkPropertyMetadata(FlowDirection.RightToLeft, FrameworkPropertyMetadataOptions.Inherits));
+        AutomationPortal.Editor.RtlLayout.ApplyToApplication();
         WindowIcons.Register();
         AutomationPortal.Editor.AccessibleNames.Register();
         AutomationPortal.Editor.DesignTokens.Attach(this);
@@ -56,7 +56,8 @@ public partial class App : Application
         {
             var delivered = instance.Forward(args);
             if (!delivered)
-                MessageBox.Show(Strings.Get("App_AutomationPortalIsAlready"), Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Strings.Get("App_AutomationPortalIsAlready"), Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK,
+                    AutomationPortal.Editor.RtlLayout.IsRightToLeft ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading : 0);
             instance.Dispose();
             Shutdown(delivered ? 0 : 1);
             return;
@@ -83,7 +84,8 @@ public partial class App : Application
         {
             AppLog.Write("Startup failed: " + ex);
             _ready.TrySetException(ex);
-            MessageBox.Show("Automation Portal couldn't start.\n\n" + ex.Message + "\n\nDetails were saved to the log file.", Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show("Automation Portal couldn't start.\n\n" + ex.Message + "\n\nDetails were saved to the log file.", Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK,
+                AutomationPortal.Editor.RtlLayout.IsRightToLeft ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading : 0);
             Shutdown(1);
         }
     }
@@ -102,7 +104,8 @@ public partial class App : Application
         try
         {
             if (_host?.MainWindow is { IsVisible: true } w)
-                MessageBox.Show(w, "Something unexpected happened, but Automation Portal is still running.\n\n" + e.Exception.Message, Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(w, "Something unexpected happened, but Automation Portal is still running.\n\n" + e.Exception.Message, Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK,
+                    AutomationPortal.Editor.RtlLayout.IsRightToLeft ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading : 0);
         }
         catch { }
     }

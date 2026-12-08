@@ -38,8 +38,32 @@ public partial class AutomationsPage : UserControl, IAppPage
         _onAutomationRan = (_, _) => Dispatcher.BeginInvoke(Reload);
         _onStatusChanged = (_, _) => Dispatcher.BeginInvoke(Reload);
         _onRunStateChanged = (_, e) => { if (e.Source == RunSource.Automation && e.State is TileRunState.Succeeded or TileRunState.Failed) Dispatcher.BeginInvoke(Reload); };
-        Loaded += (_, _) => Subscribe();
+        Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
         Unloaded += (_, _) => Unsubscribe();
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var w = ActualWidth;
+        var narrowHeader = w > 0 && w < 640;
+        Grid.SetRow(HeaderButtons, narrowHeader ? 1 : 0);
+        Grid.SetColumn(HeaderButtons, narrowHeader ? 0 : 1);
+        Grid.SetColumnSpan(HeaderButtons, narrowHeader ? 2 : 1);
+        HeaderButtons.HorizontalAlignment = narrowHeader ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        HeaderButtons.Margin = narrowHeader ? new Thickness(0, 8, 0, 0) : new Thickness(12, 0, 0, 0);
+
+        var narrowRow = w > 0 && w < 700;
+        foreach (var card in RowsHost.Children.OfType<Border>())
+        {
+            if (card.Tag is WrapPanel right)
+            {
+                Grid.SetRow(right, narrowRow ? 1 : 0);
+                Grid.SetColumn(right, narrowRow ? 1 : 2);
+                right.HorizontalAlignment = narrowRow ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+                right.Margin = narrowRow ? new Thickness(0, 10, 0, 0) : new Thickness(12, 0, 0, 0);
+            }
+        }
     }
 
     private void Subscribe()
@@ -111,6 +135,8 @@ public partial class AutomationsPage : UserControl, IAppPage
 
         var card = new Border { Style = (Style)FindResource("SurfaceCard"), Margin = new Thickness(0, 0, 0, 8), Padding = new Thickness(16, 14, 16, 14) };
         var grid = new Grid();
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -154,7 +180,7 @@ public partial class AutomationsPage : UserControl, IAppPage
         }
         if (!a.Enabled && a.PausedReason is { Length: > 0 } paused)
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
+            var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
             var p = Ui.Text("Paused: " + paused, size: 12);
             p.VerticalAlignment = VerticalAlignment.Center;
             p.SetResourceReference(TextBlock.ForegroundProperty, "DsCautionBrush");
@@ -187,25 +213,31 @@ public partial class AutomationsPage : UserControl, IAppPage
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
-        var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-        var test = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_TestNow"), Icon = new SymbolIcon(SymbolRegular.Play20), ToolTip = Strings.Get("AutomationsPage_RunTheShortcutOnce"), IsEnabled = !model.ShortcutMissing };
+        var narrowRow = ActualWidth > 0 && ActualWidth < 700;
+        var right = new WrapPanel
+        {
+            VerticalAlignment = VerticalAlignment.Center,
+            HorizontalAlignment = narrowRow ? HorizontalAlignment.Left : HorizontalAlignment.Right,
+            Margin = narrowRow ? new Thickness(0, 10, 0, 0) : new Thickness(12, 0, 0, 0),
+        };
+        var test = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_TestNow"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(0, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_RunTheShortcutOnce"), IsEnabled = !model.ShortcutMissing };
         test.Click += (_, _) => _ = TestAsync(a);
-        var more = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.MoreHorizontal24), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 0, 0, 0), ToolTip = Strings.Get("AutomationsPage_MoreOptions") };
+        var more = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.MoreHorizontal24), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_MoreOptions") };
         System.Windows.Automation.AutomationProperties.SetName(more, Strings.Get("AutomationsPage_MoreOptions"));
-        AutomationProperties.SetName(more, "More options");
         more.Click += (_, _) => ShowMenu(a, more);
-        var toggle = new ToggleSwitch { IsChecked = a.Enabled, Margin = new Thickness(10, 0, 0, 0), ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationOn") };
-        AutomationProperties.SetName(toggle, "Enabled");
+        var toggle = new ToggleSwitch { IsChecked = a.Enabled, Margin = new Thickness(10, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationOn") };
+        AutomationProperties.SetName(toggle, Strings.Get("AutomationsPage_TurnThisAutomationOn"));
         toggle.Click += (_, _) => SetEnabled(a, toggle.IsChecked == true);
-        var act = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_Activity"), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 0, 0, 0), ToolTip = Strings.Get("AutomationsPage_SeeWhenThisAutomation") };
-        AutomationProperties.SetName(act, "Activity");
+        var act = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_Activity"), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_SeeWhenThisAutomation") };
         act.Click += (_, _) => _ = AutomationActivityDialog.ShowAsync(Owner, _host.TriggerHost.Automations.Activity, a.Id, ActivityTitle(a));
         right.Children.Add(test);
         right.Children.Add(act);
         right.Children.Add(more);
         right.Children.Add(toggle);
-        Grid.SetColumn(right, 2);
+        Grid.SetRow(right, narrowRow ? 1 : 0);
+        Grid.SetColumn(right, narrowRow ? 1 : 2);
         grid.Children.Add(right);
+        card.Tag = right;
 
         card.Child = grid;
         card.Opacity = a.Enabled ? 1 : 0.6;
@@ -233,7 +265,7 @@ public partial class AutomationsPage : UserControl, IAppPage
 
     private void ShowMenu(Automation a, FrameworkElement anchor)
     {
-        var menu = new ContextMenu();
+        var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
         var edit = new Wpf.Ui.Controls.MenuItem { Header = "Edit", Icon = new SymbolIcon(SymbolRegular.Edit24) };
         edit.Click += (_, _) => _ = EditAsync(a);
         var activity = new Wpf.Ui.Controls.MenuItem { Header = Strings.Get("AutomationsPage_Activity"), Icon = new SymbolIcon(SymbolRegular.History24) };

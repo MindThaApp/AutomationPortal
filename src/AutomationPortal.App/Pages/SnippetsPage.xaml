@@ -11,22 +11,35 @@
         </Grid.RowDefinitions>
 
         <Grid Margin="0,0,0,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{local:Str SnippetsPage_Snippets}" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{local:Str SnippetsPage_Snippets}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
                 <TextBlock Text="{local:Str SnippetsPage_TypeAShortCode}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
             </StackPanel>
-            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="OnNewSnippet" />
+            <ui:Button x:Name="NewSnippetButton" Grid.Column="1" Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnNewSnippet" />
         </Grid>
 
         <Grid Grid.Row="1">
             <Grid x:Name="MainGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="ListRow" Height="*" />
+                    <RowDefinition x:Name="GapRow" Height="0" />
+                    <RowDefinition x:Name="EditorRow" Height="0" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="360" MinWidth="260" />
-                    <ColumnDefinition Width="14" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="ListCol" Width="360" MinWidth="260" />
+                    <ColumnDefinition x:Name="GapCol" Width="14" />
+                    <ColumnDefinition x:Name="EditorCol" Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <Grid>
+                <Grid x:Name="ListPane">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
@@ -50,7 +63,7 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Abbreviation}" FontWeight="SemiBold" FontFamily="Consolas" FontSize="{DynamicResource DsFontSizeBody}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Abbreviation}" FontWeight="SemiBold" FontFamily="Consolas" FlowDirection="LeftToRight" HorizontalAlignment="Left" FontSize="{DynamicResource DsFontSizeBody}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Text="{Binding Preview}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Text="{Binding Folder}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextTertiaryBrush}" Visibility="{Binding FolderVisibility}" />
                                     </StackPanel>
@@ -61,7 +74,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                     <StackPanel x:Name="FilteredEmptyState" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,24" MaxWidth="320">
-                        <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch}" FontWeight="SemiBold" FontSize="{DynamicResource DsFontSizeBody}" TextAlignment="Center" TextWrapping="Wrap" />
+                        <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch}" FontWeight="SemiBold" FontSize="{DynamicResource DsFontSizeBody}" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch_Desc}" Style="{StaticResource SecondaryText}" TextAlignment="Center" Margin="0,4,0,12" />
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <ui:Button x:Name="ClearFilterButton" Content="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.Name="{local:Str SnippetsPage_ClearFilter}" Appearance="Primary" Click="OnClearFilter" Margin="4,0,4,6" />
@@ -71,20 +84,24 @@
                 </Grid>
 
                 <!-- editor -->
-                <Border Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="0">
+                <Border x:Name="EditorCard" Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="0">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="EditorPanel" Margin="22,18,22,22">
-                            <Grid>
+                            <Grid x:Name="AbbrFolderGrid">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="12" />
-                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition x:Name="AbbrFolderGap" Width="12" />
+                                    <ColumnDefinition x:Name="FolderCol" Width="200" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock Text="{local:Str SnippetsPage_ShortCode}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,0,0,4" />
-                                    <ui:TextBox x:Name="AbbrBox" PlaceholderText="{local:Str SnippetsPage_Sig}" FontFamily="Consolas" TextChanged="OnEditorChanged" AutomationProperties.Name="{local:Str SnippetsPage_ShortCode_Name}" />
+                                    <ui:TextBox x:Name="AbbrBox" PlaceholderText="{local:Str SnippetsPage_Sig}" FontFamily="Consolas" FlowDirection="LeftToRight" TextChanged="OnEditorChanged" AutomationProperties.Name="{local:Str SnippetsPage_ShortCode_Name}" />
                                 </StackPanel>
-                                <StackPanel Grid.Column="2">
+                                <StackPanel x:Name="FolderPanel" Grid.Column="2">
                                     <TextBlock Text="{local:Str SnippetsPage_FolderOptional}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,0,0,4" />
                                     <ComboBox x:Name="FolderBox" IsEditable="True" Text="" AutomationProperties.Name="{local:Str SnippetsPage_Folder_Name}" LostFocus="OnEditorChanged" SelectionChanged="OnEditorChangedSel" />
                                 </StackPanel>
@@ -123,7 +140,7 @@
                 <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                     <ui:SymbolIcon Symbol="TextT24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
-                <TextBlock Text="{local:Str SnippetsPage_SaveYourselfSomeTyping}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" />
+                <TextBlock Text="{local:Str SnippetsPage_SaveYourselfSomeTyping}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock Text="{local:Str SnippetsPage_MakeAShortCode}" Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                 <ui:Button Content="{local:Str SnippetsPage_AddDateAndAddr}" AutomationProperties.Name="{local:Str SnippetsPage_AddDateAndAddr}" AutomationProperties.HelpText="{local:Str SnippetsPage_AddsASnippetFor_Tip}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Center" Margin="0,20,0,0" Click="OnAddStarters" ToolTip="{local:Str SnippetsPage_AddsASnippetFor_Tip}" />
                 <ui:Button Content="{local:Str SnippetsPage_CreateYourOwn}" AutomationProperties.Name="{local:Str SnippetsPage_CreateYourOwn_Name}" Appearance="Secondary" HorizontalAlignment="Center" Margin="0,8,0,0" Click="OnNewSnippet" />

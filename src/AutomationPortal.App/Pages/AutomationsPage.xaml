@@ -12,16 +12,24 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Margin="0,0,24,12">
+        <Grid x:Name="HeaderBar" Margin="0,0,24,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{local:Str AutomationsPage_Automations}" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{local:Str AutomationsPage_Automations}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
             </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <ui:ToggleSwitch x:Name="PauseToggle" Content="{local:Str AutomationsPage_PauseAllAutomations}" OffContent="Pause all automations" OnContent="Paused" Click="OnPauseToggle" Margin="0,0,16,0"
+            <WrapPanel x:Name="HeaderButtons" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                <ui:ToggleSwitch x:Name="PauseToggle" Content="{local:Str AutomationsPage_PauseAllAutomations}" OffContent="{local:Str AutomationsPage_PauseAllAutomations}" OnContent="{local:Str AutomationsPage_AllAutomationsArePaused}" Click="OnPauseToggle" Margin="0,2,16,2"
                                  ToolTip="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_PauseAllAutomations}" AutomationProperties.HelpText="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" />
-                <ui:Button Content="{local:Str AutomationsPage_NewAutomation}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
-            </StackPanel>
+                <ui:Button Content="{local:Str AutomationsPage_NewAutomation}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Margin="0,2,0,2" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
+            </WrapPanel>
         </Grid>
 
         <Border x:Name="PausedBar" Grid.Row="1" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}"
@@ -57,14 +65,14 @@
                     <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                         <ui:SymbolIcon Symbol="FlashAuto24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="{local:Str AutomationsPage_MakeThingsHappenOn}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" />
+                    <TextBlock Text="{local:Str AutomationsPage_MakeThingsHappenOn}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                     <TextBlock Text="{local:Str AutomationsPage_AnAutomationRunsA}"
                                Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                     <TextBlock Text="{local:Str AutomationsPage_ForExampleWhenI}" Style="{StaticResource SecondaryText}" TextAlignment="Center" FontStyle="Italic" Margin="0,10,0,0" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <ui:Button Content="{local:Str AutomationsPage_CreateFirst}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
-                        <ui:Button Content="{local:Str AutomationsPage_BrowseTheGallery}" AutomationProperties.Name="{local:Str AutomationsPage_BrowseTheGallery_Name}" Icon="{ui:SymbolIcon Library24}" Margin="10,0,0,0" Click="OnBrowseGallery" />
-                    </StackPanel>
+                    <WrapPanel HorizontalAlignment="Center" Margin="0,20,0,0">
+                        <ui:Button Content="{local:Str AutomationsPage_CreateFirst}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
+                        <ui:Button Content="{local:Str AutomationsPage_BrowseTheGallery}" AutomationProperties.Name="{local:Str AutomationsPage_BrowseTheGallery_Name}" Icon="{ui:SymbolIcon Library24}" Margin="5,0,5,8" Click="OnBrowseGallery" />
+                    </WrapPanel>
                 </StackPanel>
             </Grid>
         </ScrollViewer>

@@ -43,7 +43,7 @@ internal static class Pills
         {
             CornerRadius = new CornerRadius(11), Padding = new Thickness(7, 1, 9, 2), Margin = new Thickness(1, 0, 1, 0),
             BorderThickness = new Thickness(1), VerticalAlignment = VerticalAlignment.Center, Cursor = System.Windows.Input.Cursors.Hand,
-            Background = Palette.Tint("indigo", 0x30), BorderBrush = Palette.Tint("indigo", 0x80),
+            Background = Palette.Tint("indigo", 0x30), BorderBrush = HighContrast.Active ? SystemColors.HighlightBrush : Palette.Tint("indigo", 0x80),
         };
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
         var icon = Ui.Icon("QuestionCircle24", fontSize);

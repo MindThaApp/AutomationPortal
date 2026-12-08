@@ -87,10 +87,49 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         Unloaded += (_, _) => UnwireHandlers();
         Loaded += (_, _) =>
         {
+            UpdateResponsiveLayout();
             if (_vm.IsNew && _vm.IsEmpty) NameBox.Focus(); else ActionList.Focus();
             if (_vm.StartRecording) { _vm.StartRecording = false; _ = RecordAsync(); }
             if (_vm.SampleFiles is not null && NoteHost.Content is null) ShowSampleNote();
         };
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var w = ActualWidth > 0 ? ActualWidth : Width;
+        var narrowHeader = w < 900;
+        Grid.SetRow(HeaderToolbar, narrowHeader ? 1 : 0);
+        Grid.SetColumn(HeaderToolbar, narrowHeader ? 0 : 2);
+        Grid.SetColumnSpan(HeaderToolbar, narrowHeader ? 3 : 1);
+        HeaderToolbar.HorizontalAlignment = narrowHeader ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        HeaderToolbar.Margin = narrowHeader ? new Thickness(0, 10, 0, 0) : new Thickness(0);
+
+        var narrowBody = w < 760;
+        if (narrowBody)
+        {
+            BodyDividerCol.Width = new GridLength(0);
+            ActionPanelCol.Width = new GridLength(0);
+            ActionPanelCol.MinWidth = 0;
+            BodyDividerRow.Height = new GridLength(1);
+            BottomPanelRow.Height = new GridLength(240);
+            Grid.SetRow(BodyDivider, 1);
+            Grid.SetColumn(BodyDivider, 0);
+            Grid.SetRow(ActionPanelHost, 2);
+            Grid.SetColumn(ActionPanelHost, 0);
+        }
+        else
+        {
+            BodyDividerCol.Width = new GridLength(1);
+            ActionPanelCol.Width = new GridLength(w < 960 ? 280 : 340);
+            ActionPanelCol.MinWidth = 240;
+            BodyDividerRow.Height = new GridLength(0);
+            BottomPanelRow.Height = new GridLength(0);
+            Grid.SetRow(BodyDivider, 0);
+            Grid.SetColumn(BodyDivider, 1);
+            Grid.SetRow(ActionPanelHost, 0);
+            Grid.SetColumn(ActionPanelHost, 2);
+        }
     }
 
     /// <summary>The note for a shortcut started from files (automationportal://new, ap new): which files Run hands to it, and a way to stop using them.</summary>
@@ -123,7 +162,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
         var shown = string.Join("\n", files.Take(5).Select(f => _vm.SampleMissing.Contains(f, StringComparer.OrdinalIgnoreCase) ? f + "  (not found)" : f));
         if (files.Count > 5) shown += $"\n…and {files.Count - 5} more";
-        var list = UI.Ui.Text(shown, UI.Ui.Secondary, 12.5, wrap: true);
+        var list = RtlLayout.KeepLtr(UI.Ui.Text(shown, UI.Ui.Secondary, 12.5, wrap: true));
         list.Margin = new Thickness(28, 4, 0, 0);
         stack.Children.Add(list);
         var detail = Strings.Get("ShortcutEditorWindow_AddStepsThenPress");
@@ -213,19 +252,21 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
     private void ShowRunMenu()
     {
         if (_runMenu is { IsOpen: true }) { _runMenu.IsOpen = false; return; }
-        var menu = new ContextMenu { PlacementTarget = RunMenuButton, Placement = PlacementMode.Bottom };
+        var menu = RtlLayout.Apply(new ContextMenu { PlacementTarget = RunMenuButton, Placement = PlacementMode.Bottom });
         _runMenu = menu;
         var selected = _vm.SelectedRows.Select(r => _vm.Doc.IndexOf(r.Action)).Where(i => i >= 0).DefaultIfEmpty(-1).Min();
-        MenuItem Item(string header, SymbolRegular icon, Action click, string? gesture = null, bool enabled = true)
+        MenuItem Item(string header, SymbolRegular icon, Action click, string? gesture = null, bool enabled = true, bool mirrorRtl = false)
         {
-            var mi = new MenuItem { Header = header, Icon = new SymbolIcon { Symbol = icon }, InputGestureText = gesture ?? "", IsEnabled = enabled };
+            var ic = new SymbolIcon { Symbol = icon };
+            if (mirrorRtl) RtlLayout.SetMirrorInRtl(ic, true);
+            var mi = new MenuItem { Header = header, Icon = ic, InputGestureText = gesture ?? "", IsEnabled = enabled };
             mi.Click += (_, _) => click();
             return mi;
         }
         menu.Items.Add(Item("Run", SymbolRegular.Play24, () => { if (!_vm.IsRunning) _ = _vm.RunAsync(); }, "F5"));
         menu.Items.Add(Item(Strings.Get("DryRun_MenuDryRun"), SymbolRegular.Eye24, () => { if (!_vm.IsRunning) _ = _vm.RunDryRunAsync(); }));
-        menu.Items.Add(Item(Strings.Get("DryRun_MenuStepThrough"), SymbolRegular.ArrowStepIn24, () => { if (!_vm.IsRunning) _ = _vm.RunDryRunStepByStepAsync(); }));
-        menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_RunStepByStep"), SymbolRegular.ArrowStepIn24, () => { if (!_vm.IsRunning) _ = _vm.RunStepByStepAsync(); }));
+        menu.Items.Add(Item(Strings.Get("DryRun_MenuStepThrough"), SymbolRegular.ArrowStepIn24, () => { if (!_vm.IsRunning) _ = _vm.RunDryRunStepByStepAsync(); }, mirrorRtl: true));
+        menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_RunStepByStep"), SymbolRegular.ArrowStepIn24, () => { if (!_vm.IsRunning) _ = _vm.RunStepByStepAsync(); }, mirrorRtl: true));
         menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_RunFromTheSelected"), SymbolRegular.Play24, () => { if (!_vm.IsRunning) _ = _vm.RunAsync(selected); }, null, selected >= 0));
         menu.Items.Add(new Separator());
         menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_PreviewFileChanges"), SymbolRegular.Eye24, () => { if (!_vm.IsRunning) _ = PreviewFileChangesAsync(); }));
@@ -254,10 +295,12 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     private void ShowMoreMenu()
     {
-        var menu = new ContextMenu { PlacementTarget = MoreButton, Placement = PlacementMode.Bottom };
-        MenuItem Item(string header, SymbolRegular icon, Action click, string? gesture = null, bool enabled = true)
+        var menu = RtlLayout.Apply(new ContextMenu { PlacementTarget = MoreButton, Placement = PlacementMode.Bottom });
+        MenuItem Item(string header, SymbolRegular icon, Action click, string? gesture = null, bool enabled = true, bool mirrorRtl = false)
         {
-            var mi = new MenuItem { Header = header, Icon = new SymbolIcon { Symbol = icon }, InputGestureText = gesture ?? "", IsEnabled = enabled };
+            var ic = new SymbolIcon { Symbol = icon };
+            if (mirrorRtl) RtlLayout.SetMirrorInRtl(ic, true);
+            var mi = new MenuItem { Header = header, Icon = ic, InputGestureText = gesture ?? "", IsEnabled = enabled };
             mi.Click += (_, _) => click();
             return mi;
         }
@@ -275,7 +318,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         menu.Items.Add(Item(Strings.Get("DetailsSheet_AddToDesktop"), SymbolRegular.Desktop24, () => { _vm.SaveNow(); _vm.Context.Host.AddToDesktop(_vm.Shortcut); }));
         if (PackageCapabilities.UnvirtualizedWritesAllowed)
         menu.Items.Add(Item(Strings.Get("DetailsSheet_AddToStartMenu"), SymbolRegular.Apps24, () => { _vm.SaveNow(); _vm.Context.Host.AddToStartMenu(_vm.Shortcut); }));
-        menu.Items.Add(Item("Export…", SymbolRegular.ArrowExportLtr24, () => { _vm.SaveNow(); _vm.Context.Host.Export(_vm.Shortcut); }));
+        menu.Items.Add(Item("Export…", SymbolRegular.ArrowExportLtr24, () => { _vm.SaveNow(); _vm.Context.Host.Export(_vm.Shortcut); }, mirrorRtl: true));
         menu.Items.Add(new Separator());
         menu.Items.Add(Item(Strings.Get("KeySheet_KeyboardShortcuts"), SymbolRegular.Keyboard24, () => UI.KeySheet.Show(this), "F1"));
         menu.Items.Add(Item(Strings.Get("ShortcutEditorWindow_ClearRunResults"), SymbolRegular.Broom24, _vm.ClearResults, null, _vm.LastResult is not null));

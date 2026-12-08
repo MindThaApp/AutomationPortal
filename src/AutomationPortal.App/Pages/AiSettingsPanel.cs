@@ -49,6 +49,7 @@ public sealed class AiSettingsPanel : UserControl
         foreach (var info in AiProviderRegistry.All.Where(p => !p.IsLocal)) _root.Children.Add(Card(info, store, defaultId));
 
         var header = Text(Strings.Get("AiSettingsPanel_OnThisPCFree"), false, 14, FontWeights.SemiBold);
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(header, System.Windows.Automation.AutomationHeadingLevel.Level3);
         header.Margin = new Thickness(0, 12, 0, 2);
         _root.Children.Add(header);
         var hint = Text("Windows AI needs nothing to install on a Copilot+ PC. Otherwise install Ollama or LM Studio, start it, and download a model. Then turn it on here. Nothing leaves your PC.");
@@ -80,11 +81,13 @@ public sealed class AiSettingsPanel : UserControl
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
         var grid = new Grid();
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var texts = new StackPanel();
-        var nameLine = new StackPanel { Orientation = Orientation.Horizontal };
-        nameLine.Children.Add(Text(name, false, 14, FontWeights.SemiBold, wrap: false));
+        var nameLine = new WrapPanel();
+        nameLine.Children.Add(Text(name, false, 14, FontWeights.SemiBold, wrap: true));
         if (id == defaultId)
         {
             var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
@@ -107,10 +110,11 @@ public sealed class AiSettingsPanel : UserControl
         if (state is not null && !state.IsReady && _hostNote is null) texts.Children.Add(Text(Strings.Get("AiSettingsPanel_HostHint")));
         grid.Children.Add(texts);
 
-        var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        var narrowHost = ActualWidth > 0 && ActualWidth < 560;
+        var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = narrowHost ? HorizontalAlignment.Left : HorizontalAlignment.Right, Margin = narrowHost ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0) };
         void Add(string text, Action click, bool primary = false)
         {
-            var button = new Button { Content = text, IsEnabled = !_hostBusy, Margin = new Thickness(8, 0, 0, 0), Appearance = primary ? ControlAppearance.Primary : ControlAppearance.Secondary };
+            var button = new Button { Content = text, IsEnabled = !_hostBusy, Margin = new Thickness(0, 2, 8, 2), Appearance = primary ? ControlAppearance.Primary : ControlAppearance.Secondary };
             System.Windows.Automation.AutomationProperties.SetName(button, text + ", " + name);
             button.Click += (_, _) => click();
             right.Children.Add(button);
@@ -146,7 +150,9 @@ public sealed class AiSettingsPanel : UserControl
                 Add(Strings.Get("AiSettingsPanel_HostForget"), () => _ = HostRunAsync(null, async () => { await Store.Host.ForgetAsync(); return await Store.Host.GetStateAsync(); }));
             Add(Strings.Get("AiSettingsPanel_HostRefresh"), () => _ = RefreshHostAsync());
         }
-        Grid.SetColumn(right, 1);
+        Grid.SetRow(right, narrowHost ? 1 : 0);
+        Grid.SetColumn(right, narrowHost ? 0 : 1);
+        Grid.SetColumnSpan(right, narrowHost ? 2 : 1);
         grid.Children.Add(right);
         card.Child = grid;
         return card;
@@ -196,11 +202,13 @@ public sealed class AiSettingsPanel : UserControl
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
         var grid = new Grid();
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var texts = new StackPanel();
-        var nameLine = new StackPanel { Orientation = Orientation.Horizontal };
-        nameLine.Children.Add(Text(WindowsAiProvider.Info.Name, false, 14, FontWeights.SemiBold, wrap: false));
+        var nameLine = new WrapPanel();
+        nameLine.Children.Add(Text(WindowsAiProvider.Info.Name, false, 14, FontWeights.SemiBold, wrap: true));
         var suggested = available && id != defaultId && store.SetupProblem(defaultId) is not null;
         if (id == defaultId || suggested)
         {
@@ -219,7 +227,8 @@ public sealed class AiSettingsPanel : UserControl
         texts.Children.Add(Text(status));
         grid.Children.Add(texts);
 
-        var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        var narrowWinAi = ActualWidth > 0 && ActualWidth < 560;
+        var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = narrowWinAi ? HorizontalAlignment.Left : HorizontalAlignment.Right, Margin = narrowWinAi ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0) };
         if (state is not null && WindowsAiProvider.CanGetReady(state))
         {
             var ready = new Button { Content = Strings.Get("AiSettingsPanel_GetItReady"), IsEnabled = !_windowsAiBusy, Margin = new Thickness(0, 0, 8, 0), Appearance = ControlAppearance.Primary };
@@ -258,7 +267,9 @@ public sealed class AiSettingsPanel : UserControl
             Rebuild();
         };
         right.Children.Add(toggle);
-        Grid.SetColumn(right, 1);
+        Grid.SetRow(right, narrowWinAi ? 1 : 0);
+        Grid.SetColumn(right, narrowWinAi ? 0 : 1);
+        Grid.SetColumnSpan(right, narrowWinAi ? 2 : 1);
         grid.Children.Add(right);
         card.Child = grid;
         return card;
@@ -299,8 +310,8 @@ public sealed class AiSettingsPanel : UserControl
         head.ColumnDefinitions.Add(new ColumnDefinition());
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var title = new StackPanel();
-        var nameLine = new StackPanel { Orientation = Orientation.Horizontal };
-        nameLine.Children.Add(Text(info.Name, false, 14, FontWeights.SemiBold, wrap: false));
+        var nameLine = new WrapPanel();
+        nameLine.Children.Add(Text(info.Name, false, 14, FontWeights.SemiBold, wrap: true));
         if (id == defaultId)
         {
             var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
@@ -314,7 +325,7 @@ public sealed class AiSettingsPanel : UserControl
         title.Children.Add(Text(StatusText(info, settings, store.GetKey(id) is not null, store.EffectiveEndpoint(id), ready)));
         head.Children.Add(title);
 
-        var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
         if (!isClaude)
         {
             var toggle = new ToggleSwitch { IsChecked = settings.Enabled };
@@ -328,7 +339,9 @@ public sealed class AiSettingsPanel : UserControl
             };
             right.Children.Add(toggle);
         }
-        var expand = new Button { Content = _expanded.Contains(id) ? "Hide" : "Set up", Margin = new Thickness(8, 0, 0, 0) };
+        var expandLabel = _expanded.Contains(id) ? "Hide" : "Set up";
+        var expand = new Button { Content = expandLabel, Margin = new Thickness(8, 2, 0, 2) };
+        System.Windows.Automation.AutomationProperties.SetName(expand, $"{expandLabel}, {info.Name}");
         expand.Click += (_, _) => { if (!_expanded.Remove(id)) _expanded.Add(id); Rebuild(); };
         right.Children.Add(expand);
         Grid.SetColumn(right, 1);
@@ -349,8 +362,9 @@ public sealed class AiSettingsPanel : UserControl
             var key = new Wpf.Ui.Controls.PasswordBox { PlaceholderText = store.GetKey(id) is null ? Strings.Get("AiSettingsPanel_PasteYourKeyHere") : "A key is saved. Paste a new one to replace it." };
             System.Windows.Automation.AutomationProperties.SetName(key, info.Name + " key");
             row.Children.Add(key);
-            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(8, 0, 0, 0) };
+            var buttons = new WrapPanel { Margin = new Thickness(8, 0, 0, 0) };
             var save = new Button { Content = "Save", Appearance = ControlAppearance.Primary };
+            System.Windows.Automation.AutomationProperties.SetName(save, $"Save, {info.Name}");
             save.Click += (_, _) =>
             {
                 if (key.Password.Trim().Length == 0) return;
@@ -363,6 +377,7 @@ public sealed class AiSettingsPanel : UserControl
             if (store.GetKey(id) is not null)
             {
                 var remove = new Button { Content = "Remove", Margin = new Thickness(8, 0, 0, 0) };
+                System.Windows.Automation.AutomationProperties.SetName(remove, $"Remove, {info.Name}");
                 remove.Click += (_, _) => { Store.SetKey(id, null); _status[id] = Strings.Get("AiSettingsPanel_TheKeyWasRemoved"); Rebuild(); };
                 buttons.Children.Add(remove);
             }
@@ -373,7 +388,7 @@ public sealed class AiSettingsPanel : UserControl
 
         if (info.NeedsEndpoint || info.IsLocal)
         {
-            var box = new TextBox { Text = store.EffectiveEndpoint(id), PlaceholderText = info.DefaultEndpoint ?? "https://", Margin = new Thickness(0, 10, 0, 0) };
+            var box = new TextBox { Text = store.EffectiveEndpoint(id), PlaceholderText = info.DefaultEndpoint ?? "https://", Margin = new Thickness(0, 10, 0, 0), FlowDirection = FlowDirection.LeftToRight };
             System.Windows.Automation.AutomationProperties.SetName(box, info.Name + " address");
             box.LostFocus += (_, _) => Store.Update(c => { var s = Store.Get(id); s.Endpoint = box.Text.Trim(); c.Providers[id] = s; });
             form.Children.Add(Text("Address", true, 12, FontWeights.SemiBold));
@@ -427,8 +442,9 @@ public sealed class AiSettingsPanel : UserControl
         form.Children.Add(modelNote);
 
         // Test + default
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
-        var test = new Button { Content = "Test" };
+        var actions = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
+        var test = new Button { Content = "Test", Margin = new Thickness(0, 2, 0, 2) };
+        System.Windows.Automation.AutomationProperties.SetName(test, $"Test, {info.Name}");
         var busy = new ProgressRing { IsIndeterminate = true, Width = 16, Height = 16, Visibility = Visibility.Collapsed, Margin = new Thickness(10, 0, 0, 0) };
         var result = Text(_status.GetValueOrDefault(id) ?? "");
         result.VerticalAlignment = VerticalAlignment.Center;
@@ -449,7 +465,8 @@ public sealed class AiSettingsPanel : UserControl
         actions.Children.Add(test);
         if (id != defaultId)
         {
-            var make = new Button { Content = Strings.Get("AiSettingsPanel_UseAsDefault"), Margin = new Thickness(8, 0, 0, 0) };
+            var make = new Button { Content = Strings.Get("AiSettingsPanel_UseAsDefault"), Margin = new Thickness(8, 2, 0, 2) };
+            System.Windows.Automation.AutomationProperties.SetName(make, $"{Strings.Get("AiSettingsPanel_UseAsDefault")}, {info.Name}");
             make.Click += (_, _) => { Store.Update(c => { c.DefaultProvider = id; c.DefaultChosen = true; }); Rebuild(); };
             actions.Children.Add(make);
         }

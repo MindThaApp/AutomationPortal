@@ -100,7 +100,7 @@ public sealed class TourWindow : FluentWindow
         _skip.Click += (_, _) => { _nav.Skip(); Close(); };
         row.Children.Add(_skip);
 
-        var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+        var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(8, 0, 0, 0) };
         _back.MinWidth = 88;
         _back.Margin = new Thickness(0, 0, 8, 0);
         Tip(_back, "Tour_Back", "Tour_BackTip", "TourBack");
@@ -177,6 +177,7 @@ public sealed class TourWindow : FluentWindow
         AutomationProperties.SetName(frame, stop.Title);
         panel.Children.Add(frame);
         var title = Ui.Text(stop.Title, false, Fs(TypeRamp.PanelTitle), FontWeights.SemiBold);
+        AutomationProperties.SetHeadingLevel(title, System.Windows.Automation.AutomationHeadingLevel.Level1);
         title.Margin = new Thickness(0, 16, 0, 0);
         panel.Children.Add(title);
         var body = WelcomeWindow.SecondaryText(stop.Body, Fs(TypeRamp.Body), dark);

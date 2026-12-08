@@ -79,7 +79,9 @@ public static class ResultView
             panel.Children.Add(new System.Windows.Controls.Image { Source = bmp, MaxHeight = 360, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left });
         }
         catch { panel.Children.Add(Ui.Text(Strings.Get("ResultView_ThisPictureCouldntBe"), secondary: true)); }
-        panel.Children.Add(Ui.Text(img.FullName, secondary: true, size: 12));
+        var imgName = Ui.Text(img.FullName, secondary: true, size: 12);
+        AutomationPortal.Editor.RtlLayout.KeepLtr(imgName);
+        panel.Children.Add(imgName);
         return panel;
     }
 
@@ -96,11 +98,12 @@ public static class ResultView
 
         var names = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         names.Children.Add(Ui.Text(p.FullName.Length > 0 ? p.FullName : p.Path, wrap: false));
-        names.Children.Add(Ui.Text(p.Path, secondary: true, size: 12, wrap: false));
+        var pathText = AutomationPortal.Editor.RtlLayout.KeepLtr(Ui.Text(p.Path, secondary: true, size: 12, wrap: false));
+        names.Children.Add(pathText);
         Grid.SetColumn(names, 1);
         grid.Children.Add(names);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal };
+        var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
         var open = new Wpf.Ui.Controls.Button { Content = "Open", Margin = new Thickness(8, 0, 0, 0), ToolTip = Strings.Get("ResultView_OpenItWithThe") };
         open.Click += (_, _) => Launch(p.Path);
         var show = new Wpf.Ui.Controls.Button { Content = Strings.Get("ResultView_ShowInFolder"), Margin = new Thickness(8, 0, 0, 0) };

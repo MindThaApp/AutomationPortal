@@ -30,10 +30,25 @@ public static class AccessibleNames
     internal static void Apply(FrameworkElement fe)
     {
         if (!string.IsNullOrWhiteSpace(AutomationProperties.GetName(fe))) return;
-        if (fe is ContentControl { Content: string { Length: > 0 } }) return;
+        if (fe is ContentControl { Content: string s } && !string.IsNullOrWhiteSpace(s) && s.Any(c => !char.IsWhiteSpace(c) && (c < '\uE000' || c > '\uF8FF'))) return;
         string? name = null;
         if (fe is Wpf.Ui.Controls.TextBox ui && !string.IsNullOrWhiteSpace(ui.PlaceholderText)) name = ui.PlaceholderText;
         name ??= fe.ToolTip as string;
+        if (name is null && fe is ButtonBase)
+        {
+            var id = AutomationProperties.GetAutomationId(fe);
+            if (string.IsNullOrEmpty(id)) id = fe.Name;
+            name = id switch
+            {
+                "TitleBarMinimizeButton" or "MinimizeButton" => "Minimize",
+                "TitleBarMaximizeButton" or "MaximizeButton" => "Maximize",
+                "TitleBarRestoreButton" or "RestoreButton" => "Restore",
+                "TitleBarCloseButton" or "CloseButton" => Strings.Get("ExplainFix_Close"),
+                "PART_TogglePaneButton" or "TogglePaneButton" or "NavigationToggleButton" => "Navigation",
+                "PART_BackButton" or "BackButton" => "Back",
+                _ => null,
+            };
+        }
         if (!string.IsNullOrWhiteSpace(name)) AutomationProperties.SetName(fe, name);
     }
 }

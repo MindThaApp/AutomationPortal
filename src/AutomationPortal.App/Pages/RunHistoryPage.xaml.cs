@@ -43,6 +43,8 @@ public sealed class HistoryRowVm
     public SymbolRegular SourceSymbol { get; }
     public string SourceText { get; }
 
+    public override string ToString() => $"{Name}, {StatusName(Record.Status)}, {When}, {Duration}";
+
     public static string SourceName(RunSource s) => s switch
     {
         RunSource.Editor => "Run from the editor", RunSource.Library => "Run from your library", RunSource.Hotkey => "Run with a hotkey",
@@ -87,8 +89,48 @@ public partial class RunHistoryPage : UserControl, IAppPage
         SourceBox.SelectedIndex = 0;
         _loading = false;
         _onRunStateChanged = (_, e) => { if (e.State is TileRunState.Succeeded or TileRunState.Failed && IsVisible) Dispatcher.BeginInvoke(Reload); };
-        Loaded += (_, _) => Subscribe();
+        Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
         Unloaded += (_, _) => Unsubscribe();
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var w = ActualWidth;
+        var narrowHeader = w > 0 && w < 860;
+        Grid.SetRow(FilterBar, narrowHeader ? 1 : 0);
+        Grid.SetColumn(FilterBar, narrowHeader ? 0 : 1);
+        Grid.SetColumnSpan(FilterBar, narrowHeader ? 2 : 1);
+        FilterBar.HorizontalAlignment = narrowHeader ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        FilterBar.Margin = narrowHeader ? new Thickness(0, 8, 0, 0) : new Thickness(12, 0, 0, 0);
+
+        var narrow = w > 0 && w < 740;
+        if (narrow)
+        {
+            RunListCol.Width = new GridLength(1, GridUnitType.Star);
+            RunListCol.MinWidth = 0;
+            RunGapCol.Width = new GridLength(0);
+            DetailsCol.Width = new GridLength(0);
+            RunListRow.Height = GridLength.Auto;
+            RunGapRow.Height = new GridLength(12);
+            DetailsRow.Height = new GridLength(1, GridUnitType.Star);
+            RunList.MaxHeight = 220;
+            Grid.SetRow(DetailsCard, 2);
+            Grid.SetColumn(DetailsCard, 0);
+        }
+        else
+        {
+            RunListCol.Width = new GridLength(380);
+            RunListCol.MinWidth = 280;
+            RunGapCol.Width = new GridLength(12);
+            DetailsCol.Width = new GridLength(1, GridUnitType.Star);
+            RunListRow.Height = new GridLength(1, GridUnitType.Star);
+            RunGapRow.Height = new GridLength(0);
+            DetailsRow.Height = new GridLength(0);
+            RunList.MaxHeight = double.PositiveInfinity;
+            Grid.SetRow(DetailsCard, 0);
+            Grid.SetColumn(DetailsCard, 2);
+        }
     }
 
     private void Subscribe()
@@ -354,6 +396,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
     {
         var t = Ui.Text(text, size: 14, weight: FontWeights.SemiBold);
         t.Margin = new Thickness(0, 20, 0, 8);
+        AutomationProperties.SetHeadingLevel(t, System.Windows.Automation.AutomationHeadingLevel.Level2);
         return t;
     }
 
@@ -386,7 +429,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         grid.Children.Add(text);
 
         var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-        var durText = Ui.Text(HistoryRowVm.FriendlyDuration(s.DurationMs), secondary: true, size: 12);
+        var durText = AutomationPortal.Editor.RtlLayout.KeepLtr(Ui.Text(HistoryRowVm.FriendlyDuration(s.DurationMs), secondary: true, size: 12));
         System.Windows.Documents.Typography.SetNumeralAlignment(durText, FontNumeralAlignment.Tabular);
         right.Children.Add(durText);
         var mark = new SymbolIcon(failedStep ? SymbolRegular.DismissCircle20 : SymbolRegular.CheckmarkCircle20) { FontSize = 18, Margin = new Thickness(10, 0, 0, 0) };
@@ -401,7 +444,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
     {
         var clear = new System.Windows.Controls.MenuItem { Header = Strings.Get("RunHistoryPage_ClearHistory"), Icon = new SymbolIcon(SymbolRegular.Delete20) };
         clear.Click += (_, _) => OnClear(sender, e);
-        ClearButton.ContextMenu = new ContextMenu { PlacementTarget = ClearButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom, Items = { clear } };
+        ClearButton.ContextMenu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu { PlacementTarget = ClearButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom, Items = { clear } });
         ClearButton.ContextMenu.IsOpen = true;
     }
 

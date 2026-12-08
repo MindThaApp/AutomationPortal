@@ -107,16 +107,21 @@ public sealed class HotkeyRecorder : Border
         _clear.Visibility = _value is null ? Visibility.Collapsed : Visibility.Visible;
         if (focused)
         {
+            _text.ClearValue(FlowDirectionProperty);
             var live = HotkeyText.Modifiers(Keyboard.Modifiers);
             _text.Text = hint ?? (live.Length > 0 ? live + "+…" : Strings.Get("HotkeyRecorder_PressTheKeysYou"));
             _text.SetResourceReference(TextBlock.ForegroundProperty, Ui.Accent);
-            SetResourceReference(BorderBrushProperty, "DsAccentBrush");
+            SetResourceReference(BorderBrushProperty, "DsFocusRingBrush");
+            BorderThickness = new Thickness(2);
         }
         else
         {
+            if (_value is not null) _text.FlowDirection = FlowDirection.LeftToRight;
+            else _text.ClearValue(FlowDirectionProperty);
             _text.Text = _value ?? "None";
             _text.SetResourceReference(TextBlock.ForegroundProperty, _value is null ? Ui.Tertiary : Ui.Primary);
             SetResourceReference(BorderBrushProperty, Ui.ControlStroke);
+            BorderThickness = new Thickness(1);
         }
     }
 
