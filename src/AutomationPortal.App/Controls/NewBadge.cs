@@ -17,7 +17,8 @@ public sealed class NewBadge : Border
         VerticalAlignment = VerticalAlignment.Center;
         IsHitTestVisible = false;
         SetResourceReference(BackgroundProperty, "DsAccentBrush");
-        var text = new TextBlock { Text = Strings.Get("Common_New"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = System.Windows.Media.Brushes.White };
+        var text = new TextBlock { Text = Strings.Get("Common_New"), FontSize = 12, FontWeight = FontWeights.SemiBold };
+        text.SetResourceReference(TextBlock.ForegroundProperty, "DsOnAccentTextBrush");
         Child = text;
         System.Windows.Automation.AutomationProperties.SetName(this, Strings.Get("Common_New"));
         Loaded += (_, _) => Visibility = ReleaseBadges.IsNew(ReleaseBadges.Running(), Introduced) ? Visibility.Visible : Visibility.Collapsed;

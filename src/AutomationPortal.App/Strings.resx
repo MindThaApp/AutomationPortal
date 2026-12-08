@@ -18,6 +18,9 @@
   <data name="AutomationWizardWindow_DontPauseThisAutomation" xml:space="preserve"><value>Don&apos;t pause this automation when it runs often</value></data>
   <data name="AutomationWizardWindow_IfMissedRunWhen" xml:space="preserve"><value>If missed, run when Automation Portal next starts or the PC wakes</value></data>
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve"><value>Command palette</value></data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Create &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Search shortcuts, settings, and commands (Enter runs, Ctrl+Enter edits, Esc closes)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve"><value>Type a shortcut, a setting or a command</value></data>
   <data name="CommandPaletteWindow_EnterRunOrOpen" xml:space="preserve"><value>Enter  run or open      Ctrl+Enter  edit      ↑ ↓  choose      Esc  close</value></data>
   <data name="ImportRestore_ImportAShortcut" xml:space="preserve"><value>Import a shortcut</value></data>
@@ -42,6 +45,8 @@
   <data name="MainWindow_ChangeIcon" xml:space="preserve"><value>Change icon</value></data>
   <data name="MainWindow_DeleteFolder" xml:space="preserve"><value>Delete folder</value></data>
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve"><value>Get it ready</value></data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>Default</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>Suggested</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve"><value>Use as default</value></data>
   <data name="AiSettingsPanel_ForExampleGpt4o" xml:space="preserve"><value>for example: gpt-4o</value></data>
   <data name="AiSettingsPanel_FindModels" xml:space="preserve"><value>Find models</value></data>
@@ -75,6 +80,7 @@
   <data name="SettingsPage_ChooseWhereToKeep" xml:space="preserve"><value>Choose where to keep your shortcuts</value></data>
   <data name="SnippetsPage_YourTextWillShow" xml:space="preserve"><value>Your text will show up here.</value></data>
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve"><value>Type the input</value></data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>Copy answer to clipboard</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve"><value>Choose a shortcut to run on it</value></data>
   <data name="RecordingBarWindow_AutomationPortalRecording" xml:space="preserve"><value>Automation Portal recording</value></data>
   <data name="TrayService_PauseAutomations" xml:space="preserve"><value>Pause automations</value></data>
@@ -248,6 +254,14 @@
   <data name="WhenSummary_WhenAUSBDevice" xml:space="preserve"><value>When a USB device is plugged in</value></data>
   <data name="WhenSummary_OrAnyDeviceThat" xml:space="preserve"><value>Or any device that connects</value></data>
   <data name="MainWindow_AllShortcuts" xml:space="preserve"><value>All Shortcuts</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automations (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Gallery (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Create a new folder</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Command · organize shortcuts in the sidebar</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Command · record clicks and typing into steps</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Run History (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippets (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Show all shortcuts. Drag a shortcut here to remove it from folders.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Drag a shortcut here to move it into this folder.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Show pinned shortcuts. Drag a shortcut here to pin it.</value></data>
@@ -310,6 +324,7 @@
   <data name="LibraryPage_NotAvailableYet" xml:space="preserve"><value>Not available yet</value></data>
   <data name="LibraryPage_DeleteShortcut" xml:space="preserve"><value>Delete shortcut</value></data>
   <data name="RunHistoryPage_AllRuns" xml:space="preserve"><value>All runs</value></data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>Clear filters</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve"><value>You stopped it</value></data>
   <data name="RunHistoryPage_StoppedItself" xml:space="preserve"><value>Stopped itself</value></data>
   <data name="RunHistoryPage_AllSources" xml:space="preserve"><value>All sources</value></data>
@@ -520,6 +535,8 @@
   <data name="GalleryPage_OpenAnAutoportalFile_Name" xml:space="preserve"><value>Open an .autoportal file…</value></data>
   <data name="LibraryPage_AllShortcuts" xml:space="preserve"><value>All Shortcuts</value></data>
   <data name="LibraryPage_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>Clear search and show all shortcuts</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>Show all shortcuts</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve"><value>_Recently deleted</value></data>
   <data name="LibraryPage_RecentlyDeleted_Name" xml:space="preserve"><value>Recently deleted</value></data>
   <data name="LibraryPage_RestoreShortcutsYouDeleted_Tip" xml:space="preserve"><value>Restore shortcuts you deleted in the last 30 days</value></data>
@@ -559,6 +576,13 @@
   <data name="RunHistoryPage_NothingHasRunYet2" xml:space="preserve"><value>Nothing has run yet</value></data>
   <data name="RunHistoryPage_WhenYouRunA2" xml:space="preserve"><value>When you run a shortcut, you'll see here what happened, step by step. That makes it easy to find out why something didn't work.</value></data>
   <data name="SettingsPage_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Go to {0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>No settings match your search</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Try another word like theme, hotkey, backup, or privacy.</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Search settings</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filter settings by name, description, or section</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Version {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve"><value>Jump to a section</value></data>
   <data name="SettingsPage_General" xml:space="preserve"><value>General</value></data>
   <data name="SettingsPage_StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
@@ -660,6 +684,10 @@
   <data name="SettingsPage_ShowWelcomeAgain" xml:space="preserve"><value>_Show welcome again</value></data>
   <data name="SettingsPage_ShowWelcomeAgain_Name" xml:space="preserve"><value>Show welcome again</value></data>
   <data name="SnippetsPage_Snippets" xml:space="preserve"><value>Snippets</value></data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>Clear filter</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>Create a new text snippet</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>No snippets match your filter</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>Try a different search or folder filter, or create a new snippet.</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve"><value>Type a short code anywhere and Automation Portal swaps it for longer text.</value></data>
   <data name="SnippetsPage_NewSnippet" xml:space="preserve"><value>_New Snippet</value></data>
   <data name="SnippetsPage_NewSnippet_Name" xml:space="preserve"><value>New Snippet</value></data>
@@ -705,6 +733,10 @@
   <data name="QuickPanelWindow_NothingIsPinnedYet" xml:space="preserve"><value>Nothing is pinned yet</value></data>
   <data name="QuickPanelWindow_PinYourFavouriteShortcuts" xml:space="preserve"><value>Pin your favourite shortcuts and they will show up here, one click away.</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve"><value>_Open Automation Portal</value></data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Open the Automation Portal main window</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>Pause all automations</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>Open Quick Run</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>Resume all automations</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve"><value>Open Automation Portal</value></data>
   <data name="QuickPanelWindow_QuickRun" xml:space="preserve"><value>_Quick Run</value></data>
   <data name="QuickPanelWindow_QuickRun_Name" xml:space="preserve"><value>Quick Run</value></data>

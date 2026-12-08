@@ -35,11 +35,117 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         foreach (var info in SettingsLayout.Sections)
         {
-            var b = new Wpf.Ui.Controls.Button { Content = info.Title, Appearance = Wpf.Ui.Controls.ControlAppearance.Transparent, Margin = new Thickness(0, 0, 4, 4), Tag = info.Anchor };
-            System.Windows.Automation.AutomationProperties.SetName(b, "Go to " + info.Title);
+            var tip = Strings.Format("SettingsPage_GoToSection", info.Title);
+            var b = new Wpf.Ui.Controls.Button { Content = info.Title, Appearance = Wpf.Ui.Controls.ControlAppearance.Transparent, Margin = new Thickness(0, 0, 4, 4), Tag = info.Anchor, ToolTip = tip };
+            System.Windows.Automation.AutomationProperties.SetName(b, tip);
             b.Click += (_, _) => JumpTo(info.Anchor);
             SectionJump.Items.Add(b);
         }
+    }
+
+    private void OnSettingsSearchChanged(object sender, TextChangedEventArgs e)
+    {
+        if (!_loading) FilterSettings(SettingsSearchBox.Text);
+    }
+
+    private void OnClearSettingsSearch(object sender, RoutedEventArgs e)
+    {
+        SettingsSearchBox.Text = "";
+        SettingsSearchBox.Focus();
+    }
+
+    private void FilterSettings(string? rawQuery)
+    {
+        var words = (rawQuery ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var filtering = words.Length > 0;
+        SectionJump.Visibility = filtering ? Visibility.Collapsed : Visibility.Visible;
+
+        var sectionTitleStyle = TryFindResource("SectionTitle") as Style;
+        var anchors = new HashSet<string>(SettingsLayout.Sections.Select(s => s.Anchor));
+        TextBlock? currentHeader = null;
+        string currentSectionTitle = "";
+        var sectionItems = new List<FrameworkElement>();
+        var totalVisible = 0;
+
+        void FlushSection()
+        {
+            if (currentHeader is null) return;
+            var any = false;
+            foreach (var el in sectionItems)
+            {
+                if (el == SubLinks || el == SubConnected || el == SubAllowedCallers) continue;
+                var eligible = IsSearchEligible(el);
+                var show = eligible && (!filtering || MatchesSectionOrElement(currentSectionTitle, el, words));
+                el.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+                if (show) any = true;
+            }
+            SubLinks.Visibility = LinksCard.Visibility;
+            SubConnected.Visibility = ConnectedHost.Visibility;
+            SubAllowedCallers.Visibility = AllowedCallersHost.Visibility;
+            currentHeader.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+            if (any) totalVisible++;
+            sectionItems.Clear();
+        }
+
+        foreach (var child in SettingsStack.Children.OfType<FrameworkElement>())
+        {
+            if (child is TextBlock tb && (tb.Style == sectionTitleStyle || anchors.Contains(tb.Name)))
+            {
+                FlushSection();
+                currentHeader = tb;
+                currentSectionTitle = tb.Text;
+                continue;
+            }
+            if (currentHeader is not null) sectionItems.Add(child);
+        }
+        FlushSection();
+
+        Infrastructure.EmptyReveal.Set(EmptySettingsState, filtering && totalVisible == 0);
+    }
+
+    private bool IsSearchEligible(FrameworkElement el)
+    {
+        if (el == CopilotKeyCard) return PackageIdentity.IsPackaged;
+        if (el == PlanHost) return _host.Plan.SellsAddOns;
+        return true;
+    }
+
+    private static bool MatchesSectionOrElement(string sectionTitle, FrameworkElement el, string[] words)
+    {
+        var text = sectionTitle + "\n" + ExtractSearchText(el);
+        return words.All(w => text.Contains(w, StringComparison.CurrentCultureIgnoreCase));
+    }
+
+    private static string ExtractSearchText(DependencyObject root)
+    {
+        var sb = new System.Text.StringBuilder();
+        void Walk(DependencyObject node)
+        {
+            switch (node)
+            {
+                case TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text):
+                    sb.Append(tb.Text).Append(' ');
+                    break;
+                case ContentControl cc:
+                    if (cc is Wpf.Ui.Controls.CardControl card)
+                    {
+                        if (card.Header is DependencyObject h) Walk(h);
+                        else if (card.Header is string hs) sb.Append(hs).Append(' ');
+                    }
+                    if (cc.Content is DependencyObject cd) Walk(cd);
+                    else if (cc.Content is string cs) sb.Append(cs).Append(' ');
+                    return;
+            }
+            var count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(node);
+            if (count > 0)
+            {
+                for (var i = 0; i < count; i++) Walk(System.Windows.Media.VisualTreeHelper.GetChild(node, i));
+                return;
+            }
+            foreach (var child in LogicalTreeHelper.GetChildren(node).OfType<DependencyObject>()) Walk(child);
+        }
+        Walk(root);
+        return sb.ToString();
     }
 
     private void JumpTo(string anchor)
@@ -64,6 +170,7 @@ public partial class SettingsPage : UserControl, IAppPage
 
     public void Navigated(NavTarget target)
     {
+        if (!string.IsNullOrEmpty(SettingsSearchBox.Text)) SettingsSearchBox.Text = "";
         Load();
         if (target.Item == "ai") AiSection.BringIntoView();
         if (target.Item is { } item && item.StartsWith("section:", StringComparison.Ordinal)
@@ -154,7 +261,7 @@ public partial class SettingsPage : UserControl, IAppPage
         ModelBest.IsChecked = s.AiModel == AiModelTier.Best;
         ModelDescription.Text = ModelText(s.AiModel);
         var version = Assembly.GetEntryAssembly()?.GetName().Version;
-        VersionText.Text = "Version " + (version is null ? "1.0.0" : $"{version.Major}.{version.Minor}.{version.Build}");
+        VersionText.Text = Strings.Format("SettingsPage_VersionFormat", version is null ? "1.0.0" : $"{version.Major}.{version.Minor}.{version.Build}");
         ShowTrialLine();
         ShowHotkeyProblems();
         ShowAllowedCallers(s.AllowedCallers ?? new List<string>(), s.AllowedCallerShortcuts ?? new List<string>());
@@ -164,6 +271,7 @@ public partial class SettingsPage : UserControl, IAppPage
         if (s.HomeLatitude is not null || s.HomeLongitude is not null) ShowCoordinates();
         RestoreLinksButton.Visibility = _host.LinksAreOff ? Visibility.Visible : Visibility.Collapsed;
         _loading = false;
+        if (!string.IsNullOrWhiteSpace(SettingsSearchBox.Text)) FilterSettings(SettingsSearchBox.Text);
     }
 
     /// <summary>About: "Pro trial: N days left" while a trial runs and Pro was not bought.</summary>

@@ -57,6 +57,13 @@
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve">
     <value>Uruchom ten skrót (F5)</value>
   </data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>Wyszukaj akcję do dodania na końcu (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>Zmień ikonę i kolor</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>Kliknij, aby zmienić nazwę</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>Nazwa, skrót, automatyzacje i więcej (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>Więcej opcji (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>Więcej sposobów uruchomienia</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>Nagraj kliknięcia i pisanie jako nowe kroki (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve">
     <value>Ta akcja może zmieniać lub usuwać rzeczy. Sprawdź ją przed uruchomieniem.</value>
   </data>
@@ -171,6 +178,10 @@
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve">
     <value>Wszystkie akcje</value>
   </data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>Wyczyść wyszukiwanie</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>Żadne akcje nie pasują do wyszukiwania</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>Szukaj akcji (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>Pokaż zaawansowane kroki</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve">
     <value>Nazwa w Quick Run</value>
   </data>

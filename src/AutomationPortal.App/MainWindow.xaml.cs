@@ -35,16 +35,20 @@ public partial class MainWindow : FluentWindow
         RestoreSavedPlace();
 
         _all = Item(Strings.Get("MainWindow_AllShortcuts"), "Apps24", new NavTarget(AppPage.Library));
-        WireShortcutDrop(_all, Strings.Get("MainWindow_AllShortcuts_Tip"), sid => GetPage<LibraryPage>()?.MoveToFolder(sid, null));
-        _pinned = Item("Pinned", "Pin24", new NavTarget(AppPage.Pinned));
-        WireShortcutDrop(_pinned, Strings.Get("MainWindow_Pinned_Tip"), sid => GetPage<LibraryPage>()?.PinShortcut(sid));
+        WireShortcutDrop(_all, $"{Strings.Get("MainWindow_AllShortcuts_Tip")} (Ctrl+1)", sid => GetPage<LibraryPage>()?.MoveToFolder(sid, null));
+        AutomationProperties.SetAcceleratorKey(_all, "Ctrl+1");
+        _pinned = Item(Strings.Get("QuickPanelWindow_Pinned"), "Pin24", new NavTarget(AppPage.Pinned));
+        WireShortcutDrop(_pinned, $"{Strings.Get("MainWindow_Pinned_Tip")} (Ctrl+2)", sid => GetPage<LibraryPage>()?.PinShortcut(sid));
+        AutomationProperties.SetAcceleratorKey(_pinned, "Ctrl+2");
         _newFolder = Item(Strings.Get("MainWindow_NewFolder"), "FolderAdd24", null);
+        _newFolder.ToolTip = Strings.Get("MainWindow_NewFolder_Tip");
+        AutomationProperties.SetHelpText(_newFolder, Strings.Get("MainWindow_NewFolder_Tip"));
         _newFolder.Click += async (_, _) => await CreateFolderAsync();
-        _automations = Item("Automations", "FlashAuto24", new NavTarget(AppPage.Automations));
-        _snippets = Item("Snippets", "TextT24", new NavTarget(AppPage.Snippets));
-        _gallery = Item("Gallery", "Library24", new NavTarget(AppPage.Gallery));
-        _history = Item(Strings.Get("MainWindow_RunHistory"), "History24", new NavTarget(AppPage.History));
-        _settings = Item("Settings", "Settings24", new NavTarget(AppPage.Settings));
+        _automations = Item(Strings.Get("AutomationsPage_Automations"), "FlashAuto24", new NavTarget(AppPage.Automations), Strings.Get("MainWindow_Automations_Tip"), "Ctrl+3");
+        _snippets = Item(Strings.Get("SnippetsPage_Snippets"), "TextT24", new NavTarget(AppPage.Snippets), Strings.Get("MainWindow_Snippets_Tip"), "Ctrl+4");
+        _gallery = Item(Strings.Get("GalleryPage_Gallery"), "Library24", new NavTarget(AppPage.Gallery), Strings.Get("MainWindow_Gallery_Tip"), "Ctrl+5");
+        _history = Item(Strings.Get("MainWindow_RunHistory"), "History24", new NavTarget(AppPage.History), Strings.Get("MainWindow_RunHistory_Tip"), "Ctrl+6");
+        _settings = Item(Strings.Get("SettingsPage_Settings"), "Settings24", new NavTarget(AppPage.Settings), Strings.Get("MainWindow_Settings_Tip"), "Ctrl+,");
         _trialChip = Item("", "Premium24", new NavTarget(AppPage.Settings));
         _trialChip.ToolTip = Strings.Get("Trial_ChipTip");
         Nav.FooterMenuItems.Add(_settings);
@@ -202,10 +206,16 @@ public partial class MainWindow : FluentWindow
         if (!shown) Nav.FooterMenuItems.Insert(0, _trialChip);
     }
 
-    private NavigationViewItem Item(string text, string icon, NavTarget? target)
+    private NavigationViewItem Item(string text, string icon, NavTarget? target, string? tip = null, string? acceleratorKey = null)
     {
         var item = new NavigationViewItem { Content = text, Icon = new SymbolIcon(Icons.Parse(icon)) };
         AutomationProperties.SetName(item, text);
+        if (!string.IsNullOrEmpty(tip))
+        {
+            item.ToolTip = tip;
+            AutomationProperties.SetHelpText(item, tip);
+        }
+        if (!string.IsNullOrEmpty(acceleratorKey)) AutomationProperties.SetAcceleratorKey(item, acceleratorKey);
         if (target is not null) item.Click += (_, _) => NavigateTo(target);
         return item;
     }
@@ -541,14 +551,16 @@ public partial class MainWindow : FluentWindow
         void Command(string key, string title, string detail, params string[] words) =>
             entries.Add(new Logic.PaletteEntry(Logic.PaletteKind.Command, title, detail, key, null, words));
         Command("new", Strings.Get("MainWindow_NewShortcut"), "Command · Ctrl+N", "create", "add");
+        Command("record", Strings.Get("NewShortcutMenu_RecordANewShortcut"), Strings.Get("MainWindow_Palette_Record_Detail"), "record", "macro", "clicks", "typing");
+        Command("new-folder", Strings.Get("MainWindow_NewFolder2"), Strings.Get("MainWindow_Palette_NewFolder_Detail"), "folder", "group", "organize");
         Command("automation", Strings.Get("AutomationWizardWindow_NewAutomation"), "Command · run a shortcut by itself", "trigger", "schedule", "when");
         Command("page:library", Strings.Get("MainWindow_AllShortcuts"), "Page · Ctrl+1", "library", "home");
-        Command("page:pinned", "Pinned", "Page · Ctrl+2", "favourites");
-        Command("page:automations", "Automations", "Page · Ctrl+3");
-        Command("page:snippets", "Snippets", "Page · Ctrl+4", "text");
-        Command("page:gallery", "Gallery", "Page · Ctrl+5", "ready-made", "starter");
+        Command("page:pinned", Strings.Get("QuickPanelWindow_Pinned"), "Page · Ctrl+2", "favourites");
+        Command("page:automations", Strings.Get("AutomationsPage_Automations"), "Page · Ctrl+3");
+        Command("page:snippets", Strings.Get("SnippetsPage_Snippets"), "Page · Ctrl+4", "text");
+        Command("page:gallery", Strings.Get("GalleryPage_Gallery"), "Page · Ctrl+5", "ready-made", "starter");
         Command("page:history", Strings.Get("MainWindow_RunHistory"), "Page · Ctrl+6", "past", "log", "results");
-        Command("settings", "Settings", "Page · Ctrl+,", "options", "preferences", "links", "hotkeys");
+        Command("settings", Strings.Get("SettingsPage_Settings"), "Page · Ctrl+,", "options", "preferences", "links", "hotkeys");
         Command("ai", "Settings: AI", "Page", "model", "describe", "provider");
         Command("backup", Strings.Get("MainWindow_BackUpLibraryNow"), "Command · in Settings", "export", "save", "zip");
         Command("restore", Strings.Get("MainWindow_RestoreFromABackup"), "Command · adds the shortcuts, replaces nothing", "backup", "import");
@@ -556,13 +568,20 @@ public partial class MainWindow : FluentWindow
         Command("deleted", Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), "Command · bring a shortcut back", "trash", "undo", "restore");
         Command("keys", Strings.Get("MainWindow_KeyboardShortcuts"), "Command · Ctrl+/ or F1", "keys", "help", "cheat sheet");
         Command("whatsnew", Strings.Get("MainWindow_WhatsNew"), "Command · what changed in this version", "release", "update", "changes", "new");
-foreach (var sec in Logic.SettingsLayout.Sections)
+        foreach (var sec in Logic.SettingsLayout.Sections)
             Command("settings:" + sec.Section, string.Format(Strings.Get("MainWindow_SettingsSection"), sec.Title), "Page · Settings", "options", "preferences");
         Command("settings:Privacy#remove", Strings.Get("SettingsPage_RemoveLinks"), "Command · Settings, Privacy", "privacy", "unlink", "uninstall", "remove");
         Command("settings:Privacy#restore", Strings.Get("SettingsPage_RestoreLinks"), "Command · Settings, Privacy", "privacy", "links", "undo", "put back");
         foreach (var f in _host.Library.Folders)
             Command("folder:" + f.Id, f.Name, "Folder", "folder", "group");
         Command("tour", Strings.Get("MainWindow_Tour"), "Command · a short look at the app", "explore", "tour", "intro", "help", "learn", "welcome");
+        foreach (var opt in Logic.SettingsLayout.SearchEntries())
+        {
+            var secTitle = Logic.SettingsLayout.Info(opt.Section).Title;
+            if (string.Equals(opt.Title, secTitle, StringComparison.OrdinalIgnoreCase)) continue;
+            Command("settings:" + opt.Section + "#" + opt.Title, string.Format(Strings.Get("MainWindow_SettingsSection"), opt.Title),
+                $"{Strings.Get("SettingsPage_Settings")} · {secTitle}", opt.Keywords);
+        }
         foreach (var s in _host.Library.All.OrderBy(s => s.SortOrder))
             entries.Add(new Logic.PaletteEntry(Logic.PaletteKind.Shortcut, s.Name, "Shortcut · Enter runs, Ctrl+Enter edits", s.Id.ToString(), s.Alias));
         try
@@ -589,6 +608,8 @@ foreach (var sec in Logic.SettingsLayout.Sections)
                 switch (entry.Key)
                 {
                     case "new": _host.EditorLauncher.OpenNew(_current.Page == AppPage.Folder ? _current.FolderId : null); break;
+                    case "record": _host.RecordNewShortcut(); break;
+                    case "new-folder": _ = CreateFolderAsync(); break;
                     case "automation": _ = Dialogs.AutomationWizardWindow.ShowAsync(_host, this); break;
                     case "page:library": NavigateTo(new NavTarget(AppPage.Library)); break;
                     case "page:pinned": NavigateTo(new NavTarget(AppPage.Pinned)); break;
@@ -596,7 +617,8 @@ foreach (var sec in Logic.SettingsLayout.Sections)
                     case "page:snippets": NavigateTo(new NavTarget(AppPage.Snippets)); break;
                     case "page:gallery": NavigateTo(new NavTarget(AppPage.Gallery)); break;
                     case "page:history": NavigateTo(new NavTarget(AppPage.History)); break;
-                    case "settings": case "backup": NavigateTo(new NavTarget(AppPage.Settings)); break;
+                    case "settings": NavigateTo(new NavTarget(AppPage.Settings)); break;
+                    case "backup": NavigateTo(new NavTarget(AppPage.Settings, Item: "section:LibraryAndBackup")); break;
                     case "ai": NavigateTo(new NavTarget(AppPage.Settings, Item: "ai")); break;
                     case "restore": _ = Dialogs.ImportRestore.RestoreAsync(_host, this); break;
                     case "import": _ = Dialogs.ImportRestore.ImportFileAsync(_host, this); break;

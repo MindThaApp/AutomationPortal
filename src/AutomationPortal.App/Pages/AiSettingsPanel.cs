@@ -89,8 +89,8 @@ public sealed class AiSettingsPanel : UserControl
         {
             var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             badge.SetResourceReference(Border.BackgroundProperty, "DsAccentBrush");
-            var b = Text("Default", false, 11, wrap: false);
-            b.Foreground = System.Windows.Media.Brushes.White;
+            var b = Text(Strings.Get("AiSettingsPanel_DefaultBadge"), false, 11, wrap: false);
+            b.SetResourceReference(TextBlock.ForegroundProperty, "DsOnAccentTextBrush");
             badge.Child = b;
             nameLine.Children.Add(badge);
         }
@@ -206,8 +206,8 @@ public sealed class AiSettingsPanel : UserControl
         {
             var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             badge.SetResourceReference(Border.BackgroundProperty, "DsAccentBrush");
-            var b = Text(id == defaultId ? "Default" : "Suggested", false, 11, wrap: false);
-            b.Foreground = System.Windows.Media.Brushes.White;
+            var b = Text(Strings.Get(id == defaultId ? "AiSettingsPanel_DefaultBadge" : "AiSettingsPanel_SuggestedBadge"), false, 11, wrap: false);
+            b.SetResourceReference(TextBlock.ForegroundProperty, "DsOnAccentTextBrush");
             badge.Child = b;
             nameLine.Children.Add(badge);
         }
@@ -305,8 +305,8 @@ public sealed class AiSettingsPanel : UserControl
         {
             var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             badge.SetResourceReference(Border.BackgroundProperty, "DsAccentBrush");
-            var b = Text("Default", false, 11, wrap: false);
-            b.Foreground = System.Windows.Media.Brushes.White;
+            var b = Text(Strings.Get("AiSettingsPanel_DefaultBadge"), false, 11, wrap: false);
+            b.SetResourceReference(TextBlock.ForegroundProperty, "DsOnAccentTextBrush");
             badge.Child = b;
             nameLine.Children.Add(badge);
         }

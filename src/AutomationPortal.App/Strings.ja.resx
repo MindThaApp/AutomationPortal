@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>コマンド パレット</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>検索をクリア</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>「{0}」を作成</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>ショートカット、設定、コマンドを検索（Enter で実行、Ctrl+Enter で編集、Esc で閉じる）</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>ショートカット、設定、コマンドを入力</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>準備する</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>既定</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>推奨</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>既定として使用</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>入力を入力</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>回答をクリップボードにコピー</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>これに対して実行するショートカットを選択</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>すべてのショートカット</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>オートメーション (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>ギャラリー (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>新しいフォルダーを作成</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>コマンド · サイドバーでショートカットを整理</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>コマンド · クリックと入力を手順として記録</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>実行履歴 (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>スニペット (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>すべてのショートカットを表示します。フォルダーから外すにはショートカットをここにドラッグします。</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>このフォルダーに移動するにはショートカットをここにドラッグします。</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>ピン留めしたショートカットを表示します。ピン留めするにはショートカットをここにドラッグします。</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>すべての実行</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>フィルターをクリア</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>自分で停止</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>検索をクリア</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>検索をクリアしてすべてのショートカットを表示</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>すべてのショートカットを表示</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>最近削除した項目(_R)</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>設定</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>検索をクリア</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>{0} に移動</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>検索に一致する設定がありません</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>テーマ、ホットキー、バックアップ、プライバシーなどの別の語句をお試しください。</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>設定を検索</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>名前、説明、セクションで設定を絞り込む</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>バージョン {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>セクションへ移動</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>スニペット</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>フィルターをクリア</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>新しいテキスト スニペットを作成</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>フィルターに一致するスニペットがありません</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>別の検索語句やフォルダー フィルターを試すか、新しいスニペットを作成してください。</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>どこでも短いコードを入力すると、Automation Portal がより長いテキストに置き換えます。</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>Automation Portal を開く(_O)</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Automation Portal のメイン ウィンドウを開く</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>すべてのオートメーションを一時停止</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>クイック実行を開く</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>すべてのオートメーションを再開</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Automation Portal を開く</value>
   </data>

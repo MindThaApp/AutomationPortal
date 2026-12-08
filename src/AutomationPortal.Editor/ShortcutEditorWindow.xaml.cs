@@ -60,6 +60,9 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             if (e.Key == Key.Enter) { CommitName(); ActionList.Focus(); e.Handled = true; }
             else if (e.Key == Key.Escape) { NameBox.Text = _vm.Name; ActionList.Focus(); e.Handled = true; }
         };
+        IconButton.ToolTip = Strings.Get("ShortcutEditorWindow_ChangeIconTip");
+        System.Windows.Automation.AutomationProperties.SetName(IconButton, Strings.Get("ShortcutEditorWindow_ChangeIconTip"));
+        System.Windows.Automation.AutomationProperties.SetHelpText(IconButton, Strings.Get("ShortcutEditorWindow_ChangeIconTip"));
         IconButton.Click += (_, _) => ChooseIcon();
         RunButton.Click += (_, _) => { if (_vm.IsRunning) _vm.Stop(); else _ = _vm.RunAsync(); };
         RunMenuButton.Click += (_, _) => ShowRunMenu();
@@ -159,7 +162,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         TitleBar.Title = _vm.Name;
         if (!NameBox.IsKeyboardFocused) NameBox.Text = _vm.Name;
         HeaderIcon.Symbol = IconNames.Resolve(_vm.Icon);
-        IconButton.Background = Palette.Gradient(_vm.Color);
+        IconButton.Background = HighContrast.ChipFill(Palette.Gradient(_vm.Color));
     }
 
     private void CommitName()
@@ -366,6 +369,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             RunButton.Icon = new SymbolIcon { Symbol = SymbolRegular.Stop24 };
             RunButton.Appearance = ControlAppearance.Danger;
             RunButton.ToolTip = Strings.Get("ShortcutEditorWindow_StopThisRunShiftF5");
+            RunButton.SetValue(System.Windows.Automation.AutomationProperties.HelpTextProperty, Strings.Get("ShortcutEditorWindow_StopThisRunShiftF5"));
+            RunButton.SetValue(System.Windows.Automation.AutomationProperties.AcceleratorKeyProperty, "Shift+F5");
             RunButton.SetValue(System.Windows.Automation.AutomationProperties.NameProperty, "Stop");
         }
         else
@@ -375,6 +380,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             RunButton.Icon = new SymbolIcon { Symbol = SymbolRegular.Play24 };
             RunButton.Appearance = ControlAppearance.Primary;
             RunButton.ToolTip = Strings.Get("ShortcutEditorWindow_RunThisShortcutF5");
+            RunButton.SetValue(System.Windows.Automation.AutomationProperties.HelpTextProperty, Strings.Get("ShortcutEditorWindow_RunThisShortcutF5"));
+            RunButton.SetValue(System.Windows.Automation.AutomationProperties.AcceleratorKeyProperty, "F5");
             RunButton.SetValue(System.Windows.Automation.AutomationProperties.NameProperty, "Run");
         }
     }

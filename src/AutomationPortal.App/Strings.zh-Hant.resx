@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>命令面板</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>清除搜尋</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>建立「{0}」</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>搜尋捷徑、設定與命令（Enter 執行，Ctrl+Enter 編輯，Esc 關閉）</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>輸入捷徑、設定或命令</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>準備就緒</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>預設</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>建議</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>設為預設</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>輸入內容</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>將回答複製到剪貼簿</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>選擇要對它執行的捷徑</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>所有捷徑</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自動化 (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>範本庫 (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>建立新資料夾</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 在側邊欄中整理捷徑</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>命令 · 將點擊與輸入錄製為步驟</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>執行歷程記錄 (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文字片段 (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>顯示所有捷徑。將捷徑拖曳到此處即可從資料夾中移除。</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>將捷徑拖曳到此處即可移至此資料夾。</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>顯示已釘選的捷徑。將捷徑拖曳到此處即可釘選。</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>所有執行</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>清除篩選條件</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>你已停止</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>清除搜尋</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>清除搜尋並顯示所有捷徑</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>顯示所有捷徑</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>最近刪除(_R)</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>設定</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>清除搜尋</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>前往{0}</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>沒有符合搜尋的設定</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>請嘗試其他字詞，例如佈景主題、快速鍵、備份或隱私權。</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>搜尋設定</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>依名稱、說明或區段篩選設定</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>版本 {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>跳到某個區段</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>文字片段</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>清除篩選</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>建立新的文字片段</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>沒有符合篩選的片段</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>請嘗試其他搜尋或資料夾篩選，或建立新片段。</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>隨處輸入簡短代碼，Automation Portal 就會把它換成較長的文字。</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>開啟 Automation Portal(_O)</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>開啟 Automation Portal 主視窗</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>暫停所有自動化</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>開啟快速執行</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>繼續所有自動化</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>開啟 Automation Portal</value>
   </data>

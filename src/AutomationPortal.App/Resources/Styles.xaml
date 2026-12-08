@@ -65,14 +65,17 @@
                         <Border x:Name="Face" CornerRadius="{DynamicResource DsRadiusCard}" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource DsStrokeBrush}" BorderThickness="1" SnapsToDevicePixels="True" />
                         <Border x:Name="Hover" CornerRadius="{DynamicResource DsRadiusCard}" Background="{DynamicResource DsHoverBrush}" Opacity="0" IsHitTestVisible="False" />
                         <Border x:Name="Press" CornerRadius="{DynamicResource DsRadiusCard}" Background="{DynamicResource DsHoverBrush}" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="Ring" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False" />
                         <ContentPresenter Margin="{TemplateBinding Padding}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Hover" Property="Opacity" Value="1" />
+                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FlowHoverBorderBrush}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Press" Property="Opacity" Value="1" />
+                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FlowPressBorderBrush}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5" />

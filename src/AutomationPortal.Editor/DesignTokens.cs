@@ -48,7 +48,7 @@ public static class DesignTokens
     private static bool IsNamed(ResourceDictionary d, string name) =>
         d.Source is { } s && s.OriginalString.EndsWith("/" + name + ".xaml", StringComparison.Ordinal);
 
-    private static readonly string[] AccentKeys = { "DsAccentBrush", "DsAccentTextBrush", "DsFocusRingBrush", "DsSelectionFillBrush", "DsSelectionHoverFillBrush" };
+    private static readonly string[] AccentKeys = { "DsAccentBrush", "DsAccentTextBrush", "DsOnAccentTextBrush", "DsFocusRingBrush", "DsSelectionFillBrush", "DsSelectionHoverFillBrush" };
 
     private static void ApplyAccent(Application app, bool highContrast)
     {
@@ -65,9 +65,11 @@ public static class DesignTokens
         var textColor = AccentOverride ?? (app.TryFindResource("AccentTextFillColorPrimaryBrush") as SolidColorBrush)?.Color ?? accent.Color;
         var card = (app.TryFindResource("DsCardBrush") as SolidColorBrush)?.Color ?? (dark ? Color.FromRgb(0x2B, 0x2B, 0x2B) : Colors.White);
         var (tr, tg, tb) = AppearanceMath.EnsureContrast((textColor.R, textColor.G, textColor.B), (card.R, card.G, card.B));
+        var (or, og, ob) = AppearanceMath.ContrastTextOn((accent.Color.R, accent.Color.G, accent.Color.B));
         r["DsAccentBrush"] = accent;
         r["DsFocusRingBrush"] = accent;
         r["DsAccentTextBrush"] = Frozen(Color.FromRgb(tr, tg, tb));
+        r["DsOnAccentTextBrush"] = Frozen(Color.FromRgb(or, og, ob));
         r["DsSelectionFillBrush"] = Tint(accent.Color, dark ? 0.22 : 0.14);
         r["DsSelectionHoverFillBrush"] = Tint(accent.Color, dark ? 0.28 : 0.18);
     }

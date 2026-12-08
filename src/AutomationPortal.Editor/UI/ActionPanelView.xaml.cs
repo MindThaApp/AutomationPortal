@@ -31,6 +31,19 @@ internal sealed partial class ActionPanelView : UserControl
 
     public void FocusSearch() { SearchBox.Focus(); SearchBox.SelectAll(); }
 
+    private void OnClearSearch(object sender, RoutedEventArgs e)
+    {
+        if (Vm is null) return;
+        Vm.Query = "";
+        SearchBox.Focus();
+    }
+
+    private void OnShowAdvanced(object sender, RoutedEventArgs e)
+    {
+        if (Vm is null) return;
+        Vm.ShowAdvanced = true;
+    }
+
     private static T? Find<T>(DependencyObject? d) where T : class
     {
         while (d is not null)

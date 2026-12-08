@@ -22,11 +22,27 @@ public static class EmptyReveal
         {
             panel.BeginAnimation(UIElement.OpacityProperty, null);
             panel.Opacity = 1;
+            if (panel.RenderTransform is TranslateTransform existing)
+            {
+                existing.BeginAnimation(TranslateTransform.YProperty, null);
+                existing.Y = 0;
+            }
             panel.Visibility = Visibility.Collapsed;
             return;
         }
         panel.Visibility = Visibility.Visible;
-        if (!ShouldPlay(was, show) || Motion.Reduced) return;
+        if (Motion.Reduced)
+        {
+            panel.BeginAnimation(UIElement.OpacityProperty, null);
+            panel.Opacity = 1;
+            if (panel.RenderTransform is TranslateTransform existing)
+            {
+                existing.BeginAnimation(TranslateTransform.YProperty, null);
+                existing.Y = 0;
+            }
+            return;
+        }
+        if (!ShouldPlay(was, show)) return;
         if (panel.RenderTransform is not TranslateTransform move)
         {
             move = new TranslateTransform();

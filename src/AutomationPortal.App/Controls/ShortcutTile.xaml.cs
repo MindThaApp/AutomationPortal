@@ -56,7 +56,8 @@ public partial class ShortcutTile : UserControl
 
     private void ShowMore(bool show)
     {
-        AutomationPortal.Editor.Motion.Animate(MoreButton, OpacityProperty, null, show ? 1 : RestOpacity, show ? MotionRole.Leave : MotionRole.Enter);
+        AutomationPortal.Editor.Motion.Animate(MoreButton, OpacityProperty, null, show ? 1 : RestOpacity,
+            show ? MotionRole.Fast : MotionRole.Leave, show ? Motion.Settle : Motion.Leave);
     }
 
     // Tile motion is coded rather than in XAML storyboards so it follows the Windows animation setting while the app runs.
@@ -65,15 +66,15 @@ public partial class ShortcutTile : UserControl
 
     private void ScaleTo(double to, MotionRole role)
     {
-        Motion.Animate(Scale, ScaleTransform.ScaleXProperty, Scale.ScaleX, to, role);
-        Motion.Animate(Scale, ScaleTransform.ScaleYProperty, Scale.ScaleY, to, role);
+        Motion.Animate(Scale, ScaleTransform.ScaleXProperty, Scale.ScaleX, to, role, Motion.Settle);
+        Motion.Animate(Scale, ScaleTransform.ScaleYProperty, Scale.ScaleY, to, role, Motion.Settle);
     }
 
     private void Hover(bool over)
     {
         if (!_pressed) ScaleTo(over ? HoverScale : 1, over ? MotionRole.Fast : MotionRole.EnterLong);
         if (TileButton.Template?.FindName("Hover", TileButton) is Border veil)
-            Motion.Animate(veil, OpacityProperty, null, over ? 1 : 0, over ? MotionRole.Fast : MotionRole.EnterLong);
+            Motion.Animate(veil, OpacityProperty, null, over ? 1 : 0, over ? MotionRole.Fast : MotionRole.EnterLong, Motion.Settle);
         // Elevation 1 on hover only; null in high contrast, where shadows are off.
         Lift.Effect = over ? AutomationPortal.Editor.HighContrast.Shadow(4, 2, Wpf.Ui.Appearance.ApplicationThemeManager.GetAppTheme() == Wpf.Ui.Appearance.ApplicationTheme.Dark ? 0.10 : 0.04) : null;
     }
@@ -218,7 +219,7 @@ public partial class ShortcutTile : UserControl
         else
         {
             Chip.SetResourceReference(Border.BackgroundProperty, t.CategoryKey);
-            GlyphIcon.Foreground = Brushes.White;
+            GlyphIcon.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, "FlowChipForeground");
         }
         SelectRing.Visibility = t.IsSelected ? Visibility.Visible : Visibility.Collapsed;
         // High contrast has no tint: the thicker accent border carries the selection.

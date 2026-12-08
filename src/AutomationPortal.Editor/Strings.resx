@@ -19,6 +19,13 @@
   <data name="ShortcutEditorWindow_CreateDraft" xml:space="preserve"><value>Create draft</value></data>
   <data name="ShortcutEditorWindow_StopThisRunShiftF5" xml:space="preserve"><value>Stop this run (Shift+F5)</value></data>
   <data name="ShortcutEditorWindow_RunThisShortcutF5" xml:space="preserve"><value>Run this shortcut (F5)</value></data>
+  <data name="ShortcutEditorWindow_AddStepTip" xml:space="preserve"><value>Search for an action to add at the end (Alt+A)</value></data>
+  <data name="ShortcutEditorWindow_ChangeIconTip" xml:space="preserve"><value>Change the icon and color</value></data>
+  <data name="ShortcutEditorWindow_ClickToRenameTip" xml:space="preserve"><value>Click to rename</value></data>
+  <data name="ShortcutEditorWindow_DetailsTip" xml:space="preserve"><value>Name, hotkey, automations and more (Alt+D)</value></data>
+  <data name="ShortcutEditorWindow_MoreTip" xml:space="preserve"><value>More options (F10)</value></data>
+  <data name="ShortcutEditorWindow_MoreWaysToRunTip" xml:space="preserve"><value>More ways to run</value></data>
+  <data name="ShortcutEditorWindow_RecordTip" xml:space="preserve"><value>Record clicks and typing into new steps (Alt+C)</value></data>
   <data name="ActionRowView_ThisActionCanChange" xml:space="preserve"><value>This action can change or delete things. Double-check before you run it.</value></data>
   <data name="ActionRowView_TheAIAddedThis" xml:space="preserve"><value>The AI added this step and it can change or delete things. Check it before you run the shortcut.</value></data>
   <data name="ActionRowView_ThisActionIsTurned" xml:space="preserve"><value>This action is turned off and is skipped when the shortcut runs.</value></data>
@@ -57,6 +64,10 @@
   <data name="VersionHistoryWindow_VersionHistory" xml:space="preserve"><value>Version history</value></data>
   <data name="VersionHistoryWindow_WhenRestoringKeepThe" xml:space="preserve"><value>When restoring, keep the current hotkey, Quick Run name and Send To setting</value></data>
   <data name="ActionPanelViewModel_AllActions" xml:space="preserve"><value>All actions</value></data>
+  <data name="ActionPanelView_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="ActionPanelView_NoActionsMatch" xml:space="preserve"><value>No actions match your search</value></data>
+  <data name="ActionPanelView_SearchActionsTip" xml:space="preserve"><value>Search actions (Ctrl+F)</value></data>
+  <data name="ActionPanelView_ShowAdvancedToFind" xml:space="preserve"><value>Show advanced steps</value></data>
   <data name="DetailsSheet_QuickRunName" xml:space="preserve"><value>Quick Run name</value></data>
   <data name="DetailsSheet_TypeThisInQuick" xml:space="preserve"><value>Type this in Quick Run to start the shortcut quickly.</value></data>
   <data name="DetailsSheet_WhereItShowsUp" xml:space="preserve"><value>Where it shows up</value></data>

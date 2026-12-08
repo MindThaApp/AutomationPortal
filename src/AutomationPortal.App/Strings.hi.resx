@@ -54,6 +54,9 @@
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve">
     <value>कमांड पैलेट</value>
   </data>
+  <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>खोज साफ़ करें</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>&quot;{0}&quot; बनाएँ</value></data>
+  <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>शॉर्टकट, सेटिंग्स और कमांड खोजें (Enter चलाता है, Ctrl+Enter संपादित करता है, Esc बंद करता है)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>शॉर्टकट, सेटिंग या कमांड लिखें</value>
   </data>
@@ -126,6 +129,8 @@
   <data name="AiSettingsPanel_GetItReady" xml:space="preserve">
     <value>इसे तैयार करें</value>
   </data>
+  <data name="AiSettingsPanel_DefaultBadge" xml:space="preserve"><value>डिफ़ॉल्ट</value></data>
+  <data name="AiSettingsPanel_SuggestedBadge" xml:space="preserve"><value>सुझाया गया</value></data>
   <data name="AiSettingsPanel_UseAsDefault" xml:space="preserve">
     <value>डिफ़ॉल्ट के रूप में उपयोग करें</value>
   </data>
@@ -225,6 +230,7 @@
   <data name="QuickRunWindow_TypeTheInput" xml:space="preserve">
     <value>इनपुट लिखें</value>
   </data>
+  <data name="QuickRunWindow_CopyAnswer_Tip" xml:space="preserve"><value>उत्तर क्लिपबोर्ड पर कॉपी करें</value></data>
   <data name="QuickRunWindow_ChooseAShortcutTo" xml:space="preserve">
     <value>इस पर चलाने के लिए एक शॉर्टकट चुनें</value>
   </data>
@@ -744,6 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>सभी शॉर्टकट</value>
   </data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>स्वचालन (Ctrl+3)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>गैलरी (Ctrl+5)</value></data>
+  <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>नया फ़ोल्डर बनाएँ</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>कमांड · साइडबार में शॉर्टकट व्यवस्थित करें</value></data>
+  <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>कमांड · क्लिक और टाइपिंग को चरणों में रिकॉर्ड करें</value></data>
+  <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>रन इतिहास (Ctrl+6)</value></data>
+  <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>सेटिंग्स (Ctrl+,)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>स्निपेट (Ctrl+4)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>सभी शॉर्टकट दिखाएँ। फ़ोल्डरों से हटाने के लिए किसी शॉर्टकट को यहाँ खींचें।</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>किसी शॉर्टकट को इस फ़ोल्डर में ले जाने के लिए उसे यहाँ खींचें।</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>पिन किए गए शॉर्टकट दिखाएँ। पिन करने के लिए किसी शॉर्टकट को यहाँ खींचें।</value></data>
@@ -924,6 +938,7 @@
   <data name="RunHistoryPage_AllRuns" xml:space="preserve">
     <value>सभी रन</value>
   </data>
+  <data name="RunHistoryPage_ClearFilters" xml:space="preserve"><value>फ़िल्टर साफ़ करें</value></data>
   <data name="RunHistoryPage_YouStoppedIt" xml:space="preserve">
     <value>आपने इसे रोका</value>
   </data>
@@ -1560,6 +1575,8 @@
   <data name="LibraryPage_ClearSearch" xml:space="preserve">
     <value>खोज साफ़ करें</value>
   </data>
+  <data name="LibraryPage_ClearSearch_Tip" xml:space="preserve"><value>खोज साफ़ करें और सभी शॉर्टकट दिखाएँ</value></data>
+  <data name="LibraryPage_ShowAllShortcuts" xml:space="preserve"><value>सभी शॉर्टकट दिखाएँ</value></data>
   <data name="LibraryPage_RecentlyDeleted" xml:space="preserve">
     <value>_हाल में हटाए गए</value>
   </data>
@@ -1677,6 +1694,13 @@
   <data name="SettingsPage_Settings" xml:space="preserve">
     <value>सेटिंग्स</value>
   </data>
+  <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>खोज साफ़ करें</value></data>
+  <data name="SettingsPage_GoToSection" xml:space="preserve"><value>{0} पर जाएँ</value></data>
+  <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>कोई सेटिंग आपकी खोज से मेल नहीं खाती</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>थीम, हॉटकी, बैकअप या गोपनीयता जैसा कोई दूसरा शब्द आज़माएँ।</value></data>
+  <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>सेटिंग्स खोजें</value></data>
+  <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>नाम, विवरण या अनुभाग के अनुसार सेटिंग्स फ़िल्टर करें</value></data>
+  <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>संस्करण {0}</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>किसी अनुभाग पर जाएँ</value>
   </data>
@@ -1980,6 +2004,10 @@
   <data name="SnippetsPage_Snippets" xml:space="preserve">
     <value>स्निपेट</value>
   </data>
+  <data name="SnippetsPage_ClearFilter" xml:space="preserve"><value>फ़िल्टर साफ़ करें</value></data>
+  <data name="SnippetsPage_NewSnippet_Tip" xml:space="preserve"><value>नया टेक्स्ट स्निपेट बनाएँ</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch" xml:space="preserve"><value>कोई स्निपेट आपके फ़िल्टर से मेल नहीं खाता</value></data>
+  <data name="SnippetsPage_NoSnippetsMatch_Desc" xml:space="preserve"><value>कोई अलग खोज या फ़ोल्डर फ़िल्टर आज़माएँ, या नया स्निपेट बनाएँ।</value></data>
   <data name="SnippetsPage_TypeAShortCode" xml:space="preserve">
     <value>कहीं भी एक छोटा कोड लिखें, और Automation Portal उसे लंबे टेक्स्ट से बदल देता है।</value>
   </data>
@@ -2115,6 +2143,10 @@
   <data name="QuickPanelWindow_OpenAutomationPortal" xml:space="preserve">
     <value>_Automation Portal खोलें</value>
   </data>
+  <data name="QuickPanelWindow_OpenAutomationPortal_Tip" xml:space="preserve"><value>Automation Portal मुख्य विंडो खोलें</value></data>
+  <data name="QuickPanelWindow_PauseAutomations_Tip" xml:space="preserve"><value>सभी स्वचालन रोकें</value></data>
+  <data name="QuickPanelWindow_QuickRun_Tip" xml:space="preserve"><value>त्वरित रन खोलें</value></data>
+  <data name="QuickPanelWindow_ResumeAutomations_Tip" xml:space="preserve"><value>सभी स्वचालन फिर शुरू करें</value></data>
   <data name="QuickPanelWindow_OpenAutomationPortal_Name" xml:space="preserve">
     <value>Automation Portal खोलें</value>
   </data>
