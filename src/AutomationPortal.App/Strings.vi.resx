@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>Đã xảy ra lỗi. Hãy thử lại sau giây lát.</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro hiện chưa có sẵn để mua. Chúng tôi sẽ thông báo cho bạn</value>
+  </data>
 </root>

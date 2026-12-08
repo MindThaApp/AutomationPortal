@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>حدث خطأ ما. حاول مرة أخرى بعد قليل.</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>إصدار Pro غير متاح للشراء بعد. سنُعلمك عندما يتوفر</value>
+  </data>
 </root>

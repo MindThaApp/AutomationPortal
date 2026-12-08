@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>เกิดข้อผิดพลาดบางอย่าง ลองอีกครั้งในอีกสักครู่</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro ยังไม่พร้อมให้ซื้อในขณะนี้ เราจะแจ้งให้คุณทราบ</value>
+  </data>
 </root>

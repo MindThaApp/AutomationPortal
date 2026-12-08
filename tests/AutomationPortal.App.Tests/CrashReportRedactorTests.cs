@@ -153,14 +153,73 @@ public class CrashReportRedactorTests
     [InlineData("AutomationPortal.Core.ActionException")]
     [InlineData("ActionException")]
     [InlineData("AutomationPortal.App.LibraryException")]
-    public void App_exceptions_send_only_the_type_name(string type)
+    public void App_exceptions_keep_redacted_message_without_pii(string type)
     {
         var evt = new SentryEvent();
-        evt.SentryExceptions = [new SentryException { Type = type, Value = "Shortcut Backup holiday photos failed: couldn't paste hunter2 into Notes" }];
+        evt.SentryExceptions =
+        [
+            new SentryException
+            {
+                Type = type,
+                Value = @"Could not open C:\Users\Bob\Documents\Report.docx for 'Backup holiday photos' (password hunter2)",
+            },
+        ];
         CrashReporting.Create(null, sandbox: true).Redact(evt);
         var e = evt.SentryExceptions!.Single();
         Assert.Equal(type, e.Type);
-        Assert.Null(e.Value);
+        Assert.NotNull(e.Value);
+        Assert.Contains("Could not open", e.Value);
+        Assert.DoesNotContain("Report", e.Value);
+        Assert.DoesNotContain("Backup holiday photos", e.Value);
+        Assert.DoesNotContain("hunter2", e.Value);
+    }
+
+    [Fact]
+    public void Sentry_options_enable_stacktraces_inapp_and_store_breadcrumbs()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        var options = new SentryOptions();
+        reporter.Configure(options);
+
+        Assert.True(options.AttachStacktrace);
+        Assert.True(options.MaxBreadcrumbs > 0);
+        var stackFactory = new Sentry.Extensibility.SentryStackTraceFactory(options);
+        Exception captured;
+        try { throw new InvalidOperationException("probe"); }
+        catch (InvalidOperationException ex) { captured = ex; }
+        var stack = stackFactory.Create(captured);
+        Assert.NotNull(stack);
+        Assert.Contains(stack!.Frames, f => f.InApp == true && (f.Function?.Contains("Sentry_options_enable_stacktraces_inapp_and_store_breadcrumbs") == true || f.Module?.Contains("AutomationPortal") == true));
+        Assert.Contains(stack.Frames, f => f.LineNumber is > 0 && f.FileName is { Length: > 0 } fn && fn.StartsWith("/_/", StringComparison.Ordinal));
+
+        var dropped = reporter.ScrubBreadcrumb(new Breadcrumb("User typed secret", "ui.input"));
+        Assert.Null(dropped);
+
+        var kept = reporter.ScrubBreadcrumb(new Breadcrumb(
+            @"Store check failed for C:\Users\Bob\file.txt",
+            type: "info",
+            data: new Dictionary<string, string> { ["detail"] = "user bob@example.com" },
+            category: "store"));
+        Assert.NotNull(kept);
+        Assert.Equal("store", kept!.Category);
+        Assert.DoesNotContain("Bob", kept.Message);
+        Assert.DoesNotContain("example.com", kept.Data!["detail"]);
+    }
+
+    [Fact]
+    public void Event_redact_drops_non_store_breadcrumbs_but_keeps_scrubbed_store_breadcrumbs()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        var evt = new SentryEvent();
+        evt.AddBreadcrumb(new Breadcrumb("Clicked shortcut 'Backup photos'", "ui.click"));
+        evt.AddBreadcrumb(new Breadcrumb(@"Store catalog unavailable at C:\Users\Bob\x.txt", "store.check", category: "store"));
+
+        reporter.Redact(evt);
+
+        var crumbs = evt.Breadcrumbs.ToList();
+        Assert.Single(crumbs);
+        Assert.Equal("store", crumbs[0].Category);
+        Assert.DoesNotContain("Bob", crumbs[0].Message);
     }
 
     [Fact]

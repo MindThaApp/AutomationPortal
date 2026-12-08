@@ -143,15 +143,16 @@ public class PackagingHardeningTests
         Assert.Contains("ContinuousIntegrationBuild", xml);
         Assert.Contains("PublishRelease", xml);
         Assert.Contains("<NoPdb", xml);
-        Assert.Contains("<DebugType>none</DebugType>", xml);
-        Assert.Contains("<DebugSymbols>false</DebugSymbols>", xml);
+        Assert.Contains("<DebugType>embedded</DebugType>", xml);
+        Assert.Contains("<DebugSymbols>true</DebugSymbols>", xml);
         Assert.Contains("<CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>", xml);
+        Assert.Contains("<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>", xml);
 
         var pathMapText = string.Join(",", doc.Descendants("PathMap").Select(e => e.Value));
-        Assert.Contains("$(MSBuildThisFileDirectory)", pathMapText);
-        Assert.Contains(@"C:\Dev\", pathMapText);
-        Assert.Contains(@"$(USERPROFILE)\.nuget\packages\", pathMapText);
-        Assert.Contains(@"$(USERPROFILE)\", pathMapText);
+        Assert.Contains("$(MSBuildThisFileDirectory)=/_/", pathMapText);
+        Assert.Contains(@"C:\Dev\=/_/dev/", pathMapText);
+        Assert.Contains(@"$(USERPROFILE)\.nuget\packages\=/_/nuget/", pathMapText);
+        Assert.Contains(@"$(USERPROFILE)\=/_/user/", pathMapText);
         Assert.Contains("$(NUGET_PACKAGES)", xml);
         Assert.Contains("$(LOCALAPPDATA)", xml);
 

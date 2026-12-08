@@ -28,6 +28,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
     private bool _startedBlank;
     private bool _describing;
     private bool _unwired;
+    private bool _forceClosing;
 
     public ShortcutEditorWindow(EditorViewModel vm)
     {
@@ -667,9 +668,33 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     // ---- closing -------------------------------------------------------------------------------
 
+    /// <summary>Closes all open editor windows during full application exit without showing modal prompts.</summary>
+    internal static void CloseAllForExit()
+    {
+        foreach (var win in OpenWindows.Values.ToList())
+        {
+            try
+            {
+                win._forceClosing = true;
+                win.Close();
+            }
+            catch { }
+        }
+    }
+
     private void OnClosing(object? sender, CancelEventArgs e)
     {
         CommitName();
+        if (_forceClosing)
+        {
+            if (_vm.HasUnkeptDraft) _vm.DiscardDraft();
+            _vm.Stop();
+            _vm.SaveNow();
+            _describeCts?.Cancel();
+            UnwireHandlers();
+            _vm.Detach();
+            return;
+        }
         if (!ResolveUnkeptDraft()) { e.Cancel = true; return; }
         _vm.Stop();
         if (!_vm.SaveNow())

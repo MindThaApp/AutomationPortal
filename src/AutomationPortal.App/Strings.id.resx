@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>Terjadi kesalahan. Coba lagi sebentar lagi.</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro belum tersedia untuk dibeli. Kami akan memberi tahu Anda</value>
+  </data>
 </root>

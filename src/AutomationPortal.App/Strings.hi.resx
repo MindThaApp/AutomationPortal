@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>कुछ गड़बड़ हो गई। थोड़ी देर बाद फिर कोशिश करें।</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। उपलब्ध होने पर हम आपको बताएँगे</value>
+  </data>
 </root>

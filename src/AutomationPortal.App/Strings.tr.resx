@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>Bir şeyler ters gitti. Birazdan tekrar deneyin.</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro henüz satın alınamıyor. Hazır olduğunda size haber vereceğiz</value>
+  </data>
 </root>

@@ -94,6 +94,7 @@ public partial class App : Application
     {
         _host?.Dispose();
         _instance?.Dispose();
+        CrashReporting.Current?.Dispose();
         base.OnExit(e);
     }
 

@@ -10,7 +10,7 @@ public sealed record LicenseRead(bool Succeeded, IReadOnlyList<AddOnLicense> Add
     public static LicenseRead Of(params AddOnLicense[] addOns) => new(true, addOns);
 }
 
-public enum PurchaseStatus { Succeeded, AlreadyPurchased, NotPurchased, NetworkError, ServerError, Failed }
+public enum PurchaseStatus { Succeeded, AlreadyPurchased, NotPurchased, NetworkError, ServerError, CatalogUnavailable, Failed }
 
 /// <summary>The Microsoft Store, behind an interface so tests can fake it.</summary>
 public interface IStoreLicensing

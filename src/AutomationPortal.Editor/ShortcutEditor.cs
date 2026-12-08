@@ -86,6 +86,9 @@ public static class ShortcutEditor
         return window;
     }
 
+    /// <summary>Closes all open editor windows when the host application is exiting.</summary>
+    public static void CloseAllForExit() => ShortcutEditorWindow.CloseAllForExit();
+
     private static void Bring(Window w)
     {
         if (w.WindowState == WindowState.Minimized) w.WindowState = WindowState.Normal;
