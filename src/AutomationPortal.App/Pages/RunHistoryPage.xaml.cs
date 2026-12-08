@@ -71,8 +71,10 @@ public sealed class HistoryRowVm
 public partial class RunHistoryPage : UserControl, IAppPage
 {
     private readonly AppHost _host;
+    private readonly EventHandler<RunStateChangedEventArgs> _onRunStateChanged;
     private string? _wantedRun;
     private bool _loading;
+    private bool _subscribed;
 
     public RunHistoryPage(AppHost host)
     {
@@ -84,7 +86,23 @@ public partial class RunHistoryPage : UserControl, IAppPage
         SourceBox.ItemsSource = new[] { Strings.Get("RunHistoryPage_AllSources"), "Manual", "Automations", Strings.Get("RunHistoryPage_LinksAndOtherApps") };
         SourceBox.SelectedIndex = 0;
         _loading = false;
-        _host.Runs.StateChanged += (_, e) => { if (e.State is TileRunState.Succeeded or TileRunState.Failed && IsVisible) Dispatcher.BeginInvoke(Reload); };
+        _onRunStateChanged = (_, e) => { if (e.State is TileRunState.Succeeded or TileRunState.Failed && IsVisible) Dispatcher.BeginInvoke(Reload); };
+        Loaded += (_, _) => Subscribe();
+        Unloaded += (_, _) => Unsubscribe();
+    }
+
+    private void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true;
+        _host.Runs.StateChanged += _onRunStateChanged;
+    }
+
+    private void Unsubscribe()
+    {
+        if (!_subscribed) return;
+        _subscribed = false;
+        _host.Runs.StateChanged -= _onRunStateChanged;
     }
 
     private void OnOpenShortcuts(object sender, RoutedEventArgs e) => (Window.GetWindow(this) as MainWindow)?.NavigateTo(new NavTarget(AppPage.Library));

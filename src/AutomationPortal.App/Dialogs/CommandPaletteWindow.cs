@@ -63,7 +63,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         AutomationProperties.SetName(_box, "Command palette search");
         AutomationProperties.SetHelpText(_box, Strings.Get("CommandPaletteWindow_Search_Tip"));
         _box.TextChanged += (_, _) => Refresh();
-        _box.PreviewKeyDown += OnKeyDown;
+        PreviewKeyDown += OnKeyDown;
         Grid.SetRow(_box, 1);
         root.Children.Add(_box);
 

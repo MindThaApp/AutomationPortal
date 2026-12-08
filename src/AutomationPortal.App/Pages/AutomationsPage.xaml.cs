@@ -14,24 +14,54 @@ namespace AutomationPortal.App.Pages;
 public partial class AutomationsPage : UserControl, IAppPage
 {
     private readonly AppHost _host;
+    private readonly EventHandler<LibraryChangedEventArgs> _onLibraryChanged;
+    private readonly EventHandler<AppSettings> _onSettingsChanged;
+    private readonly EventHandler<AutomationRanEventArgs> _onAutomationRan;
+    private readonly EventHandler<Guid> _onStatusChanged;
+    private readonly EventHandler<RunStateChangedEventArgs> _onRunStateChanged;
     private bool _loading;
     private bool _reloadQueued;
+    private bool _subscribed;
     private RunResult? _testResult;
 
     public AutomationsPage(AppHost host)
     {
         _host = host;
         InitializeComponent();
-        _host.Library.Changed += (_, e) =>
+        _onLibraryChanged = (_, e) =>
         {
             if (!(e.What.HasFlag(LibraryChange.Automations) || e.What.HasFlag(LibraryChange.Shortcuts)) || _reloadQueued) return;
             _reloadQueued = true;
             Dispatcher.BeginInvoke(() => { _reloadQueued = false; Reload(); });
         };
-        _host.Settings.Changed += (_, _) => Dispatcher.BeginInvoke(RefreshPaused);
-        _host.TriggerHost.Automations.AutomationRan += (_, _) => Dispatcher.BeginInvoke(Reload);
-        _host.TriggerHost.Automations.StatusChanged += (_, _) => Dispatcher.BeginInvoke(Reload);
-        _host.Runs.StateChanged += (_, e) => { if (e.Source == RunSource.Automation && e.State is TileRunState.Succeeded or TileRunState.Failed) Dispatcher.BeginInvoke(Reload); };
+        _onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(RefreshPaused);
+        _onAutomationRan = (_, _) => Dispatcher.BeginInvoke(Reload);
+        _onStatusChanged = (_, _) => Dispatcher.BeginInvoke(Reload);
+        _onRunStateChanged = (_, e) => { if (e.Source == RunSource.Automation && e.State is TileRunState.Succeeded or TileRunState.Failed) Dispatcher.BeginInvoke(Reload); };
+        Loaded += (_, _) => Subscribe();
+        Unloaded += (_, _) => Unsubscribe();
+    }
+
+    private void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true;
+        _host.Library.Changed += _onLibraryChanged;
+        _host.Settings.Changed += _onSettingsChanged;
+        _host.TriggerHost.Automations.AutomationRan += _onAutomationRan;
+        _host.TriggerHost.Automations.StatusChanged += _onStatusChanged;
+        _host.Runs.StateChanged += _onRunStateChanged;
+    }
+
+    private void Unsubscribe()
+    {
+        if (!_subscribed) return;
+        _subscribed = false;
+        _host.Library.Changed -= _onLibraryChanged;
+        _host.Settings.Changed -= _onSettingsChanged;
+        _host.TriggerHost.Automations.AutomationRan -= _onAutomationRan;
+        _host.TriggerHost.Automations.StatusChanged -= _onStatusChanged;
+        _host.Runs.StateChanged -= _onRunStateChanged;
     }
 
     private Window? Owner => Window.GetWindow(this);

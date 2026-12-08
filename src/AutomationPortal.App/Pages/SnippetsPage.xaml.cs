@@ -56,9 +56,11 @@ public partial class SnippetsPage : UserControl, IAppPage
     private readonly AppHost _host;
     private readonly ObservableCollection<SnippetRow> _rows = new();
     private readonly DispatcherTimer _saveTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
+    private readonly EventHandler<LibraryChangedEventArgs> _onLibraryChanged;
     private Snippet? _editing;
     private bool _loading;
     private bool _reloadQueued;
+    private bool _subscribed;
     private Guid? _selectAfterReload;
     private bool _selfSaving;
 
@@ -68,12 +70,29 @@ public partial class SnippetsPage : UserControl, IAppPage
         InitializeComponent();
         SnippetList.ItemsSource = _rows;
         _saveTimer.Tick += (_, _) => { _saveTimer.Stop(); SaveEditing(); };
-        _host.Library.Changed += (_, e) =>
+        _onLibraryChanged = (_, e) =>
         {
             if (_selfSaving || !e.What.HasFlag(LibraryChange.Snippets) || _reloadQueued) return;
             _reloadQueued = true;
             Dispatcher.BeginInvoke(() => { _reloadQueued = false; if (!_saveTimer.IsEnabled) Reload(); });
         };
+        Loaded += (_, _) => Subscribe();
+        Unloaded += (_, _) => Unsubscribe();
+    }
+
+    private void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true;
+        _host.Library.Changed += _onLibraryChanged;
+    }
+
+    private void Unsubscribe()
+    {
+        if (!_subscribed) return;
+        _subscribed = false;
+        _host.Library.Changed -= _onLibraryChanged;
+        FlushSave();
     }
 
     public void Navigated(NavTarget target) => Reload();

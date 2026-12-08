@@ -64,6 +64,13 @@ public partial class MainWindow : FluentWindow
         RebuildNav();
         _host.Library.Changed += OnLibraryChanged;
         WatchLongRuns();
+        Closed += (_, _) =>
+        {
+            _host.Library.Changed -= OnLibraryChanged;
+            _relatedSuggestCts?.Cancel();
+            _relatedSuggestCts?.Dispose();
+            _relatedSuggestCts = null;
+        };
         Loaded += (_, _) => NavigateTo(_current);
         PreviewKeyDown += OnWindowKeyDown;
         StateChanged += (_, _) => RememberNormalRect();
@@ -489,7 +496,10 @@ public partial class MainWindow : FluentWindow
         }
         else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
         {
-            SearchBox.Focus();
+            if (_current.Page == AppPage.Settings && !SearchBox.IsKeyboardFocusWithin && GetPage<SettingsPage>() is { } settings)
+                settings.FocusSearch();
+            else
+                SearchBox.Focus();
             e.Handled = true;
         }
         else if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.Control)
@@ -514,8 +524,15 @@ public partial class MainWindow : FluentWindow
     private void WatchLongRuns()
     {
         TaskbarItemInfo = new System.Windows.Shell.TaskbarItemInfo();
-        _host.Runs.StateChanged += (_, e) => { _longRuns.OnState(e.ShortcutId, e.Source, e.State); ApplyTaskbar(); };
-        _host.Runs.ProgressChanged += (_, e) => { _longRuns.OnProgress(e.ShortcutId, e.Count); ApplyTaskbar(); };
+        EventHandler<RunStateChangedEventArgs> onState = (_, e) => { _longRuns.OnState(e.ShortcutId, e.Source, e.State); ApplyTaskbar(); };
+        EventHandler<RunProgressEventArgs> onProgress = (_, e) => { _longRuns.OnProgress(e.ShortcutId, e.Count); ApplyTaskbar(); };
+        _host.Runs.StateChanged += onState;
+        _host.Runs.ProgressChanged += onProgress;
+        Closed += (_, _) =>
+        {
+            _host.Runs.StateChanged -= onState;
+            _host.Runs.ProgressChanged -= onProgress;
+        };
     }
 
     private void ApplyTaskbar()
@@ -643,7 +660,7 @@ public partial class MainWindow : FluentWindow
     {
         base.OnClosing(e);
         SavePlace();
-        if (_host.IsExiting) return;
+        if (Recycling || _host.IsExiting) return;
         if (_host.Settings.Current.KeepRunningInTray)
         {
             e.Cancel = true;
