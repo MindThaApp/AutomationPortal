@@ -11,7 +11,7 @@ if (-not $Version) {
 foreach ($id in $ids) { Get-ChildItem $out -Filter "AutomationPortal.$id.$Version.*nupkg" -ErrorAction SilentlyContinue | Remove-Item -Force }
 foreach ($id in $ids) {
     $proj = Join-Path $root "src\AutomationPortal.$id\AutomationPortal.$id.csproj"
-    dotnet pack $proj -c Release -v q -clp:ErrorsOnly -p:EngineVersion=$Version -o $out | Out-Null
+    dotnet pack $proj -c Release -v q -clp:ErrorsOnly -p:EngineVersion=$Version -p:NoPdb=false -o $out | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "pack failed for AutomationPortal.$id" }
 }
 Get-ChildItem $out -Filter "*.$Version.nupkg" | Sort-Object Name | ForEach-Object Name
