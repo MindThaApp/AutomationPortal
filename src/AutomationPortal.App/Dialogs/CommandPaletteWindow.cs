@@ -2,8 +2,10 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using AutomationPortal.App.Logic;
 using AutomationPortal.Editor;
+using Portal.Shell.Flyouts;
 using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Dialogs;
@@ -12,7 +14,7 @@ namespace AutomationPortal.App.Dialogs;
 /// Ctrl+K: one box that finds a shortcut (Enter runs it, Ctrl+Enter edits it), a Gallery item, a page or a command.
 /// Closes when it loses focus or on Esc. Never changes anything by itself; the owner decides what a choice does.
 /// </summary>
-public sealed class CommandPaletteWindow : FluentWindow
+public sealed class CommandPaletteWindow : LightDismissWindow
 {
     private readonly IReadOnlyList<PaletteEntry> _all;
     private readonly Action<PaletteEntry, bool> _choose;
@@ -20,6 +22,7 @@ public sealed class CommandPaletteWindow : FluentWindow
     private readonly Wpf.Ui.Controls.TextBox _box;
     private readonly ListBox _list;
     private readonly TextBlock _empty;
+    private readonly TranslateTransform _slide;
     private bool _done;
 
     private CommandPaletteWindow(Window? owner, IReadOnlyList<PaletteEntry> all, Action<PaletteEntry, bool> choose, Action<string>? create)
@@ -37,7 +40,7 @@ public sealed class CommandPaletteWindow : FluentWindow
         ExtendsContentIntoTitleBar = true;
         UseLayoutRounding = true;
         SetResourceReference(ForegroundProperty, "DsTextPrimaryBrush");
-        FontFamily = Application.Current?.TryFindResource("FlowFont") as System.Windows.Media.FontFamily ?? new System.Windows.Media.FontFamily(Strings.Get("CommandPaletteWindow_SegoeUIVariable"));
+        FontFamily = Application.Current?.TryFindResource("FlowFont") as FontFamily ?? new FontFamily(Strings.Get("CommandPaletteWindow_SegoeUIVariable"));
         if (owner is { IsVisible: true }) { Owner = owner; WindowStartupLocation = WindowStartupLocation.CenterOwner; }
         else WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
@@ -55,7 +58,7 @@ public sealed class CommandPaletteWindow : FluentWindow
         Grid.SetRow(_box, 1);
         root.Children.Add(_box);
 
-        _list = new ListBox { BorderThickness = new Thickness(0), Background = System.Windows.Media.Brushes.Transparent, Margin = new Thickness(8, 0, 8, 0), Focusable = false };
+        _list = new ListBox { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Margin = new Thickness(8, 0, 8, 0), Focusable = false };
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         _list.PreviewMouseLeftButtonUp += (_, e) =>
         {
@@ -73,19 +76,20 @@ public sealed class CommandPaletteWindow : FluentWindow
         hint.SetResourceReference(TextBlock.ForegroundProperty, "DsTextTertiaryBrush");
         Grid.SetRow(hint, 3);
         root.Children.Add(hint);
-        var slide = new System.Windows.Media.TranslateTransform();
-        root.RenderTransform = slide;
+        _slide = new TranslateTransform();
+        root.RenderTransform = _slide;
         Content = root;
 
         _list.ItemTemplate = BuildTemplate();
-        Loaded += (_, _) =>
-        {
-            _box.Focus(); Refresh();
-            // Slides in like Quick Run; closing is always instant.
-            Motion.Animate(slide, System.Windows.Media.TranslateTransform.YProperty, -10, 0, MotionRole.Enter);
-            Motion.Animate(this, OpacityProperty, 0, 1, MotionRole.Enter);
-        };
-        Deactivated += (_, _) => Finish();
+
+        var flyout = InitializeFlyout(
+            root,
+            FlyoutWindowTeardown.DwmCornerRound,
+            WindowBackdropType.Acrylic,
+            topmost: false,
+            closeOnHide: true);
+        flyout.CancelAnimations = CancelSlideAndFade;
+        flyout.Dismissed += _ => _done = true;
     }
 
     public static void Open(Window? owner, IReadOnlyList<PaletteEntry> all, Action<PaletteEntry, bool> choose, System.Diagnostics.Stopwatch? watch = null, Action<string>? create = null)
@@ -93,7 +97,37 @@ public sealed class CommandPaletteWindow : FluentWindow
         var window = new CommandPaletteWindow(owner, all, choose, create);
         if (watch is not null)
             window.ContentRendered += (_, _) => AutomationPortal.App.Infrastructure.SpeedBudget.Log("palette ready", watch, AutomationPortal.App.Infrastructure.SpeedBudget.PaletteReadyMs);
-        window.Show();
+
+        window.Opacity = Motion.Reduced ? 1 : 0;
+        window.Flyout.Show(
+            layoutBeforeShow: () =>
+            {
+                if (owner is { IsVisible: true })
+                {
+                    window.Left = owner.Left + (owner.ActualWidth > 0 ? owner.ActualWidth : owner.Width) / 2 - window.Width / 2;
+                    window.Top = owner.Top + (owner.ActualHeight > 0 ? owner.ActualHeight : owner.Height) / 2 - window.Height / 2;
+                }
+                else
+                {
+                    AutomationPortal.App.Infrastructure.WindowPlacement.CenterOnActiveMonitor(window, topmost: false);
+                }
+            },
+            afterShow: () =>
+            {
+                window._box.Focus();
+                Keyboard.Focus(window._box);
+                window.Refresh();
+                Motion.Animate(window._slide, TranslateTransform.YProperty, -10, 0, MotionRole.Enter);
+                Motion.Animate(window, OpacityProperty, 0, 1, MotionRole.Enter);
+            });
+    }
+
+    private void CancelSlideAndFade()
+    {
+        BeginAnimation(OpacityProperty, null);
+        Opacity = 1;
+        _slide.BeginAnimation(TranslateTransform.YProperty, null);
+        _slide.Y = 0;
     }
 
     private static DataTemplate BuildTemplate()
@@ -108,7 +142,7 @@ public sealed class CommandPaletteWindow : FluentWindow
         title.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
         var detail = new FrameworkElementFactory(typeof(TextBlock));
         detail.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(PaletteEntry.Detail)));
-        detail.SetValue(TextBlock.FontSizeProperty, AutomationPortal.Editor.TypeRamp.Readable);
+        detail.SetValue(TextBlock.FontSizeProperty, TypeRamp.Readable);
         detail.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
         detail.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
         panel.AppendChild(title);
@@ -130,7 +164,7 @@ public sealed class CommandPaletteWindow : FluentWindow
     {
         switch (e.Key)
         {
-            case Key.Escape: e.Handled = true; Finish(); break;
+            case Key.Escape: e.Handled = true; Finish(FlyoutDismissReason.EscapeKey); break;
             case Key.Down: Move(1); e.Handled = true; break;
             case Key.Up: Move(-1); e.Handled = true; break;
             case Key.Enter:
@@ -157,10 +191,10 @@ public sealed class CommandPaletteWindow : FluentWindow
         _choose(entry, secondary);
     }
 
-    private void Finish()
+    private void Finish(FlyoutDismissReason reason = FlyoutDismissReason.ProgrammaticHide)
     {
         if (_done) return;
         _done = true;
-        Close();
+        HideFlyout(reason);
     }
 }

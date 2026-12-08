@@ -21,15 +21,20 @@ public static class MenuMotion
         if (_registered) return;
         _registered = true;
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler(OnMenuOpened));
+        EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.ClosedEvent, new RoutedEventHandler(OnMenuClosed));
     }
 
-    /// <summary>Makes a popup's content grow from its anchor each time it opens.</summary>
+    /// <summary>Makes a popup's content grow from its anchor each time it opens, and resets animations on close.</summary>
     public static void Attach(Popup popup)
     {
         popup.PopupAnimation = PopupAnimation.None;
         popup.Opened += (_, _) =>
         {
             if (popup.Child is FrameworkElement child) Grow(child, popup.PlacementTarget as FrameworkElement);
+        };
+        popup.Closed += (_, _) =>
+        {
+            if (popup.Child is FrameworkElement child) Reset(child);
         };
     }
 
@@ -47,6 +52,24 @@ public static class MenuMotion
     private static void OnMenuOpened(object sender, RoutedEventArgs e)
     {
         if (sender is ContextMenu menu) Grow(menu, menu.PlacementTarget as FrameworkElement);
+    }
+
+    private static void OnMenuClosed(object sender, RoutedEventArgs e)
+    {
+        if (sender is ContextMenu menu) Reset(menu);
+    }
+
+    /// <summary>Cancels any running open animation and resets transform/opacity so mid-animation closes leave no ghost state.</summary>
+    public static void Reset(FrameworkElement element)
+    {
+        if (element.RenderTransform is ScaleTransform scale)
+        {
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+        }
+        element.BeginAnimation(UIElement.OpacityProperty, null);
+        element.RenderTransform = Transform.Identity;
+        element.Opacity = 1;
     }
 
     private static void Grow(FrameworkElement element, FrameworkElement? anchor)

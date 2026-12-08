@@ -194,6 +194,7 @@ public sealed partial class AppHost : IDisposable
     }
 
     private bool _customDataRoot, _noGlobalInput;
+    internal bool IsCustomDataRoot => _customDataRoot;
     private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
@@ -396,6 +397,7 @@ public sealed partial class AppHost : IDisposable
                 case "whatsnew" when _customDataRoot: ShowMainWindow(); ShowWhatsNew(); break;
                 case "tour" when _customDataRoot: ShowMainWindow(); ShowTour(); break;
                 case "welcome" when _customDataRoot: ShowMainWindow(); ShowWelcome(); break;
+                case "palette": ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => MainWindow?.OpenPalette()); break;
             }
         });
     }
@@ -406,7 +408,8 @@ public sealed partial class AppHost : IDisposable
         IsExiting = true;
         Dispatcher.BeginInvoke(() =>
         {
-            try { _quickRun?.Close(); _quickPanel?.Close(); MainWindow?.Close(); } catch { }
+            Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.ProgrammaticHide);
+            try { _quickRun?.QuitFlyout(); _quickPanel?.QuitFlyout(); MainWindow?.Close(); } catch { }
             Tray?.Dispose();
             Application.Current.Shutdown();
         });
@@ -527,7 +530,17 @@ public sealed partial class AppHost : IDisposable
         Dispatcher.BeginInvoke(() =>
         {
             _quickPanel ??= new QuickPanelWindow(this);
-            if (_quickPanel.IsVisible && !atPointer) { _quickPanel.Hide(); return; }
+            if (!atPointer)
+            {
+                switch (_quickPanel.Flyout.HandleTrayClick())
+                {
+                    case Portal.Shell.Flyouts.TrayClickAction.Hide:
+                        _quickPanel.HideFlyout(Portal.Shell.Flyouts.FlyoutDismissReason.SecondTrayClick);
+                        return;
+                    case Portal.Shell.Flyouts.TrayClickAction.SuppressReopen:
+                        return;
+                }
+            }
             _quickPanel.Open(atPointer);
         });
     }

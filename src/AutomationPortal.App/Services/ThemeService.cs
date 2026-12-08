@@ -68,12 +68,15 @@ public sealed class ThemeService
         DesignTokens.AccentOverride = preset;
         DesignTokens.Apply(app);
         foreach (Window w in app.Windows)
-            Refresh(w, theme);
+            if (!Portal.Shell.Flyouts.FlyoutWindowTeardown.IsBackdropSuspended(w))
+                Refresh(w, theme);
     }
 
     /// <summary>Call for a window that was just created so its title bar and backdrop match the current theme and material.</summary>
     public void Refresh(Window window, ApplicationTheme? theme = null)
     {
+        if (Portal.Shell.Flyouts.FlyoutWindowTeardown.IsBackdropSuspended(window))
+            return;
         theme ??= Effective;
         try
         {

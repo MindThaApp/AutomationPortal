@@ -57,6 +57,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationPortal.PortalTool
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationPortal.PortalTools.Tests", "tests\AutomationPortal.PortalTools.Tests\AutomationPortal.PortalTools.Tests.csproj", "{2FDC6104-4BD9-4B40-A550-74B33E0EFBE0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationPortal.Flyout.Tests", "tests\AutomationPortal.Flyout.Tests\AutomationPortal.Flyout.Tests.csproj", "{20EB3543-138B-464A-9D91-A8CE99DDC0C7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -355,6 +357,18 @@ Global
 		{2FDC6104-4BD9-4B40-A550-74B33E0EFBE0}.Release|x64.Build.0 = Release|Any CPU
 		{2FDC6104-4BD9-4B40-A550-74B33E0EFBE0}.Release|x86.ActiveCfg = Release|Any CPU
 		{2FDC6104-4BD9-4B40-A550-74B33E0EFBE0}.Release|x86.Build.0 = Release|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Debug|x64.Build.0 = Debug|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Debug|x86.Build.0 = Debug|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Release|x64.ActiveCfg = Release|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Release|x64.Build.0 = Release|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Release|x86.ActiveCfg = Release|Any CPU
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -384,5 +398,6 @@ Global
 		{491296BA-F483-45E1-B462-4FF071692B2B} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{A9DA7A53-C241-47EE-98F2-A16074554341} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{2FDC6104-4BD9-4B40-A550-74B33E0EFBE0} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{20EB3543-138B-464A-9D91-A8CE99DDC0C7} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

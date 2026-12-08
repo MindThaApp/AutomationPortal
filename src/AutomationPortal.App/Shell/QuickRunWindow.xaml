@@ -1,7 +1,8 @@
-<ui:FluentWindow x:Class="AutomationPortal.App.Shell.QuickRunWindow"
+<flyouts:LightDismissWindow x:Class="AutomationPortal.App.Shell.QuickRunWindow"
                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:AutomationPortal.App"
+                  xmlns:flyouts="clr-namespace:Portal.Shell.Flyouts"
                   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                   Title="{local:Str QuickRunWindow_AutomationPortalQuickRun}" Width="680" SizeToContent="Height"
                   ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="True"
@@ -114,4 +115,4 @@
             <TextBlock x:Name="Hints" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
         </Border>
     </Grid>
-</ui:FluentWindow>
+</flyouts:LightDismissWindow>

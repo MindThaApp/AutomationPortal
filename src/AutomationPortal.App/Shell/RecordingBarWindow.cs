@@ -1,10 +1,12 @@
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using AutomationPortal.App.Logic;
+using Portal.Shell.Flyouts;
 using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Shell;
@@ -21,10 +23,12 @@ public sealed class RecordingBarWindow : Window
     private readonly TextBlock _label = new();
     private readonly Wpf.Ui.Controls.Button _pause = new();
     private readonly Border _dot = new();
+    private readonly Border _card;
     private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private readonly TextBlock _count = new();
     private readonly StackPanel _recent = new() { Margin = new Thickness(24, 8, 0, 0) };
     private readonly string _appName;
+    private WindowLifecycleSubclass? _lifecycle;
     private int _countdown;
 
     public RecordingBarWindow(RecordingSession session, string? appName = null)
@@ -43,10 +47,10 @@ public sealed class RecordingBarWindow : Window
         FontFamily = (FontFamily)Application.Current.FindResource("FlowFont");
         AutomationProperties.SetName(this, "Automation Portal recording bar");
 
-        var card = new Border { CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 12, 10), Margin = new Thickness(12) };
-        card.SetResourceReference(Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
-        card.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
-        card.Effect = AutomationPortal.Editor.HighContrast.Shadow(18, 3, 0.35);
+        _card = new Border { CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 12, 10), Margin = new Thickness(12) };
+        _card.SetResourceReference(Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+        _card.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
+        _card.Effect = AutomationPortal.Editor.HighContrast.Shadow(18, 3, 0.35);
 
         var outer = new StackPanel();
         var row = new StackPanel { Orientation = Orientation.Horizontal };
@@ -84,14 +88,33 @@ public sealed class RecordingBarWindow : Window
         var safety = new TextBlock { Text = Strings.Get("RecordingBarWindow_PasswordsAreNeverRecorded"), FontSize = AutomationPortal.Editor.TypeRamp.Readable, Margin = new Thickness(24, 6, 0, 0) };
         safety.SetResourceReference(TextBlock.ForegroundProperty, "DsTextTertiaryBrush");
         outer.Children.Add(safety);
-        card.Child = outer;
-        Content = card;
+        _card.Child = outer;
+        Content = _card;
 
         _tick.Tick += (_, _) => Refresh();
         _tick.Start();
-        Closed += (_, _) => _tick.Stop();
+        Closing += (_, _) => TearDownVisuals();
+        Closed += (_, _) =>
+        {
+            TearDownVisuals();
+            _lifecycle?.Dispose();
+            _lifecycle = null;
+        };
         _ = session.Finished.ContinueWith(_ => Dispatcher.BeginInvoke(new Action(Close)), TaskScheduler.Default);
-        SourceInitialized += (_, _) => Place();
+        SourceInitialized += (_, _) =>
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            FlyoutWindowTeardown.ApplyNoActivateStyle(hwnd);
+            _lifecycle = new WindowLifecycleSubclass(hwnd, subclassId: 102);
+            _lifecycle.SystemLifecycleEvent += reason =>
+            {
+                if (reason is FlyoutDismissReason.SessionLock or FlyoutDismissReason.PowerSuspend)
+                    Dispatcher.BeginInvoke(() => _session.Stop());
+                else if (reason is FlyoutDismissReason.DisplayChanged or FlyoutDismissReason.DpiChanged or FlyoutDismissReason.ExplorerRestarted)
+                    Dispatcher.BeginInvoke(Place);
+            };
+            Place();
+        };
     }
 
     private bool? _wasPaused;
@@ -100,6 +123,17 @@ public sealed class RecordingBarWindow : Window
     {
         if (AutomationPortal.Editor.Motion.Reduced) return;
         AutomationPortal.Editor.Motion.Begin(_dot, OpacityProperty, new DoubleAnimation(1, 0.25, TimeSpan.FromMilliseconds(700)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever });
+    }
+
+    private void TearDownVisuals()
+    {
+        _tick.Stop();
+        _dot.BeginAnimation(OpacityProperty, null);
+        _dot.Opacity = 1;
+        _card.Effect = null;
+        var hwnd = new WindowInteropHelper(this).Handle;
+        if (hwnd != IntPtr.Zero)
+            FlyoutWindowTeardown.SafeHide(this, hwnd, clearBackdrop: false);
     }
 
     private void Refresh()

@@ -204,7 +204,11 @@ public sealed class UserInteraction : IUserInteraction
         {
             var owner = CreateOwner();
             try { return Task.FromResult(show(owner)); }
-            finally { owner.Close(); }
+            finally
+            {
+                Portal.Shell.Flyouts.FlyoutWindowTeardown.SafeHide(owner, new System.Windows.Interop.WindowInteropHelper(owner).Handle, clearBackdrop: false);
+                owner.Close();
+            }
         });
 
     public Task<ContentValue> PickFilesAsync(string prompt, bool multiple, IReadOnlyList<FileFilter>? filters = null, CancellationToken ct = default) =>

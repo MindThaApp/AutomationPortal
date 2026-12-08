@@ -370,3 +370,66 @@ static AutomationPortal.Core.ErrorPolicy.ClampRetries(int retries) -> int
 static AutomationPortal.Core.ErrorPolicy.ClampDelaySeconds(double seconds) -> double
 AutomationPortal.Core.ErrorPolicy.EffectiveRetries.get -> int
 AutomationPortal.Core.ErrorPolicy.EffectiveRetryDelay.get -> System.TimeSpan
+
+Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.Deactivated = 2 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.DisplayChanged = 10 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.DpiChanged = 11 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.EscapeKey = 3 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.ExplorerRestarted = 12 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.None = 0 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.OutsideClick = 1 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.PowerResume = 9 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.PowerSuspend = 8 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.ProgrammaticHide = 13 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.SecondTrayClick = 4 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.SessionLock = 6 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.SessionUnlock = 7 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.SupersededByOtherFlyout = 5 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutDismissReason.WindowClosing = 14 -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.FlyoutInstanceRegistry
+Portal.Shell.Flyouts.FlyoutInstanceRegistry.Active.get -> Portal.Shell.Flyouts.ILightDismissFlyoutInstance
+Portal.Shell.Flyouts.FlyoutInstanceRegistry.ActiveCount.get -> int
+Portal.Shell.Flyouts.FlyoutInstanceRegistry.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason reason) -> void
+Portal.Shell.Flyouts.FlyoutInstanceRegistry.FlyoutInstanceRegistry() -> void
+Portal.Shell.Flyouts.FlyoutInstanceRegistry.RegisterOpen(Portal.Shell.Flyouts.ILightDismissFlyoutInstance instance) -> void
+Portal.Shell.Flyouts.FlyoutInstanceRegistry.Unregister(Portal.Shell.Flyouts.ILightDismissFlyoutInstance instance) -> void
+static Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.get -> Portal.Shell.Flyouts.FlyoutInstanceRegistry
+Portal.Shell.Flyouts.FlyoutLifecycleState
+Portal.Shell.Flyouts.FlyoutLifecycleState.Closed = 4 -> Portal.Shell.Flyouts.FlyoutLifecycleState
+Portal.Shell.Flyouts.FlyoutLifecycleState.Hidden = 0 -> Portal.Shell.Flyouts.FlyoutLifecycleState
+Portal.Shell.Flyouts.FlyoutLifecycleState.Hiding = 3 -> Portal.Shell.Flyouts.FlyoutLifecycleState
+Portal.Shell.Flyouts.FlyoutLifecycleState.Open = 2 -> Portal.Shell.Flyouts.FlyoutLifecycleState
+Portal.Shell.Flyouts.FlyoutLifecycleState.Showing = 1 -> Portal.Shell.Flyouts.FlyoutLifecycleState
+Portal.Shell.Flyouts.ILightDismissFlyoutInstance
+Portal.Shell.Flyouts.ILightDismissFlyoutInstance.Dismiss(Portal.Shell.Flyouts.FlyoutDismissReason reason) -> void
+Portal.Shell.Flyouts.ILightDismissFlyoutInstance.IsOpen.get -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState
+Portal.Shell.Flyouts.LightDismissFlyoutState.ActivatedOnce.get -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.BeginHide(Portal.Shell.Flyouts.FlyoutDismissReason reason, long nowMs, out long generation) -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.BeginShow() -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.ClearGrace() -> void
+Portal.Shell.Flyouts.LightDismissFlyoutState.CompleteHide(long expectedGeneration) -> void
+Portal.Shell.Flyouts.LightDismissFlyoutState.CompleteShow(long expectedGeneration) -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.Generation.get -> long
+Portal.Shell.Flyouts.LightDismissFlyoutState.HandleTrayClick(long nowMs) -> Portal.Shell.Flyouts.TrayClickAction
+Portal.Shell.Flyouts.LightDismissFlyoutState.IsOpenOrShowing.get -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.LastDismissReason.get -> Portal.Shell.Flyouts.FlyoutDismissReason
+Portal.Shell.Flyouts.LightDismissFlyoutState.LastDismissTickMs.get -> long
+Portal.Shell.Flyouts.LightDismissFlyoutState.LightDismissFlyoutState() -> void
+Portal.Shell.Flyouts.LightDismissFlyoutState.MarkActivated() -> void
+Portal.Shell.Flyouts.LightDismissFlyoutState.MarkClosed() -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.ShouldDismissOnDeactivation(nint activatingOrForegroundHwnd, nint selfHwnd, nint companionHwnd, bool companionInteracting, long msSinceCompanionRelease, bool keepOnFocusLoss, bool isOwnedPopup, bool requirePriorActivation = true) -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.ShouldDismissOnEscape(bool escapeIntercepted) -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.ShouldDismissOnSystemEvent(Portal.Shell.Flyouts.FlyoutDismissReason reason) -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.SuppressDpiDismiss.get -> bool
+Portal.Shell.Flyouts.LightDismissFlyoutState.SuppressDpiDismiss.set -> void
+Portal.Shell.Flyouts.LightDismissFlyoutState.TrayToggleGraceMs.get -> long
+Portal.Shell.Flyouts.LightDismissFlyoutState.TrayToggleGraceMs.set -> void
+Portal.Shell.Flyouts.LightDismissFlyoutState.WasJustDismissedByDeactivation(long nowMs) -> bool
+const Portal.Shell.Flyouts.LightDismissFlyoutState.DefaultCompanionSettleMs = 300 -> long
+const Portal.Shell.Flyouts.LightDismissFlyoutState.DefaultTrayToggleGraceMs = 400 -> long
+Portal.Shell.Flyouts.TrayClickAction
+Portal.Shell.Flyouts.TrayClickAction.Hide = 1 -> Portal.Shell.Flyouts.TrayClickAction
+Portal.Shell.Flyouts.TrayClickAction.Show = 0 -> Portal.Shell.Flyouts.TrayClickAction
+Portal.Shell.Flyouts.TrayClickAction.SuppressReopen = 2 -> Portal.Shell.Flyouts.TrayClickAction

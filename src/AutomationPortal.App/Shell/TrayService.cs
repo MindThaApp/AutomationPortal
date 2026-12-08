@@ -45,9 +45,20 @@ public sealed class TrayService : IDisposable
             NoLeftClickDelay = true,
             ContextMenu = BuildMenu(),
         };
+        if (_host.IsCustomDataRoot)
+        {
+            var hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(_host.Paths.LocalRoot));
+            _icon.Id = new Guid(hash.AsSpan(0, 16));
+        }
         _icon.TrayLeftMouseUp += (_, _) => _host.ShowQuickPanel(atPointer: false);
-        _icon.TrayContextMenuOpen += (_, _) => { ResumeIfDue(); RefreshMenu(); };
-        _icon.ForceCreate(enablesEfficiencyMode: false);
+        _icon.TrayContextMenuOpen += (_, _) =>
+        {
+            Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.SupersededByOtherFlyout);
+            ResumeIfDue();
+            RefreshMenu();
+        };
+        try { _icon.ForceCreate(enablesEfficiencyMode: false); }
+        catch (Exception ex) { AppLog.Write("Tray icon create failed: " + ex.Message); }
         _host.Settings.Changed += (_, _) => _host.Dispatcher.BeginInvoke(UpdateTooltip);
         _host.Runs.StateChanged += OnRunStateChanged;
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
@@ -225,7 +236,12 @@ public sealed class TrayService : IDisposable
     public void Dispose()
     {
         _timer?.Stop();
-        try { _icon?.Dispose(); } catch { }
+        try
+        {
+            if (_icon?.ContextMenu is { } menu) menu.IsOpen = false;
+            _icon?.Dispose();
+        }
+        catch { }
         _icon = null;
     }
 }

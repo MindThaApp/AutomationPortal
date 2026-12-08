@@ -16,6 +16,8 @@ namespace AutomationPortal.App.Dialogs;
 /// </summary>
 public static class NewShortcutMenu
 {
+    private static Popup? _openPopup;
+    private static WeakReference<FrameworkElement>? _openAnchor;
     /// <summary>Adds a ready-made Gallery shortcut to the library, exactly like the Gallery page does. A name that is taken gets a new one; nothing is replaced.</summary>
     internal static async Task AddGalleryItemAsync(AppHost host, AutomationPortal.App.Services.GalleryItem item, Window? owner)
     {
@@ -31,6 +33,13 @@ public static class NewShortcutMenu
     /// <param name="describeFirst">Show only the description box (or its fallback), for the empty state's Describe it button.</param>
     public static void Show(AppHost host, FrameworkElement anchor, Guid? folderId, bool describeFirst = false)
     {
+        if (_openPopup is { IsOpen: true } existing)
+        {
+            var sameAnchor = _openAnchor is not null && _openAnchor.TryGetTarget(out var prev) && ReferenceEquals(prev, anchor);
+            existing.IsOpen = false;
+            if (sameAnchor) return;
+        }
+
         var popup = new Popup
         {
             PlacementTarget = anchor, Placement = PlacementMode.Bottom, StaysOpen = false, AllowsTransparency = true, PopupAnimation = PopupAnimation.None,
@@ -44,6 +53,38 @@ public static class NewShortcutMenu
         popup.Child = card;
         AutomationPortal.Editor.MenuMotion.Attach(popup);
         AutomationProperties.SetName(card, "New shortcut");
+
+        var owner = Window.GetWindow(anchor);
+        void CloseOnOwnerEvent(object? _, EventArgs __) => popup.IsOpen = false;
+        if (owner is not null)
+        {
+            owner.Deactivated += CloseOnOwnerEvent;
+            owner.LocationChanged += CloseOnOwnerEvent;
+            owner.SizeChanged += CloseOnOwnerEvent;
+            owner.Closed += CloseOnOwnerEvent;
+        }
+        card.PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape) { popup.IsOpen = false; e.Handled = true; }
+        };
+        popup.Closed += (_, _) =>
+        {
+            if (ReferenceEquals(_openPopup, popup))
+            {
+                _openPopup = null;
+                _openAnchor = null;
+            }
+            if (owner is not null)
+            {
+                owner.Deactivated -= CloseOnOwnerEvent;
+                owner.LocationChanged -= CloseOnOwnerEvent;
+                owner.SizeChanged -= CloseOnOwnerEvent;
+                owner.Closed -= CloseOnOwnerEvent;
+            }
+            card.Effect = null;
+        };
+        _openPopup = popup;
+        _openAnchor = new WeakReference<FrameworkElement>(anchor);
 
         TextBlock Label(string text, double size, bool secondary, FontWeight? weight = null)
         {

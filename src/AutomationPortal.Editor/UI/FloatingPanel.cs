@@ -46,8 +46,31 @@ internal sealed class FloatingPanel
             PopupAnimation = PopupAnimation.None, Child = _frame, VerticalOffset = -8,
         };
         MenuMotion.Attach(_popup);
+        foreach (var existing in OpenPanels.ToList())
+            existing.Close();
         OpenPanels.Add(this);
-        _popup.Closed += (_, _) => { OpenPanels.Remove(this); Closed?.Invoke(); };
+        var owner = Window.GetWindow(anchor);
+        void CloseOnOwnerEvent(object? _, EventArgs __) => Close();
+        if (owner is not null)
+        {
+            owner.Deactivated += CloseOnOwnerEvent;
+            owner.LocationChanged += CloseOnOwnerEvent;
+            owner.SizeChanged += CloseOnOwnerEvent;
+            owner.Closed += CloseOnOwnerEvent;
+        }
+        _popup.Closed += (_, _) =>
+        {
+            OpenPanels.Remove(this);
+            if (owner is not null)
+            {
+                owner.Deactivated -= CloseOnOwnerEvent;
+                owner.LocationChanged -= CloseOnOwnerEvent;
+                owner.SizeChanged -= CloseOnOwnerEvent;
+                owner.Closed -= CloseOnOwnerEvent;
+            }
+            _frame.Effect = null;
+            Closed?.Invoke();
+        };
         _frame.KeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) { e.Handled = true; if (_pages.Count > 0) Back(); else Close(); }

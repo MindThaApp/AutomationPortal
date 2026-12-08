@@ -57,7 +57,15 @@ public sealed class ScreenSelection
         if (_finished) return;
         _finished = true;
         Mouse.Capture(null);
-        foreach (var o in _overlays) { try { o.Close(); } catch { } }
+        foreach (var o in _overlays)
+        {
+            try
+            {
+                Portal.Shell.Flyouts.FlyoutWindowTeardown.SafeHide(o, new WindowInteropHelper(o).Handle, clearBackdrop: false);
+                o.Close();
+            }
+            catch { }
+        }
         _tcs.TrySetResult(result);
     }
 
@@ -95,6 +103,7 @@ public sealed class ScreenSelection
         private readonly Border _size = new() { Visibility = Visibility.Collapsed, CornerRadius = AutomationPortal.Editor.Radius.Control, Background = new SolidColorBrush(Color.FromArgb(220, 30, 30, 30)), Padding = new Thickness(8, 3, 8, 3), IsHitTestVisible = false };
         private readonly TextBlock _sizeText = new() { Foreground = Brushes.White, FontSize = 13 };
         private readonly Canvas _canvas = new();
+        private Portal.Shell.Flyouts.WindowLifecycleSubclass? _lifecycle;
 
         public OverlayWindow(MonitorInfo mon, ScreenSelection owner, bool region)
         {
@@ -134,13 +143,23 @@ public sealed class ScreenSelection
             SourceInitialized += (_, _) =>
             {
                 PlaceExactly();
-                if (PresentationSource.FromVisual(this) is HwndSource src)
-                    src.AddHook((IntPtr h, int msg, IntPtr w, IntPtr l, ref bool handled) =>
-                    {
-                        // Moving onto a monitor with another DPI makes Windows suggest a new size; put it back.
-                        if (msg == Native.WM_DPICHANGED) Dispatcher.BeginInvoke(PlaceExactly);
-                        return IntPtr.Zero;
-                    });
+                var hwnd = new WindowInteropHelper(this).Handle;
+                _lifecycle = new Portal.Shell.Flyouts.WindowLifecycleSubclass(hwnd, subclassId: 103);
+                _lifecycle.SystemLifecycleEvent += reason =>
+                {
+                    if (reason == Portal.Shell.Flyouts.FlyoutDismissReason.DpiChanged)
+                        Dispatcher.BeginInvoke(PlaceExactly);
+                    else if (reason is Portal.Shell.Flyouts.FlyoutDismissReason.SessionLock
+                        or Portal.Shell.Flyouts.FlyoutDismissReason.PowerSuspend
+                        or Portal.Shell.Flyouts.FlyoutDismissReason.DisplayChanged
+                        or Portal.Shell.Flyouts.FlyoutDismissReason.ExplorerRestarted)
+                        Dispatcher.BeginInvoke(() => _owner.Finish(null));
+                };
+            };
+            Closed += (_, _) =>
+            {
+                _lifecycle?.Dispose();
+                _lifecycle = null;
             };
             Loaded += (_, _) => { PlaceExactly(); RefreshDim(null); };
             SizeChanged += (_, _) => RefreshDim(null);
