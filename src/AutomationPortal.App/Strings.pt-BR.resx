@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Todos os atalhos</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Mostrar todos os atalhos. Arraste um atalho para cá para removê-lo das pastas.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Arraste um atalho para cá para movê-lo para esta pasta.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Mostrar atalhos fixados. Arraste um atalho para cá para fixá-lo.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Nova pasta</value>
   </data>

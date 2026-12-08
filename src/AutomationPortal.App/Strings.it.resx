@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tutte le scorciatoie</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Mostra tutte le scorciatoie. Trascina qui una scorciatoia per rimuoverla dalle cartelle.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Trascina qui una scorciatoia per spostarla in questa cartella.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Mostra le scorciatoie fissate. Trascina qui una scorciatoia per fissarla.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Nuova cartella</value>
   </data>

@@ -318,6 +318,8 @@
   <data name="ShortcutEditorWindow_DescribeIt" xml:space="preserve">
     <value>描述需求</value>
   </data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut" xml:space="preserve"><value>錄製新捷徑</value></data>
+  <data name="ShortcutEditorWindow_RecordANewShortcut_Tip" xml:space="preserve"><value>依據你的點擊和輸入錄製新捷徑</value></data>
   <data name="ShortcutEditorWindow_DescribeAChange" xml:space="preserve">
     <value>描述變更</value>
   </data>

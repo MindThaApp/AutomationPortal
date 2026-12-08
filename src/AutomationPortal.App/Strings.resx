@@ -248,6 +248,9 @@
   <data name="WhenSummary_WhenAUSBDevice" xml:space="preserve"><value>When a USB device is plugged in</value></data>
   <data name="WhenSummary_OrAnyDeviceThat" xml:space="preserve"><value>Or any device that connects</value></data>
   <data name="MainWindow_AllShortcuts" xml:space="preserve"><value>All Shortcuts</value></data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Show all shortcuts. Drag a shortcut here to remove it from folders.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Drag a shortcut here to move it into this folder.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Show pinned shortcuts. Drag a shortcut here to pin it.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve"><value>New Folder</value></data>
   <data name="MainWindow_RunHistory" xml:space="preserve"><value>Run History</value></data>
   <data name="MainWindow_NewFolder2" xml:space="preserve"><value>New folder</value></data>

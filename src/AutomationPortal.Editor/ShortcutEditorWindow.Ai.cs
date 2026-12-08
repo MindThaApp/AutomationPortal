@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using AutomationPortal.Core;
+using AutomationPortal.Editor.Logic;
 using AutomationPortal.Editor.UI;
 using Wpf.Ui.Controls;
 
@@ -139,12 +140,8 @@ internal sealed partial class ShortcutEditorWindow
         describeCard.Children.Add(status);
         describeCard.Children.Add(create);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
-        var blank = Ui.TextButton(Strings.Get("ShortcutEditorWindow_StartBlank"), () => { _startedBlank = true; UpdateEmptyState(); ActionPanel.FocusSearch(); }, SymbolRegular.Add24, ControlAppearance.Primary);
-        var desc = Ui.TextButton(Strings.Get("ShortcutEditorWindow_DescribeIt"), () => { describeCard.Visibility = Visibility.Visible; describe.Focus(); }, SymbolRegular.Sparkle24);
-        desc.Margin = new Thickness(10, 0, 0, 0);
-        buttons.Children.Add(blank);
-        buttons.Children.Add(desc);
+        var choices = EditorStartChoices.GetChoices(isNew: true, startedBlank: false, canDescribeWithAi: true, _vm.Context.Host.CanRecord);
+        var buttons = BuildStartChoiceRow(choices, () => { describeCard.Visibility = Visibility.Visible; describe.Focus(); });
         buttons.Margin = new Thickness(0, 0, 0, 16);
         EmptyState.Children.Add(buttons);
         EmptyState.Children.Add(describeCard);
@@ -157,6 +154,63 @@ internal sealed partial class ShortcutEditorWindow
             Dispatcher.BeginInvoke(new Action(() => create!.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent))),
                 System.Windows.Threading.DispatcherPriority.Loaded);
         }
+    }
+
+    private WrapPanel BuildStartChoiceRow(IEnumerable<Logic.EmptyStartChoice> choices, Action? openDescribe)
+    {
+        var row = new WrapPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
+        foreach (var choice in choices)
+        {
+            var button = BuildEmptyStateButton(choice, openDescribe);
+            button.Margin = new Thickness(5, 4, 5, 4);
+            row.Children.Add(button);
+        }
+        return row;
+    }
+
+    private Wpf.Ui.Controls.Button BuildEmptyStateButton(Logic.EmptyStartChoice choice, Action? openDescribe)
+    {
+        return choice switch
+        {
+            Logic.EmptyStartChoice.StartBlank => MakeStartButton(
+                Strings.Get("ShortcutEditorWindow_StartBlank"),
+                SymbolRegular.Add24,
+                ControlAppearance.Primary,
+                toolTip: null,
+                () => { _startedBlank = true; UpdateEmptyState(); ActionPanel.FocusSearch(); }),
+            Logic.EmptyStartChoice.SearchActions => MakeStartButton(
+                Strings.Get("QuickInsert_SearchActions"),
+                SymbolRegular.Search24,
+                ControlAppearance.Primary,
+                toolTip: null,
+                () => ActionPanel.FocusSearch()),
+            Logic.EmptyStartChoice.DescribeIt => MakeStartButton(
+                Strings.Get("ShortcutEditorWindow_DescribeIt"),
+                SymbolRegular.Sparkle24,
+                ControlAppearance.Secondary,
+                toolTip: null,
+                () => openDescribe?.Invoke()),
+            Logic.EmptyStartChoice.RecordShortcut => MakeStartButton(
+                Strings.Get("ShortcutEditorWindow_RecordANewShortcut"),
+                SymbolRegular.Record24,
+                ControlAppearance.Secondary,
+                Strings.Get("ShortcutEditorWindow_RecordANewShortcut_Tip"),
+                () => _ = RecordAsync()),
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), choice, null),
+        };
+    }
+
+    private static Wpf.Ui.Controls.Button MakeStartButton(
+        string label, SymbolRegular icon, ControlAppearance appearance, string? toolTip, Action click)
+    {
+        var button = Ui.TextButton(label, click, icon, appearance);
+        System.Windows.Automation.AutomationProperties.SetName(button, label);
+        if (!string.IsNullOrEmpty(toolTip))
+        {
+            button.ToolTip = toolTip;
+            System.Windows.Automation.AutomationProperties.SetHelpText(button, toolTip);
+        }
+        return button;
     }
 
     /// <summary>Shown under the "Search actions" button when no AI is set up: Describe it is hidden, with a way to turn it on.</summary>

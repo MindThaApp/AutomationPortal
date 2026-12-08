@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>すべてのショートカット</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>すべてのショートカットを表示します。フォルダーから外すにはショートカットをここにドラッグします。</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>このフォルダーに移動するにはショートカットをここにドラッグします。</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>ピン留めしたショートカットを表示します。ピン留めするにはショートカットをここにドラッグします。</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>新しいフォルダー</value>
   </data>

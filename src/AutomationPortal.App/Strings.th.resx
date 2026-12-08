@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>ทางลัดทั้งหมด</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>แสดงทางลัดทั้งหมด ลากทางลัดมาที่นี่เพื่อนำออกจากโฟลเดอร์</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>ลากทางลัดมาที่นี่เพื่อย้ายไปยังโฟลเดอร์นี้</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>แสดงทางลัดที่ปักหมุดไว้ ลากทางลัดมาที่นี่เพื่อปักหมุด</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>โฟลเดอร์ใหม่</value>
   </data>

@@ -744,6 +744,9 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alle snelkoppelingen</value>
   </data>
+  <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Alle snelkoppelingen weergeven. Sleep een snelkoppeling hierheen om deze uit mappen te verwijderen.</value></data>
+  <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Sleep een snelkoppeling hierheen om deze naar deze map te verplaatsen.</value></data>
+  <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Vastgezette snelkoppelingen weergeven. Sleep een snelkoppeling hierheen om deze vast te zetten.</value></data>
   <data name="MainWindow_NewFolder" xml:space="preserve">
     <value>Nieuwe map</value>
   </data>

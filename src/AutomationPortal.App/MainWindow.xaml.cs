@@ -35,7 +35,9 @@ public partial class MainWindow : FluentWindow
         RestoreSavedPlace();
 
         _all = Item(Strings.Get("MainWindow_AllShortcuts"), "Apps24", new NavTarget(AppPage.Library));
+        WireShortcutDrop(_all, Strings.Get("MainWindow_AllShortcuts_Tip"), sid => GetPage<LibraryPage>()?.MoveToFolder(sid, null));
         _pinned = Item("Pinned", "Pin24", new NavTarget(AppPage.Pinned));
+        WireShortcutDrop(_pinned, Strings.Get("MainWindow_Pinned_Tip"), sid => GetPage<LibraryPage>()?.PinShortcut(sid));
         _newFolder = Item(Strings.Get("MainWindow_NewFolder"), "FolderAdd24", null);
         _newFolder.Click += async (_, _) => await CreateFolderAsync();
         _automations = Item("Automations", "FlashAuto24", new NavTarget(AppPage.Automations));
@@ -208,6 +210,26 @@ public partial class MainWindow : FluentWindow
         return item;
     }
 
+    private void WireShortcutDrop(NavigationViewItem item, string toolTip, Action<Guid> onDrop)
+    {
+        item.AllowDrop = true;
+        item.ToolTip = toolTip;
+        AutomationProperties.SetHelpText(item, toolTip);
+        item.DragOver += (_, e) =>
+        {
+            e.Effects = e.Data.GetDataPresent(LibraryPage.DragFormat) ? DragDropEffects.Move : DragDropEffects.None;
+            e.Handled = true;
+        };
+        item.Drop += (_, e) =>
+        {
+            if (SidebarDrop.TryParseShortcutId(e.Data.GetData(LibraryPage.DragFormat), out var sid))
+            {
+                onDrop(sid);
+                e.Handled = true;
+            }
+        };
+    }
+
     // ---- navigation ------------------------------------------------------------------------
 
     public NavTarget Current => _current;
@@ -280,17 +302,8 @@ public partial class MainWindow : FluentWindow
         foreach (var f in _host.Library.Folders)
         {
             var item = Item(f.Name, f.Icon, new NavTarget(AppPage.Folder, f.Id));
-            item.AllowDrop = true;
             var folderId = f.Id;
-            item.DragOver += (_, e) => { if (e.Data.GetDataPresent(LibraryPage.DragFormat)) { e.Effects = DragDropEffects.Move; e.Handled = true; } };
-            item.Drop += (_, e) =>
-            {
-                if (e.Data.GetData(LibraryPage.DragFormat) is string id && Guid.TryParse(id, out var sid))
-                {
-                    GetPage<LibraryPage>()?.MoveToFolder(sid, folderId);
-                    e.Handled = true;
-                }
-            };
+            WireShortcutDrop(item, Strings.Get("MainWindow_Folder_Tip"), sid => GetPage<LibraryPage>()?.MoveToFolder(sid, folderId));
             item.ContextMenu = BuildFolderMenu(f);
             _folderItems.Add((item, f.Id));
             Nav.MenuItems.Add(item);
