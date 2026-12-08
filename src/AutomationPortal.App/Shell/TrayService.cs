@@ -30,6 +30,7 @@ public sealed class TrayService : IDisposable
     private readonly Dictionary<Guid, string> _running = new();
     private DispatcherTimer? _timer;
     private EventHandler<AutomationPortal.Core.AppSettings>? _onSettingsChanged;
+    private volatile bool _disposed;
 
     public TrayService(AppHost host) { _host = host; }
 
@@ -51,16 +52,17 @@ public sealed class TrayService : IDisposable
             var hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(_host.Paths.LocalRoot));
             _icon.Id = new Guid(hash.AsSpan(0, 16));
         }
-        _icon.TrayLeftMouseUp += (_, _) => _host.ShowQuickPanel(atPointer: false);
+        _icon.TrayLeftMouseUp += (_, _) => { if (!_disposed && !_host.IsExiting) _host.ShowQuickPanel(atPointer: false); };
         _icon.TrayContextMenuOpen += (_, _) =>
         {
+            if (_disposed || _host.IsExiting) return;
             Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.SupersededByOtherFlyout);
             ResumeIfDue();
             RefreshMenu();
         };
         try { _icon.ForceCreate(enablesEfficiencyMode: false); }
         catch (Exception ex) { AppLog.Write("Tray icon create failed: " + ex.Message); }
-        _onSettingsChanged = (_, _) => _host.Dispatcher.BeginInvoke(UpdateTooltip);
+        _onSettingsChanged = (_, _) => { if (!_disposed && !_host.IsExiting) _host.Dispatcher.BeginInvoke(UpdateTooltip); };
         _host.Settings.Changed += _onSettingsChanged;
         _host.Runs.StateChanged += OnRunStateChanged;
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
@@ -93,7 +95,7 @@ public sealed class TrayService : IDisposable
 
     private void UpdateTooltip()
     {
-        if (_icon is null) return;
+        if (_disposed || _host.IsExiting || _icon is null) return;
         var s = _host.Settings.Current;
         var paused = IsPaused();
         var until = s.AutomationsPausedUntil;
@@ -151,16 +153,31 @@ public sealed class TrayService : IDisposable
 
     public void ShowBalloon(string title, string message)
     {
+        if (_disposed || _host.IsExiting) return;
         _host.Dispatcher.BeginInvoke(() =>
         {
+            if (_disposed || _host.IsExiting) return;
             try { _icon?.ShowNotification(title, message, NotificationIcon.Info); }
             catch { }
         });
     }
 
+    internal void ShowTestContextMenu()
+    {
+        if (_disposed || _host.IsExiting) return;
+        Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.SupersededByOtherFlyout);
+        ResumeIfDue();
+        var menu = BuildMenu();
+        if (_icon is not null) _icon.ContextMenu = menu;
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.AbsolutePoint;
+        menu.HorizontalOffset = 120;
+        menu.VerticalOffset = 120;
+        menu.IsOpen = true;
+    }
+
     private void RefreshMenu()
     {
-        if (_icon is null) return;
+        if (_disposed || _host.IsExiting || _icon is null) return;
         _icon.ContextMenu = BuildMenu();
     }
 
@@ -200,7 +217,7 @@ public sealed class TrayService : IDisposable
             mi.Icon = new SymbolIcon(Icons.Parse(shortcut.Icon)) { Foreground = Palette.Solid(shortcut.Color) };
         }
         if (model.ShowMorePinned)
-            Add(menu, Strings.Get("TrayService_MorePinned"), SymbolRegular.Pin24, () => _host.ShowMainWindow(new NavTarget(AppPage.Pinned)));
+            Add(menu, Strings.Get("TrayService_MorePinned"), SymbolRegular.Pin24, () => _host.ShowFromTray(new NavTarget(AppPage.Pinned)));
         if (pinned.Count > 0) menu.Items.Add(new Separator());
 
         if (model.StopHeader is not null)
@@ -210,7 +227,7 @@ public sealed class TrayService : IDisposable
         }
 
         Add(menu, Strings.Get("AppHost_QuickRun"), SymbolRegular.Search24, () => _host.ShowQuickRun());
-        Add(menu, Strings.Get("TrayService_OpenAutomationPortal"), SymbolRegular.Window24, () => _host.ShowMainWindow());
+        Add(menu, Strings.Get("TrayService_OpenAutomationPortal"), SymbolRegular.Window24, () => _host.ShowFromTray());
         // Hidden for now, as the record-and-repeat spec asks: recording starts from the editor and the New shortcut menu.
         if (ShowRecordEntry) Add(menu, "Record a new shortcut", SymbolRegular.Record24, () => _host.RecordNewShortcut());
 
@@ -231,12 +248,15 @@ public sealed class TrayService : IDisposable
             menu.Items.Add(sub);
         }
         menu.Items.Add(new Separator());
-        Add(menu, Strings.Get("TrayService_ExitAutomationPortal"), SymbolRegular.Power24, () => _host.Exit());
+        var exitItem = Add(menu, Strings.Get("TrayService_ExitAutomationPortal"), SymbolRegular.Power24, () => _host.Exit());
+        System.Windows.Automation.AutomationProperties.SetAutomationId(exitItem, "TrayExitMenuItem");
+        System.Windows.Automation.AutomationProperties.SetName(exitItem, Strings.Get("TrayService_ExitAutomationPortal"));
         return menu;
     }
 
     public void Dispose()
     {
+        _disposed = true;
         _timer?.Stop();
         if (_onSettingsChanged is not null)
         {
@@ -250,6 +270,10 @@ public sealed class TrayService : IDisposable
             _icon?.Dispose();
         }
         catch { }
+        try { _normalIcon?.Dispose(); } catch { }
+        try { _pausedIcon?.Dispose(); } catch { }
+        _normalIcon = null;
+        _pausedIcon = null;
         _icon = null;
     }
 }

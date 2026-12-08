@@ -197,6 +197,7 @@ public sealed partial class AppHost
     /// <summary>Everything that arrives over the pipe: a second launch's command line, or an ap.exe command.</summary>
     public Task<PipeResponse> HandlePipeAsync(PipeRequest request, CancellationToken ct)
     {
+        if (IsExiting) return Task.FromResult(PipeResponse.Error(CliExit.Cancelled, "Exiting."));
         if (request.Kind != "launch") return Commands.ExecuteAsync(request, ct);
         // "launch" hands over a whole command line: only a second AutomationPortal.exe or ap.exe from this app's own folder may send it.
         var image = PipeClients.ImagePathOf(request.ClientProcessId);
@@ -206,7 +207,13 @@ public sealed partial class AppHost
             return Task.FromResult(PipeResponse.Error(CliExit.Usage, "Only Automation Portal and ap.exe can send a launch request."));
         }
         var launch = LaunchArguments.Parse(request.Args);
-        Dispatcher.BeginInvoke(() => ApplyLaunch(launch, first: false, request.ParentImage));
+        var showWhat = _customDataRoot ? ArgValue(request.Args, "--show") : null;
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (IsExiting) return;
+            if (!string.IsNullOrWhiteSpace(showWhat)) ShowRequestedWindow(showWhat);
+            else ApplyLaunch(launch, first: false, request.ParentImage);
+        });
         return Task.FromResult(PipeResponse.Done());
     }
 
@@ -216,6 +223,7 @@ public sealed partial class AppHost
     /// </summary>
     private void ApplyLaunch(LaunchCommand launch, bool first, string? launcherParent)
     {
+        if (IsExiting) return;
         if (launch.Error is not null)
         {
             Notifications.Show(Strings.Get("AppHost_AutomationPortalCouldntUse"), launch.Error);
@@ -232,8 +240,8 @@ public sealed partial class AppHost
             catch (Exception ex) { AppLog.Write("New shortcut from link failed: " + ex); }
         }
         else if (first && Integration.CopilotKeyLaunch.ShouldOpenQuickRun(launch, Settings.Current.CopilotKeyOpensQuickRun)) ShowQuickRun();   // the Copilot key points at this app
-        else if (launch.Open) ShowMainWindow(Enum.TryParse<AppPage>(launch.OpenPage, ignoreCase: true, out var page) ? new NavTarget(page) : null);
-        else if (!first && !launch.Background) ShowMainWindow();   // opening Automation Portal again brings the window forward
+        else if (launch.Open) ShowFromTray(Enum.TryParse<AppPage>(launch.OpenPage, ignoreCase: true, out var page) ? new NavTarget(page) : null);
+        else if (!first && Logic.AppClosePolicy.ShouldWakeMainWindow(IsExiting, launch.Background, launch.Open)) ShowFromTray();   // opening Automation Portal again brings the window forward
     }
 
     /// <summary>

@@ -19,7 +19,7 @@ public static class DialogMotion
         window.Loaded += (_, _) => PlayOpen(window);
         window.Closing += (_, e) =>
         {
-            if (closing || e.Cancel || Motion.Reduced || !window.IsVisible || Application.Current is not { } app || app.Dispatcher.HasShutdownStarted) return;
+            if (closing || e.Cancel || Motion.Reduced || !window.IsVisible || Application.Current is not { } app || app.Dispatcher.HasShutdownStarted || AppHost.Current?.IsExiting == true) return;
             closing = true;
             e.Cancel = true;
             var fade = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(Motion.Nominal(MotionRole.Leave))) { EasingFunction = Motion.EaseIn };

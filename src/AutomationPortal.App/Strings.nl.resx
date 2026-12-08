@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>Er is iets misgegaan. Probeer het zo meteen opnieuw.</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro is nog niet beschikbaar om te kopen. We laten het je weten</value>
+  </data>
 </root>

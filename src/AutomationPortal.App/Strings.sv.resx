@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>Något gick fel. Försök igen om en stund.</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
+  </data>
 </root>

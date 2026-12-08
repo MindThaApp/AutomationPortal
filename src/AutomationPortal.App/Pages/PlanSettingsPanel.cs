@@ -20,6 +20,7 @@ public sealed class PlanSettingsPanel : Border
     private readonly TextBlock _overCap;
     private readonly StackPanel _offers = new();
     private readonly Wpf.Ui.Controls.Button _restore;
+    private readonly Wpf.Ui.Controls.InfoBar _catalogBanner;
     private readonly TextBlock _status;
     private bool _busy;
 
@@ -59,6 +60,17 @@ public sealed class PlanSettingsPanel : Border
         AutomationProperties.SetName(_restore, Strings.Get("Plan_RestorePurchases"));
         _restore.Click += async (_, _) => await RestoreAsync();
         stack.Children.Add(_restore);
+
+        _catalogBanner = new Wpf.Ui.Controls.InfoBar
+        {
+            Severity = InfoBarSeverity.Informational,
+            IsClosable = true,
+            IsOpen = false,
+            Visibility = Visibility.Collapsed,
+            Margin = new Thickness(0, 6, 0, 0),
+        };
+        AutomationProperties.SetLiveSetting(_catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
+        stack.Children.Add(_catalogBanner);
 
         _status = Ui.Text("", secondary: true, size: 12);
         _status.Visibility = Visibility.Collapsed;
@@ -125,8 +137,19 @@ public sealed class PlanSettingsPanel : Border
 
     private void Say(string? text)
     {
+        _catalogBanner.IsOpen = false;
+        _catalogBanner.Visibility = Visibility.Collapsed;
         _status.Text = text ?? "";
         _status.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void ShowCatalogUnavailable()
+    {
+        _status.Text = "";
+        _status.Visibility = Visibility.Collapsed;
+        _catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
+        _catalogBanner.Visibility = Visibility.Visible;
+        _catalogBanner.IsOpen = true;
     }
 
     private async Task BuyAsync(StoreOffer offer)
@@ -140,7 +163,8 @@ public sealed class PlanSettingsPanel : Border
             var owner = Window.GetWindow(this);
             var handle = owner is null ? IntPtr.Zero : new WindowInteropHelper(owner).Handle;
             var reply = await _host.Plan.BuyAsync(offer, handle);
-            Say(PlanText.PurchaseLine(reply));
+            if (reply.Status == PurchaseStatus.CatalogUnavailable) ShowCatalogUnavailable();
+            else Say(PlanText.PurchaseLine(reply));
         }
         finally { _busy = false; Show(); }
     }

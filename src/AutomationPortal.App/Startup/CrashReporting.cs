@@ -7,11 +7,11 @@ namespace AutomationPortal.App.Startup;
 
 /// <summary>
 /// Crash reports through Sentry (EU region), on unless the user turned them off (<see cref="AppSettings.SendCrashReports"/>)
-/// and only when <see cref="Dsn"/> is set. Every event is redacted in <see cref="BeforeSend"/>; breadcrumbs are never kept, so no step values,
-/// file names, clipboard text or typed text can ride along. Turning it on or off in Settings takes effect straight away.
+/// and only when <see cref="Dsn"/> is set. Every event is redacted in <see cref="BeforeSend"/>; only explicit PII-free
+/// <c>"store"</c> breadcrumbs are kept, so no step values, file names, clipboard text or typed text can ride along.
 /// Never started in test runs or with a throwaway data root (AUTOMATIONPORTAL_NO_CRASH_REPORTS=1, --data-root, AUTOMATIONPORTAL_DATA_ROOT).
 /// </summary>
-internal sealed class CrashReporting
+internal sealed class CrashReporting : IDisposable
 {
     // The Sentry project's public client key (DSN). It can only send events; paste it here. Empty = crash reporting is off.
     internal const string Dsn = "https://d2e46e7dda882f96f82f75d8a2983e22@o4512289248706560.ingest.de.sentry.io/4512449904640080";
@@ -20,6 +20,7 @@ internal sealed class CrashReporting
     private readonly CrashReportRedactor _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
     private readonly bool _blocked;
     private IDisposable? _sdk;
+    private Task _applyTask = Task.CompletedTask;
     private volatile bool _wanted;
 
     private CrashReporting(bool blocked) => _blocked = blocked;
@@ -50,7 +51,12 @@ internal sealed class CrashReporting
     public void Update(bool wanted)
     {
         SetWanted(wanted);
-        _ = Task.Run(Apply);
+        lock (_gate) _applyTask = Task.Run(Apply);
+    }
+
+    public Task WhenReadyAsync()
+    {
+        lock (_gate) return _applyTask;
     }
 
     /// <summary>Starts or stops the SDK to match <see cref="SetWanted"/>. Call off the UI thread.</summary>
@@ -77,11 +83,12 @@ internal sealed class CrashReporting
             if (!_wanted) { _sdk?.Dispose(); _sdk = null; }
         }
     }
+
     // Kept apart so that a run with reporting off never loads the SDK.
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private IDisposable Start() => SentrySdk.Init(Configure);
 
-    private void Configure(SentryOptions options)
+    internal void Configure(SentryOptions options)
     {
         options.Dsn = Dsn;
         options.Debug = false;
@@ -92,17 +99,48 @@ internal sealed class CrashReporting
         options.IsGlobalModeEnabled = true;
         options.Release = "automation-portal@" + (typeof(CrashReporting).Assembly.GetName().Version?.ToString(3) ?? "0");
         options.Environment = EnvironmentName(PackageIdentity.IsPackaged, DebugBuild);
-        options.AttachStacktrace = false;
+        options.AttachStacktrace = true;
+        options.AddInAppInclude("AutomationPortal");
         options.SendClientReports = false;
-        options.MaxBreadcrumbs = 0;
+        options.MaxBreadcrumbs = 20;
         options.TracesSampleRate = 0;
         options.ShutdownTimeout = TimeSpan.FromSeconds(2);
         // Unobserved task exceptions are captured by our own handler, as handled errors.
         options.DisableUnobservedTaskExceptionCapture();
         options.SetBeforeSend(BeforeSend);
-        options.SetBeforeBreadcrumb(static _ => null);
+        options.SetBeforeBreadcrumb(ScrubBreadcrumb);
         options.SetBeforeSendTransaction(static _ => null);
         options.SetBeforeSendFeedback(static _ => null);
+    }
+
+    /// <summary>Records a PII-free breadcrumb in the <c>"store"</c> category when reporting is active.</summary>
+    public void AddStoreBreadcrumb(string message, string? storeId = null)
+    {
+        if (!_wanted || !IsRunning || string.IsNullOrWhiteSpace(message)) return;
+        try
+        {
+            var data = string.IsNullOrWhiteSpace(storeId)
+                ? null
+                : new Dictionary<string, string> { ["store_id"] = _redactor.Redact(storeId) ?? string.Empty };
+            SentrySdk.AddBreadcrumb(_redactor.Redact(message) ?? message, category: "store", level: BreadcrumbLevel.Info, data: data);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { }
+    }
+
+    /// <summary>Captures a left-behind Store marker from a previous session with a real stack trace.</summary>
+    public void CaptureIncompleteStoreCall(string operation, string? storeId)
+    {
+        AppLog.Write($"Store: previous {operation} did not finish ({storeId ?? "unknown"}).");
+        AddStoreBreadcrumb($"Incomplete Store {operation} detected on launch", storeId);
+        if (!_wanted || !IsRunning) return;
+        try
+        {
+            throw new InvalidOperationException($"Previous Microsoft Store {operation} call did not complete before exit.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            CaptureCrash(ex, "StoreClickMarker", handled: true);
+        }
     }
 
     public void CaptureCrash(Exception exception, string source, bool handled)
@@ -118,6 +156,16 @@ internal sealed class CrashReporting
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             // Reporting a crash must never be the next crash.
+        }
+    }
+
+    public void Dispose()
+    {
+        lock (_gate)
+        {
+            _wanted = false;
+            try { _sdk?.Dispose(); } catch { }
+            _sdk = null;
         }
     }
 
@@ -137,6 +185,27 @@ internal sealed class CrashReporting
         }
     }
 
+    internal Breadcrumb? ScrubBreadcrumb(Breadcrumb? breadcrumb)
+    {
+        if (breadcrumb is null || !string.Equals(breadcrumb.Category, "store", StringComparison.Ordinal))
+            return null;
+
+        Dictionary<string, string>? data = null;
+        if (breadcrumb.Data is { Count: > 0 })
+        {
+            data = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var (key, value) in breadcrumb.Data)
+                data[key] = _redactor.Redact(value) ?? string.Empty;
+        }
+
+        return new Breadcrumb(
+            message: _redactor.Redact(breadcrumb.Message) ?? string.Empty,
+            type: breadcrumb.Type,
+            data: data,
+            category: "store",
+            level: breadcrumb.Level);
+    }
+
     // Contexts that say nothing about the person or their PC.
     private static readonly string[] KeptContexts = ["os", "runtime"];
 
@@ -152,7 +221,12 @@ internal sealed class CrashReporting
         evt.Request = new SentryRequest();
         evt.Fingerprint = [];
         evt.Modules.Clear();
-        (evt.Breadcrumbs as ICollection<Breadcrumb>)?.Clear();
+        if (evt.Breadcrumbs is ICollection<Breadcrumb> crumbs)
+        {
+            var kept = crumbs.Select(ScrubBreadcrumb).Where(static b => b is not null).Cast<Breadcrumb>().ToList();
+            crumbs.Clear();
+            foreach (var b in kept) crumbs.Add(b);
+        }
         evt.TransactionName = _redactor.Redact(evt.TransactionName);
         evt.Logger = _redactor.Redact(evt.Logger);
         if (evt.Message is { } message)
@@ -164,8 +238,7 @@ internal sealed class CrashReporting
 
         foreach (var exception in evt.SentryExceptions ?? [])
         {
-            // The app's own exceptions (ActionException and friends) carry shortcut names and typed text in their messages: type name only.
-            exception.Value = IsFrameworkType(exception.Type) ? _redactor.Redact(exception.Value) : null;
+            exception.Value = _redactor.Redact(exception.Value);
             exception.Module = null;
             if (exception.Mechanism is { } mechanism)
             {
@@ -199,6 +272,7 @@ internal sealed class CrashReporting
     internal static bool IsFrameworkType(string? type) =>
         type is not null && (type.StartsWith("System.", StringComparison.Ordinal) || type.StartsWith("Microsoft.", StringComparison.Ordinal)
             || type.StartsWith("Windows.", StringComparison.Ordinal) || type.StartsWith("WinRT.", StringComparison.Ordinal));
+
     private void RedactFrames(SentryStackTrace? stack)
     {
         foreach (var frame in stack?.Frames ?? [])
@@ -213,4 +287,3 @@ internal sealed class CrashReporting
         }
     }
 }
-

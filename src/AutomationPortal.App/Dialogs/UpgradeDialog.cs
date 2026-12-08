@@ -29,6 +29,16 @@ public static class UpgradeDialog
 
         var offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(offers);
+        var catalogBanner = new Wpf.Ui.Controls.InfoBar
+        {
+            Severity = InfoBarSeverity.Informational,
+            IsClosable = true,
+            IsOpen = false,
+            Visibility = Visibility.Collapsed,
+            Margin = new Thickness(0, 10, 0, 0),
+        };
+        AutomationProperties.SetLiveSetting(catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
+        body.Children.Add(catalogBanner);
         var status = Ui.Text("", secondary: true, size: 13);
         status.Margin = new Thickness(0, 10, 0, 0);
         status.Visibility = Visibility.Collapsed;
@@ -41,8 +51,19 @@ public static class UpgradeDialog
 
         void Say(string? text)
         {
+            catalogBanner.IsOpen = false;
+            catalogBanner.Visibility = Visibility.Collapsed;
             status.Text = text ?? "";
             status.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        void ShowCatalogUnavailable()
+        {
+            status.Text = "";
+            status.Visibility = Visibility.Collapsed;
+            catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
+            catalogBanner.Visibility = Visibility.Visible;
+            catalogBanner.IsOpen = true;
         }
 
         void Build()
@@ -85,7 +106,8 @@ public static class UpgradeDialog
                     SetEnabled(offers, false);
                     Say(Strings.Get("Plan_OpeningStore"));
                     var reply = await plan.BuyAsync(offer, new WindowInteropHelper(dlg).Handle);
-                    Say(PlanText.PurchaseLine(reply));
+                    if (reply.Status == PurchaseStatus.CatalogUnavailable) ShowCatalogUnavailable();
+                    else Say(PlanText.PurchaseLine(reply));
                     if (reply.Status is PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased)
                     {
                         dlg.SetSecondaryText(Strings.Get("Plan_Close"));
@@ -162,6 +184,7 @@ public static class PlanText
     {
         PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased => Strings.Format("Plan_Thanks", TierName(reply.Tier)),
         PurchaseStatus.NotPurchased => null,
+        PurchaseStatus.CatalogUnavailable => Strings.Get("Plan_CatalogUnavailable"),
         _ => Strings.Get("Plan_PurchaseProblem"),
     };
 

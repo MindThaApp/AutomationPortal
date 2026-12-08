@@ -16,7 +16,7 @@ public sealed partial class AppHost
     /// <summary>The person's plan. Builds without package identity are Pro and sell nothing.</summary>
     public EntitlementService Plan => _plan ??= SimulatedPlan.TryCreate(ArgValue(_args, SimulatedPlan.Switch), _customDataRoot, Paths.LocalRoot)
         ?? (PackageIdentity.IsPackaged
-            ? EntitlementService.ForStore(new StoreLicensing(), new UiSettingsEntitlementCache(UiSettings), trial: NewTrial())
+            ? EntitlementService.ForStore(new StoreLicensing(Paths.LocalRoot), new UiSettingsEntitlementCache(UiSettings), trial: NewTrial())
             : EntitlementService.Unpackaged());
 
     /// <summary>
@@ -31,6 +31,7 @@ public sealed partial class AppHost
     /// <summary>Reads the Store once at start, off the UI thread. A failure keeps the cached plan.</summary>
     private void StartPlan()
     {
+        CheckIncompleteStoreClick();
         if (!Plan.SellsAddOns) return;
         // The timer and first check start at once, so the last-seen time is kept even if the Store never answers. Nothing is shown
         // until ownership is known (TrialTick waits for it), and the read below checks again as soon as it is.
@@ -98,5 +99,26 @@ public sealed partial class AppHost
         }
         catch (Exception ex) { AppLog.Write("Trial: " + ex.Message); }
     }
-}
 
+    private void CheckIncompleteStoreClick()
+    {
+        var incomplete = new StoreClickMarker(Paths.LocalRoot).TryConsumeIncomplete();
+        if (incomplete is null) return;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                if (Startup.CrashReporting.Current is { } reporter)
+                {
+                    await reporter.WhenReadyAsync().ConfigureAwait(false);
+                    reporter.CaptureIncompleteStoreCall(incomplete.Operation, incomplete.StoreId);
+                }
+                else
+                {
+                    AppLog.Write($"Store: previous {incomplete.Operation} did not finish ({incomplete.StoreId ?? "unknown"}).");
+                }
+            }
+            catch (Exception ex) { AppLog.Write("Incomplete store check: " + ex.Message); }
+        });
+    }
+}

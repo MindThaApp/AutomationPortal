@@ -5,6 +5,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 
 namespace AutomationPortal.Flyout.Tests;
 
@@ -346,6 +347,123 @@ public class FlyoutAuditTests
                 finally
                 {
                     StopProcessCleanly(proc);
+                }
+            }
+        });
+    }
+
+    [Fact]
+    public void CloseToTray_RelaunchRestoresMainWindow_AndTrayExitQuitsEverything_ZeroLeftoverProcs()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindAppExe();
+            using var tempDir = new TempDataDir(keepRunningInTray: true);
+            using var proc = LaunchApp(exe, "--no-global-input --no-activate", tempDir.Path);
+
+            try
+            {
+                // 1. MainWindow opens initially.
+                var mainHwnd = WaitForSingleVisibleWindow(proc.Id, TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, mainHwnd);
+
+                // 2. Closing MainWindow hides cleanly to tray without exiting the process.
+                CloseAllVisibleWindows(proc.Id);
+                Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(8)));
+                Thread.Sleep(300);
+                Assert.False(proc.HasExited, "App exited instead of hiding to tray when KeepRunningInTray=true.");
+
+                // 3. Re-launching AutomationPortal wakes and restores the hidden MainWindow cleanly.
+                using (var wake = LaunchApp(exe, "--no-global-input --no-activate", tempDir.Path))
+                {
+                    Assert.True(wake.WaitForExit(15_000), "Second-instance wake process did not exit.");
+                    Assert.Equal(0, wake.ExitCode);
+                }
+                var restoredHwnd = WaitForSingleVisibleWindow(proc.Id, TimeSpan.FromSeconds(10));
+                Assert.NotEqual(IntPtr.Zero, restoredHwnd);
+
+                // 4. Open a secondary Editor window alongside MainWindow so Tray -> Exit must close both.
+                using (var openEditor = LaunchApp(exe, "--no-global-input --no-activate --show editor", tempDir.Path))
+                {
+                    Assert.True(openEditor.WaitForExit(15_000), "Editor trigger launch did not exit.");
+                    Assert.Equal(0, openEditor.ExitCode);
+                }
+                Assert.True(WaitUntil(() => GetVisibleTopLevelWindows(proc.Id).Count >= 2, TimeSpan.FromSeconds(10)),
+                    "Expected MainWindow and Editor window to be open simultaneously before Tray Exit.");
+
+                // 5. Open the real Tray ContextMenu and invoke TrayExitMenuItem ("Exit").
+                using (var openTray = LaunchApp(exe, "--no-global-input --no-activate --show tray-menu", tempDir.Path))
+                {
+                    Assert.True(openTray.WaitForExit(15_000), "Tray menu trigger launch did not exit.");
+                    Assert.Equal(0, openTray.ExitCode);
+                }
+                var exitItem = WaitForGlobalElementByAutomationId(proc.Id, "TrayExitMenuItem", TimeSpan.FromSeconds(10));
+                Assert.NotNull(exitItem);
+                InvokeElement(exitItem!);
+
+                // 6. Entire app exits cleanly with 0 windows and 0 leftover processes.
+                Assert.True(proc.WaitForExit(15_000), "App did not terminate after Tray -> Exit.");
+                Assert.Equal(0, proc.ExitCode);
+                Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(3)));
+                Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+            }
+            finally
+            {
+                StopProcessCleanly(proc);
+            }
+        });
+    }
+
+    [Fact]
+    public void VisualQa_OffscreenMainAndSettingsAndEditor_LightAndDark_ZeroBlankOrClipped()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindAppExe();
+            var shotDir = ResolveScreenshotDir();
+            Directory.CreateDirectory(shotDir);
+
+            foreach (var (themeName, themeId) in new[] { ("Light", 1), ("Dark", 2) })
+            {
+                foreach (var (pageArg, extraArgs, label) in new[]
+                {
+                    ("library", "", "Library"),
+                    ("settings", "--simulate-plan free", "Settings"),
+                    ("editor", "", "Editor"),
+                })
+                {
+                    using var tempDir = new TempDataDir(keepRunningInTray: false, theme: themeId, softwareRender: true);
+                    using var proc = LaunchApp(exe, $"--no-global-input --no-activate {extraArgs} --show {pageArg}".Trim(), tempDir.Path);
+                    try
+                    {
+                        var minWindows = pageArg == "editor" ? 2 : 1;
+                        Assert.True(WaitUntil(() => GetVisibleTopLevelWindows(proc.Id).Count >= minWindows, TimeSpan.FromSeconds(15)),
+                            $"Expected {minWindows} window(s) for {themeName}-{label}.");
+                        Thread.Sleep(550);
+
+                        var windows = GetVisibleTopLevelWindows(proc.Id);
+                        var targetHwnd = pageArg == "editor"
+                            ? windows.Select(w => (w.Hwnd, Title: AutomationElement.FromHandle(w.Hwnd).Current.Name ?? ""))
+                                .FirstOrDefault(w => !string.Equals(w.Title, "Automation Portal", StringComparison.Ordinal)).Hwnd
+                            : windows[0].Hwnd;
+                        if (targetHwnd == IntPtr.Zero) targetHwnd = windows[0].Hwnd;
+                        ResizeWindowDip(targetHwnd, 1366, 768);
+                        Thread.Sleep(350);
+
+                        var root = AutomationElement.FromHandle(targetHwnd);
+                        AssertVisibleControlsHealthy(root, $"VisualQA {themeName}-{label}");
+
+                        var pngPath = System.IO.Path.Combine(shotDir, $"{themeName}-{label}-1366x768.png");
+                        CaptureWindowPng(targetHwnd, pngPath);
+                        AssertNonBlankImage(pngPath, $"{themeName}-{label}");
+
+                        CloseAllVisibleWindows(proc.Id);
+                        Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5)));
+                    }
+                    finally
+                    {
+                        StopProcessCleanly(proc);
+                    }
                 }
             }
         });
@@ -816,18 +934,117 @@ public class FlyoutAuditTests
         _ = SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
     }
 
+    private static AutomationElement? WaitForGlobalElementByAutomationId(int pid, string automationId, TimeSpan timeout)
+    {
+        var sw = Stopwatch.StartNew();
+        var cond = new AndCondition(
+            new PropertyCondition(AutomationElement.ProcessIdProperty, pid),
+            new PropertyCondition(AutomationElement.AutomationIdProperty, automationId));
+        while (sw.Elapsed < timeout)
+        {
+            try
+            {
+                var found = AutomationElement.RootElement.FindFirst(TreeScope.Descendants, cond);
+                if (found is not null) return found;
+            }
+            catch { }
+            Thread.Sleep(75);
+        }
+        return null;
+    }
+
+    private static string ResolveScreenshotDir()
+    {
+        if (Environment.GetEnvironmentVariable("AP_SCREENSHOT_DIR") is { Length: > 0 } envDir)
+            return envDir;
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var docs = System.IO.Path.Combine(dir.FullName, "docs");
+            if (Directory.Exists(docs))
+            {
+                var flag = Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).FirstOrDefault();
+                if (flag is not null)
+                    return System.IO.Path.Combine(System.IO.Path.GetDirectoryName(flag)!, "screenshots", "fleet-automation-tray-exit-store-guard");
+            }
+            dir = dir.Parent;
+        }
+        return System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ap-visual-qa");
+    }
+
+    private static void CaptureWindowPng(IntPtr hwnd, string pngPath)
+    {
+        Assert.True(GetWindowRect(hwnd, out var rect), $"GetWindowRect failed for 0x{hwnd:X}");
+        var width = Math.Max(1, rect.Right - rect.Left);
+        var height = Math.Max(1, rect.Bottom - rect.Top);
+
+        var screenDc = GetDC(IntPtr.Zero);
+        var memDc = CreateCompatibleDC(screenDc);
+        var hBitmap = CreateCompatibleBitmap(screenDc, width, height);
+        var oldObj = SelectObject(memDc, hBitmap);
+        try
+        {
+            var ok = PrintWindow(hwnd, memDc, 2);
+            if (!ok) ok = PrintWindow(hwnd, memDc, 0);
+            Assert.True(ok, $"PrintWindow failed for 0x{hwnd:X}");
+
+            var source = Imaging.CreateBitmapSourceFromHBitmap(
+                hBitmap, IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(source));
+            using var fs = File.Create(pngPath);
+            encoder.Save(fs);
+        }
+        finally
+        {
+            SelectObject(memDc, oldObj);
+            DeleteObject(hBitmap);
+            DeleteDC(memDc);
+            ReleaseDC(IntPtr.Zero, screenDc);
+        }
+    }
+
+    private static void AssertNonBlankImage(string pngPath, string context)
+    {
+        Assert.True(File.Exists(pngPath), $"{context}: screenshot file missing at {pngPath}");
+        Assert.True(new FileInfo(pngPath).Length > 4096, $"{context}: screenshot file too small.");
+        using var fs = File.OpenRead(pngPath);
+        var decoder = new PngBitmapDecoder(fs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+        var frame = decoder.Frames[0];
+        var stride = frame.PixelWidth * 4;
+        var pixels = new byte[stride * frame.PixelHeight];
+        frame.CopyPixels(pixels, stride, 0);
+        var r0 = pixels[2];
+        var g0 = pixels[1];
+        var b0 = pixels[0];
+        var distinct = 0;
+        for (var i = 0; i < pixels.Length; i += 16)
+        {
+            if (Math.Abs(pixels[i + 2] - r0) > 6 || Math.Abs(pixels[i + 1] - g0) > 6 || Math.Abs(pixels[i] - b0) > 6)
+                distinct++;
+        }
+        Assert.True(distinct > (pixels.Length / 16) * 0.05, $"{context}: screenshot appears blank or uniform.");
+    }
+
     private sealed class TempDataDir : IDisposable
     {
         public string Path { get; }
 
-        public TempDataDir()
+        public TempDataDir(bool keepRunningInTray = false, int theme = 0, bool softwareRender = false)
         {
             Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ap-flyout-audit-" + Guid.NewGuid().ToString("N"));
             var roaming = System.IO.Path.Combine(Path, "roaming");
             Directory.CreateDirectory(roaming);
+            var trayJson = keepRunningInTray ? "true" : "false";
             File.WriteAllText(
                 System.IO.Path.Combine(roaming, "settings.json"),
-                """{"SendCrashReports":false,"WelcomeShown":true,"KeepRunningInTray":false}""");
+                $$"""{"SendCrashReports":false,"CrashReportsChoice":false,"WelcomeShown":true,"WhatsNewSeenVersion":"1.0.12.0","KeepRunningInTray":{{trayJson}},"Theme":{{theme}}}""");
+            if (softwareRender)
+            {
+                var local = System.IO.Path.Combine(Path, "local");
+                Directory.CreateDirectory(local);
+                File.WriteAllText(System.IO.Path.Combine(local, "software-render"), "visual-qa");
+            }
         }
 
         public void Dispose()
@@ -891,6 +1108,46 @@ public class FlyoutAuditTests
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool PrintWindow(IntPtr hWnd, IntPtr hdcBlt, uint nFlags);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetDC(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateCompatibleDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool DeleteDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateCompatibleBitmap(IntPtr hdc, int nWidth, int nHeight);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
+
+    [DllImport("gdi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool DeleteObject(IntPtr hObject);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct INPUT

@@ -709,21 +709,34 @@ public partial class MainWindow : FluentWindow
 
     // ---- closing ---------------------------------------------------------------------------
 
+    /// <summary>Restores the main window when opened from the tray icon or a second-instance launch.</summary>
+    public void ShowFromTray()
+    {
+        ShowInTaskbar = true;
+        if (!IsVisible) Show();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+    }
+
     protected override void OnClosing(CancelEventArgs e)
     {
         base.OnClosing(e);
         SavePlace();
-        if (Recycling || _host.IsExiting) return;
-        if (_host.Settings.Current.KeepRunningInTray)
+        switch (Logic.AppClosePolicy.DecideMainWindowClose(Recycling, _host.IsExiting, _host.Settings.Current.KeepRunningInTray))
         {
-            e.Cancel = true;
-            Hide();
-            if (!_sentHideHint)
-            {
-                _sentHideHint = true;
-                _host.Tray?.ShowBalloon(Strings.Get("MainWindow_AutomationPortalIsStill"), Strings.Get("MainWindow_FindItInThe"));
-            }
+            case Logic.AppCloseAction.AllowClose:
+                return;
+            case Logic.AppCloseAction.HideToTray:
+                e.Cancel = true;
+                Hide();
+                if (!_sentHideHint)
+                {
+                    _sentHideHint = true;
+                    _host.Tray?.ShowBalloon(Strings.Get("MainWindow_AutomationPortalIsStill"), Strings.Get("MainWindow_FindItInThe"));
+                }
+                return;
+            case Logic.AppCloseAction.ExitApplication:
+                _host.Exit();
+                return;
         }
-        else _host.Exit();
     }
 }

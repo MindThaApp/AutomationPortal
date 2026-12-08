@@ -1,4 +1,6 @@
 using AutomationPortal.App.Logic;
+using AutomationPortal.App.Startup;
+using AutomationPortal.Core;
 using Windows.Services.Store;
 
 namespace AutomationPortal.App.Services;
@@ -10,7 +12,13 @@ namespace AutomationPortal.App.Services;
 public sealed class StoreLicensing : IStoreLicensing
 {
     private readonly object _gate = new();
+    private readonly StoreClickMarker _clickMarker;
     private StoreContext? _context;
+
+    public StoreLicensing(string? localRoot = null)
+    {
+        _clickMarker = new StoreClickMarker(string.IsNullOrWhiteSpace(localRoot) ? AutomationPortalPaths.Default.LocalRoot : localRoot);
+    }
 
     public event EventHandler? LicensesChanged;
 
@@ -59,7 +67,7 @@ public sealed class StoreLicensing : IStoreLicensing
         var prices = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         try
         {
-            var result = await Context.GetAssociatedStoreProductsAsync(new[] { "Durable" });
+            var result = await Context.GetAssociatedStoreProductsAsync(StoreCatalogGuard.ProductKinds);
             if (result.ExtendedError is { } error) AppLog.Write("Store: products: " + error.Message);
             foreach (var pair in result.Products)
             {
@@ -74,6 +82,7 @@ public sealed class StoreLicensing : IStoreLicensing
 
     public async Task<PurchaseStatus> PurchaseAsync(string storeId, IntPtr ownerHandle)
     {
+        _clickMarker.MarkStarted("purchase", storeId);
         try
         {
             // A desktop app has to tell the Store which window owns its purchase window.
@@ -83,8 +92,48 @@ public sealed class StoreLicensing : IStoreLicensing
                 try { WinRT.Interop.InitializeWithWindow.Initialize(context, ownerHandle); }
                 catch (Exception ex) { AppLog.Write("Store: window for purchase: " + ex.Message); }
             }
+
+            var probe = new StoreContextCatalogProbe(context);
+            return await StoreCatalogGuard.PurchaseAsync(
+                storeId,
+                probe,
+                static (msg, id) => CrashReporting.Current?.AddStoreBreadcrumb(msg, id)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            AppLog.Write($"Store: purchase of {storeId} failed: " + ex.Message);
+            return StoreCatalogGuard.IsCatalogUnavailableError(ex) ? PurchaseStatus.CatalogUnavailable : PurchaseStatus.Failed;
+        }
+        finally
+        {
+            _clickMarker.Clear();
+        }
+    }
+
+    private sealed class StoreContextCatalogProbe(StoreContext context) : IStoreCatalogProbe
+    {
+        public async Task<StoreCatalogResult> GetAssociatedProductsAsync(IReadOnlyList<string> productKinds)
+        {
+            var result = await context.GetAssociatedStoreProductsAsync(productKinds);
+            var ids = result.Products.Select(pair => pair.Value?.StoreId ?? pair.Key).Where(id => !string.IsNullOrWhiteSpace(id)).ToList();
+            return new StoreCatalogResult(ids, result.ExtendedError);
+        }
+
+        public async Task<StoreCurrentAppResult> GetProductForCurrentAppAsync()
+        {
+            var result = await context.GetStoreProductForCurrentAppAsync();
+            return new StoreCurrentAppResult(result.Product?.StoreId, result.ExtendedError);
+        }
+
+        public async Task<PurchaseStatus> RequestPurchaseAsync(string storeId)
+        {
             var result = await context.RequestPurchaseAsync(storeId);
-            if (result.ExtendedError is { } error) AppLog.Write($"Store: purchase of {storeId} ended {result.Status}: {error.Message}");
+            if (result.ExtendedError is { } error)
+            {
+                AppLog.Write($"Store: purchase of {storeId} ended {result.Status}: {error.Message}");
+                if (StoreCatalogGuard.IsCatalogUnavailableError(error))
+                    return PurchaseStatus.CatalogUnavailable;
+            }
             return result.Status switch
             {
                 StorePurchaseStatus.Succeeded => PurchaseStatus.Succeeded,
@@ -94,11 +143,6 @@ public sealed class StoreLicensing : IStoreLicensing
                 StorePurchaseStatus.ServerError => PurchaseStatus.ServerError,
                 _ => PurchaseStatus.Failed,
             };
-        }
-        catch (Exception ex)
-        {
-            AppLog.Write($"Store: purchase of {storeId} failed: " + ex.Message);
-            return PurchaseStatus.Failed;
         }
     }
 }

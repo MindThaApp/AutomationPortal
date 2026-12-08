@@ -63,7 +63,9 @@ public sealed partial class AppHost : IDisposable
     private QuickPanelWindow? _quickPanel;
     private IReadOnlyList<GallerySection>? _gallerySections;
 
-    public bool IsExiting { get; private set; }
+    private int _exiting;
+    private int _disposed;
+    public bool IsExiting => Volatile.Read(ref _exiting) == 1;
     public bool StartInBackground { get; private set; }
     public Dispatcher Dispatcher { get; private set; } = null!;
 
@@ -373,12 +375,13 @@ public sealed partial class AppHost : IDisposable
     }
 
     /// <summary>Developer aid: <c>--show quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
-    private void ShowRequestedWindow()
+    private void ShowRequestedWindow(string? overrideWhat = null)
     {
-        var what = ArgValue(_args, "--show");
-        if (what is null) return;
+        var what = overrideWhat ?? ArgValue(_args, "--show");
+        if (what is null || IsExiting) return;
         Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
         {
+            if (IsExiting) return;
             switch (what.ToLowerInvariant())
             {
                 case "quickrun": ShowQuickRun(); break;
@@ -399,27 +402,65 @@ public sealed partial class AppHost : IDisposable
                 case "welcome" when _customDataRoot: ShowMainWindow(); ShowWelcome(); break;
                 case "palette": ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => MainWindow?.OpenPalette()); break;
                 case "editor" when _customDataRoot: ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => EditorLauncher.OpenNew(null)); break;
+                case "tray-menu" when _customDataRoot: Tray?.ShowTestContextMenu(); break;
             }
         });
     }
 
     public void Exit()
     {
-        if (IsExiting) return;
-        IsExiting = true;
-        Dispatcher.BeginInvoke(() =>
+        if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
+        if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
         {
-            Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.ProgrammaticHide);
-            try { _quickRun?.QuitFlyout(); _quickPanel?.QuitFlyout(); MainWindow?.Close(); } catch { }
-            Tray?.Dispose();
-            Application.Current.Shutdown();
-        });
+            Dispose();
+            return;
+        }
+        Dispatcher.BeginInvoke(ExecuteExit);
+    }
+
+    private void ExecuteExit()
+    {
+        try { _trialTimer?.Stop(); } catch { }
+        try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
+        try { Runs.CancelAll(); } catch { }
+        try { _portalTools?.Dispose(); } catch { }
+        try { TriggerHost.Dispose(); } catch { }
+
+        try { Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.ProgrammaticHide); } catch { }
+        try { _quickRun?.QuitFlyout(); _quickPanel?.QuitFlyout(); } catch { }
+        try { AutomationPortal.Editor.ShortcutEditor.CloseAllForExit(); } catch { }
+        try { _whatsNew?.Close(); _whatsNew = null; } catch { }
+        try { _tour?.Close(); _tour = null; } catch { }
+        try
+        {
+            if (MainWindow is { } mw)
+            {
+                mw.Recycling = true;
+                mw.Close();
+            }
+        }
+        catch { }
+
+        if (Application.Current is { } app)
+        {
+            foreach (var win in app.Windows.OfType<Window>().ToList())
+            {
+                try { win.Close(); } catch { }
+            }
+        }
+
+        try { Tray?.Dispose(); } catch { }
+        Dispose();
+        try { Application.Current?.Shutdown(); } catch { }
     }
 
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) == 1) return;
+        try { _trialTimer?.Stop(); } catch { }
         try { Tray?.Dispose(); } catch { }
-        try { _syncTimer?.Dispose(); } catch { }
+        try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
+        try { Runs.CancelAll(); } catch { }
         try { Notifications.Dispose(); } catch { }
         try { _portalTools?.Dispose(); } catch { }
         try { TriggerHost.Dispose(); } catch { }
@@ -428,11 +469,20 @@ public sealed partial class AppHost : IDisposable
 
     // ---- windows ---------------------------------------------------------------------------
 
+    /// <summary>Restores and activates the main window from the tray or a single-instance relaunch.</summary>
+    public void ShowFromTray(NavTarget? target = null)
+    {
+        if (IsExiting) return;
+        ShowMainWindow(target);
+    }
+
     public void ShowMainWindow(NavTarget? target = null)
     {
+        if (IsExiting) return;
         var watch = System.Diagnostics.Stopwatch.StartNew();
         Dispatcher.BeginInvoke(() =>
         {
+            if (IsExiting) return;
             if (MainWindow is null)
             {
                 MainWindow = new MainWindow(this);
@@ -441,8 +491,7 @@ public sealed partial class AppHost : IDisposable
             }
             if (target is not null && MainWindow.IsLoaded) MainWindow.NavigateTo(target);
             else if (target is not null) MainWindow.Loaded += (_, _) => MainWindow.NavigateTo(target);
-            if (!MainWindow.IsVisible) MainWindow.Show();
-            if (MainWindow.WindowState == WindowState.Minimized) MainWindow.WindowState = WindowState.Normal;
+            MainWindow.ShowFromTray();
             WindowActivation.Run(() =>
             {
                 MainWindow.Activate();

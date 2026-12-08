@@ -2805,4 +2805,7 @@
   <data name="Error_SomethingWentWrong" xml:space="preserve">
     <value>問題が発生しました。しばらくしてからもう一度お試しください。</value>
   </data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve">
+    <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
+  </data>
 </root>
