@@ -10,9 +10,24 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <Deterministic>true</Deterministic>
-    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release' and '$(ContinuousIntegrationBuild)' == ''">true</ContinuousIntegrationBuild>
+    <ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == ''">true</ContinuousIntegrationBuild>
+    <DeterministicSourcePaths Condition="'$(DeterministicSourcePaths)' == ''">true</DeterministicSourcePaths>
+    <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(Configuration)' == 'PublishRelease')">true</NoPdb>
+    <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
     <!-- Microsoft.WindowsAppSDK.Foundation asks for an InteractiveExperiences version that nuget.org doesn't have; the next one is used. -->
     <NoWarn>$(NoWarn);NU1603</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PathMap)' == ''">
+    <PathMap>$(MSBuildThisFileDirectory)=/src/,C:\Dev\=/dev/</PathMap>
+    <PathMap Condition="'$(NUGET_PACKAGES)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))=/nuget/</PathMap>
+    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\.nuget\packages\=/nuget/</PathMap>
+    <PathMap Condition="'$(LOCALAPPDATA)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))=/localappdata/</PathMap>
+    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\=/user/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(NoPdb)' == 'true'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
   </PropertyGroup>
   <!-- Every native call goes to a Windows DLL: look for them in System32 only, never next to the program or in the current folder,
        so a DLL dropped beside an unpackaged copy can't be loaded instead. -->

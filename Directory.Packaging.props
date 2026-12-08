@@ -10,7 +10,7 @@
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == ''">true</ContinuousIntegrationBuild>
-    <DebugType>embedded</DebugType>
+    <DebugType Condition="'$(NoPdb)' != 'true'">embedded</DebugType>
     <PackageOutputPath>$(MSBuildThisFileDirectory)builds\packages</PackageOutputPath>
   </PropertyGroup>
 </Project>
