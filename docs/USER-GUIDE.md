@@ -68,7 +68,7 @@ You can change all of this later in Settings. To see the welcome again, go to Se
 
 `[screenshot: the welcome window, step "Pick a few to start"]`
 
-The main window has a sidebar with these pages: **All Shortcuts**, **Pinned**, **Automations**, **Snippets**, **Gallery**, **Run History**, and **Settings**. Folders you create appear under All Shortcuts. The search box at the top searches your shortcuts and the Gallery (Ctrl+F). Ctrl+K opens the command palette.
+The main window has a sidebar with these pages: **All Shortcuts**, **Pinned**, **Automations**, **Snippets**, **Gallery**, **Run History**, and **Settings**. Folders you create appear under **Folders**. The search box at the top searches your shortcuts and the Gallery (Ctrl+F; on the Settings page, Ctrl+F focuses the Settings search box). Ctrl+K opens the command palette.
 
 `[screenshot: the main window with the sidebar and the Library]`
 
@@ -89,28 +89,31 @@ Sidebar > **All Shortcuts** (Ctrl+1). **Pinned** (Ctrl+2) shows only pinned shor
 Choose **New shortcut** (Ctrl+N). The menu offers:
 
 - **Start blank**: an empty shortcut you fill with steps.
-- **Describe it**: type a sentence such as "Every morning, tell me the weather and open Outlook" and choose **Create draft**. This needs an AI set up (see [AI steps](#14-ai-steps)). You always get a draft you can edit.
-- **Browse the Gallery**: ready-made shortcuts.
+- **Describe it** (when an AI is set up): type a sentence such as "Every morning, tell me the weather and open Outlook" and choose **Create draft**. You always get a draft you can edit. When no AI is set up yet, the menu offers ready-made starter shortcuts, **Get AI ready**, and **Browse the Gallery** instead.
 - **Record a new shortcut**: do it once and Automation Portal writes down your clicks and typing (see [The macro recorder](#11-the-macro-recorder)).
 - **Import...**: add a shortcut from an `.autoportal` file. You see what it does first, and nothing is replaced.
+
+When **All Shortcuts** is empty, you can start from **Browse the Gallery**, **Create a shortcut**, or **Describe it**. When **Pinned** is empty, **Show all shortcuts** returns to **All Shortcuts**. When a Library search has no matches, choose **Clear search** or **Browse the Gallery**.
 
 `[screenshot: the New shortcut menu]`
 
 ### Everyday actions
 
-Right-click a tile (or select it and use the keys):
+Select a tile (or right-click it / click **...**) and use the buttons or keys:
 
 | Action | How |
 |---|---|
-| Run | Enter, or click the tile |
-| Edit | Ctrl+E |
+| Run | Click **Run** on the tile, double-click the tile, or select it and press Enter |
+| Preview what it would do | Select the tile and press Space (reads only, changes nothing) |
+| Edit | Ctrl+E, or click **Edit** on the tile |
+| More options menu | Click **...**, right-click, or press Shift+F10 |
 | Duplicate | Ctrl+D |
 | Rename shortcut | F2 |
-| Delete shortcut | Delete (Ctrl+Z brings it back) |
-| Pin / unpin | Right-click > Pin |
-| Move to folder | Right-click > **Move to folder**, or drag it onto a folder |
-| Export shortcut | Right-click > **Export shortcut** (saves an `.autoportal` file) |
-| Give it a hotkey | Right-click > **Give it a hotkey**, then press the keys. Use at least one of Ctrl, Alt or Win |
+| Change icon | Right-click > **Change icon** |
+| Pin / unpin | Right-click > **Pin** (or **Unpin**), or drag a tile onto **Pinned** in the sidebar |
+| Move to folder | Right-click > **Move to folder**, or drag it onto a folder in the sidebar (drag a tile onto **All Shortcuts** to move it out of a folder) |
+| Export shortcut | Right-click > **Export…** (saves an `.autoportal` file) |
+| Give it a hotkey | Right-click > **Hotkey…**, then press the keys. Use at least one of Ctrl, Alt or Win |
 | Add to desktop | Right-click > **Add to desktop** |
 
 Make a **New Folder** from the sidebar. Folders can be renamed, given an icon (**Change icon**) and deleted (**Delete folder**).
@@ -126,7 +129,7 @@ Drag files or folders onto a tile to run the shortcut on them. A sheet asks **Ru
 ### Settings and defaults
 
 - A new shortcut can be shown in Quick Run (on by default).
-- Tile look: Settings > Appearance > Shortcut tiles (**Cards** by default or **Compact**), and Settings > General > Shortcut tiles (**Neutral** by default or **Gradients**).
+- Tile look: Settings > Appearance > **Shortcut tiles** (**Cards** by default, or **Compact**).
 
 ### Free and paid
 
@@ -148,11 +151,13 @@ Select a shortcut and press Ctrl+E, or choose **New shortcut**.
 
 ### How to use it
 
-1. Search the list of steps (Ctrl+F in the editor), then add one.
-2. Fill in the blanks. A blank can use the output of an earlier step (a "magic variable"), the **Shortcut Input**, the clipboard, today's date, or **Ask Each Time**.
-3. Use **If**, **Choose from Menu**, **Repeat** and **Repeat with Each** for choices and loops. Their parts move together.
-4. Press F5 to try it, Shift+F5 to stop.
-5. For a step that can fail, set what happens on error: stop, carry on, or retry.
+1. On a new empty shortcut, choose **Start blank**, **Describe it** (when an AI is set up), or **Record a new shortcut**. After **Start blank** (or when no AI is set up yet), the empty state offers **Search actions** and **Record a new shortcut** (with a **Set up AI in Settings** link on a new shortcut).
+2. Search the list of steps on the right (Ctrl+F in the editor), then click or drag one to add it. Once the shortcut has steps, the bottom bar also offers **Add step** (Alt+A) and **Record what you do** (Alt+C).
+3. Fill in the blanks. A blank can use the output of an earlier step (a "magic variable"), the **Shortcut Input**, the clipboard, today's date, or **Ask Each Time**.
+4. Use **If**, **Choose from Menu**, **Repeat** and **Repeat with Each** for choices and loops. Their parts move together.
+5. Press F5 (or **Run**) to run it, Shift+F5 (or **Stop**) to stop. Use **Dry run** to step through or simulate without changing files, launching apps, or sending messages.
+6. Use **Details** (Alt+D) for the shortcut's name, hotkey, automations, links, and icon, or **More options** (F10) for export, duplicate, and other actions.
+7. For a step that can fail, set what happens on error: stop, carry on, or retry.
 
 `[screenshot: the editor with a few steps and the step list]`
 
@@ -177,7 +182,7 @@ Press **Win+Alt+Space** anywhere (change it in Settings > Keyboard > **Quick Run
 - Tab lets you give the shortcut some text to work on (**Type the input**), or choose a shortcut to run on the text.
 - Ctrl+Enter opens it in the editor.
 - Esc closes the bar.
-- If nothing matches, you will see **Nothing found. Try another word...**
+- If no shortcut matches what you typed, Quick Run offers **Ask AI** (or **Get AI ready**), **Make a shortcut**, and **Search the web**. When an AI answer appears, choose **Copy** to copy it to the clipboard.
 
 `[screenshot: Quick Run bar with a few matches]`
 
@@ -185,7 +190,7 @@ Press **Win+Alt+Space** anywhere (change it in Settings > Keyboard > **Quick Run
 
 ### Command palette
 
-Press Ctrl+K inside the main window. Type a shortcut, a setting or a command (new shortcut, new automation, open a page, back up, restore, import, Recently deleted, Keyboard shortcuts). Enter runs or opens, Ctrl+Enter edits, arrows choose, Esc closes. Gallery shortcuts also appear, labelled ready-made.
+Press Ctrl+K inside the main window. Type a shortcut, a Gallery item (labelled Gallery), a folder, a setting section or option (for example "mica", "onedrive", or "sentry"), or a command (**New shortcut**, **Record a new shortcut**, **New folder**, **New automation**, open a page, **Back up library now**, **Restore from a backup...**, **Import a shortcut file...**, **Recently deleted**, **Keyboard shortcuts**, **What's new**, **Explore Automation Portal**). If nothing matches what you typed, pressing Enter or choosing the button creates a new shortcut with that name. Enter runs or opens, Ctrl+Enter edits a shortcut, arrows choose, Esc closes.
 
 ## 7. The tray icon and the Quick Panel
 
@@ -195,8 +200,9 @@ Automation Portal keeps running in the tray when you close the window (Settings 
 
 Right-click the icon for:
 
+- Your pinned shortcuts (and **More pinned…**)
+- **Quick Run**
 - **Open Automation Portal**
-- Your pinned shortcuts (and **More pinned...**)
 - **Pause automations** (**For 30 minutes**, **For 1 hour**, **Until tomorrow**, **Until I resume**) and **Resume now**
 - **Exit Automation Portal**
 
@@ -219,7 +225,7 @@ The in-app cheat sheet is **Keyboard shortcuts**: press Ctrl+/ or F1.
 | Ctrl+Alt+P | Quick Panel at the mouse pointer | Settings > Keyboard |
 | Ctrl+Alt+S | Stop recording (when you record an app) | not changeable in the settings page |
 | Ctrl+Alt+Esc | Stop a macro recording | not changeable in the settings page |
-| Your own hotkey | Run a shortcut | The shortcut's **Give it a hotkey** |
+| Your own hotkey | Run a shortcut | Right-click > **Hotkey…** (or Details) |
 
 The recording bar shows the stop key for the recording you started. Ctrl+Alt+S stops an app recording; Ctrl+Alt+Esc stops a macro recording. The bar's Stop button works too.
 
@@ -229,12 +235,12 @@ The recording bar shows the stop key for the recording you started. Ctrl+Alt+S s
 |---|---|
 | Ctrl+K | Command palette |
 | Ctrl+/ or F1 | Show the cheat sheet |
-| Ctrl+F | Search shortcuts and the Gallery |
+| Ctrl+F | Search shortcuts and the Gallery (or filter settings on the Settings page; search actions in the editor) |
 | Ctrl+N | New shortcut |
 | Ctrl+, | Settings |
 | Ctrl+1 to Ctrl+6 | All Shortcuts, Pinned, Automations, Snippets, Gallery, Run History |
-| Enter / Ctrl+E / Ctrl+D / F2 / Delete / Ctrl+Z | In the Library: run, edit, duplicate, rename, delete, undo delete |
-| F5 / Shift+F5 | In the editor: run, stop |
+| Enter / Space / Ctrl+E / Ctrl+D / F2 / Delete / Ctrl+Z / Shift+F10 | In the Library: run, preview, edit, duplicate, rename, delete, undo delete, tile menu |
+| F5 / Shift+F5 / Alt+A / Alt+C / Alt+D / F10 | In the editor: run, stop, Add step, Record what you do, Details, More options |
 
 ## 9. Automations
 
@@ -310,7 +316,7 @@ The first time, **Add ;date and ;addr to start** adds a date snippet and an addr
 Settings:
 
 - **Match capital letters exactly** is off by default. When it is off, typing `;Hi` gives a capital first letter and `;HI` gives all capitals.
-- Snippets can be searched and put in folders.
+- Snippets can be searched and put in folders. When a filter matches nothing, choose **Clear filter** or **New Snippet**.
 
 **Typed phrases**: an automation trigger **When I type a phrase** runs a shortcut when you type a phrase you choose. Both features watch your typing only to match the abbreviations you set up. What you type is processed in memory and not saved or sent. Password fields are skipped.
 
@@ -380,7 +386,7 @@ Sidebar > **Run History** (Ctrl+6).
 
 ### How to use it
 
-- Search by name, and filter by result (**All runs**, **You stopped it**, **Stopped itself**) and source (**All sources**, **Links and other apps**, and so on).
+- Search by name, and filter by result (**All runs**, **Finished**, **Didn't finish**, **You stopped it**, **Stopped itself**) and source (**All sources**, **Manual**, **Automations**, **Links and other apps**). When a filter matches nothing, choose **Clear filters**; when no runs exist yet, **Open shortcuts** jumps to the Library.
 - Select a run to see its steps and results.
 - **Run again** repeats the shortcut (shortcuts that need files or text cannot be repeated from here; run them from the Library or Quick Run).
 - **Open at failed step** opens the editor with the step that did not finish selected.
@@ -527,23 +533,41 @@ The caller's name is whatever the other program says. The sheet is a consent ste
 
 ## 18. Settings
 
-Open with Ctrl+, or the sidebar. Use **Jump to a section** at the top.
+Open with Ctrl+, or the sidebar. Use **Search settings** (Ctrl+F) at the top to filter settings by name, description, or section (choose **Clear search** if nothing matches), or use **Jump to a section** when not filtering.
+
+### Appearance
+
+| Setting | Options | Default |
+|---|---|---|
+| **Theme** | **Same as Windows**, **Light**, **Dark** | Same as Windows |
+| **Accent colour** | **Windows accent** or one of ten colours (Blue, Indigo, Violet, Magenta, Red, Orange, Amber, Green, Teal, Slate) | Windows accent |
+| **Window background** | **Mica (soft, default)**, **Acrylic (frosted)**, **Solid** | Mica |
+| **Corners** | **Rounded (default)**, **Square**, **Extra round** | Rounded |
+| **Density** | **Compact**, **Standard (default)**, **Comfortable** | Standard |
+| **Text size** | **90%**, **100% (default)**, **110%**, **125%**, **150%** | 100% |
+| **Motion** | **Same as Windows (default)**, **Reduced**, **Off** | Same as Windows |
+| **Shortcut tiles** | **Cards (default)**, **Compact** | Cards |
+
+**Reset appearance** puts all of these back. Windows high contrast always uses a solid background.
+
+`[screenshot: Settings > Appearance]`
 
 ### General
 
 | Setting | Default |
 |---|---|
 | **Start with Windows** (opens quietly in the tray when you sign in) | Off |
+| **Copilot key opens Quick Run** (Store / packaged builds) | Off |
 | **Keep running in the tray** | On |
-| **Theme**: **Same as Windows**, **Light**, **Dark** | Same as Windows |
-| **Shortcut tiles**: **Neutral**, **Gradients** | Neutral |
 | **Where I am**: City, Latitude, Longitude, **Use my current location**, **Enter coordinates instead** | Empty (Windows works it out) |
+| **Automation Portal Plus and Pro** (plan status, free trial, upgrades, **Restore purchases**) | Free |
+| **Ask before first run of file-changing shortcuts** | On |
 
 "Where I am" is used for sunrise and sunset triggers and weather alerts.
 
 ### Keyboard
 
-**Quick Run** (Win+Alt+Space), **Run on selected text** (Ctrl+Alt+R), **Quick Panel at the mouse pointer** (Ctrl+Alt+P). Press the keys you want; use at least one of Ctrl, Alt or Win.
+**Quick Run** (Win+Alt+Space), **Run on selected text** (Ctrl+Alt+R), **Quick Panel at the mouse pointer** (Ctrl+Alt+P). Press the keys you want; use at least one of Ctrl, Alt or Win. Also includes **Keyboard shortcuts** (**Show** opens the cheat sheet) and **Keys to stop recording** (`Ctrl+Alt+S` and `Ctrl+Alt+Esc`).
 
 ### Library and backup
 
@@ -559,7 +583,7 @@ Open with Ctrl+, or the sidebar. Use **Jump to a section** at the top.
 
 ### Other apps and links
 
-**automationportal:// links** (Per shortcut by default) and **Connected apps**. See [section 17](#17-other-apps-links-and-the-tools-pipe).
+**automationportal:// links** (Per shortcut by default), **Connected apps**, and **Apps allowed to run shortcuts**. See [section 17](#17-other-apps-links-and-the-tools-pipe).
 
 ### AI
 
@@ -567,31 +591,15 @@ See [AI steps](#14-ai-steps). **Model level**: Fast, Smart, Best (default Best).
 
 ### Advanced
 
-**Show advanced actions**: off by default. **Send crash reports to help fix problems** also appears under Privacy.
-
-### Appearance
-
-| Setting | Options | Default |
-|---|---|---|
-| **Accent colour** | **Windows accent** or one of ten colours (Blue, Indigo, Violet, Magenta, Red, Orange, Amber, Green, Teal, Slate) | Windows accent |
-| **Window background** | **Mica (soft, default)**, **Acrylic (frosted)**, **Solid** | Mica |
-| **Corners** | **Rounded (default)**, **Square**, **Extra round** | Rounded |
-| **Density** | **Compact**, **Standard (default)**, **Comfortable** | Standard |
-| **Text size** | Bigger or smaller on top of the Windows setting | Standard |
-| **Motion** | **Same as Windows (default)**, **Reduced**, **Off** | Same as Windows |
-| **Shortcut tiles** | **Cards (default)**, **Compact** | Cards |
-
-**Reset appearance** puts all of these back. Windows high contrast always uses a solid background.
-
-`[screenshot: Settings > Appearance]`
+**Show advanced actions**: off by default. **Command line**: shows the `ap run "Name"` reference.
 
 ### Privacy
 
-**Send crash reports** (on by default), with **What's sent**. See [Privacy](#22-privacy).
+**Send crash reports** (on by default), with **What's sent**. **Share shortcuts with other Portal apps** (on by default). **Remove Automation Portal links** / **Remove links and data** (with **Restore links** when removed). See [Privacy](#22-privacy).
 
 ### About
 
-**Privacy policy**, **Open data folder**, **Open log folder**, **Show welcome again**.
+Version and trial line, **Privacy policy**, **Open data folder**, **Open log folder**, **What's new**, **Explore Automation Portal** (tour), **Show welcome again**.
 
 ## 19. Plans: Free, Plus and Pro
 

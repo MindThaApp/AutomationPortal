@@ -12,7 +12,11 @@ namespace AutomationPortal.App.Pages;
 public partial class SettingsPage : UserControl, IAppPage
 {
     private readonly AppHost _host;
+    private readonly EventHandler<AppSettings> _onSettingsChanged;
+    private readonly EventHandler _onHotkeyProblemsChanged;
+    private readonly EventHandler _onPlanChanged;
     private bool _loading = true;
+    private bool _subscribed;
 
     public SettingsPage(AppHost host)
     {
@@ -20,14 +24,40 @@ public partial class SettingsPage : UserControl, IAppPage
         InitializeComponent();
         foreach (var step in AppearanceMath.TextScaleSteps)
             TextSizeBox.Items.Add(new ComboBoxItem { Content = step + "%", Tag = step.ToString(System.Globalization.CultureInfo.InvariantCulture) });
-        _host.Settings.Changed += (_, _) => Dispatcher.BeginInvoke(Load);
-        _host.HotkeyProblemsChanged += (_, _) => Dispatcher.BeginInvoke(ShowHotkeyProblems);
-        _host.Plan.Changed += (_, _) => Dispatcher.BeginInvoke(ShowTrialLine);
+        _onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(Load);
+        _onHotkeyProblemsChanged = (_, _) => Dispatcher.BeginInvoke(ShowHotkeyProblems);
+        _onPlanChanged = (_, _) => Dispatcher.BeginInvoke(ShowTrialLine);
+        Loaded += (_, _) => Subscribe();
+        Unloaded += (_, _) => Unsubscribe();
         AiHost.Children.Add(new AiSettingsPanel(host));
         ConnectedHost.Children.Add(new ConnectedAppsPanel());
         PlanHost.Children.Add(new PlanSettingsPanel(host));
         BuildSectionJump();
         Load();
+    }
+
+    private void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true;
+        _host.Settings.Changed += _onSettingsChanged;
+        _host.HotkeyProblemsChanged += _onHotkeyProblemsChanged;
+        _host.Plan.Changed += _onPlanChanged;
+    }
+
+    private void Unsubscribe()
+    {
+        if (!_subscribed) return;
+        _subscribed = false;
+        _host.Settings.Changed -= _onSettingsChanged;
+        _host.HotkeyProblemsChanged -= _onHotkeyProblemsChanged;
+        _host.Plan.Changed -= _onPlanChanged;
+    }
+
+    public void FocusSearch()
+    {
+        SettingsSearchBox.Focus();
+        SettingsSearchBox.SelectAll();
     }
 
     /// <summary>The row of section names under the title; each scrolls the page to its section.</summary>

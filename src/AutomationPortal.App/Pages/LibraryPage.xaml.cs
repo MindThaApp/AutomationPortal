@@ -33,17 +33,42 @@ public partial class LibraryPage : UserControl, IAppPage
     private Func<Task>? _barUndo;
     private int _barToken;
 
+    private readonly EventHandler<RunProgressEventArgs> _onRunProgressChanged;
+    private bool _subscribed;
+
     public LibraryPage(AppHost host)
     {
         _host = host;
         InitializeComponent();
         TileList.ItemsSource = _items;
-        _host.Library.Changed += OnLibraryChanged;
-        _host.Runs.StateChanged += OnRunStateChanged;
-        _host.Runs.ProgressChanged += (_, e) => { if (_tiles.TryGetValue(e.ShortcutId, out var tile) && tile.State == TileRunState.Running) tile.ProgressText = e.Text; };
+        _onRunProgressChanged = (_, e) => { if (_tiles.TryGetValue(e.ShortcutId, out var tile) && tile.State == TileRunState.Running) tile.ProgressText = e.Text; };
+        Loaded += (_, _) => Subscribe();
+        Unloaded += (_, _) => Unsubscribe();
         PreviewKeyDown += OnPreviewKeyDown;
         WireBarHold();
         _fileDrop = new TileFileDrop(RunWithDroppedFiles);
+    }
+
+    private void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true;
+        _host.Library.Changed += OnLibraryChanged;
+        _host.Runs.StateChanged += OnRunStateChanged;
+        _host.Runs.ProgressChanged += _onRunProgressChanged;
+    }
+
+    private void Unsubscribe()
+    {
+        if (!_subscribed) return;
+        _subscribed = false;
+        _host.Library.Changed -= OnLibraryChanged;
+        _host.Runs.StateChanged -= OnRunStateChanged;
+        _host.Runs.ProgressChanged -= _onRunProgressChanged;
+        _relatedCts?.Cancel();
+        _relatedCts?.Dispose();
+        _relatedCts = null;
+        _barToken++;
     }
 
     private readonly TileFileDrop _fileDrop;

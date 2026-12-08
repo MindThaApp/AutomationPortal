@@ -29,6 +29,7 @@ public sealed class TrayService : IDisposable
     private LastFailure? _lastFailure;
     private readonly Dictionary<Guid, string> _running = new();
     private DispatcherTimer? _timer;
+    private EventHandler<AutomationPortal.Core.AppSettings>? _onSettingsChanged;
 
     public TrayService(AppHost host) { _host = host; }
 
@@ -59,7 +60,8 @@ public sealed class TrayService : IDisposable
         };
         try { _icon.ForceCreate(enablesEfficiencyMode: false); }
         catch (Exception ex) { AppLog.Write("Tray icon create failed: " + ex.Message); }
-        _host.Settings.Changed += (_, _) => _host.Dispatcher.BeginInvoke(UpdateTooltip);
+        _onSettingsChanged = (_, _) => _host.Dispatcher.BeginInvoke(UpdateTooltip);
+        _host.Settings.Changed += _onSettingsChanged;
         _host.Runs.StateChanged += OnRunStateChanged;
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
         _timer.Tick += (_, _) => { ResumeIfDue(); UpdateTooltip(); };
@@ -236,6 +238,12 @@ public sealed class TrayService : IDisposable
     public void Dispose()
     {
         _timer?.Stop();
+        if (_onSettingsChanged is not null)
+        {
+            _host.Settings.Changed -= _onSettingsChanged;
+            _onSettingsChanged = null;
+        }
+        _host.Runs.StateChanged -= OnRunStateChanged;
         try
         {
             if (_icon?.ContextMenu is { } menu) menu.IsOpen = false;

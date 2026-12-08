@@ -9,6 +9,8 @@
     <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release' and '$(ContinuousIntegrationBuild)' == ''">true</ContinuousIntegrationBuild>
     <!-- Microsoft.WindowsAppSDK.Foundation asks for an InteractiveExperiences version that nuget.org doesn't have; the next one is used. -->
     <NoWarn>$(NoWarn);NU1603</NoWarn>
   </PropertyGroup>
