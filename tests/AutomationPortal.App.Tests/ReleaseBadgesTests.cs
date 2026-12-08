@@ -9,6 +9,7 @@ public class ReleaseBadgesTests
     [InlineData("1.0.9", "1.0.9", true)]
     [InlineData("1.0.10", "1.0.9", true)]
     [InlineData("1.0.11", "1.0.9", false)]
+    [InlineData("1.0.12", "1.0.9", false)]
     [InlineData("1.0.8", "1.0.9", false)]
     [InlineData("1.1.0", "1.0.9", false)]
     [InlineData("1.0.9", "nonsense", false)]
