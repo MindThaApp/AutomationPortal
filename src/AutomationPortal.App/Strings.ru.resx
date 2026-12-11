@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro пока недоступен для покупки. Мы сообщим вам</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Отправить отзыв или сообщить о проблеме по электронной почте</value></data>
 </root>

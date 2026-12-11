@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚未開放購買。開放時我們會通知您</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>傳送意見反應</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>傳送意見反應</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>透過電子郵件傳送意見反應或回報問題</value></data>
 </root>

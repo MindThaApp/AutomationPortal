@@ -984,4 +984,7 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Send feedback</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Send feedback</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Send feedback or report a problem by email</value></data>
 </root>

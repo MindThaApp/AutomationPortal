@@ -719,6 +719,12 @@ public partial class SettingsPage : UserControl, IAppPage
     private void OnOpenLogs(object sender, RoutedEventArgs e) => OpenFolder(_host.Paths.LogsFolder);
     private void OnShowWelcome(object sender, RoutedEventArgs e) => _host.ShowWelcome();
     private void OnShowWhatsNew(object sender, RoutedEventArgs e) => _host.ShowWhatsNew();
+    private void OnSendFeedback(object sender, RoutedEventArgs e)
+    {
+        var uri = FeedbackLink.BuildMailtoUri(Assembly.GetEntryAssembly()?.GetName().Version);
+        try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
+        catch (Exception) { }
+    }
     private void OnShowTour(object sender, RoutedEventArgs e) => _host.ShowTour();
 }
 

@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในขณะนี้ เราจะแจ้งให้คุณทราบ</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>ส่งข้อเสนอแนะ</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>ส่งข้อเสนอแนะ</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>ส่งข้อเสนอแนะหรือรายงานปัญหาทางอีเมล</value></data>
 </root>

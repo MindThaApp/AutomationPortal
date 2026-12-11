@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro belum tersedia untuk dibeli. Kami akan memberi tahu Anda</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Kirim masukan</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Kirim masukan</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Kirim masukan atau laporkan masalah melalui email</value></data>
 </root>
