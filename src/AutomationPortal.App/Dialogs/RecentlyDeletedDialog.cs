@@ -77,6 +77,7 @@ public static class RecentlyDeletedDialog
             restore.Click += async (_, _) => await RestoreAsync(item);
             var remove = new Wpf.Ui.Controls.Button { Content = Strings.Get("RecentlyDeletedDialog_DeletePermanently"), Margin = new Thickness(8, 0, 0, 0) };
             remove.Click += async (_, _) => await DeleteAsync(item);
+            AutomationPortal.Editor.UI.AccessKeys.Apply(new[] { restore, remove });
             buttons.Children.Add(restore);
             buttons.Children.Add(remove);
             Grid.SetColumn(buttons, 1);
