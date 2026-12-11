@@ -32,6 +32,6 @@ Only these wait for the owner: Store submits, pricing/money, paid API runs, lega
 
 ## Pop-up windows: keep vs inline (modal audit)
 
-Converted to the inline panel in the main window (Esc closes, focus moves in and returns): trial-ended summary, upgrade offer.
-Decision pending, still separate windows: What's New, Tour, Get ready sheet (informational; next to convert).
+Converted to the inline panel in the main window (Esc closes, focus moves in and returns): trial-ended summary, upgrade offer, Get ready sheet.
+KEEP as owned windows: What's New (already non-modal, the app stays usable, Esc closes, long scrolling content) and Tour (multi-step walkthrough).
 Kept as owned windows (they gather data or confirm): Prompts, ImportRestore, RecentlyDeleted, Record dialogs, Pick shortcut, Automation wizard, Flow, Template sheet, Share target, Welcome.

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Xunit;
 
 namespace AutomationPortal.App.Tests;
@@ -20,6 +20,8 @@ public class InlineOfferPanelTests
         Assert.DoesNotContain("FlowDialog", Src("Dialogs", "UpgradeDialog.cs"));
         Assert.Contains("InlineOffers.ShowAsync", Src("Dialogs", "TrialEndedDialog.cs"));
         Assert.Contains("InlineOffers.ShowAsync", Src("Dialogs", "UpgradeDialog.cs"));
+        Assert.DoesNotContain("FlowDialog", Src("Dialogs", "GetAiReadySheet.cs"));
+        Assert.Contains("InlineOffers.ShowAsync", Src("Dialogs", "GetAiReadySheet.cs"));
     }
 
     [Fact]

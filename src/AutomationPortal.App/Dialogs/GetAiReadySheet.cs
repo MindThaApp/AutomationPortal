@@ -18,7 +18,6 @@ public sealed class GetAiReadySheet
     private readonly AppHost _host;
     private readonly StackPanel _body = new();
     private readonly WindowsAiProvider _windows = new();
-    private FlowDialog? _dialog;
     private PortalAiHostState? _hostState;
     private AiAvailability? _windowsState;
     private string? _note;
@@ -32,11 +31,8 @@ public sealed class GetAiReadySheet
     public static void Show(AppHost host)
     {
         var sheet = new GetAiReadySheet(host);
-        // The caption stays empty so the large heading in the body is the only visible title; the window keeps the name.
-        sheet._dialog = new FlowDialog(string.Empty, sheet._body, primaryText: null, secondaryText: Strings.Get("GetAiReady_Close"), width: 480);
-        sheet._dialog.Title = Strings.Get("GetAiReady_Title");
         sheet.Rebuild();
-        _ = sheet._dialog.ShowTopmostAsync(default, host.MainWindow);
+        _ = InlineOffers.ShowAsync(host, host.MainWindow, Strings.Get("GetAiReady_Title"), sheet._body, Strings.Get("GetAiReady_Close"));
         _ = sheet.RefreshAsync();
     }
 
@@ -55,10 +51,6 @@ public sealed class GetAiReadySheet
     private void Rebuild()
     {
         _body.Children.Clear();
-        var heading = Ui.Text(Strings.Get("GetAiReady_Title"), weight: FontWeights.SemiBold);
-        heading.SetResourceReference(TextBlock.FontSizeProperty, "DsFontSizeSubtitle");
-        heading.Margin = new Thickness(0, 0, 0, 4);
-        _body.Children.Add(heading);
         var intro = Ui.Text(Strings.Get("GetAiReady_Intro"), secondary: true, size: 13);
         intro.Margin = new Thickness(0, 0, 0, 12);
         _body.Children.Add(intro);
@@ -67,7 +59,7 @@ public sealed class GetAiReadySheet
         _body.Children.Add(Row(Strings.Get("GetAiReady_HostName"), HostLine(), HostButtons(ref primaryTaken)));
         if (_windowsState is { } w && (w.IsAvailable || WindowsAiProvider.CanGetReady(w)))
             _body.Children.Add(Row(Strings.Get("GetAiReady_WindowsName"), _windowsNote ?? Strings.Get("GetAiReady_WindowsAbout"), WindowsButtons(w, ref primaryTaken)));
-        var key = Button(Strings.Get("GetAiReady_ApiKey"), Strings.Get("GetAiReady_ApiKeyName"), () => { _dialog?.Close(); _host.OpenAiSettings(); }, ref primaryTaken);
+        var key = Button(Strings.Get("GetAiReady_ApiKey"), Strings.Get("GetAiReady_ApiKeyName"), () => { _host.MainWindow?.CloseOffer(); _host.OpenAiSettings(); }, ref primaryTaken);
         _body.Children.Add(Row(Strings.Get("GetAiReady_ApiKeyName"), Strings.Get("GetAiReady_ApiKeyAbout"), new[] { key }));
     }
 
@@ -194,6 +186,6 @@ public sealed class GetAiReadySheet
             c.DefaultProvider = id;
             c.DefaultChosen = true;
         });
-        _dialog?.Close();
+        _host.MainWindow?.CloseOffer();
     }
 }
