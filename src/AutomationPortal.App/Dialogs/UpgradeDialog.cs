@@ -69,6 +69,7 @@ public static class UpgradeDialog
         void Build()
         {
             offers.Children.Clear();
+            var actionButtons = new List<System.Windows.Controls.Primitives.ButtonBase>();
             if (plan.CanStartTrial)
             {
                 var trialRow = new StackPanel { Margin = new Thickness(0, 0, 0, 14) };
@@ -84,6 +85,7 @@ public static class UpgradeDialog
                     Build();
                 };
                 trialRow.Children.Add(start);
+                actionButtons.Add(start);
                 trialRow.Children.Add(Ui.Text(Strings.Get("Trial_StartNote"), secondary: true, size: 13));
                 offers.Children.Add(trialRow);
             }
@@ -116,8 +118,10 @@ public static class UpgradeDialog
                     else SetEnabled(offers, true);
                 };
                 row.Children.Add(button);
+                actionButtons.Add(button);
                 offers.Children.Add(row);
             }
+            AutomationPortal.Editor.UI.AccessKeys.Apply(actionButtons);
         }
 
         Build();

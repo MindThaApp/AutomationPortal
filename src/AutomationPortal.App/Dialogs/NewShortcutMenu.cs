@@ -95,11 +95,13 @@ public static class NewShortcutMenu
 
         var ready = ShortcutAiService.IsReady(host.Services);
         if (describeFirst && !ready) { GetAiReadySheet.Show(host); return; }
+        var menuButtons = new List<ButtonBase>();
         var blank = new Wpf.Ui.Controls.Button { Content = Strings.Get("NewShortcutMenu_StartBlank"), Icon = new SymbolIcon(SymbolRegular.Add24), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
         blank.Click += (_, _) => { popup.IsOpen = false; host.EditorLauncher.OpenNew(folderId); };
         if (!describeFirst)
         {
             stack.Children.Add(blank);
+            menuButtons.Add(blank);
             var divider = new Border { Height = 1, Margin = new Thickness(0, 12, 0, 12) };
             divider.SetResourceReference(Border.BackgroundProperty, "DsDividerBrush");
             stack.Children.Add(divider);
@@ -132,6 +134,7 @@ public static class NewShortcutMenu
             create.Click += (_, _) => Go();
             box.PreviewKeyDown += (_, e) => { if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Control) { e.Handled = true; Go(); } };
             stack.Children.Add(create);
+            menuButtons.Add(create);
             popup.Opened += (_, _) => box.Dispatcher.BeginInvoke(new Action(() => box.Focus()), System.Windows.Threading.DispatcherPriority.Input);
         }
         else
@@ -155,12 +158,19 @@ public static class NewShortcutMenu
             AutomationProperties.SetName(aiReady, Strings.Get("GetAiReady_Title"));
             aiReady.Click += (_, _) => { popup.IsOpen = false; GetAiReadySheet.Show(host); };
             stack.Children.Add(aiReady);
+            menuButtons.Add(aiReady);
             var gallery = new Wpf.Ui.Controls.HyperlinkButton { Content = Strings.Get("NewShortcutMenu_BrowseTheGallery"), Padding = new Thickness(0), Margin = new Thickness(0, 8, 0, 0) };
             gallery.Click += (_, _) => { popup.IsOpen = false; host.ShowMainWindow(new AutomationPortal.App.Pages.NavTarget(AutomationPortal.App.Pages.AppPage.Gallery)); };
             stack.Children.Add(gallery);
+            menuButtons.Add(gallery);
         }
 
-        if (describeFirst) { popup.IsOpen = true; return; }
+        if (describeFirst)
+        {
+            AutomationPortal.Editor.UI.AccessKeys.Apply(menuButtons);
+            popup.IsOpen = true;
+            return;
+        }
 
         var divider2 = new Border { Height = 1, Margin = new Thickness(0, 12, 0, 12) };
         divider2.SetResourceReference(Border.BackgroundProperty, "DsDividerBrush");
@@ -172,6 +182,7 @@ public static class NewShortcutMenu
         };
         record.Click += (_, _) => { popup.IsOpen = false; host.RecordNewShortcut(folderId); };
         stack.Children.Add(record);
+        menuButtons.Add(record);
         var import = new Wpf.Ui.Controls.Button
         {
             Content = Strings.Get("NewShortcutMenu_Import"), Icon = new SymbolIcon(SymbolRegular.ArrowImport24), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left,
@@ -179,7 +190,9 @@ public static class NewShortcutMenu
         };
         import.Click += (_, _) => { popup.IsOpen = false; _ = ImportRestore.ImportFileAsync(host, host.MainWindow); };
         stack.Children.Add(import);
+        menuButtons.Add(import);
 
+        AutomationPortal.Editor.UI.AccessKeys.Apply(menuButtons);
         popup.IsOpen = true;
     }
 }

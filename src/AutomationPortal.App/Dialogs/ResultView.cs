@@ -108,6 +108,7 @@ public static class ResultView
         open.Click += (_, _) => Launch(p.Path);
         var show = new Wpf.Ui.Controls.Button { Content = Strings.Get("ResultView_ShowInFolder"), Margin = new Thickness(8, 0, 0, 0) };
         show.Click += (_, _) => Reveal(p);
+        AutomationPortal.Editor.UI.AccessKeys.Apply(new[] { open, show });
         buttons.Children.Add(open);
         buttons.Children.Add(show);
         Grid.SetColumn(buttons, 2);
