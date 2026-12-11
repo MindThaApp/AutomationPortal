@@ -7,11 +7,11 @@ namespace AutomationPortal.App.Dialogs;
 
 /// <summary>
 /// The one summary after the Pro trial ends: what stopped, what stays. Nothing the person made is changed; only making new things
-/// goes back to the plan's limits.
+/// goes back to the plan's limits. Shown inline in the main window (not a pop-up window); Esc closes it.
 /// </summary>
 public static class TrialEndedDialog
 {
-    public static async Task ShowAsync(AppHost host, Window? owner)
+    public static Task ShowAsync(AppHost host, Window? owner)
     {
         var body = new StackPanel();
         var cap = TierRules.ShortcutCap(host.Plan.Tier) ?? TierRules.FreeShortcuts;
@@ -21,8 +21,8 @@ public static class TrialEndedDialog
         body.Children.Add(stays);
 
         var canBuy = host.Plan.SellsAddOns && host.Plan.Offers.Count > 0;
-        var dlg = new FlowDialog(Strings.Get("Trial_EndedTitle"), body, canBuy ? Strings.Get("Plan_GetPro") : null, Strings.Get("Trial_Ok"), width: 500);
-        var getPro = await dlg.ShowTopmostAsync(default, owner);
-        if (getPro && canBuy) await UpgradeDialog.ShowAsync(host, owner, UpgradeReason.Shortcuts);
+        return InlineOffers.ShowAsync(host, owner, Strings.Get("Trial_EndedTitle"), body, Strings.Get("Trial_Ok"),
+            canBuy ? Strings.Get("Plan_GetPro") : null,
+            canBuy ? () => _ = UpgradeDialog.ShowAsync(host, owner, UpgradeReason.Shortcuts) : null);
     }
 }

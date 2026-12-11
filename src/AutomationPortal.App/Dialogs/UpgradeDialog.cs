@@ -16,13 +16,13 @@ public enum UpgradeReason { Shortcuts, Automations }
 /// </summary>
 public static class UpgradeDialog
 {
-    private static FlowDialog? _open;
+    private static bool _open;
 
     public static async Task ShowAsync(AppHost host, Window? owner, UpgradeReason reason)
     {
         var plan = host.Plan;
         if (!plan.SellsAddOns || plan.Offers.Count == 0) return;
-        if (_open is { IsVisible: true } already) { AutomationPortal.Core.WindowActivation.Run(() => already.Activate()); return; }
+        if (_open && host.MainWindow is { IsOfferOpen: true }) return;
 
         var body = new StackPanel();
         body.Children.Add(Ui.Text(Message(host, reason), size: 14));
@@ -46,8 +46,8 @@ public static class UpgradeDialog
         body.Children.Add(status);
 
         var title = reason == UpgradeReason.Automations ? Strings.Get("Plan_AutomationsTitle") : Strings.Get("Plan_ShortcutsTitle");
-        var dlg = new FlowDialog(title, body, primaryText: null, secondaryText: Strings.Get("Plan_NotNow"), width: 500);
-        _open = dlg;
+        _open = true;
+        void SetClose(string text) => host.MainWindow?.SetOfferCloseText(text);
 
         void Say(string? text)
         {
@@ -80,7 +80,7 @@ public static class UpgradeDialog
                 start.Click += (_, _) =>
                 {
                     Say(Strings.Get(plan.StartTrial() ? "Trial_Started" : "Trial_StartFailed"));
-                    dlg.SetSecondaryText(Strings.Get("Plan_Close"));
+                    SetClose(Strings.Get("Plan_Close"));
                     Build();
                 };
                 trialRow.Children.Add(start);
@@ -105,12 +105,12 @@ public static class UpgradeDialog
                 {
                     SetEnabled(offers, false);
                     Say(Strings.Get("Plan_OpeningStore"));
-                    var reply = await plan.BuyAsync(offer, new WindowInteropHelper(dlg).Handle);
+                    var reply = await plan.BuyAsync(offer, new WindowInteropHelper(host.MainWindow!).Handle);
                     if (reply.Status == PurchaseStatus.CatalogUnavailable) ShowCatalogUnavailable();
                     else Say(PlanText.PurchaseLine(reply));
                     if (reply.Status is PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased)
                     {
-                        dlg.SetSecondaryText(Strings.Get("Plan_Close"));
+                        SetClose(Strings.Get("Plan_Close"));
                         Build();
                     }
                     else SetEnabled(offers, true);
@@ -121,11 +121,14 @@ public static class UpgradeDialog
         }
 
         Build();
-        EventHandler onChanged = (_, _) => dlg.Dispatcher.BeginInvoke(() => { if (dlg.IsVisible && offers.IsEnabled) Build(); });
+        EventHandler onChanged = (_, _) => host.Dispatcher.BeginInvoke(() => { if (host.MainWindow is { IsOfferOpen: true } && offers.IsEnabled) Build(); });
         plan.Changed += onChanged;
-        dlg.Closed += (_, _) => { plan.Changed -= onChanged; if (ReferenceEquals(_open, dlg)) _open = null; };
         _ = plan.LoadPricesAsync();
-        await dlg.ShowTopmostAsync(default, owner);
+        try
+        {
+            await InlineOffers.ShowAsync(host, owner, title, body, Strings.Get("Plan_NotNow"));
+        }
+        finally { plan.Changed -= onChanged; _open = false; }
     }
 
     private static void SetEnabled(Panel panel, bool on) => panel.IsEnabled = on;

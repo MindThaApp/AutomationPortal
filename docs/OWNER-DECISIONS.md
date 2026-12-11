@@ -29,3 +29,9 @@ Only these wait for the owner: Store submits, pricing/money, paid API runs, lega
 - 2026-12-05, owner (in chat): merge `auto/l10n-parity` into main.
 - 2026-12-05, owner (in chat): merges to main may be done on the Orchestrator's command.
 - 2026-12-06, owner (in chat): merge `auto/remove-links-data` now.
+
+## Pop-up windows: keep vs inline (modal audit)
+
+Converted to the inline panel in the main window (Esc closes, focus moves in and returns): trial-ended summary, upgrade offer.
+Decision pending, still separate windows: What's New, Tour, Get ready sheet (informational; next to convert).
+Kept as owned windows (they gather data or confirm): Prompts, ImportRestore, RecentlyDeleted, Record dialogs, Pick shortcut, Automation wizard, Flow, Template sheet, Share target, Welcome.

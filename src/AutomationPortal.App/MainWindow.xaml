@@ -61,5 +61,24 @@
 
 
         </Border>
+        <Border x:Name="OfferHost" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="16,12,16,16" MaxWidth="540"
+                Padding="18,14" CornerRadius="8" BorderThickness="1" Background="{DynamicResource DsCardBrush}" BorderBrush="{DynamicResource DsStrokeBrush}"
+                PreviewKeyDown="OnOfferKeyDown" KeyboardNavigation.TabNavigation="Cycle">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="OfferTitle" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420" Focusable="False">
+                    <ContentPresenter x:Name="OfferBody" />
+                </ScrollViewer>
+                <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <ui:Button x:Name="OfferPrimary" Appearance="Primary" Margin="0,0,8,0" Visibility="Collapsed" Click="OnOfferPrimary" AutomationProperties.Name="{local:Str Plan_GetPro}" />
+                    <ui:Button x:Name="OfferClose" Click="OnOfferClose" AutomationProperties.Name="{local:Str Plan_Close}" />
+                </WrapPanel>
+            </Grid>
+        </Border>
     </Grid>
 </ui:FluentWindow>
