@@ -81,11 +81,10 @@ public static class Transfer
                 && journal?.FindMoveLeftSource(src) is { } left
                 && File.Exists(left.Target)
                 && IsUnderDirectory(left.Target, destDir)
-                && HashMatches(src, left.Sha256)
-                && HashMatches(left.Target, left.Sha256))
+                && HashMatches(left.Target, left.Sha256)
+                && TryDeleteSourceIfHashMatchesWhileHeld(src, left.Sha256))
             {
-                // Verified copy already exists in this step's destination with identical SHA-256 to the untouched source.
-                TryDeleteFile(src);
+                // Verified copy already exists in this step's destination and src matched SHA-256 while held open for delete.
                 if (!File.Exists(src)) journal.Moved(src, left.Target);
                 results.Add(left.Target);
                 continue;
@@ -523,5 +522,26 @@ public static class Transfer
     {
         var actual = TryHashFile(path);
         return actual is not null && string.Equals(actual, expectedHex, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Opens <paramref name="src"/> without write sharing, hashes from that open handle, and deletes it while still
+    /// holding the handle so no concurrent save can race between verification and delete.
+    /// </summary>
+    private static bool TryDeleteSourceIfHashMatchesWhileHeld(string src, string expectedHex)
+    {
+        try
+        {
+            using var fs = new FileStream(src, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+            var actual = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs));
+            if (!string.Equals(actual, expectedHex, StringComparison.OrdinalIgnoreCase))
+                return false;
+            TryDeleteFile(src);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 }

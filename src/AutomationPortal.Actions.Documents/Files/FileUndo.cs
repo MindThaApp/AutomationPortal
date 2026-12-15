@@ -53,7 +53,7 @@ public static class FileUndo
         var dir = Dir(c.Path);
         return c.Kind switch
         {
-            FileChangeKind.Created => Strings.Format("FileUndo_Message_SendInToThe", name, dir),
+            FileChangeKind.Created or FileChangeKind.MoveLeftSource => Strings.Format("FileUndo_Message_SendInToThe", name, dir),
             FileChangeKind.Moved => Strings.Format("FileUndo_Message_MoveBackToIf", name, Dir(c.From!)),
             FileChangeKind.Renamed => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir),
             FileChangeKind.Replaced when c.Backup is not null => Strings.Format("FileUndo_Message_PutBackTheEarlier", name, dir),
@@ -103,6 +103,7 @@ public static class FileUndo
         switch (c.Kind)
         {
             case FileChangeKind.Created:
+            case FileChangeKind.MoveLeftSource:
             {
                 ProtectedPaths.Ensure(c.Path, FileVerb.Delete);
                 if (!Exists(c.Path)) return Strings.Get("FileUndo_Message_ItIsnTThere");
