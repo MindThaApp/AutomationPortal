@@ -711,7 +711,7 @@ public sealed class RunFileJournal
         {
             first = !_ended;
             _ended = true;
-            paths = _changes.Where(c => c.Kind is FileChangeKind.Created or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced)
+            paths = _changes.Where(c => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced)
                 .Select(c => c.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (_changes.Count == 0)
             {

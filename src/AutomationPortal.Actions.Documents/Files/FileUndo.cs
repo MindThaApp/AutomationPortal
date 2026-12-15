@@ -27,9 +27,9 @@ public static class FileUndo
     private static UndoStep StepFor(FileChange c, JournaledRun run, Func<string, bool> canRecycle)
     {
         if (!WellFormed(c)) return new UndoStep(c, DamagedEntry, false);
-        if (c.Kind is FileChangeKind.Created or FileChangeKind.Replaced && !canRecycle(c.Path))
+        if (c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced && !canRecycle(c.Path))
             return new UndoStep(c, NoRecycleBin(c), false);
-        var automatic = c.Kind is FileChangeKind.Created or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced;
+        var automatic = c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced;
         var description = Describe(c);
         if (automatic && run.Final is { } final && final.TryGetValue(c.Path, out var fp) && fp.Sha256 is null)
             description += Strings.Get("FileUndo_Message_ItIsLargeSo");

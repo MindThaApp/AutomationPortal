@@ -238,6 +238,34 @@ public sealed class RetrySafetyTests : IDisposable
     }
 
     [Fact]
+    public void FileUndo_MoveLeftSource_RecyclesLeftBehindCopyAndLeavesSourceUntouched()
+    {
+        var src = Path.Combine(_srcDir, "original.txt");
+        var leftCopy = Path.Combine(_dstDir, "original.txt");
+        File.WriteAllText(src, "payload");
+        File.WriteAllText(leftCopy, "payload");
+        var sha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(src)));
+
+        var store = new FileJournal(_journalDir);
+        var run = new RunFileJournal(store, "run-undo-mls");
+        run.MoveLeftSource(src, leftCopy, sha);
+        run.Seal();
+
+        var saved = store.Read("run-undo-mls")!;
+        var plan = FileUndo.Plan(saved, _ => true);
+        Assert.Single(plan);
+        Assert.True(plan[0].Automatic);
+
+        var recycled = new List<string>();
+        var outcomes = FileUndo.Execute(saved, store, recycle: p => { recycled.Add(p); File.Delete(p); return true; }, canRecycle: _ => true);
+
+        Assert.Single(outcomes);
+        Assert.Equal([leftCopy], recycled);
+        Assert.False(File.Exists(leftCopy));
+        Assert.True(File.Exists(src));
+    }
+
+    [Fact]
     public async Task RetriedDelete_WhenJournalRecordedDeletion_IsIdempotentAndTouchesNothingElse()
     {
         var goneFile = Path.Combine(_srcDir, "already-gone.txt");
