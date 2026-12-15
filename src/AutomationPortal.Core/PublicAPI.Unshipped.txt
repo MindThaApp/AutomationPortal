@@ -438,4 +438,6 @@ AutomationPortal.Core.ActionContext.Attempt.get -> int
 AutomationPortal.Core.ActionContext.IsRetry.get -> bool
 AutomationPortal.Core.RunFileJournal.FindMovedTarget(string! fromPath) -> string?
 AutomationPortal.Core.RunFileJournal.WasDeleted(string! path) -> bool
-AutomationPortal.Core.RunFileJournal.FindCopiedTarget(string! fromPath) -> string?
+AutomationPortal.Core.FileChangeKind.MoveLeftSource = 7 -> AutomationPortal.Core.FileChangeKind
+AutomationPortal.Core.RunFileJournal.MoveLeftSource(string! from, string! to, string! sha256) -> void
+AutomationPortal.Core.RunFileJournal.FindMoveLeftSource(string! fromPath) -> (string! Target, string! Sha256)?

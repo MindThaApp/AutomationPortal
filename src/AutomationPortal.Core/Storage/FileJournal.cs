@@ -23,6 +23,8 @@ public enum FileChangeKind
     Replaced,
     /// <summary>Changed in place without a copy of the old version.</summary>
     Changed,
+    /// <summary>A cross-drive move copied and verified the file at <see cref="FileChange.Path"/>, but removing <see cref="FileChange.From"/> failed.</summary>
+    MoveLeftSource,
 }
 
 /// <summary>One change a run made to files. <see cref="Path"/> is where the item is after the change.</summary>
@@ -579,6 +581,14 @@ public sealed class RunFileJournal
         Add(FileChangeKind.Created, to, from);
     }
     public void Moved(string from, string to) => Add(FileChangeKind.Moved, to, from);
+    /// <summary>Records a cross-drive move whose verified copy is at <paramref name="to"/> (with SHA-256 <paramref name="sha256"/>) while <paramref name="from"/> could not be removed.</summary>
+    public void MoveLeftSource(string from, string to, string sha256)
+    {
+        if (string.IsNullOrWhiteSpace(sha256)) return;
+        try { if (Ignored(Path.GetFullPath(to))) return; }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return; }
+        Add(FileChangeKind.MoveLeftSource, to, from, backupSha256: sha256);
+    }
     public void Renamed(string from, string to) => Add(FileChangeKind.Renamed, to, from);
     public void Recycled(string path) => Add(FileChangeKind.Recycled, path);
     public void Deleted(string path) => Add(FileChangeKind.Deleted, path);
@@ -632,8 +642,8 @@ public sealed class RunFileJournal
         }
     }
 
-    /// <summary>Returns the destination path if this run already copied <paramref name="fromPath"/>, or null otherwise.</summary>
-    public string? FindCopiedTarget(string fromPath)
+    /// <summary>Returns the recorded destination and SHA-256 if this run recorded a <see cref="FileChangeKind.MoveLeftSource"/> for <paramref name="fromPath"/>, or null otherwise.</summary>
+    public (string Target, string Sha256)? FindMoveLeftSource(string fromPath)
     {
         string fullFrom;
         try { fullFrom = Path.GetFullPath(fromPath); }
@@ -643,8 +653,11 @@ public sealed class RunFileJournal
             for (int i = _changes.Count - 1; i >= 0; i--)
             {
                 var c = _changes[i];
-                if (c.Kind == FileChangeKind.Created && !string.IsNullOrEmpty(c.From) && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
-                    return c.Path;
+                if (c.Kind == FileChangeKind.MoveLeftSource
+                    && !string.IsNullOrEmpty(c.From)
+                    && !string.IsNullOrEmpty(c.BackupSha256)
+                    && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
+                    return (c.Path, c.BackupSha256);
             }
             return null;
         }
@@ -663,7 +676,7 @@ public sealed class RunFileJournal
 
     private bool Ignored(string full) => _ignoreRoot is not null && full.StartsWith(_ignoreRoot, StringComparison.OrdinalIgnoreCase);
 
-    private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null)
+    private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null, string? backupSha256 = null)
     {
         string full, fullFrom;
         try
@@ -676,8 +689,8 @@ public sealed class RunFileJournal
         FileChange recorded;
         lock (_gate)
         {
-            string? hash = null;
-            if (backup is not null)
+            string? hash = backupSha256;
+            if (hash is null && backup is not null)
                 foreach (var kept in _backups.Values)
                     if (kept is { } k && string.Equals(k.Path, backup, StringComparison.OrdinalIgnoreCase)) { hash = k.Sha256; break; }
             var change = new FileChange { Kind = kind, Path = full, From = from is null ? null : fullFrom, Backup = backup, BackupSha256 = hash, At = _now() };

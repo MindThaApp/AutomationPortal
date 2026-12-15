@@ -126,15 +126,16 @@ public sealed class RetrySafetyTests : IDisposable
     }
 
     [Fact]
-    public void RetriedMove_AfterCrossDriveCopyWhereSourceDeleteFailed_DoesNotDuplicateWithKeepBoth()
+    public void RetriedMove_AfterCrossDriveCopyWhereSourceDeleteFailed_WithVerifiedHash_DoesNotDuplicateWithKeepBoth()
     {
         var src = Path.Combine(_srcDir, "archive.bin");
         var alreadyCopied = Path.Combine(_dstDir, "archive.bin");
         File.WriteAllText(src, "verified-payload");
         File.WriteAllText(alreadyCopied, "verified-payload");
+        var sha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(src)));
 
         var journal = NewJournal();
-        journal.Copied(src, alreadyCopied);
+        journal.MoveLeftSource(src, alreadyCopied, sha);
 
         var result = Transfer.Run([src], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true);
 
@@ -142,6 +143,98 @@ public sealed class RetrySafetyTests : IDisposable
         Assert.Equal(alreadyCopied, result.Paths[0]);
         Assert.Single(Directory.GetFiles(_dstDir));
         Assert.False(File.Exists(src));
+    }
+
+    [Fact]
+    public void RetriedMove_MoveLeftSource_WhenSourceChanged_SourceSurvivesAndUsesKeepBoth()
+    {
+        var src = Path.Combine(_srcDir, "doc.txt");
+        var copied = Path.Combine(_dstDir, "doc.txt");
+        File.WriteAllText(copied, "v1");
+        var shaV1 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(copied)));
+        File.WriteAllText(src, "v2-edited");
+
+        var journal = NewJournal();
+        journal.MoveLeftSource(src, copied, shaV1);
+
+        var result = Transfer.Run([src], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true);
+
+        Assert.Single(result.Paths);
+        Assert.NotEqual(copied, result.Paths[0]);
+        Assert.Equal("v2-edited", File.ReadAllText(result.Paths[0]));
+        Assert.Equal("v1", File.ReadAllText(copied));
+    }
+
+    [Fact]
+    public void RetriedMove_MoveLeftSource_WhenCopyChanged_SourceContentSurvives()
+    {
+        var src = Path.Combine(_srcDir, "doc.txt");
+        var copied = Path.Combine(_dstDir, "doc.txt");
+        File.WriteAllText(src, "original");
+        var shaOrig = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(src)));
+        File.WriteAllText(copied, "corrupted");
+
+        var journal = NewJournal();
+        journal.MoveLeftSource(src, copied, shaOrig);
+
+        var result = Transfer.Run([src], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true);
+
+        Assert.Single(result.Paths);
+        Assert.NotEqual(copied, result.Paths[0]);
+        Assert.Equal("original", File.ReadAllText(result.Paths[0]));
+    }
+
+    [Fact]
+    public void RetriedMove_EarlierPlainCopyStep_DoesNotDeleteSource()
+    {
+        var src = Path.Combine(_srcDir, "note.txt");
+        var backupCopy = Path.Combine(_dstDir, "note.txt");
+        File.WriteAllText(backupCopy, "old-backup");
+        File.WriteAllText(src, "edited-after-copy");
+
+        var journal = NewJournal();
+        journal.Copied(src, backupCopy);
+
+        var result = Transfer.Run([src], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true);
+
+        Assert.Single(result.Paths);
+        Assert.NotEqual(backupCopy, result.Paths[0]);
+        Assert.Equal("edited-after-copy", File.ReadAllText(result.Paths[0]));
+        Assert.Equal("old-backup", File.ReadAllText(backupCopy));
+    }
+
+    [Fact]
+    public void RetriedMove_MoveLeftSourceOutsideDestination_DoesNotDeleteSource()
+    {
+        var otherDir = Path.Combine(_root, "other");
+        Directory.CreateDirectory(otherDir);
+        var src = Path.Combine(_srcDir, "a.txt");
+        var outsideCopy = Path.Combine(otherDir, "a.txt");
+        File.WriteAllText(src, "same");
+        File.WriteAllText(outsideCopy, "same");
+        var sha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(src)));
+
+        var journal = NewJournal();
+        journal.MoveLeftSource(src, outsideCopy, sha);
+
+        var result = Transfer.Run([src], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true);
+
+        Assert.Single(result.Paths);
+        Assert.Equal(Path.Combine(_dstDir, "a.txt"), result.Paths[0]);
+        Assert.Equal("same", File.ReadAllText(result.Paths[0]));
+    }
+
+    [Fact]
+    public void RetriedMove_ProtectedSource_ThrowsBeforeTouch()
+    {
+        var protectedFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "notepad.exe");
+        if (!File.Exists(protectedFile)) return;
+        var journal = NewJournal();
+        journal.MoveLeftSource(protectedFile, Path.Combine(_dstDir, "notepad.exe"), "deadbeef");
+
+        Assert.Throws<ActionException>(() =>
+            Transfer.Run([protectedFile], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true));
+        Assert.True(File.Exists(protectedFile));
     }
 
     [Fact]

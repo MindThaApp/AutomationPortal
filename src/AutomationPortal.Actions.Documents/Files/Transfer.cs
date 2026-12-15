@@ -71,20 +71,25 @@ public static class Transfer
                 }
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTFindCheck", Path.GetFileName(src)));
             }
-            if (isRetry && move && !isDir && journal?.FindCopiedTarget(src) is { } copiedTo && File.Exists(copiedTo))
-            {
-                // A prior cross-drive move already copied and verified the file, and only the source delete failed.
-                // Finish removing the source if possible instead of duplicating with KeepBoth.
-                TryDeleteFile(src);
-                if (!File.Exists(src)) journal.Moved(src, copiedTo);
-                results.Add(copiedTo);
-                continue;
-            }
             if (move) ProtectedPaths.Ensure(src, FileVerb.Move);
 
             var sub = ExpandSubfolder(subfolderTemplate, src);
             var destDir = sub.Length == 0 ? destinationRoot : Path.Combine(destinationRoot, sub);
             var target = Path.Combine(destDir, Path.GetFileName(src.TrimEnd('\\', '/')));
+
+            if (!dryRun && isRetry && move && !isDir
+                && journal?.FindMoveLeftSource(src) is { } left
+                && File.Exists(left.Target)
+                && IsUnderDirectory(left.Target, destDir)
+                && HashMatches(src, left.Sha256)
+                && HashMatches(left.Target, left.Sha256))
+            {
+                // Verified copy already exists in this step's destination with identical SHA-256 to the untouched source.
+                TryDeleteFile(src);
+                if (!File.Exists(src)) journal.Moved(src, left.Target);
+                results.Add(left.Target);
+                continue;
+            }
 
             if (isDir && IsInside(destDir, src))
                 throw new ActionException(Strings.Format("Transfer_Error_CanTPutThe", Path.GetFileName(src)));
@@ -194,7 +199,15 @@ public static class Transfer
             {
                 if (aside is not null) journal.Replaced(target, backup);
                 // A move whose original stayed behind (it changed meanwhile, or couldn't be removed) left a copy, not a move.
-                if (move && !isDir && File.Exists(src)) { if (aside is null) journal.Copied(src, target); }
+                if (move && !isDir && File.Exists(src))
+                {
+                    if (aside is null)
+                    {
+                        var sha = TryHashFile(target);
+                        if (sha is not null) journal.MoveLeftSource(src, target, sha);
+                        else journal.Copied(src, target);
+                    }
+                }
                 else if (move) journal.Moved(src, target);
                 else if (aside is null) journal.Copied(src, target);
             }
@@ -483,5 +496,32 @@ public static class Transfer
         return skipped.Count == 1
             ? Strings.Format("Transfer_Message_SkippedTheLinkedFolder", names, folderName)
             : Strings.Format("Transfer_Message_SkippedLinkedFoldersIn", skipped.Count, folderName, names, more);
+    }
+
+    private static bool IsUnderDirectory(string filePath, string dirPath)
+    {
+        try
+        {
+            var fullFile = Path.GetFullPath(filePath);
+            var fullDir = Path.GetFullPath(dirPath).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+            return fullFile.StartsWith(fullDir, StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
+    }
+
+    private static string? TryHashFile(string path)
+    {
+        try
+        {
+            using var s = File.OpenRead(path);
+            return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(s));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+    }
+
+    private static bool HashMatches(string path, string expectedHex)
+    {
+        var actual = TryHashFile(path);
+        return actual is not null && string.Equals(actual, expectedHex, StringComparison.OrdinalIgnoreCase);
     }
 }
