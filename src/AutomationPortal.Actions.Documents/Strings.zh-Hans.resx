@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>整理 {0}？</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI 建议在 {1} 中使用名称“{0}”。除非您选择“执行”，否则不会有任何更改。</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>已删除 {0}</value></data>
 </root>

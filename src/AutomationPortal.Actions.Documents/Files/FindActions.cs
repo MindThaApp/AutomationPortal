@@ -62,12 +62,15 @@ internal static class FileParams
         return folder;
     }
 
-    public static async Task<IReadOnlyList<PathItem>> RequireFilesAsync(ActionContext ctx, string key, bool includeFolders, string what = "files")
+    public static async Task<IReadOnlyList<PathItem>> RequireFilesAsync(ActionContext ctx, string key, bool includeFolders, string what = "files", bool allowMissing = false)
     {
         var items = await ctx.GetFilesAsync(key, includeFolders);
         if (items.Count == 0) throw new ActionException(Strings.Format("FileParams_Error_ThereAreNoTo", what));
-        foreach (var f in items)
-            if (!f.Exists) throw new ActionException(Strings.Format("AiInput_Error_CouldnTFindCheck", f.FullName));
+        if (!allowMissing)
+        {
+            foreach (var f in items)
+                if (!f.Exists) throw new ActionException(Strings.Format("AiInput_Error_CouldnTFindCheck", f.FullName));
+        }
         return items;
     }
 }

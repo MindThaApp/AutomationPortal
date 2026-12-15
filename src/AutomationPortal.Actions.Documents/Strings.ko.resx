@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0}을(를) 정리할까요?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI가 {1}에 "{0}" 이름을 제안합니다. 실행을 선택하지 않으면 아무것도 변경되지 않습니다.</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0}은(는) 이미 삭제되었습니다</value></data>
 </root>

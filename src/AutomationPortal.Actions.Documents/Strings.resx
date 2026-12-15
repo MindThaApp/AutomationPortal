@@ -998,4 +998,5 @@
   <data name="AskAiAboutFileAction_Decline" xml:space="preserve"><value>Leave it</value></data>
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Tidy up {0}?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>The AI suggests the name "{0}" in {1}. Nothing changes unless you choose Do it.</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>Already deleted {0}</value></data>
 </root>

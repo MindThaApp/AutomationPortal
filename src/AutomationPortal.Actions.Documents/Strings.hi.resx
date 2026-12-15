@@ -2900,4 +2900,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} व्यवस्थित करें?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI {1} में नाम "{0}" सुझाता है। जब तक आप करें नहीं चुनते, कुछ नहीं बदलता।</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} पहले ही हटा दिया गया है</value></data>
 </root>

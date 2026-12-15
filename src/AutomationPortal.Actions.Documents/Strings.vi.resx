@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Dọn dẹp {0}?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI đề xuất tên "{0}" trong {1}. Sẽ không có gì thay đổi trừ khi bạn chọn Thực hiện.</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>Đã xóa {0} trước đó</value></data>
 </root>
