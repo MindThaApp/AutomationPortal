@@ -499,7 +499,7 @@ public sealed class ShortcutRunner : IShortcutRunner
             var sw = Stopwatch.StartNew();
             try
             {
-                var ctx = new ActionContext(scope, a, descriptor, input);
+                var ctx = new ActionContext(scope, a, descriptor, input, attempt);
                 var output = await body(ctx).ConfigureAwait(false);
                 output ??= ContentValue.Empty;
                 scope.Outputs[a.Uid] = output;

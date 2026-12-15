@@ -12,12 +12,22 @@ public sealed class ActionContext
     private readonly RunScope _scope;
 
     public ActionContext(RunScope scope, ActionInstance step, ActionDescriptor descriptor, ContentValue input)
+        : this(scope, step, descriptor, input, 1)
+    {
+    }
+
+    public ActionContext(RunScope scope, ActionInstance step, ActionDescriptor descriptor, ContentValue input, int attempt)
     {
         _scope = scope;
         Step = step;
         Descriptor = descriptor;
         Input = input;
+        Attempt = Math.Max(1, attempt);
     }
+
+    public int Attempt { get; }
+    /// <summary>True on attempt 2 or later when a step is re-run by <see cref="ErrorMode.Retry"/>.</summary>
+    public bool IsRetry => Attempt > 1;
 
     public ActionInstance Step { get; }
     public ActionDescriptor Descriptor { get; }

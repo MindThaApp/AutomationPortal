@@ -433,3 +433,6 @@ Portal.Shell.Flyouts.TrayClickAction
 Portal.Shell.Flyouts.TrayClickAction.Hide = 1 -> Portal.Shell.Flyouts.TrayClickAction
 Portal.Shell.Flyouts.TrayClickAction.Show = 0 -> Portal.Shell.Flyouts.TrayClickAction
 Portal.Shell.Flyouts.TrayClickAction.SuppressReopen = 2 -> Portal.Shell.Flyouts.TrayClickAction
+AutomationPortal.Core.ActionContext.ActionContext(AutomationPortal.Core.RunScope! scope, AutomationPortal.Core.ActionInstance! step, AutomationPortal.Core.ActionDescriptor! descriptor, AutomationPortal.Core.ContentValue! input, int attempt) -> void
+AutomationPortal.Core.ActionContext.Attempt.get -> int
+AutomationPortal.Core.ActionContext.IsRetry.get -> bool

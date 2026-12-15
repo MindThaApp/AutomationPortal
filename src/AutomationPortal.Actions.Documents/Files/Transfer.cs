@@ -49,7 +49,7 @@ public static class Transfer
     /// </summary>
     public static TransferResult Run(IEnumerable<string> sources, string destinationRoot, string subfolderTemplate,
         ConflictMode mode, bool move, CancellationToken ct = default, RunFileJournal? journal = null, List<string>? preview = null,
-        Func<string, bool>? recycle = null, FileChangePlan? plan = null, string step = "")
+        Func<string, bool>? recycle = null, FileChangePlan? plan = null, string step = "", bool isRetry = false)
     {
         var dryRun = preview is not null || plan is not null;
         if (!dryRun) { TestRootGuard.Check(destinationRoot); Directory.CreateDirectory(destinationRoot); }
@@ -63,7 +63,18 @@ public static class Transfer
             ct.ThrowIfCancellationRequested();
             var isDir = Directory.Exists(src);
             if (!isDir && !File.Exists(src))
+            {
+                if (isRetry && move)
+                {
+                    var alreadyTarget = Path.Combine(destinationRoot, Path.GetFileName(src.TrimEnd('\\', '/')));
+                    if (File.Exists(alreadyTarget) || Directory.Exists(alreadyTarget))
+                        results.Add(alreadyTarget);
+                    else
+                        skipped++;
+                    continue;
+                }
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTFindCheck", Path.GetFileName(src)));
+            }
             if (move) ProtectedPaths.Ensure(src, FileVerb.Move);
 
             var sub = ExpandSubfolder(subfolderTemplate, src);
@@ -131,7 +142,12 @@ public static class Transfer
             string? aside = null, backup = null;
             if (File.Exists(target) || Directory.Exists(target))
             {
-                switch (mode)
+                if (isRetry && move)
+                {
+                    // A prior attempt may have left a partial copy at target; never overwrite it on retry.
+                    target = OutputTarget.UniquePath(destDir, Path.GetFileName(target));
+                }
+                else switch (mode)
                 {
                     case ConflictMode.Skip: skipped++; continue;
                     case ConflictMode.KeepBoth: target = OutputTarget.UniquePath(destDir, Path.GetFileName(target)); break;
