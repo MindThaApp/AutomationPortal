@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>¿Ordenar {0}?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>La IA sugiere el nombre «{0}» en {1}. No cambia nada a menos que elija Hacerlo.</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} ya se eliminó</value></data>
 </root>

@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} を整理しますか?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI は {1} 内の名前「{0}」を提案しています。「実行」を選ばない限り何も変更されません。</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} は既に削除されています</value></data>
 </root>

@@ -165,12 +165,13 @@ internal static class TransferParams
 
     public static async Task<ContentValue> RunAsync(ActionContext ctx, bool move)
     {
-        var files = await FileParams.RequireFilesAsync(ctx, "files", true, allowMissing: move && ctx.IsRetry);
+        var previewOnly = await ctx.GetBoolAsync("previewOnly");
+        var files = await FileParams.RequireFilesAsync(ctx, "files", true, allowMissing: move && ctx.IsRetry && !previewOnly);
         var dest = await ctx.GetPathAsync("folder");
         if (string.IsNullOrWhiteSpace(dest)) throw new ActionException(Strings.Get("TransferParams_Error_ChooseTheFolderTo"));
         var sub = await ctx.GetTextAsync("subfolder");
         var mode = Transfer.ParseMode(await ctx.GetChoiceAsync("ifExists", "keep"));
-        if (await ctx.GetBoolAsync("previewOnly"))
+        if (previewOnly)
         {
             var planned = new List<string>();
             Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, preview: planned);
@@ -268,7 +269,9 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
             ctx.CancellationToken.ThrowIfCancellationRequested();
             if (ctx.IsRetry && !File.Exists(f.Path) && !Directory.Exists(f.Path))
             {
-                ctx.ReportProgress($"Already deleted {f.FullName}");
+                if (!ctx.Journal.WasDeleted(f.Path))
+                    throw new ActionException(Strings.Format("AiInput_Error_CouldnTFindCheck", f.FullName));
+                ctx.ReportProgress(Strings.Format("DeleteFilesAction_Progress_AlreadyDeleted", f.FullName));
                 ctx.ReportCount(++handled, files.Count);
                 continue;
             }

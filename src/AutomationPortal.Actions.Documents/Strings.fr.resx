@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Ranger {0} ?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>L'IA suggère le nom « {0} » dans {1}. Rien ne change tant que vous ne choisissez pas Faire.</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} a déjà été supprimé</value></data>
 </root>

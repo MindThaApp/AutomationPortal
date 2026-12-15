@@ -436,3 +436,5 @@ Portal.Shell.Flyouts.TrayClickAction.SuppressReopen = 2 -> Portal.Shell.Flyouts.
 AutomationPortal.Core.ActionContext.ActionContext(AutomationPortal.Core.RunScope! scope, AutomationPortal.Core.ActionInstance! step, AutomationPortal.Core.ActionDescriptor! descriptor, AutomationPortal.Core.ContentValue! input, int attempt) -> void
 AutomationPortal.Core.ActionContext.Attempt.get -> int
 AutomationPortal.Core.ActionContext.IsRetry.get -> bool
+AutomationPortal.Core.RunFileJournal.FindMovedTarget(string! fromPath) -> string?
+AutomationPortal.Core.RunFileJournal.WasDeleted(string! path) -> bool

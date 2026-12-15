@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>จัดระเบียบ {0} ไหม</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>AI แนะนำชื่อ "{0}" ใน {1} จะไม่มีอะไรเปลี่ยนแปลงเว้นแต่คุณเลือกทำ</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>ลบ {0} ไปแล้ว</value></data>
 </root>

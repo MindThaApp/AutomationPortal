@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>Упорядочить {0}?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>ИИ предлагает имя «{0}» в {1}. Ничего не изменится, пока вы не выберете «Выполнить».</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} уже удалён</value></data>
 </root>

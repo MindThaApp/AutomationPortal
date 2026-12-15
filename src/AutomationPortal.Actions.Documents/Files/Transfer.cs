@@ -64,13 +64,9 @@ public static class Transfer
             var isDir = Directory.Exists(src);
             if (!isDir && !File.Exists(src))
             {
-                if (isRetry && move)
+                if (isRetry && move && journal?.FindMovedTarget(src) is { } movedTo && (File.Exists(movedTo) || Directory.Exists(movedTo)))
                 {
-                    var alreadyTarget = Path.Combine(destinationRoot, Path.GetFileName(src.TrimEnd('\\', '/')));
-                    if (File.Exists(alreadyTarget) || Directory.Exists(alreadyTarget))
-                        results.Add(alreadyTarget);
-                    else
-                        skipped++;
+                    results.Add(movedTo);
                     continue;
                 }
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTFindCheck", Path.GetFileName(src)));
@@ -142,12 +138,7 @@ public static class Transfer
             string? aside = null, backup = null;
             if (File.Exists(target) || Directory.Exists(target))
             {
-                if (isRetry && move)
-                {
-                    // A prior attempt may have left a partial copy at target; never overwrite it on retry.
-                    target = OutputTarget.UniquePath(destDir, Path.GetFileName(target));
-                }
-                else switch (mode)
+                switch (mode)
                 {
                     case ConflictMode.Skip: skipped++; continue;
                     case ConflictMode.KeepBoth: target = OutputTarget.UniquePath(destDir, Path.GetFileName(target)); break;

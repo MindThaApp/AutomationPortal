@@ -2908,4 +2908,5 @@
   <data name="AskAiAboutFileAction_ApproveTitle" xml:space="preserve"><value>{0} düzenlensin mi?</value></data>
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>Yapay zeka {1} içinde "{0}" adını öneriyor. Yap'ı seçmediğiniz sürece hiçbir şey değişmez.</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
+  <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} zaten silindi</value></data>
 </root>

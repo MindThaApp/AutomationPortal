@@ -614,6 +614,35 @@ public sealed class RunFileJournal
                                      && string.Equals(c.Path, full, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>Returns the destination path if this run already moved <paramref name="fromPath"/>, or null otherwise.</summary>
+    public string? FindMovedTarget(string fromPath)
+    {
+        string fullFrom;
+        try { fullFrom = Path.GetFullPath(fromPath); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return null; }
+        lock (_gate)
+        {
+            for (int i = _changes.Count - 1; i >= 0; i--)
+            {
+                var c = _changes[i];
+                if (c.Kind == FileChangeKind.Moved && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
+                    return c.Path;
+            }
+            return null;
+        }
+    }
+
+    /// <summary>True when this run already deleted or recycled <paramref name="path"/>.</summary>
+    public bool WasDeleted(string path)
+    {
+        string full;
+        try { full = Path.GetFullPath(path); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
+        lock (_gate)
+            return _changes.Any(c => c.Kind is FileChangeKind.Deleted or FileChangeKind.Recycled
+                                     && string.Equals(c.Path, full, StringComparison.OrdinalIgnoreCase));
+    }
+
     private bool Ignored(string full) => _ignoreRoot is not null && full.StartsWith(_ignoreRoot, StringComparison.OrdinalIgnoreCase);
 
     private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null)
