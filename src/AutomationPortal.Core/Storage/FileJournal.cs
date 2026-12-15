@@ -632,6 +632,24 @@ public sealed class RunFileJournal
         }
     }
 
+    /// <summary>Returns the destination path if this run already copied <paramref name="fromPath"/>, or null otherwise.</summary>
+    public string? FindCopiedTarget(string fromPath)
+    {
+        string fullFrom;
+        try { fullFrom = Path.GetFullPath(fromPath); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return null; }
+        lock (_gate)
+        {
+            for (int i = _changes.Count - 1; i >= 0; i--)
+            {
+                var c = _changes[i];
+                if (c.Kind == FileChangeKind.Created && !string.IsNullOrEmpty(c.From) && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
+                    return c.Path;
+            }
+            return null;
+        }
+    }
+
     /// <summary>True when this run already deleted or recycled <paramref name="path"/>.</summary>
     public bool WasDeleted(string path)
     {

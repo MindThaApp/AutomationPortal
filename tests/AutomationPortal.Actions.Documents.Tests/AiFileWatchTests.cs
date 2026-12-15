@@ -354,7 +354,7 @@ public class AiFileWatchActionTests : IDisposable
 
     internal static bool TryJunction(string link, string target)
     {
-        var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true });
+        using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true });
         p!.StandardOutput.ReadToEnd();
         p.WaitForExit();
         return p.ExitCode == 0 && Directory.Exists(link);

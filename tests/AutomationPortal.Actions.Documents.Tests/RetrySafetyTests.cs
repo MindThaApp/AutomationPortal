@@ -110,6 +110,41 @@ public sealed class RetrySafetyTests : IDisposable
     }
 
     [Fact]
+    public void RetriedMove_HonorsConflictModeReplace()
+    {
+        var src = Path.Combine(_srcDir, "note.txt");
+        var existingDst = Path.Combine(_dstDir, "note.txt");
+        File.WriteAllText(src, "replacement");
+        File.WriteAllText(existingDst, "old-content");
+
+        var result = Transfer.Run([src], _dstDir, "", ConflictMode.Replace, move: true, journal: NewJournal(), isRetry: true);
+
+        Assert.Single(result.Paths);
+        Assert.Equal(existingDst, result.Paths[0]);
+        Assert.Equal("replacement", File.ReadAllText(existingDst));
+        Assert.False(File.Exists(src));
+    }
+
+    [Fact]
+    public void RetriedMove_AfterCrossDriveCopyWhereSourceDeleteFailed_DoesNotDuplicateWithKeepBoth()
+    {
+        var src = Path.Combine(_srcDir, "archive.bin");
+        var alreadyCopied = Path.Combine(_dstDir, "archive.bin");
+        File.WriteAllText(src, "verified-payload");
+        File.WriteAllText(alreadyCopied, "verified-payload");
+
+        var journal = NewJournal();
+        journal.Copied(src, alreadyCopied);
+
+        var result = Transfer.Run([src], _dstDir, "", ConflictMode.KeepBoth, move: true, journal: journal, isRetry: true);
+
+        Assert.Single(result.Paths);
+        Assert.Equal(alreadyCopied, result.Paths[0]);
+        Assert.Single(Directory.GetFiles(_dstDir));
+        Assert.False(File.Exists(src));
+    }
+
+    [Fact]
     public async Task RetriedDelete_WhenJournalRecordedDeletion_IsIdempotentAndTouchesNothingElse()
     {
         var goneFile = Path.Combine(_srcDir, "already-gone.txt");

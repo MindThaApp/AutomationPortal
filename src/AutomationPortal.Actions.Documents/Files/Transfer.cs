@@ -71,6 +71,15 @@ public static class Transfer
                 }
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTFindCheck", Path.GetFileName(src)));
             }
+            if (isRetry && move && !isDir && journal?.FindCopiedTarget(src) is { } copiedTo && File.Exists(copiedTo))
+            {
+                // A prior cross-drive move already copied and verified the file, and only the source delete failed.
+                // Finish removing the source if possible instead of duplicating with KeepBoth.
+                TryDeleteFile(src);
+                if (!File.Exists(src)) journal.Moved(src, copiedTo);
+                results.Add(copiedTo);
+                continue;
+            }
             if (move) ProtectedPaths.Ensure(src, FileVerb.Move);
 
             var sub = ExpandSubfolder(subfolderTemplate, src);

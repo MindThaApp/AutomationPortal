@@ -77,7 +77,8 @@ public class HostHardeningTests
             await AiHostVerifier.ConnectVerifiedAsync(new DnsEndPoint("127.0.0.1", port), AiHostVerifier.ForThisPc(), null, default));
         await Assert.ThrowsAsync<HttpRequestException>(async () =>
             await AiHostVerifier.ConnectVerifiedAsync(new DnsEndPoint("localhost", port), AiHostVerifier.ForThisPc(), null, default));
-        _ = accepting;
+        listener.Stop();
+        try { await accepting; } catch { }
     }
 
     [Fact]
