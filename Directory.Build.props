@@ -17,6 +17,9 @@
     <!-- Microsoft.WindowsAppSDK.Foundation asks for an InteractiveExperiences version that nuget.org doesn't have; the next one is used. -->
     <NoWarn>$(NoWarn);NU1603</NoWarn>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(PathMap)' == ''">
     <PathMap>$(MSBuildThisFileDirectory)=/_/,C:\Dev\=/_/dev/</PathMap>
     <PathMap Condition="'$(NUGET_PACKAGES)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))=/_/nuget/</PathMap>
