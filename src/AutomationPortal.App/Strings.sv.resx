@@ -2808,4 +2808,55 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
   </data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Åtgärda automatisering</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Öppna den första automatiseringen som behöver uppmärksamhet.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Skapa en automatisering först innan du pausar.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Slå på minst en automatisering innan du pausar.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Återuppta alla</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Återuppta alla pausade automatiseringar.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} automatiseringar aktiva.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Alla automatiseringar är avstängda. Slå på en för att köra automatiskt.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Inga automatiseringar ännu. Skapa en för att köra genvägar automatiskt.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} automatiseringar behöver uppmärksamhet innan de kan köras.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 automatisering aktiv.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 automatisering behöver uppmärksamhet innan den kan köras.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Alla automatiseringar är pausade tills du återupptar dem.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Alla automatiseringar är pausade till {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} av {1} automatiseringar aktiva.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Slå på alla</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Slå på varje automatisering i din lista.</value>
+  </data>
 </root>

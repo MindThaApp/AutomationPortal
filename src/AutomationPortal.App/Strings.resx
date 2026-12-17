@@ -984,4 +984,55 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Fix automation</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Open the first automation that needs attention.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Create an automation first before pausing.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Turn on at least one automation before pausing.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Resume all</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Resume all paused automations so they can run again.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} automations active.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>All automations are turned off. Turn one on to run it automatically.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>No automations yet. Create one to run shortcuts automatically.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} automations need attention before they can run.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 automation active.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 automation needs attention before it can run.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>All automations are paused until you resume them.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>All automations are paused until {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} of {1} automations active.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Turn all on</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Turn on every automation in your list.</value>
+  </data>
 </root>

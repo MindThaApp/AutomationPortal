@@ -2808,4 +2808,55 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro пока недоступен для покупки. Мы сообщим вам</value>
   </data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Исправить автоматизацию</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Открыть первую автоматизацию, требующую внимания.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Сначала создайте автоматизацию, прежде чем ставить на паузу.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Включите хотя бы одну автоматизацию, прежде чем ставить на паузу.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Возобновить все</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Возобновить все приостановленные автоматизации.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} автоматизаций активно.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Все автоматизации выключены. Включите хотя бы одну для автоматического запуска.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Автоматизаций пока нет. Создайте одну, чтобы запускать сценарии автоматически.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} автоматизаций требуют внимания перед запуском.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 автоматизация активна.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 автоматизация требует внимания перед запуском.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Все автоматизации приостановлены, пока вы их не возобновите.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Все автоматизации приостановлены до {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>Активно {0} из {1} автоматизаций.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Включить все</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Включить каждую автоматизацию в списке.</value>
+  </data>
 </root>

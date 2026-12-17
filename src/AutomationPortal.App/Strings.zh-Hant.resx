@@ -2808,4 +2808,55 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚未開放購買。開放時我們會通知您</value>
   </data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>修復自動化</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>開啟第一項需要處理的自動化。</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>請先建立自動化，然後再暫停。</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>請先開啟至少一項自動化，然後再暫停。</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>全部恢復</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>恢復所有已暫停的自動化。</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} 項自動化已啟用。</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>所有自動化均已關閉。開啟至少一項即可自動執行。</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>尚無自動化。建立一個即可自動執行捷徑。</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>有 {0} 項自動化需要先處理才能執行。</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 項自動化已啟用。</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>有 1 項自動化需要先處理才能執行。</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>所有自動化皆已暫停，直到您恢復為止。</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>所有自動化已暫停至 {0}。</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>已啟用 {0}/{1} 項自動化。</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>全部開啟</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>開啟清單中的所有自動化。</value>
+  </data>
 </root>

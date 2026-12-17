@@ -2808,4 +2808,55 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro henüz satın alınamıyor. Hazır olduğunda size haber vereceğiz</value>
   </data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Otomasyonu düzelt</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>İlgilenilmesi gereken ilk otomasyonu açın.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Duraklatmadan önce bir otomasyon oluşturun.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Duraklatmadan önce en az bir otomasyonu açın.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Tümünü sürdür</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Duraklatılmış tüm otomasyonları yeniden etkinleştir.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} otomasyon etkin.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Tüm otomasyonlar kapalı. Otomatik çalışması için en az birini açın.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Henüz otomasyon yok. Kısayolları otomatik çalıştırmak için bir tane oluşturun.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} otomasyon çalışmadan önce ilgilenilmesini gerektiriyor.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 otomasyon etkin.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 otomasyon çalışmadan önce ilgilenilmesini gerektiriyor.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Siz devam ettirene kadar tüm otomasyonlar duraklatıldı.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Tüm otomasyonlar {0} saatine kadar duraklatıldı.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{1} otomasyondan {0} tanesi etkin.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Tümünü aç</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Listenizdeki her otomasyonu açın.</value>
+  </data>
 </root>

@@ -2808,4 +2808,55 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>إصدار Pro غير متاح للشراء بعد. سنُعلمك عندما يتوفر</value>
   </data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>إصلاح الأتمتة</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>افتح أول أتمتة تحتاج إلى انتباه.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>أنشئ أتمتة أولاً قبل الإيقاف المؤقت.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>فعّل أتمتة واحدة على الأقل قبل الإيقاف المؤقت.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>استئناف الكل</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>استئناف جميع الأتمتة المتوقفة مؤقتاً لتعمل مجدداً.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} أتمتة نشطة.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>جميع الأتمتة متوقفة. فعّل واحدة لتشغيلها تلقائياً.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>لا توجد أتمتة بعد. أنشئ واحدة لتشغيل الاختصارات تلقائياً.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} أتمتة تحتاج إلى انتباه قبل أن تتمكن من التشغيل.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>أتمتة واحدة نشطة.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>أتمتة واحدة تحتاج إلى انتباه قبل أن تتمكن من التشغيل.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>جميع الأتمتة متوقفة مؤقتاً حتى تستأنفها.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>جميع الأتمتة متوقفة مؤقتاً حتى {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} من {1} أتمتة نشطة.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>تفعيل الكل</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>تفعيل كل أتمتة في قائمتك.</value>
+  </data>
 </root>

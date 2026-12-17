@@ -2808,4 +2808,55 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। उपलब्ध होने पर हम आपको बताएँगे</value>
   </data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>ऑटोमेशन ठीक करें</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>ध्यान देने की ज़रूरत वाला पहला ऑटोमेशन खोलें।</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>रोकने से पहले एक ऑटोमेशन बनाएं।</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>रोकने से पहले कम से कम एक ऑटोमेशन चालू करें।</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>सभी फिर से शुरू करें</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>रुके हुए सभी ऑटोमेशन फिर से शुरू करें।</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} ऑटोमेशन सक्रिय हैं।</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>सभी ऑटोमेशन बंद हैं। अपने आप चलाने के लिए कम से कम एक चालू करें।</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>अभी कोई ऑटोमेशन नहीं है। शॉर्टकट अपने आप चलाने के लिए एक बनाएं।</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>चलने से पहले {0} ऑटोमेशन पर ध्यान देने की ज़रूरत है।</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 ऑटोमेशन सक्रिय है।</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>चलने से पहले 1 ऑटोमेशन पर ध्यान देने की ज़रूरत है।</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>जब तक आप फिर से शुरू नहीं करते, सभी ऑटोमेशन रुके हुए हैं।</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>सभी ऑटोमेशन {0} तक रुके हुए हैं।</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{1} में से {0} ऑटोमेशन सक्रिय हैं।</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>सभी चालू करें</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>अपनी सूची के सभी ऑटोमेशन चालू करें।</value>
+  </data>
 </root>

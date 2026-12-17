@@ -22,6 +22,7 @@ public partial class AutomationsPage : UserControl, IAppPage
     private bool _loading;
     private bool _reloadQueued;
     private bool _subscribed;
+    private AutomationsPageModel? _pageState;
     private RunResult? _testResult;
 
     public AutomationsPage(AppHost host)
@@ -98,11 +99,8 @@ public partial class AutomationsPage : UserControl, IAppPage
 
     private void RefreshPaused()
     {
-        _loading = true;
-        var paused = _host.Settings.Current.AutomationsPaused;
-        PauseToggle.IsChecked = paused;
-        PausedBar.Visibility = paused ? Visibility.Visible : Visibility.Collapsed;
-        _loading = false;
+        var automations = _host.Library.Automations.OrderBy(a => a.CreatedAt).ToList();
+        ApplyPageState(EvaluateState(automations));
     }
 
     private void OnPauseToggle(object sender, RoutedEventArgs e)
@@ -112,16 +110,104 @@ public partial class AutomationsPage : UserControl, IAppPage
         _host.Settings.Update(s => { s.AutomationsPaused = paused; s.AutomationsPausedUntil = null; });
     }
 
+    private AutomationsPageModel EvaluateState(IReadOnlyList<Automation> automations)
+    {
+        var enabledCount = 0;
+        var problemCount = 0;
+        Guid? firstProblemId = null;
+        foreach (var a in automations)
+        {
+            if (!a.Enabled) continue;
+            enabledCount++;
+            var sentence = AutomationSentence.Build(a, _host.Triggers, _host.Conditions, _host.Library);
+            var status = _host.TriggerHost.Automations.GetStatus(a.Id);
+            if (sentence.TriggerMissing || sentence.ShortcutMissing || status.Error is { Length: > 0 })
+            {
+                problemCount++;
+                firstProblemId ??= a.Id;
+            }
+        }
+
+        var settings = _host.Settings.Current;
+        return AutomationsPageStateModel.Evaluate(new AutomationsPageInput(
+            TotalCount: automations.Count,
+            EnabledCount: enabledCount,
+            ProblemCount: problemCount,
+            AutomationsPaused: settings.AutomationsPaused,
+            AutomationsPausedUntil: settings.AutomationsPausedUntil,
+            Now: DateTimeOffset.Now,
+            FirstProblemAutomationId: firstProblemId));
+    }
+
+    private void ApplyPageState(AutomationsPageModel model)
+    {
+        _pageState = model;
+        _loading = true;
+        SubtitleText.Text = model.StatusLine;
+        PauseToggle.Visibility = model.ShowPauseToggle ? Visibility.Visible : Visibility.Collapsed;
+        PauseToggle.IsEnabled = model.PauseToggleEnabled;
+        PauseToggle.IsChecked = model.PauseToggleChecked;
+        PauseToggle.ToolTip = model.PauseToggleTooltip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(PauseToggle, model.PauseToggleTooltip);
+        NewAutomationButton.Appearance = model.NewAutomationIsPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary;
+
+        StatusBanner.Visibility = model.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
+        if (model.ShowStatusBanner)
+        {
+            StatusBannerText.Text = model.StatusLine;
+            StatusBannerActionButton.Content = model.PrimaryActionLabel;
+            StatusBannerActionButton.ToolTip = model.PrimaryActionTooltip;
+            System.Windows.Automation.AutomationProperties.SetName(StatusBannerActionButton, model.PrimaryActionLabel);
+            System.Windows.Automation.AutomationProperties.SetHelpText(StatusBannerActionButton, model.PrimaryActionTooltip);
+
+            var (bgKey, fgKey, icon, actionIcon) = model.BannerSeverity switch
+            {
+                AutomationsBannerSeverity.Critical => ("DsCriticalBackgroundBrush", "DsCriticalBrush", SymbolRegular.ErrorCircle24, SymbolRegular.Wrench24),
+                AutomationsBannerSeverity.Caution => ("DsCautionBackgroundBrush", "DsCautionBrush", SymbolRegular.PauseCircle24, SymbolRegular.Play20),
+                _ => ("DsCardBrush", "DsTextSecondaryBrush", SymbolRegular.Info24, SymbolRegular.Play20),
+            };
+            StatusBanner.SetResourceReference(Border.BackgroundProperty, bgKey);
+            StatusBannerIcon.SetResourceReference(Control.ForegroundProperty, fgKey);
+            StatusBannerIcon.Symbol = icon;
+            StatusBannerActionButton.Icon = new SymbolIcon(actionIcon);
+        }
+
+        EmptyReveal.Set(EmptyState, model.ShowEmptyState);
+        _loading = false;
+    }
+
+    private void OnStatusBannerAction(object sender, RoutedEventArgs e)
+    {
+        if (_pageState is null) return;
+        switch (_pageState.PrimaryAction)
+        {
+            case AutomationsPrimaryAction.ResumeAll:
+                _host.Settings.Update(s => { s.AutomationsPaused = false; s.AutomationsPausedUntil = null; });
+                break;
+            case AutomationsPrimaryAction.EnableAll:
+                foreach (var a in _host.Library.Automations.ToList())
+                {
+                    if (!a.Enabled) SetEnabled(a, true);
+                }
+                break;
+            case AutomationsPrimaryAction.FixFirstProblem:
+                var target = _pageState.FirstProblemAutomationId is { } id
+                    ? _host.Library.Automations.FirstOrDefault(a => a.Id == id)
+                    : _host.Library.Automations.FirstOrDefault(a => a.Enabled);
+                if (target is not null) _ = EditAsync(target);
+                break;
+        }
+    }
+
     // ---- list ------------------------------------------------------------------------------
 
     private void Reload()
     {
-        RefreshPaused();
         var automations = _host.Library.Automations.OrderBy(a => a.CreatedAt).ToList();
+        var model = EvaluateState(automations);
+        ApplyPageState(model);
         RowsHost.Children.Clear();
-        EmptyReveal.Set(EmptyState, automations.Count == 0);
-        SubtitleText.Text = automations.Count switch { 0 => "Run shortcuts automatically.", 1 => "1 automation", _ => $"{automations.Count} automations" };
-        if (automations.Count == 0) return;
+        if (!model.ShowList) return;
 
         var all = _host.History.Query(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords }).Where(r => r.Source == RunSource.Automation).ToList();
         var recent = all.Take(400).ToList();
