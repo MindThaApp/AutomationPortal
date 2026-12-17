@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>O Pro ainda não está disponível para compra. Avisaremos você</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>O limite de atalhos do seu plano atual foi atingido. Faça upgrade para adicionar mais.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Este modelo estará disponível em breve e ainda não pode ser configurado.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Crie um novo atalho do zero.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importe um atalho de um arquivo .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Abrir atalhos</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Veja os atalhos que você adicionou.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Todos os {0} atalhos da Galeria já estão na sua biblioteca.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>O atalho da Galeria já está na sua biblioteca.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Você tem {0} de {1} atalhos no seu plano atual. Faça upgrade para adicionar mais da Galeria.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>O limite de atalhos do seu plano atual foi atingido. Faça upgrade para adicionar mais da Galeria.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Nenhum atalho pronto está disponível na Galeria no momento.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} atalhos prontos para adicionar.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 atalho pronto para adicionar.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} atalhos prontos ({1} já na sua biblioteca).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Ver planos</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Veja planos para desbloquear mais atalhos.</value></data>
 </root>

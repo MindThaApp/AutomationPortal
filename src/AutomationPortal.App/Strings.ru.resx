@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro пока недоступен для покупки. Мы сообщим вам</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Достигнут лимит команд на текущем тарифе. Обновите тариф, чтобы добавить больше.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Этот шаблон скоро появится и пока недоступен для настройки.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Создать новую команду с нуля.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Импортировать команду из файла .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Открыть команды</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Открыть добавленные команды.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Все {0} команд из Галереи уже есть в вашей библиотеке.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Команда из Галереи уже есть в вашей библиотеке.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>У вас {0} из {1} команд на текущем тарифе. Перейдите на более высокий тариф, чтобы добавлять новые.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Достигнут лимит команд на текущем тарифе. Перейдите на более высокий тариф, чтобы добавлять новые.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Сейчас в Галерее нет готовых быстрых команд.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} готовых команд доступны для добавления.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 готовая команда доступна для добавления.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} готовых команд ({1} уже в вашей библиотеке).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Посмотреть тарифы</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Посмотреть тарифы для добавления большего числа команд.</value></data>
 </root>

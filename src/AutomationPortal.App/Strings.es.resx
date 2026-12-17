@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro aún no está disponible para comprar. Te avisaremos</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Se alcanzó el límite de atajos de tu plan actual. Actualiza para añadir más.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Esta plantilla estará disponible pronto y aún no se puede configurar.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Crea un nuevo atajo desde cero.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importa un atajo desde un archivo .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Abrir atajos</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Ver los atajos que has añadido.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Los {0} atajos de la Galería ya están en tu biblioteca.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>El atajo de la Galería ya está en tu biblioteca.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Tienes {0} de {1} atajos en tu plan actual. Actualiza tu plan para añadir más desde la Galería.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Se alcanzó el límite de atajos de tu plan actual. Actualiza tu plan para añadir más desde la Galería.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>No hay atajos listos para usar disponibles en la Galería en este momento.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} atajos listos para añadir.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 atajo listo para añadir.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} atajos listos para usar ({1} ya están en tu biblioteca).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Ver planes</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Ver planes para desbloquear más atajos.</value></data>
 </root>

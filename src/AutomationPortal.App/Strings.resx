@@ -984,4 +984,20 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Your current plan&apos;s shortcut limit is reached. Upgrade to add more.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>This template is coming soon and cannot be set up yet.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Build a new shortcut from scratch.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Import a shortcut from an .autoportal file.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Open shortcuts</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>View the shortcuts you have added.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>All {0} Gallery shortcuts are already in your library.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>The Gallery shortcut is already in your library.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>You have {0} of {1} shortcuts on your current plan. Upgrade to add more from the Gallery.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Your current plan&apos;s shortcut limit is reached. Upgrade to add more from the Gallery.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>No ready-made shortcuts are available in the Gallery right now.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} ready-made shortcuts ready to add.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 ready-made shortcut ready to add.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} ready-made shortcuts ({1} already in your library).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>See plans</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>View plans to unlock more shortcuts.</value></data>
 </root>

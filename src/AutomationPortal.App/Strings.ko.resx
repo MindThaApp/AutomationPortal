@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro는 아직 구매할 수 없습니다. 준비되면 알려드리겠습니다</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>현재 플랜의 단축어 한도에 도달했습니다. 업그레이드하여 더 추가하세요.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>이 템플릿은 곧 출시될 예정이며 아직 설정할 수 없습니다.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>새 단축어를 처음부터 만듭니다.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>.autoportal 파일에서 단축어를 가져옵니다.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>단축어 열기</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>추가한 단축어를 확인합니다.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>갤러리 단축어 {0}개가 모두 이미 라이브러리에 있습니다.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>갤러리 단축어가 이미 라이브러리에 있습니다.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>현재 플랜의 단축어 한도({0}/{1})에 도달했습니다. 갤러리에서 더 추가하려면 업그레이드하세요.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>현재 플랜의 단축어 한도에 도달했습니다. 갤러리에서 더 추가하려면 업그레이드하세요.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>현재 갤러리에 사용할 수 있는 기본 단축어가 없습니다.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>추가할 수 있는 기본 단축어 {0}개.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>추가할 수 있는 기본 단축어 1개.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>기본 단축어 {0}개 ({1}개는 이미 라이브러리에 있음).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>플랜 보기</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>더 많은 단축어를 잠금 해제할 플랜을 확인합니다.</value></data>
 </root>

@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚未開放購買。開放時我們會通知您</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>已達目前方案的捷徑上限。升級即可新增更多。</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>此範本即將推出，暫時無法設定。</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>從頭開始建立新的捷徑。</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>從 .autoportal 檔案匯入捷徑。</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>開啟捷徑</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>檢視您已新增的捷徑。</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>全部 {0} 個圖庫捷徑都已在您的資料庫中。</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>該圖庫捷徑已在您的資料庫中。</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>目前方案已使用 {0}/{1} 個捷徑。升級方案即可從圖庫新增更多。</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>已達目前方案的捷徑上限。升級方案即可從圖庫新增更多。</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>圖庫中目前沒有可用的現成捷徑。</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} 個現成捷徑可供新增。</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 個現成捷徑可供新增。</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} 個現成捷徑（{1} 個已在您的資料庫中）。</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>檢視方案</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>檢視方案以解鎖更多捷徑。</value></data>
 </root>

@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚不可购买。有消息时我们会通知您</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>已达到当前方案的快捷方式上限。升级即可添加更多。</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>此模板即将推出，暂时无法设置。</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>从头开始创建新的快捷方式。</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>从 .autoportal 文件导入快捷方式。</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>打开快捷方式</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>查看您已添加的快捷方式。</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>全部 {0} 个图库快捷方式都已在您的库中。</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>该图库快捷方式已在您的库中。</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>当前方案已使用 {0}/{1} 个快捷方式。升级方案即可从图库添加更多。</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>已达到当前方案的快捷方式上限。升级方案即可从图库添加更多。</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>图库中目前没有可用的现成快捷方式。</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} 个现成快捷方式可供添加。</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 个现成快捷方式可供添加。</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} 个现成快捷方式（{1} 个已在您的库中）。</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>查看方案</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>查看方案以解锁更多快捷方式。</value></data>
 </root>

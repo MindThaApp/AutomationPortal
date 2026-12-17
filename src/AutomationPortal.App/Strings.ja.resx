@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>現在のプランのショートカット上限に達しています。アップグレードして追加してください。</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>このテンプレートは近日公開予定のため、まだ設定できません。</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>新しいショートカットを最初から作成します。</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>.autoportal ファイルからショートカットを読み込みます。</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>ショートカットを開く</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>追加したショートカットを表示します。</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>ギャラリーのショートカット {0} 件はすべてライブラリに追加されています。</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>ギャラリーのショートカットはすでにライブラリに追加されています。</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>現在のプランの上限（{0}/{1}件）に達しています。さらに追加するにはアップグレードしてください。</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>現在のプランのショートカット上限に達しています。さらに追加するにはアップグレードしてください。</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>現在ギャラリーに利用可能な既製ショートカットはありません。</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>追加可能な既製ショートカットが {0} 件あります。</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>追加可能な既製ショートカットが 1 件あります。</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} 件の既製ショートカット（{1} 件は追加済み）。</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>プランを見る</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>プランを確認してさらに多くのショートカットを利用します。</value></data>
 </root>

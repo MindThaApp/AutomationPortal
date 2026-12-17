@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ist noch nicht zum Kauf verfügbar. Wir geben Ihnen Bescheid</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Das Kurzbefehl-Limit Ihres aktuellen Tarifs ist erreicht. Führen Sie ein Upgrade durch, um weitere hinzuzufügen.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Diese Vorlage erscheint bald und kann noch nicht eingerichtet werden.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Einen neuen Kurzbefehl von Grund auf erstellen.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Einen Kurzbefehl aus einer .autoportal-Datei importieren.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Kurzbefehle öffnen</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Ihre hinzugefügten Kurzbefehle anzeigen.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Alle {0} Galerie-Kurzbefehle befinden sich bereits in Ihrer Bibliothek.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Der Galerie-Kurzbefehl befindet sich bereits in Ihrer Bibliothek.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Sie haben {0} von {1} Kurzbefehlen in Ihrem aktuellen Tarif. Führen Sie ein Upgrade durch, um weitere hinzuzufügen.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Das Kurzbefehl-Limit Ihres aktuellen Tarifs ist erreicht. Führen Sie ein Upgrade durch, um weitere hinzuzufügen.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>In der Galerie sind derzeit keine fertigen Kurzbefehle verfügbar.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} fertige Kurzbefehle zum Hinzufügen bereit.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 fertiger Kurzbefehl zum Hinzufügen bereit.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} fertige Kurzbefehle ({1} bereits in Ihrer Bibliothek).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Tarife anzeigen</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Tarife anzeigen, um mehr Kurzbefehle freizuschalten.</value></data>
 </root>

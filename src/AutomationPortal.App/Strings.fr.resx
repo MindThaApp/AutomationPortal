@@ -2808,4 +2808,20 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro n&apos;est pas encore disponible à l&apos;achat. Nous vous tiendrons informé</value>
   </data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>La limite de raccourcis de votre offre actuelle est atteinte. Passez à une offre supérieure pour en ajouter.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Ce modèle arrive bientôt et ne peut pas encore être configuré.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Créer un nouveau raccourci à partir de zéro.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importer un raccourci depuis un fichier .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Ouvrir les raccourcis</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Afficher les raccourcis que vous avez ajoutés.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Les {0} raccourcis de la Galerie sont déjà dans votre bibliothèque.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Le raccourci de la Galerie est déjà dans votre bibliothèque.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Vous avez {0} raccourcis sur {1} dans votre offre actuelle. Passez à une offre supérieure pour en ajouter d&apos;autres.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>La limite de raccourcis de votre offre actuelle est atteinte. Passez à une offre supérieure pour en ajouter d&apos;autres.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Aucun raccourci prêt à l&apos;emploi n&apos;est disponible dans la Galerie pour le moment.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} raccourcis prêts à ajouter.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 raccourci prêt à ajouter.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} raccourcis prêts à l&apos;emploi ({1} déjà dans votre bibliothèque).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Voir les offres</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Afficher les offres pour débloquer plus de raccourcis.</value></data>
 </root>
