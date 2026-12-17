@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using AutomationPortal.Actions.Documents;
 using AutomationPortal.Ai.Windows;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 using Wpf.Ui.Controls;
 using Button = Wpf.Ui.Controls.Button;
@@ -76,7 +77,7 @@ public sealed class AiSettingsPanel : UserControl
     private UIElement HostCard(AiProviderStore store, string defaultId)
     {
         var id = AiProviderIds.PortalAiHost;
-        var state = _hostState;
+        var model = AiSettingsState.EvaluateHost(_hostState, id == defaultId, store.HasHostToken, _hostBusy, _hostNote);
         var name = Strings.Get("AiSettingsPanel_HostName");
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
@@ -98,58 +99,56 @@ public sealed class AiSettingsPanel : UserControl
             nameLine.Children.Add(badge);
         }
         texts.Children.Add(nameLine);
-        string status;
-        if (_hostNote is not null) status = _hostNote;
-        else if (state is null) status = Strings.Get("AiSettingsPanel_CheckingThisPC");
-        else if (state.IsReady)
-            status = state.Capabilities is { ModelName: { } model, ContextTokens: > 0 and var ctx }
-                ? Strings.Format("AiSettingsPanel_HostReady", model, ctx)
-                : Strings.Get("AiSettingsPanel_HostReadyNoDetail");
-        else status = HostStatus(state);
-        texts.Children.Add(Text(status));
-        if (state is not null && !state.IsReady && _hostNote is null) texts.Children.Add(Text(Strings.Get("AiSettingsPanel_HostHint")));
+        texts.Children.Add(Text(model.StatusLine));
+        if (model.ShowHint) texts.Children.Add(Text(Strings.Get("AiSettingsPanel_HostHint")));
         grid.Children.Add(texts);
 
         var narrowHost = ActualWidth > 0 && ActualWidth < 560;
         var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = narrowHost ? HorizontalAlignment.Left : HorizontalAlignment.Right, Margin = narrowHost ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0) };
-        void Add(string text, Action click, bool primary = false)
+        void Add(string text, Action click, bool primary = false, bool enabled = true)
         {
-            var button = new Button { Content = text, IsEnabled = !_hostBusy, Margin = new Thickness(0, 2, 8, 2), Appearance = primary ? ControlAppearance.Primary : ControlAppearance.Secondary };
+            var button = new Button { Content = text, IsEnabled = enabled, Margin = new Thickness(0, 2, 8, 2), Appearance = primary ? ControlAppearance.Primary : ControlAppearance.Secondary };
             System.Windows.Automation.AutomationProperties.SetName(button, text + ", " + name);
+            if (!enabled && model.DisabledReason is not null)
+            {
+                button.ToolTip = model.DisabledReason;
+                System.Windows.Automation.AutomationProperties.SetHelpText(button, model.DisabledReason);
+            }
             button.Click += (_, _) => click();
             right.Children.Add(button);
         }
-        if (state is not null)
+        if (model.PrimaryAction != HostPrimaryAction.None && model.PrimaryLabel is not null)
         {
-            switch (state.Phase)
+            switch (model.PrimaryAction)
             {
-                case PortalAiHostPhase.NotInstalled:
-                    Add(Strings.Get("GetAiReady_Get"), () =>
+                case HostPrimaryAction.Get:
+                    Add(model.PrimaryLabel, () =>
                     {
                         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(PortalAiHostConstants.StoreUri) { UseShellExecute = true }); }
                         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
-                    }, primary: true);
+                    }, primary: true, enabled: model.PrimaryEnabled);
                     break;
-                case PortalAiHostPhase.NotRunning or PortalAiHostPhase.NoModel:
-                    Add(Strings.Get("GetAiReady_Start"), () => _ = HostRunAsync(Strings.Get("GetAiReady_Starting"), () => Store.Host.StartAsync()), primary: true);
+                case HostPrimaryAction.Start:
+                    Add(model.PrimaryLabel, () => _ = HostRunAsync(Strings.Get("GetAiReady_Starting"), () => Store.Host.StartAsync()), primary: true, enabled: model.PrimaryEnabled);
                     break;
-                case PortalAiHostPhase.NeedsAccess or PortalAiHostPhase.AccessRemoved:
-                    Add(Strings.Get("GetAiReady_Allow"), () => _ = HostRunAsync(Strings.Get("GetAiReady_Waiting"), async () =>
+                case HostPrimaryAction.Allow:
+                    Add(model.PrimaryLabel, () => _ = HostRunAsync(Strings.Get("GetAiReady_Waiting"), async () =>
                     {
                         var session = Store.Host;
                         var result = await session.RequestAccessAsync(typeof(AiSettingsPanel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
                         var after = await session.GetStateAsync();
                         return result.Outcome == PortalAiHostAccessOutcome.Approved ? after : after with { Message = result.Message };
-                    }), primary: true);
+                    }), primary: true, enabled: model.PrimaryEnabled);
                     break;
-                case PortalAiHostPhase.Ready when id != defaultId:
-                    Add(Strings.Get("AiSettingsPanel_UseAsDefault"), () => { Store.Update(c => { c.DefaultProvider = id; c.DefaultChosen = true; }); Rebuild(); }, primary: true);
+                case HostPrimaryAction.UseAsDefault:
+                    Add(model.PrimaryLabel, () => { Store.Update(c => { c.DefaultProvider = id; c.DefaultChosen = true; }); Rebuild(); }, primary: true, enabled: model.PrimaryEnabled);
                     break;
             }
-            if (store.HasHostToken)
-                Add(Strings.Get("AiSettingsPanel_HostForget"), () => _ = HostRunAsync(null, async () => { await Store.Host.ForgetAsync(); return await Store.Host.GetStateAsync(); }));
-            Add(Strings.Get("AiSettingsPanel_HostRefresh"), () => _ = RefreshHostAsync());
         }
+        if (model.ShowForget)
+            Add(Strings.Get("AiSettingsPanel_HostForget"), () => _ = HostRunAsync(null, async () => { await Store.Host.ForgetAsync(); return await Store.Host.GetStateAsync(); }), enabled: model.SecondaryEnabled);
+        if (model.ShowRefresh)
+            Add(Strings.Get("AiSettingsPanel_HostRefresh"), () => _ = RefreshHostAsync(), enabled: model.SecondaryEnabled);
         Grid.SetRow(right, narrowHost ? 1 : 0);
         Grid.SetColumn(right, narrowHost ? 0 : 1);
         Grid.SetColumnSpan(right, narrowHost ? 2 : 1);
@@ -159,12 +158,7 @@ public sealed class AiSettingsPanel : UserControl
     }
 
     /// <summary>The Portal AI Host card's status line. This page is Settings › AI itself, so it never names that page.</summary>
-    internal static string HostStatus(PortalAiHostState state) => state.Phase switch
-    {
-        PortalAiHostPhase.NotInstalled => Strings.Get("AiSettingsPanel_HostNotInstalled"),
-        PortalAiHostPhase.NeedsAccess => Strings.Get("AiSettingsPanel_HostNeedsAccess"),
-        _ => PortalAiHostProvider.Describe(state).TrimEnd('.') + ".",
-    };
+    internal static string HostStatus(PortalAiHostState state) => AiSettingsState.HostStatus(state);
 
     private async Task HostRunAsync(string? progress, Func<Task<PortalAiHostState>> work)
     {
@@ -197,8 +191,13 @@ public sealed class AiSettingsPanel : UserControl
     {
         var id = AiProviderIds.WindowsAi;
         var settings = store.Get(id);
-        var state = _windowsAiState;
-        var available = state?.IsAvailable == true;
+        var model = AiSettingsState.EvaluateWindowsAi(
+            _windowsAiState,
+            settings.Enabled,
+            id == defaultId,
+            store.SetupProblem(defaultId) is not null,
+            _windowsAiBusy,
+            _windowsAiProgress);
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
         var grid = new Grid();
@@ -209,29 +208,24 @@ public sealed class AiSettingsPanel : UserControl
         var texts = new StackPanel();
         var nameLine = new WrapPanel();
         nameLine.Children.Add(Text(WindowsAiProvider.Info.Name, false, 14, FontWeights.SemiBold, wrap: true));
-        var suggested = available && id != defaultId && store.SetupProblem(defaultId) is not null;
-        if (id == defaultId || suggested)
+        if (model.ShowDefaultBadge || model.ShowSuggestedBadge)
         {
             var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 1, 8, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             badge.SetResourceReference(Border.BackgroundProperty, "DsAccentBrush");
-            var b = Text(Strings.Get(id == defaultId ? "AiSettingsPanel_DefaultBadge" : "AiSettingsPanel_SuggestedBadge"), false, 11, wrap: false);
+            var b = Text(Strings.Get(model.ShowDefaultBadge ? "AiSettingsPanel_DefaultBadge" : "AiSettingsPanel_SuggestedBadge"), false, 11, wrap: false);
             b.SetResourceReference(TextBlock.ForegroundProperty, "DsOnAccentTextBrush");
             badge.Child = b;
             nameLine.Children.Add(badge);
         }
         texts.Children.Add(nameLine);
-        var status = _windowsAiProgress
-            ?? (state is null ? Strings.Get("AiSettingsPanel_CheckingThisPC")
-                : available ? (settings.Enabled ? Strings.Get("AiSettingsPanel_ReadyToUseFree") : Strings.Get("AiSettingsPanel_AvailableOnThisPC"))
-                : state.Reason + ".");
-        texts.Children.Add(Text(status));
+        texts.Children.Add(Text(model.StatusLine));
         grid.Children.Add(texts);
 
         var narrowWinAi = ActualWidth > 0 && ActualWidth < 560;
         var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = narrowWinAi ? HorizontalAlignment.Left : HorizontalAlignment.Right, Margin = narrowWinAi ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0) };
-        if (state is not null && WindowsAiProvider.CanGetReady(state))
+        if (model.PrimaryAction == WindowsAiPrimaryAction.GetItReady && model.PrimaryLabel is not null)
         {
-            var ready = new Button { Content = Strings.Get("AiSettingsPanel_GetItReady"), IsEnabled = !_windowsAiBusy, Margin = new Thickness(0, 0, 8, 0), Appearance = ControlAppearance.Primary };
+            var ready = new Button { Content = model.PrimaryLabel, IsEnabled = model.PrimaryEnabled, Margin = new Thickness(0, 0, 8, 0), Appearance = ControlAppearance.Primary };
             ready.Click += async (_, _) =>
             {
                 _windowsAiBusy = true;
@@ -247,14 +241,19 @@ public sealed class AiSettingsPanel : UserControl
             };
             right.Children.Add(ready);
         }
-        if (available && id != defaultId && settings.Enabled)
+        if (model.PrimaryAction == WindowsAiPrimaryAction.UseAsDefault && model.PrimaryLabel is not null)
         {
-            var make = new Button { Content = Strings.Get("AiSettingsPanel_UseAsDefault"), Margin = new Thickness(0, 0, 8, 0) };
+            var make = new Button { Content = model.PrimaryLabel, IsEnabled = model.PrimaryEnabled, Margin = new Thickness(0, 0, 8, 0) };
             make.Click += (_, _) => { Store.Update(c => { c.DefaultProvider = id; c.DefaultChosen = true; }); Rebuild(); };
             right.Children.Add(make);
         }
-        var toggle = new ToggleSwitch { IsEnabled = available, IsChecked = available && settings.Enabled, VerticalAlignment = VerticalAlignment.Center };
-        System.Windows.Automation.AutomationProperties.SetName(toggle, available ? "Turn on " + WindowsAiProvider.Info.Name : WindowsAiProvider.Info.Name + ", not available: " + state?.Reason);
+        var toggle = new ToggleSwitch { IsEnabled = model.ToggleEnabled, IsChecked = model.ToggleChecked, VerticalAlignment = VerticalAlignment.Center };
+        System.Windows.Automation.AutomationProperties.SetName(toggle, model.ToggleEnabled ? "Turn on " + WindowsAiProvider.Info.Name : WindowsAiProvider.Info.Name + ", " + model.ToggleDisabledReason);
+        if (!model.ToggleEnabled && model.ToggleDisabledReason is not null)
+        {
+            toggle.ToolTip = model.ToggleDisabledReason;
+            System.Windows.Automation.AutomationProperties.SetHelpText(toggle, model.ToggleDisabledReason);
+        }
         toggle.Click += (_, _) =>
         {
             var on = toggle.IsChecked == true;
@@ -275,24 +274,11 @@ public sealed class AiSettingsPanel : UserControl
         return card;
     }
     /// <summary>The line under a provider's name. Wording for this page: it is already on Settings › AI, so it says what to do, not where.</summary>
-    public static string StatusText(AiProviderInfo info, AiProviderSettings settings, bool hasKey, string endpoint, bool ready)
-    {
-        if (ready) return Strings.Get("AiSettingsPanel_ReadyToUse");
-        var isClaude = info.Id == AiProviderIds.Claude;
-        if (!isClaude && !settings.Enabled) return Strings.Get("AiSettingsPanel_TurnedOff");
-        var name = ShortName(info);
-        if (info.NeedsKey && !hasKey) return $"Add your key to start using {name}.";
-        if (info.NeedsEndpoint && string.IsNullOrWhiteSpace(endpoint)) return $"Enter the address to start using {name}.";
-        if (info.UsesDeployment && string.IsNullOrWhiteSpace(settings.Deployment)) return $"Enter the deployment name to start using {name}.";
-        return $"Finish setting up {name} to start using it.";
-    }
+    public static string StatusText(AiProviderInfo info, AiProviderSettings settings, bool hasKey, string endpoint, bool ready) =>
+        AiSettingsState.EvaluateProvider(info, settings, hasKey, endpoint, ready, isDefault: false).StatusLine;
 
     /// <summary>"Claude (Anthropic)" becomes "Claude".</summary>
-    public static string ShortName(AiProviderInfo info)
-    {
-        var i = info.Name.IndexOf(" (", StringComparison.Ordinal);
-        return i > 0 ? info.Name[..i] : info.Name;
-    }
+    public static string ShortName(AiProviderInfo info) => AiSettingsState.ShortName(info);
 
     private UIElement Card(AiProviderInfo info, AiProviderStore store, string defaultId)
     {
@@ -301,6 +287,7 @@ public sealed class AiSettingsPanel : UserControl
         var settings = store.Get(id);
         var problem = store.SetupProblem(id);
         var ready = problem is null;
+        var cardModel = AiSettingsState.EvaluateProvider(info, settings, store.GetKey(id) is not null, store.EffectiveEndpoint(id), ready, id == defaultId);
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
         var body = new StackPanel();
@@ -322,7 +309,7 @@ public sealed class AiSettingsPanel : UserControl
             nameLine.Children.Add(badge);
         }
         title.Children.Add(nameLine);
-        title.Children.Add(Text(StatusText(info, settings, store.GetKey(id) is not null, store.EffectiveEndpoint(id), ready)));
+        title.Children.Add(Text(cardModel.StatusLine));
         head.Children.Add(title);
 
         var right = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
@@ -419,7 +406,12 @@ public sealed class AiSettingsPanel : UserControl
         model.LostFocus += (_, _) => SaveModel();
         model.SelectionChanged += (_, _) => { if (model.SelectedItem is string) Dispatcher.BeginInvoke(SaveModel); };
         modelRow.Children.Add(model);
-        var refresh = new Button { Content = Strings.Get("AiSettingsPanel_FindModels"), Margin = new Thickness(8, 0, 0, 0) };
+        var refresh = new Button { Content = Strings.Get("AiSettingsPanel_FindModels"), IsEnabled = cardModel.CanFindModels, Margin = new Thickness(8, 0, 0, 0) };
+        if (!cardModel.CanFindModels && cardModel.DisabledReason is not null)
+        {
+            refresh.ToolTip = cardModel.DisabledReason;
+            System.Windows.Automation.AutomationProperties.SetHelpText(refresh, cardModel.DisabledReason);
+        }
         var modelNote = Text("");
         refresh.Click += async (_, _) =>
         {
@@ -443,8 +435,13 @@ public sealed class AiSettingsPanel : UserControl
 
         // Test + default
         var actions = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-        var test = new Button { Content = "Test", Margin = new Thickness(0, 2, 0, 2) };
+        var test = new Button { Content = "Test", IsEnabled = cardModel.CanTest, Margin = new Thickness(0, 2, 0, 2) };
         System.Windows.Automation.AutomationProperties.SetName(test, $"Test, {info.Name}");
+        if (!cardModel.CanTest && cardModel.DisabledReason is not null)
+        {
+            test.ToolTip = cardModel.DisabledReason;
+            System.Windows.Automation.AutomationProperties.SetHelpText(test, cardModel.DisabledReason);
+        }
         var busy = new ProgressRing { IsIndeterminate = true, Width = 16, Height = 16, Visibility = Visibility.Collapsed, Margin = new Thickness(10, 0, 0, 0) };
         var result = Text(_status.GetValueOrDefault(id) ?? "");
         result.VerticalAlignment = VerticalAlignment.Center;
@@ -463,9 +460,9 @@ public sealed class AiSettingsPanel : UserControl
             finally { test.IsEnabled = true; busy.Visibility = Visibility.Collapsed; }
         };
         actions.Children.Add(test);
-        if (id != defaultId)
+        if (cardModel.ShowUseAsDefault)
         {
-            var make = new Button { Content = Strings.Get("AiSettingsPanel_UseAsDefault"), Margin = new Thickness(8, 2, 0, 2) };
+            var make = new Button { Content = Strings.Get("AiSettingsPanel_UseAsDefault"), IsEnabled = cardModel.CanUseAsDefault, Margin = new Thickness(8, 2, 0, 2) };
             System.Windows.Automation.AutomationProperties.SetName(make, $"{Strings.Get("AiSettingsPanel_UseAsDefault")}, {info.Name}");
             make.Click += (_, _) => { Store.Update(c => { c.DefaultProvider = id; c.DefaultChosen = true; }); Rebuild(); };
             actions.Children.Add(make);
