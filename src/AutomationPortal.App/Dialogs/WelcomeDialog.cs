@@ -15,10 +15,16 @@ public static class WelcomeDialog
         var s = host.Settings.Current;
         var window = new WelcomeWindow(host);
 
-        // Remembered as soon as it opens, so a crash or a forced close never brings it back.
-        if (!s.WelcomeShown) host.Settings.Update(x => x.WelcomeShown = true);
-
-        var accepted = await window.ShowAsync(owner);
+        bool accepted;
+        try
+        {
+            accepted = await window.ShowAsync(owner);
+        }
+        finally
+        {
+            // Persist the first-run flag only after the welcome window closes.
+            if (!s.WelcomeShown) host.Settings.Update(x => x.WelcomeShown = true);
+        }
         if (!accepted) return;
         // Starters are new shortcuts too: as many as the plan has room for are added, then the upgrade window explains the rest.
         var room = host.Plan.ShortcutRoom(host.Library.All.Count);

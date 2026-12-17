@@ -627,7 +627,7 @@ public sealed class WelcomeWindow : FluentWindow
 
     private void AccessKeys()
     {
-        var buttons = new[] { _next, _skip, _recommended, _back };
+        var buttons = new[] { _next, _skip, _recommended, _tour, _back };
         foreach (var b in buttons) if (b.Content is string s) b.Content = s.Replace("_", "");
         AutomationPortal.Editor.UI.AccessKeys.Apply(buttons);
     }
