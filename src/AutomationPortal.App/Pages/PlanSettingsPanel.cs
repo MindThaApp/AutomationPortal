@@ -22,7 +22,9 @@ public sealed class PlanSettingsPanel : Border
     private readonly Wpf.Ui.Controls.Button _restore;
     private readonly Wpf.Ui.Controls.InfoBar _catalogBanner;
     private readonly TextBlock _status;
-    private bool _busy;
+    private PlanSettingsBusyKind _busy = PlanSettingsBusyKind.None;
+    private bool _catalogUnavailable;
+    private string? _feedbackMessage;
 
     public PlanSettingsPanel(AppHost host)
     {
@@ -95,91 +97,116 @@ public sealed class PlanSettingsPanel : Border
     private void Show()
     {
         var plan = _host.Plan;
-        Visibility = plan.SellsAddOns ? Visibility.Visible : Visibility.Collapsed;
-        if (!plan.SellsAddOns) return;
+        var view = PlanSettingsStateModel.Evaluate(new PlanSettingsInput(
+            SellsAddOns: plan.SellsAddOns,
+            Tier: plan.Tier,
+            TrialDaysLeft: plan.TrialDaysLeft,
+            ShortcutCap: plan.ShortcutCap,
+            ShortcutCount: _host.Library.All.Count,
+            CanStartTrial: plan.CanStartTrial,
+            Offers: plan.Offers,
+            PriceOf: plan.PriceOf,
+            Busy: _busy,
+            CatalogUnavailable: _catalogUnavailable,
+            FeedbackMessage: _feedbackMessage));
 
-        _youHave.Text = PlanText.YouHave(plan.Tier);
-        if (plan.TrialDaysLeft is { } left) _youHave.Text += " " + PlanText.TrialLine(left);
-        var count = _host.Library.All.Count;
-        var over = plan.ShortcutCap is { } cap && count > cap;
-        _overCap.Text = over ? Strings.Format("Plan_OverCap", count) : "";
-        _overCap.Visibility = over ? Visibility.Visible : Visibility.Collapsed;
+        Visibility = view.IsVisible ? Visibility.Visible : Visibility.Collapsed;
+        if (!view.IsVisible) return;
+
+        _youHave.Text = view.YouHaveLine;
+        _overCap.Text = view.OverCapLine ?? "";
+        _overCap.Visibility = view.ShowOverCap ? Visibility.Visible : Visibility.Collapsed;
 
         _offers.Children.Clear();
-        if (plan.CanStartTrial)
+        if (view.ShowTrialAction)
         {
             var trialRow = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
-            var start = new Wpf.Ui.Controls.Button { Content = Strings.Get("Trial_StartButton"), Appearance = ControlAppearance.Primary, MinWidth = 160, IsEnabled = !_busy };
+            var start = new Wpf.Ui.Controls.Button { Content = Strings.Get("Trial_StartButton"), Appearance = ControlAppearance.Primary, MinWidth = 160, IsEnabled = view.CanStartTrialAction };
             AutomationProperties.SetName(start, Strings.Get("Trial_StartButton").Replace("_", ""));
             start.Click += (_, _) => { Say(Strings.Get(_host.Plan.StartTrial() ? "Trial_Started" : "Trial_StartFailed")); Show(); };
             trialRow.Children.Add(start);
             trialRow.Children.Add(Ui.Text(Strings.Get("Trial_StartNote"), secondary: true, size: 12));
             _offers.Children.Add(trialRow);
         }
-        foreach (var offer in plan.Offers)
+        foreach (var offer in view.OfferItems)
         {
             var row = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
-            row.Children.Add(Ui.Text(PlanText.Blurb(offer), secondary: true, size: 12));
-            var label = PlanText.BuyLabel(offer, plan.PriceOf(offer));
+            row.Children.Add(Ui.Text(offer.Blurb, secondary: true, size: 12));
             var buy = new Wpf.Ui.Controls.Button
             {
-                Content = label, Appearance = offer == StoreOffer.Plus && plan.Offers.Count > 1 ? ControlAppearance.Secondary : ControlAppearance.Primary,
-                Margin = new Thickness(0, 4, 0, 0), MinWidth = 160, IsEnabled = !_busy,
+                Content = offer.BuyLabel, Appearance = offer.IsPrimaryAppearance ? ControlAppearance.Primary : ControlAppearance.Secondary,
+                Margin = new Thickness(0, 4, 0, 0), MinWidth = 160, IsEnabled = offer.IsEnabled,
             };
-            AutomationProperties.SetName(buy, label);
-            buy.Click += async (_, _) => await BuyAsync(offer);
+            AutomationProperties.SetName(buy, offer.BuyLabel);
+            var targetOffer = offer.Offer;
+            buy.Click += async (_, _) => await BuyAsync(targetOffer);
             row.Children.Add(buy);
             _offers.Children.Add(row);
         }
-        _offers.Visibility = _offers.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        _restore.IsEnabled = !_busy;
+        _offers.Visibility = view.ShowOffersSection ? Visibility.Visible : Visibility.Collapsed;
+        _restore.IsEnabled = view.CanRestore;
+
+        _catalogBanner.Message = view.CatalogBannerMessage ?? "";
+        _catalogBanner.Visibility = view.ShowCatalogBanner ? Visibility.Visible : Visibility.Collapsed;
+        _catalogBanner.IsOpen = view.ShowCatalogBanner;
+
+        _status.Text = view.FeedbackLine ?? "";
+        _status.Visibility = view.ShowFeedbackLine ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void Say(string? text)
     {
-        _catalogBanner.IsOpen = false;
-        _catalogBanner.Visibility = Visibility.Collapsed;
-        _status.Text = text ?? "";
-        _status.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    private void ShowCatalogUnavailable()
-    {
-        _status.Text = "";
-        _status.Visibility = Visibility.Collapsed;
-        _catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
-        _catalogBanner.Visibility = Visibility.Visible;
-        _catalogBanner.IsOpen = true;
+        _catalogUnavailable = false;
+        _feedbackMessage = text;
+        Show();
     }
 
     private async Task BuyAsync(StoreOffer offer)
     {
-        if (_busy) return;
-        _busy = true;
+        if (_busy != PlanSettingsBusyKind.None) return;
+        _busy = PlanSettingsBusyKind.Buying;
+        _catalogUnavailable = false;
+        _feedbackMessage = null;
         Show();
-        Say(Strings.Get("Plan_OpeningStore"));
         try
         {
             var owner = Window.GetWindow(this);
             var handle = owner is null ? IntPtr.Zero : new WindowInteropHelper(owner).Handle;
             var reply = await _host.Plan.BuyAsync(offer, handle);
-            if (reply.Status == PurchaseStatus.CatalogUnavailable) ShowCatalogUnavailable();
-            else Say(PlanText.PurchaseLine(reply));
+            if (reply.Status == PurchaseStatus.CatalogUnavailable)
+            {
+                _catalogUnavailable = true;
+                _feedbackMessage = null;
+            }
+            else
+            {
+                _catalogUnavailable = false;
+                _feedbackMessage = PlanText.PurchaseLine(reply);
+            }
         }
-        finally { _busy = false; Show(); }
+        finally
+        {
+            _busy = PlanSettingsBusyKind.None;
+            Show();
+        }
     }
 
     private async Task RestoreAsync()
     {
-        if (_busy) return;
-        _busy = true;
+        if (_busy != PlanSettingsBusyKind.None) return;
+        _busy = PlanSettingsBusyKind.Restoring;
+        _catalogUnavailable = false;
+        _feedbackMessage = null;
         Show();
-        Say(Strings.Get("Plan_Checking"));
         try
         {
             var outcome = await _host.Plan.RefreshAsync();
-            Say(PlanText.RestoreLine(outcome, _host.Plan.Tier));
+            _feedbackMessage = PlanText.RestoreLine(outcome, _host.Plan.Tier);
         }
-        finally { _busy = false; Show(); }
+        finally
+        {
+            _busy = PlanSettingsBusyKind.None;
+            Show();
+        }
     }
 }
