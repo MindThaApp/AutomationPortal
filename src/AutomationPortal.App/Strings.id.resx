@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro belum tersedia untuk dibeli. Kami akan memberi tahu Anda</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Belum ada riwayat jalan untuk dihapus.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Setel ulang filter pencarian, status, dan sumber untuk menampilkan semua riwayat.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Jalankan pintasan terlebih dahulu untuk mencari atau memfilter riwayat.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 dari {0} riwayat cocok dengan filter saat ini.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} riwayat</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Belum ada riwayat jalan. Jalankan pintasan dari pustaka Anda untuk melihatnya di sini.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 riwayat</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Menampilkan {0} dari {1} riwayat (difilter).</value></data>
 </root>

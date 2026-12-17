@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro пока недоступен для покупки. Мы сообщим вам</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Истории запусков для очистки пока нет.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Сбросьте фильтры поиска, статуса и источника, чтобы показать все запуски.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Сначала запустите команду, чтобы искать или фильтровать историю.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 из {0} запусков соответствуют текущим фильтрам.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>Запусков: {0}</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Запусков пока нет. Запустите команду из библиотеки, чтобы увидеть её здесь.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 запуск</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Показано {0} из {1} запусков (отфильтровано).</value></data>
 </root>

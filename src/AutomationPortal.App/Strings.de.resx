@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ist noch nicht zum Kauf verfügbar. Wir geben Ihnen Bescheid</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Es gibt noch keinen Ausführungsverlauf zum Löschen.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Such-, Status- und Quellenfilter zurücksetzen, um alle Ausführungen anzuzeigen.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Führen Sie zuerst einen Kurzbefehl aus, um den Verlauf zu durchsuchen oder zu filtern.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 von {0} Ausführungen entsprechen den aktuellen Filtern.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} Ausführungen</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Noch keine Ausführungen. Führen Sie einen Kurzbefehl aus Ihrer Bibliothek aus, um ihn hier zu sehen.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 Ausführung</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{0} von {1} Ausführungen angezeigt (gefiltert).</value></data>
 </root>

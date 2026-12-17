@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Det finns ingen körningshistorik att rensa ännu.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Återställ sök-, status- och källfilter för att visa alla körningar.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Kör en genväg först för att söka eller filtrera historiken.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 av {0} körningar matchar de aktuella filtren.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} körningar</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Inga körningar ännu. Kör en genväg från ditt bibliotek för att se den här.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 körning</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Visar {0} av {1} körningar (filtrerade).</value></data>
 </root>

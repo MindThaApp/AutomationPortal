@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro aún no está disponible para comprar. Te avisaremos</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Aún no hay historial de ejecuciones para borrar.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Restablece los filtros de búsqueda, estado y origen para mostrar todas las ejecuciones.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Ejecuta un atajo primero para buscar o filtrar el historial.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 de {0} ejecuciones coinciden con los filtros actuales.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} ejecuciones</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Aún no hay ejecuciones. Ejecuta un atajo desde tu biblioteca para verlo aquí.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 ejecución</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Mostrando {0} de {1} ejecuciones (filtradas).</value></data>
 </root>

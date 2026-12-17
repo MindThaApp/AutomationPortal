@@ -984,4 +984,12 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>There is no run history to clear yet.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Reset search, status, and source filters to show all runs.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Run a shortcut first to search or filter history.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 of {0} runs match the current filters.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} runs</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>No runs yet. Run a shortcut from your library to see it here.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 run</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Showing {0} of {1} runs (filtered).</value></data>
 </root>

@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro nie jest jeszcze dostępny do kupienia. Damy Ci znać</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Nie ma jeszcze historii uruchomień do wyczyszczenia.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Zresetuj filtry wyszukiwania, stanu i źródła, aby pokazać wszystkie uruchomienia.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Najpierw uruchom skrót, aby przeszukiwać lub filtrować historię.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 z {0} uruchomień pasuje do bieżących filtrów.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} uruchomień</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Brak uruchomień. Uruchom skrót z biblioteki, aby zobaczyć go tutaj.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 uruchomienie</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Wyświetlanie {0} z {1} uruchomień (przefiltrowane).</value></data>
 </root>

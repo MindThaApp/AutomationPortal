@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>消去する実行履歴がまだありません。</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>検索・状態・実行元のフィルターをリセットしてすべての実行を表示します。</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>履歴を検索・フィルターするには、まずショートカットを実行してください。</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>{0} 件中 0 件の実行が現在のフィルターに一致します。</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} 件の実行</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>まだ実行履歴がありません。ライブラリからショートカットを実行するとここに表示されます。</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 件の実行</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{1} 件中 {0} 件の実行を表示中 (フィルター適用)。</value></data>
 </root>

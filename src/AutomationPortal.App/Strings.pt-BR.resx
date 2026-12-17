@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>O Pro ainda não está disponível para compra. Avisaremos você</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Ainda não há histórico de execuções para limpar.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Redefina os filtros de pesquisa, status e origem para mostrar todas as execuções.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Execute um atalho primeiro para pesquisar ou filtrar o histórico.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 de {0} execuções correspondem aos filtros atuais.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} execuções</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Nenhuma execução ainda. Execute um atalho da sua biblioteca para vê-lo aqui.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 execução</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Mostrando {0} de {1} execuções (filtradas).</value></data>
 </root>

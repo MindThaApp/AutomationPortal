@@ -2808,4 +2808,12 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในขณะนี้ เราจะแจ้งให้คุณทราบ</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>ยังไม่มีประวัติการเรียกใช้ให้ล้าง</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>รีเซ็ตตัวกรองการค้นหา สถานะ และแหล่งที่มาเพื่อแสดงการเรียกใช้ทั้งหมด</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>เรียกใช้ทางลัดก่อนเพื่อค้นหาหรือกรองประวัติ</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 จาก {0} การเรียกใช้ตรงกับตัวกรองปัจจุบัน</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} การเรียกใช้</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>ยังไม่มีการเรียกใช้ ลองเรียกใช้ทางลัดจากคลังของคุณเพื่อดูผลที่นี่</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 การเรียกใช้</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>กำลังแสดง {0} จาก {1} การเรียกใช้ (กรองแล้ว)</value></data>
 </root>
