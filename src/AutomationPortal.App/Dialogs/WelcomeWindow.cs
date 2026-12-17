@@ -31,6 +31,7 @@ public sealed class WelcomeWindow : FluentWindow
     /// <summary>The one left/right inset shared by the stepper, the content and the footer.</summary>
     private const double Inset = 40;
     private readonly StackPanel _dotRow = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(Inset, 4, Inset, 8) };
+    private readonly System.Windows.Controls.TextBlock _stepStatus = new() { Margin = new Thickness(Inset, 0, Inset, 6), Opacity = 0.78, TextWrapping = TextWrapping.Wrap };
     private readonly Wpf.Ui.Controls.Button _next = new(), _back = new(), _skip = new(), _recommended = new(), _tour = new();
     private readonly ScrollViewer _scroll = new();
     private System.Windows.Controls.Primitives.ToggleButton? _crash;
@@ -83,8 +84,12 @@ public sealed class WelcomeWindow : FluentWindow
         }
         AutomationProperties.SetName(_dotRow, "Progress");
         AutomationProperties.SetAutomationId(_dotRow, "WelcomeProgress");
-        Grid.SetRow(_dotRow, 1);
-        root.Children.Add(_dotRow);
+        AutomationProperties.SetAutomationId(_stepStatus, "WelcomeStepStatus");
+        var headerStack = new StackPanel { Orientation = Orientation.Vertical };
+        headerStack.Children.Add(_dotRow);
+        headerStack.Children.Add(_stepStatus);
+        Grid.SetRow(headerStack, 1);
+        root.Children.Add(headerStack);
 
         _stepHost.Margin = new Thickness(Inset, 8, Inset, 16);
         _stepHost.IsTabStop = false;
@@ -635,15 +640,27 @@ public sealed class WelcomeWindow : FluentWindow
     private void ShowStep(bool? forward)
     {
         var i = _flow.Current;
+        var state = WelcomeFlow.Describe(i);
         _stepHost.Content = _steps[i];
         _scroll.ScrollToTop();
         if (forward is bool dir) PageSlide.Play(_steps[i], dir);
-        _back.Visibility = _flow.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
+        _stepStatus.Text = state.StatusLine;
+        _back.Visibility = state.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
         _next.Content = Strings.Get(i == 0 ? "Welcome2_LetsGo" : _flow.IsLast ? "Welcome2_StartUsing" : "Welcome2_Next");
+        _next.IsEnabled = state.PrimaryEnabled;
+        _next.ToolTip = state.PrimaryDisabledReason ?? state.PrimaryActionLabel;
+        AutomationProperties.SetHelpText(_next, state.PrimaryDisabledReason ?? state.StatusLine);
         _back.Content = Strings.Get("Welcome2_Back");
+        _back.ToolTip = "Return to the previous step";
+        AutomationProperties.SetHelpText(_back, "Return to the previous step");
         _skip.Content = Strings.Get("Welcome2_SkipForNow");
+        _skip.Visibility = state.ShowSkip ? Visibility.Visible : Visibility.Collapsed;
+        _skip.ToolTip = "Skip the wizard and open Automation Portal now";
+        AutomationProperties.SetHelpText(_skip, "Skip the wizard and open Automation Portal now");
         _recommended.Content = Strings.Get("Welcome2_StartRecommended");
-        _recommended.Visibility = _flow.IsLast ? Visibility.Collapsed : Visibility.Visible;
+        _recommended.Visibility = state.ShowRecommended ? Visibility.Visible : Visibility.Collapsed;
+        _recommended.ToolTip = "Apply recommended defaults and start using Automation Portal";
+        AutomationProperties.SetHelpText(_recommended, "Apply recommended defaults and start using Automation Portal");
         _tour.Content = Strings.Get("Tour_Take");
         _tour.ToolTip = Strings.Get("Tour_TakeTip");
         _tour.Visibility = _flow.IsLast ? Visibility.Visible : Visibility.Collapsed;
@@ -656,7 +673,7 @@ public sealed class WelcomeWindow : FluentWindow
             _dots[d].SetResourceReference(Shape.FillProperty, active ? "DsAccentBrush" : "DsTextTertiaryBrush");
             var width = active ? 24.0 : 8.0;
             if (forward is null) _dots[d].Width = width;
-            else Motion.Animate(_dots[d], WidthProperty, _dots[d].ActualWidth > 0 ? _dots[d].ActualWidth : _dots[d].Width, width, MotionRole.Enter, Motion.EaseOut);
+            else Motion.Animate(_dots[d], WidthProperty, _dots[d].ActualWidth > 0 ? _dots[d].ActualWidth : _dots[d].Width, width, MotionRole.Enter, Motion.Settle);
         }
         AutomationProperties.SetName(_dotRow, string.Format(Strings.Get("Welcome2_ProgressFormat"), i + 1, WelcomeFlow.StepCount));
         // Focus lands on the first thing to do in the step, so keyboard and Narrator users start in the right place.
