@@ -2808,4 +2808,34 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro is nog niet beschikbaar om te kopen. We laten het je weten</value>
   </data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>Geen automatiseringen om te pauzeren.</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>Voeg eerst een snelkoppeling toe om Snel starten te gebruiken.</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>Automatiseringen zijn gepauzeerd. Vastgezette snelkoppelingen kunnen nog handmatig worden gestart.</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>Nog geen snelkoppelingen in je bibliotheek.</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>Nog geen vastgezette snelkoppelingen.</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>{0} van {1} vastgezette snelkoppelingen weergegeven. Open Automation Portal voor de rest.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} vastgezette snelkoppelingen gereed.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 vastgezette snelkoppeling gereed.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} vastgezette snelkoppelingen worden uitgevoerd.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 vastgezette snelkoppeling wordt uitgevoerd.</value>
+  </data>
 </root>

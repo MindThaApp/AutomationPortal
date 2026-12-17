@@ -2808,4 +2808,34 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro hiện chưa có sẵn để mua. Chúng tôi sẽ thông báo cho bạn</value>
   </data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>Không có tự động hóa nào để tạm dừng.</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>Hãy thêm phím tắt trước để dùng Chạy nhanh.</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>Tự động hóa đang tạm dừng. Phím tắt đã ghim vẫn có thể chạy thủ công.</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>Chưa có phím tắt nào trong thư viện của bạn.</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>Chưa có phím tắt nào được ghim.</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>Đang hiển thị {0} trong số {1} phím tắt đã ghim. Mở Automation Portal để xem phần còn lại.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} phím tắt đã ghim sẵn sàng.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 phím tắt đã ghim sẵn sàng.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} phím tắt đã ghim đang chạy.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 phím tắt đã ghim đang chạy.</value>
+  </data>
 </root>

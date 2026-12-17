@@ -2808,4 +2808,34 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚未開放購買。開放時我們會通知您</value>
   </data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>沒有可暫停的自動化。</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>請先新增捷徑以使用快速執行。</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>自動化已暫停。釘選的捷徑仍可手動執行。</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>你的資料庫中還沒有捷徑。</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>還沒有釘選的捷徑。</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>正在顯示 {1} 個釘選捷徑中的 {0} 個。開啟 Automation Portal 查看其餘項目。</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} 個釘選捷徑已就緒。</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 個釘選捷徑已就緒。</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} 個釘選捷徑正在執行。</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 個釘選捷徑正在執行。</value>
+  </data>
 </root>

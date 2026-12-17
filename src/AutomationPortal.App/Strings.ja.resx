@@ -2808,4 +2808,34 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>一時停止するオートメーションがありません。</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>クイック実行を使うには、まずショートカットを追加してください。</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>オートメーションは一時停止中です。ピン留めされたショートカットは手動で実行できます。</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>ライブラリにまだショートカットがありません。</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>ピン留めされたショートカットがまだありません。</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>ピン留めされたショートカット {1} 件中 {0} 件を表示中。残りは Automation Portal で確認してください。</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>ピン留めされたショートカット {0} 件が準備完了。</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>ピン留めされたショートカット 1 件が準備完了。</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>ピン留めされたショートカット {0} 件を実行中。</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>ピン留めされたショートカット 1 件を実行中。</value>
+  </data>
 </root>
