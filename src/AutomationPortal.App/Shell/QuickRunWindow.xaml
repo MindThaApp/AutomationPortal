@@ -89,8 +89,11 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" Visibility="Collapsed" Margin="24,18,24,18" TextWrapping="Wrap"
-                       Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
+            <StackPanel x:Name="EmptyStatePanel" Visibility="Collapsed" Margin="24,18,24,18" HorizontalAlignment="Left">
+                <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" TextWrapping="Wrap"
+                           Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
+                <ui:Button x:Name="EmptyStateAction" Margin="0,12,0,0" Appearance="Primary" Click="OnEmptyStateAction" />
+            </StackPanel>
         </Grid>
 
         <Border x:Name="AnswerPanel" Grid.Row="3" Visibility="Collapsed" Margin="14,4,14,10" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}"
@@ -112,7 +115,11 @@
         </Border>
 
         <Border Grid.Row="4" Padding="22,9" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DsDividerBrush}">
-            <TextBlock x:Name="Hints" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap" />
+            <StackPanel>
+                <TextBlock x:Name="StatusLineText" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock x:Name="Hints" Margin="0,2,0,0" FontSize="{DynamicResource DsFontSizeCaption}" Foreground="{DynamicResource DsTextTertiaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
         </Border>
     </Grid>
 </flyouts:LightDismissWindow>
