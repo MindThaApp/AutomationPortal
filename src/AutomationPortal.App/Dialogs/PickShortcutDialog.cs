@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Dialogs;
@@ -21,20 +22,74 @@ public static class PickShortcutDialog
     public static async Task<Shortcut?> ShowAsync(Window? owner, IReadOnlyList<string> items, IEnumerable<Shortcut> shortcuts)
     {
         var list = shortcuts.OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        var itemsSummary = items.Count > 0 ? Describe(items) : string.Empty;
+        var initialState = PickShortcutDialogStateModel.Evaluate(new PickShortcutDialogInput(
+            ItemCount: items.Count,
+            ItemsSummary: itemsSummary,
+            ShortcutCount: list.Count,
+            SelectedShortcutName: list.Count > 0 ? list[0].Name : null));
+
         var body = new StackPanel();
-        body.Children.Add(Ui.Text("A link or another app wants to run one of your shortcuts on these files and folders. Nothing runs until you choose one."));
-        body.Children.Add(Ui.Text(Describe(items), secondary: true, size: 12));
-        var box = new ListBox { MaxHeight = 280, Margin = new Thickness(0, 12, 0, 0), DisplayMemberPath = nameof(Shortcut.Name), ItemsSource = list };
+        var statusText = Ui.Text(initialState.StatusLine);
+        body.Children.Add(statusText);
+
+        var summaryText = Ui.Text(initialState.ItemsSummaryLine ?? string.Empty, secondary: true, size: 12);
+        summaryText.Visibility = initialState.ShowItemsSummary ? Visibility.Visible : Visibility.Collapsed;
+        body.Children.Add(summaryText);
+
+        var box = new ListBox
+        {
+            MaxHeight = 280,
+            Margin = new Thickness(0, 12, 0, 0),
+            DisplayMemberPath = nameof(Shortcut.Name),
+            ItemsSource = list,
+            Visibility = initialState.ShowShortcutList ? Visibility.Visible : Visibility.Collapsed,
+            IsEnabled = initialState.CanSelectShortcut,
+        };
         var itemStyle = new Style(typeof(ListBoxItem));
         itemStyle.Setters.Add(new Setter(System.Windows.Automation.AutomationProperties.NameProperty, new System.Windows.Data.Binding(nameof(Shortcut.Name))));
         box.ItemContainerStyle = itemStyle;
-        if (list.Count == 0) body.Children.Add(Ui.Text("You don't have any shortcuts yet.", secondary: true));
-        else { body.Children.Add(box); box.SelectedIndex = 0; }
+        if (initialState.ShowShortcutList)
+        {
+            box.SelectedIndex = 0;
+            body.Children.Add(box);
+        }
 
-        var dlg = new FlowDialog(Strings.Get("PickShortcutDialog_RunAShortcutOn"), body, "Run", "Cancel", width: 460);
-        dlg.Validate = () => box.SelectedItem is not null;
-        dlg.FocusWhenShown(box);
-        box.MouseDoubleClick += (_, _) => { if (box.SelectedItem is not null) dlg.Accept(); };
+        var dlg = new FlowDialog(
+            Strings.Get("PickShortcutDialog_RunAShortcutOn"),
+            body,
+            initialState.ShowPrimaryButton ? initialState.PrimaryButtonText : null,
+            initialState.SecondaryButtonText,
+            width: 460);
+
+        PickShortcutDialogViewState CurrentState() => PickShortcutDialogStateModel.Evaluate(new PickShortcutDialogInput(
+            ItemCount: items.Count,
+            ItemsSummary: itemsSummary,
+            ShortcutCount: list.Count,
+            SelectedShortcutName: (box.SelectedItem as Shortcut)?.Name));
+
+        void ApplyState(PickShortcutDialogViewState state)
+        {
+            statusText.Text = state.StatusLine;
+            summaryText.Text = state.ItemsSummaryLine ?? string.Empty;
+            summaryText.Visibility = state.ShowItemsSummary ? Visibility.Visible : Visibility.Collapsed;
+            box.Visibility = state.ShowShortcutList ? Visibility.Visible : Visibility.Collapsed;
+            box.IsEnabled = state.CanSelectShortcut;
+            if (state.ShowPrimaryButton)
+            {
+                dlg.SetPrimaryEnabled(state.CanRunShortcut);
+            }
+        }
+
+        ApplyState(initialState);
+        box.SelectionChanged += (_, _) => ApplyState(CurrentState());
+        dlg.Validate = () => CurrentState().CanRunShortcut;
+        if (initialState.ShowShortcutList)
+        {
+            dlg.FocusWhenShown(box);
+            box.MouseDoubleClick += (_, _) => { if (CurrentState().CanRunShortcut) dlg.Accept(); };
+        }
+
         return await dlg.ShowTopmostAsync(default, owner) ? box.SelectedItem as Shortcut : null;
     }
 }
