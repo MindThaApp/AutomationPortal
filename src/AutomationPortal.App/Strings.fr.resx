@@ -2808,4 +2808,21 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro n&apos;est pas encore disponible à l&apos;achat. Nous vous tiendrons informé</value>
   </data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Vérifier les raccourcis</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Aller à la section Clavier pour choisir un autre raccourci.</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Vérifier la position</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>Aller à la section Général pour vérifier votre position.</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>Effacer le filtre de recherche pour afficher tous les paramètres.</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>Votre bibliothèque se trouve déjà dans OneDrive.</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>Les liens sont déjà désactivés.</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>Réactivez d&apos;abord les liens avec Restaurer les liens.</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>Recherche de votre position déjà en cours.</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>OneDrive est introuvable sur ce PC.</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>Indisponible pendant la suppression des liens et des données.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>{0} raccourcis clavier n&apos;ont pas pu être enregistrés car une autre application les utilise.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>Un raccourci clavier n&apos;a pas pu être enregistré car une autre application l&apos;utilise.</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>Les liens automationportal:// sont désactivés.</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Recherche de votre position actuelle…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Tous les paramètres sont actifs.</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Suppression des liens et des données…</value></data>
 </root>

@@ -2808,4 +2808,21 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚未開放購買。開放時我們會通知您</value>
   </data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>檢視快速鍵</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>跳至鍵盤區段以選擇其他快速鍵。</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>檢視位置</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>跳至一般區段以檢查您的位置設定。</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>清除搜尋篩選條件以顯示所有設定。</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>您的媒體庫已在 OneDrive 中。</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>連結已關閉。</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>請先使用還原連結重新開啟連結。</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>正在尋找您的目前位置。</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>在此電腦上找不到 OneDrive。</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>移除連結與資料期間無法使用。</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>有 {0} 個鍵盤快速鍵無法註冊，因為其他應用程式正在使用。</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>有 1 個鍵盤快速鍵無法註冊，因為其他應用程式正在使用。</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>automationportal:// 連結已關閉。</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>正在尋找您的目前位置…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>所有設定皆已啟用。</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>正在移除連結與資料…</value></data>
 </root>

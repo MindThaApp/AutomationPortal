@@ -984,4 +984,21 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Review hotkeys</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Jump to the Keyboard section to pick a different shortcut.</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Review location</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>Jump to the General section to check your location settings.</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>Clear the search filter to show all settings.</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>Your library is already in OneDrive.</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>Links are already turned off.</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>Turn links back on first using Restore links.</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>Already finding your current location.</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>OneDrive wasn&apos;t found on this PC.</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>Unavailable while links and data are being removed.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>{0} keyboard shortcuts couldn&apos;t be registered because another app is using them.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>One keyboard shortcut couldn&apos;t be registered because another app is using it.</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>automationportal:// links are turned off.</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Finding your current location…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>All settings are active.</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Removing links and data…</value></data>
 </root>

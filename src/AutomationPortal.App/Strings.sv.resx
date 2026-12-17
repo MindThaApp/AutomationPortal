@@ -2808,4 +2808,21 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
   </data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Granska genvägar</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Hoppa till avsnittet Tangentbord för att välja en annan genväg.</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Granska plats</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>Hoppa till avsnittet Allmänt för att kontrollera platsinställningarna.</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>Rensa sökfiltret för att visa alla inställningar.</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>Ditt bibliotek finns redan i OneDrive.</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>Länkar är redan avstängda.</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>Slå på länkar igen först med Återställ länkar.</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>Hittar redan din nuvarande plats.</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>OneDrive hittades inte på den här datorn.</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>Inte tillgängligt medan länkar och data tas bort.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>{0} kortkommandon kunde inte registreras eftersom en annan app använder dem.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>En kortkommando kunde inte registreras eftersom en annan app använder den.</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>automationportal://-länkar är avstängda.</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Hittar din nuvarande plats…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Alla inställningar är aktiva.</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Tar bort länkar och data…</value></data>
 </root>

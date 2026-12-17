@@ -2808,4 +2808,21 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro aún no está disponible para comprar. Te avisaremos</value>
   </data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Revisar atajos</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Ir a la sección Teclado para elegir otro atajo.</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Revisar ubicación</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>Ir a la sección General para revisar tu ubicación.</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>Borra el filtro de búsqueda para mostrar toda la configuración.</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>Tu biblioteca ya está en OneDrive.</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>Los vínculos ya están desactivados.</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>Vuelve a activar los vínculos primero con Restaurar vínculos.</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>Ya se está buscando tu ubicación actual.</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>No se encontró OneDrive en este PC.</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>No disponible mientras se eliminan vínculos y datos.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>No se pudieron registrar {0} atajos de teclado porque otra aplicación los está usando.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>No se pudo registrar un atajo de teclado porque otra aplicación lo está usando.</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>Los vínculos automationportal:// están desactivados.</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Buscando tu ubicación actual…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Toda la configuración está activa.</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Eliminando vínculos y datos…</value></data>
 </root>

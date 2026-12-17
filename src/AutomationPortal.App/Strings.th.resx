@@ -2808,4 +2808,21 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในขณะนี้ เราจะแจ้งให้คุณทราบ</value>
   </data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>ตรวจสอบแป้นลัด</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>ข้ามไปยังส่วนแป้นพิมพ์เพื่อเลือกแป้นลัดอื่น</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>ตรวจสอบตำแหน่ง</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>ข้ามไปยังส่วนทั่วไปเพื่อตรวจสอบการตั้งค่าตำแหน่ง</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>ล้างตัวกรองการค้นหาเพื่อแสดงการตั้งค่าทั้งหมด</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>ไลบรารีของคุณอยู่ใน OneDrive แล้ว</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>ปิดใช้งานลิงก์อยู่แล้ว</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>เปิดใช้งานลิงก์อีกครั้งก่อนโดยใช้ กู้คืนลิงก์</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>กำลังค้นหาตำแหน่งปัจจุบันของคุณอยู่แล้ว</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>ไม่พบ OneDrive บนพีซีเครื่องนี้</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>ไม่พร้อมใช้งานขณะกำลังลบลิงก์และข้อมูล</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>ไม่สามารถลงทะเบียนแป้นลัด {0} รายการได้เนื่องจากแอปอื่นกำลังใช้งานอยู่</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>ไม่สามารถลงทะเบียนแป้นลัด 1 รายการได้เนื่องจากแอปอื่นกำลังใช้งานอยู่</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>ปิดใช้งานลิงก์ automationportal:// อยู่</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>กำลังค้นหาตำแหน่งปัจจุบันของคุณ…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>การตั้งค่าทั้งหมดใช้งานอยู่</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>กำลังลบลิงก์และข้อมูล…</value></data>
 </root>
