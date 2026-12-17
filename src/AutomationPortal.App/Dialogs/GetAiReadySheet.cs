@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using AutomationPortal.Actions.Documents;
 using AutomationPortal.Ai.Windows;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Dialogs;
@@ -62,65 +63,65 @@ public sealed class GetAiReadySheet
         var intro = Ui.Text(Strings.Get("GetAiReady_Intro"), secondary: true, size: 13);
         intro.Margin = new Thickness(0, 0, 0, 12);
         _body.Children.Add(intro);
-        var primaryTaken = false;
 
-        _body.Children.Add(Row(Strings.Get("GetAiReady_HostName"), HostLine(), HostButtons(ref primaryTaken)));
-        if (_windowsState is { } w && (w.IsAvailable || WindowsAiProvider.CanGetReady(w)))
-            _body.Children.Add(Row(Strings.Get("GetAiReady_WindowsName"), _windowsNote ?? Strings.Get("GetAiReady_WindowsAbout"), WindowsButtons(w, ref primaryTaken)));
-        var key = Button(Strings.Get("GetAiReady_ApiKey"), Strings.Get("GetAiReady_ApiKeyName"), () => { _dialog?.Close(); _host.OpenAiSettings(); }, ref primaryTaken);
-        _body.Children.Add(Row(Strings.Get("GetAiReady_ApiKeyName"), Strings.Get("GetAiReady_ApiKeyAbout"), new[] { key }));
-    }
+        var presentation = GetAiReadyStateModel.Evaluate(new GetAiReadySnapshot(
+            HostState: _hostState,
+            WindowsState: _windowsState,
+            HostNote: _note,
+            WindowsNote: _windowsNote,
+            IsBusy: _busy));
 
-    private string HostLine()
-    {
-        if (_note is not null) return _note;
-        if (_hostState is null) return Strings.Get("GetAiReady_Checking");
-        if (_hostState.IsReady) return Strings.Get("GetAiReady_HostReady");
-        return _hostState.Phase == PortalAiHostPhase.NotInstalled ? Strings.Get("GetAiReady_HostNotInstalled") : PortalAiHostProvider.Describe(_hostState);
-    }
+        var hostButtons = presentation.ShowHostAction && presentation.HostActionLabel is not null
+            ? new[] { Button(presentation.HostActionLabel, Strings.Get("GetAiReady_HostName"), () => Dispatch(presentation.HostAction), presentation.IsHostActionPrimary) }
+            : Array.Empty<Wpf.Ui.Controls.Button>();
+        _body.Children.Add(Row(Strings.Get("GetAiReady_HostName"), presentation.HostStatusLine, hostButtons));
 
-    private IEnumerable<Wpf.Ui.Controls.Button> HostButtons(ref bool primaryTaken)
-    {
-        var list = new List<Wpf.Ui.Controls.Button>();
-        if (_hostState is null || _busy) return list;
-        var name = Strings.Get("GetAiReady_HostName");
-        switch (_hostState.Phase)
+        if (presentation.ShowWindowsRow)
         {
-            case PortalAiHostPhase.NotInstalled:
-                list.Add(Button(Strings.Get("GetAiReady_Get"), name, OpenStore, ref primaryTaken));
+            var windowsButtons = presentation.ShowWindowsAction && presentation.WindowsActionLabel is not null
+                ? new[] { Button(presentation.WindowsActionLabel, Strings.Get("GetAiReady_WindowsName"), () => Dispatch(presentation.WindowsAction), presentation.IsWindowsActionPrimary) }
+                : Array.Empty<Wpf.Ui.Controls.Button>();
+            _body.Children.Add(Row(Strings.Get("GetAiReady_WindowsName"), presentation.WindowsStatusLine, windowsButtons));
+        }
+
+        var keyButtons = presentation.ShowApiKeyAction
+            ? new[] { Button(presentation.ApiKeyActionLabel, Strings.Get("GetAiReady_ApiKeyName"), () => Dispatch(presentation.ApiKeyAction), presentation.IsApiKeyActionPrimary) }
+            : Array.Empty<Wpf.Ui.Controls.Button>();
+        _body.Children.Add(Row(Strings.Get("GetAiReady_ApiKeyName"), Strings.Get("GetAiReady_ApiKeyAbout"), keyButtons));
+    }
+
+    private void Dispatch(GetAiReadyAction action)
+    {
+        switch (action)
+        {
+            case GetAiReadyAction.GetHost:
+                OpenStore();
                 break;
-            case PortalAiHostPhase.NotRunning:
-                list.Add(Button(Strings.Get("GetAiReady_Start"), name, () => _ = StartAsync(), ref primaryTaken));
+            case GetAiReadyAction.StartHost:
+                _ = StartAsync();
                 break;
-            case PortalAiHostPhase.NeedsAccess or PortalAiHostPhase.AccessRemoved:
-                list.Add(Button(Strings.Get("GetAiReady_Allow"), name, () => _ = AllowAsync(), ref primaryTaken));
+            case GetAiReadyAction.AllowHost:
+                _ = AllowAsync();
                 break;
-            case PortalAiHostPhase.NoModel:
-                list.Add(Button(Strings.Get("GetAiReady_Start"), name, () => _ = StartAsync(), ref primaryTaken));
+            case GetAiReadyAction.UseHost:
+                Use(AiProviderIds.PortalAiHost);
                 break;
-            case PortalAiHostPhase.Ready:
-                list.Add(Button(Strings.Get("GetAiReady_UseHost"), name, () => Use(AiProviderIds.PortalAiHost), ref primaryTaken));
+            case GetAiReadyAction.PrepareWindowsAi:
+                _ = PrepareWindowsAsync();
+                break;
+            case GetAiReadyAction.UseWindowsAi:
+                Use(AiProviderIds.WindowsAi);
+                break;
+            case GetAiReadyAction.OpenApiKeySettings:
+                _dialog?.Close();
+                _host.OpenAiSettings();
                 break;
         }
-        return list;
     }
 
-    private IEnumerable<Wpf.Ui.Controls.Button> WindowsButtons(AiAvailability state, ref bool primaryTaken)
+    private static Wpf.Ui.Controls.Button Button(string text, string forName, Action click, bool isPrimary)
     {
-        if (_busy) return Array.Empty<Wpf.Ui.Controls.Button>();
-        var name = Strings.Get("GetAiReady_WindowsName");
-        return new[]
-        {
-            WindowsAiProvider.CanGetReady(state)
-                ? Button(Strings.Get("AiSettingsPanel_GetItReady"), name, () => _ = PrepareWindowsAsync(), ref primaryTaken)
-                : Button(Strings.Get("GetAiReady_UseWindows"), name, () => Use(AiProviderIds.WindowsAi), ref primaryTaken),
-        };
-    }
-
-    private static Wpf.Ui.Controls.Button Button(string text, string forName, Action click, ref bool primaryTaken)
-    {
-        var b = new Wpf.Ui.Controls.Button { Content = text, Margin = new Thickness(8, 0, 0, 0), Appearance = primaryTaken ? ControlAppearance.Secondary : ControlAppearance.Primary };
-        primaryTaken = true;
+        var b = new Wpf.Ui.Controls.Button { Content = text, Margin = new Thickness(8, 0, 0, 0), Appearance = isPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary };
         AutomationProperties.SetName(b, text + ", " + forName);
         b.Click += (_, _) => click();
         return b;
