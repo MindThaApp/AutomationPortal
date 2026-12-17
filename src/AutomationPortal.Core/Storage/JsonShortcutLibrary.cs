@@ -249,32 +249,42 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         _fileOf[s.Id] = path;
     }
 
-    /// <summary>Keeps the file a save is about to replace (plus any conflicting synced copies for the same id) in <see cref="Versions"/>. Never throws: a failure here must not lose the edit.</summary>
+    /// <summary>Keeps the file a save is about to replace (with merge: true) plus any conflicting synced copies (with merge: false) in <see cref="Versions"/>. Never throws: a failure on one copy never stops the others or the save.</summary>
     private void KeepPreviousVersion(Guid id, string path, string next)
+    {
+        var nextBytes = new UTF8Encoding(false).GetBytes(next);
+        var now = DateTimeOffset.Now;
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        // Primary file being replaced keeps merge: true so rapid edits coalesce as before.
+        var primary = File.Exists(path) ? path : _fileOf.TryGetValue(id, out var f) && File.Exists(f) ? f : null;
+        if (primary is not null && seen.Add(primary))
+            KeepOneVersion(id, primary, now, nextBytes, merge: true);
+
+        // Conflicting synced copies each get their own version (merge: false); identical bytes are still deduplicated by hash.
+        if (_fileOf.TryGetValue(id, out var tracked) && File.Exists(tracked) && seen.Add(tracked))
+            KeepOneVersion(id, tracked, now, nextBytes, merge: false);
+
+        if (_dupFiles.TryGetValue(id, out var dups))
+        {
+            foreach (var dup in dups)
+            {
+                if (File.Exists(dup) && seen.Add(dup))
+                    KeepOneVersion(id, dup, now, nextBytes, merge: false);
+            }
+        }
+    }
+
+    private void KeepOneVersion(Guid id, string source, DateTimeOffset now, byte[] nextBytes, bool merge)
     {
         try
         {
-            var candidates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (File.Exists(path)) candidates.Add(path);
-            if (_fileOf.TryGetValue(id, out var f) && File.Exists(f)) candidates.Add(f);
-            if (_dupFiles.TryGetValue(id, out var dups))
-            {
-                foreach (var d in dups)
-                    if (File.Exists(d)) candidates.Add(d);
-            }
-            if (candidates.Count == 0) return;
-
-            var nextBytes = new UTF8Encoding(false).GetBytes(next);
-            var now = DateTimeOffset.Now;
-            foreach (var source in candidates)
-            {
-                if (_unsafe.Contains(source)) continue;
-                var r = StoreFile.ReadBytes(source);
-                if (r.Status == StoreReadStatus.Unreadable)
-                    StoreDiagnostics.Report($"Couldn't keep the previous version of '{Path.GetFileName(source)}' in its history. {r.Error}");
-                if (r.Status != StoreReadStatus.Ok) continue;
-                Versions.Keep(id, r.Bytes!, now, nextBytes, merge: true);
-            }
+            if (_unsafe.Contains(source)) return;
+            var r = StoreFile.ReadBytes(source);
+            if (r.Status == StoreReadStatus.Unreadable)
+                StoreDiagnostics.Report($"Couldn't keep the previous version of '{Path.GetFileName(source)}' in its history. {r.Error}");
+            if (r.Status != StoreReadStatus.Ok) return;
+            Versions.Keep(id, r.Bytes!, now, nextBytes, merge: merge);
         }
         catch (Exception ex)
         {
