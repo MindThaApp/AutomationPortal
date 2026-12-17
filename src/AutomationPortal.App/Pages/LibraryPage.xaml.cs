@@ -35,6 +35,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private readonly EventHandler<RunProgressEventArgs> _onRunProgressChanged;
     private bool _subscribed;
+    private LibraryPageModel? _stateModel;
 
     public LibraryPage(AppHost host)
     {
@@ -57,6 +58,7 @@ public partial class LibraryPage : UserControl, IAppPage
         _host.Library.Changed += OnLibraryChanged;
         _host.Runs.StateChanged += OnRunStateChanged;
         _host.Runs.ProgressChanged += _onRunProgressChanged;
+        _host.Plan.Changed += OnPlanChanged;
     }
 
     private void Unsubscribe()
@@ -66,10 +68,18 @@ public partial class LibraryPage : UserControl, IAppPage
         _host.Library.Changed -= OnLibraryChanged;
         _host.Runs.StateChanged -= OnRunStateChanged;
         _host.Runs.ProgressChanged -= _onRunProgressChanged;
+        _host.Plan.Changed -= OnPlanChanged;
         _relatedCts?.Cancel();
         _relatedCts?.Dispose();
         _relatedCts = null;
         _barToken++;
+    }
+
+    private void OnPlanChanged(object? sender, EventArgs e)
+    {
+        if (_reloadQueued) return;
+        _reloadQueued = true;
+        Dispatcher.BeginInvoke(() => { _reloadQueued = false; Reload(); });
     }
 
     private readonly TileFileDrop _fileDrop;
@@ -165,11 +175,24 @@ public partial class LibraryPage : UserControl, IAppPage
 #if DEBUG
         var sw = System.Diagnostics.Stopwatch.StartNew();
 #endif
-        RefreshRecentlyDeletedButton();
+        var recentlyDeletedCount = GetRecentlyDeletedCount();
         var textMatches = VisibleShortcuts();
         var searching = !string.IsNullOrWhiteSpace(_target.Query);
         var relatedMatches = searching ? RelatedFor(_target.Query!, textMatches) : new List<Shortcut>();
         IReadOnlyList<Shortcut> list = relatedMatches.Count == 0 ? textMatches : textMatches.Concat(relatedMatches).ToList();
+
+        var totalLibraryCount = _host.Library.All.Count;
+        var model = _stateModel = LibraryPageStateModel.Evaluate(new LibraryPageInput(
+            Page: _target.Page,
+            SearchQuery: _target.Query,
+            TotalLibraryCount: totalLibraryCount,
+            ShownCount: list.Count,
+            TextMatchCount: textMatches.Count,
+            RelatedMatchCount: relatedMatches.Count,
+            CanAddMoreShortcuts: _host.Plan.CanAddShortcuts(totalLibraryCount, 1),
+            ShortcutCap: _host.Plan.ShortcutCap,
+            RecentlyDeletedCount: recentlyDeletedCount,
+            HideStartHere: _host.Settings.Current.HideStartHere));
 
         // Keep existing view models so a running spinner survives a reload.
         var keep = new HashSet<Guid>(list.Select(s => s.Id));
@@ -185,7 +208,7 @@ public partial class LibraryPage : UserControl, IAppPage
             }
             desired.Add(vm);
         }
-        if (!searching && list.Count > 0 && _target.Page != AppPage.Pinned) desired.Add(_newTile);
+        if (model.ShowNewShortcutTile) desired.Add(_newTile);
         if (rebuild) _items.Clear();
 
         var slide = animate && !Motion.Reduced && TileList.IsLoaded && _items.Count > 0 ? TileMotion.Capture(TileList, _items, desired, GhostLayer) : null;
@@ -204,24 +227,43 @@ public partial class LibraryPage : UserControl, IAppPage
             AppPage.Folder => folder?.Name ?? "Folder",
             _ => "All Shortcuts",
         };
-        SubtitleText.Text = searching
-            ? (textMatches.Count == 1 ? $"1 shortcut matches \"{_target.Query}\"" : $"{textMatches.Count} shortcuts match \"{_target.Query}\"")
-              + (relatedMatches.Count > 0 ? ", " + string.Format(Strings.Get("LibraryPage_RelatedByMeaning"), relatedMatches.Count) : "")
-            : (list.Count == 1 ? "1 shortcut" : $"{list.Count} shortcuts");
-        ClearSearchButton.Visibility = searching ? Visibility.Visible : Visibility.Collapsed;
-
-        RefreshStartHere(searching, list.Count);
+        ApplyStateModel(model);
+        RefreshStartHere(model.ShowStartHere);
 
         // Empty state
-        EmptyReveal.Set(EmptyState, list.Count == 0);
-        if (list.Count == 0) ConfigureEmptyState(searching);
+        EmptyReveal.Set(EmptyState, model.ShowEmptyState);
+        if (model.ShowEmptyState) ConfigureEmptyState(model);
+    }
+
+    private void ApplyStateModel(LibraryPageModel model)
+    {
+        SubtitleText.Text = model.StatusLine;
+        ClearSearchButton.Visibility = model.ShowClearSearch ? Visibility.Visible : Visibility.Collapsed;
+        ClearSearchButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.ClearSearch ? ControlAppearance.Primary : ControlAppearance.Secondary;
+
+        RecentlyDeletedButton.Content = model.RecentlyDeletedLabel;
+        RecentlyDeletedButton.Visibility = model.ShowRecentlyDeleted ? Visibility.Visible : Visibility.Collapsed;
+
+        UpgradeButton.Visibility = model.ShowUpgradeButton ? Visibility.Visible : Visibility.Collapsed;
+        UpgradeButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.UpgradePlan ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        UpgradeButton.Content = model.UpgradeButtonLabel;
+        UpgradeButton.ToolTip = model.UpgradeButtonTooltip;
+        System.Windows.Automation.AutomationProperties.SetName(UpgradeButton, model.UpgradeButtonLabel);
+        System.Windows.Automation.AutomationProperties.SetHelpText(UpgradeButton, model.UpgradeButtonTooltip);
+
+        NewButton.IsEnabled = model.CanCreateShortcut;
+        NewButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.NewShortcut ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        var newTip = model.CanCreateShortcut ? Strings.Get("LibraryPage_CreateANewShortcut_Tip") : model.CreateDisabledTooltip ?? Strings.Get("LibraryPage_CreateANewShortcut_Tip");
+        NewButton.ToolTip = newTip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(NewButton, newTip);
+
+        TileList.Visibility = model.ShowTileList ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>The "Start here" row: up to four Gallery shortcuts that need no questions and aren't in the library yet.</summary>
-    private void RefreshStartHere(bool searching, int shownCount)
+    private void RefreshStartHere(bool show)
     {
         StartHereItems.Children.Clear();
-        var show = !searching && _target.Page == AppPage.Library && !_host.Settings.Current.HideStartHere && shownCount > 0 && shownCount < 12;
         if (show)
         {
             var have = new HashSet<string>(_host.Library.All.Select(s => s.Name), StringComparer.OrdinalIgnoreCase);
@@ -269,27 +311,33 @@ public partial class LibraryPage : UserControl, IAppPage
         StartHerePanel.Visibility = Visibility.Collapsed;
     }
 
-    private void ConfigureEmptyState(bool searching)
+    private void ConfigureEmptyState(LibraryPageModel model)
     {
         EmptyButtons.Visibility = Visibility.Visible;
         EmptyClearSearchButton.Visibility = Visibility.Collapsed;
         EmptyShowAllButton.Visibility = Visibility.Collapsed;
         EmptyGalleryButton.Visibility = Visibility.Visible;
-        EmptyGalleryButton.Appearance = ControlAppearance.Primary;
+        EmptyGalleryButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.BrowseGallery ? ControlAppearance.Primary : ControlAppearance.Secondary;
         EmptyCreateButton.Visibility = Visibility.Visible;
+        EmptyCreateButton.IsEnabled = model.CanCreateShortcut;
+        var createTip = model.CanCreateShortcut ? Strings.Get("LibraryPage_CreateANewShortcut_Tip2") : model.CreateDisabledTooltip ?? Strings.Get("LibraryPage_CreateANewShortcut_Tip2");
+        EmptyCreateButton.ToolTip = createTip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(EmptyCreateButton, createTip);
         EmptyDescribeButton.Visibility = Visibility.Visible;
-        if (searching)
+        EmptyDescribeButton.IsEnabled = model.CanCreateShortcut;
+        var describeTip = model.CanCreateShortcut ? Strings.Get("LibraryPage_SayWhatYouWant_Tip") : model.CreateDisabledTooltip ?? Strings.Get("LibraryPage_SayWhatYouWant_Tip");
+        EmptyDescribeButton.ToolTip = describeTip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(EmptyDescribeButton, describeTip);
+
+        switch (model.State)
         {
-            EmptyIcon.Symbol = SymbolRegular.SearchInfo24;
-            EmptyTitle.Text = Strings.Get("LibraryPage_NothingMatchesYourSearch");
-            EmptyText.Text = Strings.Get("LibraryPage_CheckTheSpellingOr");
-            EmptyClearSearchButton.Visibility = Visibility.Visible;
-            EmptyGalleryButton.Appearance = ControlAppearance.Secondary;
-            return;
-        }
-        switch (_target.Page)
-        {
-            case AppPage.Pinned:
+            case LibraryPageState.SearchNoMatches:
+                EmptyIcon.Symbol = SymbolRegular.SearchInfo24;
+                EmptyTitle.Text = Strings.Get("LibraryPage_NothingMatchesYourSearch");
+                EmptyText.Text = Strings.Get("LibraryPage_CheckTheSpellingOr");
+                EmptyClearSearchButton.Visibility = Visibility.Visible;
+                break;
+            case LibraryPageState.PinnedEmpty:
                 EmptyIcon.Symbol = SymbolRegular.Pin24;
                 EmptyTitle.Text = Strings.Get("LibraryPage_NothingIsPinnedYet");
                 EmptyText.Text = Strings.Get("LibraryPage_PinTheShortcutsYou");
@@ -298,7 +346,7 @@ public partial class LibraryPage : UserControl, IAppPage
                 EmptyCreateButton.Visibility = Visibility.Collapsed;
                 EmptyDescribeButton.Visibility = Visibility.Collapsed;
                 break;
-            case AppPage.Folder:
+            case LibraryPageState.FolderEmpty:
                 EmptyIcon.Symbol = SymbolRegular.Folder24;
                 EmptyTitle.Text = Strings.Get("LibraryPage_ThisFolderIsEmpty");
                 EmptyText.Text = Strings.Get("LibraryPage_DragShortcutsHereFrom");
@@ -640,16 +688,23 @@ public partial class LibraryPage : UserControl, IAppPage
         }
     }
 
+    private int GetRecentlyDeletedCount()
+    {
+        try { return _host.LibraryStore.RecentlyDeleted.List().Count; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException) { return 0; }
+    }
+
     private void RefreshRecentlyDeletedButton()
     {
-        int count;
-        try { count = _host.LibraryStore.RecentlyDeleted.List().Count; }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException) { count = 0; }
-        RecentlyDeletedButton.Content = $"Recently deleted ({count})";
+        var count = GetRecentlyDeletedCount();
+        RecentlyDeletedButton.Content = Strings.Format("LibraryPage_RecentlyDeletedCount", count);
         RecentlyDeletedButton.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // ---- header buttons --------------------------------------------------------------------
+
+    private void OnUpgradePlan(object sender, RoutedEventArgs e)
+        => _ = UpgradeDialog.ShowAsync(_host, Main, UpgradeReason.Shortcuts);
 
     private void OnNewShortcut(object sender, RoutedEventArgs e)
     {

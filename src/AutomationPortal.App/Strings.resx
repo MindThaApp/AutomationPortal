@@ -984,4 +984,18 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>You have reached the Free shortcut limit. Upgrade to add more shortcuts.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Recently deleted ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} of {1} shortcuts on Free — upgrade to add more</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Shortcut limit reached — upgrade to add more</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>No shortcuts in this folder yet</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts yet</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>No pinned shortcuts yet</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} shortcuts</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 shortcut</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} shortcuts match &quot;{1}&quot;</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>No shortcuts match &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 shortcut matches &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Upgrade to Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Upgrade your plan to add unlimited shortcuts.</value></data>
 </root>

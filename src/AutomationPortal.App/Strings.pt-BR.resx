@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>O Pro ainda não está disponível para compra. Avisaremos você</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Você atingiu o limite de atalhos do plano gratuito. Faça upgrade para adicionar mais.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Excluídos recentemente ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} de {1} atalhos no plano gratuito — faça upgrade para adicionar mais</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Limite de atalhos atingido — faça upgrade para adicionar mais</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Nenhum atalho nesta pasta ainda</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Nenhum atalho ainda</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Nenhum atalho fixado ainda</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} atalhos</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 atalho</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} atalhos correspondem a &quot;{1}&quot;</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Nenhum atalho corresponde a &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 atalho corresponde a &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Fazer upgrade para Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Faça upgrade do seu plano para adicionar atalhos ilimitados.</value></data>
 </root>

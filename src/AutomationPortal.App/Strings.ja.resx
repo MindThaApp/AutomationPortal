@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>無料プランのショートカット上限に達しました。さらに追加するにはアップグレードしてください。</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>最近削除した項目 ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>無料プランの {0}/{1} 件 — さらに追加するにはアップグレード</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>ショートカットの上限に達しました — さらに追加するにはアップグレード</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>このフォルダーにショートカットはまだありません</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>ショートカットはまだありません</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>ピン留めされたショートカットはまだありません</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} 件のショートカット</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 件のショートカット</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>「{1}」に一致するショートカット {0} 件</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>「{0}」に一致するショートカットはありません</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>「{0}」に一致するショートカット 1 件</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Pro にアップグレード</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>プランをアップグレードして、ショートカットを無制限に追加しましょう。</value></data>
 </root>

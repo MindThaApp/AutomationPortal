@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro belum tersedia untuk dibeli. Kami akan memberi tahu Anda</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Anda telah mencapai batas pintasan Gratis. Tingkatkan untuk menambahkan lebih banyak.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Baru saja dihapus ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} dari {1} pintasan di Gratis — tingkatkan untuk menambah lagi</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Batas pintasan tercapai — tingkatkan untuk menambah lagi</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Belum ada pintasan di folder ini</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Belum ada pintasan</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Belum ada pintasan yang disematkan</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} pintasan</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 pintasan</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} pintasan cocok dengan &quot;{1}&quot;</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Tidak ada pintasan yang cocok dengan &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 pintasan cocok dengan &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Tingkatkan ke Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Tingkatkan paket Anda untuk menambahkan pintasan tanpa batas.</value></data>
 </root>

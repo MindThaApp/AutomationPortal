@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro henüz satın alınamıyor. Hazır olduğunda size haber vereceğiz</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Ücretsiz kısayol sınırına ulaştınız. Daha fazla eklemek için yükseltin.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Son silinenler ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>Ücretsiz planda {0} / {1} kısayol — daha fazlası için yükseltin</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Kısayol sınırına ulaşıldı — daha fazlası için yükseltin</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Bu klasörde henüz kısayol yok</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Henüz kısayol yok</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Henüz sabitlenmiş kısayol yok</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} kısayol</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 kısayol</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>&quot;{1}&quot; ile eşleşen {0} kısayol</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>&quot;{0}&quot; ile eşleşen kısayol yok</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>&quot;{0}&quot; ile eşleşen 1 kısayol</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Pro&apos;ya Yükselt</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Sınırsız kısayol eklemek için planınızı yükseltin.</value></data>
 </root>

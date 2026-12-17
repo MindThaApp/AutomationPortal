@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในขณะนี้ เราจะแจ้งให้คุณทราบ</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>คุณใช้ทางลัดครบขีดจำกัดของแผนฟรีแล้ว อัปเกรดเพื่อเพิ่มทางลัด</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>เพิ่งลบ ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} จาก {1} ทางลัดในแผนฟรี — อัปเกรดเพื่อเพิ่ม</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>ถึงขีดจำกัดทางลัดแล้ว — อัปเกรดเพื่อเพิ่ม</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>ยังไม่มีทางลัดในโฟลเดอร์นี้</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>ยังไม่มีทางลัด</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>ยังไม่มีทางลัดที่ปักหมุด</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} ทางลัด</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 ทางลัด</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>พบทางลัด {0} รายการที่ตรงกับ &quot;{1}&quot;</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>ไม่มีทางลัดที่ตรงกับ &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>พบทางลัด 1 รายการที่ตรงกับ &quot;{0}&quot;</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>อัปเกรดเป็น Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>อัปเกรดแผนของคุณเพื่อเพิ่มทางลัดได้ไม่จำกัด</value></data>
 </root>

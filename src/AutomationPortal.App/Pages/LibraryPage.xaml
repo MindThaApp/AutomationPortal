@@ -32,6 +32,8 @@
                            Icon="{ui:SymbolIcon Dismiss20}" ToolTip="{local:Str LibraryPage_ClearSearch_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_ClearSearch_Tip}" />
                 <ui:Button x:Name="RecentlyDeletedButton" Content="{local:Str LibraryPage_RecentlyDeleted}" AutomationProperties.Name="{local:Str LibraryPage_RecentlyDeleted_Name}" Margin="0,2,8,2" Click="OnRecentlyDeleted" Icon="{ui:SymbolIcon Delete24}"
                            Appearance="Transparent" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_RestoreShortcutsYouDeleted_Tip}" />
+                <ui:Button x:Name="UpgradeButton" Content="{local:Str LibraryPage_UpgradePlan}" AutomationProperties.Name="{local:Str LibraryPage_UpgradePlan}" Appearance="Primary" Margin="0,2,8,2" Visibility="Collapsed" Click="OnUpgradePlan"
+                           Icon="{ui:SymbolIcon Sparkle20}" ToolTip="{local:Str LibraryPage_UpgradePlan_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_UpgradePlan_Tip}" />
                 <ui:Button x:Name="NewButton" Content="{local:Str LibraryPage_NewShortcut}" AutomationProperties.Name="{local:Str LibraryPage_NewShortcut_Name}" Appearance="Primary" Margin="0,2,0,2" Icon="{ui:SymbolIcon Add24}" Click="OnNewShortcut"
                            ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_CreateANewShortcut_Tip}" AutomationProperties.AcceleratorKey="Ctrl+N" />
             </WrapPanel>

@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚不可购买。有消息时我们会通知您</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>已达到免费版快捷指令数量上限。升级以添加更多。</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>最近删除 ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>免费版已用 {0}/{1} 个快捷指令 — 升级以添加更多</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>已达到快捷指令上限 — 升级以添加更多</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>此文件夹中暂无快捷指令</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>暂无快捷指令</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>暂无已固定的快捷指令</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} 个快捷指令</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 个快捷指令</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} 个快捷指令匹配“{1}”</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>没有匹配“{0}”的快捷指令</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 个快捷指令匹配“{0}”</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>升级到 Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>升级套餐以添加无限数量的快捷指令。</value></data>
 </root>

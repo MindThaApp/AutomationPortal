@@ -2808,4 +2808,18 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro aún no está disponible para comprar. Te avisaremos</value>
   </data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Has alcanzado el límite de atajos del plan gratuito. Mejora tu plan para añadir más.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Eliminados recientemente ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} de {1} atajos en Free — mejora tu plan para añadir más</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Límite de atajos alcanzado — mejora tu plan para añadir más</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Aún no hay atajos en esta carpeta</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Aún no hay atajos</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Aún no hay atajos fijados</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} atajos</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 atajo</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} atajos coinciden con «{1}»</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Ningún atajo coincide con «{0}»</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 atajo coincide con «{0}»</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Mejorar a Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Mejora tu plan para añadir atajos ilimitados.</value></data>
 </root>
