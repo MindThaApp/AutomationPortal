@@ -33,6 +33,7 @@ public sealed class ConnectedAppsPanel : StackPanel
 
     private readonly StackPanel _list = new();
     private readonly Wpf.Ui.Controls.Button _refresh;
+    private readonly VisualFirstCommand _refreshCommand = new();
 
     public ConnectedAppsPanel()
     {
@@ -50,10 +51,9 @@ public sealed class ConnectedAppsPanel : StackPanel
         Loaded += async (_, _) => { if (_list.Children.Count == 0) await RefreshAsync(); };
     }
 
-    private async Task RefreshAsync()
-    {
-        _refresh.IsEnabled = false;
-        try
+    private Task RefreshAsync() => _refreshCommand.RunBusyAsync(
+        setBusy: busy => _refresh.IsEnabled = !busy,
+        workAsync: async _ =>
         {
             // Registry reads and the status pipe run off the UI thread; the pipe gets a short deadline.
             var results = await Task.Run(async () =>
@@ -83,9 +83,7 @@ public sealed class ConnectedAppsPanel : StackPanel
             });
             _list.Children.Clear();
             foreach (var (row, status) in results) _list.Children.Add(BuildRow(row, status));
-        }
-        finally { _refresh.IsEnabled = true; }
-    }
+        });
 
     private UIElement BuildRow(Row row, SiblingStatus status)
     {

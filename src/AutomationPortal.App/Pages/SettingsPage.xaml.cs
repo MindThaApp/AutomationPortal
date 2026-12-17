@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using AutomationPortal.App.Dialogs;
+using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 using Microsoft.Win32;
@@ -15,6 +16,7 @@ public partial class SettingsPage : UserControl, IAppPage
     private readonly EventHandler<AppSettings> _onSettingsChanged;
     private readonly EventHandler _onHotkeyProblemsChanged;
     private readonly EventHandler _onPlanChanged;
+    private readonly VisualFirstCommand _startToggleCommand = new();
     private bool _loading = true;
     private bool _subscribed;
 
@@ -401,19 +403,18 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private async void OnStartToggle(object sender, RoutedEventArgs e)
     {
-        if (_loading) return;
+        if (_loading || _startToggleCommand.IsRollingBack) return;
         var on = StartToggle.IsChecked == true;
-        // The switch already shows the new position; the registry / startup-task write runs off the UI thread and the switch goes back if it fails.
-        try
-        {
-            await Task.Run(() => _host.Shell.SetStartWithWindows(on));
-            _host.Settings.Update(s => s.StartWithWindows = on);
-        }
-        catch (Exception ex)
-        {
-            StartToggle.IsChecked = !on;
-            _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message);
-        }
+        // Visual first: the switch already shows the new position; the registry / startup-task write runs off the UI thread and rolls back honestly if it fails.
+        await _startToggleCommand.RunToggleAsync(
+            on,
+            setVisual: value => StartToggle.IsChecked = value,
+            workAsync: async (value, _) =>
+            {
+                await Task.Run(() => _host.Shell.SetStartWithWindows(value));
+                _host.Settings.Update(s => s.StartWithWindows = value);
+            },
+            onError: ex => _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message));
     }
 
     private void OnAskFileToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.AskBeforeFileChangingRuns = AskFileToggle.IsChecked == true); }
