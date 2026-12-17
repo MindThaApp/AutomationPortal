@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2807,5 +2807,44 @@
   </data>
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro는 아직 구매할 수 없습니다. 준비되면 알려드리겠습니다</value>
+  </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>아직 스니펫이 없습니다. 시작 스니펫을 추가하거나 직접 만들어 보세요.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>필터와 일치하는 스니펫이 없습니다(총 {0}개).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>모든 스니펫이 꺼져 있습니다 — 입력해도 확장되지 않습니다.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>스니펫 1개가 활성화되어 확장할 준비가 되었습니다.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>스니펫 {0}개가 활성화되어 확장할 준비가 되었습니다.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{1}개 중 {0}개 스니펫이 활성화되었습니다.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>모두 켜기</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>단축 코드를 입력할 때 확장되도록 모든 스니펫을 켭니다.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>모든 스니펫을 다시 표시합니다.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>단축 코드와 바꿀 텍스트를 편집하려면 먼저 스니펫을 추가하세요.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>편집하려면 목록에서 스니펫을 선택하세요.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>선택한 스니펫을 삭제합니다.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>삭제할 스니펫을 선택하세요.</value>
   </data>
 </root>

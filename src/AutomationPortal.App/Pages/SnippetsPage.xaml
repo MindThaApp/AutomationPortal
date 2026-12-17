@@ -7,6 +7,7 @@
     <Grid Margin="32,20,24,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -21,12 +22,26 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str SnippetsPage_Snippets}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
-                <TextBlock Text="{local:Str SnippetsPage_TypeAShortCode}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
+                <TextBlock x:Name="SubtitleText" Text="{local:Str SnippetsPage_TypeAShortCode}" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
             </StackPanel>
             <ui:Button x:Name="NewSnippetButton" Grid.Column="1" Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Appearance="Primary" Icon="{ui:SymbolIcon Add24}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnNewSnippet" />
         </Grid>
 
-        <Grid Grid.Row="1">
+        <Border x:Name="StatusBanner" Grid.Row="1" Visibility="Collapsed" Margin="0,0,0,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}"
+                Background="{DynamicResource DsCautionBackgroundBrush}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon x:Name="StatusBannerIcon" Symbol="PauseCircle24" FontSize="22" Foreground="{DynamicResource DsCautionBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusBannerText" Grid.Column="1" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <ui:Button x:Name="StatusBannerActionButton" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
             <Grid x:Name="MainGrid">
                 <Grid.RowDefinitions>
                     <RowDefinition x:Name="ListRow" Height="*" />
@@ -77,8 +92,8 @@
                         <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch}" FontWeight="SemiBold" FontSize="{DynamicResource DsFontSizeBody}" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch_Desc}" Style="{StaticResource SecondaryText}" TextAlignment="Center" Margin="0,4,0,12" />
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <ui:Button x:Name="ClearFilterButton" Content="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.Name="{local:Str SnippetsPage_ClearFilter}" Appearance="Primary" Click="OnClearFilter" Margin="4,0,4,6" />
-                            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" Click="OnNewSnippet" Margin="4,0,4,6" />
+                            <ui:Button x:Name="ClearFilterButton" Content="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.Name="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.HelpText="{local:Str SnippetsPage_ClearFilter_Tip}" ToolTip="{local:Str SnippetsPage_ClearFilter_Tip}" Appearance="Primary" Click="OnClearFilter" Margin="4,0,4,6" />
+                            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Click="OnNewSnippet" Margin="4,0,4,6" />
                         </WrapPanel>
                     </StackPanel>
                 </Grid>
@@ -127,10 +142,9 @@
                                 <TextBlock x:Name="PreviewText" TextWrapping="Wrap" MinHeight="20" />
                             </Border>
 
-                            <ui:ToggleSwitch x:Name="MatchCaseToggle" Content="{local:Str SnippetsPage_MatchCapitalLettersExactly}" AutomationProperties.Name="{local:Str SnippetsPage_MatchCapitalLettersExactly}" AutomationProperties.HelpText="{local:Str SnippetsPage_WhenThisIsOff}" Margin="0,16,0,0" Click="OnEditorToggle" />
-                            <TextBlock Text="{local:Str SnippetsPage_WhenThisIsOff}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" />
+                            <ui:ToggleSwitch x:Name="MatchCaseToggle" Content="{local:Str SnippetsPage_MatchCapitalLettersExactly}" AutomationProperties.Name="{local:Str SnippetsPage_MatchCapitalLettersExactly}" AutomationProperties.HelpText="{local:Str SnippetsPage_WhenThisIsOff}" ToolTip="{local:Str SnippetsPage_WhenThisIsOff}" Margin="0,16,0,0" Click="OnEditorToggle" />
 
-                            <ui:Button Content="{local:Str SnippetsPage_DeleteSnippet2}" AutomationProperties.Name="{local:Str SnippetsPage_DeleteSnippet_Name}" Icon="{ui:SymbolIcon Delete20}" Margin="0,20,0,0" Click="OnDelete" HorizontalAlignment="Left" />
+                            <ui:Button x:Name="DeleteSnippetButton" Content="{local:Str SnippetsPage_DeleteSnippet2}" AutomationProperties.Name="{local:Str SnippetsPage_DeleteSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_DeleteSnippet_Tip}" ToolTip="{local:Str SnippetsPage_DeleteSnippet_Tip}" Icon="{ui:SymbolIcon Delete20}" Margin="0,20,0,0" Click="OnDelete" HorizontalAlignment="Left" />
                         </StackPanel>
                     </ScrollViewer>
                 </Border>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2807,5 +2807,44 @@
   </data>
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। उपलब्ध होने पर हम आपको बताएँगे</value>
+  </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>अभी कोई स्निपेट नहीं है। शुरुआती स्निपेट जोड़ें या अपना खुद का बनाएँ।</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>आपके फ़िल्टर से कोई स्निपेट मेल नहीं खाता (कुल {0})।</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>सभी स्निपेट बंद हैं — टाइप करने पर कोई भी विस्तारित नहीं होगा।</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 स्निपेट सक्रिय है और विस्तार के लिए तैयार है।</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} स्निपेट सक्रिय हैं और विस्तार के लिए तैयार हैं।</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{1} में से {0} स्निपेट सक्रिय हैं।</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>सभी चालू करें</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>सभी स्निपेट चालू करें ताकि उनका शॉर्ट कोड टाइप करने पर वे विस्तारित हों।</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>सभी स्निपेट फिर से दिखाएँ।</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>शॉर्ट कोड और प्रतिस्थापन टेक्स्ट संपादित करने के लिए पहले एक स्निपेट जोड़ें।</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>संपादित करने के लिए सूची से एक स्निपेट चुनें।</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>चयनित स्निपेट हटाएँ।</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>हटाने के लिए एक स्निपेट चुनें।</value>
   </data>
 </root>

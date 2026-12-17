@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2807,5 +2807,44 @@
   </data>
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚未開放購買。開放時我們會通知您</value>
+  </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>尚無片段。新增入門片段或建立自己的片段。</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>沒有符合篩選條件的片段（共 {0} 個）。</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>所有片段均已關閉 — 輸入時不會展開任何片段。</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 個片段已啟用並可展開。</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} 個片段已啟用並可展開。</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>已啟用 {0}/{1} 個片段。</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>全部開啟</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>開啟所有片段，以便在輸入簡碼時展開。</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>再次顯示所有片段。</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>請先新增片段，再編輯其簡碼與取代文字。</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>從清單中選取一個片段以進行編輯。</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>刪除選取的片段。</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>選取一個片段以刪除。</value>
   </data>
 </root>

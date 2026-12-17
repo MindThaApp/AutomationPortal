@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2807,5 +2807,44 @@
   </data>
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro n&apos;est pas encore disponible à l&apos;achat. Nous vous tiendrons informé</value>
+  </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Aucun extrait pour l&apos;instant. Ajoutez des extraits de départ ou créez les vôtres.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Aucun extrait ne correspond à votre filtre ({0} au total).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Tous les extraits sont désactivés — aucun ne se développera à la saisie.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 extrait actif et prêt à se développer.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} extraits actifs et prêts à se développer.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} sur {1} extraits actifs.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Tout activer</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Activez tous les extraits pour qu&apos;ils se développent lors de la saisie de leur code court.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Afficher à nouveau tous les extraits.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Ajoutez d&apos;abord un extrait pour modifier son code court et son texte de remplacement.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Sélectionnez un extrait dans la liste pour le modifier.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Supprimer l&apos;extrait sélectionné.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Sélectionnez un extrait pour le supprimer.</value>
   </data>
 </root>

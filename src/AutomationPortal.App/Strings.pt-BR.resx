@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2807,5 +2807,44 @@
   </data>
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>O Pro ainda não está disponível para compra. Avisaremos você</value>
+  </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Nenhum trecho ainda. Adicione trechos iniciais ou crie os seus.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Nenhum trecho corresponde ao filtro ({0} no total).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Todos os trechos estão desativados — nenhum será expandido ao digitar.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 trecho ativo e pronto para expandir.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} trechos ativos e prontos para expandir.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} de {1} trechos ativos.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Ativar todos</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Ative todos os trechos para que se expandam ao digitar seu código curto.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Mostrar todos os trechos novamente.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Adicione um trecho primeiro para editar seu código curto e texto de substituição.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Selecione um trecho da lista para editá-lo.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Excluir o trecho selecionado.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Selecione um trecho para excluí-lo.</value>
   </data>
 </root>
