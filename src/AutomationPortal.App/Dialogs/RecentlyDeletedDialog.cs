@@ -1,6 +1,8 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Dialogs;
@@ -13,12 +15,16 @@ public static class RecentlyDeletedDialog
         var trash = library.RecentlyDeleted;
         var days = RecentlyDeleted.KeepFor.Days;
         var body = new StackPanel();
+        var statusLine = Ui.Text("", secondary: true);
+        statusLine.Margin = new Thickness(0, 0, 0, 6);
+        body.Children.Add(statusLine);
         body.Children.Add(Ui.Text($"Shortcuts you delete are kept on this PC for {days} days. After that they're removed for good. If your library is synced, other PCs don't have these copies."));
         var list = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(list);
 
         var dlg = new FlowDialog(Strings.Get("RecentlyDeletedDialog_RecentlyDeleted"), body, Strings.Get("RecentlyDeletedDialog_Back"), null, width: 580);
         Wpf.Ui.Controls.Button? emptyButton = null;
+        var isBusy = false;
 
         // A small friendly header over the line: a soft tinted square with a glyph, then the existing sentence.
         static FrameworkElement EmptyNote()
@@ -50,12 +56,29 @@ public static class RecentlyDeletedDialog
         {
             list.Children.Clear();
             var items = trash.List();
-            if (emptyButton is not null) emptyButton.IsEnabled = items.Count > 0;
-            if (items.Count == 0) { list.Children.Add(EmptyNote()); return; }
-            foreach (var item in items) list.Children.Add(Row(item));
+            var restorableCount = items.Count(i => i.CanRestore);
+            var damagedCount = items.Count(i => i.Damaged);
+            var model = RecentlyDeletedStateModel.Evaluate(new RecentlyDeletedInput(
+                TotalCount: items.Count,
+                RestorableCount: restorableCount,
+                DamagedCount: damagedCount,
+                RetentionDays: days,
+                IsBusy: isBusy));
+
+            statusLine.Text = model.StatusLine;
+            statusLine.FontWeight = model.IsCautionStatus ? FontWeights.SemiBold : FontWeights.Normal;
+            if (emptyButton is not null)
+            {
+                emptyButton.IsEnabled = model.CanEmptyAll;
+                emptyButton.ToolTip = model.EmptyAllTooltip;
+                AutomationProperties.SetHelpText(emptyButton, model.EmptyAllTooltip);
+            }
+
+            if (model.ShowEmptyState) { list.Children.Add(EmptyNote()); return; }
+            foreach (var item in items) list.Children.Add(Row(item, isBusy));
         }
 
-        FrameworkElement Row(DeletedShortcut item)
+        FrameworkElement Row(DeletedShortcut item, bool busy)
         {
             var grid = new Grid { Margin = new Thickness(0, 0, 0, 12) };
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -72,10 +95,13 @@ public static class RecentlyDeletedDialog
             text.Children.Add(Ui.Text(detail, secondary: true, size: 12));
             grid.Children.Add(text);
 
+            var itemModel = RecentlyDeletedStateModel.EvaluateItem(item.CanRestore, item.Damaged, busy);
             var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-            var restore = new Wpf.Ui.Controls.Button { Content = "Restore", MinWidth = 80, IsEnabled = item.CanRestore };
+            var restore = new Wpf.Ui.Controls.Button { Content = "Restore", MinWidth = 80, IsEnabled = itemModel.CanRestore, ToolTip = itemModel.RestoreTooltip };
+            AutomationProperties.SetHelpText(restore, itemModel.RestoreTooltip);
             restore.Click += async (_, _) => await RestoreAsync(item);
-            var remove = new Wpf.Ui.Controls.Button { Content = Strings.Get("RecentlyDeletedDialog_DeletePermanently"), Margin = new Thickness(8, 0, 0, 0) };
+            var remove = new Wpf.Ui.Controls.Button { Content = Strings.Get("RecentlyDeletedDialog_DeletePermanently"), Margin = new Thickness(8, 0, 0, 0), IsEnabled = itemModel.CanDeletePermanently, ToolTip = itemModel.DeletePermanentlyTooltip };
+            AutomationProperties.SetHelpText(remove, itemModel.DeletePermanentlyTooltip);
             remove.Click += async (_, _) => await DeleteAsync(item);
             AutomationPortal.Editor.UI.AccessKeys.Apply(new[] { restore, remove });
             buttons.Children.Add(restore);
@@ -87,15 +113,19 @@ public static class RecentlyDeletedDialog
 
         async Task RestoreAsync(DeletedShortcut item)
         {
+            isBusy = true;
+            Refresh();
             RestoreResult r;
             try { r = library.Restore(item); }
             catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException)
             {
+                isBusy = false;
                 if (ex is not LibraryException) AppLog.Write("Restore from Recently deleted failed: " + ex);
                 await Prompts.MessageAsync(dlg, "Couldn't restore the shortcut", ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
                 Refresh();
                 return;
             }
+            isBusy = false;
             Refresh();
             var notes = new List<string>();
             if (r.AsCopy)
@@ -117,8 +147,11 @@ public static class RecentlyDeletedDialog
         {
             if (!await Prompts.ConfirmAsync(dlg, Strings.Get("RecentlyDeletedDialog_DeletePermanently"),
                     $"Delete \"{item.Name}\" permanently? 1 shortcut will be removed for good. This can't be undone.", Strings.Get("RecentlyDeletedDialog_DeletePermanently"), danger: true)) return;
+            isBusy = true;
+            Refresh();
             try { trash.DeletePermanently(item); }
-            catch (LibraryException ex) { await Prompts.MessageAsync(dlg, "Couldn't delete it", ex.Message); }
+            catch (LibraryException ex) { isBusy = false; await Prompts.MessageAsync(dlg, "Couldn't delete it", ex.Message); }
+            finally { isBusy = false; }
             Refresh();
         }
 
@@ -133,13 +166,17 @@ public static class RecentlyDeletedDialog
                 var what = count == 1 ? "1 shortcut" : $"{count} shortcuts";
                 if (!await Prompts.ConfirmAsync(dlg, Strings.Get("RecentlyDeletedDialog_EmptyRecentlyDeleted"),
                         $"Delete {what} permanently? {(count == 1 ? "It" : "They")} will be removed for good. This can't be undone.", "Empty", danger: true)) return;
+                isBusy = true;
+                Refresh();
                 var removed = trash.Empty(items);
+                isBusy = false;
                 Refresh();
                 if (removed < count)
                     await Prompts.MessageAsync(dlg, Strings.Get("RecentlyDeletedDialog_SomeShortcutsAreStill"), $"{count - removed} couldn't be removed. They may be open in another program, or changed since you confirmed. Try again in a moment.");
             }
             catch (Exception ex)
             {
+                isBusy = false;
                 try
                 {
                     if (ex is not LibraryException) AppLog.Write("Empty Recently deleted failed: " + ex);
