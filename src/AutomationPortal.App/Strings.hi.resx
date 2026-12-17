@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। उपलब्ध होने पर हम आपको बताएँगे</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>इंस्टॉल नहीं है</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>इंस्टॉल है</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>चल रहा है</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>नियंत्रण बंद है</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>जल्द आ रहा है</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Power Plan Manager में &quot;अन्य ऐप्स से लिंक की अनुमति दें&quot; चालू करें।</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Desk Pal सेटिंग्स में &quot;Automation Portal और अन्य ऐप्स को Desk Pal नियंत्रित करने दें&quot; चालू करें।</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>नियंत्रण चालू करने के लिए {0} खोलें</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>कनेक्ट किए गए ऐप्स की जाँच हो रही है…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>जाँचें कि कनेक्ट किए गए ऐप्स इंस्टॉल और तैयार हैं या नहीं।</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>कनेक्ट किए गए ऐप्स की जाँच हो रही है…</value></data>
 </root>

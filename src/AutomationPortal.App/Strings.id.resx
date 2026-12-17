@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro belum tersedia untuk dibeli. Kami akan memberi tahu Anda</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Belum terpasang</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Terpasang</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Berjalan</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Kontrol mati</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Segera hadir</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Aktifkan &quot;Izinkan tautan dari aplikasi lain&quot; di Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Aktifkan &quot;Izinkan Automation Portal dan aplikasi lain mengontrol Desk Pal&quot; di Pengaturan Desk Pal.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Buka {0} untuk mengaktifkan kontrol</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Memeriksa aplikasi terhubung…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Periksa apakah aplikasi terhubung sudah terpasang dan siap.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Memeriksa aplikasi terhubung…</value></data>
 </root>

@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในขณะนี้ เราจะแจ้งให้คุณทราบ</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>ไม่ได้ติดตั้ง</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>ติดตั้งแล้ว</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>ปิดการควบคุมอยู่</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>เร็วๆ นี้</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>เปิด &quot;อนุญาตลิงก์จากแอปอื่น&quot; ใน Power Plan Manager</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>เปิด &quot;อนุญาตให้ Automation Portal และแอปอื่นควบคุม Desk Pal&quot; ในการตั้งค่า Desk Pal</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>เปิด {0} เพื่อเปิดการควบคุม</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>กำลังตรวจสอบแอปที่เชื่อมต่อ…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>ตรวจสอบว่าแอปที่เชื่อมต่อติดตั้งและพร้อมใช้งานหรือไม่</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>กำลังตรวจสอบแอปที่เชื่อมต่อ…</value></data>
 </root>

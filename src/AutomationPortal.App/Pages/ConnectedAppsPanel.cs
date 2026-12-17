@@ -32,7 +32,9 @@ public sealed class ConnectedAppsPanel : StackPanel
     };
 
     private readonly StackPanel _list = new();
+    private readonly System.Windows.Controls.TextBlock _checkingText;
     private readonly Wpf.Ui.Controls.Button _refresh;
+    private bool _hasLoadedOnce;
 
     public ConnectedAppsPanel()
     {
@@ -42,17 +44,40 @@ public sealed class ConnectedAppsPanel : StackPanel
         head.Children.Add(Ui.Text(Strings.Get("ConnectedAppsPanel_OtherAppsFromThe"), secondary: true, size: 12));
         _refresh = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_Refresh"), Icon = new SymbolIcon(SymbolRegular.ArrowClockwise24) };
         AutomationProperties.SetName(_refresh, Strings.Get("ConnectedAppsPanel_RefreshConnectedApps"));
+        ToolTipService.SetShowOnDisabled(_refresh, true);
         _refresh.Click += async (_, _) => await RefreshAsync();
         Grid.SetColumn(_refresh, 1);
         head.Children.Add(_refresh);
         Children.Add(head);
+        _checkingText = Ui.Text(string.Empty, secondary: true, size: 12);
+        _checkingText.Margin = new Thickness(0, 4, 0, 4);
+        _checkingText.Visibility = Visibility.Collapsed;
+        Children.Add(_checkingText);
         Children.Add(_list);
-        Loaded += async (_, _) => { if (_list.Children.Count == 0) await RefreshAsync(); };
+        ApplyPanelState(isChecking: false);
+        Loaded += async (_, _) => { if (!_hasLoadedOnce) await RefreshAsync(); };
+    }
+
+    private void ApplyPanelState(bool isChecking)
+    {
+        var state = ConnectedAppsStateModel.EvaluatePanel(isChecking, _hasLoadedOnce);
+        _refresh.IsEnabled = state.CanRefresh;
+        _refresh.ToolTip = state.RefreshTooltip;
+        AutomationProperties.SetHelpText(_refresh, state.RefreshTooltip);
+        if (state.CheckingStatusLine is not null)
+        {
+            _checkingText.Text = state.CheckingStatusLine;
+            _checkingText.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _checkingText.Visibility = Visibility.Collapsed;
+        }
     }
 
     private async Task RefreshAsync()
     {
-        _refresh.IsEnabled = false;
+        ApplyPanelState(isChecking: true);
         try
         {
             // Registry reads and the status pipe run off the UI thread; the pipe gets a short deadline.
@@ -81,37 +106,57 @@ public sealed class ConnectedAppsPanel : StackPanel
                 }
                 return list;
             });
+            _hasLoadedOnce = true;
             _list.Children.Clear();
             foreach (var (row, status) in results) _list.Children.Add(BuildRow(row, status));
         }
-        finally { _refresh.IsEnabled = true; }
+        finally { ApplyPanelState(isChecking: false); }
     }
 
     private UIElement BuildRow(Row row, SiblingStatus status)
     {
+        var state = ConnectedAppsStateModel.EvaluateRow(
+            status,
+            row.Name,
+            row.Blurb,
+            row.StoreId,
+            row.HasOpen,
+            isDeskPal: row.Probe == Probe.DeskPal);
+
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var text = new StackPanel();
         text.Children.Add(Ui.Text(row.Name, size: 14));
-        var statusLine = ConnectedApps.StatusText(status);
-        text.Children.Add(Ui.Text(statusLine == "Control off" ? statusLine + ". " + ConnectedApps.FixText(status, row.Name) : $"{statusLine}. {row.Blurb}", secondary: true, size: 12));
+        text.Children.Add(Ui.Text(state.StatusLine, secondary: true, size: 12));
         grid.Children.Add(text);
 
         var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(buttons, 1);
-        var store = ConnectedApps.StoreUri(row.StoreId);
-        if (status == SiblingStatus.NotInstalled && store is not null)
+        if (state.PrimaryAction == ConnectedAppActionKind.GetFromStore && state.StoreUri is not null)
         {
-            var get = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_GetIt"), Appearance = ControlAppearance.Primary };
-            AutomationProperties.SetName(get, Strings.Format("ConnectedAppsPanel_GetFromStore", row.Name));
-            get.Click += (_, _) => OpenLink(store);
+            var get = new Wpf.Ui.Controls.Button
+            {
+                Content = state.PrimaryActionLabel,
+                Appearance = state.PrimaryActionIsAccent ? ControlAppearance.Primary : ControlAppearance.Secondary,
+                ToolTip = state.PrimaryActionTooltip,
+            };
+            AutomationProperties.SetName(get, state.PrimaryActionTooltip ?? state.PrimaryActionLabel ?? string.Empty);
+            if (state.PrimaryActionTooltip is not null) AutomationProperties.SetHelpText(get, state.PrimaryActionTooltip);
+            var storeUri = state.StoreUri;
+            get.Click += (_, _) => OpenLink(storeUri);
             buttons.Children.Add(get);
         }
-        else if (row.HasOpen && status is SiblingStatus.Installed or SiblingStatus.Running)
+        else if (state.PrimaryAction == ConnectedAppActionKind.OpenApp)
         {
-            var open = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_Open") };
-            AutomationProperties.SetName(open, Strings.Format("ConnectedAppsPanel_OpenApp", row.Name));
+            var open = new Wpf.Ui.Controls.Button
+            {
+                Content = state.PrimaryActionLabel,
+                Appearance = state.PrimaryActionIsAccent ? ControlAppearance.Primary : ControlAppearance.Secondary,
+                ToolTip = state.PrimaryActionTooltip,
+            };
+            AutomationProperties.SetName(open, state.PrimaryActionTooltip ?? state.PrimaryActionLabel ?? string.Empty);
+            if (state.PrimaryActionTooltip is not null) AutomationProperties.SetHelpText(open, state.PrimaryActionTooltip);
             if (row.StoreId == FilesPortalStoreId) open.Click += (_, _) => OpenApp(FilesPortalAppId);
             else if (row.Probe == Probe.DeskPal) open.Click += (_, _) => OpenLink("deskpal://open?page=home");
             else open.Click += async (_, _) => await OpenPpmAsync();
@@ -122,7 +167,7 @@ public sealed class ConnectedAppsPanel : StackPanel
         var card = new Border { Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 0, 6), CornerRadius = AutomationPortal.Editor.Radius.Card, BorderThickness = new Thickness(1), Child = grid };
         card.SetResourceReference(Border.BackgroundProperty, "DsCardBrush");
         card.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
-        AutomationProperties.SetName(card, row.Name + ": " + ConnectedApps.StatusText(status));
+        AutomationProperties.SetName(card, row.Name + ": " + state.StatusSummary);
         return card;
     }
 

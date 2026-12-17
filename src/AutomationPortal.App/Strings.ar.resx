@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>إصدار Pro غير متاح للشراء بعد. سنُعلمك عندما يتوفر</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>غير مثبت</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>مثبت</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>قيد التشغيل</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>التحكم متوقف</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>قريباً</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>فعّل &quot;السماح بالروابط من التطبيقات الأخرى&quot; في Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>فعّل &quot;السماح لـ Automation Portal والتطبيقات الأخرى بالتحكم في Desk Pal&quot; في إعدادات Desk Pal.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>افتح {0} لتشغيل التحكم</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>جارٍ التحقق من التطبيقات المتصلة…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>تحقق مما إذا كانت التطبيقات المتصلة مثبتة وجاهزة.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>جارٍ التحقق من التطبيقات المتصلة…</value></data>
 </root>

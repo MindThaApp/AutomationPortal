@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Inte installerad</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Installerad</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Körs</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Styrning av</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Kommer snart</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Aktivera &quot;Tillåt länkar från andra appar&quot; i Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Aktivera &quot;Tillåt Automation Portal och andra appar att styra Desk Pal&quot; i inställningarna för Desk Pal.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Öppna {0} för att aktivera styrning</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Kontrollerar anslutna appar…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Kontrollera om anslutna appar är installerade och redo.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Kontrollerar anslutna appar…</value></data>
 </root>

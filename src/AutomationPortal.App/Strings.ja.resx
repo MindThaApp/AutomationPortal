@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>未インストール</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>実行中</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>制御オフ</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Power Plan Manager で「他のアプリからのリンクを許可」をオンにしてください。</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Desk Pal の設定で「Automation Portal や他のアプリによる Desk Pal の制御を許可」をオンにしてください。</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>{0} を開いて制御をオンにする</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>連携アプリを確認しています…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>連携アプリがインストールされ準備できているか確認します。</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>連携アプリを確認しています…</value></data>
 </root>

@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro пока недоступен для покупки. Мы сообщим вам</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Не установлено</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Установлено</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Запущено</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Управление отключено</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Скоро</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Включите «Разрешить ссылки из других приложений» в Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Включите «Разрешить Automation Portal и другим приложениям управлять Desk Pal» в настройках Desk Pal.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Открыть {0}, чтобы включить управление</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Проверка подключённых приложений…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Проверить, установлены ли и готовы ли подключённые приложения.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Проверка подключённых приложений…</value></data>
 </root>

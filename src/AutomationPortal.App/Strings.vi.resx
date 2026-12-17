@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro hiện chưa có sẵn để mua. Chúng tôi sẽ thông báo cho bạn</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Chưa cài đặt</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Đã cài đặt</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Đã tắt điều khiển</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Sắp ra mắt</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Bật &quot;Cho phép liên kết từ ứng dụng khác&quot; trong Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Bật &quot;Cho phép Automation Portal và các ứng dụng khác điều khiển Desk Pal&quot; trong Cài đặt Desk Pal.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Mở {0} để bật điều khiển</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Đang kiểm tra ứng dụng được kết nối…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Kiểm tra xem các ứng dụng được kết nối đã cài đặt và sẵn sàng chưa.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Đang kiểm tra ứng dụng được kết nối…</value></data>
 </root>

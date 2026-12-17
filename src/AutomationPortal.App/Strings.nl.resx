@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro is nog niet beschikbaar om te kopen. We laten het je weten</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Niet geïnstalleerd</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Actief</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Bediening uit</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Binnenkort</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Schakel &quot;Koppelingen van andere apps toestaan&quot; in Power Plan Manager in.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Schakel &quot;Automation Portal en andere apps toestaan Desk Pal te bedienen&quot; in de instellingen van Desk Pal in.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>{0} openen om bediening in te schakelen</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Verbonden apps controleren…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Controleer of verbonden apps zijn geïnstalleerd en gereed zijn.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Verbonden apps controleren…</value></data>
 </root>

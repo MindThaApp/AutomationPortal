@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro 尚不可购买。有消息时我们会通知您</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>未安装</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>已安装</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>正在运行</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>控制已关闭</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>在 Power Plan Manager 中开启“允许来自其他应用的链接”。</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>在 Desk Pal 设置中开启“允许 Automation Portal 和其他应用控制 Desk Pal”。</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>打开 {0} 以开启控制</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>正在检查已连接的应用…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>检查已连接的应用是否已安装并就绪。</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>正在检查已连接的应用…</value></data>
 </root>

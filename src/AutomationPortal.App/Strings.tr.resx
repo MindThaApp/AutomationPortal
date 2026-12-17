@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro henüz satın alınamıyor. Hazır olduğunda size haber vereceğiz</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Yüklü değil</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Yüklü</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Denetim kapalı</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Yakında</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Power Plan Manager&apos;da &quot;Diğer uygulamalardan bağlantılara izin ver&quot; seçeneğini açın.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Desk Pal Ayarları&apos;nda &quot;Automation Portal ve diğer uygulamaların Desk Pal&apos;ı denetlemesine izin ver&quot; seçeneğini açın.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Denetimi açmak için {0} uygulamasını aç</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Bağlı uygulamalar denetleniyor…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Bağlı uygulamaların yüklü ve hazır olup olmadığını denetleyin.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Bağlı uygulamalar denetleniyor…</value></data>
 </root>

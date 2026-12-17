@@ -2808,4 +2808,15 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro aún no está disponible para comprar. Te avisaremos</value>
   </data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>No instalada</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Instalada</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>En ejecución</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Control desactivado</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Próximamente</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Activa &quot;Permitir vínculos de otras aplicaciones&quot; en Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Activa &quot;Permitir que Automation Portal y otras aplicaciones controlen Desk Pal&quot; en la configuración de Desk Pal.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Abrir {0} para activar el control</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Comprobando aplicaciones conectadas…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Comprobar si las aplicaciones conectadas están instaladas y listas.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Comprobando aplicaciones conectadas…</value></data>
 </root>

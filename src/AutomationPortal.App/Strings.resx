@@ -984,4 +984,15 @@
   <data name="AutomationsPage_NewAutomation_Tip" xml:space="preserve"><value>Create an automation that runs a shortcut by itself.</value></data>
   <data name="SettingsPage_Show" xml:space="preserve"><value>Show</value></data>
   <data name="Error_SomethingWentWrong" xml:space="preserve"><value>Something went wrong. Try again in a moment.</value></data>
+  <data name="ConnectedAppsPanel_StatusNotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="ConnectedAppsPanel_StatusInstalled" xml:space="preserve"><value>Installed</value></data>
+  <data name="ConnectedAppsPanel_StatusRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="ConnectedAppsPanel_StatusControlOff" xml:space="preserve"><value>Control off</value></data>
+  <data name="ConnectedAppsPanel_StatusComingSoon" xml:space="preserve"><value>Coming soon</value></data>
+  <data name="ConnectedAppsPanel_FixPpm" xml:space="preserve"><value>Turn on &quot;Allow links from other apps&quot; in Power Plan Manager.</value></data>
+  <data name="ConnectedAppsPanel_FixDeskPal" xml:space="preserve"><value>Turn on &quot;Allow Automation Portal and other apps to control Desk Pal&quot; in Desk Pal Settings.</value></data>
+  <data name="ConnectedAppsPanel_OpenToTurnOnControl" xml:space="preserve"><value>Open {0} to turn on control</value></data>
+  <data name="ConnectedAppsPanel_Checking" xml:space="preserve"><value>Checking connected apps…</value></data>
+  <data name="ConnectedAppsPanel_RefreshTooltip" xml:space="preserve"><value>Check whether connected apps are installed and ready.</value></data>
+  <data name="ConnectedAppsPanel_RefreshBusyTooltip" xml:space="preserve"><value>Checking connected apps…</value></data>
 </root>
