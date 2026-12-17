@@ -2808,4 +2808,5 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro는 아직 구매할 수 없습니다. 준비되면 알려드리겠습니다</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>아직 사용할 수 있는 단축어 또는 명령이 없습니다.</value></data>
 </root>

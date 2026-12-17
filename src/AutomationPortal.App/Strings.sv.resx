@@ -2808,4 +2808,5 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Det finns inga genvägar eller kommandon tillgängliga ännu.</value></data>
 </root>

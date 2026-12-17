@@ -2808,4 +2808,5 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>إصدار Pro غير متاح للشراء بعد. سنُعلمك عندما يتوفر</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>لا تتوفر اختصارات أو أوامر بعد.</value></data>
 </root>

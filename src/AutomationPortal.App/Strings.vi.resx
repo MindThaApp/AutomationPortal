@@ -2808,4 +2808,5 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro hiện chưa có sẵn để mua. Chúng tôi sẽ thông báo cho bạn</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Chưa có phím tắt hoặc lệnh nào khả dụng.</value></data>
 </root>

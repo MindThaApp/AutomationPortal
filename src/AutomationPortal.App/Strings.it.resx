@@ -2808,4 +2808,5 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro non è ancora disponibile per l&apos;acquisto. Ti faremo sapere</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Non sono ancora disponibili comandi rapidi o comandi.</value></data>
 </root>
