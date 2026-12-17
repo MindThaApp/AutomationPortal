@@ -1,3 +1,4 @@
+using System.IO;
 using System.Xml.Linq;
 using AutomationPortal.App.Infrastructure;
 using Xunit;
