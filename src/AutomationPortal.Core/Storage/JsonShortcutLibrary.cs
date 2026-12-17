@@ -249,18 +249,32 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         _fileOf[s.Id] = path;
     }
 
-    /// <summary>Keeps the file a save is about to replace in <see cref="Versions"/>. Never throws: a failure here must not lose the edit.</summary>
+    /// <summary>Keeps the file a save is about to replace (plus any conflicting synced copies for the same id) in <see cref="Versions"/>. Never throws: a failure here must not lose the edit.</summary>
     private void KeepPreviousVersion(Guid id, string path, string next)
     {
         try
         {
-            var source = File.Exists(path) ? path : _fileOf.TryGetValue(id, out var f) ? f : null;
-            if (source is null || _unsafe.Contains(source)) return;
-            var r = StoreFile.ReadBytes(source);
-            if (r.Status == StoreReadStatus.Unreadable)
-                StoreDiagnostics.Report($"Couldn't keep the previous version of '{Path.GetFileName(source)}' in its history. {r.Error}");
-            if (r.Status != StoreReadStatus.Ok) return;
-            Versions.Keep(id, r.Bytes!, DateTimeOffset.Now, new UTF8Encoding(false).GetBytes(next), merge: true);
+            var candidates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (File.Exists(path)) candidates.Add(path);
+            if (_fileOf.TryGetValue(id, out var f) && File.Exists(f)) candidates.Add(f);
+            if (_dupFiles.TryGetValue(id, out var dups))
+            {
+                foreach (var d in dups)
+                    if (File.Exists(d)) candidates.Add(d);
+            }
+            if (candidates.Count == 0) return;
+
+            var nextBytes = new UTF8Encoding(false).GetBytes(next);
+            var now = DateTimeOffset.Now;
+            foreach (var source in candidates)
+            {
+                if (_unsafe.Contains(source)) continue;
+                var r = StoreFile.ReadBytes(source);
+                if (r.Status == StoreReadStatus.Unreadable)
+                    StoreDiagnostics.Report($"Couldn't keep the previous version of '{Path.GetFileName(source)}' in its history. {r.Error}");
+                if (r.Status != StoreReadStatus.Ok) continue;
+                Versions.Keep(id, r.Bytes!, now, nextBytes, merge: true);
+            }
         }
         catch (Exception ex)
         {
