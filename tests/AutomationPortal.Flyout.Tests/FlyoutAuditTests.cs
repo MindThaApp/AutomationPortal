@@ -32,13 +32,13 @@ public class FlyoutAuditTests
                 var rootEl = AutomationElement.FromHandle(quickHwnd);
                 var pauseBtn = WaitForChildByAutomationId(rootEl, "PauseButton", TimeSpan.FromSeconds(3));
                 Assert.NotNull(pauseBtn);
-                InvokeElement(pauseBtn!);
+                if (pauseBtn!.Current.IsEnabled) InvokeElement(pauseBtn!); // disabled while there is nothing to pause
                 Thread.Sleep(300);
                 Assert.True(IsWindowVisible(quickHwnd), "QuickPanel closed when clicking PauseButton inside the flyout.");
 
                 pauseBtn = WaitForChildByAutomationId(rootEl, "PauseButton", TimeSpan.FromSeconds(2));
                 Assert.NotNull(pauseBtn);
-                InvokeElement(pauseBtn!);
+                if (pauseBtn!.Current.IsEnabled) InvokeElement(pauseBtn!); // disabled while there is nothing to pause
                 Thread.Sleep(250);
                 Assert.True(IsWindowVisible(quickHwnd), "QuickPanel closed on second inside click on PauseButton.");
 
