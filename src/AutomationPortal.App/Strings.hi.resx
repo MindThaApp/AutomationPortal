@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} तैयार शॉर्टकट ({1} पहले से आपकी लाइब्रेरी में)।</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>प्लान देखें</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>अधिक शॉर्टकट अनलॉक करने के लिए प्लान देखें।</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>आप फ्री शॉर्टकट सीमा तक पहुँच गए हैं। अधिक शॉर्टकट जोड़ने के लिए अपग्रेड करें।</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>हाल ही में हटाए गए ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>फ्री पर {1} में से {0} शॉर्टकट — अधिक जोड़ने के लिए अपग्रेड करें</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>शॉर्टकट सीमा पूरी हो गई — अधिक जोड़ने के लिए अपग्रेड करें</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>इस फ़ोल्डर में अभी कोई शॉर्टकट नहीं है</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>अभी कोई शॉर्टकट नहीं है</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>अभी कोई पिन किया गया शॉर्टकट नहीं है</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} शॉर्टकट</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 शॉर्टकट</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} शॉर्टकट "{1}" से मेल खाते हैं</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>"{0}" से कोई शॉर्टकट मेल नहीं खाता</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 शॉर्टकट "{0}" से मेल खाता है</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Pro में अपग्रेड करें</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>असीमित शॉर्टकट जोड़ने के लिए अपना प्लान अपग्रेड करें।</value></data>
 </root>

@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} gotowych skrótów ({1} już w Twojej bibliotece).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Zobacz plany</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Wyświetl plany, aby odblokować więcej skrótów.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Osiągnięto limit skrótów w planie Free. Ulepsz plan, aby dodać więcej.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Ostatnio usunięte ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} z {1} skrótów w planie Free — ulepsz, aby dodać więcej</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Osiągnięto limit skrótów — ulepsz, aby dodać więcej</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Brak skrótów w tym folderze</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Brak skrótów</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Brak przypiętych skrótów</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>Skróty: {0}</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 skrót</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>Liczba skrótów pasujących do „{1}”: {0}</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Brak skrótów pasujących do „{0}”</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 skrót pasuje do „{0}”</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Przejdź na Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Ulepsz plan, aby dodawać nieograniczoną liczbę skrótów.</value></data>
 </root>

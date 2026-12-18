@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} scorciatoie pronte ({1} già nella tua libreria).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Vedi piani</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Visualizza i piani per sbloccare più scorciatoie.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Hai raggiunto il limite di comandi rapidi del piano gratuito. Passa a Pro per aggiungerne altri.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Eliminati di recente ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} di {1} comandi rapidi su Free — passa a Pro per aggiungerne altri</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Limite di comandi rapidi raggiunto — passa a Pro per aggiungerne altri</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Nessun comando rapido in questa cartella</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Nessun comando rapido</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Nessun comando rapido fissato</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} comandi rapidi</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 comando rapido</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} comandi rapidi corrispondono a "{1}"</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Nessun comando rapido corrisponde a "{0}"</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 comando rapido corrisponde a "{0}"</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Passa a Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Aggiorna il piano per aggiungere comandi rapidi illimitati.</value></data>
 </root>

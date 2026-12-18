@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} kant-en-klare snelkoppelingen ({1} al in je bibliotheek).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Abonnementen bekijken</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Bekijk abonnementen om meer snelkoppelingen te ontgrendelen.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Je hebt de limiet voor gratis opdrachten bereikt. Upgrade om er meer toe te voegen.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Recent verwijderd ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} van {1} opdrachten in Free — upgrade om meer toe te voegen</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Limiet voor opdrachten bereikt — upgrade om meer toe te voegen</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Nog geen opdrachten in deze map</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Nog geen opdrachten</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Nog geen vastgezette opdrachten</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} opdrachten</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 opdracht</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} opdrachten komen overeen met "{1}"</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Geen opdrachten gevonden voor "{0}"</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 opdracht komt overeen met "{0}"</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Upgraden naar Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Upgrade je abonnement om onbeperkt opdrachten toe te voegen.</value></data>
 </root>

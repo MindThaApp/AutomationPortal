@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} raccourcis prêts à l'emploi ({1} déjà dans votre bibliothèque).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Voir les offres</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Afficher les offres pour débloquer plus de raccourcis.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Vous avez atteint la limite de raccourcis de la version gratuite. Passez à Pro pour en ajouter davantage.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Supprimés récemment ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} sur {1} raccourcis en version gratuite — passez à Pro pour en ajouter</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Limite de raccourcis atteinte — passez à Pro pour en ajouter</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Aucun raccourci dans ce dossier pour le moment</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Aucun raccourci pour le moment</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Aucun raccourci épinglé pour le moment</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} raccourcis</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 raccourci</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} raccourcis correspondent à « {1} »</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Aucun raccourci ne correspond à « {0} »</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 raccourci correspond à « {0} »</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Passer à Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Passez à un forfait supérieur pour ajouter des raccourcis illimités.</value></data>
 </root>

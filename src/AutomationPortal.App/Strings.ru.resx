@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} готовых команд ({1} уже в вашей библиотеке).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Посмотреть тарифы</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Посмотреть тарифы для добавления большего числа команд.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Достигнут лимит команд бесплатного тарифа. Перейдите на Pro, чтобы добавить больше.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Недавно удалённые ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} из {1} команд на бесплатном тарифе — перейдите на Pro, чтобы добавить больше</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Достигнут лимит команд — перейдите на Pro, чтобы добавить больше</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>В этой папке пока нет команд</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Команд пока нет</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Закреплённых команд пока нет</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>Команд: {0}</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 команда</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>Команд по запросу «{1}»: {0}</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Нет команд по запросу «{0}»</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 команда соответствует «{0}»</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Перейти на Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Обновите тариф, чтобы добавлять неограниченное количество команд.</value></data>
 </root>

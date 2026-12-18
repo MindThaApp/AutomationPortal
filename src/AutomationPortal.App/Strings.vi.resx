@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} phím tắt dựng sẵn ({1} đã có trong thư viện của bạn).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Xem gói</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Xem các gói để mở khóa thêm phím tắt.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Bạn đã đạt giới hạn phím tắt của gói Miễn phí. Nâng cấp để thêm.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Đã xóa gần đây ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} / {1} phím tắt ở gói Miễn phí — nâng cấp để thêm</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Đã đạt giới hạn phím tắt — nâng cấp để thêm</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Chưa có phím tắt nào trong thư mục này</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Chưa có phím tắt nào</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Chưa có phím tắt nào được ghim</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} phím tắt</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 phím tắt</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} phím tắt khớp với "{1}"</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Không có phím tắt nào khớp với "{0}"</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 phím tắt khớp với "{0}"</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Nâng cấp lên Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Nâng cấp gói để thêm phím tắt không giới hạn.</value></data>
 </root>

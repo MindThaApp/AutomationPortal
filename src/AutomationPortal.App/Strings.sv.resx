@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} färdiga genvägar ({1} redan i ditt bibliotek).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Visa planer</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Visa planer för att låsa upp fler genvägar.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Du har nått gränsen för genvägar i Free. Uppgradera för att lägga till fler.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Nyligen borttagna ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} av {1} genvägar på Free — uppgradera för att lägga till fler</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Genvägsgränsen är nådd — uppgradera för att lägga till fler</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Inga genvägar i den här mappen ännu</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Inga genvägar ännu</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Inga fästa genvägar ännu</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} genvägar</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 genväg</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} genvägar matchar "{1}"</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Inga genvägar matchar "{0}"</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 genväg matchar "{0}"</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Uppgradera till Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Uppgradera din plan för att lägga till obegränsat med genvägar.</value></data>
 </root>

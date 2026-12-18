@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} fertige Kurzbefehle ({1} bereits in Ihrer Bibliothek).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Tarife anzeigen</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Tarife anzeigen, um mehr Kurzbefehle freizuschalten.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>Sie haben das Kurzbefehl-Limit der kostenlosen Version erreicht. Führen Sie ein Upgrade durch, um weitere hinzuzufügen.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>Zuletzt gelöscht ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} von {1} Kurzbefehlen in Free — upgraden, um mehr hinzuzufügen</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>Kurzbefehl-Limit erreicht — upgraden, um mehr hinzuzufügen</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>Noch keine Kurzbefehle in diesem Ordner</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>Noch keine Kurzbefehle</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>Noch keine angehefteten Kurzbefehle</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} Kurzbefehle</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>1 Kurzbefehl</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} Kurzbefehle passen zu „{1}“</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>Keine Kurzbefehle passen zu „{0}“</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 Kurzbefehl passt zu „{0}“</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Auf Pro upgraden</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Führen Sie ein Upgrade durch, um unbegrenzt viele Kurzbefehle hinzuzufügen.</value></data>
 </root>

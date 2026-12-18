@@ -2925,4 +2925,18 @@
   <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} اختصارات جاهزة ({1} موجودة بالفعل في مكتبتك).</value></data>
   <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>عرض الخطط</value></data>
   <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>عرض الخطط لفتح المزيد من الاختصارات.</value></data>
+  <data name="LibraryPage_NewShortcutDisabledCap_Tip" xml:space="preserve"><value>لقد وصلت إلى حد الاختصارات في الخطة المجانية. قم بالترقية لإضافة المزيد.</value></data>
+  <data name="LibraryPage_RecentlyDeletedCount" xml:space="preserve"><value>المحذوفة مؤخراً ({0})</value></data>
+  <data name="LibraryPage_State_CapReached" xml:space="preserve"><value>{0} من {1} اختصارات في الخطة المجانية — قم بالترقية لإضافة المزيد</value></data>
+  <data name="LibraryPage_State_CapReachedGeneric" xml:space="preserve"><value>تم الوصول إلى حد الاختصارات — قم بالترقية لإضافة المزيد</value></data>
+  <data name="LibraryPage_State_FolderEmpty" xml:space="preserve"><value>لا توجد اختصارات في هذا المجلد بعد</value></data>
+  <data name="LibraryPage_State_LibraryEmpty" xml:space="preserve"><value>لا توجد اختصارات بعد</value></data>
+  <data name="LibraryPage_State_PinnedEmpty" xml:space="preserve"><value>لا توجد اختصارات مثبتة بعد</value></data>
+  <data name="LibraryPage_State_ReadyMany" xml:space="preserve"><value>{0} اختصارات</value></data>
+  <data name="LibraryPage_State_ReadyOne" xml:space="preserve"><value>اختصار واحد</value></data>
+  <data name="LibraryPage_State_SearchMany" xml:space="preserve"><value>{0} اختصارات تطابق "{1}"</value></data>
+  <data name="LibraryPage_State_SearchNoMatches" xml:space="preserve"><value>لا توجد اختصارات تطابق "{0}"</value></data>
+  <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>اختصار واحد يطابق "{0}"</value></data>
+  <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>الترقية إلى Pro</value></data>
+  <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>قم بترقية خطتك لإضافة اختصارات غير محدودة.</value></data>
 </root>
