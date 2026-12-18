@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -54,9 +55,12 @@ public partial class QuickRunWindow : LightDismissWindow
     private CancellationTokenSource? _cts;
     private string? _preset;
     private QuickRunItem? _locked;
-
-    private const string NormalHints = "Enter run      Tab give it text      Ctrl+Enter edit      Esc close";
-    private const string LockedHints = "Type the input, then press Enter      Backspace go back      Esc close";
+    private bool _isAskingAi;
+    private bool _hasAnswer;
+    private bool _answerSucceeded;
+    private string? _answerErrorMessage;
+    private string? _aiProviderName;
+    private QuickRunModel? _stateModel;
 
     public QuickRunWindow(AppHost host)
     {
@@ -165,9 +169,8 @@ public partial class QuickRunWindow : LightDismissWindow
                 foreach (var item in QuickRunFallbacks.Build(typed, ready, privacy, () => AskInlineAsync(typed), () => { GetAiReadySheet.Show(_host); return Task.CompletedTask; }, () => MakeShortcut(typed)))
                     _rows.Add(new QuickRunRow(item));
             }
-            ResultList.Visibility = _rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            NoMatches.Visibility = Visibility.Collapsed;
             if (_rows.Count > 0) ResultList.SelectedIndex = 0;
+            ApplyStateModel();
             if (_locked is null) _ = AddRelatedAsync(typed, context, ct);
         }
         catch (OperationCanceledException) { }
@@ -187,7 +190,7 @@ public partial class QuickRunWindow : LightDismissWindow
             var at = _rows.TakeWhile(r => r.Item.Id != "web-search" && !QuickRunFallbacks.IsFallback(r.Item)).Count();
             foreach (var (shortcut, _) in related.Where(r => r.Shortcut.ShowInQuickRun && have.Add(r.Shortcut.Id)).Take(4))
                 _rows.Insert(at++, new QuickRunRow(maker.MakeRelated(shortcut, context)));
-            ResultList.Visibility = _rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            ApplyStateModel();
         }
         catch (OperationCanceledException) { }
     }
@@ -205,8 +208,7 @@ public partial class QuickRunWindow : LightDismissWindow
             AcceptsInput = true, ExecuteAsync = item.ExecuteAsync,
         }));
         ResultList.SelectedIndex = 0;
-        ResultList.Visibility = Visibility.Visible;
-        NoMatches.Visibility = Visibility.Collapsed;
+        ApplyStateModel();
     }
 
     private string? _hint;
@@ -215,26 +217,79 @@ public partial class QuickRunWindow : LightDismissWindow
     {
         if (_locked is not null)
         {
-            Chip.Visibility = Visibility.Visible;
-            ChipText.Text = _locked.Title;
             Placeholder.Text = Strings.Get("QuickRunWindow_TypeTheInput");
-            Hints.Text = LockedHints;
         }
         else if (_preset is not null)
         {
-            Chip.Visibility = Visibility.Visible;
-            var oneLine = _preset.Replace('\r', ' ').Replace('\n', ' ');
-            ChipText.Text = "Selected text: " + (oneLine.Length > 28 ? oneLine[..28] + "…" : oneLine);
             Placeholder.Text = Strings.Get("QuickRunWindow_ChooseAShortcutTo");
-            Hints.Text = NormalHints.Replace("Tab give it text", "Tab type other text");
         }
         else
         {
-            Chip.Visibility = Visibility.Collapsed;
             Placeholder.Text = _hint ??= QuickRunHints.Next();
-            Hints.Text = NormalHints;
         }
         Placeholder.Visibility = Box.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        ApplyStateModel();
+    }
+
+    private void ApplyStateModel()
+    {
+        var model = QuickRunStateModel.Evaluate(new QuickRunInput(
+            TotalLibraryCount: _host.Library.All.Count,
+            ResultCount: _rows.Count,
+            Query: Box.Text,
+            LockedShortcutTitle: _locked?.Title,
+            PresetText: _preset,
+            IsAskingAi: _isAskingAi,
+            HasAnswer: _hasAnswer,
+            AnswerSucceeded: _answerSucceeded,
+            AnswerErrorMessage: _answerErrorMessage,
+            AiProviderName: _aiProviderName));
+        _stateModel = model;
+
+        Chip.Visibility = model.ShowChip ? Visibility.Visible : Visibility.Collapsed;
+        ChipText.Text = model.ChipText;
+
+        ResultList.Visibility = model.ShowResults ? Visibility.Visible : Visibility.Collapsed;
+        EmptyStatePanel.Visibility = model.ShowEmptyState ? Visibility.Visible : Visibility.Collapsed;
+        NoMatches.Text = model.StatusLine;
+        if (model.ShowEmptyState)
+        {
+            EmptyStateAction.Content = model.EmptyStateActionLabel;
+            EmptyStateAction.Icon = new SymbolIcon(model.PrimaryAction == QuickRunPrimaryAction.CreateShortcut
+                ? SymbolRegular.Add24
+                : SymbolRegular.Dismiss24);
+            EmptyStateAction.ToolTip = model.EmptyStateActionTooltip;
+            AutomationProperties.SetHelpText(EmptyStateAction, model.EmptyStateActionTooltip);
+        }
+
+        AnswerPanel.Visibility = model.ShowAnswerPanel ? Visibility.Visible : Visibility.Collapsed;
+        CopyAnswer.IsEnabled = model.CanCopyAnswer;
+        CopyAnswer.Visibility = model.CanCopyAnswer ? Visibility.Visible : Visibility.Collapsed;
+        CopyAnswer.ToolTip = model.CopyAnswerTooltip;
+        AutomationProperties.SetHelpText(CopyAnswer, model.CopyAnswerTooltip);
+
+        StatusLineText.Text = model.StatusLine;
+        StatusLineText.SetResourceReference(
+            TextBlock.ForegroundProperty,
+            model.IsCautionStatus ? "DsCautionBrush" : "DsTextSecondaryBrush");
+        Hints.Text = model.HintsText;
+    }
+
+    private void OnEmptyStateAction(object sender, RoutedEventArgs e)
+    {
+        if (_stateModel is null) return;
+        switch (_stateModel.PrimaryAction)
+        {
+            case QuickRunPrimaryAction.CreateShortcut:
+                HideFlyout(FlyoutDismissReason.ProgrammaticHide);
+                _host.EditorLauncher.OpenNew(null);
+                break;
+            case QuickRunPrimaryAction.ClearSearch:
+                Box.Text = "";
+                Box.Focus();
+                Keyboard.Focus(Box);
+                break;
+        }
     }
 
     // ---- keys and clicks -------------------------------------------------------------------
@@ -327,21 +382,27 @@ public partial class QuickRunWindow : LightDismissWindow
     private void HideAnswer()
     {
         CancelAsk();
-        if (AnswerPanel.Visibility != Visibility.Visible) return;
-        AnswerPanel.Visibility = Visibility.Collapsed;
+        var wasVisible = _isAskingAi || _hasAnswer || AnswerPanel.Visibility == Visibility.Visible;
+        _isAskingAi = false;
+        _hasAnswer = false;
+        _answerSucceeded = false;
+        _answerErrorMessage = null;
+        if (!wasVisible) return;
         UpdateChrome();
     }
 
-    private void ShowAnswer(string text, string privacy, bool canCopy)
+    private void ShowAnswer(string text, string privacy, bool canCopy, bool isAsking = false)
     {
         _answer = canCopy ? text : "";
+        _isAskingAi = isAsking;
+        _hasAnswer = !isAsking;
+        _answerSucceeded = canCopy;
+        _answerErrorMessage = (!isAsking && !canCopy) ? text : null;
         AnswerText.Text = text;
         AnswerPrivacy.Text = privacy;
         AnswerPrivacy.Visibility = privacy.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         CopyAnswer.Content = Strings.Get("QuickRunAnswer_Copy");
-        CopyAnswer.Visibility = canCopy ? Visibility.Visible : Visibility.Collapsed;
-        AnswerPanel.Visibility = Visibility.Visible;
-        Hints.Text = Strings.Get("QuickRunWindow_AnswerHints");
+        ApplyStateModel();
     }
 
     private async Task AskInlineAsync(string question)
@@ -349,14 +410,15 @@ public partial class QuickRunWindow : LightDismissWindow
         CancelAsk();
         var cts = _askCts = new CancellationTokenSource();
         var (_, privacy, name) = QuickAskService.Status(_host.Services);
-        ShowAnswer(string.Format(Strings.Get("QuickRunAnswer_Asking"), name.Length > 0 ? name : "AI"), privacy, canCopy: false);
+        _aiProviderName = name;
+        ShowAnswer(string.Format(Strings.Get("QuickRunAnswer_Asking"), name.Length > 0 ? name : "AI"), privacy, canCopy: false, isAsking: true);
         try
         {
             var selected = _preset;
             var result = await Task.Run(() => QuickAskService.AskAsync(_host.Services, question, selected, cts.Token));
             if (cts.IsCancellationRequested) return;
             if (result.NeedsSetup) { HideFlyout(FlyoutDismissReason.ProgrammaticHide); GetAiReadySheet.Show(_host); return; }
-            ShowAnswer(result.Answer ?? result.Problem ?? "", result.Ok ? result.Privacy : "", result.Ok);
+            ShowAnswer(result.Answer ?? result.Problem ?? "", result.Ok ? result.Privacy : "", result.Ok, isAsking: false);
         }
         catch (OperationCanceledException) { }
     }
