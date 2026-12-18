@@ -3052,4 +3052,5 @@
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>아직 사용할 수 있는 단축어 또는 명령이 없습니다.</value></data>
 </root>

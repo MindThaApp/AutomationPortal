@@ -25,6 +25,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
     private readonly TextBlock _empty;
     private readonly Wpf.Ui.Controls.Button _emptyAction;
     private readonly TranslateTransform _slide;
+    private CommandPaletteModel? _state;
     private bool _done;
 
     private CommandPaletteWindow(Window? owner, IReadOnlyList<PaletteEntry> all, Action<PaletteEntry, bool> choose, Action<string>? create)
@@ -84,9 +85,16 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
         _emptyAction.Click += (_, _) =>
         {
-            var typed = _box.Text.Trim();
-            if (_create is not null && typed.Length > 0) { Finish(); _create(typed); }
-            else { _box.Text = ""; _box.Focus(); }
+            if (_state is { PrimaryAction: CommandPalettePrimaryAction.CreateShortcut, CreateShortcutName: { } name } && _create is not null)
+            {
+                Finish();
+                _create(name);
+            }
+            else if (_state is { CanClearSearch: true })
+            {
+                _box.Text = "";
+                _box.Focus();
+            }
         };
         _emptyPanel.Children.Add(_empty);
         _emptyPanel.Children.Add(_emptyAction);
@@ -174,14 +182,24 @@ public sealed class CommandPaletteWindow : LightDismissWindow
 
     private void Refresh()
     {
-        _list.ItemsSource = PaletteSearch.Rank(_all, _box.Text).ToList();
-        if (_list.Items.Count > 0) _list.SelectedIndex = 0;
-        var typed = _box.Text.Trim();
-        _empty.Text = _create is null ? Strings.Format("CommandPaletteWindow_NothingCalled", typed) : Strings.Format("CommandPaletteWindow_CreateOnEnter", typed);
-        var label = _create is not null && typed.Length > 0 ? Strings.Format("CommandPaletteWindow_CreateShortcutButton", typed) : Strings.Get("CommandPaletteWindow_ClearSearch");
-        _emptyAction.Content = label;
-        AutomationProperties.SetName(_emptyAction, label);
-        _emptyPanel.Visibility = typed.Length > 0 && _list.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var matches = PaletteSearch.Rank(_all, _box.Text).ToList();
+        _list.ItemsSource = matches;
+        if (matches.Count > 0) _list.SelectedIndex = 0;
+
+        var model = CommandPaletteStateModel.Evaluate(new CommandPaletteInput(
+            TotalCount: _all.Count,
+            MatchCount: matches.Count,
+            Query: _box.Text,
+            SelectedEntry: _list.SelectedItem as PaletteEntry,
+            CanCreate: _create is not null));
+        _state = model;
+
+        _list.Visibility = model.ShowList ? Visibility.Visible : Visibility.Collapsed;
+        _emptyPanel.Visibility = model.ShowEmptyState ? Visibility.Visible : Visibility.Collapsed;
+        _empty.Text = model.StatusLine;
+        _emptyAction.Visibility = model.ShowEmptyActionButton ? Visibility.Visible : Visibility.Collapsed;
+        _emptyAction.Content = model.PrimaryActionLabel;
+        AutomationProperties.SetName(_emptyAction, model.PrimaryActionLabel);
     }
 
     private void OnKeyDown(object sender, KeyEventArgs e)

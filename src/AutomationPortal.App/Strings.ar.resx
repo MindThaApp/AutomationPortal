@@ -3052,4 +3052,5 @@
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>لا تتوفر اختصارات أو أوامر بعد.</value></data>
 </root>

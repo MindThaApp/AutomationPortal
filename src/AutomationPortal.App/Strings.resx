@@ -1228,4 +1228,5 @@
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
+  <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>No shortcuts or commands are available yet.</value></data>
 </root>
