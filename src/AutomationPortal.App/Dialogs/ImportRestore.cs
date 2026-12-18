@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 using Microsoft.Win32;
 
@@ -28,15 +29,25 @@ public static class ImportRestore
 
         IReadOnlyList<Shortcut> found;
         try { found = await Task.Run(() => LibraryBackup.ReadShortcuts(backupFile)); }   // reading the zip must not freeze the window
-        catch (LibraryException ex) { await Prompts.MessageAsync(owner, "Couldn't open the backup", ex.Message); return; }
+        catch (LibraryException ex)
+        {
+            var errState = ImportRestoreStateModel.Evaluate(new ImportRestoreInput(HasBackup: true, ReadError: ex.Message));
+            await Prompts.MessageAsync(owner, "Couldn't open the backup", errState.StatusLine);
+            return;
+        }
         if (found.Count == 0)
         {
-            await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_NothingToRestore"), "That zip has no shortcuts in it. Choose a backup made with \"Back up library now\".");
+            var emptyState = ImportRestoreStateModel.Evaluate(new ImportRestoreInput(HasBackup: true, TotalCount: 0));
+            await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_NothingToRestore"), emptyState.StatusLine);
             return;
         }
 
         var body = new StackPanel();
         body.Children.Add(Ui.Text("Ticked shortcuts are added next to the ones you have now. A name you already use gets a number, like \"Name (2)\". Nothing is replaced.", secondary: true, size: 13));
+        var statusText = Ui.Text("", secondary: true, size: 12);
+        statusText.Margin = new Thickness(0, 6, 0, 0);
+        body.Children.Add(statusText);
+
         var boxes = new List<(CheckBox Box, Shortcut Shortcut)>();
         var list = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
         foreach (var s in found.OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase))
@@ -47,9 +58,33 @@ public static class ImportRestore
         }
         body.Children.Add(new ScrollViewer { Content = list, MaxHeight = 320, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         var dlg = new FlowDialog(Strings.Get("ImportRestore_RestoreFromABackup"), body, Strings.Get("ImportRestore_AddThem"), "Cancel", width: 480);
+
+        ImportRestoreViewState EvaluateSelection()
+        {
+            var ticked = boxes.Count(b => b.Box.IsChecked == true);
+            return ImportRestoreStateModel.Evaluate(new ImportRestoreInput(HasBackup: true, TotalCount: boxes.Count, SelectedCount: ticked));
+        }
+
+        void RefreshSelectionState()
+        {
+            var view = EvaluateSelection();
+            statusText.Text = view.StatusLine;
+            dlg.SetPrimaryEnabled(view.CanAddSelected);
+        }
+
+        foreach (var (box, _) in boxes)
+        {
+            box.Checked += (_, _) => RefreshSelectionState();
+            box.Unchecked += (_, _) => RefreshSelectionState();
+        }
+        dlg.Validate = () => EvaluateSelection().CanAddSelected;
+        RefreshSelectionState();
+
         if (!await dlg.ShowTopmostAsync(default, owner)) return;
 
         var added = 0;
+        var failed = 0;
+        string? lastError = null;
         foreach (var (box, shortcut) in boxes)
         {
             if (box.IsChecked != true) continue;
@@ -59,9 +94,23 @@ public static class ImportRestore
                 await host.FinishImportAsync(result, owner, warningsShown: false);
                 added++;
             }
-            catch (LibraryException ex) { await Prompts.MessageAsync(owner, "Couldn't add one", $"\"{shortcut.Name}\" wasn't added. {ex.Message}"); }
+            catch (LibraryException ex)
+            {
+                failed++;
+                lastError = ex.Message;
+                await Prompts.MessageAsync(owner, "Couldn't add one", $"\"{shortcut.Name}\" wasn't added. {ex.Message}");
+            }
         }
-        if (added > 0) host.Notifications.Show("Backup restored", added == 1 ? "1 shortcut was added to your library." : $"{added} shortcuts were added to your library.");
+        if (added > 0 || failed > 0)
+        {
+            var doneState = ImportRestoreStateModel.Evaluate(new ImportRestoreInput(
+                HasBackup: true,
+                TotalCount: boxes.Count,
+                RestoredCount: added,
+                FailedCount: failed,
+                LastError: lastError));
+            if (added > 0) host.Notifications.Show("Backup restored", doneState.StatusLine);
+        }
     }
 
     private static string? ExistingFolder(string folder) => Directory.Exists(folder) ? folder : null;
