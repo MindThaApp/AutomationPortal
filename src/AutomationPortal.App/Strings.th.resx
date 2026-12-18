@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -55,7 +55,7 @@
     <value>แถบคำสั่ง</value>
   </data>
   <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>ล้างการค้นหา</value></data>
-  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>สร้าง &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>สร้าง "{0}"</value></data>
   <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>ค้นหาทางลัด การตั้งค่า และคำสั่ง (Enter เพื่อเรียกใช้, Ctrl+Enter เพื่อแก้ไข, Esc เพื่อปิด)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>พิมพ์ทางลัด การตั้งค่า หรือคำสั่ง</value>
@@ -2811,4 +2811,55 @@
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>ส่งข้อเสนอแนะ</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>ส่งข้อเสนอแนะ</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>ส่งข้อเสนอแนะหรือรายงานปัญหาทางอีเมล</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>แก้ไขการทำงานอัตโนมัติ</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>เปิดการทำงานอัตโนมัติรายการแรกที่ต้องได้รับการตรวจสอบ</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>สร้างการทำงานอัตโนมัติก่อนหยุดชั่วคราว</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>เปิดการทำงานอัตโนมัติอย่างน้อยหนึ่งรายการก่อนหยุดชั่วคราว</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>เริ่มต่อทั้งหมด</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>เริ่มการทำงานอัตโนมัติทั้งหมดที่หยุดชั่วคราวไว้</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>เปิดใช้งาน {0} รายการ</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>การทำงานอัตโนมัติทั้งหมดปิดอยู่ เปิดอย่างน้อยหนึ่งรายการเพื่อรันอัตโนมัติ</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>ยังไม่มีการทำงานอัตโนมัติ สร้างรายการเพื่อรันทางลัดโดยอัตโนมัติ</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>การทำงานอัตโนมัติ {0} รายการต้องได้รับการตรวจสอบก่อนจึงจะรันได้</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>เปิดใช้งาน 1 รายการ</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>การทำงานอัตโนมัติ 1 รายการต้องได้รับการตรวจสอบก่อนจึงจะรันได้</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>การทำงานอัตโนมัติทั้งหมดหยุดชั่วคราวจนกว่าคุณจะเริ่มต่อ</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>การทำงานอัตโนมัติทั้งหมดหยุดชั่วคราวจนถึง {0}</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>เปิดใช้งาน {0} จาก {1} รายการ</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>เปิดทั้งหมด</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>เปิดการทำงานอัตโนมัติทุกรายการในรายการของคุณ</value>
+  </data>
 </root>

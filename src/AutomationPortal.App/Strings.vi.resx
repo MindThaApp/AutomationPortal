@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -55,7 +55,7 @@
     <value>Bảng lệnh</value>
   </data>
   <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Xóa tìm kiếm</value></data>
-  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Tạo &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Tạo "{0}"</value></data>
   <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Tìm kiếm phím tắt, cài đặt và lệnh (Enter chạy, Ctrl+Enter sửa, Esc đóng)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Nhập phím tắt, cài đặt hoặc lệnh</value>
@@ -2811,4 +2811,55 @@
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Gửi phản hồi</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Gửi phản hồi</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Gửi phản hồi hoặc báo cáo sự cố qua email</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Sửa tự động hóa</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Mở tự động hóa đầu tiên cần được kiểm tra.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Tạo tự động hóa trước khi tạm dừng.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Bật ít nhất một tự động hóa trước khi tạm dừng.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Tiếp tục tất cả</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Tiếp tục tất cả các tự động hóa đang tạm dừng.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} tự động hóa đang hoạt động.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Tất cả tự động hóa đang tắt. Bật ít nhất một mục để chạy tự động.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Chưa có tự động hóa nào. Hãy tạo một mục để chạy phím tắt tự động.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} tự động hóa cần được kiểm tra trước khi có thể chạy.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 tự động hóa đang hoạt động.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 tự động hóa cần được kiểm tra trước khi có thể chạy.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Tất cả tự động hóa đang tạm dừng cho đến khi bạn tiếp tục.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Tất cả tự động hóa đang tạm dừng đến {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} trên {1} tự động hóa đang hoạt động.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Bật tất cả</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Bật mọi tự động hóa trong danh sách của bạn.</value>
+  </data>
 </root>

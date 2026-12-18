@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2811,4 +2811,55 @@
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Wyślij opinię</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Wyślij opinię</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Wyślij opinię lub zgłoś problem przez e-mail</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Napraw automatyzację</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Otwórz pierwszą automatyzację wymagającą uwagi.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Najpierw utwórz automatyzację, zanim wstrzymasz.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Włącz co najmniej jedną automatyzację, zanim wstrzymasz.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Wznów wszystkie</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Wznów wszystkie wstrzymane automatyzacje.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} aktywnych automatyzacji.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Wszystkie automatyzacje są wyłączone. Włącz jedną, aby działała automatycznie.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Brak automatyzacji. Utwórz pierwszą, aby uruchamiać skróty automatycznie.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} automatyzacje wymagają uwagi, zanim będą mogły działać.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 aktywna automatyzacja.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 automatyzacja wymaga uwagi, zanim będzie mogła działać.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Wszystkie automatyzacje są wstrzymane do czasu ich wznowienia.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Wszystkie automatyzacje są wstrzymane do {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} z {1} automatyzacji aktywnych.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Włącz wszystkie</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Włącz każdą automatyzację na liście.</value>
+  </data>
 </root>

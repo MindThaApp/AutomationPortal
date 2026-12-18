@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -55,7 +55,7 @@
     <value>Tavolozza dei comandi</value>
   </data>
   <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Cancella ricerca</value></data>
-  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Crea &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Crea "{0}"</value></data>
   <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Cerca comandi rapidi, impostazioni e comandi (Invio esegue, Ctrl+Invio modifica, Esc chiude)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Digita una scorciatoia, un'impostazione o un comando</value>
@@ -1697,7 +1697,7 @@
   <data name="SettingsPage_ClearSearch" xml:space="preserve"><value>Cancella ricerca</value></data>
   <data name="SettingsPage_GoToSection" xml:space="preserve"><value>Vai a {0}</value></data>
   <data name="SettingsPage_NoSettingsMatch" xml:space="preserve"><value>Nessuna impostazione corrisponde alla ricerca</value></data>
-  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Prova un&apos;altra parola come tema, scorciatoia, backup o privacy.</value></data>
+  <data name="SettingsPage_NoSettingsMatch_Desc" xml:space="preserve"><value>Prova un'altra parola come tema, scorciatoia, backup o privacy.</value></data>
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Cerca nelle impostazioni</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filtra le impostazioni per nome, descrizione o sezione</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Versione {0}</value></data>
@@ -2806,9 +2806,60 @@
     <value>Qualcosa è andato storto. Riprova tra un momento.</value>
   </data>
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
-    <value>Pro non è ancora disponibile per l&apos;acquisto. Ti faremo sapere</value>
+    <value>Pro non è ancora disponibile per l'acquisto. Ti faremo sapere</value>
   </data>
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Invia feedback</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Invia feedback</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Invia feedback o segnala un problema via e-mail</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Correggi automazione</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Apri la prima automazione che richiede attenzione.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Crea prima un'automazione per poter mettere in pausa.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Attiva almeno un'automazione prima di mettere in pausa.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Riprendi tutte</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Riprendi tutte le automazioni in pausa.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} automazioni attive.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Tutte le automazioni sono disattivate. Attivane una per eseguirla automaticamente.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Nessuna automazione ancora. Creane una per eseguire scorciatoie automaticamente.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} automazioni richiedono attenzione prima di poter essere eseguite.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 automazione attiva.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 automazione richiede attenzione prima di poter essere eseguita.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Tutte le automazioni sono in pausa finché non le riprendi.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Tutte le automazioni sono in pausa fino alle {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} di {1} automazioni attive.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Attiva tutte</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Attiva ogni automazione nell'elenco.</value>
+  </data>
 </root>

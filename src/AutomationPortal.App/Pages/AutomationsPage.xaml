@@ -28,16 +28,22 @@
             <WrapPanel x:Name="HeaderButtons" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
                 <ui:ToggleSwitch x:Name="PauseToggle" Content="{local:Str AutomationsPage_PauseAllAutomations}" OffContent="{local:Str AutomationsPage_PauseAllAutomations}" OnContent="{local:Str AutomationsPage_AllAutomationsArePaused}" Click="OnPauseToggle" Margin="0,2,16,2"
                                  ToolTip="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_PauseAllAutomations}" AutomationProperties.HelpText="{local:Str AutomationsPage_StopsEveryAutomationFrom_Tip}" />
-                <ui:Button Content="{local:Str AutomationsPage_NewAutomation}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Margin="0,2,0,2" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
+                <ui:Button x:Name="NewAutomationButton" Content="{local:Str AutomationsPage_NewAutomation}" ToolTip="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.HelpText="{local:Str AutomationsPage_NewAutomation_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_NewAutomation_Name}" Appearance="Primary" Margin="0,2,0,2" Icon="{ui:SymbolIcon Add24}" Click="OnNewAutomation" />
             </WrapPanel>
         </Grid>
 
-        <Border x:Name="PausedBar" Grid.Row="1" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}"
+        <Border x:Name="StatusBanner" Grid.Row="1" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}"
                 Background="{DynamicResource DsCautionBackgroundBrush}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}">
-            <StackPanel Orientation="Horizontal">
-                <ui:SymbolIcon Symbol="PauseCircle24" FontSize="22" Foreground="{DynamicResource DsCautionBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
-                <TextBlock Text="{local:Str AutomationsPage_AllAutomationsArePaused}" VerticalAlignment="Center" TextWrapping="Wrap" />
-            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon x:Name="StatusBannerIcon" Symbol="PauseCircle24" FontSize="22" Foreground="{DynamicResource DsCautionBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusBannerText" Grid.Column="1" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <ui:Button x:Name="StatusBannerActionButton" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
+            </Grid>
         </Border>
 
         <Border x:Name="TestBar" Grid.Row="2" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}">

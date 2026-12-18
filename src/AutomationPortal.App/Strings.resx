@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -7,19 +7,19 @@
   <data name="AutomationWizardWindow_TestItNow" xml:space="preserve"><value>Test it now</value></data>
   <data name="AutomationWizardWindow_SearchAllWaysTo" xml:space="preserve"><value>Search all ways to start</value></data>
   <data name="AutomationWizardWindow_AShortcutIAlready" xml:space="preserve"><value>A shortcut I already have</value></data>
-  <data name="AutomationWizardWindow_ANewShortcutIll" xml:space="preserve"><value>A new shortcut (I&apos;ll add its steps next)</value></data>
+  <data name="AutomationWizardWindow_ANewShortcutIll" xml:space="preserve"><value>A new shortcut (I'll add its steps next)</value></data>
   <data name="AutomationWizardWindow_NameTheNewShortcut" xml:space="preserve"><value>Name the new shortcut</value></data>
-  <data name="AutomationWizardWindow_YouDontHaveAny" xml:space="preserve"><value>You don&apos;t have any shortcuts yet.</value></data>
+  <data name="AutomationWizardWindow_YouDontHaveAny" xml:space="preserve"><value>You don't have any shortcuts yet.</value></data>
   <data name="AutomationWizardWindow_RemoveThisCondition" xml:space="preserve"><value>Remove this condition</value></data>
   <data name="AutomationWizardWindow_AddACondition" xml:space="preserve"><value>Add a condition</value></data>
   <data name="AutomationWizardWindow_RunItRightAway" xml:space="preserve"><value>Run it right away</value></data>
   <data name="AutomationWizardWindow_AskMeFirstA" xml:space="preserve"><value>Ask me first (a notification with Run and Skip)</value></data>
   <data name="AutomationWizardWindow_TellMeWhenIt" xml:space="preserve"><value>Tell me when it runs</value></data>
-  <data name="AutomationWizardWindow_DontPauseThisAutomation" xml:space="preserve"><value>Don&apos;t pause this automation when it runs often</value></data>
+  <data name="AutomationWizardWindow_DontPauseThisAutomation" xml:space="preserve"><value>Don't pause this automation when it runs often</value></data>
   <data name="AutomationWizardWindow_IfMissedRunWhen" xml:space="preserve"><value>If missed, run when Automation Portal next starts or the PC wakes</value></data>
   <data name="CommandPaletteWindow_CommandPalette" xml:space="preserve"><value>Command palette</value></data>
   <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Create &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Create "{0}"</value></data>
   <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Search shortcuts, settings, and commands (Enter runs, Ctrl+Enter edits, Esc closes)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve"><value>Type a shortcut, a setting or a command</value></data>
   <data name="CommandPaletteWindow_EnterRunOrOpen" xml:space="preserve"><value>Enter  run or open      Ctrl+Enter  edit      ↑ ↓  choose      Esc  close</value></data>
@@ -35,7 +35,7 @@
   <data name="NewShortcutMenu_Import" xml:space="preserve"><value>Import…</value></data>
   <data name="NewShortcutMenu_AddAShortcutFrom" xml:space="preserve"><value>Add a shortcut from an .autoportal file. You see what it does first, and nothing is replaced.</value></data>
   <data name="Prompts_ManageInSettings" xml:space="preserve"><value>Manage in Settings</value></data>
-  <data name="Prompts_DontAskAgainFor" xml:space="preserve"><value>Don&apos;t ask again for this shortcut</value></data>
+  <data name="Prompts_DontAskAgainFor" xml:space="preserve"><value>Don't ask again for this shortcut</value></data>
   <data name="RecentlyDeletedDialog_DeletePermanently" xml:space="preserve"><value>Delete permanently</value></data>
   <data name="ResultView_OpenItWithThe" xml:space="preserve"><value>Open it with the default app</value></data>
   <data name="ResultView_ShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
@@ -52,7 +52,7 @@
   <data name="AiSettingsPanel_FindModels" xml:space="preserve"><value>Find models</value></data>
   <data name="AiSettingsPanel_LookingForModels" xml:space="preserve"><value>Looking for models…</value></data>
   <data name="AiSettingsPanel_Checking" xml:space="preserve"><value>Checking…</value></data>
-  <data name="AutomationsPage_TurnThisAutomationBack" xml:space="preserve"><value>Turn this automation back on. Check first what it changes, so it doesn&apos;t run in a loop again.</value></data>
+  <data name="AutomationsPage_TurnThisAutomationBack" xml:space="preserve"><value>Turn this automation back on. Check first what it changes, so it doesn't run in a loop again.</value></data>
   <data name="AutomationsPage_TestNow" xml:space="preserve"><value>Test now</value></data>
   <data name="AutomationsPage_RunTheShortcutOnce" xml:space="preserve"><value>Run the shortcut once now on sample files in a temporary folder</value></data>
   <data name="AutomationsPage_MoreOptions" xml:space="preserve"><value>More options</value></data>
@@ -68,9 +68,9 @@
   <data name="LibraryPage_PinTheShortcutsYou" xml:space="preserve"><value>Pin the shortcuts you use most. Right-click a shortcut and choose Pin. Pinned shortcuts also show up when you click the Automation Portal icon near the clock.</value></data>
   <data name="LibraryPage_ThisFolderIsEmpty" xml:space="preserve"><value>This folder is empty</value></data>
   <data name="LibraryPage_DragShortcutsHereFrom" xml:space="preserve"><value>Drag shortcuts here from the list, or create a new one.</value></data>
-  <data name="LibraryPage_LetsMakeSomethingHappen" xml:space="preserve"><value>Let&apos;s make something happen</value></data>
+  <data name="LibraryPage_LetsMakeSomethingHappen" xml:space="preserve"><value>Let's make something happen</value></data>
   <data name="LibraryPage_AShortcutIsA" xml:space="preserve"><value>A shortcut is a set of steps Automation Portal does for you with one click. Start with a ready-made one from the Gallery, or build your own.</value></data>
-  <data name="LibraryPage_DontShowThisAgain" xml:space="preserve"><value>Don&apos;t show this again</value></data>
+  <data name="LibraryPage_DontShowThisAgain" xml:space="preserve"><value>Don't show this again</value></data>
   <data name="LibraryPage_ThatWasYourFirst" xml:space="preserve"><value>That was your first shortcut.</value></data>
   <data name="LibraryPage_GiveItAHotkey" xml:space="preserve"><value>Give it a hotkey</value></data>
   <data name="LibraryPage_MoveToFolder" xml:space="preserve"><value>Move to folder</value></data>
@@ -411,9 +411,9 @@
   <data name="RunProgress_Step" xml:space="preserve"><value>Step {0} of {1}: {2}</value></data>
   <data name="RunProgress_Count" xml:space="preserve"><value>{0:N0} of {1:N0}</value></data>
   <data name="RunProgress_CountOnly" xml:space="preserve"><value>{0:N0} so far</value></data>
-  <data name="TrayTooltip_Running" xml:space="preserve"><value>Running &quot;{0}&quot;</value></data>
+  <data name="TrayTooltip_Running" xml:space="preserve"><value>Running "{0}"</value></data>
   <data name="TrayTooltip_RunningMany" xml:space="preserve"><value>Running {0} shortcuts</value></data>
-  <data name="TrayTooltip_Failed" xml:space="preserve"><value>&quot;{0}&quot; didn&apos;t finish</value></data>
+  <data name="TrayTooltip_Failed" xml:space="preserve"><value>"{0}" didn't finish</value></data>
   <data name="TrayTooltip_Next" xml:space="preserve"><value>Next: {0} {1}</value></data>
   <data name="CommandPaletteWindow_CreateOnEnter" xml:space="preserve"><value>Press Enter to make a new shortcut called “{0}”</value></data>
   <data name="ShortcutTile_Run" xml:space="preserve"><value>Run</value></data>
@@ -452,7 +452,7 @@
   <data name="Plan_OpeningStore" xml:space="preserve"><value>Opening the Microsoft Store…</value></data>
   <data name="Plan_Thanks" xml:space="preserve"><value>Thank you. You now have {0}.</value></data>
   <data name="Plan_PurchaseProblem" xml:space="preserve"><value>The Microsoft Store couldn't finish the purchase. Check your internet connection, then try again.</value></data>
-  <data name="Plan_CatalogUnavailable" xml:space="preserve"><value>Pro isn&apos;t available to buy yet. We&apos;ll let you know</value></data>
+  <data name="Plan_CatalogUnavailable" xml:space="preserve"><value>Pro isn't available to buy yet. We'll let you know</value></data>
   <data name="Plan_RestoreUpToDate" xml:space="preserve"><value>Your purchases are up to date. You have {0}.</value></data>
   <data name="Plan_RestoreChanged" xml:space="preserve"><value>Your purchases are back. You have {0}.</value></data>
   <data name="Plan_RestoreProblem" xml:space="preserve"><value>Couldn't reach the Microsoft Store, so nothing changed. Check your internet connection, then try again.</value></data>
@@ -461,7 +461,7 @@
   <data name="Plan_ShortcutsPlus" xml:space="preserve"><value>Plus holds {0} shortcuts and you have {1}. They all keep working. To make more, upgrade to Pro for as many as you like plus automations.</value></data>
   <data name="Plan_AutomationsTitle" xml:space="preserve"><value>Automations come with Pro</value></data>
   <data name="Plan_AutomationsBody" xml:space="preserve"><value>Automations run your shortcuts by themselves: on a schedule, when a file arrives, when you plug something in. Automations you already have keep running.</value></data>
-  <data name="Plan_ScheduleSkipped" xml:space="preserve"><value>&quot;{0}&quot; was added. Its schedule needs Pro, so it runs only when you start it.</value></data>
+  <data name="Plan_ScheduleSkipped" xml:space="preserve"><value>"{0}" was added. Its schedule needs Pro, so it runs only when you start it.</value></data>
   <data name="Plan_NotNow" xml:space="preserve"><value>Not now</value></data>
   <data name="Plan_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Trial_StartButton" xml:space="preserve"><value>_Start 14-day free trial</value></data>
@@ -654,7 +654,7 @@
   <data name="SettingsPage_OtherAppsAndLinks" xml:space="preserve"><value>Other apps and links</value></data>
   <data name="SettingsPage_Links" xml:space="preserve"><value>Links</value></data>
   <data name="SettingsPage_AutomationportalLinks" xml:space="preserve"><value>automationportal:// links</value></data>
-  <data name="SettingsPage_WebPagesAndOther" xml:space="preserve"><value>Web pages and other apps can ask to run your shortcuts with these links. Per shortcut: links ask first, except for shortcuts whose Details say &quot;Links can run this without asking&quot;. Links that carry files or text that looks like a file path always ask.</value></data>
+  <data name="SettingsPage_WebPagesAndOther" xml:space="preserve"><value>Web pages and other apps can ask to run your shortcuts with these links. Per shortcut: links ask first, except for shortcuts whose Details say "Links can run this without asking". Links that carry files or text that looks like a file path always ask.</value></data>
   <data name="SettingsPage_WhatAutomationportalLinksMay_Name" xml:space="preserve"><value>What automationportal links may do</value></data>
   <data name="SettingsPage_Never" xml:space="preserve"><value>Never</value></data>
   <data name="SettingsPage_AskEveryTime" xml:space="preserve"><value>Ask every time</value></data>
@@ -855,7 +855,7 @@
   <data name="SettingsPage_CrashReportsToggle" xml:space="preserve"><value>Send _crash reports</value></data>
   <data name="SettingsPage_CrashReportsToggle_Name" xml:space="preserve"><value>Send crash reports</value></data>
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve"><value>What's sent</value></data>
-  <data name="Welcome2_HelloTitle" xml:space="preserve"><value>Hello! Let&apos;s do the boring bits for you.</value></data>
+  <data name="Welcome2_HelloTitle" xml:space="preserve"><value>Hello! Let's do the boring bits for you.</value></data>
   <data name="Welcome2_HelloBody" xml:space="preserve"><value>Automation Portal turns small jobs into one click or one hotkey: tidy a folder, check the weather, jot a note, rename a batch of files.</value></data>
   <data name="Welcome2_HelloHint" xml:space="preserve"><value>It takes about a minute. Skip any time.</value></data>
   <data name="Welcome2_HeroName" xml:space="preserve"><value>Automation Portal lightning bolt surrounded by coloured dots</value></data>
@@ -870,12 +870,12 @@
   <data name="Welcome2_TryAgain" xml:space="preserve"><value>Run it again</value></data>
   <data name="Welcome2_TryRunning" xml:space="preserve"><value>Running...</value></data>
   <data name="Welcome2_TryResultName" xml:space="preserve"><value>Result</value></data>
-  <data name="Welcome2_TryFailed" xml:space="preserve"><value>It didn&apos;t finish.</value></data>
+  <data name="Welcome2_TryFailed" xml:space="preserve"><value>It didn't finish.</value></data>
   <data name="Welcome2_TrayNote" xml:space="preserve"><value>Automation Portal lives by the clock. Closing this window keeps your hotkeys working.</value></data>
   <data name="Welcome2_SkipForNow" xml:space="preserve"><value>Skip for now</value></data>
   <data name="Welcome2_Back" xml:space="preserve"><value>Back</value></data>
   <data name="Welcome2_Next" xml:space="preserve"><value>Next</value></data>
-  <data name="Welcome2_LetsGo" xml:space="preserve"><value>Let&apos;s go</value></data>
+  <data name="Welcome2_LetsGo" xml:space="preserve"><value>Let's go</value></data>
   <data name="Welcome2_GetStarted" xml:space="preserve"><value>Get started</value></data>
   <data name="Welcome2_ProgressFormat" xml:space="preserve"><value>Step {0} of {1}</value></data>
   <data name="Welcome2_StartRecommended" xml:space="preserve"><value>Start with recommended settings</value></data>
@@ -887,7 +887,7 @@
   <data name="Welcome2_TryDone" xml:space="preserve"><value>Done</value></data>
   <data name="Welcome2_Blurb_weather_now" xml:space="preserve"><value>See the weather for your city in one click.</value></data>
   <data name="Welcome2_Blurb_quick_note" xml:space="preserve"><value>Jot a note down in one step.</value></data>
-  <data name="Welcome2_Blurb_good_morning" xml:space="preserve"><value>Hear today&apos;s date and weather, then open your first apps.</value></data>
+  <data name="Welcome2_Blurb_good_morning" xml:space="preserve"><value>Hear today's date and weather, then open your first apps.</value></data>
   <data name="Welcome2_Blurb_unit_converter" xml:space="preserve"><value>Convert distances, weights, temperatures and more.</value></data>
   <data name="Welcome2_Blurb_end_of_day" xml:space="preserve"><value>Close your work apps and tidy up in one go.</value></data>
   <data name="Welcome2_Blurb_copy_as_plain_text" xml:space="preserve"><value>Paste text without fonts, colours or links.</value></data>
@@ -987,4 +987,55 @@
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Send feedback</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Send feedback</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Send feedback or report a problem by email</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Fix automation</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Open the first automation that needs attention.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Create an automation first before pausing.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Turn on at least one automation before pausing.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Resume all</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Resume all paused automations so they can run again.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} automations active.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>All automations are turned off. Turn one on to run it automatically.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>No automations yet. Create one to run shortcuts automatically.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} automations need attention before they can run.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 automation active.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 automation needs attention before it can run.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>All automations are paused until you resume them.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>All automations are paused until {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} of {1} automations active.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Turn all on</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Turn on every automation in your list.</value>
+  </data>
 </root>

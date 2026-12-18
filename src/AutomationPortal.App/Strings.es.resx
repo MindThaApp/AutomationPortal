@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -55,7 +55,7 @@
     <value>Paleta de comandos</value>
   </data>
   <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Borrar búsqueda</value></data>
-  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Crear &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Crear "{0}"</value></data>
   <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Buscar atajos, ajustes y comandos (Intro ejecuta, Ctrl+Intro edita, Esc cierra)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Escriba un acceso directo, una configuración o un comando</value>
@@ -2811,4 +2811,55 @@
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Enviar comentarios</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Enviar comentarios</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Enviar comentarios o informar de un problema por correo electrónico</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Corregir automatización</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Abre la primera automatización que necesita atención.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Crea primero una automatización antes de pausar.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Activa al menos una automatización antes de pausar.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Reanudar todo</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Reanuda todas las automatizaciones pausadas para que vuelvan a ejecutarse.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} automatizaciones activas.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Todas las automatizaciones están desactivadas. Activa una para ejecutarla automáticamente.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Aún no hay automatizaciones. Crea una para ejecutar atajos automáticamente.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} automatizaciones necesitan atención antes de poder ejecutarse.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 automatización activa.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 automatización necesita atención antes de poder ejecutarse.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Todas las automatizaciones están en pausa hasta que las reanudes.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Todas las automatizaciones están en pausa hasta las {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} de {1} automatizaciones activas.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Activar todo</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Activa todas las automatizaciones de tu lista.</value>
+  </data>
 </root>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -55,7 +55,7 @@
     <value>Palet perintah</value>
   </data>
   <data name="CommandPaletteWindow_ClearSearch" xml:space="preserve"><value>Hapus pencarian</value></data>
-  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Buat &quot;{0}&quot;</value></data>
+  <data name="CommandPaletteWindow_CreateShortcutButton" xml:space="preserve"><value>Buat "{0}"</value></data>
   <data name="CommandPaletteWindow_Search_Tip" xml:space="preserve"><value>Cari pintasan, pengaturan, dan perintah (Enter jalankan, Ctrl+Enter edit, Esc tutup)</value></data>
   <data name="CommandPaletteWindow_TypeAShortcutA" xml:space="preserve">
     <value>Ketik pintasan, pengaturan, atau perintah</value>
@@ -2811,4 +2811,55 @@
   <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Kirim masukan</value></data>
   <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Kirim masukan</value></data>
   <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Kirim masukan atau laporkan masalah melalui email</value></data>
+  <data name="AutomationsPage_FixAutomation" xml:space="preserve">
+    <value>Perbaiki otomatisasi</value>
+  </data>
+  <data name="AutomationsPage_FixAutomation_Tip" xml:space="preserve">
+    <value>Buka otomatisasi pertama yang perlu perhatian.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledEmpty_Tip" xml:space="preserve">
+    <value>Buat otomatisasi terlebih dahulu sebelum menjeda.</value>
+  </data>
+  <data name="AutomationsPage_PauseDisabledNoneEnabled_Tip" xml:space="preserve">
+    <value>Nyalakan setidaknya satu otomatisasi sebelum menjeda.</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll" xml:space="preserve">
+    <value>Lanjutkan semua</value>
+  </data>
+  <data name="AutomationsPage_ResumeAll_Tip" xml:space="preserve">
+    <value>Lanjutkan semua otomatisasi yang dijeda agar berjalan lagi.</value>
+  </data>
+  <data name="AutomationsPage_State_AllActive" xml:space="preserve">
+    <value>{0} otomatisasi aktif.</value>
+  </data>
+  <data name="AutomationsPage_State_AllDisabled" xml:space="preserve">
+    <value>Semua otomatisasi dimatikan. Nyalakan satu agar berjalan otomatis.</value>
+  </data>
+  <data name="AutomationsPage_State_Empty" xml:space="preserve">
+    <value>Belum ada otomatisasi. Buat satu untuk menjalankan pintasan secara otomatis.</value>
+  </data>
+  <data name="AutomationsPage_State_ManyProblems" xml:space="preserve">
+    <value>{0} otomatisasi perlu perhatian sebelum dapat berjalan.</value>
+  </data>
+  <data name="AutomationsPage_State_OneActive" xml:space="preserve">
+    <value>1 otomatisasi aktif.</value>
+  </data>
+  <data name="AutomationsPage_State_OneProblem" xml:space="preserve">
+    <value>1 otomatisasi perlu perhatian sebelum dapat berjalan.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedIndefinitely" xml:space="preserve">
+    <value>Semua otomatisasi dijeda hingga Anda melanjutkannya.</value>
+  </data>
+  <data name="AutomationsPage_State_PausedUntil" xml:space="preserve">
+    <value>Semua otomatisasi dijeda hingga {0}.</value>
+  </data>
+  <data name="AutomationsPage_State_SomeActive" xml:space="preserve">
+    <value>{0} dari {1} otomatisasi aktif.</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn" xml:space="preserve">
+    <value>Nyalakan semua</value>
+  </data>
+  <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Nyalakan setiap otomatisasi di daftar Anda.</value>
+  </data>
 </root>
