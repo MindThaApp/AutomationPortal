@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>اختر مقتطفاً لحذفه.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>لا يوجد سجل تشغيل لمسحه بعد.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>إعادة تعيين عوامل تصفية البحث والحالة والمصدر لعرض كل عمليات التشغيل.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>شغّل اختصارًا أولًا للبحث في السجل أو تصفيته.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 من {0} عملية تشغيل تطابق عوامل التصفية الحالية.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} عمليات تشغيل</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>لا توجد عمليات تشغيل بعد. شغّل اختصارًا من مكتبتك لرؤيته هنا.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>عملية تشغيل واحدة</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>عرض {0} من {1} عملية تشغيل (مصفّاة).</value></data>
 </root>

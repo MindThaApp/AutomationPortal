@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Sélectionnez un extrait pour le supprimer.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Il n&apos;y a pas encore d&apos;historique d&apos;exécution à effacer.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Réinitialise les filtres de recherche, d&apos;état et de source pour afficher toutes les exécutions.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Exécutez d&apos;abord un raccourci pour rechercher ou filtrer l&apos;historique.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 exécution sur {0} ne correspond aux filtres actuels.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} exécutions</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Aucune exécution pour le moment. Lancez un raccourci depuis votre bibliothèque pour le voir ici.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 exécution</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Affichage de {0} sur {1} exécutions (filtrées).</value></data>
 </root>

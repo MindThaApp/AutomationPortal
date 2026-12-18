@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>हटाने के लिए एक स्निपेट चुनें।</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>साफ़ करने के लिए अभी कोई रन इतिहास नहीं है।</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>सभी रन दिखाने के लिए खोज, स्थिति और स्रोत फ़िल्टर रीसेट करें।</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>इतिहास खोजने या फ़िल्टर करने के लिए पहले एक शॉर्टकट चलाएँ।</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>{0} में से 0 रन वर्तमान फ़िल्टर से मेल खाते हैं।</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} रन</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>अभी तक कोई रन नहीं है। इसे यहाँ देखने के लिए अपनी लाइब्रेरी से एक शॉर्टकट चलाएँ।</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 रन</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{1} में से {0} रन दिखाए जा रहे हैं (फ़िल्टर किए गए)।</value></data>
 </root>

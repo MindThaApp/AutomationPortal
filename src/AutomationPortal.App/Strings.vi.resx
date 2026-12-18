@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Chọn một đoạn để xóa.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Chưa có lịch sử chạy nào để xóa.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Đặt lại bộ lọc tìm kiếm, trạng thái và nguồn để hiển thị tất cả lượt chạy.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Hãy chạy một phím tắt trước để tìm kiếm hoặc lọc lịch sử.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 trong số {0} lượt chạy khớp với bộ lọc hiện tại.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} lượt chạy</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Chưa có lượt chạy nào. Hãy chạy một phím tắt từ thư viện để xem tại đây.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 lượt chạy</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Đang hiển thị {0} trong số {1} lượt chạy (đã lọc).</value></data>
 </root>

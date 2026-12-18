@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Silmek için bir parçacık seçin.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Henüz temizlenecek bir çalıştırma geçmişi yok.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Tüm çalıştırmaları göstermek için arama, durum ve kaynak filtrelerini sıfırlayın.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Geçmişte arama yapmak veya filtrelemek için önce bir kısayol çalıştırın.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>{0} çalıştırmadan 0 tanesi geçerli filtrelerle eşleşiyor.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} çalıştırma</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Henüz çalıştırma yok. Burada görmek için kitaplığınızdan bir kısayol çalıştırın.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 çalıştırma</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{1} çalıştırmadan {0} tanesi gösteriliyor (filtrelendi).</value></data>
 </root>

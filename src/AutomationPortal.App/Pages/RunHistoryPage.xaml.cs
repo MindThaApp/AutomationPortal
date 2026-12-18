@@ -182,34 +182,49 @@ public partial class RunHistoryPage : UserControl, IAppPage
         RunList.ItemsSource = view;
 
         var filtered = filter.Text is not null || filter.Status is not null || group != SourceGroup.All;
-        ContentGrid.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        EmptyReveal.Set(EmptyState, rows.Count == 0);
-        ClearButton.IsEnabled = _host.History.Query(new RunHistoryFilter { Limit = 1 }).Count > 0;
-        if (rows.Count == 0)
-        {
-            EmptyTitle.Text = filtered ? Strings.Get("RunHistoryPage_NoRunsMatch") : Strings.Get("RunHistoryPage_NothingHasRunYet");
-            EmptyClearFiltersButton.Visibility = filtered ? Visibility.Visible : Visibility.Collapsed;
-            EmptyOpenButton.Visibility = filtered ? Visibility.Collapsed : Visibility.Visible;
-            EmptyText.Text = filtered ? Strings.Get("RunHistoryPage_TryADifferentSearch") : Strings.Get("RunHistoryPage_WhenYouRunA");
-        }
-        SubtitleText.Text = rows.Count == 1 ? "1 run" : $"{rows.Count} runs";
-        // Only the records that exist are counted, so the line names how far back they go.
+        var all = _host.History.Query(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
+        var summaryOverride = !filtered ? RunCounts.Text(all, DateTimeOffset.Now) : null;
+        var state = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(all.Count, rows.Count, filtered, summaryOverride));
+        ApplyState(state);
+
         TimeSavedText.Visibility = Visibility.Collapsed;
-        if (!filtered)
+        if (!filtered && all.Count > 0 && TimeSaved.Text(all, id => _host.Library.GetById(id)?.MinutesByHand, DateTimeOffset.Now) is { } saved)
         {
-            var all = _host.History.Query(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
-            if (RunCounts.Text(all, DateTimeOffset.Now) is { } counts) SubtitleText.Text = counts;
-            if (TimeSaved.Text(all, id => _host.Library.GetById(id)?.MinutesByHand, DateTimeOffset.Now) is { } saved)
-            {
-                TimeSavedText.Text = saved;
-                TimeSavedText.Visibility = Visibility.Visible;
-            }
+            TimeSavedText.Text = saved;
+            TimeSavedText.Visibility = Visibility.Visible;
         }
 
         var wanted = _wantedRun ?? previous;
         _wantedRun = null;
         RunList.SelectedItem = rows.FirstOrDefault(r => r.Record.RunId == wanted) ?? rows.FirstOrDefault();
         if (RunList.SelectedItem is not null) RunList.ScrollIntoView(RunList.SelectedItem);
+    }
+
+    private void ApplyState(RunHistoryPageModel state)
+    {
+        SubtitleText.Text = state.StatusLine;
+        ContentGrid.Visibility = state.ShowContentGrid ? Visibility.Visible : Visibility.Collapsed;
+        EmptyReveal.Set(EmptyState, state.ShowEmptyState);
+
+        FilterBox.IsEnabled = state.FiltersEnabled;
+        StatusBox.IsEnabled = state.FiltersEnabled;
+        SourceBox.IsEnabled = state.FiltersEnabled;
+        FilterBox.ToolTip = state.FiltersTooltip;
+        StatusBox.ToolTip = state.FiltersTooltip;
+        SourceBox.ToolTip = state.FiltersTooltip;
+
+        ClearButton.IsEnabled = state.ClearHistoryEnabled;
+        ClearButton.ToolTip = state.ClearHistoryTooltip;
+        AutomationProperties.SetHelpText(ClearButton, state.ClearHistoryTooltip);
+
+        if (state.ShowEmptyState)
+        {
+            EmptyTitle.Text = state.EmptyTitle;
+            EmptyText.Text = state.EmptyBody;
+            EmptyClearFiltersButton.Visibility = state.ShowClearFiltersButton ? Visibility.Visible : Visibility.Collapsed;
+            EmptyOpenButton.Visibility = state.ShowOpenShortcutsButton ? Visibility.Visible : Visibility.Collapsed;
+            EmptyOpenButton.Appearance = state.OpenShortcutsIsPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        }
     }
 
     private void OnRunSelected(object sender, SelectionChangedEventArgs e)

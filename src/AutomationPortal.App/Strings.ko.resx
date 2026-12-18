@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>삭제할 스니펫을 선택하세요.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>지울 실행 기록이 아직 없습니다.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>검색, 상태 및 원본 필터를 초기화하여 모든 실행을 표시합니다.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>기록을 검색하거나 필터링하려면 먼저 단축어를 실행하세요.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>{0}개의 실행 중 현재 필터와 일치하는 항목이 없습니다.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0}개 실행</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>아직 실행 기록이 없습니다. 라이브러리에서 단축어를 실행하면 여기에 표시됩니다.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1개 실행</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{1}개 중 {0}개 실행 표시 중 (필터 적용됨).</value></data>
 </root>

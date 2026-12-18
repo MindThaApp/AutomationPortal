@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Selecteer een fragment om het te verwijderen.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Er is nog geen uitvoeringsgeschiedenis om te wissen.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Reset de zoek-, status- en bronfilters om alle uitvoeringen weer te geven.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Voer eerst een snelkoppeling uit om de geschiedenis te doorzoeken of te filteren.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 van {0} uitvoeringen komen overeen met de huidige filters.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} uitvoeringen</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Nog geen uitvoeringen. Voer een snelkoppeling uit je bibliotheek uit om deze hier te zien.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 uitvoering</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{0} van {1} uitvoeringen weergegeven (gefilterd).</value></data>
 </root>

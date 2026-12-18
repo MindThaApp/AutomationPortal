@@ -25,10 +25,10 @@
                 <TextBlock x:Name="TimeSavedText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" Visibility="Collapsed" />
             </StackPanel>
             <WrapPanel x:Name="FilterBar" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
-                <ui:TextBox x:Name="FilterBox" MinWidth="150" MaxWidth="200" Margin="0,2,8,2" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" />
-                <ComboBox x:Name="StatusBox" MinWidth="120" MaxWidth="160" Margin="0,2,8,2" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsThat_Name}" />
-                <ComboBox x:Name="SourceBox" MinWidth="140" MaxWidth="190" Margin="0,2,8,2" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsStartedBy_Name}" />
-                <ui:Button x:Name="ClearButton" Margin="0,2,0,2" Icon="{ui:SymbolIcon MoreHorizontal24}" Click="OnMore" ToolTip="{local:Str RunHistoryPage_More_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_MoreClearHistory_Name}" />
+                <ui:TextBox x:Name="FilterBox" MinWidth="150" MaxWidth="200" Margin="0,2,8,2" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" ToolTipService.ShowOnDisabled="True" />
+                <ComboBox x:Name="StatusBox" MinWidth="120" MaxWidth="160" Margin="0,2,8,2" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsThat_Name}" ToolTipService.ShowOnDisabled="True" />
+                <ComboBox x:Name="SourceBox" MinWidth="140" MaxWidth="190" Margin="0,2,8,2" SelectionChanged="OnStatusChanged" AutomationProperties.Name="{local:Str RunHistoryPage_ShowRunsStartedBy_Name}" ToolTipService.ShowOnDisabled="True" />
+                <ui:Button x:Name="ClearButton" Margin="0,2,0,2" Icon="{ui:SymbolIcon MoreHorizontal24}" Click="OnMore" ToolTip="{local:Str RunHistoryPage_More_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_MoreClearHistory_Name}" ToolTipService.ShowOnDisabled="True" />
             </WrapPanel>
         </Grid>
 
@@ -96,7 +96,7 @@
                            Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                 <WrapPanel HorizontalAlignment="Center" Margin="0,16,0,0">
                     <ui:Button x:Name="EmptyClearFiltersButton" Content="{local:Str RunHistoryPage_ClearFilters}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearFilters" Visibility="Collapsed"
-                               AutomationProperties.Name="{local:Str RunHistoryPage_ClearFilters}" />
+                               ToolTip="{local:Str RunHistoryPage_ClearFilters_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_ClearFilters}" AutomationProperties.HelpText="{local:Str RunHistoryPage_ClearFilters_Tip}" />
                     <ui:Button x:Name="EmptyOpenButton" Content="{local:Str RunHistoryPage_OpenShortcuts}" Margin="5,0,5,8" Icon="{ui:SymbolIcon Library24}" Click="OnOpenShortcuts"
                                ToolTip="{local:Str RunHistoryPage_OpenShortcutsTip}" AutomationProperties.Name="{local:Str RunHistoryPage_OpenShortcuts}" AutomationProperties.HelpText="{local:Str RunHistoryPage_OpenShortcutsTip}" />
                 </WrapPanel>

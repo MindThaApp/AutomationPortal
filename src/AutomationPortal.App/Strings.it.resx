@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Seleziona uno snippet per eliminarlo.</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Non c&apos;è ancora alcuna cronologia da cancellare.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Reimposta i filtri di ricerca, stato e origine per mostrare tutte le esecuzioni.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Esegui prima un comando rapido per cercare o filtrare la cronologia.</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 di {0} esecuzioni corrispondono ai filtri attuali.</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} esecuzioni</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Nessuna esecuzione finora. Esegui un comando rapido dalla libreria per vederlo qui.</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 esecuzione</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Visualizzazione di {0} di {1} esecuzioni (filtrate).</value></data>
 </root>

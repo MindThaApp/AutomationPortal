@@ -2901,4 +2901,12 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>選取一個片段以刪除。</value>
   </data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>目前沒有可清除的執行記錄。</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>重設搜尋、狀態與來源篩選條件以顯示所有執行記錄。</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>請先執行一個捷徑，再搜尋或篩選記錄。</value></data>
+  <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>{0} 筆執行記錄中有 0 筆符合目前的篩選條件。</value></data>
+  <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} 次執行</value></data>
+  <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>尚無執行記錄。從資料庫執行一個捷徑即可在此檢視。</value></data>
+  <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 次執行</value></data>
+  <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>正在顯示 {0} / {1} 筆執行記錄（已篩選）。</value></data>
 </root>
