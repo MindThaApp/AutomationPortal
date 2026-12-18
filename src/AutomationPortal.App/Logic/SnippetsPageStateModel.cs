@@ -1,0 +1,161 @@
+namespace AutomationPortal.App.Logic;
+
+public enum SnippetsPageState
+{
+    Empty,
+    FilteredEmpty,
+    AllDisabled,
+    Active
+}
+
+public enum SnippetsPrimaryAction
+{
+    AddStarters,
+    ClearFilter,
+    EnableAll,
+    CreateNew
+}
+
+public enum SnippetsBannerSeverity
+{
+    None,
+    Info,
+    Caution
+}
+
+public sealed record SnippetsPageInput(
+    int TotalCount,
+    int EnabledCount,
+    int VisibleCount,
+    bool HasFolders,
+    bool HasSelection);
+
+public sealed record SnippetsPageModel(
+    SnippetsPageState State,
+    string StatusLine,
+    SnippetsPrimaryAction PrimaryAction,
+    string PrimaryActionLabel,
+    string PrimaryActionTooltip,
+    bool ShowStatusBanner,
+    SnippetsBannerSeverity BannerSeverity,
+    bool ShowEmptyState,
+    bool ShowFilteredEmptyState,
+    bool ShowMainGrid,
+    bool ShowList,
+    bool ShowFolderFilter,
+    bool EditorEnabled,
+    string? EditorTooltip,
+    bool DeleteEnabled,
+    string DeleteTooltip,
+    bool NewSnippetIsPrimary);
+
+/// <summary>
+/// Explicit state model for <see cref="Pages.SnippetsPage"/>: one honest status line,
+/// one primary action, and controls that only appear or enable when they take effect.
+/// </summary>
+public static class SnippetsPageStateModel
+{
+    public static SnippetsPageModel Evaluate(SnippetsPageInput input)
+    {
+        var total = Math.Max(0, input.TotalCount);
+        var enabled = Math.Clamp(input.EnabledCount, 0, total);
+        var visible = Math.Clamp(input.VisibleCount, 0, total);
+        var hasSelection = visible > 0 && input.HasSelection;
+
+        if (total == 0)
+        {
+            return new SnippetsPageModel(
+                State: SnippetsPageState.Empty,
+                StatusLine: Strings.Get("SnippetsPage_State_Empty"),
+                PrimaryAction: SnippetsPrimaryAction.AddStarters,
+                PrimaryActionLabel: Strings.Get("SnippetsPage_AddDateAndAddr"),
+                PrimaryActionTooltip: Strings.Get("SnippetsPage_AddsASnippetFor_Tip"),
+                ShowStatusBanner: false,
+                BannerSeverity: SnippetsBannerSeverity.None,
+                ShowEmptyState: true,
+                ShowFilteredEmptyState: false,
+                ShowMainGrid: false,
+                ShowList: false,
+                ShowFolderFilter: false,
+                EditorEnabled: false,
+                EditorTooltip: Strings.Get("SnippetsPage_EditorDisabledEmpty_Tip"),
+                DeleteEnabled: false,
+                DeleteTooltip: Strings.Get("SnippetsPage_DeleteDisabledEmpty_Tip"),
+                NewSnippetIsPrimary: false);
+        }
+
+        if (visible == 0)
+        {
+            return new SnippetsPageModel(
+                State: SnippetsPageState.FilteredEmpty,
+                StatusLine: Strings.Format("SnippetsPage_State_FilteredEmpty", total),
+                PrimaryAction: SnippetsPrimaryAction.ClearFilter,
+                PrimaryActionLabel: Strings.Get("SnippetsPage_ClearFilter"),
+                PrimaryActionTooltip: Strings.Get("SnippetsPage_ClearFilter_Tip"),
+                ShowStatusBanner: false,
+                BannerSeverity: SnippetsBannerSeverity.None,
+                ShowEmptyState: false,
+                ShowFilteredEmptyState: true,
+                ShowMainGrid: true,
+                ShowList: false,
+                ShowFolderFilter: input.HasFolders,
+                EditorEnabled: false,
+                EditorTooltip: Strings.Get("SnippetsPage_EditorDisabledNoSelection_Tip"),
+                DeleteEnabled: false,
+                DeleteTooltip: Strings.Get("SnippetsPage_DeleteDisabledEmpty_Tip"),
+                NewSnippetIsPrimary: false);
+        }
+
+        var editorTooltip = hasSelection ? null : Strings.Get("SnippetsPage_EditorDisabledNoSelection_Tip");
+        var deleteTooltip = hasSelection
+            ? Strings.Get("SnippetsPage_DeleteSnippet_Tip")
+            : Strings.Get("SnippetsPage_DeleteDisabledEmpty_Tip");
+
+        if (enabled == 0)
+        {
+            return new SnippetsPageModel(
+                State: SnippetsPageState.AllDisabled,
+                StatusLine: Strings.Get("SnippetsPage_State_AllDisabled"),
+                PrimaryAction: SnippetsPrimaryAction.EnableAll,
+                PrimaryActionLabel: Strings.Get("SnippetsPage_TurnAllOn"),
+                PrimaryActionTooltip: Strings.Get("SnippetsPage_TurnAllOn_Tip"),
+                ShowStatusBanner: true,
+                BannerSeverity: SnippetsBannerSeverity.Caution,
+                ShowEmptyState: false,
+                ShowFilteredEmptyState: false,
+                ShowMainGrid: true,
+                ShowList: true,
+                ShowFolderFilter: input.HasFolders,
+                EditorEnabled: hasSelection,
+                EditorTooltip: editorTooltip,
+                DeleteEnabled: hasSelection,
+                DeleteTooltip: deleteTooltip,
+                NewSnippetIsPrimary: false);
+        }
+
+        var statusLine = enabled == total
+            ? (enabled == 1
+                ? Strings.Get("SnippetsPage_State_ActiveSingle")
+                : Strings.Format("SnippetsPage_State_ActiveAll", enabled))
+            : Strings.Format("SnippetsPage_State_ActivePartial", enabled, total);
+
+        return new SnippetsPageModel(
+            State: SnippetsPageState.Active,
+            StatusLine: statusLine,
+            PrimaryAction: SnippetsPrimaryAction.CreateNew,
+            PrimaryActionLabel: Strings.Get("SnippetsPage_NewSnippet"),
+            PrimaryActionTooltip: Strings.Get("SnippetsPage_NewSnippet_Tip"),
+            ShowStatusBanner: false,
+            BannerSeverity: SnippetsBannerSeverity.None,
+            ShowEmptyState: false,
+            ShowFilteredEmptyState: false,
+            ShowMainGrid: true,
+            ShowList: true,
+            ShowFolderFilter: input.HasFolders,
+            EditorEnabled: hasSelection,
+            EditorTooltip: editorTooltip,
+            DeleteEnabled: hasSelection,
+            DeleteTooltip: deleteTooltip,
+            NewSnippetIsPrimary: true);
+    }
+}

@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Activa todas las automatizaciones de tu lista.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Aún no hay fragmentos. Añade fragmentos iniciales o crea los tuyos.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Ningún fragmento coincide con tu filtro ({0} en total).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Todos los fragmentos están desactivados — ninguno se expandirá al escribir.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 fragmento activo y listo para expandirse.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} fragmentos activos y listos para expandirse.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} de {1} fragmentos activos.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Activar todos</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Activa todos los fragmentos para que se expandan al escribir su código corto.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Mostrar todos los fragmentos de nuevo.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Añade primero un fragmento para editar su código corto y texto de reemplazo.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Selecciona un fragmento de la lista para editarlo.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Eliminar el fragmento seleccionado.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Selecciona un fragmento para eliminarlo.</value>
+  </data>
 </root>

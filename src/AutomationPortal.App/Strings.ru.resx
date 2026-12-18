@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Включить каждую автоматизацию в списке.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Фрагментов пока нет. Добавьте стартовые фрагменты или создайте свои.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Нет фрагментов, подходящих под фильтр (всего {0}).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Все фрагменты выключены — ни один не раскроется при вводе.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 фрагмент активен и готов к раскрытию.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} фрагментов активны и готовы к раскрытию.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>Активно {0} из {1} фрагментов.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Включить все</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Включите все фрагменты, чтобы они раскрывались при вводе короткого кода.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Снова показать все фрагменты.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Сначала добавьте фрагмент, чтобы изменить его короткий код и текст замены.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Выберите фрагмент из списка для редактирования.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Удалить выбранный фрагмент.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Выберите фрагмент для удаления.</value>
+  </data>
 </root>

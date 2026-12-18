@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Slå på varje automatisering i din lista.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Inga utdrag ännu. Lägg till startutdrag eller skapa egna.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Inga utdrag matchar filtret ({0} totalt).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Alla utdrag är avstängda — inga expanderas när du skriver.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 utdrag aktivt och redo att expandera.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} utdrag aktiva och redo att expandera.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} av {1} utdrag aktiva.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Slå på alla</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Slå på alla utdrag så att de expanderas när du skriver deras kortkod.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Visa alla utdrag igen.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Lägg till ett utdrag först för att redigera kortkod och ersättningstext.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Välj ett utdrag i listan för att redigera det.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Ta bort valt utdrag.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Välj ett utdrag för att ta bort det.</value>
+  </data>
 </root>

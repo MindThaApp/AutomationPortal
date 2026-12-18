@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Attiva ogni automazione nell'elenco.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Nessuno snippet ancora. Aggiungi snippet iniziali o crea i tuoi.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Nessuno snippet corrisponde al filtro ({0} in totale).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Tutti gli snippet sono disattivati — nessuno si espanderà mentre digiti.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 snippet attivo e pronto per l&apos;espansione.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} snippet attivi e pronti per l&apos;espansione.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} di {1} snippet attivi.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Attiva tutti</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Attiva tutti gli snippet in modo che si espandano quando digiti il loro codice breve.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Mostra di nuovo tutti gli snippet.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Aggiungi prima uno snippet per modificarne il codice breve e il testo sostitutivo.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Seleziona uno snippet dall&apos;elenco per modificarlo.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Elimina lo snippet selezionato.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Seleziona uno snippet per eliminarlo.</value>
+  </data>
 </root>

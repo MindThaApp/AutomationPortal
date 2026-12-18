@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>开启列表中的所有自动化。</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>还没有片段。添加入门片段或创建自己的片段。</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>没有符合筛选条件的片段（共 {0} 个）。</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>所有片段均已关闭 — 输入时不会展开任何片段。</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 个片段已启用并可展开。</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} 个片段已启用并可展开。</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>已启用 {0}/{1} 个片段。</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>全部开启</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>开启所有片段，以便在输入简码时展开。</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>再次显示所有片段。</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>请先添加片段，再编辑其简码和替换文本。</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>从列表中选择一个片段以进行编辑。</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>删除所选片段。</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>选择一个片段以删除。</value>
+  </data>
 </root>

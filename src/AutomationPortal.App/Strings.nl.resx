@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Zet elke automatisering in je lijst aan.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Nog geen fragmenten. Voeg startfragmenten toe of maak er zelf een.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Geen fragmenten komen overeen met je filter ({0} in totaal).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Alle fragmenten staan uit — er wordt niets uitgebreid tijdens het typen.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 fragment actief en klaar om uit te breiden.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} fragmenten actief en klaar om uit te breiden.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} van {1} fragmenten actief.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Alles aanzetten</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Zet alle fragmenten aan zodat ze uitbreiden wanneer je hun korte code typt.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Alle fragmenten opnieuw tonen.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Voeg eerst een fragment toe om de korte code en vervangingstekst te bewerken.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Selecteer een fragment uit de lijst om het te bewerken.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Geselecteerd fragment verwijderen.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Selecteer een fragment om het te verwijderen.</value>
+  </data>
 </root>

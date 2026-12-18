@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Nyalakan setiap otomatisasi di daftar Anda.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Belum ada cuplikan. Tambahkan cuplikan awal atau buat sendiri.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Tidak ada cuplikan yang cocok dengan filter Anda ({0} total).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Semua cuplikan dimatikan — tidak ada yang akan diperluas saat Anda mengetik.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 cuplikan aktif dan siap diperluas.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} cuplikan aktif dan siap diperluas.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} dari {1} cuplikan aktif.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Nyalakan semua</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Nyalakan semua cuplikan agar diperluas saat Anda mengetik kode singkatnya.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Tampilkan semua cuplikan lagi.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Tambahkan cuplikan terlebih dahulu untuk mengedit kode singkat dan teks penggantinya.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Pilih cuplikan dari daftar untuk mengeditnya.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Hapus cuplikan yang dipilih.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Pilih cuplikan untuk menghapusnya.</value>
+  </data>
 </root>

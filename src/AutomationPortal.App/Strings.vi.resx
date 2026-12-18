@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>Bật mọi tự động hóa trong danh sách của bạn.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>Chưa có đoạn văn bản nào. Thêm đoạn mẫu hoặc tự tạo đoạn của bạn.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>Không có đoạn nào khớp với bộ lọc (tổng {0}).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>Tất cả đoạn đều đang tắt — sẽ không có đoạn nào mở rộng khi bạn gõ.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>1 đoạn đang bật và sẵn sàng mở rộng.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} đoạn đang bật và sẵn sàng mở rộng.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} trong {1} đoạn đang bật.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>Bật tất cả</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>Bật tất cả đoạn để chúng mở rộng khi bạn gõ mã ngắn.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>Hiển thị lại tất cả đoạn.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>Thêm một đoạn trước để chỉnh sửa mã ngắn và văn bản thay thế.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>Chọn một đoạn từ danh sách để chỉnh sửa.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>Xóa đoạn đã chọn.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>Chọn một đoạn để xóa.</value>
+  </data>
 </root>

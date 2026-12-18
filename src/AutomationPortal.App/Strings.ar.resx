@@ -2862,4 +2862,43 @@
   <data name="AutomationsPage_TurnAllOn_Tip" xml:space="preserve">
     <value>تفعيل كل أتمتة في قائمتك.</value>
   </data>
+  <data name="SnippetsPage_State_Empty" xml:space="preserve">
+    <value>لا توجد مقتطفات بعد. أضف مقتطفات البداية أو أنشئ مقتطفك الخاص.</value>
+  </data>
+  <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
+    <value>لا توجد مقتطفات تطابق الفلتر ({0} إجمالاً).</value>
+  </data>
+  <data name="SnippetsPage_State_AllDisabled" xml:space="preserve">
+    <value>جميع المقتطفات متوقفة — لن يتوسع أي منها عند الكتابة.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
+    <value>مقتطف واحد نشط وجاهز للتوسيع.</value>
+  </data>
+  <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
+    <value>{0} مقتطفات نشطة وجاهزة للتوسيع.</value>
+  </data>
+  <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
+    <value>{0} من {1} مقتطفات نشطة.</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn" xml:space="preserve">
+    <value>تشغيل الكل</value>
+  </data>
+  <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
+    <value>شغّل جميع المقتطفات لتتوسع عند كتابة رمزها القصير.</value>
+  </data>
+  <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
+    <value>إظهار جميع المقتطفات مجدداً.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
+    <value>أضف مقتطفاً أولاً لتعديل رمزه القصير ونص الاستبدال.</value>
+  </data>
+  <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
+    <value>اختر مقتطفاً من القائمة لتعديله.</value>
+  </data>
+  <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
+    <value>حذف المقتطف المحدد.</value>
+  </data>
+  <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
+    <value>اختر مقتطفاً لحذفه.</value>
+  </data>
 </root>

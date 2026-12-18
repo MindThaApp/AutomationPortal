@@ -58,6 +58,7 @@ public partial class SnippetsPage : UserControl, IAppPage
     private readonly DispatcherTimer _saveTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private readonly EventHandler<LibraryChangedEventArgs> _onLibraryChanged;
     private Snippet? _editing;
+    private SnippetsPageModel? _stateModel;
     private bool _loading;
     private bool _reloadQueued;
     private bool _subscribed;
@@ -157,7 +158,6 @@ public partial class SnippetsPage : UserControl, IAppPage
         if (folders.Count > 0) { filterItems.AddRange(folders!); filterItems.Add(NoFolder); }
         FolderFilter.ItemsSource = filterItems;
         FolderFilter.SelectedItem = filterItems.Contains(chosen) ? chosen : AllFolders;
-        FolderFilter.Visibility = folders.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         FolderBox.ItemsSource = folders;
 
         var query = SearchBox.Text.Trim();
@@ -179,14 +179,83 @@ public partial class SnippetsPage : UserControl, IAppPage
         }
         _loading = false;
 
-        var empty = all.Count == 0;
-        var filteredEmpty = !empty && _rows.Count == 0;
-        AutomationPortal.App.Infrastructure.EmptyReveal.Set(EmptyState, empty);
-        AutomationPortal.App.Infrastructure.EmptyReveal.Set(FilteredEmptyState, filteredEmpty);
-        SnippetList.Visibility = filteredEmpty ? Visibility.Collapsed : Visibility.Visible;
-        MainGrid.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
         SnippetList.SelectedItem = _rows.FirstOrDefault(r => r.Id == keep) ?? _rows.FirstOrDefault();
         if (SnippetList.SelectedItem is null) ShowEditor(null);
+        ApplyStateModel(all, folders.Count > 0);
+    }
+
+    private void ApplyStateModel(IReadOnlyList<Snippet> all, bool hasFolders)
+    {
+        var enabledCount = all.Count(s => s.Enabled);
+        var model = SnippetsPageStateModel.Evaluate(new SnippetsPageInput(
+            TotalCount: all.Count,
+            EnabledCount: enabledCount,
+            VisibleCount: _rows.Count,
+            HasFolders: hasFolders,
+            HasSelection: SnippetList.SelectedItem is not null));
+        _stateModel = model;
+
+        SubtitleText.Text = model.StatusLine;
+        AutomationPortal.App.Infrastructure.EmptyReveal.Set(EmptyState, model.ShowEmptyState);
+        AutomationPortal.App.Infrastructure.EmptyReveal.Set(FilteredEmptyState, model.ShowFilteredEmptyState);
+        MainGrid.Visibility = model.ShowMainGrid ? Visibility.Visible : Visibility.Collapsed;
+        SnippetList.Visibility = model.ShowList ? Visibility.Visible : Visibility.Collapsed;
+        FolderFilter.Visibility = model.ShowFolderFilter ? Visibility.Visible : Visibility.Collapsed;
+
+        NewSnippetButton.Appearance = model.NewSnippetIsPrimary
+            ? Wpf.Ui.Controls.ControlAppearance.Primary
+            : Wpf.Ui.Controls.ControlAppearance.Secondary;
+
+        StatusBanner.Visibility = model.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
+        if (model.ShowStatusBanner)
+        {
+            StatusBannerText.Text = model.StatusLine;
+            StatusBannerActionButton.Content = model.PrimaryActionLabel;
+            StatusBannerActionButton.ToolTip = model.PrimaryActionTooltip;
+            System.Windows.Automation.AutomationProperties.SetName(StatusBannerActionButton, model.PrimaryActionLabel);
+            System.Windows.Automation.AutomationProperties.SetHelpText(StatusBannerActionButton, model.PrimaryActionTooltip);
+        }
+
+        EditorPanel.IsEnabled = model.EditorEnabled;
+        EditorPanel.Opacity = model.EditorEnabled ? 1 : 0.4;
+        EditorCard.ToolTip = model.EditorTooltip;
+        ToolTipService.SetShowOnDisabled(EditorCard, true);
+
+        DeleteSnippetButton.IsEnabled = model.DeleteEnabled;
+        DeleteSnippetButton.ToolTip = model.DeleteTooltip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(DeleteSnippetButton, model.DeleteTooltip);
+        ToolTipService.SetShowOnDisabled(DeleteSnippetButton, true);
+    }
+
+    private void OnStatusBannerAction(object sender, RoutedEventArgs e)
+    {
+        switch (_stateModel?.PrimaryAction)
+        {
+            case SnippetsPrimaryAction.EnableAll:
+                FlushSave();
+                _selfSaving = true;
+                try
+                {
+                    foreach (var s in _host.Library.Snippets.Where(s => !s.Enabled).ToList())
+                    {
+                        var copy = s.Clone();
+                        copy.Enabled = true;
+                        _host.Library.SaveSnippet(copy);
+                    }
+                }
+                finally { _selfSaving = false; }
+                Reload();
+                break;
+            case SnippetsPrimaryAction.ClearFilter:
+                OnClearFilter(sender, e);
+                break;
+            case SnippetsPrimaryAction.AddStarters:
+                OnAddStarters(sender, e);
+                break;
+            case SnippetsPrimaryAction.CreateNew:
+                OnNewSnippet(sender, e);
+                break;
+        }
     }
 
     private void OnClearFilter(object sender, RoutedEventArgs e)
@@ -210,6 +279,8 @@ public partial class SnippetsPage : UserControl, IAppPage
         _selfSaving = true;
         try { _host.Library.SaveSnippet(copy); } finally { _selfSaving = false; }
         if (_editing?.Id == copy.Id) _editing = copy;
+        var all = _host.Library.Snippets;
+        ApplyStateModel(all, all.Any(s => !string.IsNullOrWhiteSpace(s.Folder)));
     }
 
     private void OnSnippetSelected(object sender, SelectionChangedEventArgs e)
@@ -217,6 +288,8 @@ public partial class SnippetsPage : UserControl, IAppPage
         if (_loading) return;
         FlushSave();
         ShowEditor((SnippetList.SelectedItem as SnippetRow)?.Snippet);
+        var all = _host.Library.Snippets;
+        ApplyStateModel(all, all.Any(s => !string.IsNullOrWhiteSpace(s.Folder)));
     }
 
     // ---- new / delete ----------------------------------------------------------------------
