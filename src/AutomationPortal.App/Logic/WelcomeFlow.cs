@@ -49,7 +49,87 @@ public sealed class WelcomeFlow
         saveSetting(on);
         applyToReporter?.Invoke(on);
     }
+
+    /// <summary>Explicit Controls-rule state snapshot for each step and runtime state of the start-up wizard.</summary>
+    public static WelcomeStepSnapshot Describe(int step, bool isRunningSample = false, string? sampleError = null)
+    {
+        if (!string.IsNullOrWhiteSpace(sampleError))
+        {
+            return new WelcomeStepSnapshot(
+                WelcomeUiState.SampleError,
+                $"Could not run the sample shortcut: {sampleError}",
+                PrimaryActionLabel: "Try again",
+                CanGoBack: step > 0,
+                ShowSkip: true,
+                ShowRecommended: false,
+                PrimaryEnabled: true,
+                PrimaryDisabledReason: null);
+        }
+
+        if (isRunningSample)
+        {
+            return new WelcomeStepSnapshot(
+                WelcomeUiState.RunningSample,
+                "Running your sample shortcut…",
+                PrimaryActionLabel: "Running…",
+                CanGoBack: false,
+                ShowSkip: false,
+                ShowRecommended: false,
+                PrimaryEnabled: false,
+                PrimaryDisabledReason: "Wait for the sample shortcut to finish.");
+        }
+
+        return step switch
+        {
+            HelloStep => new WelcomeStepSnapshot(
+                WelcomeUiState.Hello,
+                "Step 1 of 3 — Welcome to Automation Portal.",
+                PrimaryActionLabel: "Next",
+                CanGoBack: false,
+                ShowSkip: true,
+                ShowRecommended: true,
+                PrimaryEnabled: true,
+                PrimaryDisabledReason: null),
+            StartersStep => new WelcomeStepSnapshot(
+                WelcomeUiState.Starters,
+                "Step 2 of 3 — Pick starter shortcuts to add to your library.",
+                PrimaryActionLabel: "Next",
+                CanGoBack: true,
+                ShowSkip: true,
+                ShowRecommended: true,
+                PrimaryEnabled: true,
+                PrimaryDisabledReason: null),
+            _ => new WelcomeStepSnapshot(
+                WelcomeUiState.TryIt,
+                "Step 3 of 3 — Try a safe text shortcut and review crash-report settings.",
+                PrimaryActionLabel: "Finish",
+                CanGoBack: true,
+                ShowSkip: false,
+                ShowRecommended: false,
+                PrimaryEnabled: true,
+                PrimaryDisabledReason: null),
+        };
+    }
 }
+
+public enum WelcomeUiState
+{
+    Hello,
+    Starters,
+    TryIt,
+    RunningSample,
+    SampleError,
+}
+
+public sealed record WelcomeStepSnapshot(
+    WelcomeUiState State,
+    string StatusLine,
+    string PrimaryActionLabel,
+    bool CanGoBack,
+    bool ShowSkip,
+    bool ShowRecommended,
+    bool PrimaryEnabled,
+    string? PrimaryDisabledReason);
 
 /// <summary>The sample the welcome's "Try it" step runs: it changes the case of a line of text typed into the welcome and nothing else.</summary>
 public static class TrySample
