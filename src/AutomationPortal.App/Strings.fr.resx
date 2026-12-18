@@ -2939,4 +2939,34 @@
   <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 raccourci correspond à « {0} »</value></data>
   <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Passer à Pro</value></data>
   <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Passez à un forfait supérieur pour ajouter des raccourcis illimités.</value></data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>Aucune automatisation à mettre en pause.</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>Ajoutez d'abord un raccourci pour utiliser Exécution rapide.</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>Les automatisations sont en pause. Les raccourcis épinglés peuvent toujours être lancés manuellement.</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>Aucun raccourci dans votre bibliothèque pour l'instant.</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>Aucun raccourci épinglé pour l'instant.</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>Affichage de {0} sur {1} raccourcis épinglés. Ouvrez Automation Portal pour le reste.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} raccourcis épinglés prêts.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 raccourci épinglé prêt.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} raccourcis épinglés sont en cours d'exécution.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 raccourci épinglé est en cours d'exécution.</value>
+  </data>
 </root>

@@ -2939,4 +2939,34 @@
   <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 个快捷指令匹配“{0}”</value></data>
   <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>升级到 Pro</value></data>
   <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>升级套餐以添加无限数量的快捷指令。</value></data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>没有可暂停的自动化。</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>请先添加快捷方式以使用快速运行。</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>自动化已暂停。固定的快捷方式仍可手动运行。</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>你的库中还没有快捷方式。</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>还没有固定的快捷方式。</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>正在显示 {1} 个固定快捷方式中的 {0} 个。打开 Automation Portal 查看其余内容。</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} 个固定快捷方式已就绪。</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 个固定快捷方式已就绪。</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} 个固定快捷方式正在运行。</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 个固定快捷方式正在运行。</value>
+  </data>
 </root>

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Media;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using AutomationPortal.App.ViewModels;
 using AutomationPortal.Core;
 using AutomationPortal.Editor;
@@ -30,13 +31,14 @@ public partial class QuickPanelWindow : LightDismissWindow
             closeOnHide: false);
         flyout.CancelAnimations = CancelSlideAndFade;
 
-        EventHandler<AppSettings> onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(RefreshPause);
+        EventHandler<AppSettings> onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(ApplyState);
         EventHandler<Services.RunStateChangedEventArgs> onRunStateChanged = (_, e) =>
         {
             var tile = _tiles.FirstOrDefault(t => t.Id == e.ShortcutId);
             if (tile is null) return;
             tile.State = e.State is Services.TileRunState.Running ? e.State : Services.TileRunState.Idle;
             if (e.State != Services.TileRunState.Running) tile.ProgressText = "";
+            ApplyState();
         };
         // The same step line and "12 of 40" count the library tile shows, once a run has lasted long enough.
         EventHandler<Services.RunProgressEventArgs> onRunProgressChanged = (_, e) =>
@@ -59,7 +61,7 @@ public partial class QuickPanelWindow : LightDismissWindow
     public void Open(bool atPointer)
     {
         _tiles.Clear();
-        foreach (var s in _host.Library.All.Where(s => s.Pinned).Take(24))
+        foreach (var s in _host.Library.All.Where(s => s.Pinned).Take(QuickPanelStateModel.MaxPinnedTiles))
         {
             var vm = new ShortcutTileViewModel(s, actions: _host.Actions);
             if (_host.Runs.IsRunning(s.Id))
@@ -69,8 +71,7 @@ public partial class QuickPanelWindow : LightDismissWindow
             }
             _tiles.Add(vm);
         }
-        EmptyState.Visibility = _tiles.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        RefreshPause();
+        ApplyState();
 
         Opacity = Motion.Reduced ? 1 : 0;
         Flyout.Show(
@@ -102,17 +103,46 @@ public partial class QuickPanelWindow : LightDismissWindow
         Slide.Y = 0;
     }
 
-    private void RefreshPause()
+    private void ApplyState()
     {
-        var paused = _host.Settings.Current.AutomationsPaused;
-        var label = paused ? Strings.Get("QuickPanelWindow_ResumeAutomations") : Strings.Get("TrayService_PauseAutomations");
-        PauseButton.Content = label;
-        System.Windows.Automation.AutomationProperties.SetName(PauseButton, label);
-        PauseButton.Icon = new SymbolIcon(paused ? SymbolRegular.Play24 : SymbolRegular.Pause24);
-        var tip = Strings.Get(paused ? "QuickPanelWindow_ResumeAutomations_Tip" : "QuickPanelWindow_PauseAutomations_Tip");
-        PauseButton.ToolTip = tip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(PauseButton, tip);
-        PausedNote.Visibility = paused ? Visibility.Visible : Visibility.Collapsed;
+        var allShortcuts = _host.Library.All;
+        var pinnedCount = allShortcuts.Count(s => s.Pinned);
+        var runningCount = _tiles.Count(t => t.State == Services.TileRunState.Running);
+        var model = QuickPanelStateModel.Evaluate(new QuickPanelInput(
+            TotalLibraryCount: allShortcuts.Count,
+            PinnedCount: pinnedCount,
+            ShownCount: _tiles.Count,
+            RunningCount: runningCount,
+            AutomationsPaused: _host.Settings.Current.AutomationsPaused,
+            HasAutomations: _host.Library.Automations.Count > 0));
+
+        StatusLineText.Text = model.StatusLine;
+        StatusLineText.SetResourceReference(
+            System.Windows.Controls.TextBlock.ForegroundProperty,
+            model.IsCautionStatus ? "DsCautionBrush" : "DsTextSecondaryBrush");
+
+        TileList.Visibility = model.ShowTileList ? Visibility.Visible : Visibility.Collapsed;
+        EmptyState.Visibility = model.ShowEmptyState ? Visibility.Visible : Visibility.Collapsed;
+
+        QuickRunButton.IsEnabled = model.CanQuickRun;
+        QuickRunButton.ToolTip = model.QuickRunTooltip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(QuickRunButton, model.QuickRunTooltip);
+
+        PauseButton.IsEnabled = model.CanPauseAutomations;
+        PauseButton.Content = model.PauseButtonLabel;
+        System.Windows.Automation.AutomationProperties.SetName(PauseButton, model.PauseButtonLabel);
+        PauseButton.Icon = new SymbolIcon(model.PauseButtonShowsResume ? SymbolRegular.Play24 : SymbolRegular.Pause24);
+        PauseButton.ToolTip = model.PauseButtonTooltip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(PauseButton, model.PauseButtonTooltip);
+
+        OpenMainButton.Appearance = model.PrimaryAction == QuickPanelPrimaryAction.OpenLibrary
+            ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        QuickRunButton.Appearance = model.PrimaryAction == QuickPanelPrimaryAction.QuickRun
+            ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        RecordButton.Appearance = model.PrimaryAction == QuickPanelPrimaryAction.Record
+            ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        PauseButton.Appearance = model.PrimaryAction == QuickPanelPrimaryAction.ResumeAutomations
+            ? ControlAppearance.Primary : ControlAppearance.Secondary;
     }
 
     private void OnTileRun(object? sender, ShortcutTileViewModel tile)

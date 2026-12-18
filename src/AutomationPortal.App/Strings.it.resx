@@ -2939,4 +2939,34 @@
   <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 comando rapido corrisponde a "{0}"</value></data>
   <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Passa a Pro</value></data>
   <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>Aggiorna il piano per aggiungere comandi rapidi illimitati.</value></data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>Nessuna automazione da mettere in pausa.</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>Aggiungi prima una scorciatoia per usare Avvio rapido.</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>Le automazioni sono in pausa. Le scorciatoie fissate possono comunque essere eseguite manualmente.</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>Nessuna scorciatoia nella libreria.</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>Nessuna scorciatoia fissata.</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>Visualizzazione di {0} su {1} scorciatoie fissate. Apri Automation Portal per il resto.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} scorciatoie fissate pronte.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 scorciatoia fissata pronta.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} scorciatoie fissate in esecuzione.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 scorciatoia fissata in esecuzione.</value>
+  </data>
 </root>

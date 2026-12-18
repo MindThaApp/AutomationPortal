@@ -20,14 +20,10 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="4,0,4,8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="{local:Str QuickPanelWindow_Pinned}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock x:Name="PausedNote" Grid.Column="1" Text="{local:Str QuickPanelWindow_AutomationsPaused}" Foreground="{DynamicResource DsCautionBrush}" FontSize="{DynamicResource DsFontSizeReadable}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
-        </Grid>
+        <StackPanel Grid.Row="0" Margin="4,0,4,8">
+            <TextBlock Text="{local:Str QuickPanelWindow_Pinned}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Name="StatusLineText" Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420">
             <Grid>
@@ -52,9 +48,9 @@
         </ScrollViewer>
 
         <WrapPanel Grid.Row="2" Margin="0,2,0,0">
-            <ui:Button Content="{local:Str QuickPanelWindow_OpenAutomationPortal}" AutomationProperties.Name="{local:Str QuickPanelWindow_OpenAutomationPortal_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_OpenAutomationPortal_Tip}" ToolTip="{local:Str QuickPanelWindow_OpenAutomationPortal_Tip}" Icon="{ui:SymbolIcon Window24}" Margin="0,8,8,0" Click="OnOpenMain" />
-            <ui:Button Content="{local:Str QuickPanelWindow_QuickRun}" AutomationProperties.Name="{local:Str QuickPanelWindow_QuickRun_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_QuickRun_Tip}" ToolTip="{local:Str QuickPanelWindow_QuickRun_Tip}" Icon="{ui:SymbolIcon Search24}" Margin="0,8,8,0" Click="OnQuickRun" />
-            <ui:Button Content="{local:Str QuickPanelWindow_Record}" AutomationProperties.Name="{local:Str QuickPanelWindow_Record_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" Icon="{ui:SymbolIcon Record24}" Margin="0,8,8,0" Click="OnRecord" ToolTip="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" />
+            <ui:Button x:Name="OpenMainButton" Content="{local:Str QuickPanelWindow_OpenAutomationPortal}" AutomationProperties.Name="{local:Str QuickPanelWindow_OpenAutomationPortal_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_OpenAutomationPortal_Tip}" ToolTip="{local:Str QuickPanelWindow_OpenAutomationPortal_Tip}" Icon="{ui:SymbolIcon Window24}" Margin="0,8,8,0" Click="OnOpenMain" />
+            <ui:Button x:Name="QuickRunButton" Content="{local:Str QuickPanelWindow_QuickRun}" AutomationProperties.Name="{local:Str QuickPanelWindow_QuickRun_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_QuickRun_Tip}" ToolTip="{local:Str QuickPanelWindow_QuickRun_Tip}" Icon="{ui:SymbolIcon Search24}" Margin="0,8,8,0" Click="OnQuickRun" />
+            <ui:Button x:Name="RecordButton" Content="{local:Str QuickPanelWindow_Record}" AutomationProperties.Name="{local:Str QuickPanelWindow_Record_Name}" AutomationProperties.HelpText="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" Icon="{ui:SymbolIcon Record24}" Margin="0,8,8,0" Click="OnRecord" ToolTip="{local:Str QuickPanelWindow_RecordANewShortcut_Tip}" />
             <ui:Button x:Name="PauseButton" AutomationProperties.Name="{local:Str QuickPanelWindow_PauseAutomations_Name}" Margin="0,8,0,0" Click="OnTogglePause" />
         </WrapPanel>
     </Grid>

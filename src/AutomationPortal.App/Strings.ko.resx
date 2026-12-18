@@ -2939,4 +2939,34 @@
   <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>"{0}"와(과) 일치하는 단축어 1개</value></data>
   <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Pro로 업그레이드</value></data>
   <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>플랜을 업그레이드하여 단축어를 무제한으로 추가하세요.</value></data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>일시 중지할 자동화가 없습니다.</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>빠른 실행을 사용하려면 먼저 단축키를 추가하세요.</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>자동화가 일시 중지되었습니다. 고정된 단축키는 수동으로 실행할 수 있습니다.</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>라이브러리에 아직 단축키가 없습니다.</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>고정된 단축키가 아직 없습니다.</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>고정된 단축키 {1}개 중 {0}개 표시 중. 나머지는 Automation Portal에서 확인하세요.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>고정된 단축키 {0}개 준비됨.</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>고정된 단축키 1개 준비됨.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>고정된 단축키 {0}개 실행 중.</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>고정된 단축키 1개 실행 중.</value>
+  </data>
 </root>

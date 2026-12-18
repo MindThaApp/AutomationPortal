@@ -2939,4 +2939,34 @@
   <data name="LibraryPage_State_SearchOne" xml:space="preserve"><value>1 शॉर्टकट "{0}" से मेल खाता है</value></data>
   <data name="LibraryPage_UpgradePlan" xml:space="preserve"><value>Pro में अपग्रेड करें</value></data>
   <data name="LibraryPage_UpgradePlan_Tip" xml:space="preserve"><value>असीमित शॉर्टकट जोड़ने के लिए अपना प्लान अपग्रेड करें।</value></data>
+  <data name="QuickPanelWindow_PauseDisabledNoAutomations_Tip" xml:space="preserve">
+    <value>रोकने के लिए कोई ऑटोमेशन नहीं है।</value>
+  </data>
+  <data name="QuickPanelWindow_QuickRunDisabledEmpty_Tip" xml:space="preserve">
+    <value>त्वरित रन का उपयोग करने के लिए पहले एक शॉर्टकट जोड़ें।</value>
+  </data>
+  <data name="QuickPanelWindow_State_AutomationsPaused" xml:space="preserve">
+    <value>ऑटोमेशन रुके हुए हैं। पिन किए गए शॉर्टकट अभी भी मैन्युअल रूप से चल सकते हैं।</value>
+  </data>
+  <data name="QuickPanelWindow_State_LibraryEmpty" xml:space="preserve">
+    <value>आपकी लाइब्रेरी में अभी कोई शॉर्टकट नहीं है।</value>
+  </data>
+  <data name="QuickPanelWindow_State_NoPinned" xml:space="preserve">
+    <value>अभी कोई पिन किया गया शॉर्टकट नहीं है।</value>
+  </data>
+  <data name="QuickPanelWindow_State_PinnedOverflow" xml:space="preserve">
+    <value>{1} में से {0} पिन किए गए शॉर्टकट दिखाए जा रहे हैं। बाकी के लिए Automation Portal खोलें।</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyMany" xml:space="preserve">
+    <value>{0} पिन किए गए शॉर्टकट तैयार हैं।</value>
+  </data>
+  <data name="QuickPanelWindow_State_ReadyOne" xml:space="preserve">
+    <value>1 पिन किया गया शॉर्टकट तैयार है।</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningMany" xml:space="preserve">
+    <value>{0} पिन किए गए शॉर्टकट चल रहे हैं।</value>
+  </data>
+  <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
+    <value>1 पिन किया गया शॉर्टकट चल रहा है।</value>
+  </data>
 </root>
