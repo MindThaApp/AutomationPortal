@@ -102,6 +102,73 @@ public class WelcomeFlowTests
             Assert.NotEqual(k, Strings.Get(k));
     }
 
+    [Fact]
+    public void Describe_covers_every_wizard_step_and_substate_with_distinct_status_lines()
+    {
+        var hello = WelcomeFlow.DescribeStep(WelcomeFlow.HelloStep);
+        Assert.Equal("WelcomeStep1", hello.AutomationId);
+        Assert.False(hello.CanGoBack);
+        Assert.True(hello.CanAdvance);
+        Assert.True(hello.ShowRecommended);
+        Assert.False(hello.ShowTour);
+        Assert.False(hello.CanRunSample);
+        Assert.Null(hello.DisabledReason);
+
+        var startersNone = WelcomeFlow.DescribeStep(WelcomeFlow.StartersStep, selectedStarterCount: 0);
+        Assert.Equal("WelcomeStep2", startersNone.AutomationId);
+        Assert.True(startersNone.CanGoBack);
+        Assert.True(startersNone.CanAdvance);
+        Assert.True(startersNone.ShowRecommended);
+        Assert.False(startersNone.ShowTour);
+
+        var startersThree = WelcomeFlow.DescribeStep(WelcomeFlow.StartersStep, selectedStarterCount: 3);
+        Assert.Contains("3 starter shortcuts", startersThree.StatusLine, StringComparison.Ordinal);
+
+        var tryIdle = WelcomeFlow.DescribeStep(WelcomeFlow.TryItStep);
+        Assert.Equal("WelcomeStep3", tryIdle.AutomationId);
+        Assert.True(tryIdle.CanGoBack);
+        Assert.True(tryIdle.CanAdvance);
+        Assert.False(tryIdle.ShowRecommended);
+        Assert.True(tryIdle.ShowTour);
+        Assert.True(tryIdle.CanRunSample);
+        Assert.Null(tryIdle.DisabledReason);
+
+        var tryRunning = WelcomeFlow.DescribeStep(WelcomeFlow.TryItStep, tryRunning: true);
+        Assert.False(tryRunning.CanGoBack);
+        Assert.False(tryRunning.CanAdvance);
+        Assert.False(tryRunning.CanRunSample);
+        Assert.False(tryRunning.ShowTour);
+        Assert.False(string.IsNullOrWhiteSpace(tryRunning.DisabledReason));
+
+        var tryDone = WelcomeFlow.DescribeStep(WelcomeFlow.TryItStep, tryCompleted: true);
+        Assert.True(tryDone.CanAdvance);
+        Assert.True(tryDone.ShowTour);
+        Assert.True(tryDone.CanRunSample);
+        Assert.Null(tryDone.DisabledReason);
+
+        var statusLines = new[]
+        {
+            hello.StatusLine,
+            startersNone.StatusLine,
+            startersThree.StatusLine,
+            tryIdle.StatusLine,
+            tryRunning.StatusLine,
+            tryDone.StatusLine,
+        };
+        Assert.Equal(statusLines.Length, statusLines.Distinct(StringComparer.Ordinal).Count());
+    }
+
+    [Fact]
+    public void Describe_tracks_flow_current_step()
+    {
+        var flow = new WelcomeFlow();
+        Assert.Equal(WelcomeFlow.HelloStep, flow.Describe().Step);
+        Assert.True(flow.Next());
+        Assert.Equal(WelcomeFlow.StartersStep, flow.Describe(selectedStarterCount: 1).Step);
+        Assert.True(flow.Next());
+        Assert.Equal(WelcomeFlow.TryItStep, flow.Describe().Step);
+    }
+
     private static string TokenColour(string theme)
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

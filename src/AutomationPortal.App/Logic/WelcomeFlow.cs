@@ -49,7 +49,85 @@ public sealed class WelcomeFlow
         saveSetting(on);
         applyToReporter?.Invoke(on);
     }
+
+    /// <summary>
+    /// Explicit per-step state model for the welcome wizard: one honest status line,
+    /// one primary action key, and exact control availability for each step.
+    /// </summary>
+    public WelcomeStepState Describe(int selectedStarterCount = 0, bool tryRunning = false, bool tryCompleted = false) =>
+        DescribeStep(Current, selectedStarterCount, tryRunning, tryCompleted);
+
+    public static WelcomeStepState DescribeStep(
+        int step,
+        int selectedStarterCount = 0,
+        bool tryRunning = false,
+        bool tryCompleted = false) => step switch
+    {
+        HelloStep => new WelcomeStepState(
+            Step: HelloStep,
+            AutomationId: StepAutomationId(HelloStep),
+            StatusLine: "Step 1 of 3: Welcome to Automation Portal.",
+            PrimaryActionKey: "Welcome2_Next",
+            CanGoBack: false,
+            CanAdvance: true,
+            ShowRecommended: true,
+            ShowTour: false,
+            CanRunSample: false,
+            DisabledReason: null),
+
+        StartersStep => new WelcomeStepState(
+            Step: StartersStep,
+            AutomationId: StepAutomationId(StartersStep),
+            StatusLine: selectedStarterCount > 0
+                ? $"Step 2 of 3: {selectedStarterCount} starter shortcut{(selectedStarterCount == 1 ? "" : "s")} selected."
+                : "Step 2 of 3: Pick starter shortcuts or continue without adding any.",
+            PrimaryActionKey: "Welcome2_Next",
+            CanGoBack: true,
+            CanAdvance: true,
+            ShowRecommended: true,
+            ShowTour: false,
+            CanRunSample: false,
+            DisabledReason: null),
+
+        _ when tryRunning => new WelcomeStepState(
+            Step: TryItStep,
+            AutomationId: StepAutomationId(TryItStep),
+            StatusLine: "Step 3 of 3: Running sample shortcut...",
+            PrimaryActionKey: "Welcome2_StartUsing",
+            CanGoBack: false,
+            CanAdvance: false,
+            ShowRecommended: false,
+            ShowTour: false,
+            CanRunSample: false,
+            DisabledReason: "Wait for the sample shortcut to finish."),
+
+        _ => new WelcomeStepState(
+            Step: TryItStep,
+            AutomationId: StepAutomationId(TryItStep),
+            StatusLine: tryCompleted
+                ? "Step 3 of 3: Sample shortcut finished. Ready to start."
+                : "Step 3 of 3: Try a sample shortcut or finish setup.",
+            PrimaryActionKey: "Welcome2_StartUsing",
+            CanGoBack: true,
+            CanAdvance: true,
+            ShowRecommended: false,
+            ShowTour: true,
+            CanRunSample: true,
+            DisabledReason: null),
+    };
 }
+
+public sealed record WelcomeStepState(
+    int Step,
+    string AutomationId,
+    string StatusLine,
+    string PrimaryActionKey,
+    bool CanGoBack,
+    bool CanAdvance,
+    bool ShowRecommended,
+    bool ShowTour,
+    bool CanRunSample,
+    string? DisabledReason);
 
 /// <summary>The sample the welcome's "Try it" step runs: it changes the case of a line of text typed into the welcome and nothing else.</summary>
 public static class TrySample
