@@ -1183,4 +1183,49 @@
   <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Finding your current location…</value></data>
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>All settings are active.</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Removing links and data…</value></data>
+  <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
+    <value>Updating Recently deleted...</value>
+  </data>
+  <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
+    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
+    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
+    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
+    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
+    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
+    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
+    <value>Permanently delete all shortcuts in Recently deleted.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
+    <value>Nothing to empty. Recently deleted is already empty.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
+    <value>Wait for the current action to finish before emptying.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
+    <value>Wait for the current action to finish.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
+    <value>Restore this shortcut to your library.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
+    <value>Can't restore because the saved copy is damaged.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
+    <value>Can't restore this shortcut.</value>
+  </data>
+  <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
+    <value>Remove this shortcut permanently. This can't be undone.</value>
+  </data>
 </root>
