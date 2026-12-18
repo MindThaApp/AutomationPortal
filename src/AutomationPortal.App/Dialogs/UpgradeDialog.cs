@@ -21,11 +21,19 @@ public static class UpgradeDialog
     public static async Task ShowAsync(AppHost host, Window? owner, UpgradeReason reason)
     {
         var plan = host.Plan;
-        if (!plan.SellsAddOns || plan.Offers.Count == 0) return;
+        var initialState = EvaluateState(host, reason);
+        if (!initialState.CanShow) return;
         if (_open is { IsVisible: true } already) { AutomationPortal.Core.WindowActivation.Run(() => already.Activate()); return; }
 
+        var isBuying = false;
+        var catalogUnavailable = false;
+        var trialJustStarted = false;
+        var purchaseCompleted = false;
+        string? feedbackMessage = null;
+
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(Message(host, reason), size: 14));
+        var bodyText = Ui.Text(initialState.BodyMessage, size: 14);
+        body.Children.Add(bodyText);
 
         var offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(offers);
@@ -45,103 +53,142 @@ public static class UpgradeDialog
         AutomationProperties.SetLiveSetting(status, System.Windows.Automation.AutomationLiveSetting.Polite);
         body.Children.Add(status);
 
-        var title = reason == UpgradeReason.Automations ? Strings.Get("Plan_AutomationsTitle") : Strings.Get("Plan_ShortcutsTitle");
-        var dlg = new FlowDialog(title, body, primaryText: null, secondaryText: Strings.Get("Plan_NotNow"), width: 500);
+        var dlg = new FlowDialog(initialState.Title, body, primaryText: null, secondaryText: initialState.SecondaryButtonText, width: 500);
         _open = dlg;
 
-        void Say(string? text)
+        void Apply()
         {
-            catalogBanner.IsOpen = false;
-            catalogBanner.Visibility = Visibility.Collapsed;
-            status.Text = text ?? "";
-            status.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
-        }
+            var viewState = EvaluateState(
+                host,
+                reason,
+                isBuying: isBuying,
+                catalogUnavailable: catalogUnavailable,
+                trialJustStarted: trialJustStarted,
+                purchaseCompleted: purchaseCompleted,
+                feedbackMessage: feedbackMessage);
 
-        void ShowCatalogUnavailable()
-        {
-            status.Text = "";
-            status.Visibility = Visibility.Collapsed;
-            catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
-            catalogBanner.Visibility = Visibility.Visible;
-            catalogBanner.IsOpen = true;
-        }
+            bodyText.Text = viewState.BodyMessage;
+            dlg.SetSecondaryText(viewState.SecondaryButtonText);
 
-        void Build()
-        {
+            catalogBanner.Message = viewState.CatalogBannerMessage ?? "";
+            catalogBanner.Visibility = viewState.ShowCatalogBanner ? Visibility.Visible : Visibility.Collapsed;
+            catalogBanner.IsOpen = viewState.ShowCatalogBanner;
+
+            status.Text = viewState.FeedbackLine ?? "";
+            status.Visibility = viewState.ShowFeedbackLine ? Visibility.Visible : Visibility.Collapsed;
+
             offers.Children.Clear();
             var actionButtons = new List<System.Windows.Controls.Primitives.ButtonBase>();
-            if (plan.CanStartTrial)
+            if (viewState.ShowTrialAction)
             {
                 var trialRow = new StackPanel { Margin = new Thickness(0, 0, 0, 14) };
                 var start = new Wpf.Ui.Controls.Button
                 {
-                    Content = Strings.Get("Trial_StartButton"), Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 0, 0, 4), MinWidth = 160,
+                    Content = Strings.Get("Trial_StartButton"),
+                    Appearance = ControlAppearance.Primary,
+                    Margin = new Thickness(0, 0, 0, 4),
+                    MinWidth = 160,
+                    IsEnabled = viewState.CanStartTrialAction,
                 };
                 AutomationProperties.SetName(start, Strings.Get("Trial_StartButton").Replace("_", ""));
                 start.Click += (_, _) =>
                 {
-                    Say(Strings.Get(plan.StartTrial() ? "Trial_Started" : "Trial_StartFailed"));
-                    dlg.SetSecondaryText(Strings.Get("Plan_Close"));
-                    Build();
+                    catalogUnavailable = false;
+                    var started = plan.StartTrial();
+                    trialJustStarted = started;
+                    feedbackMessage = Strings.Get(started ? "Trial_Started" : "Trial_StartFailed");
+                    Apply();
                 };
                 trialRow.Children.Add(start);
                 actionButtons.Add(start);
                 trialRow.Children.Add(Ui.Text(Strings.Get("Trial_StartNote"), secondary: true, size: 13));
                 offers.Children.Add(trialRow);
             }
-            var list = reason == UpgradeReason.Automations
-                ? plan.Offers.Where(o => o != StoreOffer.Plus || (!plan.Owned.Plus && plan.Owned.ProUpgrade)).ToList()   // only offers that bring automations
-                : plan.Offers.ToList();
-            foreach (var offer in list)
+
+            if (viewState.ShowOffersSection)
             {
-                var row = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
-                row.Children.Add(Ui.Text(PlanText.Blurb(offer), secondary: true, size: 13));
-                var button = new Wpf.Ui.Controls.Button
+                foreach (var offerItem in viewState.OfferItems)
                 {
-                    Content = PlanText.BuyLabel(offer, plan.PriceOf(offer)),
-                    Appearance = offer == StoreOffer.Plus && list.Count > 1 ? ControlAppearance.Secondary : ControlAppearance.Primary,
-                    Margin = new Thickness(0, 4, 0, 0), MinWidth = 160,
-                };
-                AutomationProperties.SetName(button, PlanText.BuyLabel(offer, plan.PriceOf(offer)));
-                button.Click += async (_, _) =>
-                {
-                    SetEnabled(offers, false);
-                    Say(Strings.Get("Plan_OpeningStore"));
-                    var reply = await plan.BuyAsync(offer, new WindowInteropHelper(dlg).Handle);
-                    if (reply.Status == PurchaseStatus.CatalogUnavailable) ShowCatalogUnavailable();
-                    else Say(PlanText.PurchaseLine(reply));
-                    if (reply.Status is PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased)
+                    var row = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
+                    row.Children.Add(Ui.Text(offerItem.Blurb, secondary: true, size: 13));
+                    var button = new Wpf.Ui.Controls.Button
                     {
-                        dlg.SetSecondaryText(Strings.Get("Plan_Close"));
-                        Build();
-                    }
-                    else SetEnabled(offers, true);
-                };
-                row.Children.Add(button);
-                actionButtons.Add(button);
-                offers.Children.Add(row);
+                        Content = offerItem.BuyLabel,
+                        Appearance = offerItem.IsPrimaryAppearance ? ControlAppearance.Primary : ControlAppearance.Secondary,
+                        Margin = new Thickness(0, 4, 0, 0),
+                        MinWidth = 160,
+                        IsEnabled = offerItem.IsEnabled,
+                    };
+                    AutomationProperties.SetName(button, offerItem.BuyLabel);
+                    var selectedOffer = offerItem.Offer;
+                    button.Click += async (_, _) =>
+                    {
+                        isBuying = true;
+                        catalogUnavailable = false;
+                        feedbackMessage = null;
+                        Apply();
+                        var reply = await plan.BuyAsync(selectedOffer, new WindowInteropHelper(dlg).Handle);
+                        isBuying = false;
+                        if (reply.Status == PurchaseStatus.CatalogUnavailable)
+                        {
+                            catalogUnavailable = true;
+                            feedbackMessage = null;
+                        }
+                        else
+                        {
+                            catalogUnavailable = false;
+                            feedbackMessage = PlanText.PurchaseLine(reply);
+                        }
+                        if (reply.Status is PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased)
+                            purchaseCompleted = true;
+                        Apply();
+                    };
+                    row.Children.Add(button);
+                    actionButtons.Add(button);
+                    offers.Children.Add(row);
+                }
             }
+
+            SetEnabled(offers, viewState.AreOffersEnabled);
             AutomationPortal.Editor.UI.AccessKeys.Apply(actionButtons);
         }
 
-        Build();
-        EventHandler onChanged = (_, _) => dlg.Dispatcher.BeginInvoke(() => { if (dlg.IsVisible && offers.IsEnabled) Build(); });
+        Apply();
+        EventHandler onChanged = (_, _) => dlg.Dispatcher.BeginInvoke(() => { if (dlg.IsVisible && !isBuying) Apply(); });
         plan.Changed += onChanged;
         dlg.Closed += (_, _) => { plan.Changed -= onChanged; if (ReferenceEquals(_open, dlg)) _open = null; };
         _ = plan.LoadPricesAsync();
         await dlg.ShowTopmostAsync(default, owner);
     }
 
-    private static void SetEnabled(Panel panel, bool on) => panel.IsEnabled = on;
-
-    private static string Message(AppHost host, UpgradeReason reason)
+    private static UpgradeDialogViewState EvaluateState(
+        AppHost host,
+        UpgradeReason reason,
+        bool isBuying = false,
+        bool catalogUnavailable = false,
+        bool trialJustStarted = false,
+        bool purchaseCompleted = false,
+        string? feedbackMessage = null)
     {
-        if (reason == UpgradeReason.Automations) return Strings.Get("Plan_AutomationsBody");
-        var count = host.Library.All.Count;
-        return host.Plan.Tier == Tier.Plus
-            ? Strings.Format("Plan_ShortcutsPlus", TierRules.PlusShortcuts, count)
-            : Strings.Format("Plan_ShortcutsFree", TierRules.FreeShortcuts, count, TierRules.PlusShortcuts);
+        var plan = host.Plan;
+        return UpgradeDialogStateModel.Evaluate(new UpgradeDialogInput(
+            Reason: reason,
+            SellsAddOns: plan.SellsAddOns,
+            Tier: plan.Tier,
+            ShortcutCount: host.Library.All.Count,
+            CanStartTrial: plan.CanStartTrial,
+            OwnedPlus: plan.Owned.Plus,
+            OwnedProUpgrade: plan.Owned.ProUpgrade,
+            Offers: plan.Offers,
+            PriceOf: plan.PriceOf,
+            IsBuying: isBuying,
+            CatalogUnavailable: catalogUnavailable,
+            TrialJustStarted: trialJustStarted,
+            PurchaseCompleted: purchaseCompleted,
+            FeedbackMessage: feedbackMessage));
     }
+
+    private static void SetEnabled(Panel panel, bool on) => panel.IsEnabled = on;
 }
 
 /// <summary>Words for plans and offers, shared by Settings and the upgrade window.</summary>
