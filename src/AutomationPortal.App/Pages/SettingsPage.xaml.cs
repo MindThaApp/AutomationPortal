@@ -19,6 +19,12 @@ public partial class SettingsPage : UserControl, IAppPage
     private readonly VisualFirstCommand _startToggleCommand = new();
     private bool _loading = true;
     private bool _subscribed;
+    private bool _locating;
+    private bool _showCoordinates;
+    private string? _locationProblem;
+    private bool _searchActive;
+    private int _matchingSectionCount;
+    private SettingsPageState? _pageState;
 
     public SettingsPage(AppHost host)
     {
@@ -143,7 +149,9 @@ public partial class SettingsPage : UserControl, IAppPage
         }
         FlushSection();
 
-        Infrastructure.EmptyReveal.Set(EmptySettingsState, filtering && totalVisible == 0);
+        _searchActive = filtering;
+        _matchingSectionCount = totalVisible;
+        ApplyState();
     }
 
     private bool IsSearchEligible(FrameworkElement el)
@@ -207,8 +215,8 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private void ShowCoordinates()
     {
-        CoordinatesPanel.Visibility = Visibility.Visible;
-        EnterCoordinatesButton.Visibility = Visibility.Collapsed;
+        _showCoordinates = true;
+        ApplyState();
     }
 
     public void Navigated(NavTarget target)
@@ -230,6 +238,7 @@ public partial class SettingsPage : UserControl, IAppPage
             box.Visibility = p is null ? Visibility.Collapsed : Visibility.Visible;
         }
         Show(QuickRunKeyProblem, "quickrun"); Show(SelectionKeyProblem, "selection"); Show(PanelKeyProblem, "panel");
+        ApplyState();
     }
 
     private void OnHomeChanged(object sender, RoutedEventArgs e)
@@ -244,13 +253,16 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private void ShowHomeProblem(string? problem)
     {
+        _locationProblem = problem;
         HomeProblem.Text = problem ?? "";
         HomeProblem.Visibility = problem is null ? Visibility.Collapsed : Visibility.Visible;
+        ApplyState();
     }
 
     private async void OnUseLocation(object sender, RoutedEventArgs e)
     {
-        UseLocationButton.IsEnabled = false;
+        _locating = true;
+        ApplyState();
         try
         {
             var access = await Windows.Devices.Geolocation.Geolocator.RequestAccessAsync();
@@ -271,7 +283,11 @@ public partial class SettingsPage : UserControl, IAppPage
             AppLog.Write("Use my location: " + ex.Message);
             ShowHomeProblem("Couldn't find your location just now. Try again, or type the numbers here.");
         }
-        finally { UseLocationButton.IsEnabled = true; }
+        finally
+        {
+            _locating = false;
+            ApplyState();
+        }
     }
 
     private Window? Owner => Window.GetWindow(this);
@@ -311,10 +327,108 @@ public partial class SettingsPage : UserControl, IAppPage
         if (HomeCityBox.Text != (s.HomeCity ?? "")) HomeCityBox.Text = s.HomeCity ?? "";
         HomeLatBox.Text = s.HomeLatitude?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
         HomeLonBox.Text = s.HomeLongitude?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
-        if (s.HomeLatitude is not null || s.HomeLongitude is not null) ShowCoordinates();
-        RestoreLinksButton.Visibility = _host.LinksAreOff ? Visibility.Visible : Visibility.Collapsed;
+        if (s.HomeLatitude is not null || s.HomeLongitude is not null) _showCoordinates = true;
         _loading = false;
         if (!string.IsNullOrWhiteSpace(SettingsSearchBox.Text)) FilterSettings(SettingsSearchBox.Text);
+        else
+        {
+            _searchActive = false;
+            ApplyState();
+        }
+    }
+
+    private static (bool Available, bool LibraryInside) ProbeOneDrive(string libraryFolder)
+    {
+        var oneDrive = UserFolders.Map("onedrive") ?? Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
+        if (string.IsNullOrWhiteSpace(oneDrive) || !Directory.Exists(oneDrive)) return (false, false);
+        try
+        {
+            var odFull = Path.GetFullPath(oneDrive).TrimEnd('\\') + "\\";
+            var libFull = Path.GetFullPath(libraryFolder).TrimEnd('\\') + "\\";
+            return (true, libFull.StartsWith(odFull, StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception)
+        {
+            return (true, false);
+        }
+    }
+
+    private void ApplyState()
+    {
+        var (oneDriveAvailable, libraryInOneDrive) = ProbeOneDrive(_host.Paths.LibraryFolder);
+        var state = SettingsPageStateModel.Evaluate(new SettingsPageStateInput(
+            IsPackaged: PackageIdentity.IsPackaged,
+            SellsAddOns: _host.Plan.SellsAddOns,
+            LinksAreOff: _host.LinksAreOff,
+            IsOneDriveAvailable: oneDriveAvailable,
+            IsLibraryInOneDrive: libraryInOneDrive,
+            IsLocating: _locating,
+            IsRemovingData: _removing,
+            QuickRunHotkeyProblem: _host.HotkeyProblem("quickrun"),
+            SelectionHotkeyProblem: _host.HotkeyProblem("selection"),
+            PanelHotkeyProblem: _host.HotkeyProblem("panel"),
+            LocationProblem: _locationProblem,
+            HasCoordinates: _showCoordinates,
+            IsSearchActive: _searchActive,
+            MatchingSectionCount: _matchingSectionCount));
+        _pageState = state;
+
+        SettingsStatusBanner.Visibility = state.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
+        SettingsStatusText.Text = state.StatusText;
+        var hasAction = state.PrimaryAction != SettingsPagePrimaryAction.None && !string.IsNullOrEmpty(state.PrimaryActionLabel);
+        SettingsStatusActionButton.Visibility = hasAction ? Visibility.Visible : Visibility.Collapsed;
+        if (hasAction)
+        {
+            SettingsStatusActionButton.Content = state.PrimaryActionLabel;
+            SettingsStatusActionButton.ToolTip = state.PrimaryActionTooltip;
+            System.Windows.Automation.AutomationProperties.SetName(SettingsStatusActionButton, state.PrimaryActionLabel!);
+            System.Windows.Automation.AutomationProperties.SetHelpText(SettingsStatusActionButton, state.PrimaryActionTooltip ?? "");
+        }
+
+        SectionJump.Visibility = state.ShowSectionJump ? Visibility.Visible : Visibility.Collapsed;
+        Infrastructure.EmptyReveal.Set(EmptySettingsState, state.ShowEmptySearchState);
+
+        CoordinatesPanel.Visibility = state.ShowCoordinatesPanel ? Visibility.Visible : Visibility.Collapsed;
+        EnterCoordinatesButton.Visibility = state.ShowEnterCoordinatesButton ? Visibility.Visible : Visibility.Collapsed;
+
+        ApplyControlState(UseLocationButton, state.UseLocationEnabled, state.UseLocationDisabledReason, null);
+        ApplyControlState(MoveToOneDriveButton, state.MoveToOneDriveEnabled, state.MoveToOneDriveDisabledReason, null);
+        ApplyControlState(LinksModeBox, state.LinksModeEnabled, state.LinksModeDisabledReason, null);
+        RestoreLinksButton.Visibility = state.ShowRestoreLinksButton ? Visibility.Visible : Visibility.Collapsed;
+        RestoreLinksButton.IsEnabled = state.RestoreLinksEnabled;
+        ApplyControlState(RemoveLinksButton, state.RemoveLinksEnabled, state.RemoveLinksDisabledReason, Strings.Get("SettingsPage_RemoveLinks_Tip"));
+        ApplyControlState(RemoveLinksAndDataButton, state.RemoveLinksAndDataEnabled, state.RemoveLinksAndDataDisabledReason, Strings.Get("SettingsPage_RemoveLinksAndData_Tip"));
+        ApplyControlState(BackUpLibraryButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_BackUpLibraryNow_Tip"));
+        ApplyControlState(RestoreBackupButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_AddsTheShortcutsIn_Tip"));
+        ApplyControlState(ChangeLibraryButton, state.ChangeLibraryEnabled, state.ChangeLibraryDisabledReason, null);
+    }
+
+    private static void ApplyControlState(FrameworkElement control, bool enabled, string? disabledReason, string? enabledTooltip)
+    {
+        control.IsEnabled = enabled;
+        ToolTipService.SetShowOnDisabled(control, !enabled && !string.IsNullOrEmpty(disabledReason));
+        var tip = enabled ? enabledTooltip : disabledReason;
+        control.ToolTip = string.IsNullOrEmpty(tip) ? null : tip;
+        System.Windows.Automation.AutomationProperties.SetHelpText(control, tip ?? "");
+    }
+
+    private void OnSettingsStatusAction(object sender, RoutedEventArgs e)
+    {
+        switch (_pageState?.PrimaryAction)
+        {
+            case SettingsPagePrimaryAction.ClearSearch:
+                OnClearSettingsSearch(sender, e);
+                break;
+            case SettingsPagePrimaryAction.JumpToKeyboard:
+                JumpTo("SecKeyboard");
+                break;
+            case SettingsPagePrimaryAction.RestoreLinks:
+                OnRestoreLinks(sender, e);
+                break;
+            case SettingsPagePrimaryAction.JumpToGeneral:
+                JumpTo("SecGeneral");
+                break;
+        }
     }
 
     /// <summary>About: "Pro trial: N days left" while a trial runs and Pro was not bought.</summary>
@@ -664,7 +778,7 @@ public partial class SettingsPage : UserControl, IAppPage
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinks"), Strings.Get("SettingsPage_RemoveLinksConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
         try { await Task.Run(() => _host.RemoveLinks()); }
         catch (Exception ex) { await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), ex.Message); return; }
-        RestoreLinksButton.Visibility = Visibility.Visible;
+        ApplyState();
         await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RemoveLinksDone"));
     }
 
@@ -672,7 +786,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         try { await Task.Run(() => _host.RestoreLinks()); }
         catch (Exception ex) { await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_RemoveTitle"), ex.Message); return; }
-        RestoreLinksButton.Visibility = Visibility.Collapsed;
+        ApplyState();
         await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RestoreLinksDone"));
     }
 
@@ -684,6 +798,7 @@ public partial class SettingsPage : UserControl, IAppPage
         var owner = Owner;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinksAndData"), Strings.Get("SettingsPage_RemoveDataConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
         _removing = true;
+        ApplyState();
         DataRemovalResult r;
         try { r = await Task.Run(() => _host.RemoveLinksAndData()); }
         catch (Exception ex)
@@ -691,7 +806,11 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), string.Format(Strings.Get("SettingsPage_RemoveDataProblem"), ex.Message));
             return;
         }
-        finally { _removing = false; }
+        finally
+        {
+            _removing = false;
+            ApplyState();
+        }
         var text = r.Completed
             ? (r.BackupFolder is null ? Strings.Get("SettingsPage_RemoveDataNothing") : string.Format(Strings.Get("SettingsPage_RemoveDataDone"), r.BackupFolder))
             : string.Format(Strings.Get("SettingsPage_RemoveDataProblem"), string.Join(Environment.NewLine, r.Problems));

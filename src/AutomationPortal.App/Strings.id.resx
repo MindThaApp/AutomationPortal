@@ -2990,4 +2990,21 @@
   <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
   <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
   <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Tinjau pintasan</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Lompat ke bagian Keyboard untuk memilih pintasan lain.</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Tinjau lokasi</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>Lompat ke bagian Umum untuk memeriksa pengaturan lokasi.</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>Hapus filter pencarian untuk menampilkan semua pengaturan.</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>Pustaka Anda sudah ada di OneDrive.</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>Tautan sudah dimatikan.</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>Aktifkan kembali tautan terlebih dahulu dengan Pulihkan tautan.</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>Sudah mencari lokasi Anda saat ini.</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>OneDrive tidak ditemukan di PC ini.</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>Tidak tersedia saat tautan dan data sedang dihapus.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>{0} pintasan keyboard tidak dapat didaftarkan karena digunakan oleh aplikasi lain.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>Satu pintasan keyboard tidak dapat didaftarkan karena digunakan oleh aplikasi lain.</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>Tautan automationportal:// dimatikan.</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Mencari lokasi Anda saat ini…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Semua pengaturan aktif.</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Menghapus tautan dan data…</value></data>
 </root>

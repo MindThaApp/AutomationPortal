@@ -2978,7 +2978,7 @@
   <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
   <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
   <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched &quot;{0}&quot;. Try another search or clear the box.</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
   <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
   <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
   <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
@@ -2990,4 +2990,21 @@
   <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
   <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
   <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Verifica scorciatoie</value></data>
+  <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Vai alla sezione Tastiera per scegliere un'altra scorciatoia.</value></data>
+  <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Verifica posizione</value></data>
+  <data name="SettingsPage_Action_ReviewLocation_Tip" xml:space="preserve"><value>Vai alla sezione Generali per verificare la posizione.</value></data>
+  <data name="SettingsPage_ClearSearch_Tip" xml:space="preserve"><value>Cancella il filtro di ricerca per mostrare tutte le impostazioni.</value></data>
+  <data name="SettingsPage_Reason_AlreadyInOneDrive" xml:space="preserve"><value>La libreria è già in OneDrive.</value></data>
+  <data name="SettingsPage_Reason_LinksAlreadyOff" xml:space="preserve"><value>I collegamenti sono già disattivati.</value></data>
+  <data name="SettingsPage_Reason_LinksAreOff" xml:space="preserve"><value>Riattiva prima i collegamenti con Ripristina collegamenti.</value></data>
+  <data name="SettingsPage_Reason_Locating" xml:space="preserve"><value>Ricerca della posizione già in corso.</value></data>
+  <data name="SettingsPage_Reason_OneDriveNotFound" xml:space="preserve"><value>OneDrive non trovato su questo PC.</value></data>
+  <data name="SettingsPage_Reason_RemovingData" xml:space="preserve"><value>Non disponibile durante la rimozione di collegamenti e dati.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictMultiple" xml:space="preserve"><value>Impossibile registrare {0} scorciatoie da tastiera perché sono usate da un'altra app.</value></data>
+  <data name="SettingsPage_Status_HotkeyConflictSingle" xml:space="preserve"><value>Impossibile registrare una scorciatoia da tastiera perché è usata da un'altra app.</value></data>
+  <data name="SettingsPage_Status_LinksRemoved" xml:space="preserve"><value>I collegamenti automationportal:// sono disattivati.</value></data>
+  <data name="SettingsPage_Status_Locating" xml:space="preserve"><value>Ricerca della posizione corrente…</value></data>
+  <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Tutte le impostazioni sono attive.</value></data>
+  <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Rimozione di collegamenti e dati…</value></data>
 </root>

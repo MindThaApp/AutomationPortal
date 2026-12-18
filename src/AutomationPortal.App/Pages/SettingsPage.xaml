@@ -32,6 +32,19 @@
             <ItemsControl x:Name="SectionJump" Margin="0,0,0,4" AutomationProperties.Name="{local:Str SettingsPage_JumpToASection_Name}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
             </ItemsControl>
+            <Border x:Name="SettingsStatusBanner" Visibility="Collapsed" Margin="0,4,0,8" Padding="14,10"
+                    CornerRadius="8" Background="{DynamicResource DsCardBrush}" BorderBrush="{DynamicResource DsStrokeBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="SettingsStatusText" VerticalAlignment="Center" TextWrapping="Wrap"
+                               FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                    <ui:Button x:Name="SettingsStatusActionButton" Grid.Column="1" Margin="12,0,0,0" Visibility="Collapsed"
+                               Appearance="Primary" VerticalAlignment="Center" Click="OnSettingsStatusAction" />
+                </Grid>
+            </Border>
             <StackPanel x:Name="EmptySettingsState" Visibility="Collapsed" Margin="0,24,0,24" HorizontalAlignment="Left">
                 <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch_Desc}" Style="{StaticResource SecondaryText}" Margin="0,4,0,12" />
@@ -283,7 +296,7 @@
                 </ui:CardControl.Header>
                 <WrapPanel>
                     <ui:Button Content="{local:Str SettingsPage_Open}" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_Open_Name}" Click="OnOpenLibrary" ToolTip="{local:Str SettingsPage_ShowTheFolderIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowTheFolderIn_Tip}" />
-                    <ui:Button Content="{local:Str SettingsPage_CHange}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_Change_Name}" Click="OnChangeLibrary" />
+                    <ui:Button x:Name="ChangeLibraryButton" Content="{local:Str SettingsPage_CHange}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_Change_Name}" Click="OnChangeLibrary" />
                 </WrapPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Cloud24}">
@@ -293,7 +306,7 @@
                         <TextBlock Text="{local:Str SettingsPage_CopiesYourLibraryInto}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ui:Button Content="{local:Str SettingsPage_MoveToOneDrive}" AutomationProperties.Name="{local:Str SettingsPage_MoveToOneDrive_Name}" Click="OnMoveToOneDrive" />
+                <ui:Button x:Name="MoveToOneDriveButton" Content="{local:Str SettingsPage_MoveToOneDrive}" AutomationProperties.Name="{local:Str SettingsPage_MoveToOneDrive_Name}" Click="OnMoveToOneDrive" />
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Archive24}">
                 <ui:CardControl.Header>
@@ -303,8 +316,8 @@
                     </StackPanel>
                 </ui:CardControl.Header>
                 <WrapPanel>
-                    <ui:Button Content="{local:Str SettingsPage_BackUpLibraryNow}" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_BackUpLibraryNow_Name}" Click="OnBackUpLibrary" ToolTip="{local:Str SettingsPage_BackUpLibraryNow_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_BackUpLibraryNow_Tip}" />
-                    <ui:Button Content="{local:Str SettingsPage_RestoreFromABackup}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_RestoreFromABackup_Name}" Click="OnRestoreBackup" ToolTip="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" />
+                    <ui:Button x:Name="BackUpLibraryButton" Content="{local:Str SettingsPage_BackUpLibraryNow}" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_BackUpLibraryNow_Name}" Click="OnBackUpLibrary" ToolTip="{local:Str SettingsPage_BackUpLibraryNow_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_BackUpLibraryNow_Tip}" />
+                    <ui:Button x:Name="RestoreBackupButton" Content="{local:Str SettingsPage_RestoreFromABackup}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_RestoreFromABackup_Name}" Click="OnRestoreBackup" ToolTip="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_AddsTheShortcutsIn_Tip}" />
                 </WrapPanel>
             </ui:CardControl>
 
@@ -439,8 +452,8 @@
                 </ui:CardControl.Header>
                 <WrapPanel>
                     <ui:Button x:Name="RestoreLinksButton" Visibility="Collapsed" Content="{local:Str SettingsPage_RestoreLinks}" Click="OnRestoreLinks" Margin="0,2,8,2" Icon="{ui:SymbolIcon ArrowUndo24}" ToolTip="{local:Str SettingsPage_RestoreLinksTip}" AutomationProperties.Name="{local:Str SettingsPage_RestoreLinks}" AutomationProperties.HelpText="{local:Str SettingsPage_RestoreLinksTip}" />
-                    <ui:Button Content="{local:Str SettingsPage_RemoveLinks}" Click="OnRemoveLinks" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinks}" ToolTip="{local:Str SettingsPage_RemoveLinks_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinks_Tip}" />
-                    <ui:Button Content="{local:Str SettingsPage_RemoveLinksAndData}" Click="OnRemoveLinksAndData" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinksAndData}" ToolTip="{local:Str SettingsPage_RemoveLinksAndData_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinksAndData_Tip}" />
+                    <ui:Button x:Name="RemoveLinksButton" Content="{local:Str SettingsPage_RemoveLinks}" Click="OnRemoveLinks" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinks}" ToolTip="{local:Str SettingsPage_RemoveLinks_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinks_Tip}" />
+                    <ui:Button x:Name="RemoveLinksAndDataButton" Content="{local:Str SettingsPage_RemoveLinksAndData}" Click="OnRemoveLinksAndData" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_RemoveLinksAndData}" ToolTip="{local:Str SettingsPage_RemoveLinksAndData_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_RemoveLinksAndData_Tip}" />
                 </WrapPanel>
             </ui:CardControl>
             <!-- About -->
