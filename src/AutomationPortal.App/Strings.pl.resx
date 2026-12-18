@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Brak uruchomień. Uruchom skrót z biblioteki, aby zobaczyć go tutaj.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 uruchomienie</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Wyświetlanie {0} z {1} uruchomień (przefiltrowane).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Osiągnięto limit skrótów w obecnym planie. Zmień plan na wyższy, aby dodać więcej.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Ten szablon pojawi się wkrótce i nie można go jeszcze skonfigurować.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Utwórz nowy skrót od podstaw.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Zaimportuj skrót z pliku .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Otwórz skróty</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Wyświetl dodane skróty.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Wszystkie {0} skróty z Galerii są już w Twojej bibliotece.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Skrót z Galerii jest już w Twojej bibliotece.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Masz {0} z {1} skrótów w obecnym planie. Zmień plan na wyższy, aby dodać więcej z Galerii.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Osiągnięto limit skrótów w obecnym planie. Zmień plan na wyższy, aby dodać więcej z Galerii.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>W Galerii nie ma obecnie gotowych skrótów.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} gotowych skrótów do dodania.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 gotowy skrót do dodania.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} gotowych skrótów ({1} już w Twojej bibliotece).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Zobacz plany</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Wyświetl plany, aby odblokować więcej skrótów.</value></data>
 </root>

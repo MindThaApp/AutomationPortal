@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Henüz çalıştırma yok. Burada görmek için kitaplığınızdan bir kısayol çalıştırın.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 çalıştırma</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{1} çalıştırmadan {0} tanesi gösteriliyor (filtrelendi).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Mevcut planınızın kısayol sınırına ulaşıldı. Daha fazlasını eklemek için yükseltin.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Bu şablon yakında geliyor ve henüz kurulamıyor.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Sıfırdan yeni bir kısayol oluşturun.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Bir .autoportal dosyasından kısayol içe aktarın.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Kısayolları aç</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Eklediğiniz kısayolları görüntüleyin.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>{0} Galeri kısayolunun tamamı zaten kitaplığınızda.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Galeri kısayolu zaten kitaplığınızda.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Mevcut planınızda {1} kısayoldan {0} tanesini kullandınız. Galeri'den daha fazlasını eklemek için yükseltin.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Mevcut planınızın kısayol sınırına ulaşıldı. Galeri'den daha fazlasını eklemek için yükseltin.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Şu anda Galeri'de hazır kısayol bulunmuyor.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>Eklenmeye hazır {0} kısayol.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>Eklenmeye hazır 1 kısayol.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} hazır kısayol ({1} tanesi zaten kitaplığınızda).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Planları gör</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Daha fazla kısayolun kilidini açmak için planları görüntüleyin.</value></data>
 </root>

@@ -16,6 +16,7 @@ public partial class GalleryPage : UserControl, IAppPage
     private readonly AppHost _host;
     private string? _lastAddedName;
     private IReadOnlyList<string> _libraryNames = Array.Empty<string>();
+    private GalleryPageModel? _stateModel;
 
     public GalleryPage(AppHost host)
     {
@@ -62,8 +63,26 @@ public partial class GalleryPage : UserControl, IAppPage
             .Select(sec => new GallerySection { Title = sec.Title, Items = sec.Items.Where(i => !StarterSnippets.IsGalleryDuplicate(i.Shortcut.Name)).ToList() })
             .Where(sec => sec.Items.Count > 0).ToList();
         _libraryNames = _host.Library.All.Select(x => x.Name).ToList();
+        var allItems = sections.SelectMany(sec => sec.Items).ToList();
+        var addedCount = _libraryNames.Count == 0 ? 0 : allItems.Count(i => GalleryCardInfo.IsAdded(i.Shortcut.Name, _libraryNames));
+        var libraryCount = _libraryNames.Count;
+        _stateModel = GalleryPageStateModel.Evaluate(new GalleryPageInput(
+            TotalItems: allItems.Count,
+            AddedCount: addedCount,
+            CanAddMoreShortcuts: _host.Plan.CanAddShortcuts(libraryCount, 1),
+            LibraryCount: libraryCount,
+            ShortcutCap: _host.Plan.ShortcutCap));
+
+        StatusText.Text = _stateModel.StatusLine;
+        PrimaryActionButton.Visibility = _stateModel.ShowHeaderPrimaryAction ? Visibility.Visible : Visibility.Collapsed;
+        PrimaryActionButton.Content = _stateModel.PrimaryActionLabel;
+        PrimaryActionButton.ToolTip = _stateModel.PrimaryActionTooltip;
+        AutomationProperties.SetName(PrimaryActionButton, _stateModel.PrimaryActionLabel);
+        AutomationProperties.SetHelpText(PrimaryActionButton, _stateModel.PrimaryActionTooltip);
+
         Sections.Children.Clear();
-        EmptyReveal.Set(EmptyState, sections.Count == 0);
+        Sections.Visibility = _stateModel.ShowSections ? Visibility.Visible : Visibility.Collapsed;
+        EmptyReveal.Set(EmptyState, _stateModel.ShowEmptyState);
         foreach (var section in sections)
         {
             var heading = new TextBlock { Text = section.Title, Margin = new Thickness(2, 14, 0, 8) };
@@ -133,8 +152,14 @@ public partial class GalleryPage : UserControl, IAppPage
         else
         {
             var risky = ShortcutPackage.Inspect(s, _host.Actions).Count > 0;
-            var quick = new Wpf.Ui.Controls.Button { Content = risky ? "Add…" : "Add", Appearance = ControlAppearance.Secondary, Padding = new Thickness(12, 3, 12, 3), Opacity = 0 };
+            var canAdd = _stateModel?.CanAddFromGallery ?? true;
+            var quick = new Wpf.Ui.Controls.Button { Content = risky ? "Add…" : "Add", Appearance = ControlAppearance.Secondary, Padding = new Thickness(12, 3, 12, 3), Opacity = 0, IsEnabled = canAdd };
             AutomationProperties.SetName(quick, "Add " + s.Name);
+            if (!canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
+            {
+                quick.ToolTip = _stateModel.AddDisabledTooltip;
+                AutomationProperties.SetHelpText(quick, _stateModel.AddDisabledTooltip);
+            }
             quick.Click += (_, e) => { e.Handled = true; if (risky) _ = ShowDetailsAsync(item); else _ = AddAsync(item, withAutomation: false); };
             Grid.SetColumn(quick, 1);
             footer.Children.Add(quick);
@@ -199,12 +224,24 @@ public partial class GalleryPage : UserControl, IAppPage
         storyBox.SetResourceReference(Border.BackgroundProperty, "DsHoverBrush");
         stack.Children.Add(storyBox);
 
+        var canAdd = _stateModel?.CanAddFromGallery ?? true;
+        var isEnabled = !t.ComingSoon && item is not null && canAdd;
         var button = new Wpf.Ui.Controls.Button
         {
-            Content = t.ComingSoon ? Strings.Get("Templates_ComingSoon") : Strings.Get("GalleryPage_SetUp"), Appearance = t.ComingSoon ? ControlAppearance.Secondary : ControlAppearance.Primary,
-            IsEnabled = !t.ComingSoon && item is not null, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0),
+            Content = t.ComingSoon ? Strings.Get("Templates_ComingSoon") : Strings.Get("GalleryPage_SetUp"), Appearance = isEnabled ? ControlAppearance.Primary : ControlAppearance.Secondary,
+            IsEnabled = isEnabled, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0),
         };
         AutomationProperties.SetName(button, (t.ComingSoon ? "Coming soon: " : "Set up ") + t.Title);
+        if (t.ComingSoon && !string.IsNullOrEmpty(_stateModel?.ComingSoonTooltip))
+        {
+            button.ToolTip = _stateModel.ComingSoonTooltip;
+            AutomationProperties.SetHelpText(button, _stateModel.ComingSoonTooltip);
+        }
+        else if (!t.ComingSoon && !canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
+        {
+            button.ToolTip = _stateModel.AddDisabledTooltip;
+            AutomationProperties.SetHelpText(button, _stateModel.AddDisabledTooltip);
+        }
         if (item is not null) button.Click += (_, _) => _ = SetUpAsync(item, t);
         stack.Children.Add(button);
         card.Child = stack;
@@ -345,6 +382,22 @@ public partial class GalleryPage : UserControl, IAppPage
     }
 
     private void OnDismissAdded(object sender, RoutedEventArgs e) => AddedBar.Visibility = Visibility.Collapsed;
+
+    private void OnPrimaryAction(object sender, RoutedEventArgs e)
+    {
+        switch (_stateModel?.PrimaryAction)
+        {
+            case GalleryPrimaryAction.UpgradePlan:
+                _ = UpgradeDialog.ShowAsync(_host, Owner, UpgradeReason.Shortcuts);
+                break;
+            case GalleryPrimaryAction.OpenShortcuts:
+                (Owner as MainWindow)?.NavigateTo(new NavTarget(AppPage.Library));
+                break;
+            case GalleryPrimaryAction.CreateShortcut:
+                _host.EditorLauncher.OpenNew(null);
+                break;
+        }
+    }
 
     private void OnCreate(object sender, RoutedEventArgs e) => _host.EditorLauncher.OpenNew(null);
 

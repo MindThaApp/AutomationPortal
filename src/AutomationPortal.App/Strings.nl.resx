@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Nog geen uitvoeringen. Voer een snelkoppeling uit je bibliotheek uit om deze hier te zien.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 uitvoering</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{0} van {1} uitvoeringen weergegeven (gefilterd).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>De limiet voor snelkoppelingen van je huidige abonnement is bereikt. Upgrade om meer toe te voegen.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Deze sjabloon komt binnenkort en kan nog niet worden ingesteld.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Maak een nieuwe snelkoppeling vanaf nul.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importeer een snelkoppeling uit een .autoportal-bestand.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Snelkoppelingen openen</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Bekijk de snelkoppelingen die je hebt toegevoegd.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Alle {0} Galerij-snelkoppelingen staan al in je bibliotheek.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>De Galerij-snelkoppeling staat al in je bibliotheek.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Je hebt {0} van de {1} snelkoppelingen in je huidige abonnement. Upgrade om meer toe te voegen.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>De limiet voor snelkoppelingen van je huidige abonnement is bereikt. Upgrade om meer toe te voegen.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Er zijn momenteel geen kant-en-klare snelkoppelingen beschikbaar in de Galerij.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} kant-en-klare snelkoppelingen klaar om toe te voegen.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 kant-en-klare snelkoppeling klaar om toe te voegen.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} kant-en-klare snelkoppelingen ({1} al in je bibliotheek).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Abonnementen bekijken</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Bekijk abonnementen om meer snelkoppelingen te ontgrendelen.</value></data>
 </root>

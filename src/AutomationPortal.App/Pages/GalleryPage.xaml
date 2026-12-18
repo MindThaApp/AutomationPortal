@@ -11,10 +11,17 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel Margin="0,0,24,12">
-            <TextBlock Text="{local:Str GalleryPage_Gallery}" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" />
-        </StackPanel>
+        <Grid Margin="0,0,24,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{local:Str GalleryPage_Gallery}" Style="{StaticResource PageTitle}" />
+                <TextBlock x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+            </StackPanel>
+            <ui:Button x:Name="PrimaryActionButton" Grid.Column="1" Appearance="Primary" Visibility="Collapsed" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnPrimaryAction" />
+        </Grid>
 
         <Border x:Name="AddedBar" Grid.Row="1" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1"
                 Background="{DynamicResource DsSuccessBackgroundBrush}" BorderBrush="{DynamicResource DsStrokeBrush}">
@@ -46,8 +53,8 @@
                     <TextBlock Text="{local:Str GalleryPage_StarterShortcutsWillShow}"
                                Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                     <WrapPanel HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <ui:Button Content="{local:Str GalleryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str GalleryPage_CreateAShortcut_Name}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Add24}" Click="OnCreate" />
-                        <ui:Button Content="{local:Str GalleryPage_OpenAnAutoportalFile}" AutomationProperties.Name="{local:Str GalleryPage_OpenAnAutoportalFile_Name}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="5,0,5,8" Click="OnOpenFile" />
+                        <ui:Button Content="{local:Str GalleryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str GalleryPage_CreateAShortcut_Name}" ToolTip="{local:Str GalleryPage_CreateAShortcut_Tip}" AutomationProperties.HelpText="{local:Str GalleryPage_CreateAShortcut_Tip}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Add24}" Click="OnCreate" />
+                        <ui:Button Content="{local:Str GalleryPage_OpenAnAutoportalFile}" AutomationProperties.Name="{local:Str GalleryPage_OpenAnAutoportalFile_Name}" ToolTip="{local:Str GalleryPage_OpenAnAutoportalFile_Tip}" AutomationProperties.HelpText="{local:Str GalleryPage_OpenAnAutoportalFile_Tip}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="5,0,5,8" Click="OnOpenFile" />
                     </WrapPanel>
                 </StackPanel>
             </Grid>

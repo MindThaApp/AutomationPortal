@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>अभी तक कोई रन नहीं है। इसे यहाँ देखने के लिए अपनी लाइब्रेरी से एक शॉर्टकट चलाएँ।</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 रन</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>{1} में से {0} रन दिखाए जा रहे हैं (फ़िल्टर किए गए)।</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>आपके वर्तमान प्लान की शॉर्टकट सीमा पूरी हो गई है। और जोड़ने के लिए अपग्रेड करें।</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>यह टेम्पलेट जल्द आ रहा है और अभी सेट अप नहीं किया जा सकता।</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>शुरुआत से एक नया शॉर्टकट बनाएँ।</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>.autoportal फ़ाइल से शॉर्टकट आयात करें।</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>शॉर्टकट खोलें</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>आपके द्वारा जोड़े गए शॉर्टकट देखें।</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>सभी {0} गैलरी शॉर्टकट पहले से आपकी लाइब्रेरी में हैं।</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>गैलरी शॉर्टकट पहले से आपकी लाइब्रेरी में है।</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>आपके वर्तमान प्लान में {1} में से {0} शॉर्टकट हैं। गैलरी से और जोड़ने के लिए अपग्रेड करें।</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>आपके वर्तमान प्लान की शॉर्टकट सीमा पूरी हो गई है। गैलरी से और जोड़ने के लिए अपग्रेड करें।</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>अभी गैलरी में कोई तैयार शॉर्टकट उपलब्ध नहीं है।</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} तैयार शॉर्टकट जोड़ने के लिए उपलब्ध हैं।</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 तैयार शॉर्टकट जोड़ने के लिए उपलब्ध है।</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} तैयार शॉर्टकट ({1} पहले से आपकी लाइब्रेरी में)।</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>प्लान देखें</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>अधिक शॉर्टकट अनलॉक करने के लिए प्लान देखें।</value></data>
 </root>

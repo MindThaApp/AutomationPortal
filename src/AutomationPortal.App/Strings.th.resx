@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>ยังไม่มีการเรียกใช้ ลองเรียกใช้ทางลัดจากคลังของคุณเพื่อดูผลที่นี่</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 การเรียกใช้</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>กำลังแสดง {0} จาก {1} การเรียกใช้ (กรองแล้ว)</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>ถึงขีดจำกัดทางลัดของแผนปัจจุบันแล้ว อัปเกรดเพื่อเพิ่มอีก</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>เทมเพลตนี้จะเปิดให้ใช้งานเร็วๆ นี้ และยังไม่สามารถตั้งค่าได้</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>สร้างทางลัดใหม่ตั้งแต่ต้น</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>นำเข้าทางลัดจากไฟล์ .autoportal</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>เปิดทางลัด</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>ดูทางลัดที่คุณเพิ่มไว้</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>ทางลัดในแกลเลอรีทั้ง {0} รายการอยู่ในไลบรารีของคุณแล้ว</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>ทางลัดในแกลเลอรีอยู่ในไลบรารีของคุณแล้ว</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>คุณใช้ทางลัดครบ {0} จาก {1} รายการตามแผนปัจจุบันแล้ว อัปเกรดเพื่อเพิ่มจากแกลเลอรี</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>ถึงขีดจำกัดทางลัดของแผนปัจจุบันแล้ว อัปเกรดเพื่อเพิ่มจากแกลเลอรี</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>ยังไม่มีทางลัดสำเร็จรูปในแกลเลอรีในขณะนี้</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>มีทางลัดสำเร็จรูป {0} รายการพร้อมให้เพิ่ม</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>มีทางลัดสำเร็จรูป 1 รายการพร้อมให้เพิ่ม</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>ทางลัดสำเร็จรูป {0} รายการ (เพิ่มแล้ว {1} รายการ)</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>ดูแผน</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>ดูแผนเพื่อปลดล็อกทางลัดเพิ่มเติม</value></data>
 </root>

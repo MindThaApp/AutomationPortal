@@ -2872,10 +2872,10 @@
     <value>Tutti gli snippet sono disattivati — nessuno si espanderà mentre digiti.</value>
   </data>
   <data name="SnippetsPage_State_ActiveSingle" xml:space="preserve">
-    <value>1 snippet attivo e pronto per l&apos;espansione.</value>
+    <value>1 snippet attivo e pronto per l'espansione.</value>
   </data>
   <data name="SnippetsPage_State_ActiveAll" xml:space="preserve">
-    <value>{0} snippet attivi e pronti per l&apos;espansione.</value>
+    <value>{0} snippet attivi e pronti per l'espansione.</value>
   </data>
   <data name="SnippetsPage_State_ActivePartial" xml:space="preserve">
     <value>{0} di {1} snippet attivi.</value>
@@ -2893,7 +2893,7 @@
     <value>Aggiungi prima uno snippet per modificarne il codice breve e il testo sostitutivo.</value>
   </data>
   <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
-    <value>Seleziona uno snippet dall&apos;elenco per modificarlo.</value>
+    <value>Seleziona uno snippet dall'elenco per modificarlo.</value>
   </data>
   <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
     <value>Elimina lo snippet selezionato.</value>
@@ -2901,7 +2901,7 @@
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Seleziona uno snippet per eliminarlo.</value>
   </data>
-  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Non c&apos;è ancora alcuna cronologia da cancellare.</value></data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Non c'è ancora alcuna cronologia da cancellare.</value></data>
   <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Reimposta i filtri di ricerca, stato e origine per mostrare tutte le esecuzioni.</value></data>
   <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Esegui prima un comando rapido per cercare o filtrare la cronologia.</value></data>
   <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 di {0} esecuzioni corrispondono ai filtri attuali.</value></data>
@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Nessuna esecuzione finora. Esegui un comando rapido dalla libreria per vederlo qui.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 esecuzione</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Visualizzazione di {0} di {1} esecuzioni (filtrate).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Limite di scorciatoie del piano raggiunto. Esegui l'upgrade per aggiungerne altre.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Questo modello sarà disponibile presto e non può ancora essere configurato.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Crea una nuova scorciatoia da zero.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importa una scorciatoia da un file .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Apri scorciatoie</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Visualizza le scorciatoie che hai aggiunto.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Tutte le {0} scorciatoie della Galleria sono già nella tua libreria.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>La scorciatoia della Galleria è già nella tua libreria.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Hai {0} di {1} scorciatoie nel tuo piano attuale. Esegui l'upgrade per aggiungerne altre dalla Galleria.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Hai raggiunto il limite di scorciatoie del tuo piano attuale. Esegui l'upgrade per aggiungerne altre.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Al momento non ci sono scorciatoie pronte nella Galleria.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} scorciatoie pronte da aggiungere.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 scorciatoia pronta da aggiungere.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} scorciatoie pronte ({1} già nella tua libreria).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Vedi piani</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Visualizza i piani per sbloccare più scorciatoie.</value></data>
 </root>

@@ -2863,7 +2863,7 @@
     <value>Activer chaque automatisation de votre liste.</value>
   </data>
   <data name="SnippetsPage_State_Empty" xml:space="preserve">
-    <value>Aucun extrait pour l&apos;instant. Ajoutez des extraits de départ ou créez les vôtres.</value>
+    <value>Aucun extrait pour l'instant. Ajoutez des extraits de départ ou créez les vôtres.</value>
   </data>
   <data name="SnippetsPage_State_FilteredEmpty" xml:space="preserve">
     <value>Aucun extrait ne correspond à votre filtre ({0} au total).</value>
@@ -2884,29 +2884,45 @@
     <value>Tout activer</value>
   </data>
   <data name="SnippetsPage_TurnAllOn_Tip" xml:space="preserve">
-    <value>Activez tous les extraits pour qu&apos;ils se développent lors de la saisie de leur code court.</value>
+    <value>Activez tous les extraits pour qu'ils se développent lors de la saisie de leur code court.</value>
   </data>
   <data name="SnippetsPage_ClearFilter_Tip" xml:space="preserve">
     <value>Afficher à nouveau tous les extraits.</value>
   </data>
   <data name="SnippetsPage_EditorDisabledEmpty_Tip" xml:space="preserve">
-    <value>Ajoutez d&apos;abord un extrait pour modifier son code court et son texte de remplacement.</value>
+    <value>Ajoutez d'abord un extrait pour modifier son code court et son texte de remplacement.</value>
   </data>
   <data name="SnippetsPage_EditorDisabledNoSelection_Tip" xml:space="preserve">
     <value>Sélectionnez un extrait dans la liste pour le modifier.</value>
   </data>
   <data name="SnippetsPage_DeleteSnippet_Tip" xml:space="preserve">
-    <value>Supprimer l&apos;extrait sélectionné.</value>
+    <value>Supprimer l'extrait sélectionné.</value>
   </data>
   <data name="SnippetsPage_DeleteDisabledEmpty_Tip" xml:space="preserve">
     <value>Sélectionnez un extrait pour le supprimer.</value>
   </data>
-  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Il n&apos;y a pas encore d&apos;historique d&apos;exécution à effacer.</value></data>
-  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Réinitialise les filtres de recherche, d&apos;état et de source pour afficher toutes les exécutions.</value></data>
-  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Exécutez d&apos;abord un raccourci pour rechercher ou filtrer l&apos;historique.</value></data>
+  <data name="RunHistoryPage_ClearDisabledEmpty_Tip" xml:space="preserve"><value>Il n'y a pas encore d'historique d'exécution à effacer.</value></data>
+  <data name="RunHistoryPage_ClearFilters_Tip" xml:space="preserve"><value>Réinitialise les filtres de recherche, d'état et de source pour afficher toutes les exécutions.</value></data>
+  <data name="RunHistoryPage_FiltersDisabledEmpty_Tip" xml:space="preserve"><value>Exécutez d'abord un raccourci pour rechercher ou filtrer l'historique.</value></data>
   <data name="RunHistoryPage_State_FilteredEmpty" xml:space="preserve"><value>0 exécution sur {0} ne correspond aux filtres actuels.</value></data>
   <data name="RunHistoryPage_State_ManyRuns" xml:space="preserve"><value>{0} exécutions</value></data>
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Aucune exécution pour le moment. Lancez un raccourci depuis votre bibliothèque pour le voir ici.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 exécution</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Affichage de {0} sur {1} exécutions (filtrées).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>La limite de raccourcis de votre offre actuelle est atteinte. Passez à une offre supérieure pour en ajouter.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Ce modèle arrive bientôt et ne peut pas encore être configuré.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Créer un nouveau raccourci à partir de zéro.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importer un raccourci depuis un fichier .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Ouvrir les raccourcis</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Afficher les raccourcis que vous avez ajoutés.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Les {0} raccourcis de la Galerie sont déjà dans votre bibliothèque.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Le raccourci de la Galerie est déjà dans votre bibliothèque.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Vous avez {0} raccourcis sur {1} dans votre offre actuelle. Passez à une offre supérieure pour en ajouter d'autres.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>La limite de raccourcis de votre offre actuelle est atteinte. Passez à une offre supérieure pour en ajouter d'autres.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Aucun raccourci prêt à l'emploi n'est disponible dans la Galerie pour le moment.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} raccourcis prêts à ajouter.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 raccourci prêt à ajouter.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} raccourcis prêts à l'emploi ({1} déjà dans votre bibliothèque).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Voir les offres</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Afficher les offres pour débloquer plus de raccourcis.</value></data>
 </root>

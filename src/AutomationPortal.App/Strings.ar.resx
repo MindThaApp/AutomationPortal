@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>لا توجد عمليات تشغيل بعد. شغّل اختصارًا من مكتبتك لرؤيته هنا.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>عملية تشغيل واحدة</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>عرض {0} من {1} عملية تشغيل (مصفّاة).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>تم الوصول إلى حد الاختصارات في خطتك الحالية. قم بالترقية لإضافة المزيد.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>هذا القالب قادم قريباً ولا يمكن إعداده بعد.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>إنشاء اختصار جديد من البداية.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>استيراد اختصار من ملف .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>فتح الاختصارات</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>عرض الاختصارات التي أضفتها.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>جميع اختصارات المعرض ({0}) موجودة بالفعل في مكتبتك.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>اختصار المعرض موجود بالفعل في مكتبتك.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>لديك {0} من {1} اختصارات في خطتك الحالية. قم بالترقية لإضافة المزيد من المعرض.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>تم الوصول إلى حد الاختصارات في خطتك الحالية. قم بالترقية لإضافة المزيد من المعرض.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>لا تتوفر اختصارات جاهزة في المعرض حالياً.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} اختصارات جاهزة متاحة للإضافة.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>اختصار جاهز واحد متاح للإضافة.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} اختصارات جاهزة ({1} موجودة بالفعل في مكتبتك).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>عرض الخطط</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>عرض الخطط لفتح المزيد من الاختصارات.</value></data>
 </root>

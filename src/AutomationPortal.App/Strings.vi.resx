@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Chưa có lượt chạy nào. Hãy chạy một phím tắt từ thư viện để xem tại đây.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 lượt chạy</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Đang hiển thị {0} trong số {1} lượt chạy (đã lọc).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Đã đạt giới hạn phím tắt của gói hiện tại. Hãy nâng cấp để thêm.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Mẫu này sắp ra mắt và chưa thể thiết lập.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Tạo phím tắt mới từ đầu.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Nhập phím tắt từ tệp .autoportal.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Mở phím tắt</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Xem các phím tắt bạn đã thêm.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Tất cả {0} phím tắt trong Thư viện đã có trong thư viện của bạn.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Phím tắt trong Thư viện đã có trong thư viện của bạn.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Bạn đã dùng {0}/{1} phím tắt trong gói hiện tại. Hãy nâng cấp để thêm từ Thư viện.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Đã đạt giới hạn phím tắt của gói hiện tại. Hãy nâng cấp để thêm từ Thư viện.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Hiện không có phím tắt dựng sẵn nào trong Thư viện.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} phím tắt dựng sẵn sẵn sàng để thêm.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 phím tắt dựng sẵn sẵn sàng để thêm.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} phím tắt dựng sẵn ({1} đã có trong thư viện của bạn).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Xem gói</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Xem các gói để mở khóa thêm phím tắt.</value></data>
 </root>

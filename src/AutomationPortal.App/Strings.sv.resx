@@ -2909,4 +2909,20 @@
   <data name="RunHistoryPage_State_NoRunsYet" xml:space="preserve"><value>Inga körningar ännu. Kör en genväg från ditt bibliotek för att se den här.</value></data>
   <data name="RunHistoryPage_State_OneRun" xml:space="preserve"><value>1 körning</value></data>
   <data name="RunHistoryPage_State_ShowingFiltered" xml:space="preserve"><value>Visar {0} av {1} körningar (filtrerade).</value></data>
+  <data name="GalleryPage_AddDisabledCap_Tip" xml:space="preserve"><value>Genvägsgränsen för din nuvarande plan har nåtts. Uppgradera för att lägga till fler.</value></data>
+  <data name="GalleryPage_ComingSoon_Tip" xml:space="preserve"><value>Den här mallen kommer snart och kan inte konfigureras ännu.</value></data>
+  <data name="GalleryPage_CreateAShortcut_Tip" xml:space="preserve"><value>Skapa en ny genväg från grunden.</value></data>
+  <data name="GalleryPage_OpenAnAutoportalFile_Tip" xml:space="preserve"><value>Importera en genväg från en .autoportal-fil.</value></data>
+  <data name="GalleryPage_OpenShortcuts" xml:space="preserve"><value>Öppna genvägar</value></data>
+  <data name="GalleryPage_OpenShortcuts_Tip" xml:space="preserve"><value>Visa genvägarna du har lagt till.</value></data>
+  <data name="GalleryPage_State_AllAddedMany" xml:space="preserve"><value>Alla {0} genvägar i Galleriet finns redan i ditt bibliotek.</value></data>
+  <data name="GalleryPage_State_AllAddedOne" xml:space="preserve"><value>Galleriets genväg finns redan i ditt bibliotek.</value></data>
+  <data name="GalleryPage_State_CapReached" xml:space="preserve"><value>Du har {0} av {1} genvägar i din nuvarande plan. Uppgradera för att lägga till fler från Galleriet.</value></data>
+  <data name="GalleryPage_State_CapReachedGeneric" xml:space="preserve"><value>Genvägsgränsen för din nuvarande plan har nåtts. Uppgradera för att lägga till fler.</value></data>
+  <data name="GalleryPage_State_Empty" xml:space="preserve"><value>Det finns inga färdiga genvägar i Galleriet just nu.</value></data>
+  <data name="GalleryPage_State_ReadyMany" xml:space="preserve"><value>{0} färdiga genvägar redo att läggas till.</value></data>
+  <data name="GalleryPage_State_ReadyOne" xml:space="preserve"><value>1 färdig genväg redo att läggas till.</value></data>
+  <data name="GalleryPage_State_ReadyWithAdded" xml:space="preserve"><value>{0} färdiga genvägar ({1} redan i ditt bibliotek).</value></data>
+  <data name="GalleryPage_UpgradePlan" xml:space="preserve"><value>Visa planer</value></data>
+  <data name="GalleryPage_UpgradePlan_Tip" xml:space="preserve"><value>Visa planer för att låsa upp fler genvägar.</value></data>
 </root>
