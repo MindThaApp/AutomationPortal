@@ -92,7 +92,7 @@
             <StackPanel x:Name="EmptyStatePanel" Visibility="Collapsed" Margin="24,18,24,18" HorizontalAlignment="Left">
                 <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" TextWrapping="Wrap"
                            Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
-                <ui:Button x:Name="EmptyStateAction" Margin="0,12,0,0" Appearance="Primary" Click="OnEmptyStateAction" />
+                <ui:Button x:Name="EmptyStateAction" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Margin="0,12,0,0" Appearance="Primary" Click="OnEmptyStateAction" />
             </StackPanel>
         </Grid>
 

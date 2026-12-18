@@ -42,7 +42,7 @@
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="StatusBannerIcon" Symbol="PauseCircle24" FontSize="22" Foreground="{DynamicResource DsCautionBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
                 <TextBlock x:Name="StatusBannerText" Grid.Column="1" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <ui:Button x:Name="StatusBannerActionButton" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
+                <ui:Button x:Name="StatusBannerActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
             </Grid>
         </Border>
 

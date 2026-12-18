@@ -20,7 +20,7 @@
                 <TextBlock Text="{local:Str GalleryPage_Gallery}" Style="{StaticResource PageTitle}" />
                 <TextBlock x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
             </StackPanel>
-            <ui:Button x:Name="PrimaryActionButton" Grid.Column="1" Appearance="Primary" Visibility="Collapsed" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnPrimaryAction" />
+            <ui:Button x:Name="PrimaryActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Appearance="Primary" Visibility="Collapsed" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnPrimaryAction" />
         </Grid>
 
         <Border x:Name="AddedBar" Grid.Row="1" Visibility="Collapsed" Margin="0,0,24,12" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1"
