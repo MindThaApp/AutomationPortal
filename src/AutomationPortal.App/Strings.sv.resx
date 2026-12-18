@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa ännu. Vi meddelar dig</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Skicka feedback</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Skicka feedback</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Skicka feedback eller rapportera ett problem via e-post</value></data>
 </root>

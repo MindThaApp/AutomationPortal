@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>メールでフィードバックを送信するか問題を報告します</value></data>
 </root>

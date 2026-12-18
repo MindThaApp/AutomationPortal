@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro n&apos;est pas encore disponible à l&apos;achat. Nous vous tiendrons informé</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Envoyer des commentaires</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Envoyer des commentaires</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>Envoyer des commentaires ou signaler un problème par e-mail</value></data>
 </root>

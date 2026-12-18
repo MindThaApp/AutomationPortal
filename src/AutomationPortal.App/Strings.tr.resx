@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro henüz satın alınamıyor. Hazır olduğunda size haber vereceğiz</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>Geri bildirim gönder</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>Geri bildirim gönder</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>E-posta ile geri bildirim gönderin veya bir sorun bildirin</value></data>
 </root>

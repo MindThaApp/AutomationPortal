@@ -2808,4 +2808,7 @@
   <data name="Plan_CatalogUnavailable" xml:space="preserve">
     <value>Pro는 아직 구매할 수 없습니다. 준비되면 알려드리겠습니다</value>
   </data>
+  <data name="SettingsPage_SendFeedback" xml:space="preserve"><value>피드백 보내기</value></data>
+  <data name="SettingsPage_SendFeedback_Name" xml:space="preserve"><value>피드백 보내기</value></data>
+  <data name="SettingsPage_SendFeedback_Tip" xml:space="preserve"><value>이메일로 피드백을 보내거나 문제를 신고합니다</value></data>
 </root>
