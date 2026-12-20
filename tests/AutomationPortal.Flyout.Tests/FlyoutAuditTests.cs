@@ -1061,8 +1061,28 @@ public class FlyoutAuditTests
             }
         }
 
+        /// <summary>Copies the app's log files to <c>app-logs</c> next to the test assembly before the data folder goes, so a failed run can be read afterwards. Logs older than a week there are removed.</summary>
+        private void KeepLogs()
+        {
+            try
+            {
+                var keep = System.IO.Path.Combine(AppContext.BaseDirectory, "app-logs");
+                var to = System.IO.Path.Combine(keep, System.IO.Path.GetFileName(Path));
+                foreach (var f in Directory.EnumerateFiles(Path, "*.log", SearchOption.AllDirectories))
+                {
+                    var target = System.IO.Path.Combine(to, System.IO.Path.GetRelativePath(Path, f));
+                    Directory.CreateDirectory(System.IO.Path.GetDirectoryName(target)!);
+                    File.Copy(f, target, overwrite: false);
+                }
+                foreach (var old in new DirectoryInfo(keep).EnumerateDirectories().Where(d => d.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-7)))
+                    old.Delete(recursive: true);
+            }
+            catch { }
+        }
+
         public void Dispose()
         {
+            KeepLogs();
             try { Directory.Delete(Path, recursive: true); } catch { }
         }
     }
