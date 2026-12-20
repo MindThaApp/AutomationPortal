@@ -81,6 +81,7 @@ public sealed class PeekCard : Border
         AutomationProperties.SetName(close, Strings.Get("Peek_Close"));
         AutomationProperties.SetHelpText(close, Strings.Get("Peek_Close_Tip"));
         close.Click += (_, _) => Close();
+        _closeButton = close;
         Grid.SetColumn(close, 1);
         head.Children.Add(close);
         root.Children.Add(head);
@@ -156,6 +157,12 @@ public sealed class PeekCard : Border
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) { Close(); e.Handled = true; }
+            else if (e.Key == Key.Space)
+            {
+                // Space opened the peek (Quick Look), so Space closes it. On a button it still presses that button, but never on key-repeat.
+                if (e.IsRepeat) e.Handled = true;
+                else if (e.OriginalSource is not System.Windows.Controls.Primitives.ButtonBase) { Close(); e.Handled = true; }
+            }
         };
         Loaded += (_, _) => { _host.Library.Changed += OnLibraryChanged; _host.Runs.StateChanged += OnRunStateChanged; };
         Unloaded += (_, _) => { _host.Library.Changed -= OnLibraryChanged; _host.Runs.StateChanged -= OnRunStateChanged; _cts?.Cancel(); };
@@ -185,14 +192,14 @@ public sealed class PeekCard : Border
         PeekResult result;
         try
         {
-            result = await Task.Run(() => ShortcutPeek.RunAsync(_host.Runner, _host.Actions, shortcut, ContentValue.Empty, DescribeStep, cts.Token));
+            result = await Task.Run(() => ShortcutPeek.RunAsync(_host.Runner, _host.Actions, shortcut, ContentValue.Empty, DescribeStep, cts.Token, _host.Library));
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             AppLog.Write("Peek failed: " + ex);
             result = new PeekResult
             {
-                ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Stamp = ShortcutPeek.Stamp(shortcut),
+                ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Stamp = ShortcutPeek.Stamp(shortcut, _host.Library),
                 Outcome = cts.IsCancellationRequested ? PeekOutcome.Cancelled : PeekOutcome.Failed,
                 Steps = Array.Empty<PeekStep>(), Plan = new FileChangePlan(), Error = ex.Message,
             };
@@ -220,7 +227,7 @@ public sealed class PeekCard : Border
         return new PeekInput(
             shortcut?.Name, shortcut is not null && ShortcutPeek.HasSteps(shortcut), _previewing, _result?.Outcome,
             _result?.ChangeCount ?? 0, _result?.CantPreviewCount ?? 0, _result?.Error, _result?.FailedStepTitle, _result?.FailedStepNumber,
-            ChangedSincePeek: shortcut is not null && _result is not null && ShortcutPeek.Stamp(shortcut) != _result.Stamp,
+            ChangedSincePeek: shortcut is not null && _result is not null && ShortcutPeek.Stamp(shortcut, _host.Library) != _result.Stamp,
             RunningNow: shortcut is not null && _host.Runs.IsRunning(shortcut.Id));
     }
 
@@ -351,10 +358,13 @@ public sealed class PeekCard : Border
         Closed?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>Moves focus to the primary button.</summary>
+    private System.Windows.Controls.Control? _closeButton;
+
+    /// <summary>Moves focus to the close button, or to the primary button when that isn't "Run for real" (see <see cref="PeekStateModel.InitialFocusAfterPeek"/>).</summary>
     public void FocusPrimary()
     {
-        if (_buttons.TryGetValue(_model.Primary, out var b) && b.IsVisible && b.IsEnabled) { b.Focus(); Keyboard.Focus(b); }
+        System.Windows.Controls.Control? target = PeekStateModel.InitialFocusAfterPeek(_model) is { } a && _buttons.TryGetValue(a, out var b) ? b : _closeButton;
+        if (target is { IsVisible: true, IsEnabled: true }) { target.Focus(); Keyboard.Focus(target); }
     }
 
     private static Wpf.Ui.Controls.Button MakeButton(string label, SymbolRegular icon, string tip)
