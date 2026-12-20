@@ -236,15 +236,25 @@ public partial class LaunchpadPage : UserControl, IAppPage
         double WidthWith(Func<RadioButton, bool> show)
         {
             foreach (var (chip, label) in chips) label.Visibility = show(chip) ? Visibility.Visible : Visibility.Collapsed;
-            ShelfPill.InvalidateMeasure();
+            // A visibility change only dirties the label until the next layout pass, so dirty the whole pill to measure it now.
+            InvalidateTree(ShelfPill);
             ShelfPill.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             return ShelfPill.DesiredSize.Width;
         }
         var all = WidthWith(_ => true);
         var selected = WidthWith(c => c.IsChecked == true);
-        var fit = ShelfPillFit.Fit(ShelfHeader.ActualWidth, all, selected);
+        // The header grows to its content, so what the switcher may take is what is left of the page beside the stream column.
+        var left = Math.Max(Root.ColumnDefinitions[0].MinWidth, ActualWidth - StreamColumn.Width.Value);
+        var available = left - ShelfHeader.Margin.Left - ShelfHeader.Margin.Right;
+        var fit = ShelfPillFit.Fit(ActualWidth > 0 ? available : 0, all, selected);
         foreach (var (chip, label) in chips)
             label.Visibility = fit == ShelfLabels.All || (fit == ShelfLabels.SelectedOnly && chip.IsChecked == true) ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private static void InvalidateTree(DependencyObject o)
+    {
+        if (o is UIElement e) e.InvalidateMeasure();
+        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(o); i++) InvalidateTree(System.Windows.Media.VisualTreeHelper.GetChild(o, i));
     }
 
     /// <summary>The status line sits beside the shelf switcher, or under it when that would squeeze it into a narrow column.</summary>
