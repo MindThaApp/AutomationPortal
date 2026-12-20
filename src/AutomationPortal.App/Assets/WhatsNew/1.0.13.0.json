@@ -1,0 +1,17 @@
+{
+  "thanks": "Thank you for your feedback and reports. They make every release better.",
+  "fixes": [
+    "When a synced library holds a different copy of a shortcut, the earlier copy is now kept in Versions before it is replaced, so nothing is lost.",
+    "Moving or deleting files again after an interruption now skips what is already done and never overwrites or loses a file.",
+    "Quitting from the tray icon now closes the app reliably, and right-to-left languages and long translations lay out correctly.",
+    "The Welcome window has access keys for every button, including Tour."
+  ],
+  "cards": [
+    {
+      "title": "Safer, easier to follow",
+      "body": "Test a shortcut one step at a time with the step-through dry run, rely on the new loop guard to stop runaway repeats, and use Send feedback in Settings > About to tell us what to improve.",
+      "image": "Assets/automationportal.png",
+      "showMe": "settings"
+    }
+  ]
+}
