@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Buscar ajustes</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filtrar ajustes por nombre, descripción o sección</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>Versión personal</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Ir a una sección</value>
   </data>

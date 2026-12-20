@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>搜尋設定</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>依名稱、說明或區段篩選設定</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>個人版本</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>跳到某個區段</value>
   </data>

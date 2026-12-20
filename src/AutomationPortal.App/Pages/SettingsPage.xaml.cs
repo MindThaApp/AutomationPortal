@@ -320,7 +320,17 @@ public partial class SettingsPage : UserControl, IAppPage
         ModelBest.IsChecked = s.AiModel == AiModelTier.Best;
         ModelDescription.Text = ModelText(s.AiModel);
         var version = Assembly.GetEntryAssembly()?.GetName().Version;
-        VersionText.Text = Strings.Format("SettingsPage_VersionFormat", version is null ? "1.0.0" : $"{version.Major}.{version.Minor}.{version.Build}");
+        var versionLine = Strings.Format("SettingsPage_VersionFormat", version is null ? "1.0.0" : $"{version.Major}.{version.Minor}.{version.Build}");
+        string? stampCommit = null, stampDate = null;
+        if (BuildFlavor.IsPersonalBuild)
+        {
+            foreach (var meta in System.Reflection.CustomAttributeExtensions.GetCustomAttributes<AssemblyMetadataAttribute>(typeof(SettingsPage).Assembly))
+            {
+                if (meta.Key == BuildStamp.CommitKey) stampCommit = meta.Value;
+                else if (meta.Key == BuildStamp.DateKey) stampDate = meta.Value;
+            }
+        }
+        VersionText.Text = BuildStamp.AboutLine(versionLine, BuildFlavor.IsPersonalBuild, Strings.Get("SettingsPage_PersonalBuildNotice"), stampCommit, stampDate);
         ShowTrialLine();
         ShowHotkeyProblems();
         ShowAllowedCallers(s.AllowedCallers ?? new List<string>(), s.AllowedCallerShortcuts ?? new List<string>());

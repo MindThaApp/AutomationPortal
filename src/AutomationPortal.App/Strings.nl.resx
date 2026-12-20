@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Instellingen doorzoeken</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filter instellingen op naam, beschrijving of sectie</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Versie {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>Persoonlijke build</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Naar een onderdeel gaan</value>
   </data>

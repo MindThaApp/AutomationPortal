@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Tìm kiếm cài đặt</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Lọc cài đặt theo tên, mô tả hoặc mục</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Phiên bản {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>Bản dựng cá nhân</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Chuyển đến một mục</value>
   </data>

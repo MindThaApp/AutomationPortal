@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Sök i inställningar</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filtrera inställningar efter namn, beskrivning eller avsnitt</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>Personlig version</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Hoppa till ett avsnitt</value>
   </data>

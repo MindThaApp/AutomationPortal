@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Ayarlarda ara</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Ayarları ada, açıklamaya veya bölüme göre filtrele</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Sürüm {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>Kişisel sürüm</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>Bir bölüme geç</value>
   </data>

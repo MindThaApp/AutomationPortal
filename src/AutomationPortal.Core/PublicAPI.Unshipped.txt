@@ -441,3 +441,8 @@ AutomationPortal.Core.RunFileJournal.WasDeleted(string! path) -> bool
 AutomationPortal.Core.FileChangeKind.MoveLeftSource = 7 -> AutomationPortal.Core.FileChangeKind
 AutomationPortal.Core.RunFileJournal.MoveLeftSource(string! from, string! to, string! sha256) -> void
 AutomationPortal.Core.RunFileJournal.FindMoveLeftSource(string! fromPath) -> (string! Target, string! Sha256)?
+AutomationPortal.Core.BuildStamp
+const AutomationPortal.Core.BuildStamp.CommitKey = "AutomationPortalBuildCommit" -> string!
+const AutomationPortal.Core.BuildStamp.DateKey = "AutomationPortalBuildDate" -> string!
+static AutomationPortal.Core.BuildStamp.Describe(string? commit, string? date) -> string!
+static AutomationPortal.Core.BuildStamp.AboutLine(string! versionLine, bool isPersonal, string! personalNotice, string? commit, string? date) -> string!

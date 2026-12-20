@@ -56,5 +56,25 @@
       <Compile Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
     </ItemGroup>
   </Target>
+  <!-- A personal build records the short commit and the build date for About. Store builds record nothing. -->
+  <Target Name="PersonalBuildStamp" BeforeTargets="GetAssemblyAttributes;CreateGeneratedAssemblyInfoInputsCache;GenerateAssemblyInfo;CoreCompile" Condition="'$(PersonalBuild)' == 'true'">
+    <Exec Command="git -C &quot;$(MSBuildProjectDirectory)&quot; rev-parse --short=8 HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_ApCommit" />
+    </Exec>
+    <PropertyGroup>
+      <_ApCommit Condition="'$(_ApCommit)' != '' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(_ApCommit)', '^[0-9a-f]{4,12}$'))"></_ApCommit>
+      <_ApDate>$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))</_ApDate>
+    </PropertyGroup>
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(_ApCommit)' != ''">
+        <_Parameter1>AutomationPortalBuildCommit</_Parameter1>
+        <_Parameter2>$(_ApCommit)</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>AutomationPortalBuildDate</_Parameter1>
+        <_Parameter2>$(_ApDate)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
 </Project>
 

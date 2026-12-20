@@ -1701,6 +1701,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>सेटिंग्स खोजें</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>नाम, विवरण या अनुभाग के अनुसार सेटिंग्स फ़िल्टर करें</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>संस्करण {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>व्यक्तिगत बिल्ड</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve">
     <value>किसी अनुभाग पर जाएँ</value>
   </data>

@@ -584,6 +584,7 @@
   <data name="SettingsPage_SearchSettings" xml:space="preserve"><value>Search settings</value></data>
   <data name="SettingsPage_SearchSettings_Tip" xml:space="preserve"><value>Filter settings by name, description, or section</value></data>
   <data name="SettingsPage_VersionFormat" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="SettingsPage_PersonalBuildNotice" xml:space="preserve"><value>Personal build</value></data>
   <data name="SettingsPage_JumpToASection_Name" xml:space="preserve"><value>Jump to a section</value></data>
   <data name="SettingsPage_General" xml:space="preserve"><value>General</value></data>
   <data name="SettingsPage_StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
