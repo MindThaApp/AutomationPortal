@@ -36,12 +36,12 @@
             <!-- The pages that are not shelves: icon buttons (label when there is room), tooltips carry the explanation. Names, tips and which one is current come from NavigationStateModel. -->
             <ui:TitleBar.TrailingContent>
                 <StackPanel x:Name="NavStrip" Orientation="Horizontal" AutomationProperties.Name="{local:Str Nav_Strip_Name}" AutomationProperties.AutomationId="NavStrip">
-                    <ui:Button x:Name="NavTrialButton" Visibility="Collapsed" Icon="{ui:SymbolIcon Premium24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavTrialClick" AutomationProperties.AutomationId="NavTrialChip" />
-                    <ui:Button x:Name="NavAutomationsButton" Tag="Automations" Icon="{ui:SymbolIcon FlashAuto24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavAutomationsButton" />
-                    <ui:Button x:Name="NavHistoryButton" Tag="History" Icon="{ui:SymbolIcon History24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavHistoryButton" />
+                    <ui:Button x:Name="NavTrialButton" Visibility="Collapsed" Icon="{ui:SymbolIcon Premium24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavTrialClick" AutomationProperties.AutomationId="NavTrialChip" AutomationProperties.Name="{local:Str Trial_ChipTip}" ToolTip="{local:Str Trial_ChipTip}" />
+                    <ui:Button x:Name="NavAutomationsButton" Tag="Automations" Icon="{ui:SymbolIcon FlashAuto24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavAutomationsButton" AutomationProperties.Name="{local:Str AutomationsPage_Automations}" ToolTip="{local:Str MainWindow_Automations_Tip}" />
+                    <ui:Button x:Name="NavHistoryButton" Tag="History" Icon="{ui:SymbolIcon History24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavHistoryButton" AutomationProperties.Name="{local:Str MainWindow_RunHistory}" ToolTip="{local:Str MainWindow_RunHistory_Tip}" />
                     <ui:Button x:Name="NavMoreButton" Visibility="Collapsed" Icon="{ui:SymbolIcon MoreHorizontal24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavMoreClick"
                                AutomationProperties.AutomationId="NavMoreButton" AutomationProperties.Name="{local:Str Nav_More}" AutomationProperties.HelpText="{local:Str Nav_More_Tip}" ToolTip="{local:Str Nav_More_Tip}" />
-                    <ui:Button x:Name="NavSettingsButton" Tag="Settings" Icon="{ui:SymbolIcon Settings24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavSettingsButton" />
+                    <ui:Button x:Name="NavSettingsButton" Tag="Settings" Icon="{ui:SymbolIcon Settings24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavSettingsButton" AutomationProperties.Name="{local:Str SettingsPage_Settings}" ToolTip="{local:Str MainWindow_Settings_Tip}" />
                 </StackPanel>
             </ui:TitleBar.TrailingContent>
         </ui:TitleBar>
