@@ -30,7 +30,9 @@ public sealed class PeekCard : Border
     private readonly ScrollViewer _stepsScroll;
     private readonly Border _details = new();
     private readonly TextBox _detailsText;
-    private readonly UniformGrid _actions = new() { Rows = 1, Margin = new Thickness(0, 12, 0, 0) };
+    // The primary action on a full-width row; the others share the row below in equal widths, so long labels still fit.
+    private readonly StackPanel _actions = new() { Margin = new Thickness(0, 12, 0, 0) };
+    private readonly UniformGrid _secondary = new() { Rows = 1, Margin = new Thickness(0, 6, 0, 0) };
     private readonly Dictionary<PeekAction, Wpf.Ui.Controls.Button> _buttons = new();
     private CancellationTokenSource? _cts;
     private PeekResult? _result;
@@ -101,6 +103,7 @@ public sealed class PeekCard : Border
             Content = _steps, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             Margin = new Thickness(0, 10, 0, 0), Focusable = false,
         };
+        _steps.Margin = new Thickness(0, 0, 12, 0);   // keeps the text clear of the overlay scroll bar
         AutomationProperties.SetName(_stepsScroll, Strings.Get("Peek_StepsList_Name"));
         Grid.SetRow(_stepsScroll, 3);
         root.Children.Add(_stepsScroll);
@@ -200,8 +203,16 @@ public sealed class PeekCard : Border
         Evaluate();
     }
 
-    private string? DescribeStep(ActionInstance x) =>
-        _host.Actions.Describe(x.ActionId) is { } d ? AutomationSentence.RenderSummary(d.SummarySegments, d.Parameters, x.Parameters) : null;
+    /// <summary>The step's sentence, or null (the action's title) when a token holds text with variables in it: the sentence would
+    /// drop them and read "It's . Right now it's ,".</summary>
+    private string? DescribeStep(ActionInstance x)
+    {
+        if (_host.Actions.Describe(x.ActionId) is not { } d) return null;
+        foreach (var seg in d.SummarySegments)
+            if (seg.IsToken && seg.ParamKey is { } key && x.Parameters.TryGetValue(key, out var v) && v is TextValue t && t.Parts.Any(p => p.Var is not null))
+                return null;
+        return AutomationSentence.RenderSummary(d.SummarySegments, d.Parameters, x.Parameters);
+    }
 
     private PeekInput Input()
     {
@@ -230,6 +241,7 @@ public sealed class PeekCard : Border
         _detailsText.Text = _model.ShowDetails ? _result?.Error ?? "" : "";
 
         _actions.Children.Clear();
+        _secondary.Children.Clear();
         foreach (var c in _model.Controls.Where(c => c.Visible))
         {
             var b = _buttons[c.Action];
@@ -239,9 +251,10 @@ public sealed class PeekCard : Border
             AutomationProperties.SetName(b, c.Label);
             AutomationProperties.SetHelpText(b, c.Tip);
             b.Appearance = c.Action == _model.Primary ? ControlAppearance.Primary : ControlAppearance.Secondary;
-            _actions.Children.Add(b);
+            (c.Action == _model.Primary ? _actions : (Panel)_secondary).Children.Add(b);
         }
-        _actions.Columns = _actions.Children.Count;
+        _secondary.Columns = Math.Max(1, _secondary.Children.Count);
+        if (_secondary.Children.Count > 0) _actions.Children.Add(_secondary);
     }
 
     private void ShowSteps()
