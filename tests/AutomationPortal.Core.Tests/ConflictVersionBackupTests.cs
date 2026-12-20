@@ -29,6 +29,8 @@ public sealed class ConflictVersionBackupTests : IDisposable
 
         var versions = lib.Versions.List(id);
         Assert.Equal(2, versions.Count);
+        Assert.Contains(versions, v => v.Name == "Main Copy");
+        Assert.Contains(versions, v => v.Name == "Conflict Copy");
     }
 
     [Fact]
@@ -81,6 +83,7 @@ public sealed class ConflictVersionBackupTests : IDisposable
         }
 
         Assert.Equal("Saved Despite Lock", lib.All.FirstOrDefault(x => x.Id == id)?.Name);
-        Assert.NotEmpty(lib.Versions.List(id));
+        Assert.Contains(lib.Versions.List(id), v => v.Name == "Main Copy");
+        Assert.Contains("Saved Despite Lock", File.ReadAllText(Paths.ShortcutFile(id)));
     }
 }

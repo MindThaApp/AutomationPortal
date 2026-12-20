@@ -175,7 +175,8 @@ public sealed class ShortcutVersions
                     TryDeleteOwn(shortcutId, path);
                     throw;
                 }
-                _keptHere[shortcutId] = (Path.GetFileName(path), now);
+                // A kept conflicting copy (merge: false) must not start the window that lets the main file go unkept.
+                if (merge) _keptHere[shortcutId] = (Path.GetFileName(path), now);
                 return true;
             }
             throw new LibraryException("A version couldn't be saved: too many versions with the same time.");
