@@ -51,7 +51,7 @@ public partial class App : Application
         }
 
         // One copy per user: later launches hand their command line to the first one and leave.
-        var instance = new InstanceCoordinator(InstanceNames.For(dataRoot));
+        var instance = new InstanceCoordinator(InstanceNames.ForThisInstall(dataRoot));   // a portable copy has a name of its own
         if (!instance.IsPrimary)
         {
             var delivered = instance.Forward(args);

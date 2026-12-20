@@ -20,7 +20,7 @@ internal sealed class CliHost : IDisposable
     public CliHost(string? dataRoot)
     {
         UserFolders.UseRoot(dataRoot);
-        var basePaths = string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.Default : AutomationPortalPaths.ForRoot(dataRoot);
+        var basePaths = ResolveBasePaths(dataRoot, PortableMode.MarkerOnly);
         BasePaths = basePaths;
         var settings = new JsonSettingsStore(basePaths);
         var paths = string.IsNullOrWhiteSpace(settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(settings.Current.LibraryFolder);
@@ -52,6 +52,12 @@ internal sealed class CliHost : IDisposable
             RunChanges = id => new FileJournal(paths).Read(id)?.Changes,
         };
     }
+
+    /// <summary>An explicit root wins; else the Data folder beside the exe when the portable marker is there; else the real folders.</summary>
+    internal static AutomationPortalPaths ResolveBasePaths(string? dataRoot, DataLocation markerOnly) =>
+        !string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.ForRoot(dataRoot)
+        : markerOnly.PortableRoot is { } portable ? AutomationPortalPaths.ForPortableRoot(portable)
+        : AutomationPortalPaths.Default;
 
     public void Dispose()
     {

@@ -28,8 +28,11 @@ internal sealed class CrashReporting : IDisposable
     public static CrashReporting? Current { get; private set; }
 
     public static CrashReporting Create(string? dataRoot, bool sandbox) =>
-        Current = new CrashReporting(!string.IsNullOrWhiteSpace(dataRoot) || sandbox
-            || Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS") == "1");
+        Current = new CrashReporting(IsBlocked(dataRoot, sandbox, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS")));
+
+    /// <summary>Only a throwaway root, a shell sandbox or the opt-out variable block reports. A portable run (marker beside the exe) is a normal session and is not blocked.</summary>
+    internal static bool IsBlocked(string? explicitDataRoot, bool sandbox, string? noReportsVariable) =>
+        !string.IsNullOrWhiteSpace(explicitDataRoot) || sandbox || noReportsVariable == "1";
 
     /// <summary>Whether this build can send reports at all (a DSN is set). The first-run choice and the Settings toggle show only then.</summary>
     public static bool IsAvailable => Dsn.Length > 0;
