@@ -122,6 +122,7 @@ public sealed class DayStreamDropTests : IDisposable
             {
                 var peer = UIElementAutomationPeer.CreatePeerForElement(stream);
                 Assert.Null(peer.GetPattern(PatternInterface.Value));
+                Assert.Throws<InvalidOperationException>(() => ((IValueProvider)peer).SetValue("schedule shortcut " + shortcut.Name));
                 Assert.False(stream.DropByAutomation("schedule shortcut " + shortcut.Name));
                 Assert.False(stream.IsScheduling);
             }

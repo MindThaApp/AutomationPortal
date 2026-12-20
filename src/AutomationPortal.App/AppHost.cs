@@ -203,7 +203,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     /// Developer and test mode only: a throwaway data root together with <c>--show</c> (the way the screenshot harness starts the app).
     /// It switches on the UI Automation route that hands a shortcut to the day stream's drop; a normal session never has it.
     /// </summary>
-    internal bool AutomationDropRouteEnabled => _customDataRoot && ArgValue(_args, "--show") is not null;
+    internal bool AutomationDropRouteEnabled => Logic.AutomationRoute.IsEnabled(_customDataRoot, ArgValue(_args, "--show"));
     private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
