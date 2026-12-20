@@ -51,10 +51,10 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
         _day = day.Date;
         CornerRadius = (CornerRadius)Application.Current.FindResource("DsRadiusCard");
         BorderThickness = new Thickness(1);
-        Padding = new Thickness(14, 10, 10, 12);
         Margin = new Thickness(12, 52, 12, 0);
         VerticalAlignment = VerticalAlignment.Top;
-        SetResourceReference(BackgroundProperty, "DsCardBrush");
+        // The card colour is translucent over the window: it sits on a solid floor so the rows behind never show through.
+        SetResourceReference(BackgroundProperty, "ApplicationBackgroundBrush");
         SetResourceReference(BorderBrushProperty, "DsStrokeBrush");
         Effect = HighContrast.Shadow(24, 4, 0.22);
         Focusable = false;
@@ -143,7 +143,9 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
         actions.Children.Add(_more);
         root.Children.Add(actions);
 
-        Child = root;
+        var face = new System.Windows.Controls.Border { Padding = new Thickness(14, 10, 10, 12), Child = root, CornerRadius = (CornerRadius)Application.Current.FindResource("DsRadiusCard") };
+        face.SetResourceReference(BackgroundProperty, "DsCardBrush");
+        Child = face;
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) { Close(); e.Handled = true; }
