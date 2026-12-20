@@ -72,13 +72,14 @@
                 <Border Grid.Row="2" Grid.ColumnSpan="4" Margin="0,6,0,0" Height="{Binding ActualHeight, ElementName=Actions}" IsHitTestVisible="False" />
                 <!-- At rest the bottom row says what the shortcut touches (family) and its hotkey; Run and Edit take its place on hover and selection. -->
                 <Grid x:Name="InfoRow" Grid.Row="2" Grid.ColumnSpan="4" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <Border x:Name="FamilyChip" HorizontalAlignment="Left" VerticalAlignment="Bottom" Padding="6,1" BorderThickness="1" CornerRadius="{DynamicResource DsRadiusControl}" BorderBrush="Transparent"
                             AutomationProperties.Name="{Binding FamilyName}" AutomationProperties.HelpText="{Binding FamilyTip}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding FamilyName}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
                     </Border>
-                    <Border x:Name="Keycap" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="5,1" BorderThickness="1" CornerRadius="4" Margin="6,0,0,0"
+                    <Border x:Name="Keycap" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="5,1" BorderThickness="1" CornerRadius="4" Margin="6,0,0,0"
                             BorderBrush="{DynamicResource DsStrokeLipBrush}" Background="{DynamicResource DsHoverBrush}" AutomationProperties.Name="{Binding HotkeyText}">
                         <TextBlock Text="{Binding HotkeyText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxWidth="86" />
                     </Border>

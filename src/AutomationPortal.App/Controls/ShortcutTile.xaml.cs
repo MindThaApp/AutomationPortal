@@ -232,7 +232,6 @@ public partial class ShortcutTile : UserControl
         Actions.Visibility = explicitActions ? Visibility.Visible : Visibility.Collapsed;
         InfoRow.Visibility = explicitActions ? Visibility.Visible : Visibility.Collapsed;
         Keycap.Visibility = string.IsNullOrWhiteSpace(t.HotkeyText) ? Visibility.Collapsed : Visibility.Visible;
-        FamilyChip.Margin = Keycap.Visibility == Visibility.Visible ? new Thickness(0, 0, 92, 0) : new Thickness(0);
         if (AutomationPortal.Editor.HighContrast.Active)
         {
             Chip.Background = SystemColors.HighlightBrush;
