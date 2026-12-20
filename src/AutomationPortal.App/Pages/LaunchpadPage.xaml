@@ -70,7 +70,7 @@
                                  AutomationProperties.Name="{local:Str QuickPanelWindow_Pinned}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_Pinned}" ToolTip="{local:Str Launchpad_Tip_Pinned}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Symbol="Pin20" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="{local:Str QuickPanelWindow_Pinned}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="PinnedLabel" Text="{local:Str QuickPanelWindow_Pinned}" Margin="7,0,0,0" VerticalAlignment="Center" />
                             <TextBlock x:Name="PinnedCount" Margin="6,0,0,0" VerticalAlignment="Center" Opacity="0.75" Typography.NumeralAlignment="Tabular" />
                         </StackPanel>
                     </RadioButton>
@@ -78,7 +78,7 @@
                                  AutomationProperties.Name="{local:Str Launchpad_Shelf_All}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_All}" ToolTip="{local:Str Launchpad_Tip_All}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Symbol="Apps20" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="{local:Str Launchpad_Shelf_All}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="AllLabel" Text="{local:Str Launchpad_Shelf_All}" Margin="7,0,0,0" VerticalAlignment="Center" />
                             <TextBlock x:Name="AllCount" Margin="6,0,0,0" VerticalAlignment="Center" Opacity="0.75" Typography.NumeralAlignment="Tabular" />
                         </StackPanel>
                     </RadioButton>
@@ -86,14 +86,14 @@
                                  AutomationProperties.Name="{local:Str SnippetsPage_Snippets}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_Snippets}" ToolTip="{local:Str Launchpad_Tip_Snippets}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Symbol="TextT24" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="{local:Str SnippetsPage_Snippets}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="SnippetsLabel" Text="{local:Str SnippetsPage_Snippets}" Margin="7,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="GalleryShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="Gallery" AutomationProperties.AcceleratorKey="Ctrl+4"
                                  AutomationProperties.Name="{local:Str GalleryPage_Gallery}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_Gallery}" ToolTip="{local:Str Launchpad_Tip_Gallery}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Symbol="Library24" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="{local:Str GalleryPage_Gallery}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="GalleryLabel" Text="{local:Str GalleryPage_Gallery}" Margin="7,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>

@@ -29,6 +29,7 @@ public partial class LaunchpadPage : UserControl, IAppPage
         Stream.CloseRequested += (_, _) => SetStreamOverlay(false);
         SizeChanged += (_, _) => UpdateStreamLayout();
         ShelfHeader.SizeChanged += (_, e) => { if (e.WidthChanged) FitShelfHeader(); };
+        foreach (var chip in new[] { PinnedShelf, AllShelf, SnippetsShelf, GalleryShelf }) chip.Checked += (_, _) => FitShelfHeader();
         // A click outside the opened stream closes it, like any flyout.
         PreviewMouseDown += (_, e) =>
         {
@@ -118,6 +119,7 @@ public partial class LaunchpadPage : UserControl, IAppPage
         var snippets = _host.Library.Snippets.Count;
         PinnedCount.Text = pinned.ToString();
         AllCount.Text = all.Count.ToString();
+        FitShelfHeader();
         PinnedShelf.IsChecked = nav.HighlightedShelf == LaunchpadShelf.Pinned;
         AllShelf.IsChecked = nav.HighlightedShelf == LaunchpadShelf.All;
         SnippetsShelf.IsChecked = nav.HighlightedShelf == LaunchpadShelf.Snippets;
@@ -227,9 +229,28 @@ public partial class LaunchpadPage : UserControl, IAppPage
         Stream.SetLayout(narrow, overlay);
     }
 
+    /// <summary>In a narrow window the shelf labels give way to icons and counts (see <see cref="ShelfPillFit"/>); the names stay in each chip's tooltip and automation name.</summary>
+    private void FitShelfLabels()
+    {
+        var chips = new[] { (PinnedShelf, PinnedLabel), (AllShelf, AllLabel), (SnippetsShelf, SnippetsLabel), (GalleryShelf, GalleryLabel) };
+        double WidthWith(Func<RadioButton, bool> show)
+        {
+            foreach (var (chip, label) in chips) label.Visibility = show(chip) ? Visibility.Visible : Visibility.Collapsed;
+            ShelfPill.InvalidateMeasure();
+            ShelfPill.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return ShelfPill.DesiredSize.Width;
+        }
+        var all = WidthWith(_ => true);
+        var selected = WidthWith(c => c.IsChecked == true);
+        var fit = ShelfPillFit.Fit(ShelfHeader.ActualWidth, all, selected);
+        foreach (var (chip, label) in chips)
+            label.Visibility = fit == ShelfLabels.All || (fit == ShelfLabels.SelectedOnly && chip.IsChecked == true) ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     /// <summary>The status line sits beside the shelf switcher, or under it when that would squeeze it into a narrow column.</summary>
     private void FitShelfHeader()
     {
+        FitShelfLabels();
         ShelfPill.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var room = ShelfHeader.ActualWidth - ShelfPill.DesiredSize.Width - 16;
         var below = ShelfHeader.ActualWidth > 0 && room < 260;

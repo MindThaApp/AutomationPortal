@@ -356,3 +356,38 @@ public class TileInfoFitTests
         Assert.Equal((ChipFit.Name, double.PositiveInfinity), TileInfoFit.Fit(0, 70, 24, 16, 40, 6));
     }
 }
+
+public class ShelfPillFitTests
+{
+    [Theory]
+    [InlineData(500, 420, 300, ShelfLabels.All)]       // wide window: every label
+    [InlineData(420, 420, 300, ShelfLabels.All)]
+    [InlineData(344, 420, 300, ShelfLabels.SelectedOnly)]   // 480 px window: only the lit shelf names itself
+    [InlineData(250, 420, 300, ShelfLabels.None)]      // narrower still: icons and counts
+    [InlineData(0, 420, 300, ShelfLabels.All)]         // not laid out yet
+    public void Labels_give_way_before_anything_is_cut_off(double available, double all, double selected, ShelfLabels expected) =>
+        Assert.Equal(expected, ShelfPillFit.Fit(available, all, selected));
+
+    [Fact]
+    public void Every_shelf_label_can_collapse_and_every_chip_keeps_its_name_and_tooltip()
+    {
+        var xaml = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "src", "AutomationPortal.App", "Pages", "LaunchpadPage.xaml"));
+        foreach (var label in new[] { "PinnedLabel", "AllLabel", "SnippetsLabel", "GalleryLabel" }) Assert.Contains($"x:Name=\"{label}\"", xaml);
+        foreach (var chip in new[] { "PinnedShelf", "AllShelf", "SnippetsShelf", "GalleryShelf" })
+        {
+            var start = xaml.IndexOf($"x:Name=\"{chip}\"", StringComparison.Ordinal);
+            var tag = xaml[start..xaml.IndexOf('>', start)];
+            Assert.Contains("AutomationProperties.Name=", tag);
+            Assert.Contains("ToolTip=", tag);
+        }
+        var code = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "src", "AutomationPortal.App", "Pages", "LaunchpadPage.xaml.cs"));
+        Assert.Contains("ShelfPillFit.Fit(", code);
+    }
+
+    private static string RepoRoot()
+    {
+        for (var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            if (System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "src", "AutomationPortal.App"))) return dir.FullName;
+        throw new InvalidOperationException("Repository root not found.");
+    }
+}
