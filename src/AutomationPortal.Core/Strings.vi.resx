@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Điều kiện chỉ có thể dùng ở nơi cần một phép so sánh.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Hình ảnh trong khay nhớ tạm</value></data>
 </root>

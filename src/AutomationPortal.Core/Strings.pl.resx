@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Warunki można używać tylko tam, gdzie oczekiwane jest porównanie.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Obraz w schowku</value></data>
 </root>

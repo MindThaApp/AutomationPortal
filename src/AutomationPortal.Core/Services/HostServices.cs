@@ -206,6 +206,8 @@ public interface IKeyValueStore
 public interface IClipboardService
 {
     Task<ContentValue> GetAsync();
+    /// <summary>Like <see cref="GetAsync"/> but never writes a file (an image on the clipboard comes back as a short text saying so). Used while previewing.</summary>
+    Task<ContentValue> GetWithoutWritingAsync() => GetAsync();
     Task SetAsync(ContentValue value);
     Task ClearAsync();
     /// <summary>Opaque copy of every format currently on the clipboard (null when it is empty).</summary>

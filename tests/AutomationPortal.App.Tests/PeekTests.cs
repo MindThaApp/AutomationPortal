@@ -352,4 +352,90 @@ public class PeekTests
         Assert.Contains("a.txt", text);
         Assert.Contains(PeekStateModel.Reason(PeekReason.Clipboard), text);
     }
-}
+
+    // ---- Shift+Enter in Quick Run, focus after a peek, staleness through nested shortcuts ----------------
+
+    [Theory]
+    [InlineData(true, false, true, false, QuickRunEnterAction.Peek)]
+    [InlineData(true, false, false, false, QuickRunEnterAction.Ignore)]   // not a shortcut row
+    [InlineData(true, false, true, true, QuickRunEnterAction.Ignore)]     // typing input for a locked row
+    [InlineData(true, true, true, false, QuickRunEnterAction.Ignore)]
+    [InlineData(false, false, true, false, QuickRunEnterAction.Run)]
+    [InlineData(false, true, true, false, QuickRunEnterAction.Edit)]
+    public void Enter_decides_by_modifiers_and_state(bool shift, bool ctrl, bool row, bool locked, QuickRunEnterAction expected) =>
+        Assert.Equal(expected, QuickRunEnterKey.Decide(shift, ctrl, row, locked));
+
+    [Fact]
+    public void Shift_enter_never_runs_in_any_state()
+    {
+        foreach (var ctrl in new[] { false, true })
+            foreach (var row in new[] { false, true })
+                foreach (var locked in new[] { false, true })
+                    Assert.NotEqual(QuickRunEnterAction.Run, QuickRunEnterKey.Decide(true, ctrl, row, locked));
+    }
+
+    public static IEnumerable<object[]> EveryStateForFocus() => EveryState();
+
+    [Theory]
+    [MemberData(nameof(EveryStateForFocus))]
+    public void After_a_peek_focus_never_lands_on_run_for_real(PeekState expected, PeekInput input)
+    {
+        var m = PeekStateModel.Evaluate(input);
+        var focus = PeekStateModel.InitialFocusAfterPeek(m);
+        Assert.NotEqual(PeekAction.RunForReal, focus);
+        if (m.Primary == PeekAction.RunForReal) Assert.Null(focus);           // the close button gets it
+        else Assert.Equal(m.Primary, focus);
+    }
+
+    private static InMemoryShortcutLibrary Lib() => new();
+
+    private static Shortcut Calls(string name, Shortcut target)
+    {
+        var s = new ShortcutBuilder(name);
+        s.Add("flow.runShortcut", ("shortcut", ParamValue.Text(target.Id.ToString("D"))));
+        return s.Build();
+    }
+
+    [Fact]
+    public void Editing_a_nested_shortcut_changes_the_stamp_and_the_peek_is_changed_since_peek()
+    {
+        var lib = Lib();
+        var inner = new ShortcutBuilder("Inner");
+        var uid = inner.Add("file.rename", ("pattern", "{name}-x"));
+        var innerShortcut = inner.Build();
+        var outer = Calls("Outer", innerShortcut);
+        lib.Save(innerShortcut); lib.Save(outer);
+
+        var before = ShortcutPeek.Stamp(outer, lib);
+        Assert.Equal(before, ShortcutPeek.Stamp(outer, lib));                   // steady while nothing changes
+        Assert.NotEqual(ShortcutPeek.Stamp(outer), before);                     // the nested part is in it
+
+        var edited = innerShortcut.Clone();
+        edited.FindAction(uid)!.Parameters["pattern"] = ParamValue.Text("{name}-y");
+        lib.Save(edited);
+        var after = ShortcutPeek.Stamp(outer, lib);
+        Assert.NotEqual(before, after);
+
+        var m = PeekStateModel.Evaluate(In(changed: after != before));
+        Assert.Equal(PeekState.ChangedSincePeek, m.State);
+        Assert.False(m.Control(PeekAction.RunForReal).Enabled);
+        Assert.Equal(PeekAction.PeekAgain, m.Primary);
+    }
+
+    [Fact]
+    public void Shortcuts_that_call_each_other_or_themselves_do_not_hang_the_stamp()
+    {
+        var lib = Lib();
+        var a = new ShortcutBuilder("A").Build();
+        var b = new ShortcutBuilder("B").Build();
+        a.Actions.Add(new ActionInstance { ActionId = "flow.runShortcut", Parameters = { ["shortcut"] = ParamValue.Text(b.Id.ToString("D")) } });
+        b.Actions.Add(new ActionInstance { ActionId = "flow.runShortcut", Parameters = { ["shortcut"] = ParamValue.Text(a.Id.ToString("D")) } });
+        var self = new ShortcutBuilder("Self").Build();
+        self.Actions.Add(new ActionInstance { ActionId = "flow.runShortcut", Parameters = { ["shortcut"] = ParamValue.Text(self.Id.ToString("D")) } });
+        lib.Save(a); lib.Save(b); lib.Save(self);
+
+        var stampA = ShortcutPeek.Stamp(a, lib);
+        var stampSelf = ShortcutPeek.Stamp(self, lib);
+        Assert.Equal(stampA, ShortcutPeek.Stamp(a, lib));
+        Assert.Equal(stampSelf, ShortcutPeek.Stamp(self, lib));
+    }}

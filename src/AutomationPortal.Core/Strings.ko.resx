@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>조건은 비교가 필요한 곳에서만 사용할 수 있습니다.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>클립보드의 이미지</value></data>
 </root>

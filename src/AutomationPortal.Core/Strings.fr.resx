@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Les conditions ne peuvent être utilisées que là où une comparaison est attendue.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Image dans le presse-papiers</value></data>
 </root>

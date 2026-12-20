@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Logic;
@@ -114,16 +115,44 @@ public static class ShortcutPeek
         shortcut.Actions.Any(a => !a.Disabled && !a.ActionId.Equals(FlowIds.Comment, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>What a peek depends on: the steps and what the shortcut does when it has no input. Any edit to either changes it.</summary>
-    public static string Stamp(Shortcut shortcut) => LinkPolicy.StepsHash(shortcut) + "|" + shortcut.WhenNoInput;
+    public static string Stamp(Shortcut shortcut, IShortcutLibrary? library = null)
+    {
+        var stamp = LinkPolicy.StepsHash(shortcut) + "|" + shortcut.WhenNoInput;
+        if (library is null) return stamp;
+        var nested = new StringBuilder();
+        var seen = new HashSet<Guid> { shortcut.Id };
+        Collect(shortcut, library, 1, seen, nested);
+        return nested.Length == 0 ? stamp : stamp + "|" + nested;
+    }
+
+    /// <summary>Adds the steps hash of every shortcut reachable through Run Shortcut steps, once each, down to the engine's nesting limit.</summary>
+    private static void Collect(Shortcut shortcut, IShortcutLibrary library, int depth, HashSet<Guid> seen, StringBuilder into)
+    {
+        if (depth > ShortcutRunner.MaxDepth) return;
+        foreach (var step in shortcut.Actions)
+        {
+            if (!step.ActionId.Equals(FlowIds.RunShortcut, StringComparison.OrdinalIgnoreCase)) continue;
+            if (!step.Parameters.TryGetValue("shortcut", out var value) || value is null) continue;
+            if (value is TextValue t && t.Parts.Any(p => p.Var is not null)) continue;   // chosen while running: can't be followed
+            var key = value.ToLiteralText();
+            if (string.IsNullOrWhiteSpace(key)) continue;
+            var target = Guid.TryParse(key, out var id) ? library.GetById(id) : library.FindByName(key);
+            target ??= library.FindByName(key);
+            if (target is null) { into.Append("missing:").Append(key).Append(';'); continue; }
+            if (!seen.Add(target.Id)) continue;
+            into.Append(target.Id.ToString("N")).Append(':').Append(LinkPolicy.StepsHash(target)).Append(';');
+            Collect(target, library, depth + 1, seen, into);
+        }
+    }
 
     private static readonly HashSet<string> FlowSteps = new(StringComparer.OrdinalIgnoreCase) { FlowIds.If, FlowIds.Repeat, FlowIds.RepeatEach };
 
     /// <summary>Runs the peek. Steps are listed in the order they were first reached; steps never reached aren't listed.</summary>
     public static async Task<PeekResult> RunAsync(IShortcutRunner runner, ActionRegistry actions, Shortcut shortcut, ContentValue input,
-        Func<ActionInstance, string?>? describeStep = null, CancellationToken ct = default)
+        Func<ActionInstance, string?>? describeStep = null, CancellationToken ct = default, IShortcutLibrary? library = null)
     {
         var plan = new FileChangePlan();
-        var stamp = Stamp(shortcut);
+        var stamp = Stamp(shortcut, library);
         var watch = new Watch(plan);
         var result = await runner.RunAsync(shortcut, input, new RunOptions
         {

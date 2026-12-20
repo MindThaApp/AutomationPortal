@@ -150,6 +150,12 @@ public static class PeekStateModel
         return new PeekModel(state, title, status, caution, primary, ordered, showSteps, state == PeekState.Failed, state == PeekState.Previewing);
     }
 
+    /// <summary>
+    /// Where focus goes when a peek has finished: null means the card's close button, which is used whenever the primary action
+    /// would run the shortcut for real (so the key that opened the peek, or key-repeat, can't start a run); otherwise the primary action.
+    /// </summary>
+    public static PeekAction? InitialFocusAfterPeek(PeekModel model) => model.Primary == PeekAction.RunForReal ? null : model.Primary;
+
     public static string Items(int n) => n == 1 ? Strings.Get("Peek_Items_One") : Strings.Format("Peek_Items_Many", n);
     public static string Steps(int n) => n == 1 ? Strings.Get("Peek_Steps_One") : Strings.Format("Peek_Steps_Many", n);
 
