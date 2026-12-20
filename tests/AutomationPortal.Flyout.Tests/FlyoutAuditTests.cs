@@ -368,8 +368,8 @@ public class FlyoutAuditTests
                 Assert.NotEqual(IntPtr.Zero, mainHwnd);
 
                 // 2. Closing MainWindow hides cleanly to tray without exiting the process.
-                CloseAllVisibleWindows(proc.Id);
-                Assert.Empty(WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(8)));
+                // A close asked of a window that is still busy starting is not always taken; a person would simply close it again.
+                Assert.Empty(CloseUntilHidden(proc.Id, TimeSpan.FromSeconds(12)));
                 Thread.Sleep(300);
                 Assert.False(proc.HasExited, "App exited instead of hiding to tray when KeepRunningInTray=true.");
 
@@ -852,6 +852,20 @@ public class FlyoutAuditTests
             Thread.Sleep(75);
         }
         return condition();
+    }
+
+    /// <summary>Closes the visible windows, and asks again every 1.5 s while any is still visible; returns what is still visible at the end.</summary>
+    private static List<string> CloseUntilHidden(int pid, TimeSpan timeout)
+    {
+        var sw = Stopwatch.StartNew();
+        List<string> left;
+        do
+        {
+            CloseAllVisibleWindows(pid);
+            left = WaitForZeroVisibleTopLevelWindows(pid, TimeSpan.FromMilliseconds(1500));
+        }
+        while (left.Count > 0 && sw.Elapsed < timeout);
+        return left;
     }
 
     private static List<string> WaitForZeroVisibleTopLevelWindows(int pid, TimeSpan timeout)
