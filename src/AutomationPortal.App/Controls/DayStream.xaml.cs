@@ -14,8 +14,8 @@ using AutomationPortal.Core;
 using AutomationPortal.Editor;
 using Wpf.Ui.Controls;
 using Button = System.Windows.Controls.Button;
-using TextBlock = System.Windows.Controls.TextBlock;
 using TextBox = System.Windows.Controls.TextBox;
+using Automation = AutomationPortal.Core.Automation;
 
 namespace AutomationPortal.App.Controls;
 
@@ -239,6 +239,7 @@ public partial class DayStream : UserControl
         _model = model;
 
         StreamPanel.Visibility = model.ShowRail ? Visibility.Collapsed : Visibility.Visible;
+        Underlay.Visibility = _overlayOpen && !model.ShowRail ? Visibility.Visible : Visibility.Collapsed;
         Rail.Visibility = model.ShowRail ? Visibility.Visible : Visibility.Collapsed;
         AutomationProperties.SetName(Rail, Strings.Format("DayStream_Rail_Name", model.StatusLine));
         AutomationProperties.SetHelpText(Rail, model.PrimaryTip);
@@ -317,6 +318,15 @@ public partial class DayStream : UserControl
         _shownKeys.Clear();
         _shownKeys.UnionWith(keys);
 
+        // When the day first shows, bring Now into view with what just ran above it and what comes next below.
+        if (firstShow && model.ShowNowLine && _nowLine is { } line)
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (!Rows.Children.Contains(line)) return;
+                var y = line.TranslatePoint(new Point(0, 0), Rows).Y;
+                ListScroll.ScrollToVerticalOffset(Math.Max(0, y - ListScroll.ViewportHeight * 0.55));
+            }, DispatcherPriority.Loaded);
+
         if (_nowLine is not null && model.ShowNowLine && oldNowY is double was && animate)
         {
             Rows.UpdateLayout();
@@ -363,13 +373,14 @@ public partial class DayStream : UserControl
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
         g.ColumnDefinitions.Add(new ColumnDefinition());
-        var time = new TextBlock { Text = at.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 9, 0, 0) };
+        var time = new TextBlock { Text = at.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 7, 0, 0) };
         time.SetResourceReference(TextBlock.FontSizeProperty, "DsFontSizeReadable");
         time.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
         System.Windows.Documents.Typography.SetNumeralAlignment(time, FontNumeralAlignment.Tabular);
         g.Children.Add(time);
-        node.Margin = new Thickness(0, 5, 0, 0);
-        node.HorizontalAlignment = HorizontalAlignment.Right;
+        node.Margin = new Thickness(0, 4, 0, 0);
+        node.HorizontalAlignment = HorizontalAlignment.Center;   // on the axis line
+        node.VerticalAlignment = VerticalAlignment.Top;
         Grid.SetColumn(node, 1);
         g.Children.Add(node);
         body.Margin = new Thickness(8, 0, 0, 0);

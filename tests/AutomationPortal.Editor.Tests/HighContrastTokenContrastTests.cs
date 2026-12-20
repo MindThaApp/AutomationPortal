@@ -110,3 +110,19 @@ public class HighContrastTokenContrastTests
             Assert.Equal("Transparent", map[tint]);
     }
 }
+
+public class AccentTextContrastTests
+{
+    [Fact]
+    public void A_translucent_card_is_judged_by_the_colour_it_shows_over_the_window()
+    {
+        // Dark cards are #0DFFFFFF: over the #202020 window that is #2B2B2B, not white. Judging accent text against white made
+        // dark-mode links dark blue on a dark card.
+        var shown = AutomationPortal.Editor.DesignTokens.OverBase(System.Windows.Media.Color.FromArgb(0x0D, 0xFF, 0xFF, 0xFF), System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x20));
+        Assert.Equal(System.Windows.Media.Color.FromRgb(0x2B, 0x2B, 0x2B), shown);
+        var light = System.Windows.Media.Color.FromRgb(0x99, 0xEB, 0xFF);
+        var kept = AutomationPortal.Core.AppearanceMath.EnsureContrast((light.R, light.G, light.B), (shown.R, shown.G, shown.B));
+        Assert.Equal((light.R, light.G, light.B), kept);
+        Assert.Equal(System.Windows.Media.Colors.White, AutomationPortal.Editor.DesignTokens.OverBase(System.Windows.Media.Colors.White, System.Windows.Media.Colors.Black));
+    }
+}

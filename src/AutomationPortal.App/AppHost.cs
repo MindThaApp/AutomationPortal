@@ -391,6 +391,7 @@ public sealed partial class AppHost : IDisposable
                 case "wizard": _ = Dialogs.AutomationWizardWindow.ShowAsync(this, MainWindow); break;
                 case "history": OpenRunHistory(); break;
                 case "library": ShowMainWindow(new NavTarget(AppPage.Library)); break;
+                case "day": ShowMainWindow(new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem)); break;
                 case "pinned": ShowMainWindow(new NavTarget(AppPage.Pinned)); break;
                 case "settings": ShowMainWindow(new NavTarget(AppPage.Settings)); break;
                 case "ai-settings": ShowMainWindow(new NavTarget(AppPage.Settings, Item: "ai")); break;

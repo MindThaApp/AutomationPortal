@@ -254,6 +254,7 @@ public partial class ShortcutTile : UserControl
             _ => Wpf.Ui.Controls.SymbolRegular.Desktop16,
         };
         FitInfoRow();
+        ScheduleFit();
         SelectRing.Visibility = t.IsSelected ? Visibility.Visible : Visibility.Collapsed;
         UpdateActions();
         // High contrast has no tint: the thicker accent border carries the selection.
@@ -324,12 +325,33 @@ public partial class ShortcutTile : UserControl
         else if (e.PropertyName == nameof(ShortcutTileViewModel.State) && Tile is { } st) ApplyBadge(st.State, animate: true);
         else if (e.PropertyName == nameof(ShortcutTileViewModel.ProgressText)) UpdateProgressLine();
         else if (e.PropertyName is nameof(ShortcutTileViewModel.IsSelected) or nameof(ShortcutTileViewModel.Family) or nameof(ShortcutTileViewModel.CategoryKey) or nameof(ShortcutTileViewModel.Name)) ApplyAppearance();
+        else if (e.PropertyName is nameof(ShortcutTileViewModel.FamilyName) or nameof(ShortcutTileViewModel.HotkeyText))
+        {
+            Keycap.Visibility = string.IsNullOrWhiteSpace(Tile?.HotkeyText) ? Visibility.Collapsed : Visibility.Visible;
+            ScheduleFit();
+        }
+    }
+
+    private bool _fitPending;
+
+    /// <summary>Fits the bottom row again once the bindings have the new family name and hotkey (they update after the change that raised this).</summary>
+    private void ScheduleFit()
+    {
+        if (_fitPending) return;
+        _fitPending = true;
+        Dispatcher.BeginInvoke(() => { _fitPending = false; FitInfoRow(); }, System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     /// <summary>The Appearance option "Colour tiles by": family (the default) or the colour picked for each shortcut.</summary>
     private static bool ColourByFamily => Application.Current?.TryFindResource("DsTileColourByFamily") is not false;
 
     private void OnAppearanceApplied() => Dispatcher.BeginInvoke(ApplyAppearance);
+
+    /// <summary>The name or the hotkey text arrived or changed size (bindings fill in after the first layout): fit the row again.</summary>
+    private void OnInfoPartSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged) ScheduleFit();
+    }
 
     private void OnInfoRowSizeChanged(object sender, SizeChangedEventArgs e)
     {
@@ -340,21 +362,25 @@ public partial class ShortcutTile : UserControl
     private void FitInfoRow()
     {
         if (InfoRow.Visibility != Visibility.Visible || InfoRow.ActualWidth <= 0) return;
-        var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
-        KeycapText.MaxWidth = double.PositiveInfinity;
-        FamilyText.Visibility = Visibility.Visible; FamilyGlyph.Visibility = Visibility.Collapsed;
-        FamilyChip.Measure(any);
-        var chipName = FamilyChip.DesiredSize.Width;
-        FamilyText.Visibility = Visibility.Collapsed; FamilyGlyph.Visibility = Visibility.Visible;
-        FamilyChip.Measure(any);
-        var chipGlyph = FamilyChip.DesiredSize.Width;
-        var key = 0.0;
-        if (Keycap.Visibility == Visibility.Visible) { Keycap.Measure(any); key = Keycap.DesiredSize.Width; }   // includes its 6 px left margin, the gap
+        // Widths come from the text itself, not from measuring the live row (which returns cached sizes in the middle of a layout pass).
+        var chipChrome = FamilyChip.Padding.Left + FamilyChip.Padding.Right + FamilyChip.BorderThickness.Left + FamilyChip.BorderThickness.Right;
+        var chipName = TextWidth(FamilyText, Tile?.FamilyName) + chipChrome;
+        var chipGlyph = FamilyGlyph.FontSize + 2 + chipChrome;
+        var keyChrome = Keycap.Margin.Left + Keycap.Padding.Left + Keycap.Padding.Right + Keycap.BorderThickness.Left + Keycap.BorderThickness.Right;
+        var key = Keycap.Visibility == Visibility.Visible ? TextWidth(KeycapText, Tile?.HotkeyText) + keyChrome : 0;   // includes its 6 px left margin, the gap
         var (chip, keyMax) = TileInfoFit.Fit(InfoRow.ActualWidth, chipName, chipGlyph, key, 0);
+        FamilyChip.Visibility = chip == ChipFit.Hidden ? Visibility.Collapsed : Visibility.Visible;
         FamilyText.Visibility = chip == ChipFit.Name ? Visibility.Visible : Visibility.Collapsed;
         FamilyGlyph.Visibility = chip == ChipFit.Glyph ? Visibility.Visible : Visibility.Collapsed;
-        var chrome = Keycap.Margin.Left + Keycap.Padding.Left + Keycap.Padding.Right + Keycap.BorderThickness.Left + Keycap.BorderThickness.Right;
-        KeycapText.MaxWidth = double.IsInfinity(keyMax) ? double.PositiveInfinity : Math.Max(0, keyMax - chrome);
+        KeycapText.MaxWidth = double.IsInfinity(keyMax) ? double.PositiveInfinity : Math.Max(0, keyMax - keyChrome);
+    }
+
+    private double TextWidth(TextBlock t, string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return 0;
+        var ft = new FormattedText(text, System.Globalization.CultureInfo.CurrentUICulture, FlowDirection,
+            new Typeface(t.FontFamily, t.FontStyle, t.FontWeight, t.FontStretch), t.FontSize, Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        return Math.Ceiling(ft.WidthIncludingTrailingWhitespace) + 1;
     }
 
     private void UpdateProgressLine() =>

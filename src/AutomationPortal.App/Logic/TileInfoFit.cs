@@ -7,11 +7,14 @@ public enum ChipFit
     Name,
     /// <summary>The family's glyph alone: the name would not fit beside the hotkey.</summary>
     Glyph,
+    /// <summary>No chip: even the glyph would cut the hotkey short. The family still shows in the tile's colour and tooltip.</summary>
+    Hidden,
 }
 
 /// <summary>
 /// Lays out a tile's bottom row (family chip on the left, hotkey keycap on the right) so nothing is cut off: the chip shows its whole
-/// name when the name and the keycap fit side by side, and otherwise its glyph. The keycap keeps the rest of the row.
+/// name when the name and the keycap fit side by side, otherwise its glyph, and makes way altogether when even the glyph would cut the
+/// hotkey short ("Ctrl+Al…" hides the key that matters). The keycap keeps the rest of the row.
 /// </summary>
 public static class TileInfoFit
 {
@@ -26,8 +29,9 @@ public static class TileInfoFit
         if (available <= 0) return (ChipFit.Name, double.PositiveInfinity);   // not laid out yet
         var hasKey = keycap > 0;
         var nameFits = hasKey ? chipName + gap + keycap <= available : chipName <= available;
-        var chip = nameFits ? ChipFit.Name : ChipFit.Glyph;
-        var chipWidth = chip == ChipFit.Name ? chipName : chipGlyph;
-        return (chip, Math.Max(0, available - chipWidth - gap));
+        var glyphFits = !hasKey || chipGlyph + gap + keycap <= available;
+        var chip = nameFits ? ChipFit.Name : glyphFits ? ChipFit.Glyph : ChipFit.Hidden;
+        var chipWidth = chip switch { ChipFit.Name => chipName + gap, ChipFit.Glyph => chipGlyph + gap, _ => 0 };
+        return (chip, Math.Max(0, available - chipWidth));
     }
 }

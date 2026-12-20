@@ -53,7 +53,11 @@
         </Grid.RowDefinitions>
 
         <!-- Shelf switcher (Ctrl+1 to Ctrl+4), then the one honest status line and its one action -->
-        <Grid Grid.Row="0" Margin="32,16,32,0">
+        <Grid x:Name="ShelfHeader" Grid.Row="0" Margin="32,16,32,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -94,7 +98,7 @@
                 </StackPanel>
             </Border>
 
-            <Grid Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+            <Grid x:Name="StatusHost" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                 <!-- Read-only text box so the line can be selected and copied -->
                 <TextBox x:Name="StatusText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" VerticalAlignment="Center"
                          FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular"
@@ -107,10 +111,6 @@
     </Grid>
 
         <!-- The day stream: 360 px beside the tiles; a 48 px rail below 900 px window width, opened as an overlay -->
-        <ctl:DayStream x:Name="Stream" Grid.Column="1" Width="360" Margin="0,16,16,16" HorizontalAlignment="Right" RenderTransformOrigin="1,0.5">
-            <ctl:DayStream.RenderTransform>
-                <TranslateTransform x:Name="StreamSlide" />
-            </ctl:DayStream.RenderTransform>
-        </ctl:DayStream>
+        <ctl:DayStream x:Name="Stream" Grid.Column="1" Width="360" Margin="0,16,16,16" HorizontalAlignment="Right" />
     </Grid>
 </UserControl>

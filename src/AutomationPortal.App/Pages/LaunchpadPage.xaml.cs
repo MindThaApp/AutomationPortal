@@ -24,9 +24,16 @@ public partial class LaunchpadPage : UserControl, IAppPage
         _host = host;
         InitializeComponent();
         Stream.Attach(host);
+        Stream.RenderTransform = _streamSlide;
         Stream.OpenRequested += (_, _) => SetStreamOverlay(true);
         Stream.CloseRequested += (_, _) => SetStreamOverlay(false);
         SizeChanged += (_, _) => UpdateStreamLayout();
+        ShelfHeader.SizeChanged += (_, e) => { if (e.WidthChanged) FitShelfHeader(); };
+        // A click outside the opened stream closes it, like any flyout.
+        PreviewMouseDown += (_, e) =>
+        {
+            if (_streamOverlay && e.OriginalSource is DependencyObject d && !Stream.IsAncestorOf(d) && !ReferenceEquals(d, Stream)) SetStreamOverlay(false);
+        };
         Loaded += (_, _) => { Subscribe(); Refresh(); UpdateStreamLayout(); };
         Unloaded += (_, _) => Unsubscribe();
     }
@@ -60,8 +67,17 @@ public partial class LaunchpadPage : UserControl, IAppPage
         _selected = (shelfPage as LibraryPage)?.SelectedName;
     }
 
+    /// <summary>The item that asks for the day stream itself (opens it over a narrow window).</summary>
+    public const string DayItem = "day";
+
     public void Navigated(NavTarget target)
     {
+        if (target.Item == DayItem)
+        {
+            target = target with { Item = null };
+            _dayRequested = true;
+            Dispatcher.BeginInvoke(UpdateStreamLayout, System.Windows.Threading.DispatcherPriority.Loaded);
+        }
         _target = target;
         (_hosted as IAppPage)?.Navigated(target);
         if (_hosted is LibraryPage lib) _selected = lib.SelectedName;
@@ -114,6 +130,8 @@ public partial class LaunchpadPage : UserControl, IAppPage
     }
 
     private bool _streamOverlay;
+    private bool _dayRequested;
+    private readonly System.Windows.Media.TranslateTransform _streamSlide = new();
 
     /// <summary>Below 900 px window width the stream folds into a 48 px rail; opening it lays it over the launchpad.</summary>
     private void UpdateStreamLayout()
@@ -121,7 +139,13 @@ public partial class LaunchpadPage : UserControl, IAppPage
         var width = Window.GetWindow(this)?.ActualWidth ?? ActualWidth;
         var narrow = width > 0 && width < DayStreamStateModel.NarrowBelow;
         if (!narrow) _streamOverlay = false;
+        if (_dayRequested && width > 0)
+        {
+            _dayRequested = false;
+            if (narrow) { _streamOverlay = true; Dispatcher.BeginInvoke(() => SetStreamOverlay(true, force: true)); }
+        }
         StreamColumn.Width = new GridLength(narrow ? 48 + 16 + 8 : 360 + 16);
+        FitShelfHeader();
         var overlay = narrow && _streamOverlay;
         Grid.SetColumn(Stream, overlay ? 0 : 1);
         Grid.SetColumnSpan(Stream, overlay ? 2 : 1);
@@ -131,15 +155,27 @@ public partial class LaunchpadPage : UserControl, IAppPage
         Stream.SetLayout(narrow, overlay);
     }
 
-    private void SetStreamOverlay(bool open)
+    /// <summary>The status line sits beside the shelf switcher, or under it when that would squeeze it into a narrow column.</summary>
+    private void FitShelfHeader()
     {
-        if (_streamOverlay == open) return;
+        ShelfPill.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        var room = ShelfHeader.ActualWidth - ShelfPill.DesiredSize.Width - 16;
+        var below = ShelfHeader.ActualWidth > 0 && room < 260;
+        Grid.SetRow(StatusHost, below ? 1 : 0);
+        Grid.SetColumn(StatusHost, below ? 0 : 1);
+        Grid.SetColumnSpan(StatusHost, below ? 2 : 1);
+        StatusHost.Margin = below ? new Thickness(4, 8, 0, 0) : new Thickness(16, 0, 0, 0);
+    }
+
+    private void SetStreamOverlay(bool open, bool force = false)
+    {
+        if (_streamOverlay == open && !force) return;
         _streamOverlay = open;
         UpdateStreamLayout();
         if (open)
         {
             // Slides in from the rail's side with the shared settle curve; reduced motion makes it a short fade.
-            AutomationPortal.Editor.Motion.Animate(StreamSlide, System.Windows.Media.TranslateTransform.XProperty, 24, 0, AutomationPortal.Editor.MotionRole.EnterLong);
+            AutomationPortal.Editor.Motion.Animate(_streamSlide, System.Windows.Media.TranslateTransform.XProperty, 24, 0, AutomationPortal.Editor.MotionRole.EnterLong);
             AutomationPortal.Editor.Motion.Animate(Stream, OpacityProperty, 0, 1, AutomationPortal.Editor.MotionRole.EnterLong);
             Dispatcher.BeginInvoke(() => Stream.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First)), System.Windows.Threading.DispatcherPriority.Input);
         }

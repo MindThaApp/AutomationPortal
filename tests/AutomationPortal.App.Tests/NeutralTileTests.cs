@@ -91,6 +91,17 @@ public class NeutralTileTests
                 var text = (FrameworkElement)tile.FindName("FamilyText");
                 var glyph = (FrameworkElement)tile.FindName("FamilyGlyph");
                 Assert.NotEqual(text.Visibility == Visibility.Visible, glyph.Visibility == Visibility.Visible);
+                // A 132 px card has no room for a family name beside a three-key hotkey, so the hotkey gets the room rather than being cut to "C…".
+                Assert.NotEqual(Visibility.Visible, text.Visibility);
+                Assert.True(keycap.ActualWidth > 60, $"{key}: keycap only {keycap.ActualWidth} wide");
+                if (key == "Ctrl+Alt+G")
+                {
+                    var keyText = (TextBlock)tile.FindName("KeycapText");
+                    var full = new System.Windows.Media.FormattedText(key, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                        new System.Windows.Media.Typeface(keyText.FontFamily, keyText.FontStyle, keyText.FontWeight, keyText.FontStretch), keyText.FontSize,
+                        System.Windows.Media.Brushes.Black, 1.0).WidthIncludingTrailingWhitespace;
+                    Assert.True(keyText.MaxWidth >= full, $"{key} is cut short: {keyText.MaxWidth} < {full}");
+                }
             }
         });
     }

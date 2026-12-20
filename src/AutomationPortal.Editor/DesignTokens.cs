@@ -64,6 +64,9 @@ public static class DesignTokens
         if (AccentOverride is { } preset) accent = Frozen(preset);
         var textColor = AccentOverride ?? (app.TryFindResource("AccentTextFillColorPrimaryBrush") as SolidColorBrush)?.Color ?? accent.Color;
         var card = (app.TryFindResource("DsCardBrush") as SolidColorBrush)?.Color ?? (dark ? Color.FromRgb(0x2B, 0x2B, 0x2B) : Colors.White);
+        // The card brush is translucent (dark #0DFFFFFF): judge contrast on the colour it shows over the window, not on its own RGB,
+        // or dark-mode accent text is darkened to suit a white card it never sits on.
+        card = OverBase(card, dark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xF3, 0xF3, 0xF3));
         var (tr, tg, tb) = AppearanceMath.EnsureContrast((textColor.R, textColor.G, textColor.B), (card.R, card.G, card.B));
         var (or, og, ob) = AppearanceMath.ContrastTextOn((accent.Color.R, accent.Color.G, accent.Color.B));
         r["DsAccentBrush"] = accent;
@@ -76,6 +79,15 @@ public static class DesignTokens
 
     /// <summary>The colour of a preset accent chosen in Settings, or null to follow the Windows accent.</summary>
     public static Color? AccentOverride { get; set; }
+
+    /// <summary>A translucent colour as it shows over an opaque base.</summary>
+    public static Color OverBase(Color c, Color baseColor)
+    {
+        if (c.A == 255) return c;
+        var a = c.A / 255.0;
+        byte Mix(byte top, byte under) => (byte)Math.Round(top * a + under * (1 - a));
+        return Color.FromRgb(Mix(c.R, baseColor.R), Mix(c.G, baseColor.G), Mix(c.B, baseColor.B));
+    }
 
     private static SolidColorBrush Frozen(Color c)
     {

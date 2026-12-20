@@ -290,6 +290,14 @@ public class TileInfoFitTests
     }
 
     [Fact]
+    public void When_even_the_glyph_would_cut_the_hotkey_short_the_chip_makes_way()
+    {
+        var (chip, max) = TileInfoFit.Fit(108, 72, 30, 84, 0);
+        Assert.Equal(ChipFit.Hidden, chip);
+        Assert.Equal(108, max);
+    }
+
+    [Fact]
     public void Without_a_hotkey_the_name_needs_only_the_row_and_an_unmeasured_row_changes_nothing()
     {
         Assert.Equal(ChipFit.Name, TileInfoFit.Fit(70, 70, 24, 0, 6).Chip);

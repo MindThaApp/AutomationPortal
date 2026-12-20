@@ -56,6 +56,8 @@
     </UserControl.Resources>
 
     <Grid>
+        <!-- Over the launchpad (narrow window) the card needs a solid floor, or the tiles show through it -->
+        <Border x:Name="Underlay" CornerRadius="{DynamicResource DsRadiusCard}" Background="{DynamicResource ApplicationBackgroundBrush}" Visibility="Collapsed" IsHitTestVisible="False" />
         <!-- The full stream: header, status line and its one action, the day, then "When something happens" -->
         <Border x:Name="StreamPanel" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}" Background="{DynamicResource DsCardBrush}">
             <Grid>
@@ -110,7 +112,7 @@
                     <ScrollViewer x:Name="ListScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="12,4,12,8">
                         <Grid x:Name="ListHost">
                             <!-- The time axis: a thin line through the dots -->
-                            <Border x:Name="Axis" Width="2" HorizontalAlignment="Left" Margin="63,0,0,0" Background="{DynamicResource DsDividerBrush}" IsHitTestVisible="False" />
+                            <Border x:Name="Axis" Width="2" HorizontalAlignment="Left" Margin="53,0,0,0" Background="{DynamicResource DsDividerBrush}" IsHitTestVisible="False" />
                             <StackPanel x:Name="Rows" KeyboardNavigation.TabNavigation="Continue" />
                         </Grid>
                     </ScrollViewer>
