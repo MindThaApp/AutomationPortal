@@ -47,7 +47,7 @@ public sealed class TrayService : IDisposable
             NoLeftClickDelay = true,
             ContextMenu = BuildMenu(),
         };
-        if (_host.IsCustomDataRoot)
+        if (_host.IsCustomDataRoot || _host.IsPortable)
         {
             var hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(_host.Paths.LocalRoot));
             _icon.Id = new Guid(hash.AsSpan(0, 16));

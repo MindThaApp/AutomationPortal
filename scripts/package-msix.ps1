@@ -84,6 +84,8 @@ if (Test-Path $layout) { Remove-Item $layout -Recurse -Force }
 New-Item -ItemType Directory -Force $layout | Out-Null
 Copy-Item (Join-Path $app '*') $layout -Recurse -Force
 Get-ChildItem $layout -Filter '*.pdb' -Recurse -File -ErrorAction SilentlyContinue | Remove-Item -Force
+# The portable marker is for personal builds only; a Store package must never carry it (the app ignores it there, but it should not ship).
+if (Get-ChildItem $layout -Filter 'AutomationPortal.portable' -Recurse -File -ErrorAction SilentlyContinue) { throw 'AutomationPortal.portable must not be in a Store package. Remove it from builds\AutomationPortal and publish again.' }
 Copy-Item (Join-Path $pkgDir 'Assets') (Join-Path $layout 'Assets') -Recurse -Force
 # The Copilot key extension declares a Public folder; MSIX only keeps a folder that holds a file.
 $pub = Join-Path $layout 'Public'

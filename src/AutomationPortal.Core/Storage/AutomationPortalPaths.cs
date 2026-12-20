@@ -12,11 +12,17 @@ public sealed class AutomationPortalPaths
 
     /// <summary>With no roots given the real folders are used, and data from the folders used before the rename is copied over once.</summary>
     public AutomationPortalPaths(string? roamingRoot = null, string? localRoot = null, string? libraryFolder = null)
-        : this(roamingRoot, localRoot, libraryFolder,
-            roamingRoot is null && !UsesPackageFolders ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), DataRootMigration.LegacyFolderName) : null,
-            localRoot is null && !UsesPackageFolders ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), DataRootMigration.LegacyFolderName) : null)
+        : this(roamingRoot, localRoot, libraryFolder, LegacyRoots(roamingRoot, localRoot, UsesPackageFolders).Roaming, LegacyRoots(roamingRoot, localRoot, UsesPackageFolders).Local)
     {
     }
+
+    /// <summary>
+    /// Where data from the folders used before the rename may be copied from. A root that was given explicitly (tests, throwaway roots,
+    /// the portable <c>Data</c> folder) never has a source, and neither does the Store package: only the default real folders do.
+    /// </summary>
+    internal static (string? Roaming, string? Local) LegacyRoots(string? roamingRoot, string? localRoot, bool usesPackageFolders) =>
+        (roamingRoot is null && !usesPackageFolders ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), DataRootMigration.LegacyFolderName) : null,
+         localRoot is null && !usesPackageFolders ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), DataRootMigration.LegacyFolderName) : null);
 
     /// <param name="legacyRoamingRoot">Where the data used to live; when given and <paramref name="roamingRoot"/> is missing, it is copied (tests inject temp folders here).</param>
     /// <param name="legacyLocalRoot">Same for the local root.</param>
@@ -63,7 +69,12 @@ public sealed class AutomationPortalPaths
     }
 
     private static AutomationPortalPaths? _default;
-    public static AutomationPortalPaths Default => _default ??= new AutomationPortalPaths();
+    /// <summary>The real folders, or <c>&lt;exe folder&gt;\Data</c> when the portable marker is beside the exe (never the real folders then, and no migration).</summary>
+    public static AutomationPortalPaths Default => _default ??= PortableMode.MarkerOnly.PortableRoot is { } portable ? ForPortableRoot(portable) : new AutomationPortalPaths();
+
+    /// <summary>The portable layout: <c>dataFolder\Roaming</c> and <c>dataFolder\Local</c>. Both roots are given, so nothing is migrated from the profile.</summary>
+    public static AutomationPortalPaths ForPortableRoot(string dataFolder) =>
+        new(Path.Combine(dataFolder, "Roaming"), Path.Combine(dataFolder, "Local"));
 
     /// <summary>Everything under one folder (<c>root\roaming</c>, <c>root\local</c>). Use in tests.</summary>
     public static AutomationPortalPaths ForRoot(string root) =>

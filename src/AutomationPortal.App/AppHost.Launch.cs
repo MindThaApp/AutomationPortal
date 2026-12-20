@@ -84,7 +84,7 @@ public sealed partial class AppHost
             ShowDiagnostic($"{LibraryStore.LoadErrors.Count} shortcut file{(LibraryStore.LoadErrors.Count == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(LibraryStore.LoadErrors.Count == 1 ? "it" : "them")}. Details are in the log.");
     }
 
-    private void BuildIntegration(AutomationPortalPaths basePaths, bool customDataRoot, string[] args)
+    private void BuildIntegration(AutomationPortalPaths basePaths, bool noShellRegistration, string[] args)
     {
         _firstLaunch = LaunchArguments.Parse(args);
         if (_firstLaunch.Token is not null) _ownParent = PipeClients.ParentImageOf(Environment.ProcessId);
@@ -105,7 +105,7 @@ public sealed partial class AppHost
             OpenNewShortcut = (request, _) => Dispatcher.InvokeAsync(() => OpenNewShortcutForFiles(request)).Task,
         };
 
-        var options = ShellOptionsFor(basePaths, customDataRoot, ArgValue(args, "--shell-sandbox"));
+        var options = ShellOptionsFor(basePaths, noShellRegistration, ArgValue(args, "--shell-sandbox"));
         try { if (CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
         catch (Exception ex) { AppLog.Write("Allowed apps migration: " + ex.Message); }
         _tokens = new LaunchTokens(Secrets);
@@ -578,6 +578,7 @@ public sealed partial class AppHost
     public static void UnregisterShell(string? dataRoot, string? sandbox = null)
     {
         var paths = string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.Default : AutomationPortalPaths.ForRoot(dataRoot);
-        new WindowsShellIntegration(ShellOptionsFor(paths, !string.IsNullOrWhiteSpace(dataRoot), sandbox), () => Array.Empty<Shortcut>()).UnregisterAll();
+        var portable = PortableMode.Current(dataRoot).IsPortable;   // a portable copy registers nothing, so it has nothing to remove either
+        new WindowsShellIntegration(ShellOptionsFor(paths, !string.IsNullOrWhiteSpace(dataRoot) || portable, sandbox), () => Array.Empty<Shortcut>()).UnregisterAll();
     }
 }

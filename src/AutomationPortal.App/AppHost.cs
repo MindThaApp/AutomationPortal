@@ -96,7 +96,12 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
         // A throwaway data root (tests, demos) keeps everything away from the user's real %APPDATA%.
         var dataRoot = ArgValue(args, "--data-root") ?? Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT");
-        _customDataRoot = !string.IsNullOrWhiteSpace(dataRoot);
+        // Portable layout (marker file beside the exe): a real session whose data lives in <exe folder>\Data. It is NOT the test/developer
+        // mode of a throwaway root: Welcome, What's new, crash reports and the plan behave as in a normal run.
+        var location = PortableMode.Current(dataRoot);
+        _customDataRoot = location.IsCustomDataRoot;
+        var portableRoot = location.PortableRoot;
+        IsPortable = location.IsPortable;
         // Test harnesses: no global hotkeys or low-level hooks, so a test run never touches the real keyboard.
         _noGlobalInput = args.Any(a => a.Equals("--no-global-input", StringComparison.OrdinalIgnoreCase))
             || Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_GLOBAL_INPUT") == "1";
@@ -104,7 +109,9 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         WindowActivation.Set(WindowActivation.Parse(args, Environment.GetEnvironmentVariable(WindowActivation.EnvVar)));
         if (WindowActivation.Suppressed) AppLog.Write("Windows will not be activated (--no-activate): the app never takes focus or comes to the foreground.");
         UserFolders.UseRoot(dataRoot);
-        var basePaths = string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.Default : AutomationPortalPaths.ForRoot(dataRoot);
+        var basePaths = !string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.ForRoot(dataRoot)
+            : portableRoot is not null ? AutomationPortalPaths.ForPortableRoot(portableRoot)
+            : AutomationPortalPaths.Default;
         if (Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG") is not { Length: > 0 })
             AppLog.FilePath = Path.Combine(basePaths.LogsFolder, "app.log");
 
@@ -171,7 +178,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
             return app is null ? null : WpfAppIcons.Load(app, 40);
         };
 
-        BuildIntegration(basePaths, !string.IsNullOrWhiteSpace(dataRoot), args);
+        BuildIntegration(basePaths, !string.IsNullOrWhiteSpace(dataRoot) || IsPortable, args);   // a portable run registers nothing on the PC
         // Offered to AI Portal on a per-user pipe. A test instance with its own data root never serves it, so it cannot take the name from the real app.
         if (!_customDataRoot)
         {
@@ -197,13 +204,16 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
     private bool _customDataRoot, _noGlobalInput;
     internal bool IsCustomDataRoot => _customDataRoot;
+    /// <summary>True when the marker file sits beside the exe: data in <c>Data</c> next to it. A real session, not a developer mode.</summary>
+    internal bool IsPortable { get; private set; }
     bool Logic.IScheduleHost.CanAddAutomation => Plan.CanAddAutomation;
 
     /// <summary>
     /// Developer and test mode only: a throwaway data root together with <c>--show</c> (the way the screenshot harness starts the app).
     /// It switches on the UI Automation route that hands a shortcut to the day stream's drop; a normal session never has it.
     /// </summary>
-    internal bool AutomationDropRouteEnabled => _customDataRoot && ArgValue(_args, "--show") is not null;
+    internal bool AutomationDropRouteEnabled => DropRouteEnabled(_customDataRoot, ArgValue(_args, "--show"));
+    internal static bool DropRouteEnabled(bool customDataRoot, string? show) => customDataRoot && show is not null;
     private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
