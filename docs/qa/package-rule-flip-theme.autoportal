@@ -1,0 +1,69 @@
+{
+  "format": "autoportal.shortcut",
+  "version": 1,
+  "shortcut": {
+    "id": "6f0c3a52-2b7e-4c1d-9a41-0b5d2e7c8f10",
+    "name": "QA: flip app theme (package rule test)",
+    "description": "Test shortcut for the package rule check: a PowerShell program flips the Windows app colour mode (light or dark) once. Run it again to put it back. Nothing else is changed.",
+    "icon": "WeatherSunny24",
+    "color": "slate",
+    "sortOrder": 0,
+    "pinned": false,
+    "showInQuickRun": true,
+    "showInSendTo": false,
+    "acceptsInput": [],
+    "whenNoInput": "continueWithNothing",
+    "actions": [
+      {
+        "uid": "qa2800001",
+        "actionId": "adv.runCommand",
+        "parameters": {
+          "shell": {
+            "t": "choice",
+            "v": "powershell"
+          },
+          "command": {
+            "t": "text",
+            "parts": [
+              "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize'; $old=(Get-ItemProperty $k).AppsUseLightTheme; $new=if($old -eq 0){1}else{0}; Set-ItemProperty $k -Name AppsUseLightTheme -Value $new -Type DWord; 'Apps use light theme: ' + $old + ' -> ' + (Get-ItemProperty $k).AppsUseLightTheme"
+            ]
+          },
+          "timeout": {
+            "t": "duration",
+            "seconds": 30
+          }
+        },
+        "disabled": false,
+        "onError": {
+          "mode": "stop",
+          "retries": 0,
+          "retryDelaySeconds": 1
+        },
+        "uiCollapsed": false
+      },
+      {
+        "uid": "qa2800002",
+        "actionId": "ui.showResult",
+        "parameters": {
+          "content": {
+            "t": "var",
+            "ref": {
+              "kind": "output",
+              "uid": "qa2800001"
+            }
+          }
+        },
+        "disabled": false,
+        "onError": {
+          "mode": "stop",
+          "retries": 0,
+          "retryDelaySeconds": 1
+        },
+        "uiCollapsed": false
+      }
+    ],
+    "createdAt": "2026-12-20T12:00:00+00:00",
+    "modifiedAt": "2026-12-20T12:00:00+00:00",
+    "schemaVersion": 1
+  }
+}
