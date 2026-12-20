@@ -170,7 +170,7 @@ public class ScheduleDropStateModelTests
         Assert.True(once.Enabled);
         Assert.Equal(RunMode.Immediately, once.RunMode);
         Assert.Equal(at, ((DateValue)once.Trigger.Parameters["when"]).Value.LocalDateTime);
-        Assert.Contains("17:30", AutomationPortal.Triggers.NextScheduledRun.Find("time.once", once.Trigger.Parameters, at.AddHours(-1))!.Value.ToString("HH:mm"));
+        Assert.Equal(at, AutomationPortal.Triggers.NextScheduledRun.Find("time.once", once.Trigger.Parameters, at.AddHours(-1)));
 
         var daily = ScheduleDropStateModel.WizardStateFor(Id, at, repeat: true).Build(Id);
         Assert.Equal("time.daily", daily.Trigger.TriggerId);
@@ -183,7 +183,7 @@ public class ScheduleDropStateModelTests
     {
         var at = new DateTime(2026, 12, 16, 17, 30, 0);
         var a = ScheduleDropStateModel.WizardStateFor(Id, at, repeat: false).Build(Id);
-        var rows = DayStreamItems.Upcoming(new[] { (a, "End of day", "On 17:30", (AutomationPortal.Core.ShortcutFamily?)null) }, Now.Date, Now);
+        var rows = DayStreamItems.Upcoming(new[] { (a, "End of day", "On 17:30", (ShortcutFamily?)null) }, Now.Date, Now);
         Assert.Single(rows);
         Assert.Equal(at, rows[0].At);
     }

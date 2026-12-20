@@ -59,7 +59,7 @@ public sealed record ScheduleDropModel(
 /// </summary>
 public static class ScheduleDropStateModel
 {
-    private static readonly string[] TimeFormats = { "H:mm", "HH:mm", "H.mm", "HH.mm", "Hmm", "HHmm", "H", "HH" };
+    private static readonly string[] TimeFormats = { "H:mm", "HH:mm", "H.mm", "HH.mm", "Hmm", "HHmm", "%H", "HH" };
 
     /// <summary>Reads "9:30", "09.30", "0930" or "9" as a time of day.</summary>
     public static bool TryParseTime(string? text, out TimeOnly time) =>
