@@ -74,8 +74,28 @@ public static class DayStreamItems
         string what;
         if (bar is not null) what = bar.Summary;
         else if (outcome == StreamOutcome.DidntFinish && !string.IsNullOrWhiteSpace(r.ErrorMessage)) what = FirstLine(RunHistoryActions.Redact(r.ErrorMessage!));
-        else what = FirstLine(r.OutputPreview);
+        else
+        {
+            what = FirstLine(r.OutputPreview);
+            // A bare "Done" (or nothing) says little: the run's own step record knows what it did last.
+            if (IsBare(what) && LastStepTitle(r) is { } step) what = step;
+        }
         return new PastStreamItem(r.RunId, r.ShortcutId, r.ShortcutName, r.Started.ToLocalTime().DateTime, outcome, family, what, bar?.Message, bar?.CanUndo == true, r);
+    }
+
+    private static bool IsBare(string line) =>
+        line.Length == 0 || string.Equals(line.TrimEnd('.', '!', ' '), "Done", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The title of the last step that ran without a problem and has a title, from the run's own history record; null when there is none.</summary>
+    public static string? LastStepTitle(RunRecord r)
+    {
+        for (var i = r.Steps.Count - 1; i >= 0; i--)
+        {
+            var s = r.Steps[i];
+            if (!string.IsNullOrEmpty(s.Error) || string.IsNullOrWhiteSpace(s.Title)) continue;
+            return FirstLine(s.Title);
+        }
+        return null;
     }
 
     /// <summary>The first line of a text, at most 120 characters.</summary>

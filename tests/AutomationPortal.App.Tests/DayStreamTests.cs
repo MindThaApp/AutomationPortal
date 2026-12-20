@@ -271,6 +271,57 @@ public class DayStreamItemsTests
     }
 }
 
+public class PastRowWhatTests
+{
+    private static RunRecord Run(string output, params (string Title, string? Error)[] steps)
+    {
+        var r = new RunRecord { RunId = "r", ShortcutName = "Morning", Status = RunStatus.Succeeded, Started = DateTimeOffset.Now, OutputPreview = output };
+        foreach (var (t, e) in steps) r.Steps.Add(new StepLog { Title = t, Error = e });
+        return r;
+    }
+
+    [Theory]
+    [InlineData("Done")]
+    [InlineData("done.")]
+    [InlineData("")]
+    public void A_bare_Done_shows_the_last_step_that_ran_instead(string output)
+    {
+        var item = DayStreamItems.Past(Run(output, ("Open the weather page", null), ("Show a notification", null)), null, null);
+        Assert.Equal("Show a notification", item.What);
+    }
+
+    [Fact]
+    public void Steps_that_failed_or_have_no_title_are_skipped()
+    {
+        var item = DayStreamItems.Past(Run("Done", ("Copy the text", null), ("Wait", "boom"), ("  ", null)), null, null);
+        Assert.Equal("Copy the text", item.What);
+    }
+
+    [Fact]
+    public void Done_stays_when_there_is_nothing_better()
+    {
+        Assert.Equal("Done", DayStreamItems.Past(Run("Done"), null, null).What);
+        Assert.Equal("Done", DayStreamItems.Past(Run("Done", ("", null)), null, null).What);
+        Assert.Equal("", DayStreamItems.Past(Run(""), null, null).What);
+    }
+
+    [Fact]
+    public void A_real_result_line_and_a_file_changes_summary_win_over_the_steps()
+    {
+        Assert.Equal("Sent 3 emails", DayStreamItems.Past(Run("Sent 3 emails", ("Send mail", null)), null, null).What);
+        var journal = new JournaledRun { RunId = "r", Changes = new[] { new FileChange { Kind = FileChangeKind.Moved, From = "a", Path = "b" } } };
+        var bar = RunResultText.ForRun("Morning", "r", journal, _ => true);
+        Assert.Equal(bar!.Summary, DayStreamItems.Past(Run("Done", ("Move files", null)), bar, null).What);
+    }
+
+    [Fact]
+    public void A_long_step_title_is_cut_to_one_short_line()
+    {
+        var item = DayStreamItems.Past(Run("Done", (new string('x', 300) + "\nmore", null)), null, null);
+        Assert.Equal(120, item.What.Length);
+    }
+}
+
 public class TileInfoFitTests
 {
     [Fact]
