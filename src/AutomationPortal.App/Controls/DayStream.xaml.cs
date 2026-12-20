@@ -57,7 +57,105 @@ public partial class DayStream : UserControl
         Unloaded += (_, _) => Unsubscribe();
         PreviewKeyDown += OnPreviewKeyDown;
         RailTrack.SizeChanged += (_, _) => DrawRail();
+        AllowDrop = true;
+        DragEnter += OnShortcutDragOver;
+        DragOver += OnShortcutDragOver;
+        DragLeave += (_, _) => ShowDropHint(false);
+        Drop += OnShortcutDrop;
     }
+
+    // ---- drag to schedule --------------------------------------------------------------------
+
+    private ScheduleCard? _card;
+    private Border? _dropHint;
+
+    /// <summary>The schedule card is open (so Esc closes it before anything else).</summary>
+    public bool IsScheduling => _card is not null;
+
+    private static Guid? DraggedShortcut(DragEventArgs e) =>
+        e.Data.GetDataPresent(LibraryPage.DragFormat) && Guid.TryParse(e.Data.GetData(LibraryPage.DragFormat) as string, out var id) ? id : null;
+
+    /// <summary>A tile from the launchpad over the stream: it can be dropped to schedule, unless the stream is folded into its rail.</summary>
+    private void OnShortcutDragOver(object sender, DragEventArgs e)
+    {
+        var ok = DraggedShortcut(e) is not null && _host is not null && _model is { ShowRail: false };
+        e.Effects = ok && (e.AllowedEffects & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy : DragDropEffects.None;
+        ShowDropHint(e.Effects != DragDropEffects.None);
+        e.Handled = true;
+    }
+
+    private void OnShortcutDrop(object sender, DragEventArgs e)
+    {
+        ShowDropHint(false);
+        e.Handled = true;
+        if (e.Effects == DragDropEffects.None || DraggedShortcut(e) is not { } id) return;
+        BeginSchedule(id, _day);
+    }
+
+    private void ShowDropHint(bool show)
+    {
+        if (_dropHint is null)
+        {
+            if (!show || Content is not Grid root) return;
+            var text = new TextBlock
+            {
+                Text = Strings.Get("Schedule_Drop"), FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            };
+            text.SetResourceReference(TextBlock.FontSizeProperty, "DsFontSizeBody");
+            text.SetResourceReference(TextBlock.ForegroundProperty, "DsAccentTextBrush");
+            _dropHint = new Border
+            {
+                IsHitTestVisible = false, Visibility = Visibility.Collapsed, BorderThickness = new Thickness(2), Child = text,
+                CornerRadius = (CornerRadius)FindResource("DsRadiusCard"), Opacity = 0.96,
+            };
+            _dropHint.SetResourceReference(Border.BorderBrushProperty, "FlowIdentityBrush");
+            _dropHint.SetResourceReference(Border.BackgroundProperty, "DsHoverBrush");
+            Panel.SetZIndex(_dropHint, 20);
+            root.Children.Add(_dropHint);
+        }
+        _dropHint.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>
+    /// Opens the schedule card for a shortcut: from a drop on the stream, or from "Schedule…" on a tile (the keyboard path). Starts at the
+    /// next full hour today, or the default morning time on another day.
+    /// </summary>
+    public void BeginSchedule(Guid shortcutId, DateTime? day = null)
+    {
+        if (_host is null || Content is not Grid root) return;
+        CloseSchedule();
+        var now = DateTime.Now;
+        var d = (day ?? (_day < now.Date ? now.Date : _day)).Date;
+        var card = new ScheduleCard(_host, shortcutId, d, ScheduleDropStateModel.DefaultAt(d, now), (Style)FindResource("StreamIconButton"), (Style)FindResource("StreamLink"));
+        card.Closed += (_, _) => { if (ReferenceEquals(_card, card)) CloseSchedule(); };
+        card.Scheduled += (_, at) =>
+        {
+            if (at.Date != _day.Date) GoTo(at.Date);
+            else Refresh();
+        };
+        card.UseTodayRequested += (_, _) => BeginSchedule(shortcutId, DateTime.Today);
+        Panel.SetZIndex(card, 30);
+        root.Children.Add(card);
+        _card = card;
+        card.RenderTransform = new TranslateTransform();
+        Motion.Animate(card, OpacityProperty, 0, 1, MotionRole.Enter);
+        Motion.Animate((TranslateTransform)card.RenderTransform, TranslateTransform.YProperty, -8, 0, MotionRole.Enter);
+        Dispatcher.BeginInvoke(card.FocusTime, DispatcherPriority.Input);
+    }
+
+    private void CloseSchedule()
+    {
+        if (_card is null) return;
+        var card = _card;
+        _card = null;
+        (Content as Grid)?.Children.Remove(card);
+        // Focus goes back into the stream, not nowhere.
+        Dispatcher.BeginInvoke(() => MoveFocus(new TraversalRequest(FocusNavigationDirection.First)), DispatcherPriority.Input);
+    }
+
+    /// <summary>The card, for tests and the harness.</summary>
+    public ScheduleCard? Card => _card;
 
     public void Attach(AppHost host)
     {
@@ -661,7 +759,8 @@ public partial class DayStream : UserControl
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && _overlayOpen) { CloseRequested?.Invoke(this, EventArgs.Empty); e.Handled = true; }
+        if (e.Key == Key.Escape && _card is not null) { CloseSchedule(); e.Handled = true; }
+        else if (e.Key == Key.Escape && _overlayOpen) { CloseRequested?.Invoke(this, EventArgs.Empty); e.Handled = true; }
         else if (Keyboard.Modifiers == ModifierKeys.Alt && e.SystemKey == Key.Left && BackButton.IsEnabled) { GoTo(_day.AddDays(-1)); e.Handled = true; }
         else if (Keyboard.Modifiers == ModifierKeys.Alt && e.SystemKey == Key.Right && ForwardButton.IsEnabled) { GoTo(_day.AddDays(1)); e.Handled = true; }
     }

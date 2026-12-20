@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Màu của tôi</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Lên lịch cho một lối tắt</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Lên lịch {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Trạng thái lên lịch</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Đóng mà không lên lịch</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Giờ trong ngày</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Nhập giờ theo định dạng 24 giờ, ví dụ 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Mỗi ngày</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Chạy mỗi ngày vào giờ này. Tắt: chạy một lần rồi tự tắt</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Thêm tùy chọn</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Mở trang tự động hóa đầy đủ với lối tắt và giờ này đã điền sẵn</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Lên lịch</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Tạo tự động hóa; nó xuất hiện trong dòng thời gian trong ngày</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Giờ tiếp theo</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Dùng giờ tròn tiếp theo của hôm nay</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Dùng hôm nay</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Chuyển sang hôm nay và bắt đầu lại</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Mở</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Mở tự động hóa đã chạy lối tắt này vào giờ đó</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Xem các gói</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Gói của bạn không còn chỗ cho thêm tự động hóa; xem cách thêm</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Lối tắt đó không còn trong thư viện của bạn nên không thể lên lịch.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Lịch mới sẽ không chạy cho đến khi bạn tiếp tục các tự động hóa.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Gói của bạn không còn chỗ cho thêm tự động hóa.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} đã qua nên không thể lên lịch vào đó.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Đó không phải là giờ. Hãy nhập như sau: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} hôm nay đã qua. Hãy chọn giờ muộn hơn.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} đã được lên lịch lúc {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} sẽ chạy mỗi ngày lúc {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} sẽ chạy một lần, vào {1} lúc {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Không thể lên lịch: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Lên lịch…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Thả để lên lịch</value>
+  </data>
 </root>

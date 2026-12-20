@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Meine Farben</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Eine Verknüpfung planen</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>{0} planen</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Planungsstatus</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Schließen, ohne zu planen</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Uhrzeit</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Uhrzeit im 24-Stunden-Format eingeben, z. B. 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Jeden Tag</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Jeden Tag zu dieser Zeit ausführen. Aus: einmal ausführen und sich dann selbst ausschalten</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Weitere Optionen</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Das vollständige Automatisierungsblatt mit dieser Verknüpfung und Uhrzeit öffnen</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Planen</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Die Automatisierung erstellen; sie erscheint im Tagesverlauf</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Nächste Stunde</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Die nächste volle Stunde heute verwenden</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Heute verwenden</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Zu heute wechseln und neu beginnen</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Die Automatisierung öffnen, die diese Verknüpfung zu dieser Zeit schon ausführt</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Tarife ansehen</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Dein Tarif hat keinen Platz für eine weitere Automatisierung; sieh, wie du mehr bekommst</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Diese Verknüpfung ist nicht mehr in deiner Bibliothek und kann nicht geplant werden.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Ein neuer Zeitplan würde erst laufen, wenn du die Automatisierungen fortsetzt.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Dein Tarif hat keinen Platz für eine weitere Automatisierung.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} ist vorbei, daher kann nichts darauf geplant werden.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Das ist keine Uhrzeit. Gib sie so ein: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} ist heute schon vorbei. Wähle eine spätere Zeit.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} ist bereits für {1} geplant.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} läuft jeden Tag um {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} läuft einmal, am {1} um {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Planen nicht möglich: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Planen…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Zum Planen ablegen</value>
+  </data>
 </root>

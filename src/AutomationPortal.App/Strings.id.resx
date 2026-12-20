@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Warna saya</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Jadwalkan pintasan</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Jadwalkan {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Status penjadwalan</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Tutup tanpa menjadwalkan</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Ketik waktu dalam format 24 jam, seperti 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Setiap hari</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Jalankan setiap hari pada waktu ini. Mati: berjalan sekali, lalu mematikan dirinya sendiri</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Opsi lainnya</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Buka lembar otomatisasi lengkap dengan pintasan dan waktu ini terisi</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Jadwalkan</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Buat otomatisasi; muncul di alur hari</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Jam berikutnya</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Gunakan jam penuh berikutnya hari ini</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Pakai hari ini</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Pindah ke hari ini dan mulai lagi</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Buka otomatisasi yang sudah menjalankan pintasan ini pada waktu itu</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Lihat paket</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Paket Anda tidak punya ruang untuk otomatisasi lagi; lihat cara menambah</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Pintasan itu tidak ada lagi di pustaka Anda, jadi tidak bisa dijadwalkan.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Jadwal baru tidak akan berjalan sampai Anda melanjutkan otomatisasi.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Paket Anda tidak punya ruang untuk otomatisasi lagi.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} sudah lewat, jadi tidak ada yang bisa dijadwalkan di sana.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Itu bukan waktu. Ketik seperti ini: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>Pukul {0} hari ini sudah lewat. Pilih waktu yang lebih akhir.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} sudah dijadwalkan pukul {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} akan berjalan setiap hari pukul {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} akan berjalan sekali, pada {1} pukul {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Tidak bisa menjadwalkan: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Jadwalkan…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Lepas untuk menjadwalkan</value>
+  </data>
 </root>

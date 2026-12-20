@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Mis colores</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Programar un atajo</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Programar {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Estado de la programación</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Cerrar sin programar</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Hora del día</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Escribe la hora en formato de 24 horas, como 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Cada día</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Ejecutarlo cada día a esta hora. Desactivado: se ejecuta una vez y se desactiva solo</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Más opciones</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Abrir la hoja completa de automatización con este atajo y esta hora ya rellenados</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Programar</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Crear la automatización; aparece en el flujo del día</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Próxima hora</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Usar la próxima hora en punto de hoy</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Usar hoy</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Ir a hoy y empezar de nuevo</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Abrirla</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Abrir la automatización que ya ejecuta este atajo a esa hora</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Ver planes</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Tu plan no admite otra automatización; mira cómo añadir más</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Ese atajo ya no está en tu biblioteca, así que no se puede programar.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Una nueva programación no se ejecutaría hasta que reanudes las automatizaciones.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Tu plan no admite otra automatización.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} ya ha terminado, así que no se puede programar nada en él.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Eso no es una hora. Escríbela así: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>Las {0} de hoy ya han pasado. Elige una hora posterior.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} ya está programado a las {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} se ejecutará cada día a las {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} se ejecutará una vez, el {1} a las {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>No se pudo programar: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Programar…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Suelta para programar</value>
+  </data>
 </root>

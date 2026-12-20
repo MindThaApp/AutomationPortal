@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Moje kolory</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Zaplanuj skrót</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Zaplanuj: {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Stan planowania</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Zamknij bez planowania</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Godzina</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Wpisz godzinę w formacie 24-godzinnym, np. 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Codziennie</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Uruchamiaj codziennie o tej godzinie. Wyłączone: uruchomi się raz i sam się wyłączy</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Więcej opcji</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Otwórz pełny arkusz automatyzacji z tym skrótem i godziną</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Zaplanuj</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Utwórz automatyzację; pojawi się w strumieniu dnia</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Następna godzina</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Użyj najbliższej pełnej godziny dzisiaj</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Użyj dzisiaj</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Przejdź do dzisiaj i zacznij od nowa</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Otwórz</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Otwórz automatyzację, która już uruchamia ten skrót o tej godzinie</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Zobacz plany</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Twój plan nie ma miejsca na kolejną automatyzację; zobacz, jak dodać więcej</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Tego skrótu nie ma już w bibliotece, więc nie można go zaplanować.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Nowy harmonogram nie uruchomiłby się, dopóki nie wznowisz automatyzacji.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Twój plan nie ma miejsca na kolejną automatyzację.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} już minął, więc nic nie można na niego zaplanować.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>To nie jest godzina. Wpisz ją tak: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>Godzina {0} dziś już minęła. Wybierz późniejszą.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} jest już zaplanowany na {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} będzie uruchamiany codziennie o {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} uruchomi się raz, {1} o {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Nie udało się zaplanować: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Zaplanuj…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Upuść, aby zaplanować</value>
+  </data>
 </root>

@@ -182,6 +182,15 @@ public partial class LaunchpadPage : UserControl, IAppPage
         else Dispatcher.BeginInvoke(() => Stream.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First)), System.Windows.Threading.DispatcherPriority.Input);
     }
 
+    /// <summary>"Schedule…" on a tile: opens the stream (over the launchpad when it is a rail) with the schedule card for that shortcut.</summary>
+    public void ScheduleShortcut(Guid shortcutId)
+    {
+        UpdateStreamLayout();
+        var width = Window.GetWindow(this)?.ActualWidth ?? ActualWidth;
+        if (width > 0 && width < DayStreamStateModel.NarrowBelow) SetStreamOverlay(true);
+        Dispatcher.BeginInvoke(() => Stream.BeginSchedule(shortcutId), System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     private void OnShelfClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: string tag } && Enum.TryParse<LaunchpadShelf>(tag, out var shelf))

@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Mes couleurs</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Planifier un raccourci</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Planifier {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>État de la planification</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Fermer sans planifier</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Heure</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Saisissez l'heure au format 24 heures, par exemple 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Chaque jour</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>L'exécuter chaque jour à cette heure. Désactivé : il s'exécute une fois, puis se désactive</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Plus d'options</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Ouvrir la feuille d'automatisation complète avec ce raccourci et cette heure</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Planifier</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Créer l'automatisation ; elle apparaît dans le fil du jour</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Heure suivante</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Utiliser la prochaine heure pleine d'aujourd'hui</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Utiliser aujourd'hui</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Passer à aujourd'hui et recommencer</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Ouvrir l'automatisation qui exécute déjà ce raccourci à cette heure</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Voir les offres</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Votre offre n'a plus de place pour une automatisation ; voyez comment en ajouter</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Ce raccourci n'est plus dans votre bibliothèque, il ne peut donc pas être planifié.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Une nouvelle planification ne s'exécuterait pas avant la reprise des automatisations.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Votre offre n'a plus de place pour une automatisation.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} est passé, rien ne peut donc y être planifié.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Ce n'est pas une heure. Saisissez-la ainsi : 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} est déjà passé aujourd'hui. Choisissez une heure plus tardive.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} est déjà planifié à {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} s'exécutera chaque jour à {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} s'exécutera une fois, le {1} à {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Planification impossible : {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Planifier…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Déposer pour planifier</value>
+  </data>
 </root>

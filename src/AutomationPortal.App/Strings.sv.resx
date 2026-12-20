@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Mina färger</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Schemalägg en genväg</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Schemalägg {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Schemaläggningsstatus</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Stäng utan att schemalägga</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Tid på dagen</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Skriv tiden i 24-timmarsformat, till exempel 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Varje dag</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Kör den varje dag vid den här tiden. Av: den körs en gång och stänger sedan av sig själv</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Fler alternativ</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Öppna hela automationsbladet med den här genvägen och tiden ifylld</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Schemalägg</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Skapa automationen; den visas i dagsflödet</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Nästa timme</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Använd nästa hela timme i dag</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Använd i dag</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Gå till i dag och börja om</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Öppna den</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Öppna automationen som redan kör den här genvägen då</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Se abonnemang</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Ditt abonnemang har inte plats för en automation till; se hur du får fler</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Den genvägen finns inte längre i ditt bibliotek och kan inte schemaläggas.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Ett nytt schema skulle inte köras förrän du återupptar automationerna.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Ditt abonnemang har inte plats för en automation till.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} är över, så inget kan schemaläggas där.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Det är ingen tid. Skriv den så här: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} har redan passerat i dag. Välj en senare tid.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} är redan schemalagd kl. {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} körs varje dag kl. {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} körs en gång, {1} kl. {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Det gick inte att schemalägga: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Schemalägg…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Släpp för att schemalägga</value>
+  </data>
 </root>

@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>ألواني</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>جدولة اختصار</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>جدولة {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>حالة الجدولة</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>إغلاق دون جدولة</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>وقت اليوم</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>اكتب الوقت بنظام 24 ساعة، مثل 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>كل يوم</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>شغّله كل يوم في هذا الوقت. إيقاف: يعمل مرة واحدة ثم يوقف نفسه</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>خيارات أخرى</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>افتح ورقة الأتمتة الكاملة وفيها هذا الاختصار والوقت</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>جدولة</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>أنشئ الأتمتة؛ ستظهر في مسار اليوم</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>الساعة التالية</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>استخدم الساعة الكاملة التالية اليوم</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>استخدم اليوم</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>انتقل إلى اليوم وابدأ من جديد</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>افتح الأتمتة التي تشغّل هذا الاختصار في ذلك الوقت بالفعل</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>عرض الباقات</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>لا تتسع باقتك لأتمتة أخرى؛ اطّلع على كيفية إضافة المزيد</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>هذا الاختصار لم يعد في مكتبتك، لذا لا يمكن جدولته.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. لن يعمل جدول جديد حتى تستأنف الأتمتة.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>لا تتسع باقتك لأتمتة أخرى.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>انتهى {0}، لذا لا يمكن جدولة أي شيء فيه.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>هذا ليس وقتًا. اكتبه هكذا: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>مرّ {0} اليوم بالفعل. اختر وقتًا لاحقًا.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} مجدول بالفعل في {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>سيعمل {0} كل يوم في {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>سيعمل {0} مرة واحدة، في {1} عند {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>تعذّرت الجدولة: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>جدولة…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>أفلت للجدولة</value>
+  </data>
 </root>

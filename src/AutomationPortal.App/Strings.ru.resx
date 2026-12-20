@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Моим цветам</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Запланировать ярлык</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Запланировать: {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Состояние планирования</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Закрыть без планирования</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Время суток</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Введите время в 24-часовом формате, например 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Каждый день</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Запускать каждый день в это время. Выключено: запустится один раз и сам выключится</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Другие параметры</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Открыть полный лист автоматизации с этим ярлыком и временем</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Запланировать</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Создать автоматизацию; она появится в ленте дня</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Следующий час</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Использовать ближайший целый час сегодня</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Взять сегодня</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Перейти к сегодняшнему дню и начать заново</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Открыть автоматизацию, которая уже запускает этот ярлык в это время</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Тарифы</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>В вашем тарифе нет места для ещё одной автоматизации; узнайте, как добавить</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Этого ярлыка больше нет в библиотеке, поэтому его нельзя запланировать.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Новое расписание не сработало бы, пока вы не возобновите автоматизации.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>В вашем тарифе нет места для ещё одной автоматизации.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} уже закончился, поэтому на него ничего нельзя запланировать.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Это не время. Введите так: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} сегодня уже прошло. Выберите более позднее время.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} уже запланирован на {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} будет запускаться каждый день в {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} запустится один раз, {1} в {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Не удалось запланировать: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Запланировать…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Отпустите, чтобы запланировать</value>
+  </data>
 </root>

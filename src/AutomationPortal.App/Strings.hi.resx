@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>मेरे रंग</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>शॉर्टकट शेड्यूल करें</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>{0} शेड्यूल करें</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>शेड्यूल की स्थिति</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>शेड्यूल किए बिना बंद करें</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>दिन का समय</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>24 घंटे के रूप में समय लिखें, जैसे 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>हर दिन</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>इसे हर दिन इसी समय चलाएँ। बंद: यह एक बार चलेगा, फिर खुद बंद हो जाएगा</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>और विकल्प</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>इस शॉर्टकट और समय के साथ पूरी ऑटोमेशन शीट खोलें</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>शेड्यूल करें</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>ऑटोमेशन बनाएँ; यह दिन की स्ट्रीम में दिखेगा</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>अगला घंटा</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>आज का अगला पूरा घंटा इस्तेमाल करें</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>आज चुनें</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>आज पर जाएँ और फिर से शुरू करें</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>खोलें</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>वह ऑटोमेशन खोलें जो इस शॉर्टकट को उस समय पहले से चलाता है</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>प्लान देखें</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>आपके प्लान में एक और ऑटोमेशन की जगह नहीं है; और जोड़ने का तरीका देखें</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>वह शॉर्टकट अब आपकी लाइब्रेरी में नहीं है, इसलिए उसे शेड्यूल नहीं किया जा सकता।</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}। नया शेड्यूल तब तक नहीं चलेगा जब तक आप ऑटोमेशन फिर से शुरू नहीं करते।</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>आपके प्लान में एक और ऑटोमेशन की जगह नहीं है।</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} बीत चुका है, इसलिए उस पर कुछ शेड्यूल नहीं किया जा सकता।</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>यह समय नहीं है। इसे ऐसे लिखें: 09:30।</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>आज {0} बीत चुके हैं। बाद का समय चुनें।</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} पहले से {1} पर शेड्यूल है।</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} हर दिन {1} पर चलेगा।</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} एक बार चलेगा, {1} को {2} पर।</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>शेड्यूल नहीं हो सका: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>शेड्यूल करें…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>शेड्यूल करने के लिए छोड़ें</value>
+  </data>
 </root>

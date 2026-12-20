@@ -785,6 +785,9 @@ public partial class LibraryPage : UserControl, IAppPage
         menu.Items.Add(move);
 
         Add("Hotkey…", SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s));
+        // The keyboard route to what dragging a tile onto the day stream does.
+        if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad)
+            Add(Strings.Get("Schedule_Menu"), SymbolRegular.CalendarClock24, () => launchpad.ScheduleShortcut(s.Id));
         menu.Items.Add(new Separator());
         Add(Strings.Get("LibraryPage_AddToDesktop"), SymbolRegular.Desktop24, () => _ = AddToDesktopAsync(s));
         Add("Export…", SymbolRegular.ArrowExport24, () => Export(s));
@@ -949,7 +952,7 @@ public partial class LibraryPage : UserControl, IAppPage
         var tile = _dragTile;
         _dragTile = null;
         var data = new DataObject(DragFormat, tile.Id.ToString());
-        DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
+        DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move | DragDropEffects.Copy);   // Copy: dropped on the day stream, it opens the schedule card
         ClearDropMarker();
     }
 

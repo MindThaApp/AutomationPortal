@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Mijn kleuren</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Een snelkoppeling plannen</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>{0} plannen</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Planningsstatus</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Sluiten zonder te plannen</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Tijdstip</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Typ het tijdstip in 24-uursnotatie, zoals 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Elke dag</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Elke dag op dit tijdstip uitvoeren. Uit: eenmaal uitvoeren en zichzelf dan uitschakelen</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Meer opties</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Het volledige automatiseringsblad openen met deze snelkoppeling en dit tijdstip</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Plannen</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>De automatisering maken; die verschijnt in de dagstroom</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Volgend uur</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Het eerstvolgende hele uur van vandaag gebruiken</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Vandaag gebruiken</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Naar vandaag gaan en opnieuw beginnen</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Openen</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>De automatisering openen die deze snelkoppeling op dat tijdstip al uitvoert</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Abonnementen bekijken</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Je abonnement heeft geen ruimte voor nog een automatisering; bekijk hoe je meer krijgt</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Die snelkoppeling staat niet meer in je bibliotheek en kan dus niet gepland worden.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Een nieuw schema zou pas lopen als je de automatiseringen hervat.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Je abonnement heeft geen ruimte voor nog een automatisering.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} is voorbij, dus daarop kan niets gepland worden.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Dat is geen tijdstip. Typ het zo: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} is vandaag al voorbij. Kies een later tijdstip.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} is al gepland om {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} wordt elke dag om {1} uitgevoerd.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} wordt eenmaal uitgevoerd, op {1} om {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Plannen is niet gelukt: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Plannen…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Zet neer om te plannen</value>
+  </data>
 </root>

@@ -374,7 +374,27 @@ public sealed partial class AppHost : IDisposable
         { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
     }
 
-    /// <summary>Developer aid: <c>--show pinned|search:text|quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
+    /// <summary>Developer aid (throwaway data root only): the day stream with the schedule card open on the first shortcut.</summary>
+    private void ShowScheduleCardForDemo()
+    {
+        ShowMainWindow(new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem));
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, async () =>
+        {
+            await Task.Delay(900);
+            var first = Library.All.FirstOrDefault();
+            if (first is null || MainWindow is null) return;
+            var queue = new Queue<DependencyObject>();
+            queue.Enqueue(MainWindow);
+            while (queue.Count > 0)
+            {
+                var o = queue.Dequeue();
+                if (o is Pages.LaunchpadPage page) { page.ScheduleShortcut(first.Id); return; }
+                for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(o); i++) queue.Enqueue(System.Windows.Media.VisualTreeHelper.GetChild(o, i));
+            }
+        });
+    }
+
+    /// <summary>Developer aid: <c>--show pinned|search:text|quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|schedule|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
     private void ShowRequestedWindow(string? overrideWhat = null)
     {
         var what = overrideWhat ?? ArgValue(_args, "--show");
@@ -392,6 +412,7 @@ public sealed partial class AppHost : IDisposable
                 case "history": OpenRunHistory(); break;
                 case "library": ShowMainWindow(new NavTarget(AppPage.Library)); break;
                 case "day": ShowMainWindow(new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem)); break;
+                case "schedule" when _customDataRoot: ShowScheduleCardForDemo(); break;
                 case "pinned": ShowMainWindow(new NavTarget(AppPage.Pinned)); break;
                 case "settings": ShowMainWindow(new NavTarget(AppPage.Settings)); break;
                 case "ai-settings": ShowMainWindow(new NavTarget(AppPage.Settings, Item: "ai")); break;

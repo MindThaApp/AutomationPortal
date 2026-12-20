@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>내 색</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>바로 가기 예약</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>{0} 예약</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>예약 상태</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>예약하지 않고 닫기</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>시각</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>24시간 형식으로 시각을 입력하세요(예: 09:30)</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>매일</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>매일 이 시각에 실행합니다. 끄면 한 번 실행한 뒤 스스로 꺼집니다</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>추가 옵션</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>이 바로 가기와 시각이 채워진 전체 자동화 시트 열기</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>예약</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>자동화를 만듭니다. 하루 스트림에 나타납니다</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>다음 정시</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>오늘의 다음 정시 사용</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>오늘 사용</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>오늘로 이동해 다시 시작</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>그 시각에 이 바로 가기를 이미 실행하는 자동화 열기</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>요금제 보기</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>요금제에 자동화를 더 추가할 공간이 없습니다. 늘리는 방법을 확인하세요</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>해당 바로 가기가 라이브러리에 없어 예약할 수 없습니다.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. 자동화를 다시 시작할 때까지 새 예약은 실행되지 않습니다.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>요금제에 자동화를 더 추가할 공간이 없습니다.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0}은(는) 이미 지났으므로 예약할 수 없습니다.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>시각이 아닙니다. 09:30처럼 입력하세요.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>오늘 {0}은(는) 이미 지났습니다. 더 늦은 시각을 고르세요.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0}은(는) 이미 {1}에 예약되어 있습니다.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0}은(는) 매일 {1}에 실행됩니다.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0}은(는) {1} {2}에 한 번 실행됩니다.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>예약하지 못했습니다: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>예약…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>놓아서 예약</value>
+  </data>
 </root>

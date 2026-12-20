@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Kendi renklerim</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Bir kısayolu zamanla</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>{0} zamanla</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Zamanlama durumu</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Zamanlamadan kapat</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Günün saati</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Saati 24 saatlik biçimde yazın, örneğin 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Her gün</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Her gün bu saatte çalıştır. Kapalı: bir kez çalışır, sonra kendini kapatır</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Daha fazla seçenek</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Bu kısayol ve saat doldurulmuş tam otomasyon sayfasını aç</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Zamanla</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Otomasyonu oluştur; gün akışında görünür</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Sonraki saat</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Bugünün sonraki tam saatini kullan</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Bugünü kullan</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Bugüne git ve yeniden başla</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Bu kısayolu o saatte zaten çalıştıran otomasyonu aç</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Planlara bak</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Planınızda başka bir otomasyon için yer yok; daha fazlasını nasıl ekleyeceğinize bakın</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Bu kısayol artık kitaplığınızda değil, bu yüzden zamanlanamaz.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Yeni bir zamanlama, otomasyonları sürdürene kadar çalışmaz.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Planınızda başka bir otomasyon için yer yok.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} sona erdi, bu yüzden üzerine bir şey zamanlanamaz.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Bu bir saat değil. Şöyle yazın: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>Bugün saat {0} zaten geçti. Daha geç bir saat seçin.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} zaten {1} için zamanlanmış.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} her gün {1} saatinde çalışacak.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} bir kez, {1} günü {2} saatinde çalışacak.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Zamanlanamadı: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Zamanla…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Zamanlamak için bırak</value>
+  </data>
 </root>

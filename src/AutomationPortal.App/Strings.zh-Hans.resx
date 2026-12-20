@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>我的颜色</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>安排快捷方式</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>安排 {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>安排状态</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>不安排并关闭</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>以 24 小时制输入时间，例如 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>每天在此时间运行。关闭：只运行一次，然后自动关闭</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>打开已填入此快捷方式和时间的完整自动化表单</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>安排</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>创建自动化；它会出现在当日动态中</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>下一个整点</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>使用今天的下一个整点</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>使用今天</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>转到今天并重新开始</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>打开已在该时间运行此快捷方式的自动化</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>查看套餐</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>你的套餐没有空间再添加自动化；了解如何增加</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>该快捷方式已不在你的库中，因此无法安排。</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}。在你恢复自动化之前，新的安排不会运行。</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>你的套餐没有空间再添加自动化。</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0}已经结束，因此无法在其上安排任何内容。</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>这不是时间。请这样输入：09:30。</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>今天的 {0} 已经过去。请选择更晚的时间。</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} 已安排在 {1}。</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} 将每天 {1} 运行。</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} 将在 {1} {2} 运行一次。</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>无法安排：{0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>安排…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>拖放以安排</value>
+  </data>
 </root>

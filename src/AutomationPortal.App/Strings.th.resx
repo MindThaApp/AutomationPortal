@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>สีของฉัน</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>กำหนดเวลาทางลัด</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>กำหนดเวลา {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>สถานะการกำหนดเวลา</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>ปิดโดยไม่กำหนดเวลา</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>เวลาของวัน</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>พิมพ์เวลาแบบ 24 ชั่วโมง เช่น 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>ทุกวัน</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>เรียกใช้ทุกวันในเวลานี้ ปิด: เรียกใช้ครั้งเดียวแล้วปิดตัวเอง</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>ตัวเลือกเพิ่มเติม</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>เปิดแผ่นระบบอัตโนมัติแบบเต็มพร้อมทางลัดและเวลานี้</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>กำหนดเวลา</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>สร้างระบบอัตโนมัติ โดยจะปรากฏในสตรีมประจำวัน</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>ชั่วโมงถัดไป</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>ใช้ชั่วโมงเต็มถัดไปของวันนี้</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>ใช้วันนี้</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>ไปที่วันนี้และเริ่มใหม่</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>เปิดระบบอัตโนมัติที่เรียกใช้ทางลัดนี้ในเวลานั้นอยู่แล้ว</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>ดูแพ็กเกจ</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>แพ็กเกจของคุณไม่มีที่ว่างสำหรับระบบอัตโนมัติเพิ่ม ดูวิธีเพิ่ม</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>ทางลัดนั้นไม่อยู่ในคลังของคุณแล้ว จึงกำหนดเวลาไม่ได้</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0} ระบบอัตโนมัติใหม่จะไม่ทำงานจนกว่าคุณจะดำเนินการต่อ</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>แพ็กเกจของคุณไม่มีที่ว่างสำหรับระบบอัตโนมัติเพิ่ม</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} สิ้นสุดแล้ว จึงกำหนดเวลาในวันนั้นไม่ได้</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>นั่นไม่ใช่เวลา พิมพ์แบบนี้: 09:30</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} ผ่านไปแล้วในวันนี้ เลือกเวลาที่ช้ากว่านี้</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} ถูกกำหนดเวลาไว้แล้วเมื่อ {1}</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} จะทำงานทุกวันเวลา {1}</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} จะทำงานครั้งเดียว ใน{1} เวลา {2}</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>กำหนดเวลาไม่ได้: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>กำหนดเวลา…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>วางเพื่อกำหนดเวลา</value>
+  </data>
 </root>

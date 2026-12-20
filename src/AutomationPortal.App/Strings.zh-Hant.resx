@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>我的色彩</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>安排捷徑</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>安排 {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>安排狀態</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>不安排並關閉</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>以 24 小時制輸入時間，例如 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>每天在此時間執行。關閉：只執行一次，然後自動關閉</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>更多選項</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>開啟已填入此捷徑和時間的完整自動化表單</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>安排</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>建立自動化；它會出現在當日動態中</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>下一個整點</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>使用今天的下一個整點</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>使用今天</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>前往今天並重新開始</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>開啟已在該時間執行此捷徑的自動化</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>查看方案</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>你的方案沒有空間再新增自動化；了解如何增加</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>該捷徑已不在你的資料庫中，因此無法安排。</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}。在你恢復自動化之前，新的安排不會執行。</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>你的方案沒有空間再新增自動化。</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0}已經結束，因此無法在其上安排任何內容。</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>這不是時間。請這樣輸入：09:30。</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>今天的 {0} 已經過去。請選擇更晚的時間。</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} 已安排在 {1}。</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} 將每天 {1} 執行。</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} 將在 {1} {2} 執行一次。</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>無法安排：{0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>安排…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>拖放以安排</value>
+  </data>
 </root>

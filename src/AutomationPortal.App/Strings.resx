@@ -1331,4 +1331,37 @@
   <data name="SettingsPage_TileColour_Name" xml:space="preserve"><value>Colour tiles by</value></data>
   <data name="SettingsPage_TileColourFamily" xml:space="preserve"><value>Family</value></data>
   <data name="SettingsPage_TileColourMine" xml:space="preserve"><value>My colours</value></data>
+  <data name="Schedule_Name" xml:space="preserve"><value>Schedule a shortcut</value></data>
+  <data name="Schedule_Title" xml:space="preserve"><value>Schedule {0}</value></data>
+  <data name="Schedule_Status_Name" xml:space="preserve"><value>Schedule status</value></data>
+  <data name="Schedule_Close_Name" xml:space="preserve"><value>Close</value></data>
+  <data name="Schedule_Close_Tip" xml:space="preserve"><value>Close without scheduling</value></data>
+  <data name="Schedule_Time_Name" xml:space="preserve"><value>Time of day</value></data>
+  <data name="Schedule_Time_Tip" xml:space="preserve"><value>Type the time of day in 24-hour form, like 09:30</value></data>
+  <data name="Schedule_Repeat" xml:space="preserve"><value>Every day</value></data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve"><value>Run it every day at this time. Off: it runs once, then switches itself off</value></data>
+  <data name="Schedule_More" xml:space="preserve"><value>More options</value></data>
+  <data name="Schedule_More_Tip" xml:space="preserve"><value>Open the full automation sheet with this shortcut and time filled in</value></data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve"><value>Create the automation; it appears in the day stream</value></data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve"><value>Next hour</value></data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve"><value>Use the next full hour today</value></data>
+  <data name="Schedule_Action_Today" xml:space="preserve"><value>Use today</value></data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve"><value>Go to today and start again</value></data>
+  <data name="Schedule_Action_Open" xml:space="preserve"><value>Open it</value></data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve"><value>Open the automation that already runs this shortcut at that time</value></data>
+  <data name="Schedule_Action_Plans" xml:space="preserve"><value>See plans</value></data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve"><value>Your plan has no room for another automation; see how to add more</value></data>
+  <data name="Schedule_Status_Missing" xml:space="preserve"><value>That shortcut is no longer in your library, so it can't be scheduled.</value></data>
+  <data name="Schedule_Status_Paused" xml:space="preserve"><value>{0}. A new schedule wouldn't run until you resume automations.</value></data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve"><value>Your plan has no room for another automation.</value></data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve"><value>{0} is over, so nothing can be scheduled on it.</value></data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve"><value>That isn't a time of day. Type it like 09:30.</value></data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve"><value>{0} has already passed today. Pick a later time.</value></data>
+  <data name="Schedule_Status_Already" xml:space="preserve"><value>{0} is already scheduled at {1}.</value></data>
+  <data name="Schedule_Status_Daily" xml:space="preserve"><value>{0} will run every day at {1}.</value></data>
+  <data name="Schedule_Status_Once" xml:space="preserve"><value>{0} will run once, on {1} at {2}.</value></data>
+  <data name="Schedule_Error" xml:space="preserve"><value>Couldn't schedule it: {0}</value></data>
+  <data name="Schedule_Menu" xml:space="preserve"><value>Schedule…</value></data>
+  <data name="Schedule_Drop" xml:space="preserve"><value>Drop to schedule</value></data>
 </root>

@@ -15,6 +15,7 @@ internal static class Scenes
         new("pinned", "--show pinned"),
         new("home-fresh", "--show library", Fresh: true),
         new("home-day", "--show day"),
+        new("schedule", "--show schedule", 2500),
         new("search", "--show search:tidy"),
         new("automations", "--show automations"),
         new("snippets", "--show snippets"),

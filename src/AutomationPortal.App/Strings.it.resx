@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>I miei colori</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Pianifica una scorciatoia</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Pianifica {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Stato della pianificazione</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Chiudi senza pianificare</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Ora del giorno</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Digita l'ora nel formato 24 ore, ad esempio 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Ogni giorno</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Eseguila ogni giorno a quest'ora. Disattivato: viene eseguita una volta e poi si disattiva</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Altre opzioni</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Apri il foglio completo dell'automazione con questa scorciatoia e quest'ora</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Pianifica</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Crea l'automazione; compare nel flusso del giorno</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Ora successiva</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Usa la prossima ora piena di oggi</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Usa oggi</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Vai a oggi e ricomincia</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Aprila</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Apri l'automazione che esegue già questa scorciatoia a quell'ora</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Vedi i piani</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Il tuo piano non ha spazio per un'altra automazione; scopri come aggiungerne</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Quella scorciatoia non è più nella tua libreria, quindi non può essere pianificata.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Una nuova pianificazione non verrebbe eseguita finché non riprendi le automazioni.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Il tuo piano non ha spazio per un'altra automazione.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} è finito, quindi non si può pianificare nulla.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Non è un'ora. Scrivila così: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>Le {0} di oggi sono già passate. Scegli un'ora successiva.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} è già pianificata alle {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} verrà eseguita ogni giorno alle {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} verrà eseguita una volta, il {1} alle {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Impossibile pianificare: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Pianifica…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Rilascia per pianificare</value>
+  </data>
 </root>

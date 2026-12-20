@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>自分の色</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>ショートカットをスケジュール</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>{0} をスケジュール</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>スケジュールの状態</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>スケジュールせずに閉じる</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>24 時間形式で時刻を入力します（例: 09:30）</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>毎日</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>毎日この時刻に実行します。オフ: 1 回だけ実行して自動的にオフになります</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>このショートカットと時刻を入力済みの完全なオートメーション画面を開く</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>スケジュール</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>オートメーションを作成します。1 日のストリームに表示されます</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>次の正時</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>今日の次の正時を使う</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>今日を使う</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>今日に移動してやり直す</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>その時刻にこのショートカットをすでに実行しているオートメーションを開く</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>プランを見る</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>お使いのプランにはこれ以上オートメーションを追加できません。追加方法を確認してください</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>そのショートカットはライブラリにないため、スケジュールできません。</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}。オートメーションを再開するまで、新しいスケジュールは実行されません。</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>お使いのプランにはこれ以上オートメーションを追加できません。</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} は終わっているため、スケジュールできません。</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>時刻として読み取れません。09:30 のように入力してください。</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>今日の {0} はすでに過ぎています。もっと後の時刻を選んでください。</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} はすでに {1} にスケジュールされています。</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} は毎日 {1} に実行されます。</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} は {1} の {2} に 1 回実行されます。</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>スケジュールできませんでした: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>スケジュール…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>ドロップしてスケジュール</value>
+  </data>
 </root>

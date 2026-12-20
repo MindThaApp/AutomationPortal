@@ -3357,4 +3357,103 @@
   <data name="SettingsPage_TileColourMine" xml:space="preserve">
     <value>Minhas cores</value>
   </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Agendar um atalho</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Agendar {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Status do agendamento</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Fechar sem agendar</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Hora do dia</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Digite a hora no formato 24 horas, como 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Todo dia</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Executar todo dia neste horário. Desligado: executa uma vez e se desliga sozinho</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Abrir a folha completa da automação com este atalho e horário preenchidos</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Agendar</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Criar a automação; ela aparece no fluxo do dia</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Próxima hora</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Usar a próxima hora cheia de hoje</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Usar hoje</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Ir para hoje e recomeçar</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Abrir a automação que já executa este atalho nesse horário</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Ver planos</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Seu plano não tem espaço para outra automação; veja como adicionar mais</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Esse atalho não está mais na sua biblioteca, então não pode ser agendado.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Um novo agendamento não seria executado até você retomar as automações.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Seu plano não tem espaço para outra automação.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} já acabou, então nada pode ser agendado nele.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>Isso não é uma hora. Digite assim: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} já passou hoje. Escolha um horário mais tarde.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} já está agendado para {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} será executado todo dia às {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} será executado uma vez, em {1} às {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Não foi possível agendar: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Agendar…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Solte para agendar</value>
+  </data>
 </root>
