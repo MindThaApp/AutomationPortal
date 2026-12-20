@@ -29,6 +29,7 @@ namespace AutomationPortal.App.Controls;
 public partial class DayStream : UserControl
 {
     private AppHost? _host;
+    private IScheduleHost? _scheduleHost;
     private DateTime _day = DateTime.Today;
     private bool _followToday = true;
     private bool _subscribed;
@@ -78,7 +79,7 @@ public partial class DayStream : UserControl
     /// <summary>A tile from the launchpad over the stream: it can be dropped to schedule, unless the stream is folded into its rail.</summary>
     private void OnShortcutDragOver(object sender, DragEventArgs e)
     {
-        var ok = DraggedShortcut(e) is not null && _host is not null && _model is { ShowRail: false };
+        var ok = DraggedShortcut(e) is not null && _scheduleHost is not null && _model is { ShowRail: false };
         e.Effects = ok && (e.AllowedEffects & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy : DragDropEffects.None;
         ShowDropHint(e.Effects != DragDropEffects.None);
         e.Handled = true;
@@ -89,7 +90,38 @@ public partial class DayStream : UserControl
         ShowDropHint(false);
         e.Handled = true;
         if (e.Effects == DragDropEffects.None || DraggedShortcut(e) is not { } id) return;
-        BeginSchedule(id, _day);
+        AcceptDroppedShortcut(id);
+    }
+
+    /// <summary>
+    /// A shortcut was dropped on the stream: opens the schedule card for it on the day shown. The real drop and the test route (see
+    /// <see cref="DayStreamAutomationPeer"/>) both end here; the card's own state model (<see cref="ScheduleDropStateModel"/>) decides
+    /// whether it can be scheduled (missing shortcut, paused, plan, past day). False when nothing opened: the stream is folded into its
+    /// rail, or has no app to ask.
+    /// </summary>
+    public bool AcceptDroppedShortcut(Guid shortcutId)
+    {
+        if (_scheduleHost is null || _model is { ShowRail: true }) return false;
+        BeginSchedule(shortcutId, _day);
+        return _card is not null;
+    }
+
+    /// <summary>The UI Automation route that hands a shortcut to <see cref="AcceptDroppedShortcut"/> exists (developer and test mode only; see <see cref="AppHost.AutomationDropRouteEnabled"/>).</summary>
+    public bool AutomationDropRouteEnabled { get; internal set; }
+
+    protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new DayStreamAutomationPeer(this);
+
+    /// <summary>The test route: "schedule shortcut &lt;name or id&gt;" resolves the shortcut and drops it. An unknown name drops an id that matches nothing, so the card says so.</summary>
+    internal bool DropByAutomation(string command)
+    {
+        const string verb = "schedule shortcut ";
+        if (!AutomationDropRouteEnabled || _scheduleHost is null) return false;
+        var text = command.Trim();
+        if (!text.StartsWith(verb, StringComparison.OrdinalIgnoreCase)) return false;
+        var target = text[verb.Length..].Trim();
+        var id = Guid.TryParse(target, out var g) ? g
+            : _scheduleHost.Library.All.FirstOrDefault(x => string.Equals(x.Name, target, StringComparison.OrdinalIgnoreCase))?.Id ?? Guid.Empty;
+        return AcceptDroppedShortcut(id);
     }
 
     private void ShowDropHint(bool show)
@@ -123,12 +155,12 @@ public partial class DayStream : UserControl
     /// </summary>
     public void BeginSchedule(Guid shortcutId, DateTime? day = null)
     {
-        if (_host is null || Content is not Grid root) return;
+        if (_scheduleHost is null || Content is not Grid root) return;
         CloseSchedule();
         ClosePeek();
         var now = DateTime.Now;
         var d = (day ?? (_day < now.Date ? now.Date : _day)).Date;
-        var card = new ScheduleCard(_host, shortcutId, d, ScheduleDropStateModel.DefaultAt(d, now), (Style)FindResource("StreamIconButton"), (Style)FindResource("StreamLink"));
+        var card = new ScheduleCard(_scheduleHost, shortcutId, d, ScheduleDropStateModel.DefaultAt(d, now), (Style)FindResource("StreamIconButton"), (Style)FindResource("StreamLink"));
         card.Closed += (_, _) => { if (ReferenceEquals(_card, card)) CloseSchedule(); };
         card.Scheduled += (_, at) =>
         {
@@ -158,6 +190,9 @@ public partial class DayStream : UserControl
     /// <summary>The card, for tests and the harness.</summary>
     public ScheduleCard? Card => _card;
 
+    /// <summary>Tests: a stand-in for the app, so a drop can be checked without starting it.</summary>
+    internal void AttachScheduleHost(IScheduleHost host) => _scheduleHost = host;
+
     // ---- peek before run ---------------------------------------------------------------------
 
     private PeekCard? _peek;
@@ -171,7 +206,7 @@ public partial class DayStream : UserControl
     /// </summary>
     public void BeginPeek(Guid shortcutId)
     {
-        if (_host is null || Content is not Grid root) return;
+        if (_scheduleHost is null || Content is not Grid root) return;
         CloseSchedule();
         ClosePeek();
         var card = new PeekCard(_host, shortcutId, (Style)FindResource("StreamIconButton"));
@@ -197,6 +232,8 @@ public partial class DayStream : UserControl
     public void Attach(AppHost host)
     {
         _host = host;
+        _scheduleHost = host;
+        AutomationDropRouteEnabled = host.AutomationDropRouteEnabled;
         if (IsLoaded) { Subscribe(); Refresh(); }
     }
 

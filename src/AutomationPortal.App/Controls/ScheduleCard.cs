@@ -21,7 +21,7 @@ namespace AutomationPortal.App.Controls;
 /// </summary>
 public sealed class ScheduleCard : System.Windows.Controls.Border
 {
-    private readonly AppHost _host;
+    private readonly IScheduleHost _host;
     private readonly Guid _shortcutId;
     private readonly DateTime _day;
     private readonly TextBlock _title = new();
@@ -44,7 +44,7 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
     /// <summary>The viewed day is over: the stream should start again on today.</summary>
     public event EventHandler? UseTodayRequested;
 
-    public ScheduleCard(AppHost host, Guid shortcutId, DateTime day, DateTime at, Style iconButton, Style linkButton)
+    public ScheduleCard(IScheduleHost host, Guid shortcutId, DateTime day, DateTime at, Style iconButton, Style linkButton)
     {
         _host = host;
         _shortcutId = shortcutId;
@@ -177,7 +177,7 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
         return ScheduleDropStateModel.Evaluate(new ScheduleDropInput(
             shortcut?.Name, _day, _time.Text, _repeat.IsChecked == true, now, paused,
             paused ? TrayMenuLogic.PauseStatus(true, s.AutomationsPausedUntil, DateTimeOffset.Now) : null,
-            PlanFull: !_host.Plan.CanAddAutomation, already));
+            PlanFull: !_host.CanAddAutomation, already));
     }
 
     private void Evaluate()
@@ -227,10 +227,10 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
             case ScheduleDropAction.Resume: _host.ResumeAutomations(); Evaluate(); break;
             case ScheduleDropAction.SeePlans: _host.AllowNewAutomation(Owner); break;
             case ScheduleDropAction.OpenExisting:
-                if (_model.At is { } at && ScheduleDropStateModel.FindScheduled(_host.Library.Automations, _shortcutId, at) is { } existing)
+                if (_host is AppHost app && _model.At is { } at && ScheduleDropStateModel.FindScheduled(_host.Library.Automations, _shortcutId, at) is { } existing)
                 {
                     _busy = true;
-                    try { await AutomationWizardWindow.ShowAsync(_host, Owner, null, existing); }
+                    try { await AutomationWizardWindow.ShowAsync(app, Owner, null, existing); }
                     finally { _busy = false; }
                     Close();
                 }
@@ -258,12 +258,12 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
 
     private async Task MoreOptionsAsync()
     {
-        if (_busy || _model.State != ScheduleDropState.Valid || _model.At is not { } at) return;
+        if (_busy || _host is not AppHost app || _model.State != ScheduleDropState.Valid || _model.At is not { } at) return;
         var state = ScheduleDropStateModel.WizardStateFor(_shortcutId, at, _repeat.IsChecked == true && _model.ShowRepeat);
         _busy = true;
         try
         {
-            var saved = await AutomationWizardWindow.ShowAsync(_host, Owner, _shortcutId, null, state.TriggerId, state.TriggerValues);
+            var saved = await AutomationWizardWindow.ShowAsync(app, Owner, _shortcutId, null, state.TriggerId, state.TriggerValues);
             if (saved) Scheduled?.Invoke(this, at);
         }
         finally { _busy = false; }

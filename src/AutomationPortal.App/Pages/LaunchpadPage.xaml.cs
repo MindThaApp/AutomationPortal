@@ -263,6 +263,19 @@ public partial class LaunchpadPage : UserControl, IAppPage
         Dispatcher.BeginInvoke(() => Stream.BeginSchedule(shortcutId), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
+    /// <summary>Developer aid (throwaway data root only): schedules a shortcut by name through the stream's UI Automation route, as an out-of-process test would.</summary>
+    public void ScheduleThroughAutomation(string shortcutName)
+    {
+        UpdateStreamLayout();
+        var width = Window.GetWindow(this)?.ActualWidth ?? ActualWidth;
+        if (width > 0 && width < DayStreamStateModel.NarrowBelow) SetStreamOverlay(true);
+        Dispatcher.BeginInvoke(() =>
+        {
+            var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(Stream);
+            (peer?.GetPattern(System.Windows.Automation.Peers.PatternInterface.Value) as System.Windows.Automation.Provider.IValueProvider)?.SetValue("schedule shortcut " + shortcutName);
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     /// <summary>"Peek" on a tile (or Space): opens the stream (over the launchpad when it is a rail) with the Peek card for that shortcut.</summary>
     public void PeekShortcut(Guid shortcutId)
     {

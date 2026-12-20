@@ -17,6 +17,9 @@ internal static class Scenes
         new("home-fresh", "--show library", Fresh: true),
         new("home-day", "--show day"),
         new("schedule", "--show schedule", 2500),
+        // The drop through the stream's UI Automation route (the same method a real drop uses): the card for a shortcut, and for one that is gone.
+        new("schedule-drop", "--show schedule-drop", 2500),
+        new("schedule-drop-missing", "--show \"schedule-drop:No such shortcut\"", 2500),
         new("peek", "--show peek", 3000),
         new("search", "--show search:tidy"),
         new("automations", "--show automations"),

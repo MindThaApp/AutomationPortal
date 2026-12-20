@@ -19,7 +19,7 @@ namespace AutomationPortal.App;
 /// Composition root: the one place that creates the services, registries, runner, library, history and settings,
 /// and the one place integration (phase E) plugs the other projects in. Search for INTEGRATION(E).
 /// </summary>
-public sealed partial class AppHost : IDisposable
+public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 {
     public static AppHost Current { get; private set; } = null!;
 
@@ -197,6 +197,13 @@ public sealed partial class AppHost : IDisposable
 
     private bool _customDataRoot, _noGlobalInput;
     internal bool IsCustomDataRoot => _customDataRoot;
+    bool Logic.IScheduleHost.CanAddAutomation => Plan.CanAddAutomation;
+
+    /// <summary>
+    /// Developer and test mode only: a throwaway data root together with <c>--show</c> (the way the screenshot harness starts the app).
+    /// It switches on the UI Automation route that hands a shortcut to the day stream's drop; a normal session never has it.
+    /// </summary>
+    internal bool AutomationDropRouteEnabled => _customDataRoot && ArgValue(_args, "--show") is not null;
     private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
@@ -374,6 +381,14 @@ public sealed partial class AppHost : IDisposable
         { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
     }
 
+    /// <summary>
+    /// Developer aid (throwaway data root only): the schedule card opened through the day stream's UI Automation route, the way an
+    /// out-of-process test would, for the shortcut with that name (the first one when none is given).
+    /// </summary>
+    private void ShowScheduleDropForDemo(string? name) =>
+        WithLaunchpad(Library.All.FirstOrDefault()?.Id, (page, _) => page.ScheduleThroughAutomation(name ?? Library.All.First().Name), delayMs: 900,
+            new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem));
+
     /// <summary>Developer aid (throwaway data root only): the day stream with the schedule card open on the first shortcut.</summary>
     private void ShowScheduleCardForDemo() =>
         WithLaunchpad(Library.All.FirstOrDefault()?.Id, (page, id) => page.ScheduleShortcut(id), delayMs: 900, new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem));
@@ -427,6 +442,7 @@ public sealed partial class AppHost : IDisposable
                 case "library": ShowMainWindow(new NavTarget(AppPage.Library)); break;
                 case "day": ShowMainWindow(new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem)); break;
                 case "schedule" when _customDataRoot: ShowScheduleCardForDemo(); break;
+                case var d when _customDataRoot && d.StartsWith("schedule-drop", StringComparison.Ordinal): ShowScheduleDropForDemo(what.Length > "schedule-drop:".Length ? what["schedule-drop:".Length..] : null); break;
                 case "peek" when _customDataRoot: ShowPeekCardForDemo(); break;
                 case "pinned": ShowMainWindow(new NavTarget(AppPage.Pinned)); break;
                 case "folder" when _customDataRoot && Library.Folders.FirstOrDefault() is { } firstFolder: ShowMainWindow(new NavTarget(AppPage.Folder, firstFolder.Id)); break;
