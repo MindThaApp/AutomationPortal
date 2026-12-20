@@ -403,6 +403,13 @@ public sealed partial class AppHost : IDisposable
                 case "palette": ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => MainWindow?.OpenPalette()); break;
                 case "editor" when _customDataRoot: ShowMainWindow(); Dispatcher.BeginInvoke(DispatcherPriority.Background, () => EditorLauncher.OpenNew(null)); break;
                 case "tray-menu" when _customDataRoot: Tray?.ShowTestContextMenu(); break;
+                // Only with a throwaway data root (screenshots): "editor:<shortcut name>" opens that shortcut, "history:<run id>" selects that run.
+                case var e when _customDataRoot && e.StartsWith("editor:", StringComparison.Ordinal):
+                    ShowMainWindow();
+                    if (Library.All.FirstOrDefault(x => string.Equals(x.Name, what["editor:".Length..], StringComparison.OrdinalIgnoreCase)) is { } found)
+                        Dispatcher.BeginInvoke(DispatcherPriority.Background, () => EditorLauncher.Open(found.Id));
+                    break;
+                case var h when _customDataRoot && h.StartsWith("history:", StringComparison.Ordinal): OpenRunHistory(what["history:".Length..]); break;
             }
         });
     }

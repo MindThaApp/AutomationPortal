@@ -12,7 +12,12 @@ using AutomationPortal.ShotHarness;
 var opts = Options.Parse(args);
 if (opts is null) return 2;
 
-var scenes = Scenes.All.Where(s => opts.Scenes.Count == 0 || opts.Scenes.Contains(s.Name)).ToList();
+// --set store|tour takes the scenes of that set at its size and file names; otherwise --scenes (or all) with the scene names.
+var set = opts.Set is null ? null : Scenes.Sets.FirstOrDefault(x => x.Name.Equals(opts.Set, StringComparison.OrdinalIgnoreCase));
+if (opts.Set is not null && set is null) { Console.Error.WriteLine("Unknown set. Known: " + string.Join(", ", Scenes.Sets.Select(x => x.Name))); return 2; }
+if (set is not null) opts = opts with { Width = set.Width, Height = set.Height };
+var fileFor = set?.Items.ToDictionary(i => i.Scene, i => i.File, StringComparer.OrdinalIgnoreCase);
+var scenes = Scenes.All.Where(s => fileFor is not null ? fileFor.ContainsKey(s.Name) : opts.Scenes.Count == 0 || opts.Scenes.Contains(s.Name)).ToList();
 if (scenes.Count == 0) { Console.Error.WriteLine("No scene matches. Known: " + string.Join(", ", Scenes.All.Select(s => s.Name))); return 2; }
 
 var work = Path.Combine(Path.GetTempPath(), "ap-shots-" + Guid.NewGuid().ToString("N")[..8]);
@@ -36,9 +41,15 @@ try
         if (window is null) { Console.WriteLine($"FAIL {scene.Name}: no window appeared ({string.Join("; ", desk.Windows().Select(w => w.Class + "/" + w.Title))})"); failures++; continue; }
         // Overlays (Quick Run, Quick Panel) keep their own size; pages get the same window size every time.
         if (!scene.Overlay) Native.Place(window.Hwnd, 0, 0, opts.Width, opts.Height);
+        else if (set is not null && MainWindow(desk) is { } bg) Native.Place(bg.Hwnd, 0, 0, opts.Width, opts.Height);
         Thread.Sleep(scene.SettleMs);
-        var path = Path.Combine(opts.Out, (opts.Dark ? "dark-" : "") + scene.Name + ".png");
-        if (Native.Capture(window.Hwnd, path, out var why)) Console.WriteLine($"OK   {scene.Name} -> {path}");
+        var path = Path.Combine(opts.Out, (opts.Dark ? "dark-" : "") + (fileFor is not null ? fileFor[scene.Name] : scene.Name + ".png"));
+        // An overlay is saved on its own with --scenes, and over the dimmed main window in a set (so the picture has the set's shape).
+        var main = scene.Overlay ? MainWindow(desk) : null;
+        var done = scene.Overlay && set is not null && main is not null
+            ? Native.Composite(main.Hwnd, window.Hwnd, path, out var why)
+            : Native.Capture(window.Hwnd, path, out why);
+        if (done) Console.WriteLine($"OK   {scene.Name} -> {path}");
         else { Console.WriteLine($"FAIL {scene.Name}: {why}"); failures++; }
     }
 }
@@ -48,6 +59,9 @@ finally
     try { if (Path.GetFileName(work).StartsWith("ap-shots-", StringComparison.Ordinal)) Directory.Delete(work, true); } catch { }
 }
 return failures == 0 ? 0 : 1;
+
+static Native.WindowInfo? MainWindow(Native.PrivateDesktop desk) =>
+    desk.Windows().Where(w => w.Class.StartsWith("HwndWrapper[AutomationPortal", StringComparison.Ordinal)).OrderByDescending(w => w.Width * w.Height).FirstOrDefault();
 
 static Native.WindowInfo? WaitFor(Native.PrivateDesktop desk, Scene scene, TimeSpan timeout)
 {
@@ -74,11 +88,11 @@ static void CopyFolder(string from, string to)
     foreach (var f in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories)) File.Copy(f, f.Replace(from, to), overwrite: false);
 }
 
-internal sealed record Options(string AppFolder, string Out, bool Dark, int Width, int Height, HashSet<string> Scenes)
+internal sealed record Options(string AppFolder, string Out, bool Dark, int Width, int Height, HashSet<string> Scenes, string? Set)
 {
     public static Options? Parse(string[] a)
     {
-        string? app = null, outDir = null; var dark = false; int w = 1360, h = 768; var scenes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        string? app = null, outDir = null, set = null; var dark = false; int w = 1360, h = 768; var scenes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (var i = 0; i < a.Length; i++)
         {
             switch (a[i])
@@ -87,6 +101,7 @@ internal sealed record Options(string AppFolder, string Out, bool Dark, int Widt
                 case "--out": outDir = a[++i]; break;
                 case "--theme": dark = a[++i].Equals("dark", StringComparison.OrdinalIgnoreCase); break;
                 case "--size": var p = a[++i].Split('x'); w = int.Parse(p[0]); h = int.Parse(p[1]); break;
+                case "--set": set = a[++i]; break;
                 case "--scenes": foreach (var s in a[++i].Split(',')) scenes.Add(s.Trim()); break;
             }
         }
@@ -95,6 +110,6 @@ internal sealed record Options(string AppFolder, string Out, bool Dark, int Widt
             Console.Error.WriteLine("Usage: ShotHarness --app <folder containing AutomationPortal.exe> --out <folder> [--theme light|dark] [--size 1360x768] [--scenes a,b]");
             return null;
         }
-        return new Options(app, outDir, dark, w, h, scenes);
+        return new Options(app, outDir, dark, w, h, scenes, set);
     }
 }

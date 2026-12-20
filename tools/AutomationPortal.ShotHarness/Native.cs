@@ -92,23 +92,46 @@ internal static class Native
     /// <summary>Moves and sizes the window without activating it.</summary>
     public static void Place(IntPtr hwnd, int x, int y, int w, int h) => SetWindowPos(hwnd, IntPtr.Zero, x, y, w, h, 0x0010 | 0x0004); // NOACTIVATE | NOZORDER
 
-    /// <summary>The window's own pixels (PrintWindow with the full-content flag), so nothing in front matters. False when it painted nothing.</summary>
-    public static bool Capture(IntPtr hwnd, string pngPath, out string why)
+    /// <summary>The window's own pixels (PrintWindow with the full-content flag), so nothing in front matters. Null when it painted nothing.</summary>
+    public static Bitmap? CaptureBitmap(IntPtr hwnd, out string why)
     {
         why = "";
-        if (!GetWindowRect(hwnd, out var r)) { why = "no rectangle"; return false; }
+        if (!GetWindowRect(hwnd, out var r)) { why = "no rectangle"; return null; }
         int w = r.Right - r.Left, h = r.Bottom - r.Top;
-        if (w < 50 || h < 50) { why = "too small"; return false; }
-        using var bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+        if (w < 50 || h < 50) { why = "too small"; return null; }
+        var bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
         using (var g = Graphics.FromImage(bmp))
         {
             var dc = g.GetHdc();
-            try { if (!PrintWindow(hwnd, dc, 2)) { why = "PrintWindow failed"; return false; } }
+            try { if (!PrintWindow(hwnd, dc, 2)) { why = "PrintWindow failed"; bmp.Dispose(); return null; } }
             finally { g.ReleaseHdc(dc); }
         }
-        if (IsFlat(bmp)) { why = "flat colour (nothing painted)"; return false; }
+        if (IsFlat(bmp)) { why = "flat colour (nothing painted)"; bmp.Dispose(); return null; }
+        return bmp;
+    }
+
+    public static bool Capture(IntPtr hwnd, string pngPath, out string why)
+    {
+        using var bmp = CaptureBitmap(hwnd, out why);
+        if (bmp is null) return false;
         Directory.CreateDirectory(Path.GetDirectoryName(pngPath)!);
         bmp.Save(pngPath, ImageFormat.Png);
+        return true;
+    }
+
+    /// <summary>An overlay window (Quick Run, the palette, the Quick Panel) placed over a dimmed capture of the main window, as it looks in use.</summary>
+    public static bool Composite(IntPtr main, IntPtr overlay, string pngPath, out string why)
+    {
+        using var back = CaptureBitmap(main, out why);
+        using var front = back is null ? null : CaptureBitmap(overlay, out why);
+        if (back is null || front is null) return false;
+        using (var g = Graphics.FromImage(back))
+        {
+            using (var dim = new SolidBrush(Color.FromArgb(70, 0, 0, 0))) g.FillRectangle(dim, 0, 0, back.Width, back.Height);
+            g.DrawImage(front, (back.Width - front.Width) / 2, Math.Min(90, Math.Max(0, back.Height - front.Height)));
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(pngPath)!);
+        back.Save(pngPath, ImageFormat.Png);
         return true;
     }
 

@@ -43,9 +43,37 @@ internal static class Seed
         lib.SaveAutomation(Daily(byKey["organize-downloads"], "18:30", new[] { "fri" }));
         lib.SaveAutomation(new Automation { ShortcutId = byKey["focus-mode"].Id, Trigger = new TriggerInstance { TriggerId = "time.interval", Parameters = { ["every"] = ParamValue.Text("90") } }, Enabled = false });
 
+        var history = new JsonlRunHistory(paths);
+        var now = DateTimeOffset.Now;
+        AddRun(history, byKey["good-morning"], "run-demo-1", RunSource.Automation, now.AddHours(-2), 4200, RunStatus.Succeeded, null);
+        AddRun(history, byKey["rename-photos-by-date"], "run-demo-2", RunSource.Library, now.AddHours(-5), 1850, RunStatus.Succeeded, null);
+        AddRun(history, byKey["organize-downloads"], "run-demo-3", RunSource.Automation, now.AddDays(-1), 2300, RunStatus.Succeeded, null);
+        AddRun(history, byKey["resize-images"], "run-demo-4", RunSource.QuickRun, now.AddDays(-1).AddHours(-3), 3100, RunStatus.Succeeded, null);
+        AddRun(history, byKey["weather-now"], "run-demo-5", RunSource.Hotkey, now.AddDays(-2), 900, RunStatus.Succeeded, null);
+        AddRun(history, byKey["zip-and-email-a-folder"], "run-demo-6", RunSource.Library, now.AddDays(-3), 600, RunStatus.Failed, "The folder couldn't be found.");
+
         lib.SaveSnippet(new Snippet { Abbreviation = ";sig", Text = "Best regards,\nAlex Morgan" });
         lib.SaveSnippet(new Snippet { Abbreviation = ";date", Text = "{date}" });
         lib.SaveSnippet(new Snippet { Abbreviation = ";addr", Text = "12 Example Street, Springfield" });
+    }
+
+    private static void AddRun(JsonlRunHistory history, Shortcut s, string id, RunSource source, DateTimeOffset started, double ms, RunStatus status, string? error)
+    {
+        var steps = new List<StepLog>();
+        var each = ms / Math.Max(1, s.Actions.Count);
+        for (var i = 0; i < s.Actions.Count; i++)
+        {
+            var a = s.Actions[i];
+            var failed = status == RunStatus.Failed && i == s.Actions.Count - 1;
+            steps.Add(new StepLog { Uid = a.Uid, ActionId = a.ActionId, Title = Humanize(a.ActionId), DurationMs = each, OutputPreview = failed ? "" : "Done", Error = failed ? error : null });
+        }
+        history.Add(new RunRecord { RunId = id, ShortcutId = s.Id, ShortcutName = s.Name, Source = source, Started = started, DurationMs = ms, Status = status, ErrorMessage = error, FailedStepUid = status == RunStatus.Failed ? steps[^1].Uid : null, OutputPreview = status == RunStatus.Succeeded ? "Done" : "", Steps = steps });
+    }
+
+    private static string Humanize(string actionId)
+    {
+        var last = actionId[(actionId.LastIndexOf('.') + 1)..].Replace('-', ' ').Replace('_', ' ');
+        return last.Length == 0 ? actionId : char.ToUpperInvariant(last[0]) + last[1..];
     }
 
     private static Automation Daily(Shortcut s, string time, string[] days) => new()
