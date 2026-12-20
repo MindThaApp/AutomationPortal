@@ -466,7 +466,7 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{local:Str SettingsPage_AutomationPortal}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" />
-                            <TextBlock x:Name="VersionText" Style="{StaticResource CardDescription}" IsTextSelectionEnabled="True" Typography.NumeralAlignment="Tabular" />
+                            <TextBox x:Name="VersionText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str SettingsPage_AutomationPortal}" Typography.NumeralAlignment="Tabular" />
                             <TextBlock x:Name="TrialText" Style="{StaticResource CardDescription}" Typography.NumeralAlignment="Tabular" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
