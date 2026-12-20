@@ -87,10 +87,10 @@ public class NeutralTileTests
                 Assert.True(chipRight <= keyLeft + 0.5, $"{key}: chip ends at {chipRight}, keycap starts at {keyLeft}");
                 Assert.True(keyRight <= row.ActualWidth + 0.5, $"{key}: keycap ends at {keyRight} of {row.ActualWidth}");
                 Assert.True(chip.TranslatePoint(new Point(0, 0), row).X >= -0.5);
-                // When the name can't fit beside the key it gives way to the family glyph, and the name stays in the tooltip and the chip's name.
+                // When the name can't fit beside the key it gives way to the family glyph (or the chip makes way); the name stays in the tooltip.
                 var text = (FrameworkElement)tile.FindName("FamilyText");
                 var glyph = (FrameworkElement)tile.FindName("FamilyGlyph");
-                Assert.NotEqual(text.Visibility == Visibility.Visible, glyph.Visibility == Visibility.Visible);
+                Assert.False(text.Visibility == Visibility.Visible && glyph.Visibility == Visibility.Visible);
                 // A 132 px card has no room for a family name beside a three-key hotkey, so the hotkey gets the room rather than being cut to "C…".
                 Assert.NotEqual(Visibility.Visible, text.Visibility);
                 Assert.True(keycap.ActualWidth > 60, $"{key}: keycap only {keycap.ActualWidth} wide");

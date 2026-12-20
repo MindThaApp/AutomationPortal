@@ -79,10 +79,12 @@
                         <TextBlock x:Name="DaySubtitle" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" VerticalAlignment="Center" />
                     </WrapPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="BackButton" Style="{StaticResource StreamIconButton}" Click="OnBack" AutomationProperties.AcceleratorKey="Alt+Left">
+                        <Button x:Name="BackButton" Style="{StaticResource StreamIconButton}" Click="OnBack" AutomationProperties.AcceleratorKey="Alt+Left"
+                                AutomationProperties.Name="{local:Str DayStream_Back_Name}" ToolTip="{local:Str DayStream_Back_Tip}">
                             <ui:SymbolIcon Symbol="ChevronLeft20" FontSize="16" />
                         </Button>
-                        <Button x:Name="ForwardButton" Style="{StaticResource StreamIconButton}" Click="OnForward" AutomationProperties.AcceleratorKey="Alt+Right">
+                        <Button x:Name="ForwardButton" Style="{StaticResource StreamIconButton}" Click="OnForward" AutomationProperties.AcceleratorKey="Alt+Right"
+                                AutomationProperties.Name="{local:Str DayStream_Forward_Name}" ToolTip="{local:Str DayStream_Forward_Tip}">
                             <ui:SymbolIcon Symbol="ChevronRight20" FontSize="16" />
                         </Button>
                         <Button x:Name="CloseButton" Style="{StaticResource StreamIconButton}" Click="OnClose" Visibility="Collapsed" AutomationProperties.AcceleratorKey="Esc"
@@ -101,7 +103,7 @@
                     <TextBox x:Name="StatusText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0"
                              VerticalAlignment="Center" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular"
                              AutomationProperties.Name="{local:Str DayStream_Status_Name}" AutomationProperties.LiveSetting="Polite" />
-                    <ui:Button x:Name="PrimaryButton" Grid.Column="1" Margin="8,0,0,0" Padding="10,4" FontSize="{DynamicResource DsFontSizeReadable}" Click="OnPrimary" VerticalAlignment="Center" />
+                    <ui:Button x:Name="PrimaryButton" Grid.Column="1" Content="{local:Str DayStream_Action_History}" AutomationProperties.Name="{local:Str DayStream_Action_History}" ToolTip="{local:Str DayStream_Action_History_Tip}" Margin="8,0,0,0" Padding="10,4" FontSize="{DynamicResource DsFontSizeReadable}" Click="OnPrimary" VerticalAlignment="Center" />
                 </Grid>
 
                 <Grid Grid.Row="2">
@@ -129,7 +131,7 @@
                         </Viewbox>
                         <TextBox x:Name="EmptyTitle" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0"
                                  TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0" FontSize="{DynamicResource DsFontSizeBody}" FontWeight="SemiBold" Foreground="{DynamicResource DsTextPrimaryBrush}" />
-                        <ui:Button x:Name="EmptyButton" Appearance="Primary" HorizontalAlignment="Center" Margin="0,12,0,0" Click="OnPrimary" Icon="{ui:SymbolIcon Add20}" />
+                        <ui:Button x:Name="EmptyButton" Content="{local:Str DayStream_Action_New}" AutomationProperties.Name="{local:Str DayStream_Action_New}" ToolTip="{local:Str DayStream_Action_New_Tip}" Appearance="Primary" HorizontalAlignment="Center" Margin="0,12,0,0" Click="OnPrimary" Icon="{ui:SymbolIcon Add20}" />
                     </StackPanel>
 
                     <!-- History couldn't be read: what happened, selectable, and a way to copy it -->
@@ -165,7 +167,8 @@
         </Border>
 
         <!-- Narrow window: a 48 px rail of the day's dots; Enter or a click opens the stream over the launchpad -->
-        <Button x:Name="Rail" Style="{StaticResource StreamRow}" Width="48" HorizontalAlignment="Right" Visibility="Collapsed" Click="OnOpenRail" AutomationProperties.AcceleratorKey="Enter">
+        <Button x:Name="Rail" Style="{StaticResource StreamRow}" Width="48" HorizontalAlignment="Right" Visibility="Collapsed" Click="OnOpenRail"
+                AutomationProperties.Name="{local:Str DayStream_Name}" AutomationProperties.HelpText="{local:Str DayStream_Action_Open_Tip}" ToolTip="{local:Str DayStream_Action_Open_Tip}">
             <Border CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}" Background="{DynamicResource DsCardBrush}">
                 <Grid Margin="0,10">
                     <Grid.RowDefinitions>
