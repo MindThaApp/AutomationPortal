@@ -128,7 +128,7 @@ public sealed class ShortcutVersions
     /// session then keeps only the state from before the session, and the per-shortcut cap counts versions at least that far apart.
     /// Returns true when a version was written. Throws when it can't be written.
     /// </summary>
-    internal bool Keep(Guid shortcutId, byte[] content, DateTimeOffset now, byte[]? replacedBy = null, bool merge = false)
+    internal bool Keep(Guid shortcutId, byte[] content, DateTimeOffset now, byte[]? replacedBy = null, bool merge = false, bool onlyIfNew = false)
     {
         if (shortcutId == Guid.Empty) return false;
         var hash = ContentHash(content);
@@ -145,6 +145,9 @@ public sealed class ShortcutVersions
             }
             if (files.Count > 0 && now - files[0].SavedAt < KeepFor - TimeSpan.FromDays(1)
                 && StoreFile.ReadBytes(files[0].Path) is { Status: StoreReadStatus.Ok } newest && ContentHash(newest.Bytes!) == hash)
+                return false;
+            // A conflicting synced copy stays on disk after a save, so it is offered again on every later save: keep it only when no kept version has the same content.
+            if (onlyIfNew && files.Any(f => StoreFile.ReadBytes(f.Path) is { Status: StoreReadStatus.Ok } kept && ContentHash(kept.Bytes!) == hash))
                 return false;
             EnsureFolder(shortcutId);
             var stem = now.UtcDateTime.ToString(StampFormat, CultureInfo.InvariantCulture);

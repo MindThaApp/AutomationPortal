@@ -263,19 +263,19 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 
         // Conflicting synced copies each get their own version (merge: false); identical bytes are still deduplicated by hash.
         if (_fileOf.TryGetValue(id, out var tracked) && File.Exists(tracked) && seen.Add(tracked))
-            KeepOneVersion(id, tracked, now, nextBytes, merge: false);
+            KeepOneVersion(id, tracked, now, nextBytes, merge: false, onlyIfNew: true);
 
         if (_dupFiles.TryGetValue(id, out var dups))
         {
             foreach (var dup in dups)
             {
                 if (File.Exists(dup) && seen.Add(dup))
-                    KeepOneVersion(id, dup, now, nextBytes, merge: false);
+                    KeepOneVersion(id, dup, now, nextBytes, merge: false, onlyIfNew: true);
             }
         }
     }
 
-    private void KeepOneVersion(Guid id, string source, DateTimeOffset now, byte[] nextBytes, bool merge)
+    private void KeepOneVersion(Guid id, string source, DateTimeOffset now, byte[] nextBytes, bool merge, bool onlyIfNew = false)
     {
         try
         {
@@ -284,7 +284,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             if (r.Status == StoreReadStatus.Unreadable)
                 StoreDiagnostics.Report($"Couldn't keep the previous version of '{Path.GetFileName(source)}' in its history. {r.Error}");
             if (r.Status != StoreReadStatus.Ok) return;
-            Versions.Keep(id, r.Bytes!, now, nextBytes, merge: merge);
+            Versions.Keep(id, r.Bytes!, now, nextBytes, merge: merge, onlyIfNew: onlyIfNew);
         }
         catch (Exception ex)
         {
