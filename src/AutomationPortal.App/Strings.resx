@@ -257,7 +257,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automations (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Gallery (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Create a new folder</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Command · organize shortcuts in the sidebar</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Command · organize shortcuts into folders</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Command · record clicks and typing into steps</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Run History (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+,)</value></data>
@@ -1427,4 +1427,22 @@
   <data name="Peek_Reason_Settings" xml:space="preserve"><value>it changes a setting on this PC</value></data>
   <data name="Peek_Reason_ChangesFiles" xml:space="preserve"><value>it changes files in a way that can't be worked out in advance</value></data>
   <data name="Peek_Reason_Outside" xml:space="preserve"><value>it reaches outside the shortcut</value></data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>More pages: Automations and Run History</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>No folders yet. Create one to group your shortcuts, then drag a shortcut onto it to move it in.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Current page</value>
+  </data>
 </root>

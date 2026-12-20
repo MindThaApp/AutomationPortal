@@ -42,6 +42,17 @@ internal static class Seed
         }
         if (fresh) return;
 
+        // Two user folders with a few shortcuts in them, so the folder chips and an open folder have something to show.
+        var work = new ShortcutFolder { Name = "Work", Icon = "Briefcase24", SortOrder = 0 };
+        var photos = new ShortcutFolder { Name = "Photos", Icon = "Image24", SortOrder = 1 };
+        lib.SaveFolder(work);
+        lib.SaveFolder(photos);
+        foreach (var (key, folder) in new[] { ("start-my-workday", work), ("zip-and-email-a-folder", work), ("combine-pdfs", work), ("rename-photos-by-date", photos), ("resize-images", photos) })
+        {
+            byKey[key].FolderId = folder.Id;
+            lib.Save(byKey[key]);
+        }
+
         lib.SaveAutomation(Daily(byKey["good-morning"], "08:00", new[] { "mon", "tue", "wed", "thu", "fri" }));
         lib.SaveAutomation(Daily(byKey["organize-downloads"], "18:30", new[] { "fri" }));
         lib.SaveAutomation(new Automation { ShortcutId = byKey["focus-mode"].Id, Trigger = new TriggerInstance { TriggerId = "time.interval", Parameters = { ["every"] = ParamValue.Text("90") } }, Enabled = false });

@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatisations (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerie (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Créer un nouveau dossier</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Commande · organiser les raccourcis dans la barre latérale</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Commande · ranger les raccourcis dans des dossiers</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Commande · enregistrer les clics et la saisie en étapes</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Historique d’exécution (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Paramètres (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>elle agit en dehors du raccourci</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>Autres pages : Automatisations et Historique des exécutions</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>Aucun dossier pour l'instant. Créez-en un pour regrouper vos raccourcis, puis faites glisser un raccourci dessus pour l'y ranger.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Page actuelle</value>
   </data>
 </root>

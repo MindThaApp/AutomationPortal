@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>स्वचालन (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>गैलरी (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>नया फ़ोल्डर बनाएँ</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>कमांड · साइडबार में शॉर्टकट व्यवस्थित करें</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>कमांड · शॉर्टकट को फ़ोल्डरों में व्यवस्थित करें</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>कमांड · क्लिक और टाइपिंग को चरणों में रिकॉर्ड करें</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>रन इतिहास (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>सेटिंग्स (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>यह शॉर्टकट से बाहर काम करता है</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>पृष्ठ</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>और</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>अन्य पृष्ठ: ऑटोमेशन और रन इतिहास</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>अभी कोई फ़ोल्डर नहीं है। शॉर्टकट समूहित करने के लिए एक बनाएँ, फिर किसी शॉर्टकट को उस पर खींचकर उसमें ले जाएँ।</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>वर्तमान पृष्ठ</value>
   </data>
 </root>

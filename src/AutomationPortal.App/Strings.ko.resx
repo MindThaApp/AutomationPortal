@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>자동화 (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>갤러리 (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>새 폴더 만들기</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>명령 · 사이드바에서 단축키 정리</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>명령 · 바로 가기를 폴더로 정리</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>명령 · 클릭과 입력을 단계로 기록</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>실행 기록 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>설정 (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>바로 가기 밖에서 작동합니다</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>페이지</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>더 보기</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>다른 페이지: 자동화 및 실행 기록</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>아직 폴더가 없습니다. 폴더를 만들어 바로 가기를 묶고, 바로 가기를 끌어다 놓아 옮기세요.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>현재 페이지</value>
   </data>
 </root>

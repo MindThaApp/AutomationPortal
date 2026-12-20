@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>オートメーション (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>ギャラリー (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>新しいフォルダーを作成</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>コマンド · サイドバーでショートカットを整理</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>コマンド · ショートカットをフォルダーで整理</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>コマンド · クリックと入力を手順として記録</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>実行履歴 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>ショートカットの外に作用するため</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>その他のページ: 自動化と実行履歴</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>フォルダーはまだありません。作成してショートカットをまとめ、ショートカットをドラッグして移動できます。</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>現在のページ</value>
   </data>
 </root>

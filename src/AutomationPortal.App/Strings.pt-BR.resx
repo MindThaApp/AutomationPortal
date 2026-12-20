@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automações (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeria (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Criar uma nova pasta</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organize atalhos na barra lateral</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organizar atalhos em pastas</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Comando · grave cliques e digitação em etapas</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Histórico de Execução (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Configurações (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>ela age fora do atalho</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Páginas</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Mais</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>Mais páginas: Automações e Histórico de execuções</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Pastas</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>Ainda não há pastas. Crie uma para agrupar seus atalhos e arraste um atalho até ela para movê-lo.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Página atual</value>
   </data>
 </root>

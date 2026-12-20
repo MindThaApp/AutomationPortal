@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>การทำงานอัตโนมัติ (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>แกลเลอรี (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>สร้างโฟลเดอร์ใหม่</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>คำสั่ง · จัดระเบียบทางลัดในแถบด้านข้าง</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>คำสั่ง · จัดทางลัดเข้าโฟลเดอร์</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>คำสั่ง · บันทึกการคลิกและการพิมพ์เป็นขั้นตอน</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>ประวัติการทำงาน (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>การตั้งค่า (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>ขั้นตอนนี้ทำงานนอกทางลัด</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>หน้า</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>เพิ่มเติม</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>หน้าอื่น ๆ: ระบบอัตโนมัติและประวัติการเรียกใช้</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>ยังไม่มีโฟลเดอร์ สร้างโฟลเดอร์เพื่อจัดกลุ่มทางลัดของคุณ แล้วลากทางลัดไปวางบนโฟลเดอร์เพื่อย้ายเข้าไป</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>หน้าปัจจุบัน</value>
   </data>
 </root>

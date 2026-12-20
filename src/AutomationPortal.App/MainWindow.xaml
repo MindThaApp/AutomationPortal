@@ -33,10 +33,21 @@
 <ctl:NewBadge Introduced="1.0.9" Margin="4,0,0,0" />
 </StackPanel>
             </ui:TitleBar.CenterContent>
+            <!-- The pages that are not shelves: icon buttons (label when there is room), tooltips carry the explanation. Names, tips and which one is current come from NavigationStateModel. -->
+            <ui:TitleBar.TrailingContent>
+                <StackPanel x:Name="NavStrip" Orientation="Horizontal" AutomationProperties.Name="{local:Str Nav_Strip_Name}" AutomationProperties.AutomationId="NavStrip">
+                    <ui:Button x:Name="NavTrialButton" Visibility="Collapsed" Icon="{ui:SymbolIcon Premium24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavTrialClick" AutomationProperties.AutomationId="NavTrialChip" />
+                    <ui:Button x:Name="NavAutomationsButton" Tag="Automations" Icon="{ui:SymbolIcon FlashAuto24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavAutomationsButton" />
+                    <ui:Button x:Name="NavHistoryButton" Tag="History" Icon="{ui:SymbolIcon History24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavHistoryButton" />
+                    <ui:Button x:Name="NavMoreButton" Visibility="Collapsed" Icon="{ui:SymbolIcon MoreHorizontal24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavMoreClick"
+                               AutomationProperties.AutomationId="NavMoreButton" AutomationProperties.Name="{local:Str Nav_More}" AutomationProperties.HelpText="{local:Str Nav_More_Tip}" ToolTip="{local:Str Nav_More_Tip}" />
+                    <ui:Button x:Name="NavSettingsButton" Tag="Settings" Icon="{ui:SymbolIcon Settings24}" Appearance="Transparent" Margin="0,0,2,0" Click="OnNavButtonClick" AutomationProperties.AutomationId="NavSettingsButton" />
+                </StackPanel>
+            </ui:TitleBar.TrailingContent>
         </ui:TitleBar>
 
-        <ui:NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Left" IsBackButtonVisible="Collapsed"
-                           OpenPaneLength="248" IsPaneToggleVisible="True" TitleBar="{Binding ElementName=TitleBar}" />
+        <!-- The page host: no left pane. The launchpad's shelves and folder chips and the title bar strip are the navigation. -->
+        <ContentControl x:Name="PageHost" Grid.Row="1" IsTabStop="False" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
 
         <Border x:Name="UpdateBanner" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="16,0,16,16"
                 Padding="16,10" CornerRadius="8" BorderThickness="1" Background="{DynamicResource DsCardBrush}" BorderBrush="{DynamicResource DsStrokeBrush}">

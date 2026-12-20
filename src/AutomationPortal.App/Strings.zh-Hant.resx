@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自動化 (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>範本庫 (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>建立新資料夾</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 在側邊欄中整理捷徑</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 以資料夾整理捷徑</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>命令 · 將點擊與輸入錄製為步驟</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>執行歷程記錄 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>它會作用到捷徑之外</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>頁面</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>更多頁面：自動化與執行記錄</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>尚無資料夾。建立一個來整理捷徑，然後將捷徑拖曳到其上即可移入。</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>目前頁面</value>
   </data>
 </root>

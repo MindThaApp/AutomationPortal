@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>الأتمتة (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>المعرض (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>إنشاء مجلد جديد</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>أمر · تنظيم الاختصارات في الشريط الجانبي</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>أمر · تنظيم الاختصارات في مجلدات</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>أمر · تسجيل النقرات والكتابة كخطوات</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>سجل التشغيل (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>الإعدادات (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>تعمل خارج الاختصار</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>صفحات أخرى: الأتمتة وسجل التشغيل</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>المجلدات</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>لا توجد مجلدات بعد. أنشئ مجلدًا لتجميع اختصاراتك، ثم اسحب اختصارًا إليه لنقله.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>الصفحة الحالية</value>
   </data>
 </root>

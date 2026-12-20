@@ -13,6 +13,7 @@ internal static class Scenes
     {
         new("library", "--show library"),
         new("pinned", "--show pinned"),
+        new("folder", "--show folder"),
         new("home-fresh", "--show library", Fresh: true),
         new("home-day", "--show day"),
         new("schedule", "--show schedule", 2500),

@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatyzacje (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeria (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Utwórz nowy folder</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Polecenie · porządkuj skróty na pasku bocznym</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Polecenie · porządkowanie skrótów w folderach</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Polecenie · nagraj kliknięcia i pisanie jako kroki</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Historia uruchomień (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Ustawienia (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>działa poza skrótem</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Strony</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Więcej</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>Więcej stron: Automatyzacje i Historia uruchomień</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Foldery</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>Brak folderów. Utwórz jeden, aby grupować skróty, a następnie przeciągnij skrót na folder, aby go tam przenieść.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Bieżąca strona</value>
   </data>
 </root>

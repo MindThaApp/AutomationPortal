@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomasyonlar (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Yeni klasör oluştur</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Komut · kenar çubuğunda kısayolları düzenle</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Komut · kısayolları klasörlerde düzenle</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Komut · tıklamaları ve yazmayı adımlara kaydet</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Çalıştırma Geçmişi (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Ayarlar (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>kısayolun dışına uzanır</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Sayfalar</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>Diğer sayfalar: Otomasyonlar ve Çalıştırma Geçmişi</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Klasörler</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>Henüz klasör yok. Kısayollarınızı gruplamak için bir tane oluşturun, sonra bir kısayolu taşımak için üzerine sürükleyin.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Geçerli sayfa</value>
   </data>
 </root>

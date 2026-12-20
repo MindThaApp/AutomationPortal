@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automazioni (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galleria (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Crea una nuova cartella</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organizza i comandi rapidi nella barra laterale</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organizza i collegamenti in cartelle</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Comando · registra clic e digitazione in passaggi</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Cronologia esecuzioni (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Impostazioni (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>agisce al di fuori della scorciatoia</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Pagine</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>Altre pagine: Automazioni e Cronologia esecuzioni</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Cartelle</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>Ancora nessuna cartella. Creane una per raggruppare i collegamenti, poi trascina un collegamento su di essa per spostarlo.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Pagina corrente</value>
   </data>
 </root>

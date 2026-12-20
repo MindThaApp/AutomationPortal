@@ -753,7 +753,7 @@
   <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自动化 (Ctrl+5)</value></data>
   <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>库 (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>新建文件夹</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 在侧边栏中整理快捷方式</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 用文件夹整理快捷方式</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>命令 · 将点击和输入录制为步骤</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>运行历史记录 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>设置 (Ctrl+,)</value></data>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="Peek_Reason_Outside" xml:space="preserve">
     <value>它会作用到快捷方式之外</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>更多页面：自动化和运行历史</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>还没有文件夹。创建一个来整理快捷方式，然后把快捷方式拖到其上即可移入。</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>当前页面</value>
   </data>
 </root>

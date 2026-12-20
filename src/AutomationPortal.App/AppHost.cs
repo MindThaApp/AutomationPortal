@@ -408,7 +408,7 @@ public sealed partial class AppHost : IDisposable
         });
     }
 
-    /// <summary>Developer aid: <c>--show pinned|search:text|quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|schedule|peek|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
+    /// <summary>Developer aid: <c>--show pinned|folder|search:text|quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|schedule|peek|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
     private void ShowRequestedWindow(string? overrideWhat = null)
     {
         var what = overrideWhat ?? ArgValue(_args, "--show");
@@ -429,6 +429,7 @@ public sealed partial class AppHost : IDisposable
                 case "schedule" when _customDataRoot: ShowScheduleCardForDemo(); break;
                 case "peek" when _customDataRoot: ShowPeekCardForDemo(); break;
                 case "pinned": ShowMainWindow(new NavTarget(AppPage.Pinned)); break;
+                case "folder" when _customDataRoot && Library.Folders.FirstOrDefault() is { } firstFolder: ShowMainWindow(new NavTarget(AppPage.Folder, firstFolder.Id)); break;
                 case "settings": ShowMainWindow(new NavTarget(AppPage.Settings)); break;
                 case "ai-settings": ShowMainWindow(new NavTarget(AppPage.Settings, Item: "ai")); break;
                 case "automations": ShowMainWindow(new NavTarget(AppPage.Automations)); break;

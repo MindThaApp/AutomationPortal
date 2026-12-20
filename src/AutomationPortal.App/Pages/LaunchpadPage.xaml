@@ -57,6 +57,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -104,6 +105,10 @@
                          FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular"
                          AutomationProperties.Name="{local:Str Launchpad_Status_Name}" AutomationProperties.LiveSetting="Polite" />
             </Grid>
+
+            <!-- Folder chips (they replace the folders of the left pane): click opens, right-click renames, changes the icon or deletes the folder record, drop a tile on one to move it in. Built from NavigationStateModel. -->
+            <WrapPanel x:Name="FolderChips" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0"
+                       AutomationProperties.Name="{local:Str Nav_Folders_Name}" AutomationProperties.AutomationId="FolderChips" />
         </Grid>
 
         <!-- The shelf itself: the existing Library, Snippets and Gallery pages, hosted -->
