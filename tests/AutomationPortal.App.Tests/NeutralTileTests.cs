@@ -94,6 +94,10 @@ public class NeutralTileTests
                 // A 132 px card has no room for a family name beside a three-key hotkey, so the hotkey gets the room rather than being cut to "C…".
                 Assert.NotEqual(Visibility.Visible, text.Visibility);
                 Assert.True(keycap.ActualWidth > 60, $"{key}: keycap only {keycap.ActualWidth} wide");
+                // The chip is never dropped: when the name doesn't fit it is at least the family glyph, and the name stays in the tile's tooltip.
+                Assert.Equal(Visibility.Visible, chip.Visibility);
+                Assert.Equal(Visibility.Visible, glyph.Visibility);
+                Assert.True(chip.ActualWidth > 8, $"{key}: chip only {chip.ActualWidth} wide");
                 if (key == "Ctrl+Alt+G")
                 {
                     var keyText = (TextBlock)tile.FindName("KeycapText");

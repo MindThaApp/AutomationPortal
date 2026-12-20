@@ -276,7 +276,7 @@ public class TileInfoFitTests
     [Fact]
     public void The_family_name_shows_when_it_fits_beside_the_hotkey()
     {
-        var (chip, max) = TileInfoFit.Fit(120, 60, 24, 50, 6);
+        var (chip, max) = TileInfoFit.Fit(120, 60, 24, 16, 50, 6);
         Assert.Equal(ChipFit.Name, chip);
         Assert.Equal(54, max);
     }
@@ -284,24 +284,24 @@ public class TileInfoFitTests
     [Fact]
     public void The_chip_gives_way_to_its_glyph_and_the_hotkey_keeps_the_rest()
     {
-        var (chip, max) = TileInfoFit.Fit(108, 70, 24, 60, 6);
+        var (chip, max) = TileInfoFit.Fit(108, 70, 24, 16, 60, 6);
         Assert.Equal(ChipFit.Glyph, chip);
         Assert.Equal(78, max);
     }
 
     [Fact]
-    public void When_even_the_glyph_would_cut_the_hotkey_short_the_chip_makes_way()
+    public void When_even_the_glyph_would_cut_the_hotkey_short_the_chip_shrinks_to_the_bare_glyph_and_stays()
     {
-        var (chip, max) = TileInfoFit.Fit(108, 72, 30, 84, 0);
-        Assert.Equal(ChipFit.Hidden, chip);
-        Assert.Equal(108, max);
+        var (chip, max) = TileInfoFit.Fit(108, 72, 30, 16, 84, 0);
+        Assert.Equal(ChipFit.Compact, chip);
+        Assert.Equal(92, max);
     }
 
     [Fact]
     public void Without_a_hotkey_the_name_needs_only_the_row_and_an_unmeasured_row_changes_nothing()
     {
-        Assert.Equal(ChipFit.Name, TileInfoFit.Fit(70, 70, 24, 0, 6).Chip);
-        Assert.Equal(ChipFit.Glyph, TileInfoFit.Fit(60, 70, 24, 0, 6).Chip);
-        Assert.Equal((ChipFit.Name, double.PositiveInfinity), TileInfoFit.Fit(0, 70, 24, 40, 6));
+        Assert.Equal(ChipFit.Name, TileInfoFit.Fit(70, 70, 24, 16, 0, 6).Chip);
+        Assert.Equal(ChipFit.Glyph, TileInfoFit.Fit(60, 70, 24, 16, 0, 6).Chip);
+        Assert.Equal((ChipFit.Name, double.PositiveInfinity), TileInfoFit.Fit(0, 70, 24, 16, 40, 6));
     }
 }

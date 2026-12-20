@@ -359,19 +359,24 @@ public partial class ShortcutTile : UserControl
     }
 
     /// <summary>Family chip and hotkey side by side without cutting either off: the chip drops to its glyph when its name doesn't fit (see <see cref="TileInfoFit"/>).</summary>
+    private static readonly Thickness ChipPadding = new(6, 1, 6, 1), ChipBorder = new(1);
+
     private void FitInfoRow()
     {
         if (InfoRow.Visibility != Visibility.Visible || InfoRow.ActualWidth <= 0) return;
         // Widths come from the text itself, not from measuring the live row (which returns cached sizes in the middle of a layout pass).
-        var chipChrome = FamilyChip.Padding.Left + FamilyChip.Padding.Right + FamilyChip.BorderThickness.Left + FamilyChip.BorderThickness.Right;
+        var chipChrome = ChipPadding.Left + ChipPadding.Right + ChipBorder.Left + ChipBorder.Right;
         var chipName = TextWidth(FamilyText, Tile?.FamilyName) + chipChrome;
         var chipGlyph = FamilyGlyph.FontSize + 2 + chipChrome;
+        var chipCompact = FamilyGlyph.FontSize + 2;
         var keyChrome = Keycap.Margin.Left + Keycap.Padding.Left + Keycap.Padding.Right + Keycap.BorderThickness.Left + Keycap.BorderThickness.Right;
         var key = Keycap.Visibility == Visibility.Visible ? TextWidth(KeycapText, Tile?.HotkeyText) + keyChrome : 0;   // includes its 6 px left margin, the gap
-        var (chip, keyMax) = TileInfoFit.Fit(InfoRow.ActualWidth, chipName, chipGlyph, key, 0);
-        FamilyChip.Visibility = chip == ChipFit.Hidden ? Visibility.Collapsed : Visibility.Visible;
+        var (chip, keyMax) = TileInfoFit.Fit(InfoRow.ActualWidth, chipName, chipGlyph, chipCompact, key, 0);
+        FamilyChip.Visibility = Visibility.Visible;
+        FamilyChip.Padding = chip == ChipFit.Compact ? new Thickness(0) : ChipPadding;
+        FamilyChip.BorderThickness = chip == ChipFit.Compact ? new Thickness(0) : ChipBorder;
         FamilyText.Visibility = chip == ChipFit.Name ? Visibility.Visible : Visibility.Collapsed;
-        FamilyGlyph.Visibility = chip == ChipFit.Glyph ? Visibility.Visible : Visibility.Collapsed;
+        FamilyGlyph.Visibility = chip == ChipFit.Name ? Visibility.Collapsed : Visibility.Visible;
         KeycapText.MaxWidth = double.IsInfinity(keyMax) ? double.PositiveInfinity : Math.Max(0, keyMax - keyChrome);
     }
 
