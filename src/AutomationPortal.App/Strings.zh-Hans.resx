@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 个固定快捷方式正在运行。</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>拖放以安排</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>逐步查看它会做什么，不会更改任何内容 (空格)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>预览: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>关闭预览 (Esc)。未更改任何内容</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>预览状态</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>预览查看过的步骤</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>出了什么问题</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>第 {0} 步: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>正在预览 {0}。预览期间不会更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>预览完成: 将更改 {0}。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>预览完成: 现在不会更改任何文件。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>预览完成，但有 {0}无法预览，因此这可能不是它所做的全部。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} 还没有步骤，因此没有可预览的内容。</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} 在没有可处理的内容时会停止，因此预览没有可查看的内容。将文件拖放到它的磁贴上即可对这些文件运行。</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>预览在第 {0} 步“{1}”停止: {2} 未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>预览已停止: {0} 未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>预览在完成前被停止。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} 在此次预览后被编辑过，因此预览可能已过时。运行前请重新预览。</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>此快捷方式已被删除，因此没有可预览或运行的内容。</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} 正在运行。请等它完成后再运行。</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 项</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 个步骤</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} 个步骤</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>正式运行</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>立即运行此快捷方式，使用预览查看过的相同文件</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>立即运行此快捷方式。无法预览的步骤也会真正运行</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>立即运行此快捷方式。预览在某一步停止，正式运行也可能在那里停止</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>请等待预览完成</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>此快捷方式在此次预览后被编辑过。请先重新预览</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>它正在运行。请等它完成</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>停止预览。未更改任何内容</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>重新预览</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>再看看它现在会做什么</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>在编辑器中打开此快捷方式</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>复制详细信息</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>复制预览发现的内容和出错的地方，以便粘贴到消息中</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>仅读取: 已运行以查看它会找到什么</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>仅读取: 找到 {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>现在不会在这里更改任何内容</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>将执行以下操作 (尚未执行):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>决定接下来发生什么</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>检查条件: 现在为真</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>检查条件: 现在为假</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>预览中未运行: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>无法预览此步骤: {0}。预览没有运行它。</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>将会失败: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>到达 {0} 次</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…另外还有 {0} 项</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>它会让你选择</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>它会显示消息或向你提问</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>它会打开或排列应用、窗口或网页</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>它会播放或控制声音和媒体</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>它会在其他应用中点击和输入</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>它会使用互联网或在线服务</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>它会在此应用之外发送或保存内容</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>它会更改剪贴板</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>它会更改此电脑的设置</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>它会以无法事先确定的方式更改文件</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>它会作用到快捷方式之外</value>
   </data>
 </root>

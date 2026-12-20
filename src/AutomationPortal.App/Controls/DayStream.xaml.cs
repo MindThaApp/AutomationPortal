@@ -125,6 +125,7 @@ public partial class DayStream : UserControl
     {
         if (_host is null || Content is not Grid root) return;
         CloseSchedule();
+        ClosePeek();
         var now = DateTime.Now;
         var d = (day ?? (_day < now.Date ? now.Date : _day)).Date;
         var card = new ScheduleCard(_host, shortcutId, d, ScheduleDropStateModel.DefaultAt(d, now), (Style)FindResource("StreamIconButton"), (Style)FindResource("StreamLink"));
@@ -156,6 +157,42 @@ public partial class DayStream : UserControl
 
     /// <summary>The card, for tests and the harness.</summary>
     public ScheduleCard? Card => _card;
+
+    // ---- peek before run ---------------------------------------------------------------------
+
+    private PeekCard? _peek;
+
+    /// <summary>The peek card, for tests and the harness.</summary>
+    public PeekCard? Peek => _peek;
+
+    /// <summary>
+    /// Opens the Peek card for a shortcut over the stream and starts the peek: what it would do, step by step, with nothing changed.
+    /// One card at a time: it replaces an open schedule card or an earlier peek.
+    /// </summary>
+    public void BeginPeek(Guid shortcutId)
+    {
+        if (_host is null || Content is not Grid root) return;
+        CloseSchedule();
+        ClosePeek();
+        var card = new PeekCard(_host, shortcutId, (Style)FindResource("StreamIconButton"));
+        card.Closed += (_, _) => { if (ReferenceEquals(_peek, card)) ClosePeek(); };
+        Panel.SetZIndex(card, 30);
+        root.Children.Add(card);
+        _peek = card;
+        card.RenderTransform = new TranslateTransform();
+        Motion.Animate(card, OpacityProperty, 0, 1, MotionRole.Enter);
+        Motion.Animate((TranslateTransform)card.RenderTransform, TranslateTransform.YProperty, -8, 0, MotionRole.Enter);
+        Dispatcher.BeginInvoke(async () => { await card.PeekAsync(); card.FocusPrimary(); }, DispatcherPriority.Input);
+    }
+
+    private void ClosePeek()
+    {
+        if (_peek is null) return;
+        var card = _peek;
+        _peek = null;
+        (Content as Grid)?.Children.Remove(card);
+        Dispatcher.BeginInvoke(() => MoveFocus(new TraversalRequest(FocusNavigationDirection.First)), DispatcherPriority.Input);
+    }
 
     public void Attach(AppHost host)
     {
@@ -759,7 +796,8 @@ public partial class DayStream : UserControl
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && _card is not null) { CloseSchedule(); e.Handled = true; }
+        if (e.Key == Key.Escape && _peek is not null) { ClosePeek(); e.Handled = true; }
+        else if (e.Key == Key.Escape && _card is not null) { CloseSchedule(); e.Handled = true; }
         else if (e.Key == Key.Escape && _overlayOpen) { CloseRequested?.Invoke(this, EventArgs.Empty); e.Handled = true; }
         else if (Keyboard.Modifiers == ModifierKeys.Alt && e.SystemKey == Key.Left && BackButton.IsEnabled) { GoTo(_day.AddDays(-1)); e.Handled = true; }
         else if (Keyboard.Modifiers == ModifierKeys.Alt && e.SystemKey == Key.Right && ForwardButton.IsEnabled) { GoTo(_day.AddDays(1)); e.Handled = true; }

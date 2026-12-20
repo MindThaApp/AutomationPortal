@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>고정된 단축키 1개 실행 중.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>놓아서 예약</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>미리 보기</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>아무것도 바꾸지 않고 무엇을 할지 단계별로 봅니다 (Space)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>미리 보기: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>미리 보기 닫기 (Esc). 아무것도 바뀌지 않았습니다</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>미리 보기 상태</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>미리 보기가 살펴본 단계</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>무엇이 잘못되었는지</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>{0}단계: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>{0}을(를) 미리 보는 중입니다. 미리 보는 동안에는 아무것도 바뀌지 않습니다.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>미리 보기 완료: {0}이(가) 바뀝니다. 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>미리 보기 완료: 지금은 바뀌는 파일이 없습니다. 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>미리 보기 완료. 하지만 {0}은(는) 미리 볼 수 없어 이것이 전부가 아닐 수 있습니다. 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0}에는 아직 단계가 없어 미리 볼 것이 없습니다.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0}은(는) 작업할 대상이 없으면 멈추므로 미리 볼 것이 없었습니다. 파일에 대해 실행하려면 파일을 타일에 끌어다 놓으세요.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>미리 보기가 {0}단계 "{1}"에서 멈췄습니다: {2} 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>미리 보기가 멈췄습니다: {0} 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>미리 보기가 끝나기 전에 중지되었습니다. 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>이 미리 보기 후에 {0}이(가) 편집되어 내용이 오래되었을 수 있습니다. 실행하기 전에 다시 미리 보세요.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>이 바로 가기는 삭제되어 미리 보거나 실행할 것이 없습니다.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0}이(가) 지금 실행 중입니다. 다시 실행하기 전에 끝날 때까지 기다리세요.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>항목 1개</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>항목 {0}개</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>단계 1개</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>단계 {0}개</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>실제로 실행</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>미리 보기가 살펴본 같은 파일로 지금 바로 가기를 실행합니다</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>지금 바로 가기를 실행합니다. 미리 볼 수 없었던 단계도 실제로 실행됩니다</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>지금 바로 가기를 실행합니다. 미리 보기가 한 단계에서 멈췄으므로 실제 실행도 거기서 멈출 수 있습니다</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>미리 보기가 끝날 때까지 기다리세요</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>이 미리 보기 후에 바로 가기가 편집되었습니다. 먼저 다시 미리 보세요</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>지금 실행 중입니다. 끝날 때까지 기다리세요</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>미리 보기를 중지합니다. 아무것도 바뀌지 않았습니다</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>다시 미리 보기</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>지금 무엇을 할지 다시 봅니다</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>편집기에서 바로 가기를 엽니다</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>세부 정보 복사</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>미리 보기가 찾은 내용과 잘못된 점을 복사해 메시지에 붙여 넣을 수 있게 합니다</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>읽기만 함: 무엇을 찾는지 보려고 실행했습니다</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>읽기만 함: {0}을(를) 찾았습니다</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>지금은 여기서 아무것도 바꾸지 않습니다</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>다음을 수행합니다(수행 안 함):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>다음에 무엇을 할지 정합니다</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>조건 확인: 지금은 참입니다</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>조건 확인: 지금은 거짓입니다</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>미리 보기에서 실행하지 않음: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>이 단계는 미리 볼 수 없습니다: {0}. 미리 보기에서 실행하지 않았습니다.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>실패합니다: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>{0}번 도달</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…외 {0}개</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>선택을 요청합니다</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>메시지를 표시하거나 질문합니다</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>앱, 창 또는 페이지를 열거나 정렬합니다</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>소리와 미디어를 재생하거나 제어합니다</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>다른 앱에서 클릭하고 입력합니다</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>인터넷이나 온라인 서비스를 사용합니다</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>이 앱 밖으로 무언가를 보내거나 저장합니다</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>클립보드를 바꿉니다</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>이 PC의 설정을 바꿉니다</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>미리 알 수 없는 방식으로 파일을 바꿉니다</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>바로 가기 밖에서 작동합니다</value>
   </data>
 </root>

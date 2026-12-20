@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 पिन किया गया शॉर्टकट चल रहा है।</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>शेड्यूल करने के लिए छोड़ें</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>झलक</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>कुछ भी बदले बिना, क़दम-दर-क़दम देखें कि यह क्या करेगा (Space)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>झलक: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>झलक बंद करें (Esc)। कुछ नहीं बदला गया</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>झलक की स्थिति</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>झलक ने जो चरण देखे</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>क्या गड़बड़ हुई</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>चरण {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>{0} की झलक ली जा रही है। झलक के दौरान कुछ नहीं बदला जाता।</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>झलक पूरी: {0} बदलेंगे। कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>झलक पूरी: अभी कोई फ़ाइल नहीं बदलेगी। कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>झलक पूरी, लेकिन {0} की झलक नहीं ली जा सकती, इसलिए हो सकता है कि यह सब कुछ न हो। कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} में अभी कोई चरण नहीं है, इसलिए झलक लेने को कुछ नहीं है।</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} के पास काम करने को कुछ न हो तो यह रुक जाता है, इसलिए झलक के पास देखने को कुछ नहीं था। इसे फ़ाइलों पर चलाने के लिए उन्हें इसकी टाइल पर छोड़ें।</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>झलक चरण {0}, "{1}" पर रुकी: {2} कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>झलक रुकी: {0} कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>झलक पूरी होने से पहले रोक दी गई। कुछ नहीं बदला गया।</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} इस झलक के बाद बदला गया, इसलिए यह पुरानी हो सकती है। चलाने से पहले फिर से झलक लें।</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>यह शॉर्टकट हटा दिया गया, इसलिए झलक लेने या चलाने को कुछ नहीं है।</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} अभी चल रहा है। इसे फिर से चलाने से पहले इसके पूरा होने की प्रतीक्षा करें।</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 आइटम</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} आइटम</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 चरण</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} चरण</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>सच में चलाएँ</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>शॉर्टकट को अभी उन्हीं फ़ाइलों पर चलाएँ जिन्हें झलक ने देखा</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>शॉर्टकट को अभी चलाएँ। जिन चरणों की झलक नहीं ली जा सकी, वे भी सच में चलेंगे</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>शॉर्टकट को अभी चलाएँ। झलक एक चरण पर रुकी, इसलिए असली रन भी वहाँ रुक सकता है</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>झलक पूरी होने की प्रतीक्षा करें</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>यह शॉर्टकट इस झलक के बाद बदला गया। पहले फिर से झलक लें</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>यह अभी चल रहा है। इसके पूरा होने की प्रतीक्षा करें</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>झलक रोकें। कुछ नहीं बदला गया</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>फिर से झलक</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>फिर से देखें कि यह अभी क्या करेगा</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>शॉर्टकट को संपादक में खोलें</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>विवरण कॉपी करें</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>झलक को क्या मिला और क्या गड़बड़ हुई, उसे संदेश में चिपकाने के लिए कॉपी करें</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>केवल पढ़ता है: यह देखने के लिए चला कि क्या मिलता है</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>केवल पढ़ता है: {0} मिले</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>अभी यहाँ कुछ नहीं बदलेगा</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>यह करेगा (किया नहीं गया):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>तय करता है कि आगे क्या होगा</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>एक शर्त जाँचता है: अभी यह सही है</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>एक शर्त जाँचता है: अभी यह सही नहीं है</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>झलक में नहीं चलाया: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>इस चरण की झलक नहीं ली जा सकती: {0}। झलक ने इसे नहीं चलाया।</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>विफल होगा: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>{0} बार पहुँचा</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…और {0} और</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>यह आपसे चुनने को कहता है</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>यह संदेश दिखाता है या आपसे कुछ पूछता है</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>यह ऐप, विंडो या पेज खोलता या व्यवस्थित करता है</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>यह ध्वनि और मीडिया चलाता या नियंत्रित करता है</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>यह दूसरे ऐप में क्लिक करता और टाइप करता है</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>यह इंटरनेट या किसी ऑनलाइन सेवा का उपयोग करता है</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>यह इस ऐप के बाहर कुछ भेजता या सहेजता है</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>यह क्लिपबोर्ड बदलता है</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>यह इस PC की कोई सेटिंग बदलता है</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>यह फ़ाइलों को ऐसे बदलता है जिसका पहले से पता नहीं लगाया जा सकता</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>यह शॉर्टकट से बाहर काम करता है</value>
   </data>
 </root>

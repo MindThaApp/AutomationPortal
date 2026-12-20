@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 angeheftete Verknüpfung wird ausgeführt.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Zum Planen ablegen</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Schritt für Schritt sehen, was es tun würde, ohne etwas zu ändern (Leertaste)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Vorschau: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Vorschau schließen (Esc). Nichts wurde geändert</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Status der Vorschau</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Schritte, die die Vorschau angesehen hat</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Was schiefgelaufen ist</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Schritt {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Vorschau für {0} läuft. Während die Vorschau läuft, wird nichts geändert.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Vorschau fertig: {0} würden sich ändern. Nichts wurde geändert.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Vorschau fertig: Gerade würden sich keine Dateien ändern. Nichts wurde geändert.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Vorschau fertig, aber für {0} gibt es keine Vorschau, daher ist das vielleicht nicht alles. Nichts wurde geändert.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} hat noch keine Schritte, daher gibt es nichts zu zeigen.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} hält an, wenn es nichts zu bearbeiten hat, daher konnte die Vorschau nichts ansehen. Ziehen Sie Dateien auf die Kachel, um es damit auszuführen.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Die Vorschau hielt bei Schritt {0}, „{1}“, an: {2} Nichts wurde geändert.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Die Vorschau hielt an: {0} Nichts wurde geändert.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Die Vorschau wurde vor dem Ende angehalten. Nichts wurde geändert.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} wurde nach dieser Vorschau bearbeitet, sie ist also vielleicht veraltet. Sehen Sie vor dem Ausführen noch einmal nach.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Diese Verknüpfung wurde gelöscht, daher gibt es nichts anzusehen oder auszuführen.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} läuft gerade. Warten Sie, bis es fertig ist, bevor Sie es erneut ausführen.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 Element</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} Elemente</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 Schritt</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} Schritte</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Wirklich ausführen</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Jetzt ausführen, mit denselben Dateien, die die Vorschau angesehen hat</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Jetzt ausführen. Die Schritte ohne Vorschau laufen dabei ebenfalls wirklich</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Jetzt ausführen. Die Vorschau hielt bei einem Schritt an, der echte Lauf hält dort vielleicht auch an</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Warten Sie, bis die Vorschau fertig ist</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Die Verknüpfung wurde nach dieser Vorschau bearbeitet. Sehen Sie zuerst noch einmal nach</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Es läuft gerade. Warten Sie, bis es fertig ist</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Anhalten</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Vorschau anhalten. Nichts wurde geändert</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Neu ansehen</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Noch einmal ansehen, was es jetzt tun würde</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Die Verknüpfung im Editor öffnen</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Details kopieren</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Kopieren, was die Vorschau gefunden hat und was schiefging, zum Einfügen in eine Nachricht</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Liest nur: lief, um zu sehen, was es findet</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Liest nur: {0} gefunden</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Würde hier gerade nichts ändern</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Würde das tun (nicht getan):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Entscheidet, was als Nächstes passiert</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Prüft eine Bedingung: Sie ist jetzt erfüllt</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Prüft eine Bedingung: Sie ist jetzt nicht erfüllt</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>In der Vorschau nicht ausgeführt: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Keine Vorschau für diesen Schritt: {0}. Die Vorschau hat ihn nicht ausgeführt.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Würde fehlschlagen: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>{0}-mal erreicht</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…und {0} weitere</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>er lässt Sie etwas auswählen</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>er zeigt eine Meldung oder fragt Sie etwas</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>er öffnet oder ordnet Apps, Fenster oder Seiten an</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>er spielt oder steuert Ton und Medien</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>er klickt und tippt in anderen Apps</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>er nutzt das Internet oder einen Onlinedienst</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>er sendet oder speichert etwas außerhalb dieser App</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>er ändert die Zwischenablage</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>er ändert eine Einstellung dieses PCs</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>er ändert Dateien auf eine Weise, die sich nicht vorab ermitteln lässt</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>er greift über die Verknüpfung hinaus</value>
   </data>
 </root>

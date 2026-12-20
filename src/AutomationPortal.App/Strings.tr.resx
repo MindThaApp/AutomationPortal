@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 sabitlenmiş kısayol çalışıyor.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Zamanlamak için bırak</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Göz at</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Hiçbir şeyi değiştirmeden ne yapacağını adım adım gör (Boşluk)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Göz at: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Göz atmayı kapat (Esc). Hiçbir şey değiştirilmedi</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Göz atma durumu</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Göz atılan adımlar</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Ne yanlış gitti</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Adım {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>{0} için göz atılıyor. Göz atarken hiçbir şey değiştirilmez.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Göz atma bitti: {0} değişecek. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Göz atma bitti: şu anda hiçbir dosya değişmeyecek. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Göz atma bitti, ancak {0} önizlenemiyor, bu yüzden yaptığı her şey bu olmayabilir. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} henüz hiç adım içermiyor, bu yüzden göz atılacak bir şey yok.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} üzerinde çalışacak bir şey olmadığında durur, bu yüzden göz atılacak bir şey yoktu. Dosyalar üzerinde çalıştırmak için onları kutucuğuna bırakın.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Göz atma {0}. adımda, "{1}" adımında durdu: {2} Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Göz atma durdu: {0} Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Göz atma bitmeden durduruldu. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} bu göz atmadan sonra düzenlendi, bu yüzden güncel olmayabilir. Çalıştırmadan önce yeniden göz atın.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Bu kısayol silindi, bu yüzden göz atılacak veya çalıştırılacak bir şey yok.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} şu anda çalışıyor. Yeniden çalıştırmadan önce bitmesini bekleyin.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 öğe</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} öğe</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 adım</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} adım</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Gerçekten çalıştır</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Kısayolu şimdi, göz atılan dosyaların aynısında çalıştır</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Kısayolu şimdi çalıştır. Önizlenemeyen adımlar da gerçekten çalışır</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Kısayolu şimdi çalıştır. Göz atma bir adımda durdu, gerçek çalıştırma da orada durabilir</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Göz atmanın bitmesini bekleyin</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Kısayol bu göz atmadan sonra düzenlendi. Önce yeniden göz atın</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Şu anda çalışıyor. Bitmesini bekleyin</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Göz atmayı durdur. Hiçbir şey değiştirilmedi</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Yeniden göz at</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Şu anda ne yapacağına yeniden bak</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Kısayolu düzenleyicide aç</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Ayrıntıları kopyala</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Göz atmanın bulduklarını ve neyin yanlış gittiğini bir iletiye yapıştırmak için kopyala</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Yalnızca okur: ne bulduğunu görmek için çalıştı</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Yalnızca okur: {0} buldu</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Şu anda burada hiçbir şeyi değiştirmez</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Bunu yapardı (yapılmadı):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Sonra ne olacağına karar verir</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Bir koşulu denetler: şu anda doğru</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Bir koşulu denetler: şu anda yanlış</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Göz atmada çalıştırılmadı: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Bu adım önizlenemiyor: {0}. Göz atma onu çalıştırmadı.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Başarısız olurdu: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>{0} kez ulaşıldı</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…ve {0} tane daha</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>sizden seçim yapmanızı ister</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>bir ileti gösterir veya size bir şey sorar</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>uygulamaları, pencereleri veya sayfaları açar ya da düzenler</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>ses ve medya çalar ya da denetler</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>başka uygulamalarda tıklar ve yazar</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>interneti veya çevrimiçi bir hizmeti kullanır</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>bu uygulamanın dışına bir şey gönderir veya kaydeder</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>panoyu değiştirir</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>bu bilgisayarın bir ayarını değiştirir</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>dosyaları önceden bilinemeyecek bir şekilde değiştirir</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>kısayolun dışına uzanır</value>
   </data>
 </root>

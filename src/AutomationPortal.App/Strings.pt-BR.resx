@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 atalho fixado em execução.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Solte para agendar</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Espiar</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Ver passo a passo o que ele faria, sem mudar nada (Espaço)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Espiar: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Fechar a espiada (Esc). Nada foi alterado</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Status da espiada</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Etapas que a espiada viu</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>O que deu errado</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Etapa {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Espiando {0}. Nada é alterado enquanto a espiada olha.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Espiada concluída: {0} mudariam. Nada foi alterado.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Espiada concluída: nenhum arquivo mudaria agora. Nada foi alterado.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Espiada concluída, mas não dá para prever {0}, então talvez não seja tudo o que ele faz. Nada foi alterado.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} ainda não tem etapas, então não há nada para espiar.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} para quando não tem nada com que trabalhar, então a espiada não tinha nada para ver. Solte arquivos no bloco dele para executá-lo com eles.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>A espiada parou na etapa {0}, "{1}": {2} Nada foi alterado.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>A espiada parou: {0} Nada foi alterado.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>A espiada foi interrompida antes de terminar. Nada foi alterado.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} foi editado depois desta espiada, então ela pode estar desatualizada. Espie de novo antes de executar.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Este atalho foi excluído, então não há nada para espiar ou executar.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} está em execução. Espere terminar antes de executar de novo.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 item</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} itens</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 etapa</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} etapas</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Executar de verdade</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Executar o atalho agora, nos mesmos arquivos que a espiada viu</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Executar o atalho agora. As etapas sem prévia também são executadas de verdade</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Executar o atalho agora. A espiada parou em uma etapa, então a execução real pode parar lá também</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Espere a espiada terminar</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>O atalho foi editado depois desta espiada. Espie de novo primeiro</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Ele está em execução. Espere terminar</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Parar a espiada. Nada foi alterado</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Espiar de novo</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Ver de novo o que ele faria agora</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Abrir o atalho no editor</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Copiar detalhes</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Copiar o que a espiada encontrou e o que deu errado, para colar em uma mensagem</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Só lê: executado para ver o que encontra</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Só lê: encontrou {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Não mudaria nada aqui agora</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Faria isto (não feito):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Decide o que acontece em seguida</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Verifica uma condição: agora é verdadeira</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Verifica uma condição: agora é falsa</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Não executado na espiada: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Não dá para prever esta etapa: {0}. A espiada não a executou.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Falharia: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>alcançado {0} vezes</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…e mais {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>ela pede que você escolha</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>ela mostra uma mensagem ou pergunta algo</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>ela abre ou organiza apps, janelas ou páginas</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>ela toca ou controla som e mídia</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>ela clica e digita em outros apps</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>ela usa a internet ou um serviço online</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>ela envia ou salva algo fora deste app</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>ela muda a área de transferência</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>ela muda uma configuração deste PC</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>ela muda arquivos de um jeito que não dá para saber antes</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>ela age fora do atalho</value>
   </data>
 </root>

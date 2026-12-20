@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>Выполняется 1 закреплённый ярлык.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Отпустите, чтобы запланировать</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Просмотр</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Посмотреть по шагам, что он сделает, ничего не меняя (Пробел)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Просмотр: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Закрыть просмотр (Esc). Ничего не изменено</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Состояние просмотра</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Шаги, которые просмотрены</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Что пошло не так</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Шаг {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Просмотр «{0}». Во время просмотра ничего не меняется.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Просмотр завершён. Изменится: {0}. Ничего не изменено.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Просмотр завершён: сейчас ни один файл не изменится. Ничего не изменено.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Просмотр завершён, но нельзя заранее показать: {0}, поэтому это может быть не всё. Ничего не изменено.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>В «{0}» ещё нет шагов, поэтому смотреть нечего.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>«{0}» останавливается, если ему не с чем работать, поэтому просматривать было нечего. Перетащите файлы на его плитку, чтобы запустить его для них.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Просмотр остановился на шаге {0} «{1}»: {2} Ничего не изменено.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Просмотр остановился: {0} Ничего не изменено.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Просмотр остановлен до завершения. Ничего не изменено.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>«{0}» изменили после этого просмотра, поэтому он может быть устаревшим. Просмотрите снова перед запуском.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Этот ярлык удалён, поэтому просматривать и запускать нечего.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>«{0}» сейчас выполняется. Дождитесь завершения, прежде чем запускать снова.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 элемент</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>элементов: {0}</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 шаг</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>шагов: {0}</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Запустить по-настоящему</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Запустить ярлык сейчас, для тех же файлов, что и в просмотре</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Запустить ярлык сейчас. Шаги без просмотра тоже выполнятся по-настоящему</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Запустить ярлык сейчас. Просмотр остановился на шаге, и настоящий запуск может остановиться там же</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Дождитесь окончания просмотра</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Ярлык изменили после этого просмотра. Сначала просмотрите снова</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Он сейчас выполняется. Дождитесь завершения</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Остановить просмотр. Ничего не изменено</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Просмотреть снова</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Снова посмотреть, что он сделает сейчас</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Открыть ярлык в редакторе</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Копировать подробности</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Скопировать, что нашёл просмотр и что пошло не так, чтобы вставить в сообщение</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Только чтение: выполнен, чтобы увидеть, что он найдёт</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Только чтение: найдено {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Сейчас здесь ничего не изменит</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Сделал бы это (не сделано):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Решает, что будет дальше</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Проверяет условие: сейчас оно выполнено</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Проверяет условие: сейчас оно не выполнено</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Не выполняется при просмотре: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Этот шаг нельзя показать заранее: {0}. Просмотр его не выполнял.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Завершится ошибкой: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>раз: {0}</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…и ещё {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>он просит вас выбрать</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>он показывает сообщение или о чём-то спрашивает</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>он открывает или упорядочивает приложения, окна или страницы</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>он воспроизводит звук и медиа или управляет ими</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>он нажимает и печатает в других приложениях</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>он использует интернет или онлайн-службу</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>он отправляет или сохраняет что-то вне этого приложения</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>он меняет буфер обмена</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>он меняет настройку этого компьютера</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>он меняет файлы так, что это нельзя узнать заранее</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>он выходит за пределы ярлыка</value>
   </data>
 </root>

@@ -191,6 +191,15 @@ public partial class LaunchpadPage : UserControl, IAppPage
         Dispatcher.BeginInvoke(() => Stream.BeginSchedule(shortcutId), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
+    /// <summary>"Peek" on a tile (or Space): opens the stream (over the launchpad when it is a rail) with the Peek card for that shortcut.</summary>
+    public void PeekShortcut(Guid shortcutId)
+    {
+        UpdateStreamLayout();
+        var width = Window.GetWindow(this)?.ActualWidth ?? ActualWidth;
+        if (width > 0 && width < DayStreamStateModel.NarrowBelow) SetStreamOverlay(true);
+        Dispatcher.BeginInvoke(() => Stream.BeginPeek(shortcutId), System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     private void OnShelfClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: string tag } && Enum.TryParse<LaunchpadShelf>(tag, out var shelf))

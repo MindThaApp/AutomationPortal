@@ -462,9 +462,10 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private void OnTileEdit(object? sender, ShortcutTileViewModel tile) => _host.EditorLauncher.Open(tile.Shortcut.Id);
 
-    /// <summary>Space on the selected tile: lists what the shortcut would do right now. Only reads, changes nothing.</summary>
+    /// <summary>Space on the selected tile: Peek, which lists what the shortcut would do right now. Only reads, changes nothing.</summary>
     private async void OnTilePreview(object? sender, ShortcutTileViewModel tile)
     {
+        if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad) { launchpad.PeekShortcut(tile.Shortcut.Id); return; }
         var host = new StackPanel();
         var dlg = new FlowDialog(tile.Shortcut.Name, host, "Close", null, width: 520);
         var shown = dlg.ShowTopmostAsync(default, Main);
@@ -763,6 +764,13 @@ public partial class LibraryPage : UserControl, IAppPage
             return mi;
         }
 
+        // Peek: what it would do, step by step, with nothing changed. Explained in the tooltip, not under the item.
+        if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } peekHost)
+        {
+            var peek = Add(Strings.Get("Peek_Menu"), SymbolRegular.Eye24, () => peekHost.PeekShortcut(s.Id), "Space");
+            peek.ToolTip = Strings.Get("Peek_Tip");
+            System.Windows.Automation.AutomationProperties.SetHelpText(peek, Strings.Get("Peek_Tip"));
+        }
         Add("Edit", SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E");
         Add("Duplicate", SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D");
         Add("Rename", SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2");

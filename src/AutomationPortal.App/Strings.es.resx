@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 atajo fijado en ejecución.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Suelta para programar</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Vistazo</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Ver paso a paso lo que haría, sin cambiar nada (Espacio)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Vistazo: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Cerrar el vistazo (Esc). No se ha cambiado nada</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Estado del vistazo</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Pasos que revisó el vistazo</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Qué salió mal</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Paso {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Echando un vistazo a {0}. No se cambia nada mientras se revisa.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Vistazo terminado: cambiarían {0}. No se ha cambiado nada.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Vistazo terminado: ahora no cambiaría ningún archivo. No se ha cambiado nada.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Vistazo terminado, pero no se puede previsualizar {0}, así que quizá no sea todo lo que hace. No se ha cambiado nada.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} aún no tiene pasos, así que no hay nada que ver.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} se detiene cuando no tiene nada con qué trabajar, así que el vistazo no tenía nada que revisar. Suelta archivos en su icono para ejecutarlo con ellos.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>El vistazo se detuvo en el paso {0}, «{1}»: {2} No se ha cambiado nada.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>El vistazo se detuvo: {0} No se ha cambiado nada.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>El vistazo se detuvo antes de terminar. No se ha cambiado nada.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} se editó después de este vistazo, así que puede estar desactualizado. Vuelve a echar un vistazo antes de ejecutarlo.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Este acceso directo se eliminó, así que no hay nada que ver ni ejecutar.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} se está ejecutando. Espera a que termine antes de volver a ejecutarlo.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 elemento</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} elementos</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 paso</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} pasos</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Ejecutar de verdad</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Ejecutar el acceso directo ahora, con los mismos archivos que revisó el vistazo</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Ejecutar el acceso directo ahora. Los pasos sin vista previa también se ejecutan de verdad</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Ejecutar el acceso directo ahora. El vistazo se detuvo en un paso, y la ejecución real puede detenerse ahí también</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Espera a que termine el vistazo</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>El acceso directo se editó después de este vistazo. Vuelve a echar un vistazo primero</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Se está ejecutando. Espera a que termine</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Detener el vistazo. No se ha cambiado nada</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Otro vistazo</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Volver a ver lo que haría ahora</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Abrir el acceso directo en el editor</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Copiar detalles</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Copiar lo que encontró el vistazo y lo que salió mal, para pegarlo en un mensaje</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Solo lee: se ejecutó para ver qué encuentra</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Solo lee: encontró {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Ahora no cambiaría nada aquí</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Haría esto (no hecho):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Decide qué pasa después</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Comprueba una condición: ahora se cumple</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Comprueba una condición: ahora no se cumple</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>No se ejecuta en el vistazo: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>No se puede previsualizar este paso: {0}. El vistazo no lo ejecutó.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Fallaría: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>alcanzado {0} veces</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…y {0} más</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>te pide que elijas</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>muestra un mensaje o te pregunta algo</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>abre u organiza apps, ventanas o páginas</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>reproduce o controla sonido y multimedia</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>hace clic y escribe en otras apps</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>usa internet o un servicio en línea</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>envía o guarda algo fuera de esta app</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>cambia el portapapeles</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>cambia una configuración de este PC</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>cambia archivos de una forma que no se puede saber de antemano</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>actúa fuera del acceso directo</value>
   </data>
 </root>

@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>Uruchomiono 1 przypięty skrót.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Upuść, aby zaplanować</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Podgląd</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Zobacz krok po kroku, co by zrobił, bez zmieniania czegokolwiek (Spacja)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Podgląd: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Zamknij podgląd (Esc). Nic nie zostało zmienione</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Stan podglądu</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Kroki sprawdzone przez podgląd</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Co poszło nie tak</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Krok {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Podgląd skrótu {0}. Podczas podglądu nic nie jest zmieniane.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Podgląd gotowy. Zmieniłoby się: {0}. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Podgląd gotowy: teraz żaden plik by się nie zmienił. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Podgląd gotowy, ale nie da się podejrzeć: {0}, więc to może nie być wszystko. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} nie ma jeszcze kroków, więc nie ma czego podglądać.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} zatrzymuje się, gdy nie ma na czym pracować, więc podgląd nie miał czego sprawdzić. Upuść pliki na jego kafelek, aby uruchomić go na nich.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Podgląd zatrzymał się na kroku {0}, „{1}”: {2} Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Podgląd zatrzymał się: {0} Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Podgląd został zatrzymany przed końcem. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} zmieniono po tym podglądzie, więc może być nieaktualny. Zrób podgląd ponownie przed uruchomieniem.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Ten skrót został usunięty, więc nie ma czego podglądać ani uruchamiać.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} teraz działa. Poczekaj, aż skończy, zanim uruchomisz go ponownie.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 element</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>elementy: {0}</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 krok</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>kroki: {0}</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Uruchom naprawdę</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Uruchom skrót teraz, na tych samych plikach, które sprawdził podgląd</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Uruchom skrót teraz. Kroki bez podglądu też zostaną wykonane naprawdę</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Uruchom skrót teraz. Podgląd zatrzymał się na kroku, więc prawdziwe uruchomienie też może się tam zatrzymać</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Poczekaj, aż podgląd się skończy</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Skrót zmieniono po tym podglądzie. Najpierw zrób podgląd ponownie</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Teraz działa. Poczekaj, aż skończy</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Zatrzymaj podgląd. Nic nie zostało zmienione</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Podgląd ponownie</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Zobacz ponownie, co by teraz zrobił</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Otwórz skrót w edytorze</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Kopiuj szczegóły</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Skopiuj, co znalazł podgląd i co poszło nie tak, aby wkleić to do wiadomości</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Tylko odczyt: uruchomiony, aby zobaczyć, co znajdzie</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Tylko odczyt: znaleziono {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Teraz nic by tu nie zmienił</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Zrobiłby to (nie zrobiono):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Decyduje, co dzieje się dalej</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Sprawdza warunek: teraz jest spełniony</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Sprawdza warunek: teraz nie jest spełniony</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Nie uruchomiono w podglądzie: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Nie da się podejrzeć tego kroku: {0}. Podgląd go nie uruchomił.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Nie powiódłby się: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>osiągnięto {0} razy</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…i jeszcze {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>prosi o wybór</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>pokazuje komunikat lub o coś pyta</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>otwiera lub układa aplikacje, okna albo strony</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>odtwarza lub steruje dźwiękiem i multimediami</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>klika i pisze w innych aplikacjach</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>korzysta z internetu lub usługi online</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>wysyła lub zapisuje coś poza tą aplikacją</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>zmienia schowek</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>zmienia ustawienie tego komputera</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>zmienia pliki w sposób, którego nie da się z góry ustalić</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>działa poza skrótem</value>
   </data>
 </root>

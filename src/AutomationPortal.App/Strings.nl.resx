@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 vastgezette snelkoppeling wordt uitgevoerd.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Zet neer om te plannen</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Kijkje</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Stap voor stap zien wat het zou doen, zonder iets te wijzigen (spatie)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Kijkje: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Kijkje sluiten (Esc). Er is niets gewijzigd</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Status van het kijkje</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Stappen die het kijkje heeft bekeken</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Wat er misging</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Stap {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Kijkje bij {0}. Tijdens het kijkje wordt niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Kijkje klaar: {0} zouden veranderen. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Kijkje klaar: er zouden nu geen bestanden veranderen. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Kijkje klaar, maar van {0} is geen voorbeeld mogelijk, dus dit is misschien niet alles. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} heeft nog geen stappen, dus er is niets te bekijken.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} stopt als het niets te verwerken heeft, dus het kijkje had niets om te bekijken. Sleep bestanden naar de tegel om het daarop uit te voeren.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Het kijkje stopte bij stap {0}, '{1}': {2} Er is niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Het kijkje stopte: {0} Er is niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Het kijkje is gestopt voordat het klaar was. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} is na dit kijkje bewerkt, dus het kan verouderd zijn. Kijk opnieuw voordat je het uitvoert.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Deze snelkoppeling is verwijderd, dus er is niets te bekijken of uit te voeren.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} wordt nu uitgevoerd. Wacht tot het klaar is voordat je het opnieuw uitvoert.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 item</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 stap</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} stappen</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Echt uitvoeren</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>De snelkoppeling nu uitvoeren, op dezelfde bestanden die het kijkje bekeek</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>De snelkoppeling nu uitvoeren. De stappen zonder voorbeeld worden ook echt uitgevoerd</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>De snelkoppeling nu uitvoeren. Het kijkje stopte bij een stap, dus de echte uitvoering stopt daar misschien ook</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Wacht tot het kijkje klaar is</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>De snelkoppeling is na dit kijkje bewerkt. Kijk eerst opnieuw</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Het wordt nu uitgevoerd. Wacht tot het klaar is</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Kijkje stoppen. Er is niets gewijzigd</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Opnieuw kijken</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Opnieuw bekijken wat het nu zou doen</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>De snelkoppeling openen in de editor</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Details kopiëren</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Kopiëren wat het kijkje vond en wat er misging, om in een bericht te plakken</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Leest alleen: uitgevoerd om te zien wat het vindt</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Leest alleen: {0} gevonden</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Zou hier nu niets wijzigen</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Zou dit doen (niet gedaan):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Bepaalt wat er daarna gebeurt</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Controleert een voorwaarde: die klopt nu</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Controleert een voorwaarde: die klopt nu niet</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Niet uitgevoerd in het kijkje: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Geen voorbeeld van deze stap mogelijk: {0}. Het kijkje heeft hem niet uitgevoerd.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Zou mislukken: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>{0} keer bereikt</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…en nog {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>hij vraagt je te kiezen</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>hij toont een bericht of vraagt je iets</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>hij opent of schikt apps, vensters of pagina's</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>hij speelt of bedient geluid en media</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>hij klikt en typt in andere apps</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>hij gebruikt internet of een onlinedienst</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>hij verstuurt of bewaart iets buiten deze app</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>hij wijzigt het klembord</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>hij wijzigt een instelling van deze pc</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>hij wijzigt bestanden op een manier die niet vooraf te bepalen is</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>hij werkt buiten de snelkoppeling</value>
   </data>
 </root>

@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>กำลังเรียกใช้ทางลัดที่ปักหมุดไว้ 1 รายการ</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>วางเพื่อกำหนดเวลา</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>ดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>ดูทีละขั้นว่าจะทำอะไร โดยไม่เปลี่ยนแปลงสิ่งใด (Space)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>ดูตัวอย่าง: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>ปิดการดูตัวอย่าง (Esc) ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>สถานะการดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>ขั้นตอนที่ดูตัวอย่างแล้ว</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>สิ่งที่ผิดพลาด</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>ขั้นตอนที่ {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>กำลังดูตัวอย่าง {0} ไม่มีสิ่งใดถูกเปลี่ยนระหว่างดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>ดูตัวอย่างเสร็จแล้ว: {0} จะเปลี่ยน ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>ดูตัวอย่างเสร็จแล้ว: ตอนนี้จะไม่มีไฟล์ใดเปลี่ยน ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>ดูตัวอย่างเสร็จแล้ว แต่ดูตัวอย่าง {0} ไม่ได้ จึงอาจไม่ใช่ทั้งหมดที่ทำ ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} ยังไม่มีขั้นตอน จึงไม่มีอะไรให้ดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} จะหยุดเมื่อไม่มีอะไรให้ทำงาน จึงไม่มีอะไรให้ดูตัวอย่าง วางไฟล์บนไทล์เพื่อเรียกใช้กับไฟล์เหล่านั้น</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>การดูตัวอย่างหยุดที่ขั้นตอนที่ {0} "{1}": {2} ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>การดูตัวอย่างหยุด: {0} ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>การดูตัวอย่างถูกหยุดก่อนเสร็จ ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} ถูกแก้ไขหลังการดูตัวอย่างนี้ จึงอาจไม่เป็นปัจจุบัน ดูตัวอย่างอีกครั้งก่อนเรียกใช้</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>ทางลัดนี้ถูกลบแล้ว จึงไม่มีอะไรให้ดูตัวอย่างหรือเรียกใช้</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} กำลังทำงานอยู่ รอให้เสร็จก่อนเรียกใช้อีกครั้ง</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 รายการ</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} รายการ</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 ขั้นตอน</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} ขั้นตอน</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>เรียกใช้จริง</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>เรียกใช้ทางลัดตอนนี้ กับไฟล์เดียวกับที่ดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>เรียกใช้ทางลัดตอนนี้ ขั้นตอนที่ดูตัวอย่างไม่ได้จะทำงานจริงด้วย</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>เรียกใช้ทางลัดตอนนี้ การดูตัวอย่างหยุดที่ขั้นตอนหนึ่ง การเรียกใช้จริงจึงอาจหยุดที่นั่นด้วย</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>รอให้การดูตัวอย่างเสร็จ</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>ทางลัดถูกแก้ไขหลังการดูตัวอย่างนี้ ดูตัวอย่างอีกครั้งก่อน</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>กำลังทำงานอยู่ รอให้เสร็จ</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>หยุดดูตัวอย่าง ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>ดูอีกครั้ง</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>ดูอีกครั้งว่าตอนนี้จะทำอะไร</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>เปิดทางลัดในตัวแก้ไข</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>คัดลอกรายละเอียด</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>คัดลอกสิ่งที่ดูตัวอย่างพบและสิ่งที่ผิดพลาด เพื่อวางในข้อความ</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>อ่านอย่างเดียว: เรียกใช้เพื่อดูว่าพบอะไร</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>อ่านอย่างเดียว: พบ {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>ตอนนี้จะไม่เปลี่ยนอะไรที่นี่</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>จะทำสิ่งนี้ (ยังไม่ได้ทำ):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>ตัดสินใจว่าจะเกิดอะไรต่อไป</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>ตรวจเงื่อนไข: ตอนนี้เป็นจริง</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>ตรวจเงื่อนไข: ตอนนี้ไม่เป็นจริง</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>ไม่ได้เรียกใช้ในการดูตัวอย่าง: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>ดูตัวอย่างขั้นตอนนี้ไม่ได้: {0} การดูตัวอย่างไม่ได้เรียกใช้ขั้นตอนนี้</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>จะล้มเหลว: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>ไปถึง {0} ครั้ง</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…และอีก {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>ขั้นตอนนี้ให้คุณเลือก</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>ขั้นตอนนี้แสดงข้อความหรือถามคุณ</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>ขั้นตอนนี้เปิดหรือจัดเรียงแอป หน้าต่าง หรือหน้าเว็บ</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>ขั้นตอนนี้เล่นหรือควบคุมเสียงและสื่อ</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>ขั้นตอนนี้คลิกและพิมพ์ในแอปอื่น</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>ขั้นตอนนี้ใช้อินเทอร์เน็ตหรือบริการออนไลน์</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>ขั้นตอนนี้ส่งหรือบันทึกบางอย่างนอกแอปนี้</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>ขั้นตอนนี้เปลี่ยนคลิปบอร์ด</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>ขั้นตอนนี้เปลี่ยนการตั้งค่าของพีซีนี้</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>ขั้นตอนนี้เปลี่ยนไฟล์ในแบบที่รู้ล่วงหน้าไม่ได้</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>ขั้นตอนนี้ทำงานนอกทางลัด</value>
   </data>
 </root>

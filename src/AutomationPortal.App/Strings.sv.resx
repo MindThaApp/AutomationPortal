@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 fäst genväg körs.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Släpp för att schemalägga</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Titta</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Se steg för steg vad den skulle göra, utan att ändra något (blanksteg)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Titta: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Stäng Titta (Esc). Inget har ändrats</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Status för Titta</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Steg som Titta har tittat på</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Vad som gick fel</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Steg {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Tittar på {0}. Inget ändras medan Titta tittar.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Titta är klar: {0} skulle ändras. Inget har ändrats.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Titta är klar: inga filer skulle ändras just nu. Inget har ändrats.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Titta är klar, men {0} kan inte förhandsvisas, så det här är kanske inte allt den gör. Inget har ändrats.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} har inga steg än, så det finns inget att titta på.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} stannar när den inte har något att arbeta med, så Titta hade inget att titta på. Släpp filer på dess ruta för att köra den på dem.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Titta stannade vid steg {0}, ”{1}”: {2} Inget har ändrats.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Titta stannade: {0} Inget har ändrats.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Titta stoppades innan den blev klar. Inget har ändrats.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} redigerades efter den här tittningen, så den kan vara inaktuell. Titta igen innan du kör den.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Den här genvägen har tagits bort, så det finns inget att titta på eller köra.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} körs nu. Vänta tills den är klar innan du kör den igen.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 objekt</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} objekt</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 steg</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} steg</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Kör på riktigt</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Kör genvägen nu, på samma filer som Titta tittade på</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Kör genvägen nu. Stegen som inte kunde förhandsvisas körs också på riktigt</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Kör genvägen nu. Titta stannade vid ett steg, så den riktiga körningen kan också stanna där</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Vänta tills Titta är klar</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Genvägen redigerades efter den här tittningen. Titta igen först</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Den körs nu. Vänta tills den är klar</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Stoppa</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Sluta titta. Inget har ändrats</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Titta igen</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Titta igen på vad den skulle göra just nu</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Redigera</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Öppna genvägen i redigeraren</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Kopiera detaljer</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Kopiera vad Titta hittade och vad som gick fel, för att klistra in i ett meddelande</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Läser bara: kördes för att se vad den hittar</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Läser bara: hittade {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Skulle inte ändra något här just nu</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Skulle göra detta (inte gjort):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Avgör vad som händer sedan</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Kontrollerar ett villkor: det är sant nu</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Kontrollerar ett villkor: det är falskt nu</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Körs inte i Titta: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Det här steget kan inte förhandsvisas: {0}. Titta körde det inte.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Skulle misslyckas: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>nåddes {0} gånger</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…och {0} till</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>det ber dig välja</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>det visar ett meddelande eller frågar dig något</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>det öppnar eller ordnar appar, fönster eller sidor</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>det spelar upp eller styr ljud och media</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>det klickar och skriver i andra appar</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>det använder internet eller en onlinetjänst</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>det skickar eller sparar något utanför den här appen</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>det ändrar urklipp</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>det ändrar en inställning på den här datorn</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>det ändrar filer på ett sätt som inte kan förutses</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>det når utanför genvägen</value>
   </data>
 </root>

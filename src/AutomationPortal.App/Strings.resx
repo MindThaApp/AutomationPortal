@@ -1146,8 +1146,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 pinned shortcut is running.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -1364,4 +1364,67 @@
   <data name="Schedule_Error" xml:space="preserve"><value>Couldn't schedule it: {0}</value></data>
   <data name="Schedule_Menu" xml:space="preserve"><value>Schedule…</value></data>
   <data name="Schedule_Drop" xml:space="preserve"><value>Drop to schedule</value></data>
+  <data name="Peek_Menu" xml:space="preserve"><value>Peek</value></data>
+  <data name="Peek_Tip" xml:space="preserve"><value>See what it would do, step by step, without changing anything (Space)</value></data>
+  <data name="Peek_Title" xml:space="preserve"><value>Peek: {0}</value></data>
+  <data name="Peek_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Peek_Close_Tip" xml:space="preserve"><value>Close Peek (Esc). Nothing has been changed</value></data>
+  <data name="Peek_Status_Name" xml:space="preserve"><value>Peek status</value></data>
+  <data name="Peek_StepsList_Name" xml:space="preserve"><value>Steps Peek looked at</value></data>
+  <data name="Peek_Details_Name" xml:space="preserve"><value>What went wrong</value></data>
+  <data name="Peek_StepName" xml:space="preserve"><value>Step {0}: {1}</value></data>
+  <data name="Peek_Status_Previewing" xml:space="preserve"><value>Peeking at {0}. Nothing is changed while Peek looks.</value></data>
+  <data name="Peek_Status_Ready" xml:space="preserve"><value>Peek is done: {0} would change. Nothing has been changed.</value></data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve"><value>Peek is done: no files would change right now. Nothing has been changed.</value></data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve"><value>Peek is done, but {0} can't be previewed, so this may not be everything it does. Nothing has been changed.</value></data>
+  <data name="Peek_Status_Empty" xml:space="preserve"><value>{0} has no steps yet, so there is nothing to peek at.</value></data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve"><value>{0} stops when it has nothing to work on, so Peek had nothing to look at. Drop files on its tile to run it on them.</value></data>
+  <data name="Peek_Status_Failed" xml:space="preserve"><value>Peek stopped at step {0}, "{1}": {2} Nothing has been changed.</value></data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve"><value>Peek stopped: {0} Nothing has been changed.</value></data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve"><value>Peek was stopped before it finished. Nothing has been changed.</value></data>
+  <data name="Peek_Status_Changed" xml:space="preserve"><value>{0} was edited after this peek, so it may be out of date. Peek again before you run it.</value></data>
+  <data name="Peek_Status_Gone" xml:space="preserve"><value>This shortcut was deleted, so there is nothing to peek at or run.</value></data>
+  <data name="Peek_Status_Running" xml:space="preserve"><value>{0} is running now. Wait for it to finish before you run it again.</value></data>
+  <data name="Peek_Items_One" xml:space="preserve"><value>1 item</value></data>
+  <data name="Peek_Items_Many" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Peek_Steps_One" xml:space="preserve"><value>1 step</value></data>
+  <data name="Peek_Steps_Many" xml:space="preserve"><value>{0} steps</value></data>
+  <data name="Peek_RunForReal" xml:space="preserve"><value>Run for real</value></data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve"><value>Run the shortcut now, on the same files Peek looked at</value></data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve"><value>Run the shortcut now. The steps Peek couldn't preview run for real too</value></data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve"><value>Run the shortcut now. Peek stopped at a step, so the real run may stop there too</value></data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve"><value>Wait for Peek to finish</value></data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve"><value>The shortcut was edited after this peek. Peek again first</value></data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve"><value>It is running now. Wait for it to finish</value></data>
+  <data name="Peek_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Peek_Stop_Tip" xml:space="preserve"><value>Stop peeking. Nothing has been changed</value></data>
+  <data name="Peek_Again" xml:space="preserve"><value>Peek again</value></data>
+  <data name="Peek_Again_Tip" xml:space="preserve"><value>Look again at what it would do right now</value></data>
+  <data name="Peek_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Peek_Edit_Tip" xml:space="preserve"><value>Open the shortcut in the editor</value></data>
+  <data name="Peek_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve"><value>Copy what Peek found and what went wrong, to paste into a message</value></data>
+  <data name="Peek_Kind_Reads" xml:space="preserve"><value>Only reads: ran to see what it finds</value></data>
+  <data name="Peek_Kind_Found" xml:space="preserve"><value>Only reads: found {0}</value></data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve"><value>Would change nothing here right now</value></data>
+  <data name="Peek_Kind_Changes" xml:space="preserve"><value>Would do this (not done):</value></data>
+  <data name="Peek_Kind_Flow" xml:space="preserve"><value>Decides what happens next</value></data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve"><value>Checks a condition: it is true now</value></data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve"><value>Checks a condition: it is false now</value></data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve"><value>Not run in Peek: {0}</value></data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve"><value>Can't preview this step: {0}. Peek didn't run it.</value></data>
+  <data name="Peek_Kind_Failed" xml:space="preserve"><value>Would fail: {0}</value></data>
+  <data name="Peek_Kind_Times" xml:space="preserve"><value>reached {0} times</value></data>
+  <data name="Peek_More" xml:space="preserve"><value>…and {0} more</value></data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve"><value>it asks you to choose</value></data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve"><value>it shows a message or asks you something</value></data>
+  <data name="Peek_Reason_Opens" xml:space="preserve"><value>it opens or arranges apps, windows or pages</value></data>
+  <data name="Peek_Reason_Media" xml:space="preserve"><value>it plays or controls sound and media</value></data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve"><value>it clicks and types in other apps</value></data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve"><value>it uses the internet or an online service</value></data>
+  <data name="Peek_Reason_Sends" xml:space="preserve"><value>it sends or saves something outside this app</value></data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve"><value>it changes the clipboard</value></data>
+  <data name="Peek_Reason_Settings" xml:space="preserve"><value>it changes a setting on this PC</value></data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve"><value>it changes files in a way that can't be worked out in advance</value></data>
+  <data name="Peek_Reason_Outside" xml:space="preserve"><value>it reaches outside the shortcut</value></data>
 </root>

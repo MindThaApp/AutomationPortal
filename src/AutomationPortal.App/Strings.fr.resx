@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 raccourci épinglé est en cours d'exécution.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Déposer pour planifier</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Voir étape par étape ce qu'il ferait, sans rien modifier (Espace)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Aperçu : {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Fermer l'aperçu (Échap). Rien n'a été modifié</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>État de l'aperçu</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Étapes examinées par l'aperçu</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Ce qui n'a pas fonctionné</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Étape {0} : {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Aperçu de {0} en cours. Rien n'est modifié pendant l'aperçu.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Aperçu terminé : {0} changeraient. Rien n'a été modifié.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Aperçu terminé : aucun fichier ne changerait pour l'instant. Rien n'a été modifié.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Aperçu terminé, mais {0} ne peuvent pas être prévisualisées, ce n'est donc peut-être pas tout. Rien n'a été modifié.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} n'a encore aucune étape, il n'y a donc rien à prévisualiser.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} s'arrête quand il n'a rien à traiter, l'aperçu n'avait donc rien à examiner. Déposez des fichiers sur sa vignette pour l'exécuter dessus.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>L'aperçu s'est arrêté à l'étape {0}, « {1} » : {2} Rien n'a été modifié.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>L'aperçu s'est arrêté : {0} Rien n'a été modifié.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>L'aperçu a été arrêté avant la fin. Rien n'a été modifié.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} a été modifié après cet aperçu, qui n'est peut-être plus à jour. Refaites un aperçu avant de l'exécuter.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Ce raccourci a été supprimé, il n'y a donc rien à prévisualiser ni à exécuter.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} est en cours d'exécution. Attendez la fin avant de le relancer.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 élément</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} éléments</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 étape</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} étapes</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Exécuter pour de vrai</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Exécuter le raccourci maintenant, sur les fichiers examinés par l'aperçu</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Exécuter le raccourci maintenant. Les étapes sans aperçu s'exécutent aussi pour de vrai</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Exécuter le raccourci maintenant. L'aperçu s'est arrêté à une étape, l'exécution réelle peut aussi s'y arrêter</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Attendez la fin de l'aperçu</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Le raccourci a été modifié après cet aperçu. Refaites d'abord un aperçu</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Il est en cours d'exécution. Attendez la fin</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Arrêter l'aperçu. Rien n'a été modifié</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Nouvel aperçu</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Revoir ce qu'il ferait maintenant</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Ouvrir le raccourci dans l'éditeur</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Copier les détails</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Copier ce que l'aperçu a trouvé et ce qui n'a pas fonctionné, pour le coller dans un message</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Lecture seule : exécuté pour voir ce qu'il trouve</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Lecture seule : {0} trouvés</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Ne changerait rien ici pour l'instant</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Ferait ceci (non fait) :</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Décide de la suite</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Vérifie une condition : elle est vraie maintenant</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Vérifie une condition : elle est fausse maintenant</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Non exécuté dans l'aperçu : {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Pas d'aperçu possible pour cette étape : {0}. L'aperçu ne l'a pas exécutée.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Échouerait : {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>atteint {0} fois</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…et {0} de plus</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>elle vous demande de choisir</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>elle affiche un message ou vous pose une question</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>elle ouvre ou dispose des applications, fenêtres ou pages</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>elle lit ou contrôle le son et les médias</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>elle clique et tape dans d'autres applications</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>elle utilise Internet ou un service en ligne</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>elle envoie ou enregistre quelque chose hors de cette application</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>elle modifie le presse-papiers</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>elle modifie un paramètre de ce PC</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>elle modifie des fichiers d'une façon impossible à prévoir</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>elle agit en dehors du raccourci</value>
   </data>
 </root>

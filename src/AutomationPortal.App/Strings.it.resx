@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 scorciatoia fissata in esecuzione.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>Rilascia per pianificare</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Anteprima</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Vedi passo per passo cosa farebbe, senza cambiare nulla (Spazio)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Anteprima: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Chiudi l'anteprima (Esc). Non è stato cambiato nulla</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Stato dell'anteprima</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Passaggi esaminati dall'anteprima</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Cosa è andato storto</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Passaggio {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Anteprima di {0} in corso. Durante l'anteprima non viene cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Anteprima completata: cambierebbero {0}. Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Anteprima completata: ora non cambierebbe nessun file. Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Anteprima completata, ma per {0} non c'è anteprima, quindi potrebbe non essere tutto. Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} non ha ancora passaggi, quindi non c'è nulla da vedere.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} si ferma quando non ha nulla su cui lavorare, quindi l'anteprima non aveva nulla da esaminare. Trascina dei file sul suo riquadro per eseguirlo su di essi.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>L'anteprima si è fermata al passaggio {0}, «{1}»: {2} Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>L'anteprima si è fermata: {0} Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>L'anteprima è stata fermata prima della fine. Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} è stato modificato dopo questa anteprima, che potrebbe non essere aggiornata. Rifai l'anteprima prima di eseguirlo.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Questa scorciatoia è stata eliminata, quindi non c'è nulla da vedere o eseguire.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} è in esecuzione. Attendi che finisca prima di eseguirlo di nuovo.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 elemento</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} elementi</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 passaggio</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} passaggi</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Esegui davvero</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Esegui ora la scorciatoia, sugli stessi file esaminati dall'anteprima</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Esegui ora la scorciatoia. Anche i passaggi senza anteprima vengono eseguiti davvero</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Esegui ora la scorciatoia. L'anteprima si è fermata a un passaggio, quindi anche l'esecuzione reale potrebbe fermarsi lì</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Attendi la fine dell'anteprima</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>La scorciatoia è stata modificata dopo questa anteprima. Rifai prima l'anteprima</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>È in esecuzione. Attendi che finisca</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Ferma</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Ferma l'anteprima. Non è stato cambiato nulla</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Rifai anteprima</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Guarda di nuovo cosa farebbe adesso</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Apri la scorciatoia nell'editor</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Copia dettagli</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Copia cosa ha trovato l'anteprima e cosa è andato storto, da incollare in un messaggio</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Solo lettura: eseguito per vedere cosa trova</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Solo lettura: trovati {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Ora non cambierebbe nulla qui</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Farebbe questo (non fatto):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Decide cosa succede dopo</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Controlla una condizione: ora è vera</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Controlla una condizione: ora è falsa</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Non eseguito nell'anteprima: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Nessuna anteprima per questo passaggio: {0}. L'anteprima non l'ha eseguito.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Non riuscirebbe: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>raggiunto {0} volte</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…e altri {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>ti chiede di scegliere</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>mostra un messaggio o ti chiede qualcosa</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>apre o dispone app, finestre o pagine</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>riproduce o controlla audio e contenuti multimediali</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>fa clic e scrive in altre app</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>usa internet o un servizio online</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>invia o salva qualcosa fuori da questa app</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>cambia gli appunti</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>cambia un'impostazione di questo PC</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>cambia file in un modo che non si può sapere in anticipo</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>agisce al di fuori della scorciatoia</value>
   </data>
 </root>

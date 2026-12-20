@@ -2970,8 +2970,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>اختصار مثبت واحد قيد التشغيل.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -3455,5 +3455,194 @@
   </data>
   <data name="Schedule_Drop" xml:space="preserve">
     <value>أفلت للجدولة</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>شاهد خطوة بخطوة ما سيفعله دون تغيير أي شيء (مسافة)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>معاينة: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>إغلاق المعاينة (Esc). لم يتغير شيء</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>حالة المعاينة</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>الخطوات التي فحصتها المعاينة</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>ما الذي حدث خطأ</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>الخطوة {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>جارٍ معاينة {0}. لا يتغير شيء أثناء المعاينة.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>اكتملت المعاينة: سيتغير {0}. لم يتغير شيء.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>اكتملت المعاينة: لن يتغير أي ملف الآن. لم يتغير شيء.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>اكتملت المعاينة، لكن لا يمكن معاينة {0}، لذا قد لا يكون هذا كل ما يفعله. لم يتغير شيء.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>لا يحتوي {0} على خطوات بعد، لذا لا يوجد ما تتم معاينته.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>يتوقف {0} عندما لا يجد ما يعمل عليه، لذا لم يكن لدى المعاينة ما تفحصه. أفلت ملفات على مربعه لتشغيله عليها.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>توقفت المعاينة عند الخطوة {0}، "{1}": {2} لم يتغير شيء.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>توقفت المعاينة: {0} لم يتغير شيء.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>أُوقفت المعاينة قبل أن تكتمل. لم يتغير شيء.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>تم تعديل {0} بعد هذه المعاينة، لذا قد تكون قديمة. عاين مرة أخرى قبل تشغيله.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>تم حذف هذا الاختصار، لذا لا يوجد ما تتم معاينته أو تشغيله.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} قيد التشغيل الآن. انتظر حتى ينتهي قبل تشغيله مرة أخرى.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>عنصر واحد</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} من العناصر</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>خطوة واحدة</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} من الخطوات</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>تشغيل فعلي</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>شغّل الاختصار الآن على الملفات نفسها التي فحصتها المعاينة</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>شغّل الاختصار الآن. الخطوات التي تعذرت معاينتها تعمل فعليًا أيضًا</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>شغّل الاختصار الآن. توقفت المعاينة عند خطوة، لذا قد يتوقف التشغيل الفعلي هناك أيضًا</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>انتظر حتى تنتهي المعاينة</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>تم تعديل الاختصار بعد هذه المعاينة. عاين مرة أخرى أولاً</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>إنه قيد التشغيل الآن. انتظر حتى ينتهي</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>إيقاف المعاينة. لم يتغير شيء</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>معاينة مجددًا</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>انظر مرة أخرى إلى ما سيفعله الآن</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>فتح الاختصار في المحرر</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>نسخ التفاصيل</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>انسخ ما وجدته المعاينة وما حدث خطأ للصقه في رسالة</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>قراءة فقط: تم تشغيله لمعرفة ما يجده</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>قراءة فقط: وجد {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>لن يغيّر شيئًا هنا الآن</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>سيفعل هذا (لم يُنفَّذ):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>يقرر ما يحدث بعد ذلك</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>يتحقق من شرط: الشرط صحيح الآن</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>يتحقق من شرط: الشرط غير صحيح الآن</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>لم يُشغَّل في المعاينة: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>لا يمكن معاينة هذه الخطوة: {0}. لم تشغّلها المعاينة.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>سيفشل: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>وصل إليها {0} مرة</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…و{0} أخرى</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>تطلب منك الاختيار</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>تعرض رسالة أو تسألك شيئًا</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>تفتح التطبيقات أو النوافذ أو الصفحات أو ترتّبها</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>تشغّل الصوت والوسائط أو تتحكم فيها</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>تنقر وتكتب في تطبيقات أخرى</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>تستخدم الإنترنت أو خدمة عبر الإنترنت</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>ترسل شيئًا أو تحفظه خارج هذا التطبيق</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>تغيّر الحافظة</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>تغيّر إعدادًا في هذا الكمبيوتر</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>تغيّر الملفات بطريقة لا يمكن معرفتها مسبقًا</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>تعمل خارج الاختصار</value>
   </data>
 </root>
