@@ -59,21 +59,16 @@ internal static class Seed
 
     private static void AddRun(JsonlRunHistory history, Shortcut s, string id, RunSource source, DateTimeOffset started, double ms, RunStatus status, string? error)
     {
+        // Title is left empty: the page then shows the action's own title from the registry, the same one the editor shows (a real run stores that title itself).
         var steps = new List<StepLog>();
         var each = ms / Math.Max(1, s.Actions.Count);
         for (var i = 0; i < s.Actions.Count; i++)
         {
             var a = s.Actions[i];
             var failed = status == RunStatus.Failed && i == s.Actions.Count - 1;
-            steps.Add(new StepLog { Uid = a.Uid, ActionId = a.ActionId, Title = Humanize(a.ActionId), DurationMs = each, OutputPreview = failed ? "" : "Done", Error = failed ? error : null });
+            steps.Add(new StepLog { Uid = a.Uid, ActionId = a.ActionId, Title = "", DurationMs = each, OutputPreview = failed ? "" : "Done", Error = failed ? error : null });
         }
         history.Add(new RunRecord { RunId = id, ShortcutId = s.Id, ShortcutName = s.Name, Source = source, Started = started, DurationMs = ms, Status = status, ErrorMessage = error, FailedStepUid = status == RunStatus.Failed ? steps[^1].Uid : null, OutputPreview = status == RunStatus.Succeeded ? "Done" : "", Steps = steps });
-    }
-
-    private static string Humanize(string actionId)
-    {
-        var last = actionId[(actionId.LastIndexOf('.') + 1)..].Replace('-', ' ').Replace('_', ' ');
-        return last.Length == 0 ? actionId : char.ToUpperInvariant(last[0]) + last[1..];
     }
 
     private static Automation Daily(Shortcut s, string time, string[] days) => new()
