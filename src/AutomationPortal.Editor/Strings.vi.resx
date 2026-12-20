@@ -647,7 +647,7 @@
     <value>Phím tắt mới</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Tất cả phím tắt, Đã ghim, Tự động hóa, Đoạn mẫu, Thư viện mẫu, Lịch sử chạy</value>
+    <value>Đã ghim, Tất cả phím tắt, Đoạn mẫu, Thư viện mẫu, Tự động hóa, Lịch sử chạy</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>Trong thư viện</value>

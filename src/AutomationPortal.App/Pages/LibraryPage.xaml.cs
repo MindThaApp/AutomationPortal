@@ -17,6 +17,13 @@ namespace AutomationPortal.App.Pages;
 
 public partial class LibraryPage : UserControl, IAppPage
 {
+    /// <summary>Raised when the selected tile changes: its name, or null when nothing is selected. The launchpad's status line follows it.</summary>
+    public event EventHandler<string?>? SelectionChanged;
+    /// <summary>True while the launchpad hosts this page: the shelf switcher and the launchpad's status line say what the title and the count would.</summary>
+    public bool Hosted { get; set; }
+
+    public string? SelectedName => _tiles.Values.FirstOrDefault(t => t.IsSelected)?.Name;
+
     public const string DragFormat = "autoportal.shortcut.id";
 
     private readonly AppHost _host;
@@ -233,11 +240,16 @@ public partial class LibraryPage : UserControl, IAppPage
         // Empty state
         EmptyReveal.Set(EmptyState, model.ShowEmptyState);
         if (model.ShowEmptyState) ConfigureEmptyState(model);
+        SelectionChanged?.Invoke(this, SelectedName);
     }
 
     private void ApplyStateModel(LibraryPageModel model)
     {
         SubtitleText.Text = model.StatusLine;
+        var searching = model.State is LibraryPageState.SearchResults or LibraryPageState.SearchNoMatches;
+        // Hosted by the launchpad, the shelf switcher names the shelf and the launchpad's status line covers the ready and search states.
+        TitleText.Visibility = Hosted && _target.Page != AppPage.Folder ? Visibility.Collapsed : Visibility.Visible;
+        SubtitleText.Visibility = Hosted && (model.State == LibraryPageState.Ready || searching) ? Visibility.Collapsed : Visibility.Visible;
         ClearSearchButton.Visibility = model.ShowClearSearch ? Visibility.Visible : Visibility.Collapsed;
         ClearSearchButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.ClearSearch ? ControlAppearance.Primary : ControlAppearance.Secondary;
 
@@ -445,6 +457,7 @@ public partial class LibraryPage : UserControl, IAppPage
     private void OnTileSelect(object? sender, ShortcutTileViewModel tile)
     {
         foreach (var t in _tiles.Values) t.IsSelected = ReferenceEquals(t, tile);
+        SelectionChanged?.Invoke(this, tile.Name);
     }
 
     private void OnTileEdit(object? sender, ShortcutTileViewModel tile) => _host.EditorLauncher.Open(tile.Shortcut.Id);
@@ -909,6 +922,7 @@ public partial class LibraryPage : UserControl, IAppPage
             && Ui.FindAncestor<ShortcutTile>(focused) is not null && _tiles.Values.Any(t => t.IsSelected))
         {
             foreach (var t in _tiles.Values) t.IsSelected = false;
+            SelectionChanged?.Invoke(this, null);
             e.Handled = true;
             return;
         }

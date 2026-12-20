@@ -15,6 +15,9 @@
     <Color x:Key="DsCategoryGreenColor">#1A7F37</Color>
     <Color x:Key="DsCategoryTealColor">#0B7A75</Color>
     <Color x:Key="DsCategorySlateColor">#52606D</Color>
+    <!-- Flow violet art gradient (empty-state and onboarding art) -->
+    <Color x:Key="DsFlowArtStartColor">#6E5BF0</Color>
+    <Color x:Key="DsFlowArtEndColor">#9B4DEB</Color>
     <SolidColorBrush x:Key="DsCategoryBlueBrush" Color="{StaticResource DsCategoryBlueColor}" />
     <SolidColorBrush x:Key="DsCategoryIndigoBrush" Color="{StaticResource DsCategoryIndigoColor}" />
     <SolidColorBrush x:Key="DsCategoryVioletBrush" Color="{StaticResource DsCategoryVioletColor}" />

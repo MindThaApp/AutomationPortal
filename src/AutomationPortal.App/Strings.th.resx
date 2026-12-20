@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>ทางลัดทั้งหมด</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>การทำงานอัตโนมัติ (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>แกลเลอรี (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>การทำงานอัตโนมัติ (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>แกลเลอรี (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>สร้างโฟลเดอร์ใหม่</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>คำสั่ง · จัดระเบียบทางลัดในแถบด้านข้าง</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>คำสั่ง · บันทึกการคลิกและการพิมพ์เป็นขั้นตอน</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>ประวัติการทำงาน (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>การตั้งค่า (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>ข้อความย่อ (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>ข้อความย่อ (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>แสดงทางลัดทั้งหมด ลากทางลัดมาที่นี่เพื่อนำออกจากโฟลเดอร์</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>ลากทางลัดมาที่นี่เพื่อย้ายไปยังโฟลเดอร์นี้</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>แสดงทางลัดที่ปักหมุดไว้ ลากทางลัดมาที่นี่เพื่อปักหมุด</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>ยังไม่มีทางลัดหรือคำสั่งที่พร้อมใช้งาน</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>ชั้นวาง</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>ทางลัดที่ปักหมุด (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>ทางลัดทั้งหมด (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>รหัสสั้นที่พิมพ์ข้อความยาวให้คุณ (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>ทางลัดสำเร็จรูปที่เพิ่มได้ (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>กำลังอ่านทางลัดของคุณ…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>ยังไม่มีสนิปเพ็ต</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>สนิปเพ็ต {0} รายการ</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>ทางลัดสำเร็จรูป กด เพิ่ม เพื่อใส่ไว้ในคลังของคุณ</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>ผลลัพธ์ที่ตรงกับ “{0}”</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>ยังไม่มีทางลัด เริ่มด้วยทางลัดสำเร็จรูป</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>ยังไม่มีรายการที่ปักหมุด ปักหมุดทางลัดจากเมนูของมัน</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>เลือก {0} อยู่ กด Enter เพื่อเรียกใช้ กด Ctrl+E เพื่อแก้ไข</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>คลิกทางลัดเพื่อเลือก กด Enter เพื่อเรียกใช้ กด Ctrl+E เพื่อแก้ไข</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>การอธิบายต้องใช้ AI โปรดตั้งค่า AI ก่อน</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>พีซีและแอป</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>ไฟล์และเอกสาร: ทางลัดนี้สร้างหรือเปลี่ยนไฟล์</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>ข้อความและคลิปบอร์ด: ทางลัดนี้ทำงานกับข้อความและคลิปบอร์ด</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>พีซี แอป และเว็บ: ทางลัดนี้ควบคุมพีซี แอป หรือเว็บของคุณ</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>ถาม เรียกใช้ หรืออธิบาย…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>พิมพ์เพื่อค้นหาทางลัด เรียกใช้ หรืออธิบายทางลัดใหม่ (Ctrl+F) Ctrl+K เปิดพาเลตคำสั่ง</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>อธิบาย: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>อธิบาย (ต้องตั้งค่า AI): {0}</value>
+  </data>
 </root>

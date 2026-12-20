@@ -19,8 +19,8 @@
     <SolidColorBrush x:Key="FlowSuccessBrush" Color="{StaticResource DsCategoryGreenColor}" />
     <SolidColorBrush x:Key="FlowFailBrush" Color="{StaticResource DsCategoryRedColor}" />
     <LinearGradientBrush x:Key="FlowEmptyGradient" StartPoint="0.5,0" EndPoint="0.5,1">
-        <GradientStop Color="{StaticResource DsCategoryBlueColor}" Offset="0" />
-        <GradientStop Color="{StaticResource DsCategoryIndigoColor}" Offset="1" />
+        <GradientStop Color="{StaticResource DsFlowArtStartColor}" Offset="0" />
+        <GradientStop Color="{StaticResource DsFlowArtEndColor}" Offset="1" />
     </LinearGradientBrush>
 
     <!-- Page headline -->

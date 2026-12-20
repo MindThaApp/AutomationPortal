@@ -11,6 +11,8 @@ internal static class Scenes
     public static readonly IReadOnlyList<Scene> All = new Scene[]
     {
         new("library", "--show library"),
+        new("pinned", "--show pinned"),
+        new("search", "--show search:tidy"),
         new("automations", "--show automations"),
         new("snippets", "--show snippets"),
         new("gallery", "--show gallery"),

@@ -647,7 +647,7 @@
     <value>새 바로 가기</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>모든 바로 가기, 고정됨, 자동화, 스니펫, 갤러리, 실행 기록</value>
+    <value>고정됨, 모든 바로 가기, 스니펫, 갤러리, 자동화, 실행 기록</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>라이브러리에서</value>

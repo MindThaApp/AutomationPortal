@@ -647,7 +647,7 @@
     <value>新建快捷方式</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>所有快捷方式、已固定、自动化、文本片段、图库、运行历史记录</value>
+    <value>已固定、所有快捷方式、文本片段、图库、自动化、运行历史记录</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>在库中</value>

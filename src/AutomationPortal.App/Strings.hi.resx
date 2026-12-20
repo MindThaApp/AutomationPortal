@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>सभी शॉर्टकट</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>स्वचालन (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>गैलरी (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>स्वचालन (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>गैलरी (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>नया फ़ोल्डर बनाएँ</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>कमांड · साइडबार में शॉर्टकट व्यवस्थित करें</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>कमांड · क्लिक और टाइपिंग को चरणों में रिकॉर्ड करें</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>रन इतिहास (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>सेटिंग्स (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>स्निपेट (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>स्निपेट (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>सभी शॉर्टकट दिखाएँ। फ़ोल्डरों से हटाने के लिए किसी शॉर्टकट को यहाँ खींचें।</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>किसी शॉर्टकट को इस फ़ोल्डर में ले जाने के लिए उसे यहाँ खींचें।</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>पिन किए गए शॉर्टकट दिखाएँ। पिन करने के लिए किसी शॉर्टकट को यहाँ खींचें।</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>अभी कोई शॉर्टकट या कमांड उपलब्ध नहीं है।</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>शेल्फ़</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>पिन किए गए शॉर्टकट (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>सभी शॉर्टकट (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>छोटे कोड जो आपके लिए लंबा टेक्स्ट टाइप करते हैं (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>जोड़ने के लिए तैयार शॉर्टकट (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>आपके शॉर्टकट पढ़े जा रहे हैं…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>अभी कोई स्निपेट नहीं है।</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} स्निपेट</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>तैयार शॉर्टकट। जोड़ें दबाने पर एक आपकी लाइब्रेरी में आ जाता है।</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>“{0}” के मिलान।</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>अभी कोई शॉर्टकट नहीं है। किसी तैयार शॉर्टकट से शुरू करें।</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>कुछ भी पिन नहीं है। शॉर्टकट के मेनू से उसे पिन करें।</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} चुना गया है। Enter से चलाएँ, Ctrl+E से संपादित करें।</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>किसी शॉर्टकट को चुनने के लिए उस पर क्लिक करें। Enter से चलाएँ, Ctrl+E से संपादित करें।</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>वर्णन करने के लिए AI चाहिए। पहले AI सेट करें।</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>पीसी और ऐप</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>फ़ाइलें और दस्तावेज़: यह शॉर्टकट फ़ाइलें बनाता या बदलता है।</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>टेक्स्ट और क्लिपबोर्ड: यह शॉर्टकट टेक्स्ट और क्लिपबोर्ड पर काम करता है।</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>पीसी, ऐप और वेब: यह शॉर्टकट आपके पीसी, ऐप या वेब को नियंत्रित करता है।</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>पूछें, चलाएँ या वर्णन करें…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>शॉर्टकट खोजने, चलाने या नया वर्णन करने के लिए टाइप करें (Ctrl+F)। Ctrl+K कमांड पैलेट खोलता है।</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>वर्णन करें: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>वर्णन करें (AI सेट करना ज़रूरी): {0}</value>
+  </data>
 </root>

@@ -35,18 +35,18 @@ public partial class MainWindow : FluentWindow
         RestoreSavedPlace();
 
         _all = Item(Strings.Get("MainWindow_AllShortcuts"), "Apps24", new NavTarget(AppPage.Library));
-        WireShortcutDrop(_all, $"{Strings.Get("MainWindow_AllShortcuts_Tip")} (Ctrl+1)", sid => GetPage<LibraryPage>()?.MoveToFolder(sid, null));
-        AutomationProperties.SetAcceleratorKey(_all, "Ctrl+1");
+        WireShortcutDrop(_all, $"{Strings.Get("MainWindow_AllShortcuts_Tip")} (Ctrl+2)", sid => GetPage<LibraryPage>()?.MoveToFolder(sid, null));
+        AutomationProperties.SetAcceleratorKey(_all, "Ctrl+2");
         _pinned = Item(Strings.Get("QuickPanelWindow_Pinned"), "Pin24", new NavTarget(AppPage.Pinned));
-        WireShortcutDrop(_pinned, $"{Strings.Get("MainWindow_Pinned_Tip")} (Ctrl+2)", sid => GetPage<LibraryPage>()?.PinShortcut(sid));
-        AutomationProperties.SetAcceleratorKey(_pinned, "Ctrl+2");
+        WireShortcutDrop(_pinned, $"{Strings.Get("MainWindow_Pinned_Tip")} (Ctrl+1)", sid => GetPage<LibraryPage>()?.PinShortcut(sid));
+        AutomationProperties.SetAcceleratorKey(_pinned, "Ctrl+1");
         _newFolder = Item(Strings.Get("MainWindow_NewFolder"), "FolderAdd24", null);
         _newFolder.ToolTip = Strings.Get("MainWindow_NewFolder_Tip");
         AutomationProperties.SetHelpText(_newFolder, Strings.Get("MainWindow_NewFolder_Tip"));
         _newFolder.Click += async (_, _) => await CreateFolderAsync();
-        _automations = Item(Strings.Get("AutomationsPage_Automations"), "FlashAuto24", new NavTarget(AppPage.Automations), Strings.Get("MainWindow_Automations_Tip"), "Ctrl+3");
-        _snippets = Item(Strings.Get("SnippetsPage_Snippets"), "TextT24", new NavTarget(AppPage.Snippets), Strings.Get("MainWindow_Snippets_Tip"), "Ctrl+4");
-        _gallery = Item(Strings.Get("GalleryPage_Gallery"), "Library24", new NavTarget(AppPage.Gallery), Strings.Get("MainWindow_Gallery_Tip"), "Ctrl+5");
+        _automations = Item(Strings.Get("AutomationsPage_Automations"), "FlashAuto24", new NavTarget(AppPage.Automations), Strings.Get("MainWindow_Automations_Tip"), "Ctrl+5");
+        _snippets = Item(Strings.Get("SnippetsPage_Snippets"), "TextT24", new NavTarget(AppPage.Snippets), Strings.Get("MainWindow_Snippets_Tip"), "Ctrl+3");
+        _gallery = Item(Strings.Get("GalleryPage_Gallery"), "Library24", new NavTarget(AppPage.Gallery), Strings.Get("MainWindow_Gallery_Tip"), "Ctrl+4");
         _history = Item(Strings.Get("MainWindow_RunHistory"), "History24", new NavTarget(AppPage.History), Strings.Get("MainWindow_RunHistory_Tip"), "Ctrl+6");
         _settings = Item(Strings.Get("SettingsPage_Settings"), "Settings24", new NavTarget(AppPage.Settings), Strings.Get("MainWindow_Settings_Tip"), "Ctrl+,");
         _trialChip = Item("", "Premium24", new NavTarget(AppPage.Settings));
@@ -307,7 +307,8 @@ public partial class MainWindow : FluentWindow
     public void NavigateTo(NavTarget target)
     {
         _current = target;
-        var page = target.Page switch
+        var onLaunchpad = target.Page is AppPage.Library or AppPage.Pinned or AppPage.Folder or AppPage.Snippets or AppPage.Gallery;
+        var inner = target.Page switch
         {
             AppPage.Library or AppPage.Pinned or AppPage.Folder => Page(AppPage.Library, () => new LibraryPage(_host)),
             AppPage.Automations => Page(AppPage.Automations, () => new AutomationsPage(_host)),
@@ -316,6 +317,10 @@ public partial class MainWindow : FluentWindow
             AppPage.History => Page(AppPage.History, () => new RunHistoryPage(_host)),
             _ => Page(AppPage.Settings, () => new SettingsPage(_host)),
         };
+        // Library, Snippets and Gallery are the shelves of the launchpad, which hosts the page of the shelf in view.
+        var launchpad = onLaunchpad ? (LaunchpadPage)Page(AppPage.Launchpad, () => new LaunchpadPage(_host)) : null;
+        launchpad?.Attach(inner);
+        var page = launchpad ?? inner;
 
         var item = target.Page switch
         {
@@ -454,7 +459,7 @@ public partial class MainWindow : FluentWindow
 
     // ---- search ----------------------------------------------------------------------------
 
-    private sealed record Suggestion(string Text, Shortcut? Shortcut, Services.GalleryItem? Gallery)
+    private sealed record Suggestion(string Text, Shortcut? Shortcut, Services.GalleryItem? Gallery, string? Describe = null)
     {
         public override string ToString() => Text;
     }
@@ -477,6 +482,7 @@ public partial class MainWindow : FluentWindow
         foreach (var g in _host.GallerySections().SelectMany(sec => sec.Items)
                      .Where(g => FuzzyMatcher.Score(q, g.Shortcut.Name) is not null).Take(4))
             list.Add(new Suggestion("Gallery: " + g.Shortcut.Name, null, g));
+        AddDescribeSuggestion(list, q);
         sender.ItemsSource = list;
         sender.IsSuggestionListOpen = list.Count > 0;
         _ = AddRelatedSuggestionsAsync(sender, q, list);
@@ -502,16 +508,39 @@ public partial class MainWindow : FluentWindow
             extra.AddRange(templates.Where(r => haveTemplates.Add(r.Item.FilePath)).Take(3)
                 .Select(r => new Suggestion(string.Format(Strings.Get("MainWindow_RelatedHint"), "Gallery: " + r.Item.Shortcut.Name), null, r.Item)));
             if (extra.Count == 0) return;
-            var all = textMatches.Concat(extra).ToList();
+            var all = textMatches.Where(x => x.Describe is null).Concat(extra).ToList();
+            AddDescribeSuggestion(all, q);
             sender.ItemsSource = all;
             sender.IsSuggestionListOpen = true;
         }
         catch (OperationCanceledException) { }
     }
 
+    /// <summary>The last suggestion turns what was typed into a new shortcut with the existing Describe-it builder. Without AI set up it says so and opens the set-up sheet.</summary>
+    private void AddDescribeSuggestion(List<Suggestion> list, string q)
+    {
+        if (q.Length < 3) return;
+        var (available, _) = LaunchpadStateModel.Describe(ShortcutAiReady());
+        list.Add(new Suggestion(Strings.Format(available ? "Launchpad_DescribeSuggestion" : "Launchpad_DescribeSuggestion_NoAi", q), null, null, Describe: q));
+    }
+
+    private bool ShortcutAiReady()
+    {
+        try { return AutomationPortal.Actions.Documents.ShortcutAiService.IsReady(_host.Services); }
+        catch (Exception ex) when (ex is InvalidOperationException or NullReferenceException) { return false; }
+    }
+
     private void OnSearchChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
     {
         if (args.SelectedItem is not Suggestion s) return;
+        if (s.Describe is not null)
+        {
+            if (LaunchpadStateModel.Describe(ShortcutAiReady()).Available)
+                _host.EditorLauncher.OpenNew(_current.Page == AppPage.Folder ? _current.FolderId : null, new AutomationPortal.Editor.EditorOpenOptions(Describe: s.Describe));
+            else Dialogs.GetAiReadySheet.Show(_host);
+            sender.Text = "";
+            return;
+        }
         if (s.Shortcut is not null) NavigateTo(new NavTarget(AppPage.Library, Query: s.Shortcut.Name));
         else if (s.Gallery is not null) NavigateTo(new NavTarget(AppPage.Gallery, Item: Path.GetFileName(s.Gallery.FilePath)));
     }
@@ -542,9 +571,9 @@ public partial class MainWindow : FluentWindow
             NavigateTo(new NavTarget(AppPage.Settings));
             e.Handled = true;
         }
-        else if (ctrl && PageForDigit(e.Key) is { } page)
+        else if (ctrl && TargetForDigit(e.Key) is { } digitTarget)
         {
-            NavigateTo(new NavTarget(page));
+            NavigateTo(digitTarget);
             e.Handled = true;
         }
         else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
@@ -562,11 +591,13 @@ public partial class MainWindow : FluentWindow
         }
     }
 
-    /// <summary>Ctrl+1 to Ctrl+6: the sidebar pages in the order they are listed.</summary>
-    private static AppPage? PageForDigit(Key key)
+    /// <summary>Ctrl+1 to Ctrl+4 switch the launchpad shelf (Pinned, All, Snippets, Gallery); Ctrl+5 and Ctrl+6 open Automations and Run History.</summary>
+    private static NavTarget? TargetForDigit(Key key)
     {
-        var n = key is >= Key.D1 and <= Key.D6 ? key - Key.D1 : key is >= Key.NumPad1 and <= Key.NumPad6 ? key - Key.NumPad1 : -1;
-        return n < 0 ? null : new[] { AppPage.Library, AppPage.Pinned, AppPage.Automations, AppPage.Snippets, AppPage.Gallery, AppPage.History }[n];
+        var n = key is >= Key.D1 and <= Key.D6 ? key - Key.D1 + 1 : key is >= Key.NumPad1 and <= Key.NumPad6 ? key - Key.NumPad1 + 1 : 0;
+        if (n == 0) return null;
+        if (LaunchpadStateModel.ShelfForDigit(n) is { } shelf) return LaunchpadPage.TargetOf(shelf);
+        return new NavTarget(n == 5 ? AppPage.Automations : AppPage.History);
     }
 
     // ---- taskbar progress ------------------------------------------------------------------
@@ -624,11 +655,11 @@ public partial class MainWindow : FluentWindow
         Command("record", Strings.Get("NewShortcutMenu_RecordANewShortcut"), Strings.Get("MainWindow_Palette_Record_Detail"), "record", "macro", "clicks", "typing");
         Command("new-folder", Strings.Get("MainWindow_NewFolder2"), Strings.Get("MainWindow_Palette_NewFolder_Detail"), "folder", "group", "organize");
         Command("automation", Strings.Get("AutomationWizardWindow_NewAutomation"), "Command · run a shortcut by itself", "trigger", "schedule", "when");
-        Command("page:library", Strings.Get("MainWindow_AllShortcuts"), "Page · Ctrl+1", "library", "home");
-        Command("page:pinned", Strings.Get("QuickPanelWindow_Pinned"), "Page · Ctrl+2", "favourites");
-        Command("page:automations", Strings.Get("AutomationsPage_Automations"), "Page · Ctrl+3");
-        Command("page:snippets", Strings.Get("SnippetsPage_Snippets"), "Page · Ctrl+4", "text");
-        Command("page:gallery", Strings.Get("GalleryPage_Gallery"), "Page · Ctrl+5", "ready-made", "starter");
+        Command("page:library", Strings.Get("MainWindow_AllShortcuts"), "Page · Ctrl+2", "library", "home");
+        Command("page:pinned", Strings.Get("QuickPanelWindow_Pinned"), "Page · Ctrl+1", "favourites");
+        Command("page:automations", Strings.Get("AutomationsPage_Automations"), "Page · Ctrl+5");
+        Command("page:snippets", Strings.Get("SnippetsPage_Snippets"), "Page · Ctrl+3", "text");
+        Command("page:gallery", Strings.Get("GalleryPage_Gallery"), "Page · Ctrl+4", "ready-made", "starter");
         Command("page:history", Strings.Get("MainWindow_RunHistory"), "Page · Ctrl+6", "past", "log", "results");
         Command("settings", Strings.Get("SettingsPage_Settings"), "Page · Ctrl+,", "options", "preferences", "links", "hotkeys");
         Command("ai", "Settings: AI", "Page", "model", "describe", "provider");

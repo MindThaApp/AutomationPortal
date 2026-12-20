@@ -647,7 +647,7 @@
     <value>Nowy skrót</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Wszystkie skróty, Przypięte, Automatyzacje, Fragmenty, Galeria, Historia uruchomień</value>
+    <value>Przypięte, Wszystkie skróty, Fragmenty, Galeria, Automatyzacje, Historia uruchomień</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>W bibliotece</value>

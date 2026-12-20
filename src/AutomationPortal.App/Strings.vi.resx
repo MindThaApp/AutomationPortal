@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tất cả phím tắt</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Tự động hóa (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Thư viện mẫu (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Tự động hóa (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Thư viện mẫu (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Tạo thư mục mới</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Lệnh · sắp xếp lối tắt ở thanh bên</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Lệnh · ghi lại thao tác nhấp và gõ thành các bước</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Lịch sử chạy (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Cài đặt (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Đoạn văn bản (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Đoạn văn bản (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Hiện tất cả phím tắt. Kéo phím tắt vào đây để gỡ khỏi thư mục.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Kéo phím tắt vào đây để chuyển vào thư mục này.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Hiện các phím tắt đã ghim. Kéo phím tắt vào đây để ghim.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Chưa có phím tắt hoặc lệnh nào khả dụng.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Kệ</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Lối tắt đã ghim (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Tất cả lối tắt (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Mã ngắn tự gõ đoạn văn bản dài giúp bạn (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Lối tắt dựng sẵn để thêm (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Đang đọc các lối tắt của bạn…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Chưa có đoạn văn bản mẫu nào.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} đoạn văn bản mẫu</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Lối tắt dựng sẵn. Nhấn Thêm để đưa một lối tắt vào thư viện của bạn.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Kết quả khớp cho “{0}”.</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Chưa có lối tắt nào. Hãy bắt đầu với một lối tắt dựng sẵn.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Chưa ghim gì. Hãy ghim lối tắt từ menu của nó.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>Đã chọn {0}. Enter để chạy, Ctrl+E để sửa.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Nhấp vào một lối tắt để chọn. Enter để chạy, Ctrl+E để sửa.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Mô tả cần AI. Hãy thiết lập AI trước.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Tệp</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Văn bản</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC và ứng dụng</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Tệp và tài liệu: lối tắt này tạo hoặc thay đổi tệp.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Văn bản và bảng nhớ tạm: lối tắt này làm việc với văn bản và bảng nhớ tạm.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, ứng dụng và web: lối tắt này điều khiển PC, ứng dụng hoặc web của bạn.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Hỏi, chạy hoặc mô tả…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Nhập để tìm lối tắt, chạy nó hoặc mô tả lối tắt mới (Ctrl+F). Ctrl+K mở bảng lệnh.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Mô tả: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Mô tả (cần thiết lập AI): {0}</value>
+  </data>
 </root>

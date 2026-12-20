@@ -647,7 +647,7 @@
     <value>Novo atalho</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Todos os atalhos, Fixados, Automações, Trechos, Galeria, Histórico de execuções</value>
+    <value>Fixados, Todos os atalhos, Trechos, Galeria, Automações, Histórico de execuções</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>Na biblioteca</value>

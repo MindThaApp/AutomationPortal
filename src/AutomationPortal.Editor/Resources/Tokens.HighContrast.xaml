@@ -59,4 +59,13 @@
     <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="{x:Static sw:SystemColors.GrayTextColor}" />
+
+    <!-- Launchpad: identity colour and the three families (what a shortcut touches). High contrast: system colours, no tints. -->
+    <SolidColorBrush x:Key="FlowIdentityBrush" Color="{x:Static sw:SystemColors.HotTrackColor}" />
+    <SolidColorBrush x:Key="FlowFamilyFilesBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="Transparent" />
 </ResourceDictionary>

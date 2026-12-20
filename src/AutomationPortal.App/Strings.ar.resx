@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>كل الاختصارات</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>الأتمتة (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>المعرض (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>الأتمتة (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>المعرض (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>إنشاء مجلد جديد</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>أمر · تنظيم الاختصارات في الشريط الجانبي</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>أمر · تسجيل النقرات والكتابة كخطوات</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>سجل التشغيل (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>الإعدادات (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>المقتطفات (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>المقتطفات (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>إظهار كل الاختصارات. اسحب اختصارًا إلى هنا لإزالته من المجلدات.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>اسحب اختصارًا إلى هنا لنقله إلى هذا المجلد.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>إظهار الاختصارات المثبتة. اسحب اختصارًا إلى هنا لتثبيته.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>لا تتوفر اختصارات أو أوامر بعد.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>الرف</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>الاختصارات المثبّتة (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>كل الاختصارات (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>رموز قصيرة تكتب لك نصًا أطول (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>اختصارات جاهزة للإضافة (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>جارٍ قراءة اختصاراتك…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>لا توجد مقتطفات بعد.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} مقتطف</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>اختصارات جاهزة. زر «إضافة» يضع أحدها في مكتبتك.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>نتائج «{0}».</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>لا توجد اختصارات بعد. ابدأ باختصار جاهز.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>لا شيء مثبّت. ثبّت اختصارًا من قائمته.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>تم تحديد {0}. Enter يشغّله وCtrl+E يحرّره.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>انقر على اختصار لتحديده. Enter يشغّله وCtrl+E يحرّره.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>الوصف يحتاج إلى الذكاء الاصطناعي. أعدّه أولًا.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>الملفات</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>الكمبيوتر والتطبيقات</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>الملفات والمستندات: ينشئ هذا الاختصار ملفات أو يغيّرها.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>النص والحافظة: يعمل هذا الاختصار على النص والحافظة.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>الكمبيوتر والتطبيقات والويب: يتحكم هذا الاختصار في جهازك أو تطبيقاتك أو الويب.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>اسأل أو شغّل أو صف…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>اكتب للعثور على اختصار أو تشغيله أو وصف اختصار جديد (Ctrl+F). يفتح Ctrl+K لوحة الأوامر.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>وصف: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>وصف (يتطلب إعداد الذكاء الاصطناعي): {0}</value>
+  </data>
 </root>

@@ -647,7 +647,7 @@
     <value>新增捷徑</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>所有捷徑、已釘選、自動化、文字片段、資源庫、執行歷程記錄</value>
+    <value>已釘選、所有捷徑、文字片段、資源庫、自動化、執行歷程記錄</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>在資料庫中</value>

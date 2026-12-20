@@ -1,6 +1,7 @@
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using AutomationPortal.App.Services;
 using AutomationPortal.Core;
 using Wpf.Ui.Controls;
@@ -48,6 +49,14 @@ public sealed partial class ShortcutTileViewModel : ObservableObject
     public SymbolRegular EffectSymbol { get; private set; } = SymbolRegular.ShieldCheckmark16;
     public bool EffectCaution { get; private set; }
 
+    /// <summary>What the shortcut touches: files, text or the PC. Picks the colour of the icon square and the family chip.</summary>
+    public ShortcutFamily Family { get; private set; }
+    public string FamilyName { get; private set; } = "";
+    public string FamilyTip { get; private set; } = "";
+    /// <summary>The hotkey as a keycap, or empty.</summary>
+    public string HotkeyText { get; private set; } = "";
+
+
     [ObservableProperty] private string _name = "";
     [ObservableProperty] private string? _alias;
     [ObservableProperty] private SymbolRegular _symbol = SymbolRegular.Flash24;
@@ -77,7 +86,16 @@ public sealed partial class ShortcutTileViewModel : ObservableObject
         OnPropertyChanged(nameof(Effect));
         OnPropertyChanged(nameof(EffectText));
         OnPropertyChanged(nameof(EffectSymbol));
-        OnPropertyChanged(nameof(EffectCaution));        OnPropertyChanged(nameof(AutomationName));
+        OnPropertyChanged(nameof(EffectCaution));
+        Family = ShortcutFamilies.Of(s, _actions);
+        FamilyName = Strings.Get(ShortcutFamilies.NameKey(Family));
+        FamilyTip = Strings.Get(ShortcutFamilies.TipKey(Family));
+        HotkeyText = s.Hotkey ?? "";
+        OnPropertyChanged(nameof(Family));
+        OnPropertyChanged(nameof(FamilyName));
+        OnPropertyChanged(nameof(FamilyTip));
+        OnPropertyChanged(nameof(HotkeyText));
+        OnPropertyChanged(nameof(AutomationName));
         Tooltip = BuildTooltip(s);
         OnPropertyChanged(nameof(Id));
     }

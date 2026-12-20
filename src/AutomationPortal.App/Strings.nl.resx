@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alle snelkoppelingen</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatiseringen (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerij (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatiseringen (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerij (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Een nieuwe map maken</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Opdracht · organiseer snelkoppelingen in de zijbalk</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Opdracht · klikken en typen opnemen als stappen</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Uitvoeringsgeschiedenis (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Instellingen (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmenten (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmenten (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Alle snelkoppelingen weergeven. Sleep een snelkoppeling hierheen om deze uit mappen te verwijderen.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Sleep een snelkoppeling hierheen om deze naar deze map te verplaatsen.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Vastgezette snelkoppelingen weergeven. Sleep een snelkoppeling hierheen om deze vast te zetten.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Er zijn nog geen opdrachten of snelkoppelingen beschikbaar.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Plank</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Vastgezette snelkoppelingen (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Alle snelkoppelingen (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Korte codes die langere tekst voor je typen (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Kant-en-klare snelkoppelingen om toe te voegen (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Je snelkoppelingen worden gelezen…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Nog geen tekstblokken.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} tekstblokken</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Kant-en-klare snelkoppelingen. Toevoegen zet er een in je bibliotheek.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Resultaten voor ‘{0}’.</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Nog geen snelkoppelingen. Begin met een kant-en-klare.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Niets vastgezet. Zet een snelkoppeling vast via het menu.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} is geselecteerd. Enter voert uit, Ctrl+E bewerkt.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Klik op een snelkoppeling om die te selecteren. Enter voert uit, Ctrl+E bewerkt.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Beschrijven heeft AI nodig. Stel eerst AI in.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Bestanden</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>Pc en apps</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Bestanden en documenten: deze snelkoppeling maakt of wijzigt bestanden.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Tekst en klembord: deze snelkoppeling werkt met tekst en het klembord.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>Pc, apps en web: deze snelkoppeling bedient je pc, apps of het web.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Vraag, voer uit of beschrijf…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Typ om een snelkoppeling te vinden, uit te voeren of een nieuwe te beschrijven (Ctrl+F). Ctrl+K opent het opdrachtenpalet.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Beschrijven: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Beschrijven (AI nodig): {0}</value>
+  </data>
 </root>

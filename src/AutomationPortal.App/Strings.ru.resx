@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Все ярлыки</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Автоматизации (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Галерея (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Автоматизации (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Галерея (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Создать новую папку</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Команда · упорядочить быстрые команды на боковой панели</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Команда · записать клики и ввод как шаги</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Журнал запусков (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Настройки (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Фрагменты (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Фрагменты (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Показать все быстрые команды. Перетащите команду сюда, чтобы убрать её из папок.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Перетащите команду сюда, чтобы переместить её в эту папку.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Показать закреплённые быстрые команды. Перетащите команду сюда, чтобы закрепить её.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Пока нет доступных команд или быстрых действий.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Полка</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Закреплённые ярлыки (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Все ярлыки (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Короткие коды, которые вводят длинный текст за вас (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Готовые ярлыки для добавления (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Чтение ярлыков…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Фрагментов пока нет.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>Фрагментов: {0}</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Готовые ярлыки. «Добавить» помещает ярлык в вашу библиотеку.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Совпадения для «{0}».</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Ярлыков пока нет. Начните с готового.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Ничего не закреплено. Закрепите ярлык через его меню.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>Выбран «{0}». Enter запускает, Ctrl+E изменяет.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Щёлкните ярлык, чтобы выбрать его. Enter запускает, Ctrl+E изменяет.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Для описания нужен ИИ. Сначала настройте ИИ.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Файлы</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>ПК и приложения</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Файлы и документы: этот ярлык создаёт или меняет файлы.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Текст и буфер обмена: этот ярлык работает с текстом и буфером обмена.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>ПК, приложения и веб: этот ярлык управляет ПК, приложениями или вебом.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Спросить, запустить или описать…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Введите, чтобы найти ярлык, запустить его или описать новый (Ctrl+F). Ctrl+K открывает палитру команд.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Описать: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Описать (нужен ИИ): {0}</value>
+  </data>
 </root>

@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Alle Verknüpfungen</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatisierungen (Strg+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerie (Strg+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatisierungen (Strg+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerie (Strg+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Neuen Ordner erstellen</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Befehl · Verknüpfungen in der Seitenleiste ordnen</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Befehl · Klicks und Eingaben als Schritte aufzeichnen</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Ausführungsverlauf (Strg+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Einstellungen (Strg+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Textbausteine (Strg+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Textbausteine (Strg+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Alle Verknüpfungen anzeigen. Ziehen Sie eine Verknüpfung hierher, um sie aus Ordnern zu entfernen.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Ziehen Sie eine Verknüpfung hierher, um sie in diesen Ordner zu verschieben.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Angeheftete Verknüpfungen anzeigen. Ziehen Sie eine Verknüpfung hierher, um sie anzuheften.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Es sind noch keine Kurzbefehle oder Befehle verfügbar.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Ablage</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Angeheftete Verknüpfungen (Strg+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Alle Verknüpfungen (Strg+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Kürzel, die längeren Text für dich tippen (Strg+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Fertige Verknüpfungen zum Hinzufügen (Strg+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Verknüpfungen werden gelesen …</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Noch keine Textbausteine.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} Textbausteine</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Fertige Verknüpfungen. „Hinzufügen“ legt eine in deine Bibliothek.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Treffer für „{0}“.</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Noch keine Verknüpfungen. Starte mit einer fertigen.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Nichts angeheftet. Hefte eine Verknüpfung über ihr Menü an.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} ist ausgewählt. Enter führt sie aus, Strg+E bearbeitet sie.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Klicke eine Verknüpfung an, um sie auszuwählen. Enter führt sie aus, Strg+E bearbeitet sie.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>„Beschreiben“ braucht KI. Richte zuerst KI ein.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC &amp; Apps</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Dateien und Dokumente: Diese Verknüpfung erstellt oder ändert Dateien.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Text und Zwischenablage: Diese Verknüpfung arbeitet mit Text und der Zwischenablage.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, Apps und Web: Diese Verknüpfung steuert deinen PC, Apps oder das Web.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Fragen, ausführen oder beschreiben …</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Tippen, um eine Verknüpfung zu finden, auszuführen oder eine neue zu beschreiben (Strg+F). Strg+K öffnet die Befehlspalette.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Beschreiben: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Beschreiben (KI nötig): {0}</value>
+  </data>
 </root>

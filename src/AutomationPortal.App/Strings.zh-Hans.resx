@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>所有快捷方式</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自动化 (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>库 (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自动化 (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>库 (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>新建文件夹</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 在侧边栏中整理快捷方式</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>命令 · 将点击和输入录制为步骤</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>运行历史记录 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>设置 (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文本片段 (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文本片段 (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>显示所有快捷指令。将快捷指令拖到此处可将其从文件夹中移出。</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>将快捷指令拖到此处可将其移动到此文件夹。</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>显示已固定的快捷指令。将快捷指令拖到此处可将其固定。</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>暂无可用的快捷指令或命令。</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>书架</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>已固定的快捷方式 (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>所有快捷方式 (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>自动输入较长文字的短代码 (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>可添加的现成快捷方式 (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>正在读取你的快捷方式…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>还没有文本片段。</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} 个文本片段</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>现成的快捷方式。点“添加”即可放入你的库。</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>“{0}”的匹配结果。</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>还没有快捷方式。先从现成的开始吧。</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>没有固定项。可从快捷方式的菜单中固定。</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>已选中 {0}。按 Enter 运行，按 Ctrl+E 编辑。</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>单击快捷方式即可选中。按 Enter 运行，按 Ctrl+E 编辑。</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>“描述”需要 AI。请先设置 AI。</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>电脑和应用</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>文件和文档：此快捷方式会创建或更改文件。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>文本和剪贴板：此快捷方式处理文本和剪贴板。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>电脑、应用和网页：此快捷方式控制你的电脑、应用或网页。</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>提问、运行或描述…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>输入以查找快捷方式、运行它或描述一个新的 (Ctrl+F)。Ctrl+K 打开命令面板。</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>描述：{0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>描述（需先设置 AI）：{0}</value>
+  </data>
 </root>

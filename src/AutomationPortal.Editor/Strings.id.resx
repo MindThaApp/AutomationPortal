@@ -647,7 +647,7 @@
     <value>Pintasan baru</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Semua Pintasan, Disematkan, Otomasi, Cuplikan, Galeri, Riwayat Proses</value>
+    <value>Disematkan, Semua Pintasan, Cuplikan, Galeri, Otomasi, Riwayat Proses</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>Di pustaka</value>

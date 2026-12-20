@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>所有捷徑</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自動化 (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>範本庫 (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自動化 (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>範本庫 (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>建立新資料夾</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 在側邊欄中整理捷徑</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>命令 · 將點擊與輸入錄製為步驟</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>執行歷程記錄 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文字片段 (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文字片段 (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>顯示所有捷徑。將捷徑拖曳到此處即可從資料夾中移除。</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>將捷徑拖曳到此處即可移至此資料夾。</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>顯示已釘選的捷徑。將捷徑拖曳到此處即可釘選。</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>尚無可用的捷徑或命令。</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>書架</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>已釘選的捷徑 (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>所有捷徑 (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>自動輸入較長文字的短代碼 (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>可新增的現成捷徑 (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>正在讀取你的捷徑…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>還沒有文字片段。</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} 個文字片段</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>現成的捷徑。按「新增」即可放入你的資料庫。</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>「{0}」的相符結果。</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>還沒有捷徑。先從現成的開始吧。</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>沒有釘選項目。可從捷徑的功能表釘選。</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>已選取 {0}。按 Enter 執行，按 Ctrl+E 編輯。</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>按一下捷徑即可選取。按 Enter 執行，按 Ctrl+E 編輯。</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>「描述」需要 AI。請先設定 AI。</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>電腦和應用程式</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>檔案和文件：此捷徑會建立或變更檔案。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>文字和剪貼簿：此捷徑處理文字和剪貼簿。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>電腦、應用程式和網頁：此捷徑控制你的電腦、應用程式或網頁。</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>提問、執行或描述…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>輸入以尋找捷徑、執行它或描述新的捷徑 (Ctrl+F)。Ctrl+K 開啟命令面板。</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>描述：{0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>描述（需先設定 AI）：{0}</value>
+  </data>
 </root>

@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tutte le scorciatoie</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automazioni (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galleria (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automazioni (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galleria (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Crea una nuova cartella</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organizza i comandi rapidi nella barra laterale</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Comando · registra clic e digitazione in passaggi</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Cronologia esecuzioni (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Impostazioni (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippet (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippet (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Mostra tutte le scorciatoie. Trascina qui una scorciatoia per rimuoverla dalle cartelle.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Trascina qui una scorciatoia per spostarla in questa cartella.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Mostra le scorciatoie fissate. Trascina qui una scorciatoia per fissarla.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Non sono ancora disponibili comandi rapidi o comandi.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Scaffale</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Tutti</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Scorciatoie fissate (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Tutte le scorciatoie (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Codici brevi che scrivono al posto tuo testi più lunghi (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Scorciatoie pronte da aggiungere (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Lettura delle scorciatoie…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Ancora nessuno snippet.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} snippet</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Scorciatoie pronte. Aggiungi ne mette una nella tua libreria.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Risultati per «{0}».</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Ancora nessuna scorciatoia. Inizia con una già pronta.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Niente è fissato. Fissa una scorciatoia dal suo menu.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} è selezionata. Invio la esegue, Ctrl+E la modifica.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Fai clic su una scorciatoia per selezionarla. Invio la esegue, Ctrl+E la modifica.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Descrivi richiede l’IA. Configura prima l’IA.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC e app</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>File e documenti: questa scorciatoia crea o modifica file.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Testo e appunti: questa scorciatoia lavora su testo e appunti.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, app e web: questa scorciatoia controlla il PC, le app o il web.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Chiedi, esegui o descrivi…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Digita per trovare una scorciatoia, eseguirla o descriverne una nuova (Ctrl+F). Ctrl+K apre la palette dei comandi.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Descrivi: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Descrivi (serve l’IA): {0}</value>
+  </data>
 </root>

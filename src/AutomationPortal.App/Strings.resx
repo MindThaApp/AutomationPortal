@@ -254,14 +254,14 @@
   <data name="WhenSummary_WhenAUSBDevice" xml:space="preserve"><value>When a USB device is plugged in</value></data>
   <data name="WhenSummary_OrAnyDeviceThat" xml:space="preserve"><value>Or any device that connects</value></data>
   <data name="MainWindow_AllShortcuts" xml:space="preserve"><value>All Shortcuts</value></data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automations (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Gallery (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automations (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Gallery (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Create a new folder</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Command · organize shortcuts in the sidebar</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Command · record clicks and typing into steps</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Run History (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippets (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippets (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Show all shortcuts. Drag a shortcut here to remove it from folders.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Drag a shortcut here to move it into this folder.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Show pinned shortcuts. Drag a shortcut here to pin it.</value></data>
@@ -1230,4 +1230,31 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>No shortcuts or commands are available yet.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve"><value>Shelf</value></data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve"><value>All</value></data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve"><value>Shortcuts you pinned (Ctrl+1)</value></data>
+  <data name="Launchpad_Tip_All" xml:space="preserve"><value>Every shortcut (Ctrl+2)</value></data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve"><value>Short codes that type longer text for you (Ctrl+3)</value></data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve"><value>Ready-made shortcuts to add (Ctrl+4)</value></data>
+  <data name="Launchpad_Status_Name" xml:space="preserve"><value>Status</value></data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve"><value>Reading your shortcuts…</value></data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve"><value>No snippets yet.</value></data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve"><value>{0} snippets</value></data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve"><value>Ready-made shortcuts. Add puts one in your library.</value></data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve"><value>Showing matches for “{0}”.</value></data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve"><value>No shortcuts yet. Start with a ready-made one.</value></data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve"><value>Nothing is pinned. Pin a shortcut from its menu.</value></data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve"><value>{0} is selected. Enter runs it, Ctrl+E edits it.</value></data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve"><value>Click a shortcut to select it. Enter runs it, Ctrl+E edits it.</value></data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve"><value>Describe it needs AI. Set up AI first.</value></data>
+  <data name="Launchpad_Family_Files" xml:space="preserve"><value>Files</value></data>
+  <data name="Launchpad_Family_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve"><value>PC &amp; apps</value></data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve"><value>Files and documents: this shortcut creates or changes files.</value></data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve"><value>Text and clipboard: this shortcut works on text and the clipboard.</value></data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve"><value>PC, apps and web: this shortcut controls your PC, apps or the web.</value></data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve"><value>Ask, run or describe…</value></data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve"><value>Type to find a shortcut, run it, or describe a new one (Ctrl+F). Ctrl+K opens the command palette.</value></data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve"><value>Describe it: {0}</value></data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve"><value>Describe it (needs AI set up): {0}</value></data>
 </root>

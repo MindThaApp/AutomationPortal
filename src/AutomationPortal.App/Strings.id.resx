@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Semua Pintasan</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomatisasi (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomatisasi (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Buat folder baru</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Perintah · atur pintasan di bilah sisi</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Perintah · rekam klik dan pengetikan menjadi langkah</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Riwayat Eksekusi (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Pengaturan (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Cuplikan (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Cuplikan (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Tampilkan semua pintasan. Seret pintasan ke sini untuk mengeluarkannya dari folder.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Seret pintasan ke sini untuk memindahkannya ke folder ini.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Tampilkan pintasan yang disematkan. Seret pintasan ke sini untuk menyematkannya.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Belum ada pintasan atau perintah yang tersedia.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Rak</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Pintasan yang disematkan (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Semua pintasan (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Kode singkat yang mengetik teks lebih panjang untuk Anda (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Pintasan siap pakai untuk ditambahkan (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Membaca pintasan Anda…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Belum ada cuplikan.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} cuplikan</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Pintasan siap pakai. Tambah memasukkan satu ke pustaka Anda.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Hasil untuk “{0}”.</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Belum ada pintasan. Mulai dengan yang siap pakai.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Tidak ada yang disematkan. Sematkan pintasan dari menunya.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} dipilih. Enter menjalankan, Ctrl+E mengedit.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Klik pintasan untuk memilihnya. Enter menjalankan, Ctrl+E mengedit.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Deskripsikan butuh AI. Siapkan AI terlebih dahulu.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Teks</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC &amp; aplikasi</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>File dan dokumen: pintasan ini membuat atau mengubah file.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Teks dan papan klip: pintasan ini bekerja pada teks dan papan klip.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, aplikasi, dan web: pintasan ini mengendalikan PC, aplikasi, atau web Anda.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Tanya, jalankan, atau deskripsikan…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Ketik untuk menemukan pintasan, menjalankannya, atau mendeskripsikan yang baru (Ctrl+F). Ctrl+K membuka palet perintah.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Deskripsikan: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Deskripsikan (butuh AI): {0}</value>
+  </data>
 </root>

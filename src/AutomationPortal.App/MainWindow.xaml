@@ -21,9 +21,9 @@
             </ui:TitleBar.Icon>
             <ui:TitleBar.CenterContent>
 <StackPanel Orientation="Horizontal">
-                <ui:AutoSuggestBox x:Name="SearchBox" Width="380" Margin="16,0,0,0" PlaceholderText="{local:Str MainWindow_SearchShortcutsAndThe}"
+                <ui:AutoSuggestBox x:Name="SearchBox" Width="380" Margin="16,0,0,0" PlaceholderText="{local:Str Launchpad_Ask_Placeholder}"
                                    TextChanged="OnSearchTextChanged" SuggestionChosen="OnSearchChosen" QuerySubmitted="OnSearchSubmitted"
-                                   AutomationProperties.Name="{local:Str MainWindow_Search_Name}" AutomationProperties.HelpText="{local:Str MainWindow_SearchShortcutsAndThe_Tip}" AutomationProperties.AcceleratorKey="Ctrl+F" ToolTip="{local:Str MainWindow_SearchShortcutsAndThe_Tip}">
+                                   AutomationProperties.Name="{local:Str MainWindow_Search_Name}" AutomationProperties.HelpText="{local:Str Launchpad_Ask_Tip}" AutomationProperties.AcceleratorKey="Ctrl+F" ToolTip="{local:Str Launchpad_Ask_Tip}">
                     <ui:AutoSuggestBox.Icon>
                         <ui:SymbolIcon Symbol="Search20" />
                     </ui:AutoSuggestBox.Icon>

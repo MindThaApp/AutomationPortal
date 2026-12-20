@@ -11,8 +11,9 @@ internal static class Seed
     {
         "good-morning", "rename-photos-by-date", "resize-images", "organize-downloads", "weather-now",
         "translate-clipboard", "start-my-workday", "zip-and-email-a-folder", "copy-as-plain-text", "focus-mode",
+        "clean-link", "fix-my-writing", "combine-pdfs", "toggle-dark-mode",
     };
-    private static readonly string[] Pinned = { "good-morning", "focus-mode", "copy-as-plain-text" };
+    private static readonly string[] Pinned = { "good-morning", "focus-mode", "copy-as-plain-text", "organize-downloads", "fix-my-writing", "clean-link", "combine-pdfs" };
 
     public static void Create(string root, bool dark)
     {
@@ -34,6 +35,7 @@ internal static class Seed
             var s = ShortcutPackage.Parse(File.ReadAllText(Path.Combine(gallery, key + ".autoportal")));
             s.Id = Guid.NewGuid();
             s.Pinned = Pinned.Contains(key);
+            s.Hotkey = key switch { "good-morning" => "Ctrl+Alt+G", "fix-my-writing" => "Ctrl+Alt+W", "copy-as-plain-text" => "Ctrl+Shift+V", "focus-mode" => "Ctrl+Alt+F", _ => null };
             s.SortOrder = order++;
             lib.Save(s);
             byKey[key] = s;

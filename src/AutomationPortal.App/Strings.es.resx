@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Todos los accesos directos</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatizaciones (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galería (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatizaciones (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galería (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Crear una carpeta nueva</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Comando · organiza atajos en la barra lateral</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Comando · graba clics y escritura en pasos</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Historial de ejecución (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Ajustes (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmentos (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmentos (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Mostrar todos los atajos. Arrastra un atajo aquí para quitarlo de las carpetas.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Arrastra un atajo aquí para moverlo a esta carpeta.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Mostrar los atajos anclados. Arrastra un atajo aquí para anclarlo.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Todavía no hay atajos ni comandos disponibles.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Estante</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Atajos que fijaste (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Todos los atajos (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Códigos cortos que escriben texto más largo por ti (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Atajos listos para añadir (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Leyendo tus atajos…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Aún no hay fragmentos.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} fragmentos</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Atajos listos para usar. Añadir pone uno en tu biblioteca.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Coincidencias para «{0}».</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Aún no hay atajos. Empieza con uno listo.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>No hay nada fijado. Fija un atajo desde su menú.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} está seleccionado. Intro lo ejecuta, Ctrl+E lo edita.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Haz clic en un atajo para seleccionarlo. Intro lo ejecuta, Ctrl+E lo edita.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Describir necesita IA. Configura la IA primero.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Archivos</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC y apps</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Archivos y documentos: este atajo crea o cambia archivos.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Texto y portapapeles: este atajo trabaja con texto y el portapapeles.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, apps y web: este atajo controla tu PC, apps o la web.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Pregunta, ejecuta o describe…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Escribe para encontrar un atajo, ejecutarlo o describir uno nuevo (Ctrl+F). Ctrl+K abre la paleta de comandos.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Describir: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Describir (requiere IA): {0}</value>
+  </data>
 </root>

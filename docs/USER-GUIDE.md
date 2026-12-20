@@ -82,7 +82,7 @@ The Library (**All Shortcuts**) holds your shortcuts as tiles. Each shortcut has
 
 ### Where it is
 
-Sidebar > **All Shortcuts** (Ctrl+1). **Pinned** (Ctrl+2) shows only pinned shortcuts.
+The home page is the launchpad. Its shelf switcher has **Pinned** (Ctrl+1), **All** (Ctrl+2), **Snippets** (Ctrl+3) and **Gallery** (Ctrl+4). Each shortcut tile is coloured by what it touches: orange for files and documents, teal for text and the clipboard, magenta for the PC, apps and the web.
 
 ### Make a shortcut
 
@@ -238,7 +238,7 @@ The recording bar shows the stop key for the recording you started. Ctrl+Alt+S s
 | Ctrl+F | Search shortcuts and the Gallery (or filter settings on the Settings page; search actions in the editor) |
 | Ctrl+N | New shortcut |
 | Ctrl+, | Settings |
-| Ctrl+1 to Ctrl+6 | All Shortcuts, Pinned, Automations, Snippets, Gallery, Run History |
+| Ctrl+1 to Ctrl+6 | Pinned, All, Snippets, Gallery, Automations, Run History |
 | Enter / Space / Ctrl+E / Ctrl+D / F2 / Delete / Ctrl+Z / Shift+F10 | In the Library: run, preview, edit, duplicate, rename, delete, undo delete, tile menu |
 | F5 / Shift+F5 / Alt+A / Alt+C / Alt+D / F10 | In the editor: run, stop, Add step, Record what you do, Details, More options |
 
@@ -250,7 +250,7 @@ An automation runs a shortcut for you when something happens, like when you open
 
 ### Where it is
 
-Sidebar > **Automations** (Ctrl+3). Choose **New Automation** (or use the command palette).
+Sidebar > **Automations** (Ctrl+5). Choose **New Automation** (or use the command palette).
 
 ### How to use it
 

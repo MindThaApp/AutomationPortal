@@ -1,0 +1,101 @@
+<UserControl x:Class="AutomationPortal.App.Pages.LaunchpadPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AutomationPortal.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             Focusable="False" Foreground="{DynamicResource DsTextPrimaryBrush}">
+    <UserControl.Resources>
+        <!-- One shelf of the switcher: icon, label and a count. The selected shelf takes the identity colour (Flow violet) as a tint, text and a system-colour border in high contrast. -->
+        <Style x:Key="ShelfChip" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+            <Setter Property="FontSize" Value="{DynamicResource DsFontSizeBody}" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Margin" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource DsFocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid>
+                            <Border x:Name="Fill" CornerRadius="{DynamicResource DsRadiusControl}" Background="{DynamicResource FlowIdentityBrush}" Opacity="0" />
+                            <Border x:Name="Rim" CornerRadius="{DynamicResource DsRadiusControl}" BorderThickness="1" BorderBrush="{DynamicResource FlowHoverBorderBrush}" Background="Transparent" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="Content" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fill" Property="Opacity" Value="0.08" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Fill" Property="Opacity" Value="0.16" />
+                                <Setter TargetName="Rim" Property="BorderBrush" Value="{DynamicResource FlowSelectedBorderBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource FlowIdentityBrush}" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Shelf switcher (Ctrl+1 to Ctrl+4), then the one honest status line and its one action -->
+        <Grid Grid.Row="0" Margin="32,16,32,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="ShelfPill" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}" Background="{DynamicResource DsCardBrush}" Padding="3"
+                    AutomationProperties.Name="{local:Str Launchpad_Shelves_Name}">
+                <StackPanel Orientation="Horizontal" KeyboardNavigation.DirectionalNavigation="Cycle">
+                    <RadioButton x:Name="PinnedShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="Pinned" AutomationProperties.AcceleratorKey="Ctrl+1"
+                                 AutomationProperties.Name="{local:Str QuickPanelWindow_Pinned}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_Pinned}" ToolTip="{local:Str Launchpad_Tip_Pinned}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Pin20" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="{local:Str QuickPanelWindow_Pinned}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="PinnedCount" Margin="6,0,0,0" VerticalAlignment="Center" Opacity="0.75" Typography.NumeralAlignment="Tabular" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="AllShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="All" AutomationProperties.AcceleratorKey="Ctrl+2"
+                                 AutomationProperties.Name="{local:Str Launchpad_Shelf_All}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_All}" ToolTip="{local:Str Launchpad_Tip_All}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Apps20" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="{local:Str Launchpad_Shelf_All}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="AllCount" Margin="6,0,0,0" VerticalAlignment="Center" Opacity="0.75" Typography.NumeralAlignment="Tabular" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="SnippetsShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="Snippets" AutomationProperties.AcceleratorKey="Ctrl+3"
+                                 AutomationProperties.Name="{local:Str SnippetsPage_Snippets}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_Snippets}" ToolTip="{local:Str Launchpad_Tip_Snippets}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="TextT24" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="{local:Str SnippetsPage_Snippets}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="GalleryShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="Gallery" AutomationProperties.AcceleratorKey="Ctrl+4"
+                                 AutomationProperties.Name="{local:Str GalleryPage_Gallery}" AutomationProperties.HelpText="{local:Str Launchpad_Tip_Gallery}" ToolTip="{local:Str Launchpad_Tip_Gallery}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Library24" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="{local:Str GalleryPage_Gallery}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <!-- Read-only text box so the line can be selected and copied -->
+                <TextBox x:Name="StatusText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" VerticalAlignment="Center"
+                         FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular"
+                         AutomationProperties.Name="{local:Str Launchpad_Status_Name}" AutomationProperties.LiveSetting="Polite" />
+            </Grid>
+        </Grid>
+
+        <!-- The shelf itself: the existing Library, Snippets and Gallery pages, hosted -->
+        <ContentPresenter x:Name="Host" Grid.Row="1" />
+    </Grid>
+</UserControl>

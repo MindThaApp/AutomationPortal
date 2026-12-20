@@ -374,7 +374,7 @@ public sealed partial class AppHost : IDisposable
         { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
     }
 
-    /// <summary>Developer aid: <c>--show quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
+    /// <summary>Developer aid: <c>--show pinned|search:text|quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
     private void ShowRequestedWindow(string? overrideWhat = null)
     {
         var what = overrideWhat ?? ArgValue(_args, "--show");
@@ -391,6 +391,7 @@ public sealed partial class AppHost : IDisposable
                 case "wizard": _ = Dialogs.AutomationWizardWindow.ShowAsync(this, MainWindow); break;
                 case "history": OpenRunHistory(); break;
                 case "library": ShowMainWindow(new NavTarget(AppPage.Library)); break;
+                case "pinned": ShowMainWindow(new NavTarget(AppPage.Pinned)); break;
                 case "settings": ShowMainWindow(new NavTarget(AppPage.Settings)); break;
                 case "ai-settings": ShowMainWindow(new NavTarget(AppPage.Settings, Item: "ai")); break;
                 case "automations": ShowMainWindow(new NavTarget(AppPage.Automations)); break;
@@ -409,6 +410,7 @@ public sealed partial class AppHost : IDisposable
                     if (Library.All.FirstOrDefault(x => string.Equals(x.Name, what["editor:".Length..], StringComparison.OrdinalIgnoreCase)) is { } found)
                         Dispatcher.BeginInvoke(DispatcherPriority.Background, () => EditorLauncher.Open(found.Id));
                     break;
+                case var q when _customDataRoot && q.StartsWith("search:", StringComparison.Ordinal): ShowMainWindow(new NavTarget(AppPage.Library, Query: what["search:".Length..])); break;
                 case var h when _customDataRoot && h.StartsWith("history:", StringComparison.Ordinal): OpenRunHistory(what["history:".Length..]); break;
             }
         });

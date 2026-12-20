@@ -21,8 +21,9 @@ public partial class ShortcutTile : UserControl
         DataContextChanged += OnDataContextChanged;
         Loaded += (_, _) => AutomationPortal.Editor.HighContrast.Changed += OnHighContrastChanged;
         Unloaded += (_, _) => AutomationPortal.Editor.HighContrast.Changed -= OnHighContrastChanged;
-        Root.MouseEnter += (_, _) => { ShowMore(true); Hover(true); };
-        Root.MouseLeave += (_, _) => { if (!MoreButton.IsKeyboardFocused) ShowMore(false); Hover(false); };
+        Root.MouseEnter += (_, _) => { ShowMore(true); Hover(true); UpdateActions(); };
+        Root.MouseLeave += (_, _) => { if (!MoreButton.IsKeyboardFocused) ShowMore(false); Hover(false); UpdateActions(); };
+        Root.IsKeyboardFocusWithinChanged += (_, _) => UpdateActions();
         MoreButton.GotKeyboardFocus += (_, _) => ShowMore(true);
         TileButton.PreviewMouseLeftButtonDown += (_, _) => Press(true);
         TileButton.PreviewMouseLeftButtonUp += (_, _) => Press(false);
@@ -53,6 +54,24 @@ public partial class ShortcutTile : UserControl
     public Button Button => TileButton;
 
     private const double RestOpacity = 0.7;
+
+    private bool? _actionsShown;
+
+    /// <summary>Library tiles: Run and Edit show on hover, selection and keyboard focus; at rest the family and hotkey show instead.</summary>
+    private void UpdateActions()
+    {
+        if (Tile is not { ExplicitActions: true } t) return;
+        var show = Root.IsMouseOver || t.IsSelected || Root.IsKeyboardFocusWithin || MoreButton.IsKeyboardFocused;
+        if (show == _actionsShown) return;
+        var first = _actionsShown is null;
+        _actionsShown = show;
+        Actions.IsHitTestVisible = show;
+        if (first) { Actions.Opacity = show ? 1 : 0; InfoRow.Opacity = show ? 0 : 1; return; }
+        var role = show ? MotionRole.Fast : MotionRole.Leave;
+        var ease = show ? Motion.Settle : Motion.Leave;
+        Motion.Animate(Actions, OpacityProperty, null, show ? 1 : 0, role, ease);
+        Motion.Animate(InfoRow, OpacityProperty, null, show ? 0 : 1, role, ease);
+    }
 
     private void ShowMore(bool show)
     {
@@ -211,17 +230,26 @@ public partial class ShortcutTile : UserControl
         if (Tile is not { } t) return;
         var explicitActions = t.ExplicitActions;
         Actions.Visibility = explicitActions ? Visibility.Visible : Visibility.Collapsed;
+        InfoRow.Visibility = explicitActions ? Visibility.Visible : Visibility.Collapsed;
+        Keycap.Visibility = string.IsNullOrWhiteSpace(t.HotkeyText) ? Visibility.Collapsed : Visibility.Visible;
+        FamilyChip.Margin = Keycap.Visibility == Visibility.Visible ? new Thickness(0, 0, 92, 0) : new Thickness(0);
         if (AutomationPortal.Editor.HighContrast.Active)
         {
             Chip.Background = SystemColors.HighlightBrush;
             GlyphIcon.Foreground = SystemColors.HighlightTextBrush;
+            FamilyChip.Background = Brushes.Transparent;
+            FamilyChip.BorderBrush = SystemColors.WindowTextBrush;
         }
         else
         {
-            Chip.SetResourceReference(Border.BackgroundProperty, t.CategoryKey);
+            // Library tiles take their colour from what they touch; the Quick Panel keeps the colour the person chose.
+            Chip.SetResourceReference(Border.BackgroundProperty, explicitActions ? ShortcutFamilies.BrushKey(t.Family) : t.CategoryKey);
+            FamilyChip.SetResourceReference(Border.BackgroundProperty, ShortcutFamilies.TintKey(t.Family));
+            FamilyChip.BorderBrush = Brushes.Transparent;
             GlyphIcon.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, "FlowChipForeground");
         }
         SelectRing.Visibility = t.IsSelected ? Visibility.Visible : Visibility.Collapsed;
+        UpdateActions();
         // High contrast has no tint: the thicker accent border carries the selection.
         SelectRing.Background = AutomationPortal.Editor.HighContrast.Active ? Brushes.Transparent : (Brush)FindResource("DsSelectionFillBrush");
         SelectRing.BorderThickness = new Thickness(AutomationPortal.Editor.HighContrast.Active ? 3 : 2);
@@ -289,7 +317,7 @@ public partial class ShortcutTile : UserControl
         if (e.PropertyName == nameof(ShortcutTileViewModel.IsDropTarget)) UpdateDropMarker();
         else if (e.PropertyName == nameof(ShortcutTileViewModel.State) && Tile is { } st) ApplyBadge(st.State, animate: true);
         else if (e.PropertyName == nameof(ShortcutTileViewModel.ProgressText)) UpdateProgressLine();
-        else if (e.PropertyName is nameof(ShortcutTileViewModel.IsSelected) or nameof(ShortcutTileViewModel.CategoryKey) or nameof(ShortcutTileViewModel.Name)) ApplyAppearance();
+        else if (e.PropertyName is nameof(ShortcutTileViewModel.IsSelected) or nameof(ShortcutTileViewModel.Family) or nameof(ShortcutTileViewModel.CategoryKey) or nameof(ShortcutTileViewModel.Name)) ApplyAppearance();
     }
 
     private void UpdateProgressLine() =>

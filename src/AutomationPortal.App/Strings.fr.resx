@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tous les raccourcis</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatisations (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerie (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatisations (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galerie (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Créer un nouveau dossier</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Commande · organiser les raccourcis dans la barre latérale</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Commande · enregistrer les clics et la saisie en étapes</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Historique d’exécution (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Paramètres (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Extraits (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Extraits (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Afficher tous les raccourcis. Faites glisser un raccourci ici pour le retirer des dossiers.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Faites glisser un raccourci ici pour le déplacer dans ce dossier.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Afficher les raccourcis épinglés. Faites glisser un raccourci ici pour l’épingler.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Aucun raccourci ni commande n&apos;est encore disponible.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Étagère</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Raccourcis épinglés (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Tous les raccourcis (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Codes courts qui saisissent un texte plus long à votre place (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Raccourcis prêts à ajouter (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Lecture de vos raccourcis…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Aucun extrait pour l’instant.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} extraits</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Raccourcis prêts à l’emploi. Ajouter en place un dans votre bibliothèque.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Résultats pour « {0} ».</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Aucun raccourci pour l’instant. Commencez par un raccourci prêt à l’emploi.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Rien n’est épinglé. Épinglez un raccourci depuis son menu.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} est sélectionné. Entrée l’exécute, Ctrl+E le modifie.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Cliquez sur un raccourci pour le sélectionner. Entrée l’exécute, Ctrl+E le modifie.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Décrire demande l’IA. Configurez d’abord l’IA.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Fichiers</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Texte</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC et applis</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Fichiers et documents : ce raccourci crée ou modifie des fichiers.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Texte et presse-papiers : ce raccourci agit sur du texte et le presse-papiers.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, applis et web : ce raccourci pilote votre PC, des applis ou le web.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Demander, exécuter ou décrire…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Tapez pour trouver un raccourci, l’exécuter ou en décrire un nouveau (Ctrl+F). Ctrl+K ouvre la palette de commandes.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Décrire : {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Décrire (IA requise) : {0}</value>
+  </data>
 </root>

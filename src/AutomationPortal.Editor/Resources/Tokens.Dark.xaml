@@ -44,4 +44,13 @@
     <SolidColorBrush x:Key="DsTileRim1Brush" Color="#08000000" />
     <SolidColorBrush x:Key="DsTileRim2Brush" Color="#0C000000" />
     <SolidColorBrush x:Key="DsTileRim3Brush" Color="#12000000" />
+
+    <!-- Launchpad: identity colour (Flow violet) and the three families (what a shortcut touches): files orange, text teal, PC magenta. -->
+    <SolidColorBrush x:Key="FlowIdentityBrush" Color="#B69CFF" />
+    <SolidColorBrush x:Key="FlowFamilyFilesBrush" Color="#C2570C" />
+    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="#0B7A75" />
+    <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="#B82D74" />
+    <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="#2EC2570C" />
+    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="#2E0B7A75" />
+    <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="#2EB82D74" />
 </ResourceDictionary>

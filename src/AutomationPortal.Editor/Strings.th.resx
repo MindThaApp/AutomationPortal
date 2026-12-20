@@ -647,7 +647,7 @@
     <value>ทางลัดใหม่</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>ทางลัดทั้งหมด, ที่ปักหมุด, การทำงานอัตโนมัติ, ข้อความลัด, แกลเลอรี, ประวัติการเรียกใช้</value>
+    <value>ที่ปักหมุด, ทางลัดทั้งหมด, ข้อความลัด, แกลเลอรี, การทำงานอัตโนมัติ, ประวัติการเรียกใช้</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>ในคลัง</value>

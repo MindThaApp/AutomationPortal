@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Tüm kısayollar</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomasyonlar (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Otomasyonlar (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeri (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Yeni klasör oluştur</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Komut · kenar çubuğunda kısayolları düzenle</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Komut · tıklamaları ve yazmayı adımlara kaydet</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Çalıştırma Geçmişi (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Ayarlar (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Parçacıklar (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Parçacıklar (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Tüm kısayolları göster. Klasörlerden çıkarmak için bir kısayolu buraya sürükleyin.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Bu klasöre taşımak için bir kısayolu buraya sürükleyin.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Sabitlenmiş kısayolları göster. Sabitlemek için bir kısayolu buraya sürükleyin.</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Henüz kullanılabilir kısayol veya komut yok.</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Raf</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Sabitlediğin kısayollar (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Tüm kısayollar (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Daha uzun metni senin yerine yazan kısa kodlar (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Eklenebilecek hazır kısayollar (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Kısayolların okunuyor…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Henüz metin parçası yok.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} metin parçası</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Hazır kısayollar. Ekle, birini kitaplığına koyar.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>“{0}” için eşleşmeler.</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Henüz kısayol yok. Hazır bir kısayolla başla.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Hiçbir şey sabitlenmedi. Bir kısayolu menüsünden sabitle.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} seçili. Enter çalıştırır, Ctrl+E düzenler.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Seçmek için bir kısayola tıkla. Enter çalıştırır, Ctrl+E düzenler.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Anlatarak oluşturmak için yapay zekâ gerekir. Önce yapay zekâyı kur.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Metin</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC ve uygulamalar</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Dosyalar ve belgeler: bu kısayol dosya oluşturur veya değiştirir.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Metin ve pano: bu kısayol metin ve panoyla çalışır.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC, uygulamalar ve web: bu kısayol PC’ni, uygulamaları veya web’i yönetir.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Sor, çalıştır veya anlat…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Kısayol bulmak, çalıştırmak veya yenisini anlatmak için yaz (Ctrl+F). Ctrl+K komut paletini açar.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Anlat: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Anlat (yapay zekâ gerekir): {0}</value>
+  </data>
 </root>

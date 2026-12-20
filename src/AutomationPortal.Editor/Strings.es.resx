@@ -647,7 +647,7 @@
     <value>Nuevo acceso directo</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Todos los accesos directos, Anclados, Automatizaciones, Fragmentos, Galería, Historial de ejecución</value>
+    <value>Anclados, Todos los accesos directos, Fragmentos, Galería, Automatizaciones, Historial de ejecución</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>En la biblioteca</value>

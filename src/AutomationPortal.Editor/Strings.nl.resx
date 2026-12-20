@@ -647,7 +647,7 @@
     <value>Nieuwe snelkoppeling</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Alle snelkoppelingen, Vastgezet, Automatiseringen, Fragmenten, Galerij, Uitvoergeschiedenis</value>
+    <value>Vastgezet, Alle snelkoppelingen, Fragmenten, Galerij, Automatiseringen, Uitvoergeschiedenis</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>In de bibliotheek</value>

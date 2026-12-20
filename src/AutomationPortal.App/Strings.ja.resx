@@ -750,14 +750,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>すべてのショートカット</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>オートメーション (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>ギャラリー (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>オートメーション (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>ギャラリー (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>新しいフォルダーを作成</value></data>
   <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>コマンド · サイドバーでショートカットを整理</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>コマンド · クリックと入力を手順として記録</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>実行履歴 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>スニペット (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>スニペット (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>すべてのショートカットを表示します。フォルダーから外すにはショートカットをここにドラッグします。</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>このフォルダーに移動するにはショートカットをここにドラッグします。</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>ピン留めしたショートカットを表示します。ピン留めするにはショートカットをここにドラッグします。</value></data>
@@ -3054,4 +3054,85 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>利用できるショートカットやコマンドはまだありません。</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>棚</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>ピン留めしたショートカット (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>すべてのショートカット (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>長い文章を代わりに入力する短いコード (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>追加できる既成のショートカット (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>ショートカットを読み込み中…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>スニペットはまだありません。</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>スニペット {0} 件</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>既成のショートカットです。追加するとライブラリに入ります。</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>「{0}」の検索結果です。</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>ショートカットはまだありません。既成のものから始めましょう。</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>ピン留めはありません。ショートカットのメニューからピン留めできます。</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>{0} を選択中。Enter で実行、Ctrl+E で編集します。</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>ショートカットをクリックして選択します。Enter で実行、Ctrl+E で編集します。</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>「説明して作成」には AI が必要です。先に AI を設定してください。</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>PC とアプリ</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>ファイルと文書: このショートカットはファイルを作成または変更します。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>テキストとクリップボード: このショートカットはテキストとクリップボードを扱います。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>PC・アプリ・Web: このショートカットは PC、アプリ、Web を操作します。</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>質問・実行・説明…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>入力してショートカットを探す、実行する、新しく説明して作る (Ctrl+F)。Ctrl+K でコマンド パレットを開きます。</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>説明して作成: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>説明して作成 (AI の設定が必要): {0}</value>
+  </data>
 </root>
