@@ -380,7 +380,7 @@ public class CalendarMailShareTests
             var until = Environment.TickCount64 + 3000;
             while (IsWindow(hwnd) && Environment.TickCount64 < until)
             {
-                while (PeekMessage(out var msg, IntPtr.Zero, 0, 0, 1)) { TranslateMessage(ref msg); DispatchMessage(ref msg); }
+                while (Environment.TickCount64 < until && PeekMessage(out var msg, IntPtr.Zero, 0, 0, 1)) { TranslateMessage(ref msg); DispatchMessage(ref msg); }
                 Thread.Sleep(10);
             }
             return (connected, !IsWindow(hwnd));
