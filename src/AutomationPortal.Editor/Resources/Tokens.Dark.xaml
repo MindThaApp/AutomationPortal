@@ -52,5 +52,8 @@
     <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="#B82D74" />
     <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="#2EC2570C" />
     <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="#2E0B7A75" />
+    <!-- Day stream: the Now line's time bubble (identity colour) and its text -->
+    <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="#B69CFF" />
+    <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="#1B0F33" />
     <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="#2EB82D74" />
 </ResourceDictionary>

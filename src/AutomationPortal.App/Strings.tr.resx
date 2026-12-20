@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Anlat (yapay zekâ gerekir): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Gün akışı</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Gün akışını kapat</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Gün akışını kapat (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Gün akışı durumu</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Çalıştırma geçmişi neden okunamadı</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Ayrıntıları kopyala</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Ters gideni geri bildirime yapıştırmak için kopyala</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Bir şey olduğunda</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Bugünkü çalıştırmalar okunuyor…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Bu günün çalıştırmaları okunuyor…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Çalıştırma geçmişi okunamadı, bu yüzden geçmiş çalıştırmalar gösterilmiyor. Otomasyonlar çalışmaya devam ediyor.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>Bugün {0} çalıştı · {1} sırada</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>Bugün {0} çalıştı · başka planlanan yok</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{1} tarihinde {0} çalıştı</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Bugün henüz bir şey çalışmadı · {0} sırada</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{1} için {0} planlandı</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Henüz hiçbir şey çalışmadı. Her çalıştırma ne yaptığıyla birlikte burada görünür.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Bugün hiçbir şey çalışmadı ve başka planlanan yok.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0} tarihinde hiçbir şey çalışmadı</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0} için planlanan bir şey yok</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Planlanan otomasyonlar siz devam ettirene kadar çalışmaz.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Bugün planlanan yok</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Önceki gün</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Sonraki gün</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Önceki gün (Alt+Sol)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Akış 7 gün geriye gider. Tüm geçmişte her çalıştırma var.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Sonraki gün (Alt+Sağ)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Akış 7 gün ilerisini gösterir</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Dün</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Yarın</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Çalıştırma geçmişini yeniden oku</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Yeni otomasyon</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Bir kısayol ve kendi kendine ne zaman çalışacağını seçin</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Tüm geçmiş</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Tüm çalıştırmaları filtrelerle aç</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Otomasyonlar</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Her otomasyonu görün ve değiştirin</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Otomasyonların yeniden kendiliğinden çalışmasına izin ver</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Günü aç</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Gün akışını aç: bugün ne çalıştı ve sırada ne var</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Gün akışı: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Şimdi {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Şimdi</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Çalıştı</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Tamamlanmadı</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Siz durdurdunuz</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Kendisi durdu</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>önce bana sor</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Bu çalıştırmanın değiştirdiği dosyaları geri koy. Hiçbir şeyin üzerine yazılmaz.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Bu çalıştırmayı geçmişte aç: her adım ve ne yaptığı</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Yeniden çalıştır</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Bu çalıştırmanın kısa bir özetini kopyala</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {2} saatinde {1}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0}, {1} saatinde, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Ne zaman çalışacağını değiştir</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} açık</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>{0} için otomasyon</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Bu otomasyonu aç veya kapat</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Kutucuk boyutu</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Başlatıcıdaki kısayol kutucuklarının boyutu</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Kutucuk boyutu</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Küçük</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Büyük</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Kutucukları renklendir</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Aile, kısayolun neye dokunduğunu gösterir: dosyalar, metin veya bilgisayarınız</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Kutucukları renklendir</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Aileye göre</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Kendi renklerim</value>
+  </data>
 </root>

@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Описать (нужен ИИ): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Лента дня</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Закрыть ленту дня</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Закрыть ленту дня (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Состояние ленты дня</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Почему не удалось прочитать журнал запусков</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Копировать сведения</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Скопировать, что пошло не так, чтобы вставить в отзыв</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Когда что-то происходит</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Чтение сегодняшних запусков…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Чтение запусков за этот день…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Не удалось прочитать журнал запусков, поэтому прошлые запуски не показаны. Автоматизации продолжают работать.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>Сегодня запущено: {0} · впереди: {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>Сегодня запущено: {0} · больше ничего не запланировано</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>Запущено {1}: {0}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Сегодня ещё ничего не запускалось · впереди: {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>Запланировано на {1}: {0}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Пока ничего не запускалось. Каждый запуск появится здесь вместе с тем, что он сделал.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Сегодня ничего не запускалось, и больше ничего не запланировано.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0}: ничего не запускалось</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0}: ничего не запланировано</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Запланированные автоматизации не запустятся, пока вы не возобновите их.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>На сегодня ничего не запланировано</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Предыдущий день</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Следующий день</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Предыдущий день (Alt+Влево)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Лента хранит 7 дней. В полном журнале есть все запуски.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Следующий день (Alt+Вправо)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Лента показывает 7 дней вперёд</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Вчера</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Завтра</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Прочитать журнал запусков ещё раз</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Новая автоматизация</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Выберите ярлык и когда он запускается сам</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Весь журнал</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Открыть все запуски с фильтрами</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Автоматизации</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Просмотреть и изменить каждую автоматизацию</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Возобновить</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Снова разрешить автоматизациям запускаться самим</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Открыть день</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Открыть ленту дня: что запускалось сегодня и что будет дальше</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Лента дня: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Сейчас {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Выполнено</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Не завершено</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Остановлено вами</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Остановилось само</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>сначала спросить</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Вернуть файлы, которые изменил этот запуск. Ничего не перезаписывается.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Открыть запуск в журнале: каждый шаг и что он сделал</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Запустить снова</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Скопировать краткую сводку запуска</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} в {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} в {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Изменить, когда запускается</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>Включено: {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Автоматизация для «{0}»</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Включить или выключить эту автоматизацию</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Размер плиток</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Размер плиток ярлыков на панели запуска</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Размер плиток</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Маленький</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Большой</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Цвет плиток по</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Семейство показывает, с чем работает ярлык: файлы, текст или ваш ПК</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Цвет плиток по</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Семейству</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Моим цветам</value>
+  </data>
 </root>

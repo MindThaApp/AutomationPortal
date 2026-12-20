@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Mô tả (cần thiết lập AI): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Dòng thời gian trong ngày</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Đóng dòng thời gian</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Đóng dòng thời gian (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Trạng thái dòng thời gian</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Vì sao không đọc được lịch sử chạy</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Sao chép chi tiết</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Sao chép lỗi để dán vào phản hồi</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Khi có điều gì xảy ra</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Đang đọc các lần chạy hôm nay…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Đang đọc các lần chạy của ngày này…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Không đọc được lịch sử chạy nên các lần chạy trước không hiển thị. Tự động hóa vẫn chạy.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>Hôm nay đã chạy {0} · còn {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>Hôm nay đã chạy {0} · không có lịch khác</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>Đã chạy {0} vào {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Hôm nay chưa có gì chạy · còn {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>Đã lên lịch {0} vào {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Chưa có gì chạy. Mỗi lần chạy sẽ hiện ở đây cùng việc đã làm.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Hôm nay không có gì chạy và không có lịch khác.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Không có gì chạy vào {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Không có lịch vào {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Tự động hóa đã lên lịch sẽ không chạy cho đến khi bạn tiếp tục.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Hôm nay không có lịch</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Ngày trước</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Ngày sau</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Ngày trước (Alt+Trái)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Dòng thời gian lùi tối đa 7 ngày. Toàn bộ lịch sử có mọi lần chạy.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Ngày sau (Alt+Phải)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Dòng thời gian xem trước 7 ngày</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Hôm qua</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Ngày mai</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Đọc lại lịch sử chạy</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Tự động hóa mới</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Chọn một lối tắt và thời điểm nó tự chạy</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Toàn bộ lịch sử</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Mở mọi lần chạy, có bộ lọc</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Tự động hóa</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Xem và thay đổi mọi tự động hóa</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Tiếp tục</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Cho phép tự động hóa tự chạy lại</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Mở ngày</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Mở dòng thời gian: hôm nay đã chạy gì và sắp tới là gì</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Dòng thời gian: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Bây giờ {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Bây giờ</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Đã chạy</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Chưa xong</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Bạn đã dừng</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Tự dừng</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>hỏi tôi trước</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Hoàn tác</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Đưa lại các tệp mà lần chạy này đã thay đổi. Không ghi đè gì cả.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Chi tiết</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Mở lần chạy này trong lịch sử: từng bước và kết quả</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Chạy lại</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Sao chép tóm tắt ngắn của lần chạy</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} lúc {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} lúc {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Đổi thời điểm chạy</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} đang bật</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Tự động hóa cho {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Bật hoặc tắt tự động hóa này</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Kích thước ô</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Độ lớn của ô lối tắt trên launchpad</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Kích thước ô</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Nhỏ</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Vừa</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Lớn</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Tô màu ô theo</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Nhóm cho biết lối tắt tác động đến gì: tệp, văn bản hay PC của bạn</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Tô màu ô theo</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Màu của tôi</value>
+  </data>
 </root>

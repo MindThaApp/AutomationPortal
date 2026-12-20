@@ -10,6 +10,10 @@ public enum CornerStyle { Rounded, Square, ExtraRound }
 public enum Density { Standard, Compact, Comfortable }
 public enum MotionSetting { FollowWindows, Reduced, Off }
 public enum TileLook { Cards, Compact }
+/// <summary>Launchpad tile size. Medium is the 132 x 112 tile; Large is the bigger 182 x 176 slot the app had before; Small puts the name beside the icon.</summary>
+public enum TileSize { Medium, Small, Large }
+/// <summary>What colours a tile's icon square: its family (what the shortcut touches) or the colour picked for the shortcut.</summary>
+public enum TileColouring { Family, MyColours }
 
 /// <summary>Reads an enum from its name (or number) and falls back to the first member for anything else, so a settings file written by another version still loads.</summary>
 public sealed class TolerantEnumConverter<T> : JsonConverter<T> where T : struct, Enum

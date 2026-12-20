@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>อธิบาย (ต้องตั้งค่า AI): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>ลำดับของวัน</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>ปิดลำดับของวัน</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>ปิดลำดับของวัน (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>สถานะลำดับของวัน</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>เหตุผลที่อ่านประวัติการเรียกใช้ไม่ได้</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>คัดลอกรายละเอียด</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>คัดลอกสิ่งที่ผิดพลาดเพื่อวางในคำติชม</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>เมื่อมีบางอย่างเกิดขึ้น</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>กำลังอ่านการเรียกใช้วันนี้…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>กำลังอ่านการเรียกใช้ของวันนี้…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>อ่านประวัติการเรียกใช้ไม่ได้ จึงไม่แสดงการเรียกใช้ที่ผ่านมา การทำงานอัตโนมัติยังคงทำงาน</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>วันนี้เรียกใช้แล้ว {0} · เหลืออีก {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>วันนี้เรียกใช้แล้ว {0} · ไม่มีกำหนดการอื่น</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>เรียกใช้ {0} รายการเมื่อ {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>วันนี้ยังไม่มีการเรียกใช้ · เหลืออีก {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>มีกำหนดการ {0} รายการใน {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>ยังไม่มีการเรียกใช้ การเรียกใช้แต่ละครั้งจะแสดงที่นี่พร้อมสิ่งที่ทำ</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>วันนี้ไม่มีการเรียกใช้และไม่มีกำหนดการอื่น</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>ไม่มีการเรียกใช้เมื่อ {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>ไม่มีกำหนดการใน {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0} การทำงานอัตโนมัติที่ตั้งเวลาไว้จะไม่ทำงานจนกว่าคุณจะทำต่อ</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>วันนี้ไม่มีกำหนดการ</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>วันก่อนหน้า</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>วันถัดไป</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>วันก่อนหน้า (Alt+ซ้าย)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>ดูย้อนหลังได้ 7 วัน ประวัติทั้งหมดมีทุกการเรียกใช้</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>วันถัดไป (Alt+ขวา)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>ดูล่วงหน้าได้ 7 วัน</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>วันนี้</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>เมื่อวาน</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>พรุ่งนี้</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>อ่านประวัติการเรียกใช้อีกครั้ง</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>การทำงานอัตโนมัติใหม่</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>เลือกทางลัดและเวลาที่จะทำงานเอง</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>ประวัติทั้งหมด</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>เปิดการเรียกใช้ทั้งหมดพร้อมตัวกรอง</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>การทำงานอัตโนมัติ</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>ดูและเปลี่ยนการทำงานอัตโนมัติทุกรายการ</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>ทำต่อ</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>ให้การทำงานอัตโนมัติทำงานเองอีกครั้ง</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>เปิดวัน</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>เปิดลำดับของวัน: สิ่งที่ทำงานวันนี้และสิ่งที่จะมาถัดไป</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>ลำดับของวัน: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>ตอนนี้ {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>ตอนนี้</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>เรียกใช้แล้ว</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>ไม่เสร็จ</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>คุณหยุดไว้</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>หยุดเอง</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>ถามฉันก่อน</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>เลิกทำ</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>นำไฟล์ที่การเรียกใช้นี้เปลี่ยนกลับคืน จะไม่มีการเขียนทับ</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>เปิดการเรียกใช้นี้ในประวัติ: ทุกขั้นตอนและสิ่งที่ทำ</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>เรียกใช้อีกครั้ง</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>คัดลอกสรุปสั้นๆ ของการเรียกใช้นี้</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} เวลา {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} เวลา {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>เปลี่ยนเวลาที่ทำงาน</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>เปิดอยู่ {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>การทำงานอัตโนมัติสำหรับ {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>เปิดหรือปิดการทำงานอัตโนมัตินี้</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>ขนาดไทล์</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>ขนาดของไทล์ทางลัดบนลอนช์แพด</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>ขนาดไทล์</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>เล็ก</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>กลาง</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>ใหญ่</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>ระบายสีไทล์ตาม</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>กลุ่มแสดงสิ่งที่ทางลัดเกี่ยวข้อง: ไฟล์ ข้อความ หรือพีซีของคุณ</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>ระบายสีไทล์ตาม</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>กลุ่ม</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>สีของฉัน</value>
+  </data>
 </root>

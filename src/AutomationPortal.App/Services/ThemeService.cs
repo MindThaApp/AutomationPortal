@@ -8,13 +8,13 @@ using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Services;
 
-/// <summary>Applies the Appearance settings (theme, accent, material, corners, density, text size, motion, tile look) live, to every open window and to windows opened later.</summary>
+/// <summary>Applies the Appearance settings (theme, accent, material, corners, density, text size, motion, tile look, size and colouring) live, to every open window and to windows opened later.</summary>
 public sealed class ThemeService
 {
     private ThemeSetting _setting = ThemeSetting.System;
     private MaterialSetting _material = MaterialSetting.Mica;
     private AppSettings? _last;
-    private (ThemeSetting, AccentMode, string, MaterialSetting, CornerStyle, Density, int, MotionSetting, TileLook)? _applied;
+    private (ThemeSetting, AccentMode, string, MaterialSetting, CornerStyle, Density, int, MotionSetting, TileLook, TileSize, TileColouring)? _applied;
 
     public ThemeSetting Setting => _setting;
 
@@ -53,7 +53,7 @@ public sealed class ThemeService
     public void Apply(AppSettings settings, bool force = false)
     {
         _last = settings;
-        var key = (settings.Theme, settings.AccentMode, settings.AccentPreset, settings.Material, settings.CornerStyle, settings.Density, settings.TextScale, settings.MotionMode, settings.TileLook);
+        var key = (settings.Theme, settings.AccentMode, settings.AccentPreset, settings.Material, settings.CornerStyle, settings.Density, settings.TextScale, settings.MotionMode, settings.TileLook, settings.TileSize, settings.TileColouring);
         if (!force && _applied == key) return;
         _applied = key;
         _setting = settings.Theme;

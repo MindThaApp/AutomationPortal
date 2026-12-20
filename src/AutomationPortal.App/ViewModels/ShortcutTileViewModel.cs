@@ -102,7 +102,9 @@ public sealed partial class ShortcutTileViewModel : ObservableObject
 
     private string BuildTooltip(Shortcut s)
     {
+        // The family name too: a narrow tile shows only the family's glyph.
         var parts = new List<string> { s.Name, EffectText };
+        if (!string.IsNullOrEmpty(FamilyName)) parts.Add(FamilyName);
         if (!string.IsNullOrWhiteSpace(s.Description)) parts.Add(s.Description!);
         parts.Add(Strings.Get(ExplicitActions ? "ShortcutTileViewModel_RunHint" : "ShortcutTileViewModel_ClickToRun"));
         if (!string.IsNullOrWhiteSpace(s.Hotkey)) parts.Add("Hotkey: " + s.Hotkey);

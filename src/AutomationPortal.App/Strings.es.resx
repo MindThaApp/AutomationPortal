@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Describir (requiere IA): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Línea del día</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Cerrar la línea del día</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Cerrar la línea del día (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Estado de la línea del día</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Por qué no se pudo leer el historial de ejecuciones</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Copiar detalles</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Copiar lo que falló, para pegarlo en un comentario</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Cuando pasa algo</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Leyendo las ejecuciones de hoy…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Leyendo las ejecuciones de este día…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>No se pudo leer el historial de ejecuciones, así que no se muestran las anteriores. Las automatizaciones siguen funcionando.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} ejecutados hoy · faltan {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} ejecutados hoy · nada más programado</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} ejecutados el {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Hoy aún no se ha ejecutado nada · faltan {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} programados el {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Aún no se ha ejecutado nada. Cada ejecución aparece aquí con lo que hizo.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Hoy no se ejecutó nada y no hay nada más programado.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>No se ejecutó nada el {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>No hay nada programado el {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Las automatizaciones programadas no se ejecutarán hasta que reanudes.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Nada programado hoy</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Día anterior</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Día siguiente</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Día anterior (Alt+Izquierda)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>La línea llega a 7 días atrás. Todo el historial tiene cada ejecución.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Día siguiente (Alt+Derecha)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>La línea muestra 7 días por delante</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Ayer</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Mañana</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Volver a leer el historial de ejecuciones</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Nueva automatización</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Elige un atajo y cuándo se ejecuta solo</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Todo el historial</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Abrir todas las ejecuciones, con filtros</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automatizaciones</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Ver y cambiar cada automatización</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Dejar que las automatizaciones vuelvan a ejecutarse solas</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Abrir el día</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Abrir la línea del día: lo que se ejecutó hoy y lo que viene</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Línea del día: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Ahora {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Ahora</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Ejecutado</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>No terminó</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Lo detuviste</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Se detuvo solo</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>preguntarme antes</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Devolver los archivos que cambió esta ejecución. No se sobrescribe nada.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Abrir esta ejecución en el historial: cada paso y lo que hizo</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Ejecutar de nuevo</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Copiar un breve resumen de esta ejecución</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} a las {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} a las {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Cambiar cuándo se ejecuta</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} activas</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automatización de {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Activar o desactivar esta automatización</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Tamaño de los mosaicos</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Qué tamaño tienen los mosaicos de atajos en el lanzador</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Tamaño de los mosaicos</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Pequeño</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Mediano</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Colorear mosaicos por</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Familia muestra qué toca un atajo: archivos, texto o tu PC</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Colorear mosaicos por</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Familia</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Mis colores</value>
+  </data>
 </root>

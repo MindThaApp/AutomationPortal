@@ -341,13 +341,7 @@ public partial class AutomationsPage : UserControl, IAppPage
 
     private string ActivityTitle(Automation a) => _host.Library.GetById(a.ShortcutId)?.Name ?? "automation";
 
-    private void SetEnabled(Automation a, bool enabled)
-    {
-        var copy = (_host.Library.Automations.FirstOrDefault(x => x.Id == a.Id) ?? a).Clone();
-        copy.Enabled = enabled;
-        copy.PausedReason = null;
-        _host.Library.SaveAutomation(copy);
-    }
+    private void SetEnabled(Automation a, bool enabled) => AutomationToggle.SetEnabled(_host.Library, a, enabled);
 
     private void ShowMenu(Automation a, FrameworkElement anchor)
     {

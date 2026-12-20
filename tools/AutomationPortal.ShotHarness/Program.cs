@@ -31,7 +31,7 @@ try
     {
         // A fresh data folder per scene, so one scene's state never leaks into the next.
         var dataRoot = Path.Combine(work, "data-" + scene.Name);
-        Seed.Create(dataRoot, opts.Dark);
+        Seed.Create(dataRoot, opts.Dark, scene.Fresh);
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT", dataRoot);
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS", "1");
 

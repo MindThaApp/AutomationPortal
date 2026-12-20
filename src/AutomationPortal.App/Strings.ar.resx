@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>وصف (يتطلب إعداد الذكاء الاصطناعي): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>مجرى اليوم</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>إغلاق مجرى اليوم</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>إغلاق مجرى اليوم (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>حالة مجرى اليوم</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>سبب تعذر قراءة سجل التشغيل</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>نسخ التفاصيل</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>نسخ ما حدث من خطأ للصقه في الملاحظات</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>عند حدوث شيء</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>جارٍ قراءة عمليات تشغيل اليوم…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>جارٍ قراءة عمليات تشغيل هذا اليوم…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>تعذرت قراءة سجل التشغيل، لذلك لا تظهر عمليات التشغيل السابقة. تستمر عمليات الأتمتة في العمل.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>تم تشغيل {0} اليوم · {1} متبقية</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>تم تشغيل {0} اليوم · لا شيء آخر مجدول</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>تم تشغيل {0} في {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>لم يُشغَّل شيء اليوم بعد · {0} متبقية</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} مجدولة في {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>لم يُشغَّل شيء بعد. تظهر كل عملية تشغيل هنا مع ما قامت به.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>لم يُشغَّل شيء اليوم ولا يوجد شيء آخر مجدول.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>لم يُشغَّل شيء في {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>لا شيء مجدول في {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. لن تعمل عمليات الأتمتة المجدولة حتى تستأنف.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>لا شيء مجدول اليوم</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>اليوم السابق</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>اليوم التالي</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>اليوم السابق (Alt+يسار)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>يعود المجرى 7 أيام. يحتوي السجل الكامل على كل عملية تشغيل.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>اليوم التالي (Alt+يمين)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>يعرض المجرى 7 أيام مقبلة</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>غدًا</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>قراءة سجل التشغيل مرة أخرى</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>أتمتة جديدة</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>اختر اختصارًا ومتى يعمل تلقائيًا</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>السجل الكامل</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>فتح كل عمليات التشغيل مع عوامل التصفية</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>عمليات الأتمتة</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>عرض كل أتمتة وتغييرها</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>استئناف</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>السماح لعمليات الأتمتة بالعمل تلقائيًا مرة أخرى</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>فتح اليوم</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>فتح مجرى اليوم: ما تم تشغيله اليوم وما سيأتي</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>مجرى اليوم: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>الآن {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>الآن</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>تم التشغيل</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>لم يكتمل</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>أوقفته أنت</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>توقف من تلقاء نفسه</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>اسألني أولًا</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>إعادة الملفات التي غيّرتها عملية التشغيل هذه. لا يُستبدل أي شيء.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>فتح عملية التشغيل في السجل: كل خطوة وما قامت به</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>تشغيل مرة أخرى</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>نسخ ملخص قصير لعملية التشغيل</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}، {1} في {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} في {1}، {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>تغيير موعد التشغيل</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} قيد التشغيل</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>أتمتة لـ {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>تشغيل هذه الأتمتة أو إيقافها</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>حجم المربعات</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>حجم مربعات الاختصارات في لوحة التشغيل</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>حجم المربعات</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>صغير</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>كبير</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>تلوين المربعات حسب</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>تُظهر العائلة ما يتعامل معه الاختصار: الملفات أو النص أو جهاز الكمبيوتر</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>تلوين المربعات حسب</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>العائلة</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>ألواني</value>
+  </data>
 </root>

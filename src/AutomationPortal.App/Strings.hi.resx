@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>वर्णन करें (AI सेट करना ज़रूरी): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>दिन का प्रवाह</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>दिन का प्रवाह बंद करें</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>दिन का प्रवाह बंद करें (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>दिन के प्रवाह की स्थिति</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>रन इतिहास क्यों नहीं पढ़ा जा सका</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>विवरण कॉपी करें</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>जो गलत हुआ उसे फ़ीडबैक में चिपकाने के लिए कॉपी करें</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>जब कुछ होता है</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>आज के रन पढ़े जा रहे हैं…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>इस दिन के रन पढ़े जा रहे हैं…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>रन इतिहास नहीं पढ़ा जा सका, इसलिए पिछले रन नहीं दिखाए गए। ऑटोमेशन चलते रहेंगे।</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>आज {0} चले · {1} बाकी</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>आज {0} चले · और कुछ शेड्यूल नहीं</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{1} को {0} चले</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>आज अभी तक कुछ नहीं चला · {0} बाकी</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{1} को {0} शेड्यूल</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>अभी तक कुछ नहीं चला। हर रन यहाँ दिखेगा, साथ में उसने क्या किया।</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>आज कुछ नहीं चला और कुछ और शेड्यूल नहीं है।</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0} को कुछ नहीं चला</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0} को कुछ शेड्यूल नहीं</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. जब तक आप फिर से शुरू नहीं करते, शेड्यूल किए गए ऑटोमेशन नहीं चलेंगे।</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>आज कुछ शेड्यूल नहीं</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>पिछला दिन</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>अगला दिन</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>पिछला दिन (Alt+बायाँ)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>प्रवाह 7 दिन पीछे तक जाता है। पूरे इतिहास में हर रन है।</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>अगला दिन (Alt+दायाँ)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>प्रवाह 7 दिन आगे तक दिखाता है</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>कल</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>आने वाला कल</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>फिर से प्रयास करें</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>रन इतिहास फिर से पढ़ें</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>नया ऑटोमेशन</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>एक शॉर्टकट चुनें और वह अपने आप कब चले</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>पूरा इतिहास</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>सभी रन फ़िल्टर के साथ खोलें</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>ऑटोमेशन</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>हर ऑटोमेशन देखें और बदलें</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>फिर से शुरू करें</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>ऑटोमेशन को फिर से अपने आप चलने दें</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>दिन खोलें</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>दिन का प्रवाह खोलें: आज क्या चला और आगे क्या है</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>दिन का प्रवाह: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>अभी {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>अभी</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>चला</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>पूरा नहीं हुआ</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>आपने रोका</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>अपने आप रुका</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>पहले मुझसे पूछें</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>पूर्ववत करें</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>इस रन ने जो फ़ाइलें बदलीं उन्हें वापस रखें। कुछ भी अधिलेखित नहीं होता।</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>इस रन को रन इतिहास में खोलें: हर चरण और उसने क्या किया</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>फिर से चलाएँ</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>इस रन का छोटा सारांश कॉपी करें</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {2} पर {1}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0}, {1} पर, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>बदलें कि यह कब चले</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} चालू</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>{0} के लिए ऑटोमेशन</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>इस ऑटोमेशन को चालू या बंद करें</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>टाइल का आकार</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>लॉन्चपैड पर शॉर्टकट टाइलें कितनी बड़ी हों</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>टाइल का आकार</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>छोटा</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>बड़ा</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>टाइलों का रंग इसके अनुसार</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>परिवार दिखाता है कि शॉर्टकट किस पर काम करता है: फ़ाइलें, टेक्स्ट या आपका पीसी</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>टाइलों का रंग इसके अनुसार</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>परिवार</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>मेरे रंग</value>
+  </data>
 </root>

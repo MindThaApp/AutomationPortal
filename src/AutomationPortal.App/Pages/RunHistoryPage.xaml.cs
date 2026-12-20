@@ -364,19 +364,8 @@ public partial class RunHistoryPage : UserControl, IAppPage
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { AppLog.Write("Show in folder failed: " + ex.Message); }
     }
 
-    private async void RunAgainAsync(Guid shortcutId, bool askForFiles = false)
-    {
-        if (_host.Library.GetById(shortcutId) is not { } s) return;
-        ContentValue? input = null;
-        if (askForFiles)
-        {
-            var chosen = PickerHost.Current.Pick(new PickRequest(PickKind.OpenFiles, "Choose the files to run \"" + s.Name + "\" on", Owner: Window.GetWindow(this)));
-            if (chosen is not { Count: > 0 }) return;
-            input = ContentValue.Files(chosen);
-        }
-        try { await _host.Runs.RunAsync(s, input, RunSource.Library); }
-        catch (Exception ex) { AppLog.Write("Run again failed: " + ex.Message); }
-    }
+    private async void RunAgainAsync(Guid shortcutId, bool askForFiles = false) =>
+        await RunAgain.RunAsync(_host, Window.GetWindow(this), shortcutId, askForFiles);
 
     private async void UndoFileChangesAsync(RunRecord r, UIElement button)
     {

@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>描述（需先設定 AI）：{0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>當日動態</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>關閉當日動態</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>關閉當日動態 (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>當日動態狀態</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>無法讀取執行歷程記錄的原因</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>複製詳細資料</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>複製出錯內容，以便貼到意見回饋中</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>當某件事發生時</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>正在讀取今天的執行…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>正在讀取這一天的執行…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>無法讀取執行歷程記錄，因此不顯示過去的執行。自動化仍會執行。</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>今天已執行 {0} 個 · 還有 {1} 個</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>今天已執行 {0} 個 · 沒有其他排程</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{1} 執行了 {0} 個</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>今天尚未執行任何內容 · 還有 {0} 個</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{1} 排程了 {0} 個</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>尚未執行任何內容。每次執行都會在這裡顯示它做了什麼。</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>今天沒有執行任何內容，也沒有其他排程。</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0} 沒有執行任何內容</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0} 沒有排程</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}。在你繼續之前，排程的自動化不會執行。</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>今天沒有排程</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>前一天</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>後一天</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>前一天 (Alt+左)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>動態最多可回顧 7 天。完整歷程記錄包含每次執行。</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>後一天 (Alt+右)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>動態最多可查看未來 7 天</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>明天</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>重新讀取執行歷程記錄</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>新增自動化</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>選擇一個捷徑以及它何時自動執行</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>完整歷程記錄</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>開啟所有執行，可篩選</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>檢視和變更每個自動化</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>讓自動化重新自動執行</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>開啟當日</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>開啟當日動態：今天執行了什麼，接下來是什麼</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>當日動態：{0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>現在 {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>已執行</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>未完成</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>你停止了它</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>自行停止</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>先問我</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>放回此次執行變更的檔案。不會覆寫任何內容。</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>詳細資料</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>在執行歷程記錄中開啟此次執行：每個步驟及其結果</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>再次執行</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>複製此次執行的簡短摘要</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}，{2} {1}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0}，{1}，{2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>變更執行時間</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>已開啟 {0} 個</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>{0} 的自動化</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>開啟或關閉此自動化</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>磚大小</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>啟動台上捷徑磚的大小</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>磚大小</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>磚著色依據</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>類別顯示捷徑處理的對象：檔案、文字或你的電腦</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>磚著色依據</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>我的色彩</value>
+  </data>
 </root>

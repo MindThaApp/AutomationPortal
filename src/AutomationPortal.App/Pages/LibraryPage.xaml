@@ -102,7 +102,7 @@
                                               DragOver="OnTileDragOver" DragLeave="OnTileDragLeave" Drop="OnTileDrop" />
                         </DataTemplate>
                         <DataTemplate DataType="{x:Type vm:NewShortcutTile}">
-                            <Button Width="182" Height="156" Style="{StaticResource PlainTileButton}" Margin="0" Padding="0" Click="OnNewShortcut" AllowDrop="True"
+                            <Button Width="{DynamicResource DsTileWidth}" Height="{DynamicResource DsTileHeight}" Style="{StaticResource PlainTileButton}" Margin="0" Padding="0" Click="OnNewShortcut" AllowDrop="True"
                                     DragOver="OnListDragOver" Drop="OnListDrop" ToolTip="{local:Str LibraryPage_CreateANewShortcut_Tip2}" AutomationProperties.Name="{local:Str LibraryPage_NewShortcut_Name}">
                                 <Border Margin="6" CornerRadius="{DynamicResource DsRadiusCard}" BorderThickness="2" BorderBrush="{DynamicResource DsStrokeBrush}" Background="Transparent">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">

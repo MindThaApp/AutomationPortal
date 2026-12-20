@@ -49,7 +49,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         var narrow = ActualWidth > 0 && ActualWidth < 560;
         var boxWidth = narrow ? 150.0 : 220.0;
-        foreach (var c in new FrameworkElement[] { ThemeBox, AccentBox, MaterialBox, CornerBox, DensityBox, TextSizeBox, MotionBox, TileLookBox, QuickRunKey, SelectionKey, PanelKey })
+        foreach (var c in new FrameworkElement[] { ThemeBox, AccentBox, MaterialBox, CornerBox, DensityBox, TextSizeBox, MotionBox, TileLookBox, TileSizeBox, TileColourBox, QuickRunKey, SelectionKey, PanelKey })
             c.Width = boxWidth;
         LinksModeBox.MinWidth = narrow ? 130.0 : 170.0;
         SettingsStack.Margin = narrow ? new Thickness(16, 16, 16, 24) : new Thickness(32, 20, 32, 32);
@@ -573,7 +573,12 @@ public partial class SettingsPage : UserControl, IAppPage
         var tags = AppearanceTags(s);
         Select(AccentBox, tags.Accent); Select(MaterialBox, tags.Material); Select(CornerBox, tags.Corners); Select(DensityBox, tags.Density);
         Select(TextSizeBox, tags.TextSize); Select(MotionBox, tags.Motion); Select(TileLookBox, tags.Tiles);
+        var tile = TileTags(s);
+        Select(TileSizeBox, tile.Size); Select(TileColourBox, tile.Colouring);
     }
+
+    /// <summary>The tags the tile size and tile colouring boxes must show for these settings.</summary>
+    internal static (string Size, string Colouring) TileTags(AppSettings s) => (s.TileSize.ToString(), s.TileColouring.ToString());
 
     private static string? TagOf(ComboBox box) => (box.SelectedItem as ComboBoxItem)?.Tag as string;
 
@@ -591,12 +596,14 @@ public partial class SettingsPage : UserControl, IAppPage
         var density = Pick(DensityBox, Density.Standard);
         var motion = Pick(MotionBox, MotionSetting.FollowWindows);
         var tiles = Pick(TileLookBox, TileLook.Cards);
+        var tileSize = Pick(TileSizeBox, TileSize.Medium);
+        var tileColouring = Pick(TileColourBox, TileColouring.Family);
         var text = int.TryParse(TagOf(TextSizeBox), out var pct) ? AppearanceMath.ClampTextScale(pct) : AppearanceMath.DefaultTextScale;
         _host.Settings.Update(s =>
         {
             s.AccentMode = preset ? AccentMode.Preset : AccentMode.Windows;
             if (preset) s.AccentPreset = accent!;
-            s.Material = material; s.CornerStyle = corners; s.Density = density; s.TextScale = text; s.MotionMode = motion; s.TileLook = tiles;
+            s.Material = material; s.CornerStyle = corners; s.Density = density; s.TextScale = text; s.MotionMode = motion; s.TileLook = tiles; s.TileSize = tileSize; s.TileColouring = tileColouring;
         });   // Settings.Changed applies it live
     }
 

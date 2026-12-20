@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Beschreiben (KI nötig): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Tagesverlauf</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Tagesverlauf schließen</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Tagesverlauf schließen (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Status des Tagesverlaufs</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Warum der Ausführungsverlauf nicht gelesen werden konnte</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Details kopieren</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Kopieren, was schiefging, zum Einfügen ins Feedback</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Wenn etwas passiert</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Heutige Ausführungen werden gelesen …</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Ausführungen dieses Tages werden gelesen …</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Der Ausführungsverlauf konnte nicht gelesen werden, daher fehlen frühere Ausführungen. Automatisierungen laufen weiter.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} heute ausgeführt · {1} folgen noch</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} heute ausgeführt · sonst nichts geplant</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} ausgeführt am {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Heute lief noch nichts · {0} folgen noch</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} geplant am {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Noch nichts ausgeführt. Jede Ausführung erscheint hier mit dem, was sie getan hat.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Heute lief nichts und sonst ist nichts geplant.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Am {0} lief nichts</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Für {0} ist nichts geplant</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Geplante Automatisierungen laufen erst wieder, wenn du fortsetzt.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Heute nichts geplant</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Vorheriger Tag</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Nächster Tag</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Vorheriger Tag (Alt+Links)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Der Verlauf reicht 7 Tage zurück. Der gesamte Verlauf enthält jede Ausführung.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Nächster Tag (Alt+Rechts)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Der Verlauf zeigt 7 Tage im Voraus</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Morgen</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Den Ausführungsverlauf erneut lesen</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Neue Automatisierung</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Eine Verknüpfung wählen und wann sie von selbst läuft</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Gesamter Verlauf</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Alle Ausführungen öffnen, mit Filtern</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automatisierungen</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Alle Automatisierungen sehen und ändern</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Automatisierungen wieder von selbst laufen lassen</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Tag öffnen</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Tagesverlauf öffnen: was heute lief und was als Nächstes kommt</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Tagesverlauf: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Jetzt {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Ausgeführt</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Nicht abgeschlossen</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Von dir gestoppt</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Selbst gestoppt</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>vorher fragen</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Die von dieser Ausführung geänderten Dateien zurücklegen. Nichts wird überschrieben.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Diese Ausführung im Ausführungsverlauf öffnen: jeder Schritt und was er tat</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Erneut ausführen</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Eine kurze Zusammenfassung dieser Ausführung kopieren</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} um {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} um {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Ändern, wann sie läuft</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} an</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automatisierung für {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Diese Automatisierung ein- oder ausschalten</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Kachelgröße</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Wie groß die Verknüpfungskacheln im Launchpad sind</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Kachelgröße</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Klein</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Groß</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Kacheln färben nach</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Familie zeigt, was eine Verknüpfung berührt: Dateien, Text oder deinen PC</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Kacheln färben nach</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Meine Farben</value>
+  </data>
 </root>

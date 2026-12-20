@@ -1257,4 +1257,78 @@
   <data name="Launchpad_Ask_Tip" xml:space="preserve"><value>Type to find a shortcut, run it, or describe a new one (Ctrl+F). Ctrl+K opens the command palette.</value></data>
   <data name="Launchpad_DescribeSuggestion" xml:space="preserve"><value>Describe it: {0}</value></data>
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve"><value>Describe it (needs AI set up): {0}</value></data>
+  <data name="DayStream_Name" xml:space="preserve"><value>Day stream</value></data>
+  <data name="DayStream_Close_Name" xml:space="preserve"><value>Close the day stream</value></data>
+  <data name="DayStream_Close_Tip" xml:space="preserve"><value>Close the day stream (Esc)</value></data>
+  <data name="DayStream_Status_Name" xml:space="preserve"><value>Day stream status</value></data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve"><value>Why the run history couldn't be read</value></data>
+  <data name="DayStream_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve"><value>Copy what went wrong, to paste into feedback</value></data>
+  <data name="DayStream_Events" xml:space="preserve"><value>When something happens</value></data>
+  <data name="DayStream_Status_Loading" xml:space="preserve"><value>Reading today's runs…</value></data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve"><value>Reading this day's runs…</value></data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve"><value>Run history couldn't be read, so past runs aren't shown. Automations still run.</value></data>
+  <data name="DayStream_Status_Both" xml:space="preserve"><value>{0} ran today · {1} still to come</value></data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve"><value>{0} ran today · nothing else scheduled</value></data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve"><value>{0} ran on {1}</value></data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve"><value>Nothing has run today · {0} still to come</value></data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve"><value>{0} scheduled on {1}</value></data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve"><value>Nothing has run yet. Each run shows here with what it did.</value></data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve"><value>Nothing ran today and nothing else is scheduled.</value></data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve"><value>Nothing ran on {0}</value></data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve"><value>Nothing is scheduled on {0}</value></data>
+  <data name="DayStream_Status_Paused" xml:space="preserve"><value>{0}. Scheduled automations won't run until you resume.</value></data>
+  <data name="DayStream_Empty_Today" xml:space="preserve"><value>Nothing scheduled today</value></data>
+  <data name="DayStream_Back_Name" xml:space="preserve"><value>Previous day</value></data>
+  <data name="DayStream_Forward_Name" xml:space="preserve"><value>Next day</value></data>
+  <data name="DayStream_Back_Tip" xml:space="preserve"><value>Previous day (Alt+Left)</value></data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve"><value>The stream goes back 7 days. All history has every run.</value></data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve"><value>Next day (Alt+Right)</value></data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve"><value>The stream looks 7 days ahead</value></data>
+  <data name="DayStream_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="DayStream_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="DayStream_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="DayStream_Action_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve"><value>Read the run history again</value></data>
+  <data name="DayStream_Action_New" xml:space="preserve"><value>New automation</value></data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve"><value>Choose a shortcut and when it runs by itself</value></data>
+  <data name="DayStream_Action_History" xml:space="preserve"><value>All history</value></data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve"><value>Open every run, with filters</value></data>
+  <data name="DayStream_Action_Automations" xml:space="preserve"><value>Automations</value></data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve"><value>See and change every automation</value></data>
+  <data name="DayStream_Action_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve"><value>Let automations run by themselves again</value></data>
+  <data name="DayStream_Action_Open" xml:space="preserve"><value>Open day</value></data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve"><value>Open the day stream: what ran today and what comes next</value></data>
+  <data name="DayStream_Rail_Name" xml:space="preserve"><value>Day stream: {0}</value></data>
+  <data name="DayStream_Now" xml:space="preserve"><value>Now {0}</value></data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve"><value>Now</value></data>
+  <data name="DayStream_Ran" xml:space="preserve"><value>Ran</value></data>
+  <data name="DayStream_DidntFinish" xml:space="preserve"><value>Didn't finish</value></data>
+  <data name="DayStream_YouStopped" xml:space="preserve"><value>You stopped it</value></data>
+  <data name="DayStream_StoppedItself" xml:space="preserve"><value>Stopped itself</value></data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve"><value>ask me first</value></data>
+  <data name="DayStream_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve"><value>Put back the files this run changed. Nothing is overwritten.</value></data>
+  <data name="DayStream_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="DayStream_Details_Tip" xml:space="preserve"><value>Open this run in Run History: every step and what it did</value></data>
+  <data name="DayStream_RunAgain" xml:space="preserve"><value>Run again</value></data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve"><value>Copy a short summary of this run</value></data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve"><value>{0}, {1} at {2}</value></data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve"><value>{0} at {1}, {2}</value></data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve"><value>Change when it runs</value></data>
+  <data name="DayStream_EventsOn" xml:space="preserve"><value>{0} on</value></data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve"><value>Automation for {0}</value></data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve"><value>Turn this automation on or off</value></data>
+  <data name="SettingsPage_TileSize" xml:space="preserve"><value>Tile size</value></data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve"><value>How big shortcut tiles are on the launchpad</value></data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve"><value>Tile size</value></data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve"><value>Small</value></data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve"><value>Large</value></data>
+  <data name="SettingsPage_TileColour" xml:space="preserve"><value>Colour tiles by</value></data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve"><value>Family shows what a shortcut touches: files, text or your PC</value></data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve"><value>Colour tiles by</value></data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve"><value>Family</value></data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve"><value>My colours</value></data>
 </root>

@@ -162,6 +162,31 @@
                     <ComboBoxItem Content="{local:Str SettingsPage_TileCompact}" Tag="Compact" />
                 </ComboBox>
             </ui:CardControl>
+            <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon ResizeSmall24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{local:Str SettingsPage_TileSize}" Style="{StaticResource CardTitle}" />
+                        <TextBlock Text="{local:Str SettingsPage_TileSize_Desc}" Style="{StaticResource CardDescription}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ComboBox x:Name="TileSizeBox" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileSize_Name}">
+                    <ComboBoxItem Content="{local:Str SettingsPage_TileSmall}" Tag="Small" />
+                    <ComboBoxItem Content="{local:Str SettingsPage_TileMedium}" Tag="Medium" />
+                    <ComboBoxItem Content="{local:Str SettingsPage_TileLarge}" Tag="Large" />
+                </ComboBox>
+            </ui:CardControl>
+            <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Color24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{local:Str SettingsPage_TileColour}" Style="{StaticResource CardTitle}" />
+                        <TextBlock Text="{local:Str SettingsPage_TileColour_Desc}" Style="{StaticResource CardDescription}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ComboBox x:Name="TileColourBox" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileColour_Name}">
+                    <ComboBoxItem Content="{local:Str SettingsPage_TileColourFamily}" Tag="Family" />
+                    <ComboBoxItem Content="{local:Str SettingsPage_TileColourMine}" Tag="MyColours" />
+                </ComboBox>
+            </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon ArrowReset24}">
                 <ui:CardControl.Header>
                     <StackPanel>

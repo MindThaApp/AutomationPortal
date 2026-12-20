@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Opisz (wymaga AI): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Strumień dnia</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Zamknij strumień dnia</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Zamknij strumień dnia (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Stan strumienia dnia</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Dlaczego nie udało się odczytać historii uruchomień</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Kopiuj szczegóły</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Skopiuj, co poszło nie tak, aby wkleić do opinii</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Gdy coś się stanie</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Odczytywanie dzisiejszych uruchomień…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Odczytywanie uruchomień z tego dnia…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Nie udało się odczytać historii uruchomień, więc wcześniejsze uruchomienia nie są widoczne. Automatyzacje nadal działają.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>Dziś uruchomiono: {0} · jeszcze {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>Dziś uruchomiono: {0} · nic więcej nie zaplanowano</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>Uruchomiono {1}: {0}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Dziś jeszcze nic nie uruchomiono · jeszcze {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>Zaplanowano na {1}: {0}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Jeszcze nic nie uruchomiono. Każde uruchomienie pojawi się tu z tym, co zrobiło.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Dziś nic nie uruchomiono i nic więcej nie jest zaplanowane.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0}: nic nie uruchomiono</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0}: nic nie zaplanowano</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Zaplanowane automatyzacje nie uruchomią się, dopóki ich nie wznowisz.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Nic nie zaplanowano na dziś</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Poprzedni dzień</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Następny dzień</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Poprzedni dzień (Alt+Lewo)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Strumień sięga 7 dni wstecz. Pełna historia zawiera każde uruchomienie.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Następny dzień (Alt+Prawo)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Strumień pokazuje 7 dni do przodu</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Dziś</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Wczoraj</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Jutro</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Odczytaj ponownie historię uruchomień</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Nowa automatyzacja</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Wybierz skrót i kiedy ma uruchamiać się sam</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Cała historia</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Otwórz wszystkie uruchomienia z filtrami</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automatyzacje</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Zobacz i zmień każdą automatyzację</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Wznów</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Pozwól automatyzacjom znów uruchamiać się samodzielnie</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Otwórz dzień</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Otwórz strumień dnia: co działało dziś i co nastąpi</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Strumień dnia: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Teraz {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Teraz</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Uruchomiono</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Nie dokończono</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Zatrzymane przez Ciebie</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Zatrzymało się samo</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>najpierw zapytaj</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Cofnij</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Przywróć pliki zmienione przez to uruchomienie. Nic nie zostanie nadpisane.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Otwórz to uruchomienie w historii: każdy krok i co zrobił</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Uruchom ponownie</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Skopiuj krótkie podsumowanie tego uruchomienia</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} o {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} o {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Zmień, kiedy się uruchamia</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>Włączone: {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automatyzacja dla {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Włącz lub wyłącz tę automatyzację</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Rozmiar kafelków</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Jak duże są kafelki skrótów w launchpadzie</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Rozmiar kafelków</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Mały</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Średni</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Duży</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Koloruj kafelki według</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Rodzina pokazuje, czego dotyczy skrót: plików, tekstu czy komputera</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Koloruj kafelki według</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Rodzina</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Moje kolory</value>
+  </data>
 </root>

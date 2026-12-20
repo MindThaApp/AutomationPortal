@@ -44,7 +44,7 @@ public class SettingsLayoutTests
     public void Every_appearance_setting_is_listed_and_the_colour_picker_shows_ten_distinct_colours()
     {
         var names = SettingsLayout.In(SettingsSection.Appearance).Select(i => i.Name).ToList();
-        foreach (var key in new[] { "SettingsPage_AccentColour", "SettingsPage_WindowBackground", "SettingsPage_Corners", "SettingsPage_Density", "SettingsPage_TextSize", "SettingsPage_Motion", "SettingsPage_TileLook", "SettingsPage_ResetAppearance" })
+        foreach (var key in new[] { "SettingsPage_AccentColour", "SettingsPage_WindowBackground", "SettingsPage_Corners", "SettingsPage_Density", "SettingsPage_TextSize", "SettingsPage_Motion", "SettingsPage_TileLook", "SettingsPage_TileSize", "SettingsPage_TileColour", "SettingsPage_ResetAppearance" })
             Assert.Contains(Strings.Get(key), names);
         Assert.Contains("Theme", names);
         Assert.Equal(SettingsSection.Appearance, SettingsLayout.Sections[0].Section);
@@ -74,6 +74,11 @@ public class SettingsLayoutTests
         foreach (var v in Enum.GetValues<AutomationPortal.Core.Density>()) Assert.Contains(v.ToString(), density);
         foreach (var v in Enum.GetValues<AutomationPortal.Core.MotionSetting>()) Assert.Contains(v.ToString(), motion);
         foreach (var v in Enum.GetValues<AutomationPortal.Core.TileLook>()) Assert.Contains(v.ToString(), tiles);
+        var sizes = Tags(xaml, "TileSizeBox"); var colouring = Tags(xaml, "TileColourBox");
+        foreach (var v in Enum.GetValues<AutomationPortal.Core.TileSize>()) Assert.Contains(v.ToString(), sizes);
+        foreach (var v in Enum.GetValues<AutomationPortal.Core.TileColouring>()) Assert.Contains(v.ToString(), colouring);
+        Assert.Equal(("Medium", "Family"), Pages.SettingsPage.TileTags(new AutomationPortal.Core.AppSettings()));
+        Assert.Equal(("Large", "MyColours"), Pages.SettingsPage.TileTags(new AutomationPortal.Core.AppSettings { TileSize = AutomationPortal.Core.TileSize.Large, TileColouring = AutomationPortal.Core.TileColouring.MyColours }));
 
         // Selecting by tag lands on the matching item, and an unknown tag falls back to the first.
         SharedSta.Run(() =>

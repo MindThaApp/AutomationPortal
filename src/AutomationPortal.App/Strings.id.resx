@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Deskripsikan (butuh AI): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Alur hari</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Tutup alur hari</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Tutup alur hari (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Status alur hari</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Mengapa riwayat jalankan tidak dapat dibaca</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Salin detail</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Salin apa yang salah untuk ditempel di masukan</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Saat sesuatu terjadi</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Membaca jalankan hari ini…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Membaca jalankan hari ini…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Riwayat jalankan tidak dapat dibaca, jadi jalankan sebelumnya tidak ditampilkan. Otomatisasi tetap berjalan.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} dijalankan hari ini · {1} lagi</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} dijalankan hari ini · tidak ada jadwal lain</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} dijalankan pada {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Belum ada yang berjalan hari ini · {0} lagi</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} terjadwal pada {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Belum ada yang dijalankan. Setiap jalankan muncul di sini dengan apa yang dilakukannya.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Tidak ada yang berjalan hari ini dan tidak ada jadwal lain.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Tidak ada yang berjalan pada {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Tidak ada jadwal pada {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Otomatisasi terjadwal tidak akan berjalan sampai Anda melanjutkan.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Tidak ada jadwal hari ini</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Hari sebelumnya</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Hari berikutnya</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Hari sebelumnya (Alt+Kiri)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Alur mundur hingga 7 hari. Semua riwayat berisi setiap jalankan.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Hari berikutnya (Alt+Kanan)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Alur menampilkan 7 hari ke depan</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Kemarin</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Besok</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Baca ulang riwayat jalankan</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Otomatisasi baru</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Pilih pintasan dan kapan berjalan sendiri</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Semua riwayat</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Buka semua jalankan, dengan filter</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Otomatisasi</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Lihat dan ubah setiap otomatisasi</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Lanjutkan</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Biarkan otomatisasi berjalan sendiri lagi</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Buka hari</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Buka alur hari: apa yang berjalan hari ini dan apa berikutnya</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Alur hari: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Sekarang {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Sekarang</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Dijalankan</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Tidak selesai</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Anda menghentikannya</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Berhenti sendiri</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>tanya saya dulu</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Urungkan</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Kembalikan file yang diubah jalankan ini. Tidak ada yang ditimpa.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Buka jalankan ini di riwayat: setiap langkah dan hasilnya</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Jalankan lagi</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Salin ringkasan singkat jalankan ini</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} pukul {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} pukul {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Ubah kapan berjalan</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} aktif</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Otomatisasi untuk {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Aktifkan atau nonaktifkan otomatisasi ini</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Ukuran ubin</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Seberapa besar ubin pintasan di launchpad</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Ukuran ubin</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Kecil</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Besar</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Warnai ubin menurut</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Keluarga menunjukkan apa yang disentuh pintasan: file, teks, atau PC Anda</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Warnai ubin menurut</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Keluarga</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Warna saya</value>
+  </data>
 </root>

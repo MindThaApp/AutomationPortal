@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Beschrijven (AI nodig): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Dagstroom</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Dagstroom sluiten</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Dagstroom sluiten (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Status van de dagstroom</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Waarom de uitvoeringsgeschiedenis niet kon worden gelezen</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Details kopiëren</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Kopiëren wat er misging, om in feedback te plakken</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Als er iets gebeurt</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Uitvoeringen van vandaag lezen…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Uitvoeringen van deze dag lezen…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>De uitvoeringsgeschiedenis kon niet worden gelezen, dus eerdere uitvoeringen worden niet getoond. Automatiseringen blijven werken.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} vandaag uitgevoerd · nog {1} te gaan</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} vandaag uitgevoerd · verder niets gepland</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} uitgevoerd op {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Vandaag is nog niets uitgevoerd · nog {0} te gaan</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} gepland op {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Er is nog niets uitgevoerd. Elke uitvoering verschijnt hier met wat ze deed.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Vandaag is niets uitgevoerd en er is verder niets gepland.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Op {0} is niets uitgevoerd</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Op {0} is niets gepland</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Geplande automatiseringen lopen pas weer als je hervat.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Vandaag niets gepland</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Vorige dag</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Volgende dag</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Vorige dag (Alt+Links)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>De stroom gaat 7 dagen terug. De volledige geschiedenis heeft elke uitvoering.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Volgende dag (Alt+Rechts)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>De stroom kijkt 7 dagen vooruit</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Gisteren</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Morgen</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>De uitvoeringsgeschiedenis opnieuw lezen</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Nieuwe automatisering</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Kies een snelkoppeling en wanneer die vanzelf loopt</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Alle geschiedenis</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Alle uitvoeringen openen, met filters</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automatiseringen</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Elke automatisering bekijken en wijzigen</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Hervatten</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Automatiseringen weer vanzelf laten lopen</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Dag openen</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>De dagstroom openen: wat vandaag liep en wat er nog komt</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Dagstroom: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Nu {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Nu</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Uitgevoerd</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Niet voltooid</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Door jou gestopt</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Zelf gestopt</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>eerst vragen</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Ongedaan maken</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>De bestanden terugzetten die deze uitvoering wijzigde. Er wordt niets overschreven.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Deze uitvoering openen in de geschiedenis: elke stap en wat die deed</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Opnieuw uitvoeren</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Een korte samenvatting van deze uitvoering kopiëren</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} om {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} om {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Wijzigen wanneer die loopt</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} aan</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automatisering voor {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Deze automatisering in- of uitschakelen</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Tegelgrootte</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Hoe groot de snelkoppelingstegels op het launchpad zijn</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Tegelgrootte</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Klein</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Middel</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Groot</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Tegels kleuren op</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Familie toont wat een snelkoppeling raakt: bestanden, tekst of je pc</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Tegels kleuren op</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Mijn kleuren</value>
+  </data>
 </root>

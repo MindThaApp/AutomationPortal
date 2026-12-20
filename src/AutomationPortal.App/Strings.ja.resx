@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>説明して作成 (AI の設定が必要): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>1 日の流れ</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>1 日の流れを閉じる</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>1 日の流れを閉じる (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>1 日の流れの状態</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>実行履歴を読み込めなかった理由</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>詳細をコピー</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>問題の内容をコピーしてフィードバックに貼り付ける</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>何かが起きたとき</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>今日の実行を読み込み中…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>この日の実行を読み込み中…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>実行履歴を読み込めないため、過去の実行は表示されません。自動化は引き続き動作します。</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>今日 {0} 件実行 · あと {1} 件</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>今日 {0} 件実行 · 他の予定はありません</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{1} に {0} 件実行</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>今日はまだ何も実行されていません · あと {0} 件</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{1} に {0} 件の予定</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>まだ何も実行されていません。実行するたびに、その内容がここに表示されます。</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>今日は何も実行されず、他の予定もありません。</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0} は何も実行されませんでした</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0} の予定はありません</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}。再開するまで、予定された自動化は実行されません。</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>今日の予定はありません</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>前の日</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>次の日</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>前の日 (Alt+←)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>7 日前までさかのぼれます。すべての実行は履歴全体にあります。</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>次の日 (Alt+→)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>7 日先まで表示できます</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>明日</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>実行履歴をもう一度読み込む</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>新しい自動化</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>ショートカットと自動で実行するタイミングを選ぶ</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>履歴全体</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>すべての実行をフィルター付きで開く</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>すべての自動化を表示して変更する</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>自動化が再び自動で実行されるようにする</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>1 日を開く</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>1 日の流れを開く: 今日実行されたものと次に来るもの</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>1 日の流れ: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>現在 {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>実行済み</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>完了しませんでした</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>あなたが停止</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>自動で停止</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>先に確認</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>この実行で変更されたファイルを元に戻します。上書きはしません。</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>実行履歴でこの実行を開く: 各ステップとその内容</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>もう一度実行</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>この実行の短い概要をコピー</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}、{2} に {1}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0}、{1}、{2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>実行タイミングを変更</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} 件オン</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>{0} の自動化</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>この自動化をオンまたはオフにする</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>タイルのサイズ</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>ランチパッドのショートカット タイルの大きさ</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>タイルのサイズ</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>タイルの色分け</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>ファミリーはショートカットの対象を示します: ファイル、テキスト、PC</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>タイルの色分け</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>ファミリー</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>自分の色</value>
+  </data>
 </root>

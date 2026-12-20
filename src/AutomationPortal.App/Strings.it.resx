@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Descrivi (serve l’IA): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Flusso del giorno</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Chiudi il flusso del giorno</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Chiudi il flusso del giorno (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Stato del flusso del giorno</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Perché non è stato possibile leggere la cronologia</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Copia dettagli</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Copia cosa è andato storto, da incollare nel feedback</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Quando succede qualcosa</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Lettura delle esecuzioni di oggi…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Lettura delle esecuzioni di questo giorno…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Impossibile leggere la cronologia delle esecuzioni: le esecuzioni passate non sono mostrate. Le automazioni continuano a funzionare.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} eseguite oggi · {1} ancora in arrivo</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} eseguite oggi · nient’altro in programma</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} eseguite il {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Oggi non è ancora stato eseguito nulla · {0} in arrivo</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} in programma il {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Non è ancora stato eseguito nulla. Ogni esecuzione appare qui con ciò che ha fatto.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Oggi non è stato eseguito nulla e non c’è altro in programma.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Il {0} non è stato eseguito nulla</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Nulla in programma il {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Le automazioni pianificate non partiranno finché non riprendi.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Niente in programma oggi</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Giorno precedente</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Giorno successivo</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Giorno precedente (Alt+Sinistra)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Il flusso risale a 7 giorni fa. La cronologia completa ha ogni esecuzione.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Giorno successivo (Alt+Destra)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Il flusso mostra i prossimi 7 giorni</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Oggi</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Ieri</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Domani</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Rileggi la cronologia delle esecuzioni</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Nuova automazione</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Scegli una scorciatoia e quando parte da sola</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Tutta la cronologia</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Apri tutte le esecuzioni, con filtri</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automazioni</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Vedi e modifica ogni automazione</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Riprendi</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Lascia che le automazioni ripartano da sole</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Apri giorno</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Apri il flusso del giorno: cosa è stato eseguito oggi e cosa viene dopo</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Flusso del giorno: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Ora {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Eseguita</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Non completata</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>L’hai fermata tu</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Si è fermata da sola</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>chiedimi prima</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Rimetti a posto i file modificati da questa esecuzione. Nulla viene sovrascritto.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Dettagli</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Apri questa esecuzione nella cronologia: ogni passaggio e cosa ha fatto</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Esegui di nuovo</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Copia un breve riepilogo di questa esecuzione</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} alle {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} alle {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Cambia quando parte</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} attive</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automazione per {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Attiva o disattiva questa automazione</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Dimensione dei riquadri</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Quanto sono grandi i riquadri delle scorciatoie nel launchpad</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Dimensione dei riquadri</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Piccola</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Colora i riquadri per</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Famiglia mostra cosa tocca una scorciatoia: file, testo o il PC</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Colora i riquadri per</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Famiglia</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>I miei colori</value>
+  </data>
 </root>

@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Descrever (requer IA): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Linha do dia</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Fechar a linha do dia</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Fechar a linha do dia (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Status da linha do dia</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Por que o histórico de execuções não pôde ser lido</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Copiar detalhes</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Copiar o que deu errado, para colar no feedback</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Quando algo acontece</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Lendo as execuções de hoje…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Lendo as execuções deste dia…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Não foi possível ler o histórico de execuções, então as anteriores não aparecem. As automações continuam funcionando.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} executados hoje · faltam {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} executados hoje · nada mais agendado</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} executados em {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Nada foi executado hoje · faltam {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} agendados em {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Nada foi executado ainda. Cada execução aparece aqui com o que fez.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Nada foi executado hoje e não há mais nada agendado.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Nada foi executado em {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Nada agendado em {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. As automações agendadas não vão rodar até você retomar.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Nada agendado hoje</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Dia anterior</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Próximo dia</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Dia anterior (Alt+Esquerda)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>A linha volta 7 dias. Todo o histórico tem cada execução.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Próximo dia (Alt+Direita)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>A linha mostra 7 dias à frente</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Ontem</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Amanhã</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Ler o histórico de execuções de novo</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Nova automação</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Escolha um atalho e quando ele roda sozinho</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Todo o histórico</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Abrir todas as execuções, com filtros</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automações</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Ver e alterar cada automação</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Deixar as automações rodarem sozinhas de novo</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Abrir o dia</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Abrir a linha do dia: o que rodou hoje e o que vem a seguir</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Linha do dia: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Agora {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Agora</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Executado</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Não terminou</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Você parou</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Parou sozinho</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>perguntar antes</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Devolver os arquivos que esta execução alterou. Nada é substituído.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Detalhes</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Abrir esta execução no histórico: cada etapa e o que fez</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Executar de novo</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Copiar um breve resumo desta execução</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} às {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} às {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Alterar quando roda</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} ativas</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automação de {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Ativar ou desativar esta automação</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Tamanho dos blocos</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Tamanho dos blocos de atalhos no launchpad</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Tamanho dos blocos</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Pequeno</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Médio</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Colorir blocos por</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Família mostra o que um atalho afeta: arquivos, texto ou seu PC</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Colorir blocos por</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Família</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Minhas cores</value>
+  </data>
 </root>

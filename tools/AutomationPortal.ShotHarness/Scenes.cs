@@ -1,7 +1,8 @@
 namespace AutomationPortal.ShotHarness;
 
 /// <summary>One screenshot: the command-line switch that opens the page, which window to take, and how long to let it settle.</summary>
-internal sealed record Scene(string Name, string Args, int SettleMs = 1500, string? TitleContains = null, bool Overlay = false);
+/// <param name="Fresh">Seed shortcuts only: no automations and no runs yet (first-run states).</param>
+internal sealed record Scene(string Name, string Args, int SettleMs = 1500, string? TitleContains = null, bool Overlay = false, bool Fresh = false);
 
 /// <summary>A named group of scenes with the file name each is saved under and a window size.</summary>
 internal sealed record ShotSet(string Name, int Width, int Height, (string Scene, string File)[] Items);
@@ -12,6 +13,7 @@ internal static class Scenes
     {
         new("library", "--show library"),
         new("pinned", "--show pinned"),
+        new("home-fresh", "--show library", Fresh: true),
         new("search", "--show search:tidy"),
         new("automations", "--show automations"),
         new("snippets", "--show snippets"),

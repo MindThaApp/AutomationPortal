@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>설명해서 만들기 (AI 설정 필요): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>하루 흐름</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>하루 흐름 닫기</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>하루 흐름 닫기 (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>하루 흐름 상태</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>실행 기록을 읽을 수 없는 이유</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>세부 정보 복사</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>문제 내용을 복사해 피드백에 붙여 넣기</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>무언가 일어날 때</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>오늘 실행을 읽는 중…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>이날의 실행을 읽는 중…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>실행 기록을 읽을 수 없어 지난 실행이 표시되지 않습니다. 자동화는 계속 실행됩니다.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>오늘 {0}개 실행 · {1}개 남음</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>오늘 {0}개 실행 · 다른 예약 없음</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{1}에 {0}개 실행</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>오늘은 아직 실행된 것이 없음 · {0}개 남음</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{1}에 {0}개 예약</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>아직 실행된 것이 없습니다. 실행할 때마다 한 일이 여기에 표시됩니다.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>오늘은 실행된 것이 없고 다른 예약도 없습니다.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0}에는 실행된 것이 없음</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0}에는 예약이 없음</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. 다시 시작할 때까지 예약된 자동화는 실행되지 않습니다.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>오늘 예약 없음</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>이전 날</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>다음 날</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>이전 날 (Alt+왼쪽)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>흐름은 7일 전까지 볼 수 있습니다. 전체 기록에 모든 실행이 있습니다.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>다음 날 (Alt+오른쪽)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>흐름은 7일 후까지 볼 수 있습니다</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>어제</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>내일</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>실행 기록 다시 읽기</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>새 자동화</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>바로 가기와 자동 실행 시점 선택</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>전체 기록</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>모든 실행을 필터와 함께 열기</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>자동화</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>모든 자동화 보기 및 변경</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>다시 시작</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>자동화가 다시 자동으로 실행되도록 하기</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>하루 열기</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>하루 흐름 열기: 오늘 실행된 것과 다음에 올 것</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>하루 흐름: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>지금 {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>지금</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>실행됨</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>완료되지 않음</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>직접 중지함</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>스스로 중지됨</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>먼저 묻기</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>실행 취소</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>이 실행이 변경한 파일을 되돌립니다. 아무것도 덮어쓰지 않습니다.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>세부 정보</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>실행 기록에서 이 실행 열기: 각 단계와 한 일</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>다시 실행</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>이 실행의 짧은 요약 복사</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {2}에 {1}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>실행 시점 변경</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0}개 켜짐</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>{0} 자동화</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>이 자동화 켜기 또는 끄기</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>타일 크기</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>런치패드의 바로 가기 타일 크기</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>타일 크기</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>작게</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>크게</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>타일 색 기준</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>패밀리는 바로 가기가 다루는 대상을 보여 줍니다: 파일, 텍스트 또는 PC</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>타일 색 기준</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>패밀리</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>내 색</value>
+  </data>
 </root>

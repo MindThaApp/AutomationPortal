@@ -23,7 +23,11 @@ public partial class LaunchpadPage : UserControl, IAppPage
     {
         _host = host;
         InitializeComponent();
-        Loaded += (_, _) => { Subscribe(); Refresh(); };
+        Stream.Attach(host);
+        Stream.OpenRequested += (_, _) => SetStreamOverlay(true);
+        Stream.CloseRequested += (_, _) => SetStreamOverlay(false);
+        SizeChanged += (_, _) => UpdateStreamLayout();
+        Loaded += (_, _) => { Subscribe(); Refresh(); UpdateStreamLayout(); };
         Unloaded += (_, _) => Unsubscribe();
     }
 
@@ -107,6 +111,39 @@ public partial class LaunchpadPage : UserControl, IAppPage
     {
         try { return ShortcutAiService.IsReady(_host.Services); }
         catch (Exception ex) when (ex is InvalidOperationException or NullReferenceException) { return false; }
+    }
+
+    private bool _streamOverlay;
+
+    /// <summary>Below 900 px window width the stream folds into a 48 px rail; opening it lays it over the launchpad.</summary>
+    private void UpdateStreamLayout()
+    {
+        var width = Window.GetWindow(this)?.ActualWidth ?? ActualWidth;
+        var narrow = width > 0 && width < DayStreamStateModel.NarrowBelow;
+        if (!narrow) _streamOverlay = false;
+        StreamColumn.Width = new GridLength(narrow ? 48 + 16 + 8 : 360 + 16);
+        var overlay = narrow && _streamOverlay;
+        Grid.SetColumn(Stream, overlay ? 0 : 1);
+        Grid.SetColumnSpan(Stream, overlay ? 2 : 1);
+        Stream.Width = narrow && !overlay ? 48 : 360;
+        Panel.SetZIndex(Stream, overlay ? 10 : 0);
+        Stream.Effect = overlay ? AutomationPortal.Editor.HighContrast.Shadow(24, 4, 0.22) : null;
+        Stream.SetLayout(narrow, overlay);
+    }
+
+    private void SetStreamOverlay(bool open)
+    {
+        if (_streamOverlay == open) return;
+        _streamOverlay = open;
+        UpdateStreamLayout();
+        if (open)
+        {
+            // Slides in from the rail's side with the shared settle curve; reduced motion makes it a short fade.
+            AutomationPortal.Editor.Motion.Animate(StreamSlide, System.Windows.Media.TranslateTransform.XProperty, 24, 0, AutomationPortal.Editor.MotionRole.EnterLong);
+            AutomationPortal.Editor.Motion.Animate(Stream, OpacityProperty, 0, 1, AutomationPortal.Editor.MotionRole.EnterLong);
+            Dispatcher.BeginInvoke(() => Stream.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First)), System.Windows.Threading.DispatcherPriority.Input);
+        }
+        else Dispatcher.BeginInvoke(() => Stream.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First)), System.Windows.Threading.DispatcherPriority.Input);
     }
 
     private void OnShelfClick(object sender, RoutedEventArgs e)

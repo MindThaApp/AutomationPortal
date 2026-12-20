@@ -19,8 +19,8 @@ public partial class ShortcutTile : UserControl
         InitializeComponent();
         Loaded += (_, _) => { if (!ShowMoreButton) MoreButton.Visibility = Visibility.Collapsed; };
         DataContextChanged += OnDataContextChanged;
-        Loaded += (_, _) => AutomationPortal.Editor.HighContrast.Changed += OnHighContrastChanged;
-        Unloaded += (_, _) => AutomationPortal.Editor.HighContrast.Changed -= OnHighContrastChanged;
+        Loaded += (_, _) => { AutomationPortal.Editor.HighContrast.Changed += OnHighContrastChanged; AutomationPortal.Editor.AppearanceTokens.Applied += OnAppearanceApplied; ApplyAppearance(); };
+        Unloaded += (_, _) => { AutomationPortal.Editor.HighContrast.Changed -= OnHighContrastChanged; AutomationPortal.Editor.AppearanceTokens.Applied -= OnAppearanceApplied; };
         Root.MouseEnter += (_, _) => { ShowMore(true); Hover(true); UpdateActions(); };
         Root.MouseLeave += (_, _) => { if (!MoreButton.IsKeyboardFocused) ShowMore(false); Hover(false); UpdateActions(); };
         Root.IsKeyboardFocusWithinChanged += (_, _) => UpdateActions();
@@ -241,12 +241,19 @@ public partial class ShortcutTile : UserControl
         }
         else
         {
-            // Library tiles take their colour from what they touch; the Quick Panel keeps the colour the person chose.
-            Chip.SetResourceReference(Border.BackgroundProperty, explicitActions ? ShortcutFamilies.BrushKey(t.Family) : t.CategoryKey);
+            // Library tiles take their colour from what they touch (unless Appearance says "My colours"); the Quick Panel keeps the colour the person chose.
+            Chip.SetResourceReference(Border.BackgroundProperty, explicitActions && ColourByFamily ? ShortcutFamilies.BrushKey(t.Family) : t.CategoryKey);
             FamilyChip.SetResourceReference(Border.BackgroundProperty, ShortcutFamilies.TintKey(t.Family));
             FamilyChip.BorderBrush = Brushes.Transparent;
             GlyphIcon.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, "FlowChipForeground");
         }
+        FamilyGlyph.Symbol = t.Family switch
+        {
+            ShortcutFamily.Files => Wpf.Ui.Controls.SymbolRegular.Document16,
+            ShortcutFamily.Text => Wpf.Ui.Controls.SymbolRegular.TextT16,
+            _ => Wpf.Ui.Controls.SymbolRegular.Desktop16,
+        };
+        FitInfoRow();
         SelectRing.Visibility = t.IsSelected ? Visibility.Visible : Visibility.Collapsed;
         UpdateActions();
         // High contrast has no tint: the thicker accent border carries the selection.
@@ -317,6 +324,37 @@ public partial class ShortcutTile : UserControl
         else if (e.PropertyName == nameof(ShortcutTileViewModel.State) && Tile is { } st) ApplyBadge(st.State, animate: true);
         else if (e.PropertyName == nameof(ShortcutTileViewModel.ProgressText)) UpdateProgressLine();
         else if (e.PropertyName is nameof(ShortcutTileViewModel.IsSelected) or nameof(ShortcutTileViewModel.Family) or nameof(ShortcutTileViewModel.CategoryKey) or nameof(ShortcutTileViewModel.Name)) ApplyAppearance();
+    }
+
+    /// <summary>The Appearance option "Colour tiles by": family (the default) or the colour picked for each shortcut.</summary>
+    private static bool ColourByFamily => Application.Current?.TryFindResource("DsTileColourByFamily") is not false;
+
+    private void OnAppearanceApplied() => Dispatcher.BeginInvoke(ApplyAppearance);
+
+    private void OnInfoRowSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged) FitInfoRow();
+    }
+
+    /// <summary>Family chip and hotkey side by side without cutting either off: the chip drops to its glyph when its name doesn't fit (see <see cref="TileInfoFit"/>).</summary>
+    private void FitInfoRow()
+    {
+        if (InfoRow.Visibility != Visibility.Visible || InfoRow.ActualWidth <= 0) return;
+        var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        KeycapText.MaxWidth = double.PositiveInfinity;
+        FamilyText.Visibility = Visibility.Visible; FamilyGlyph.Visibility = Visibility.Collapsed;
+        FamilyChip.Measure(any);
+        var chipName = FamilyChip.DesiredSize.Width;
+        FamilyText.Visibility = Visibility.Collapsed; FamilyGlyph.Visibility = Visibility.Visible;
+        FamilyChip.Measure(any);
+        var chipGlyph = FamilyChip.DesiredSize.Width;
+        var key = 0.0;
+        if (Keycap.Visibility == Visibility.Visible) { Keycap.Measure(any); key = Keycap.DesiredSize.Width; }   // includes its 6 px left margin, the gap
+        var (chip, keyMax) = TileInfoFit.Fit(InfoRow.ActualWidth, chipName, chipGlyph, key, 0);
+        FamilyText.Visibility = chip == ChipFit.Name ? Visibility.Visible : Visibility.Collapsed;
+        FamilyGlyph.Visibility = chip == ChipFit.Glyph ? Visibility.Visible : Visibility.Collapsed;
+        var chrome = Keycap.Margin.Left + Keycap.Padding.Left + Keycap.Padding.Right + Keycap.BorderThickness.Left + Keycap.BorderThickness.Right;
+        KeycapText.MaxWidth = double.IsInfinity(keyMax) ? double.PositiveInfinity : Math.Max(0, keyMax - chrome);
     }
 
     private void UpdateProgressLine() =>

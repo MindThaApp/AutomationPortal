@@ -68,4 +68,9 @@
     <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="Transparent" />
     <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="Transparent" />
     <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="Transparent" />
+    <!-- Text and glyphs on a family square (HighContrast.cs sets the same at run time over the app's white) -->
+    <SolidColorBrush x:Key="FlowChipForeground" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
+    <!-- Day stream: the Now bubble is the system selection pair; the line itself is the link colour (FlowIdentityBrush) -->
+    <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
 </ResourceDictionary>

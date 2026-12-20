@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:AutomationPortal.App"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:ctl="clr-namespace:AutomationPortal.App.Controls"
              Focusable="False" Foreground="{DynamicResource DsTextPrimaryBrush}">
     <UserControl.Resources>
         <!-- One shelf of the switcher: icon, label and a count. The selected shelf takes the identity colour (Flow violet) as a tint, text and a system-colour border in high contrast. -->
@@ -39,6 +40,12 @@
         </Style>
     </UserControl.Resources>
 
+    <!-- Space and time side by side: the launchpad (shelves and tiles) and the day stream (what ran, what comes next) -->
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="200" />
+            <ColumnDefinition x:Name="StreamColumn" Width="376" />
+        </Grid.ColumnDefinitions>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -97,5 +104,13 @@
 
         <!-- The shelf itself: the existing Library, Snippets and Gallery pages, hosted -->
         <ContentPresenter x:Name="Host" Grid.Row="1" />
+    </Grid>
+
+        <!-- The day stream: 360 px beside the tiles; a 48 px rail below 900 px window width, opened as an overlay -->
+        <ctl:DayStream x:Name="Stream" Grid.Column="1" Width="360" Margin="0,16,16,16" HorizontalAlignment="Right" RenderTransformOrigin="1,0.5">
+            <ctl:DayStream.RenderTransform>
+                <TranslateTransform x:Name="StreamSlide" />
+            </ctl:DayStream.RenderTransform>
+        </ctl:DayStream>
     </Grid>
 </UserControl>

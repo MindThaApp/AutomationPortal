@@ -47,19 +47,52 @@ public class NeutralTileTests
         app.Resources = d;
     }
 
-    private static ShortcutTile NewTile(out List<string> raised)
+    // The default (Medium) tile slot: a 132 x 112 card plus its margins.
+    private static readonly Size MediumSlot = new(AutomationPortal.Editor.AppearanceTokens.MediumTileWidth, AutomationPortal.Editor.AppearanceTokens.MediumTileHeight);
+
+    private static ShortcutTile NewTile(out List<string> raised, string? hotkey = null)
     {
         NewApp();
         var log = new List<string>();
-        var tile = new ShortcutTile { DataContext = new ShortcutTileViewModel(new Shortcut { Name = "Tidy downloads", Description = "Sorts the folder", Color = "mint" }, explicitActions: true) };
+        var tile = new ShortcutTile { DataContext = new ShortcutTileViewModel(new Shortcut { Name = "Tidy downloads", Description = "Sorts the folder", Color = "mint", Hotkey = hotkey }, explicitActions: true) };
         tile.RunRequested += (_, _) => log.Add("run");
         tile.SelectRequested += (_, _) => log.Add("select");
         tile.EditRequested += (_, _) => log.Add("edit");
-        tile.Measure(new Size(182, 156));
-        tile.Arrange(new Rect(0, 0, 182, 156));
-        tile.UpdateLayout();
+        for (var i = 0; i < 3; i++)
+        {
+            tile.Measure(MediumSlot);
+            tile.Arrange(new Rect(MediumSlot));
+            tile.UpdateLayout();
+        }
         raised = log;
         return tile;
+    }
+
+    [Fact]
+    public void At_the_default_size_the_family_chip_and_the_hotkey_never_overlap_or_spill_out()
+    {
+        OnSta(() =>
+        {
+            foreach (var key in new[] { "Ctrl+Alt+G", "Ctrl+Alt+Shift+F12" })
+            {
+                var tile = NewTile(out _, key);
+                var row = (FrameworkElement)tile.FindName("InfoRow");
+                var chip = (FrameworkElement)tile.FindName("FamilyChip");
+                var keycap = (FrameworkElement)tile.FindName("Keycap");
+                Assert.True(row.ActualWidth > 0);
+                Assert.Equal(Visibility.Visible, keycap.Visibility);
+                var chipRight = chip.TranslatePoint(new Point(chip.ActualWidth, 0), row).X;
+                var keyLeft = keycap.TranslatePoint(new Point(0, 0), row).X;
+                var keyRight = keycap.TranslatePoint(new Point(keycap.ActualWidth, 0), row).X;
+                Assert.True(chipRight <= keyLeft + 0.5, $"{key}: chip ends at {chipRight}, keycap starts at {keyLeft}");
+                Assert.True(keyRight <= row.ActualWidth + 0.5, $"{key}: keycap ends at {keyRight} of {row.ActualWidth}");
+                Assert.True(chip.TranslatePoint(new Point(0, 0), row).X >= -0.5);
+                // When the name can't fit beside the key it gives way to the family glyph, and the name stays in the tooltip and the chip's name.
+                var text = (FrameworkElement)tile.FindName("FamilyText");
+                var glyph = (FrameworkElement)tile.FindName("FamilyGlyph");
+                Assert.NotEqual(text.Visibility == Visibility.Visible, glyph.Visibility == Visibility.Visible);
+            }
+        });
     }
 
     private static void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

@@ -55,6 +55,10 @@ public sealed class AppSettings
     public MotionSetting MotionMode { get; set; }
     [JsonConverter(typeof(TolerantEnumConverter<TileLook>))]
     public TileLook TileLook { get; set; }
+    [JsonConverter(typeof(TolerantEnumConverter<TileSize>))]
+    public TileSize TileSize { get; set; }
+    [JsonConverter(typeof(TolerantEnumConverter<TileColouring>))]
+    public TileColouring TileColouring { get; set; }
 
     /// <summary>Puts every Appearance setting (theme included) back to its default. Nothing else changes.</summary>
     public void ResetAppearance()
@@ -68,6 +72,8 @@ public sealed class AppSettings
         TextScale = AppearanceMath.DefaultTextScale;
         MotionMode = MotionSetting.FollowWindows;
         TileLook = TileLook.Cards;
+        TileSize = TileSize.Medium;
+        TileColouring = TileColouring.Family;
     }
 
     /// <summary>The "Start here" row on the library has been hidden.</summary>

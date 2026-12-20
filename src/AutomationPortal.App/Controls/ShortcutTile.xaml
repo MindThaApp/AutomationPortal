@@ -71,17 +71,19 @@
                 <!-- Keeps room for the Run and Edit row that sits over the bottom of the tile -->
                 <Border Grid.Row="2" Grid.ColumnSpan="4" Margin="0,6,0,0" Height="{Binding ActualHeight, ElementName=Actions}" IsHitTestVisible="False" />
                 <!-- At rest the bottom row says what the shortcut touches (family) and its hotkey; Run and Edit take its place on hover and selection. -->
-                <Grid x:Name="InfoRow" Grid.Row="2" Grid.ColumnSpan="4" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                <Grid x:Name="InfoRow" Grid.Row="2" Grid.ColumnSpan="4" VerticalAlignment="Bottom" IsHitTestVisible="False" SizeChanged="OnInfoRowSizeChanged">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <Border x:Name="FamilyChip" HorizontalAlignment="Left" VerticalAlignment="Bottom" Padding="6,1" BorderThickness="1" CornerRadius="{DynamicResource DsRadiusControl}" BorderBrush="Transparent"
                             AutomationProperties.Name="{Binding FamilyName}" AutomationProperties.HelpText="{Binding FamilyTip}">
+                        <!-- The name when it fits beside the hotkey; otherwise the family's glyph alone (TileInfoFit), never a cut-off name -->
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding FamilyName}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <ui:SymbolIcon x:Name="FamilyGlyph" FontSize="14" Foreground="{DynamicResource DsTextPrimaryBrush}" VerticalAlignment="Center" Visibility="Collapsed" Margin="0,2" />
+                            <TextBlock x:Name="FamilyText" Text="{Binding FamilyName}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Border>
                     <Border x:Name="Keycap" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="5,1" BorderThickness="1" CornerRadius="4" Margin="6,0,0,0"
                             BorderBrush="{DynamicResource DsStrokeLipBrush}" Background="{DynamicResource DsHoverBrush}" AutomationProperties.Name="{Binding HotkeyText}">
-                        <TextBlock Text="{Binding HotkeyText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxWidth="86" />
+                        <TextBlock x:Name="KeycapText" Text="{Binding HotkeyText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
                     </Border>
                 </Grid>
             </Grid>

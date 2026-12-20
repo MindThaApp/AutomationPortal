@@ -3135,4 +3135,226 @@
   <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
     <value>Beskriv (kräver AI): {0}</value>
   </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Dagsflöde</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Stäng dagsflödet</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Stäng dagsflödet (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Dagsflödets status</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Varför körningshistoriken inte kunde läsas</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Kopiera detaljer</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Kopiera vad som gick fel, för att klistra in i feedback</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>När något händer</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Läser dagens körningar…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Läser den här dagens körningar…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Körningshistoriken kunde inte läsas, så tidigare körningar visas inte. Automatiseringar körs ändå.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>{0} kördes i dag · {1} återstår</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>{0} kördes i dag · inget mer schemalagt</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{0} kördes {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Inget har körts i dag · {0} återstår</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{0} schemalagda {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Inget har körts än. Varje körning visas här med vad den gjorde.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Inget kördes i dag och inget mer är schemalagt.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>Inget kördes {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>Inget är schemalagt {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Schemalagda automatiseringar körs inte förrän du återupptar.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Inget schemalagt i dag</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Föregående dag</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Nästa dag</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Föregående dag (Alt+Vänster)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Flödet går 7 dagar bakåt. Hela historiken har varje körning.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Nästa dag (Alt+Höger)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Flödet visar 7 dagar framåt</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>I går</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>I morgon</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Läs körningshistoriken igen</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Ny automatisering</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Välj en genväg och när den körs av sig själv</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>All historik</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Öppna alla körningar, med filter</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automatiseringar</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Se och ändra varje automatisering</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Återuppta</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Låt automatiseringar köras av sig själva igen</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Öppna dagen</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Öppna dagsflödet: vad som kördes i dag och vad som kommer</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Dagsflöde: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Nu {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Nu</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Kördes</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Blev inte klar</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Du stoppade den</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Stoppade sig själv</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>fråga mig först</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Ångra</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Lägg tillbaka filerna som den här körningen ändrade. Inget skrivs över.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Öppna körningen i körningshistoriken: varje steg och vad det gjorde</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Kör igen</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Kopiera en kort sammanfattning av körningen</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} kl. {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} kl. {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Ändra när den körs</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>{0} på</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automatisering för {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Slå på eller av den här automatiseringen</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Panelstorlek</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Hur stora genvägspanelerna är på startytan</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Panelstorlek</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Liten</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Mellan</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Stor</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Färglägg paneler efter</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Familj visar vad en genväg rör: filer, text eller din dator</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Färglägg paneler efter</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Familj</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Mina färger</value>
+  </data>
 </root>
