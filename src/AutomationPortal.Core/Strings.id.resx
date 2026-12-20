@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Kondisi hanya bisa dipakai di tempat yang membutuhkan perbandingan.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Gambar di clipboard</value></data>
 </root>

@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Koşullar yalnızca bir karşılaştırma beklenen yerlerde kullanılabilir.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Panodaki görüntü</value></data>
 </root>

@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Villkor kan bara användas där en jämförelse förväntas.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Bild i urklipp</value></data>
 </root>

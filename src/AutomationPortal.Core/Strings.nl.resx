@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Voorwaarden kunnen alleen worden gebruikt waar een vergelijking wordt verwacht.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Afbeelding op het klembord</value></data>
 </root>

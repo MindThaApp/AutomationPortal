@@ -32,13 +32,18 @@ public sealed class ClipboardService : IClipboardService
         }
     }
 
-    public Task<ContentValue> GetAsync() => RetryAsync(() =>
+    public Task<ContentValue> GetAsync() => ReadAsync(writeImageFile: true);
+
+    public Task<ContentValue> GetWithoutWritingAsync() => ReadAsync(writeImageFile: false);
+
+    private Task<ContentValue> ReadAsync(bool writeImageFile) => RetryAsync(() =>
     {
         if (Clipboard.ContainsFileDropList())
         {
             var paths = Clipboard.GetFileDropList().Cast<string>().ToList();
             if (paths.Count > 0) return ContentValue.Files(paths);
         }
+        if (Clipboard.ContainsImage() && !writeImageFile) return ClipboardPlaceholder.ImageOnClipboard();
         if (Clipboard.ContainsImage())
         {
             var image = Clipboard.GetImage();

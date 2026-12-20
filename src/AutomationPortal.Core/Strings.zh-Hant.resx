@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>條件只能用在需要比較的地方。</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>剪貼簿中的影像</value></data>
 </root>

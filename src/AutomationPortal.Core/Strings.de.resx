@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Bedingungen können nur dort verwendet werden, wo ein Vergleich erwartet wird.</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Bild in der Zwischenablage</value></data>
 </root>

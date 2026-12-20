@@ -238,8 +238,10 @@ public sealed class ShortcutRunner : IShortcutRunner
                 }
             case WhenNoInput.UseClipboard:
                 {
-                    var clip = await _services.Clipboard.GetAsync().ConfigureAwait(false);
-                    keep?.Record(PreviewPicks.InputKey, clip, PreviewPicks.ContentStampOf(clip));
+                    // A preview or Peek writes no file, so a clipboard image is only named; the real run reads it itself.
+                    var previewing = scope.Options.DryRun || scope.Options.Preview is not null;
+                    var clip = await (previewing ? _services.Clipboard.GetWithoutWritingAsync() : _services.Clipboard.GetAsync()).ConfigureAwait(false);
+                    if (!ClipboardPlaceholder.Is(clip)) keep?.Record(PreviewPicks.InputKey, clip, PreviewPicks.ContentStampOf(clip));
                     return clip;
                 }
             case WhenNoInput.StopAndSay:
@@ -349,7 +351,7 @@ public sealed class ShortcutRunner : IShortcutRunner
                 return planned;
             }
 
-            if (FilePreview.ReadOnlyActionIds.Contains(a.ActionId))
+            if (PeekClassification.RunsForReal(a.ActionId))
                 return await action.RunAsync(ctx).ConfigureAwait(false);
 
             var title = _registry.Describe(a.ActionId)?.Title ?? a.ActionId;
@@ -370,7 +372,7 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         var title = _registry.Describe(a.ActionId)?.Title ?? a.ActionId;
         if (action is IPlansFileChanges planner) return ExecStepAsync(a, input, rs, ctx => planner.PlanAsync(ctx, plan));
-        if (action is not null && FilePreview.ReadOnlyActionIds.Contains(a.ActionId)) return ExecStepAsync(a, input, rs, action.RunAsync);
+        if (action is not null && PeekClassification.RunsForReal(a.ActionId)) return ExecStepAsync(a, input, rs, action.RunAsync);
         plan.Add(new PlannedChange(FilePreview.DoesNotChangeFiles(a.ActionId) ? PlannedChangeKind.NotRun : PlannedChangeKind.CantPreview, title));
         rs.Scope.Outputs[a.Uid] = ContentValue.Empty;
         return Task.FromResult(ContentValue.Empty);

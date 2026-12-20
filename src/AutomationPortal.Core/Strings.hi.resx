@@ -108,4 +108,5 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>शर्तों का उपयोग केवल वहीं हो सकता है जहाँ तुलना अपेक्षित हो।</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>क्लिपबोर्ड पर छवि</value></data>
 </root>
