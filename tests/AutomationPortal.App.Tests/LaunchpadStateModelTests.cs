@@ -155,4 +155,14 @@ public class ShortcutFamilyTests
             Assert.NotEqual(ShortcutFamilies.TipKey(f), Strings.Get(ShortcutFamilies.TipKey(f)));
         }
     }
+
+    [Fact]
+    public void Text_and_PC_tiles_are_told_apart_without_colour_by_glyph_and_word()
+    {
+        Assert.NotEqual(ShortcutFamilies.GlyphOf(ShortcutFamily.Text), ShortcutFamilies.GlyphOf(ShortcutFamily.Pc));
+        Assert.NotEqual(Strings.Get(ShortcutFamilies.NameKey(ShortcutFamily.Text)), Strings.Get(ShortcutFamilies.NameKey(ShortcutFamily.Pc)));
+        var glyphs = Enum.GetValues<ShortcutFamily>().Select(ShortcutFamilies.GlyphOf).Distinct().Count();
+        Assert.Equal(Enum.GetValues<ShortcutFamily>().Length, glyphs);
+        Assert.Equal("DsTextSecondaryBrush", ShortcutFamilies.WordInkKey(ShortcutFamily.Text));
+    }
 }

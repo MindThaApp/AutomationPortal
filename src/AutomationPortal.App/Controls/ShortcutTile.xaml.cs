@@ -247,12 +247,12 @@ public partial class ShortcutTile : UserControl
             FamilyChip.BorderBrush = Brushes.Transparent;
             GlyphIcon.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, "FlowChipForeground");
         }
-        FamilyGlyph.Symbol = t.Family switch
+        FamilyGlyph.Symbol = ShortcutFamilies.GlyphOf(t.Family);
+        if (!AutomationPortal.Editor.HighContrast.Active)
         {
-            ShortcutFamily.Files => Wpf.Ui.Controls.SymbolRegular.Document16,
-            ShortcutFamily.Text => Wpf.Ui.Controls.SymbolRegular.TextT16,
-            _ => Wpf.Ui.Controls.SymbolRegular.Desktop16,
-        };
+            FamilyText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ShortcutFamilies.WordInkKey(t.Family));
+            FamilyGlyph.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, ShortcutFamilies.WordInkKey(t.Family));
+        }
         FitInfoRow();
         ScheduleFit();
         SelectRing.Visibility = t.IsSelected ? Visibility.Visible : Visibility.Collapsed;

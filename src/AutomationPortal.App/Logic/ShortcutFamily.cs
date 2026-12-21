@@ -82,4 +82,15 @@ public static class ShortcutFamilies
         ShortcutFamily.Text => "Launchpad_FamilyTip_Text",
         _ => "Launchpad_FamilyTip_Pc",
     };
+
+    /// <summary>The glyph beside the family word: one per family, so the families can be told apart without colour.</summary>
+    public static Wpf.Ui.Controls.SymbolRegular GlyphOf(ShortcutFamily f) => f switch
+    {
+        ShortcutFamily.Files => Wpf.Ui.Controls.SymbolRegular.Document16,
+        ShortcutFamily.Text => Wpf.Ui.Controls.SymbolRegular.TextT16,
+        _ => Wpf.Ui.Controls.SymbolRegular.Desktop16,
+    };
+
+    /// <summary>The ink of the family word on its chip: the Text family has no colour, so it uses the standard secondary text ink; the others the primary ink.</summary>
+    public static string WordInkKey(ShortcutFamily f) => f == ShortcutFamily.Text ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush";
 }

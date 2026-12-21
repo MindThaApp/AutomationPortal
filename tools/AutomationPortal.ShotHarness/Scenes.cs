@@ -30,6 +30,7 @@ internal static class Scenes
         new("editor", "--show \"editor:Rename Photos by Date\"", 2500, TitleContains: "Rename Photos"),
         new("settings-ai", "--show ai-settings"),
         new("settings", "--show settings"),
+        new("settings-appearance", "--show appearance-settings"),
         new("palette", "--show palette", 1800, Overlay: true),
         new("quickrun", "--show quickrun", 1200, Overlay: true),
         new("panel", "--show panel", 1200, Overlay: true),
@@ -39,6 +40,6 @@ internal static class Scenes
     public static readonly IReadOnlyList<ShotSet> Sets = new ShotSet[]
     {
         new("store", 1920, 1080, new[] { ("library", "01-shortcuts.png"), ("editor", "02-editor.png"), ("automations", "03-automations.png"), ("gallery", "04-gallery.png"), ("history-run", "05-history.png"), ("palette", "06-palette.png") }),
-        new("tour", 1360, 680, new[] { ("library", "library.png"), ("editor", "editor.png"), ("quickrun", "quickrun.png"), ("panel", "tray.png"), ("automations", "automations.png"), ("snippets", "snippets.png"), ("gallery", "gallery.png"), ("history-run", "history.png"), ("settings-ai", "ai.png") }),
+        new("tour", 1360, 680, new[] { ("library", "library.png"), ("editor", "editor.png"), ("quickrun", "quickrun.png"), ("panel", "tray.png"), ("automations", "automations.png"), ("snippets", "snippets.png"), ("gallery", "gallery.png"), ("history-run", "history.png"), ("settings-ai", "ai.png"), ("settings-appearance", "appearance.png") }),
     };
 }

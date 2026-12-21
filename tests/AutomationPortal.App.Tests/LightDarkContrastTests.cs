@@ -1,5 +1,6 @@
 using System.IO;
 using System.Xml.Linq;
+using AutomationPortal.App.Logic;
 using Xunit;
 
 namespace AutomationPortal.App.Tests;
@@ -70,6 +71,13 @@ public class LightDarkContrastTests
 
     private const double Text = 4.5, Glyph = 3.0;
 
+    /// <summary>True when the colour carries no hue (red, green and blue within 2 steps).</summary>
+    private static bool IsNeutral(string hex)
+    {
+        var c = Parse(hex).Rgb;
+        return Math.Max(c.R, Math.Max(c.G, c.B)) - Math.Min(c.R, Math.Min(c.G, c.B)) <= 2;
+    }
+
     /// <summary>Every pair with its ratio; the ones below their threshold are returned as readable lines.</summary>
     public static List<string> Failures(IReadOnlyDictionary<string, string> t)
     {
@@ -91,13 +99,18 @@ public class LightDarkContrastTests
             Check($"{k} on card", Ink(k, card), card, Text);
         }
 
-        // Family tints (files orange, text teal, PC magenta): text on the tint, the family colour as a glyph on it, white text on the solid family colour.
+        // Family tints (files orange, text neutral grey, PC magenta): the family word (its own ink) on the tint at 4.5:1, the family colour as a glyph on it and on the card at 3:1, the white chip glyph on the solid family colour.
         var white = new Rgb(255, 255, 255);
         foreach (var fam in new[] { "Files", "Text", "Pc" })
         {
             var tint = Over(t[$"FlowFamily{fam}TintBrush"], card);
             foreach (var k in new[] { "DsTextPrimaryBrush", "DsTextSecondaryBrush" })
                 Check($"{k} on {fam} tint", Ink(k, tint), tint, Text);
+            var family = fam == "Pc" ? ShortcutFamily.Pc : Enum.Parse<ShortcutFamily>(fam);
+            Check($"{fam} family word on its tile", Ink(ShortcutFamilies.WordInkKey(family), tint), tint, Text);
+            Check($"{fam} family word glyph on its tile", Ink(ShortcutFamilies.WordInkKey(family), tint), tint, Glyph);
+            if (fam == "Text" && !IsNeutral(t["FlowFamilyTextBrush"])) bad.Add("Text family colour is not neutral: " + t["FlowFamilyTextBrush"]);
+            if (fam == "Text" && !IsNeutral(t["FlowFamilyTextTintBrush"])) bad.Add("Text family tint is not neutral: " + t["FlowFamilyTextTintBrush"]);
             var solid = Parse(t[$"FlowFamily{fam}Brush"]).Rgb;
             Check($"{fam} glyph on its tint", solid, tint, Glyph);
             Check($"{fam} glyph on card", solid, card, Glyph);
@@ -170,6 +183,14 @@ public class LightDarkContrastTests
         Assert.Empty(Failures(light));
         light["FlowFamilyTextBrush"] = "#4FD1C5";
         Assert.Contains(Failures(light), f => f.StartsWith("chip glyph on Text solid"));
+        // The previous tip's coloured Text family (blue glyph square and blue tint) is caught as not neutral, in both themes.
+        light = Tokens(false);
+        light["FlowFamilyTextBrush"] = "#0A77DA"; light["FlowFamilyTextTintBrush"] = "#1F0A77DA";
+        Assert.Contains(Failures(light), f => f.StartsWith("Text family colour is not neutral"));
+        Assert.Contains(Failures(light), f => f.StartsWith("Text family tint is not neutral"));
+        var darkOld = Tokens(true);
+        darkOld["FlowFamilyTextBrush"] = "#1B8CFC"; darkOld["FlowFamilyTextTintBrush"] = "#2E1B8CFC";
+        Assert.Contains(Failures(darkOld), f => f.StartsWith("Text family colour is not neutral"));
         light = Tokens(false);
         light["FlowIdentityTextBrush"] = Tokens(true)["FlowIdentityTextBrush"];
         Assert.Contains(Failures(light), f => f.StartsWith("identity text on card"));
@@ -221,10 +242,9 @@ public class LightDarkContrastTests
             foreach (var (other, otherHex) in fam.Where(o => o.Key != name))
                 Assert.True(DeltaE(hex, otherHex) >= 25, $"{name} and {other} families are only {DeltaE(hex, otherHex):0.0} apart");
         }
-        // The Text family used to be teal (#0B7A75): 17 from jade. It is now blue, and keeps its distance from the green and teal semantics too.
+        // The Text family is neutral grey: it keeps its distance from the green and teal semantics too.
         Assert.True(DeltaE(fam["Text"], success) >= 25, $"Text family is {DeltaE(fam["Text"], success):0.0} from the success green");
         Assert.True(DeltaE(fam["Text"], aiHost) >= 25, $"Text family is {DeltaE(fam["Text"], aiHost):0.0} from AI Host teal");
-        if (!dark) Assert.True(DeltaE("#0B7A75", jade) < 25, "the old teal Text family would clash with jade (keeps this check meaningful)");
         Assert.True(DeltaE(success, jade) >= 25, $"success green is {DeltaE(success, jade):0.0} from jade");
         Assert.True(DeltaE(t["FlowSuccessBrush"], jade) >= 25, $"success dot is {DeltaE(t["FlowSuccessBrush"], jade):0.0} from jade");
     }

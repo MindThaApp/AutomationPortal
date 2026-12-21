@@ -9,6 +9,20 @@
     <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
     <SolidColorBrush x:Key="FlowChipForeground" Color="White" />
+    <!-- A choice box whose text wraps instead of being cut off when the box is narrow (a narrow window, big text, a long translation); the full text is also the tooltip. -->
+    <Style x:Key="ChoiceBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Style.Resources>
+            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" ToolTip="{Binding}" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
+    </Style>
     <!-- One focus ring for every control: 2 px line, 1 px gap (DsFocusVisual in Tokens.xaml). WPF-UI controls read these two keys. -->
     <Style x:Key="DefaultControlFocusVisualStyle" BasedOn="{StaticResource DsFocusVisual}" />
     <Style x:Key="DefaultFocusVisualStyle" BasedOn="{StaticResource DsFocusVisual}" />

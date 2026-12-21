@@ -46,15 +46,15 @@
     <SolidColorBrush x:Key="DsTileRim3Brush" Color="#12000000" />
 
     <!-- Launchpad: identity colour (Flow Jade; text in it uses the lighter FlowIdentityTextBrush) and the three families (what a shortcut touches):
-         files orange, text blue, PC magenta. Each family colour is light enough to read as a glyph or dot on the dark card and its tint (3:1) and
+         files orange, text neutral grey, PC magenta. Each family colour is light enough to read as a glyph or dot on the dark card and its tint (3:1) and
          still carries a white glyph on its solid square (3:1). The families sit at least 25 CIE76 from jade, the success green and AI Host teal. -->
     <SolidColorBrush x:Key="FlowIdentityBrush" Color="#1CA067" />
     <SolidColorBrush x:Key="FlowIdentityTextBrush" Color="#3FB97E" />
     <SolidColorBrush x:Key="FlowFamilyFilesBrush" Color="#D86922" />
-    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="#1B8CFC" />
+    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="#8A8A8A" />
     <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="#DF5395" />
     <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="#2ED86922" />
-    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="#2E1B8CFC" />
+    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="#14FFFFFF" />
     <!-- Run state dots and marks: the dark success and critical colours, with a dark mark drawn on them -->
     <SolidColorBrush x:Key="FlowSuccessBrush" Color="#6CCB5F" />
     <SolidColorBrush x:Key="FlowFailBrush" Color="#FF99A4" />

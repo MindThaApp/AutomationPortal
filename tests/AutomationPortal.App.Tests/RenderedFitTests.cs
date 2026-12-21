@@ -269,4 +269,90 @@ public class RenderedFitTests
         Assert.DoesNotContain("TextWrapping.NoWrap", code);
         Assert.Contains("TextWrapping = TextWrapping.Wrap", code);
     }
+
+    // ---- Settings > Appearance choice boxes ------------------------------------------------------
+
+    private static readonly string[] ChoiceKeys = { "SettingsPage_Mica", "SettingsPage_Acrylic", "SettingsPage_CornersRounded", "SettingsPage_DensityStandard", "SettingsPage_MotionFollow", "SettingsPage_TileCards" };
+
+    /// <summary>Lays out one choice box at the given width and reports how its selected text fits ("" when it does).</summary>
+    private static string CheckChoice(string text, double boxWidth, bool styled)
+    {
+        var box = new ComboBox { Width = boxWidth, FontSize = (double)Application.Current!.Resources["DsFontSizeBody"] };
+        if (styled) box.SetResourceReference(FrameworkElement.StyleProperty, "ChoiceBox");
+        box.Items.Add(new ComboBoxItem { Content = text });
+        box.SelectedIndex = 0;
+        var host = new Grid { Width = boxWidth, Height = 400 };
+        host.Children.Add(box);
+        var size = new Size(boxWidth, 400);
+        for (var i = 0; i < 3; i++) { host.Measure(size); host.Arrange(new Rect(size)); host.UpdateLayout(); }
+        var tb = Descendants(box).OfType<TextBlock>().FirstOrDefault(t => t.Text == text);
+        if (tb is null) return "selected text not found";
+        var site = (FrameworkElement)VisualTreeHelper.GetParent(tb);
+        while (site is not ContentPresenter) site = (FrameworkElement)VisualTreeHelper.GetParent(site);
+        var problems = new List<string>();
+        if (tb.ActualWidth > site.ActualWidth + 0.5) problems.Add($"text is {tb.ActualWidth:0} px wide in a {site.ActualWidth:0} px area (clipped)");
+        if (Box(tb, box).Bottom > box.ActualHeight + 0.5) problems.Add("text runs below the box");
+        if (!Equals(tb.ToolTip, text)) problems.Add("no tooltip with the full text");
+        return string.Join("; ", problems);
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var c = VisualTreeHelper.GetChild(root, i);
+            yield return c;
+            foreach (var d in Descendants(c)) yield return d;
+        }
+    }
+
+    /// <summary>
+    /// The Appearance choice boxes ("Mica (soft, default)" and the others) show their whole text, wrapped when the box is narrow, with the full text as the tooltip,
+    /// at 100 % and 150 % text, in a 480 px window (the card gives the box about 150 px) and an 860 px one (220 px), in every shipped language.
+    /// Before: the text was one line cut at the box edge ("Mica (soft, defau"); the same check on an unstyled box (below) reports exactly that.
+    /// </summary>
+    [Theory]
+    [InlineData(100, 150)]
+    [InlineData(150, 150)]
+    [InlineData(100, 220)]
+    [InlineData(150, 220)]
+    public void The_appearance_choice_boxes_wrap_their_text_and_carry_it_as_a_tooltip(int scale, int boxWidth)
+    {
+        SharedSta.Run(() =>
+        {
+            var old = CultureInfo.CurrentUICulture;
+            var bad = new List<string>();
+            try
+            {
+                foreach (var culture in Cultures)
+                {
+                    CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                    NewApp(new AppSettings { TextScale = scale });
+                    foreach (var key in ChoiceKeys)
+                        if (CheckChoice(Strings.Get(key), boxWidth, styled: true) is { Length: > 0 } p) bad.Add($"{culture} {key} {scale}% @{boxWidth}: {p}");
+                }
+            }
+            finally { CultureInfo.CurrentUICulture = old; }
+            Assert.True(bad.Count == 0, string.Join("\n", bad.Take(25)));
+        });
+    }
+
+    [Fact]
+    public void The_fit_check_catches_the_old_one_line_box_and_the_settings_page_uses_the_wrapping_style()
+    {
+        SharedSta.Run(() =>
+        {
+            NewApp(new AppSettings());
+            var clipped = CheckChoice("Mica (soft, default)", 150, styled: false);
+            _out.WriteLine("unstyled box: " + clipped);
+            Assert.Contains("clipped", clipped);
+        });
+        var xaml = File.ReadAllText(Path.Combine(Repo(), "src", "AutomationPortal.App", "Pages", "SettingsPage.xaml"));
+        foreach (var name in new[] { "ThemeBox", "AccentBox", "MaterialBox", "CornerBox", "DensityBox", "MotionBox", "TileLookBox", "TileSizeBox", "TileColourBox", "TextSizeBox" })
+        {
+            var at = xaml.IndexOf($"<ComboBox x:Name=\"{name}\"", StringComparison.Ordinal);
+            Assert.True(at > 0, name);
+            Assert.Contains("Style=\"{StaticResource ChoiceBox}\"", xaml.Substring(at, xaml.IndexOf('>', at) - at));
+        }
+    }
 }
