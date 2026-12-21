@@ -59,7 +59,8 @@ public class FolderChipTests
             var huge = string.Join(" ", Enumerable.Repeat("Quarterly invoices", 12));
             var longChip = Chip(huge);
             longChip.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            Assert.Equal(LaunchpadPage.FolderChipMaxLabelWidth + Label(longChip).Margin.Left, Label(longChip).DesiredSize.Width, 1);
+            var shown = Label(longChip).DesiredSize.Width - Label(longChip).Margin.Left;
+            Assert.InRange(shown, LaunchpadPage.FolderChipMaxLabelWidth - 30, LaunchpadPage.FolderChipMaxLabelWidth);   // cut at the maximum (the ellipsis stops at a whole letter)
             Assert.Equal(TextTrimming.CharacterEllipsis, Label(longChip).TextTrimming);
 
             // A one-letter name still gives a chip you can hit.
