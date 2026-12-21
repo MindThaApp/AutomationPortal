@@ -918,8 +918,16 @@ public class FlyoutAuditTests
         return list;
     }
 
+    /// <summary>Throws unless the owner set AP_REAL_SCREEN_TESTS=1 for this run: the helpers below take the foreground or send keys, so they can never run in a normal test run.</summary>
+    private static void RequireRealScreen()
+    {
+        if (Environment.GetEnvironmentVariable("AP_REAL_SCREEN_TESTS") != "1")
+            throw new InvalidOperationException("This helper takes the foreground or sends input and only runs when AP_REAL_SCREEN_TESTS=1 is set.");
+    }
+
     private static void ForceActivate(IntPtr hwnd)
     {
+        RequireRealScreen();
         _ = AllowSetForegroundWindow(unchecked((uint)-1));
         _ = BringWindowToTop(hwnd);
         _ = SetForegroundWindow(hwnd);
@@ -927,6 +935,7 @@ public class FlyoutAuditTests
 
     private static void SendEscapeKey()
     {
+        RequireRealScreen();
         var inputs = new INPUT[2];
         inputs[0] = new INPUT
         {

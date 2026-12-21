@@ -25,8 +25,8 @@ public static class AppearanceTokens
 
     // Tile slots (card plus margin), before the text scale. Large is the size the app had before tile sizes existed.
     public const double CardTileWidth = 182, CardTileHeight = 176, CompactTileWidth = 182, CompactTileHeight = 128;
-    /// <summary>Medium, the default: a 132 x 112 card (icon on top, one line of title, the family chip and hotkey below).</summary>
-    public const double MediumTileWidth = 132 + 2 * TileMargin, MediumTileHeight = 112 + 2 * TileMargin;
+    /// <summary>Medium, the default: a 132 x 130 card (icon on top, up to two lines of title, the family chip and hotkey below).</summary>
+    public const double MediumTileWidth = 132 + 2 * TileMargin, MediumTileHeight = 130 + 2 * TileMargin;
     public const double MediumCompactTileWidth = 168, MediumCompactTileHeight = 104;
     /// <summary>Small: the name sits beside the icon whatever the tile look, so the card can be short.</summary>
     public const double SmallTileWidth = 156, SmallTileHeight = 100;
@@ -83,8 +83,8 @@ public static class AppearanceTokens
         t["DsTileNameVerticalAlignment"] = compact ? VerticalAlignment.Center : VerticalAlignment.Top;
         var lineHeight = Math.Round(AppearanceMath.FontSize(TypeRamp.Body, s.TextScale) * 1.3, 1);
         t["DsTileTitleLineHeight"] = lineHeight;
-        // Two lines, then an ellipsis; the medium card has room for one line under the icon (the full name is in the tooltip).
-        t["DsTileTitleMaxHeight"] = lineHeight * (s.TileSize == TileSize.Medium && !compact ? 1 : 2);
+        // Two lines, then an ellipsis (the full name is always in the tooltip): a title is never cut where a second line would show it.
+        t["DsTileTitleMaxHeight"] = lineHeight * 2;
         return t;
     }
 

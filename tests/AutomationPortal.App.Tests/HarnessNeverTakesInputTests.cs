@@ -57,7 +57,7 @@ public class HarnessNeverTakesInputTests
         {
             if (f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") || f.EndsWith("HarnessNeverTakesInputTests.cs", StringComparison.Ordinal)) continue;
             var text = File.ReadAllText(f);
-            if (!Regex.IsMatch(text, @"\bSendInput\(|\bSetCursorPos\(|\bSetForegroundWindow\(")) continue;
+            if (!Regex.IsMatch(text, @"\b(SendInput|SetCursorPos|SetForegroundWindow|AllowSetForegroundWindow|SwitchToThisWindow|BringWindowToTop|keybd_event|mouse_event)\(")) continue;
             if (!text.Contains("AP_REAL_SCREEN_TESTS", StringComparison.Ordinal)) offenders.Add(Path.GetFileName(f));
         }
         Assert.True(offenders.Count == 0, "Not gated: " + string.Join(", ", offenders));
@@ -76,6 +76,14 @@ public class HarnessNeverTakesInputTests
         Assert.Contains("Environment.GetEnvironmentVariable(\"AP_REAL_SCREEN_TESTS\") != \"1\"", text);
         Assert.DoesNotContain(".flag", text);
         Assert.DoesNotContain("OwnerAway", text);
+        // The helpers that take the foreground or send keys refuse to run unless the variable is set, whatever calls them.
+        foreach (var helper in new[] { "ForceActivate", "SendEscapeKey" })
+        {
+            var at = text.IndexOf($"private static void {helper}(", StringComparison.Ordinal);
+            Assert.True(at > 0, helper);
+            Assert.Contains("RequireRealScreen();", text.Substring(at, 120));
+        }
+        Assert.Contains("throw new InvalidOperationException", text.Substring(text.IndexOf("private static void RequireRealScreen()", StringComparison.Ordinal), 400));
         foreach (var f in Directory.GetFiles(RepoRoot(), "*", SearchOption.AllDirectories))
         {
             var rel = Path.GetRelativePath(RepoRoot(), f);

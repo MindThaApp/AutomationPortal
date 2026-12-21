@@ -101,6 +101,64 @@ public class RenderedFitTests
         finally { CultureInfo.CurrentUICulture = old; }
     }
 
+    private static readonly string[] LongTitles =
+    {
+        "Rename Photos by Date", "Organize Downloads", "Translate Clipboard", "Zip and Email Folder", "Copy as Plain Text", "Toggle Dark Mode", "Start My Workday",
+        "Downloads-Ordner aufräumen und sortieren", "Reducir el tamaño de las imágenes", "Renommer les photos par date", "Rinomina le foto per data",
+        "Foto's hernoemen op datum", "Zmień nazwy zdjęć według daty", "Renomear fotos por data", "Переименовать фото по дате", "Byt namn på foton efter datum",
+    };
+
+    /// <summary>
+    /// A shortcut title is never cut where a second line would show it: the real tile is laid out at 100 % and 150 % in every tile size and every UI language
+    /// with long titles in several languages, and the title box must be as tall as the title needs whenever that is two lines or fewer (an ellipsis only after
+    /// two lines). Before: the default (medium) card allowed one title line, so "Rename Photos by Date" showed as "Rename Phot...".
+    /// </summary>
+    [Fact]
+    public void A_tile_title_wraps_to_two_lines_and_is_cut_only_when_it_needs_more()
+    {
+        SharedSta.Run(() =>
+        {
+            var old = CultureInfo.CurrentUICulture;
+            var bad = new List<string>();
+            try
+            {
+                foreach (var culture in Cultures)
+                    foreach (var scale in new[] { 100, 150 })
+                        foreach (var size in new[] { TileSize.Medium, TileSize.Large })
+                        {
+                            CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                            NewApp(new AppSettings { TextScale = scale, TileSize = size, TileLook = TileLook.Cards });
+                            var app = Application.Current!;
+                            var slot = new Size((double)app.Resources["DsTileWidth"], (double)app.Resources["DsTileHeight"]);
+                            foreach (var name in LongTitles)
+                            {
+                                var tile = new ShortcutTile
+                                {
+                                    Width = slot.Width, Height = slot.Height,
+                                    DataContext = new ShortcutTileViewModel(new Shortcut { Name = name, Description = "Sorts the folder", Color = "mint" }, explicitActions: true),
+                                };
+                                for (var i = 0; i < 3; i++) { tile.Measure(slot); tile.Arrange(new Rect(slot)); tile.UpdateLayout(); }
+                                var title = (TextBlock)tile.FindName("NameText");
+                                var natural = new TextBlock
+                                {
+                                    Text = name, FontFamily = title.FontFamily, FontSize = title.FontSize, FontWeight = title.FontWeight, TextWrapping = TextWrapping.Wrap,
+                                    LineHeight = title.LineHeight, LineStackingStrategy = title.LineStackingStrategy,
+                                };
+                                natural.Measure(new Size(title.ActualWidth, double.PositiveInfinity));
+                                var lines = Math.Round(natural.DesiredSize.Height / title.LineHeight);
+                                if (lines <= 2 && title.ActualHeight + 0.5 < natural.DesiredSize.Height)
+                                    bad.Add($"{culture} {size} {scale}%: \"{name}\" needs {lines} line(s) ({natural.DesiredSize.Height:0.#} px) but its box is {title.ActualHeight:0.#} px");
+                                var info = (FrameworkElement)tile.FindName("InfoRow");
+                                if (info.ActualWidth > 0 && Box(title, tile).Bottom > Box(info, tile).Top + 0.5)
+                                    bad.Add($"{culture} {size} {scale}%: \"{name}\" runs into the chip row");
+                            }
+                        }
+            }
+            finally { CultureInfo.CurrentUICulture = old; }
+            Assert.True(bad.Count == 0, string.Join("\n", bad.Take(25)));
+        });
+    }
+
     [Theory]
     [InlineData(100, null)]
     [InlineData(100, "Ctrl+Alt+Shift+F12")]

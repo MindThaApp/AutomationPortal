@@ -47,7 +47,7 @@ public class NeutralTileTests
         app.Resources = d;
     }
 
-    // The default (Medium) tile slot: a 132 x 112 card plus its margins.
+    // The default (Medium) tile slot: a 132 x 130 card plus its margins.
     private static readonly Size MediumSlot = new(AutomationPortal.Editor.AppearanceTokens.MediumTileWidth, AutomationPortal.Editor.AppearanceTokens.MediumTileHeight);
 
     private static ShortcutTile NewTile(out List<string> raised, string? hotkey = null)
