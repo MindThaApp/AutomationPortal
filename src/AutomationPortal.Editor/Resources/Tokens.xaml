@@ -66,7 +66,8 @@
     <Thickness x:Key="DsTileNameMargin">0,8,0,0</Thickness>
     <VerticalAlignment x:Key="DsTileNameVerticalAlignment">Top</VerticalAlignment>
     <sys:Double x:Key="DsTileTitleLineHeight">18.2</sys:Double>
-    <sys:Double x:Key="DsTileTitleMaxHeight">36.4</sys:Double>
+    <sys:Double x:Key="DsTileTitleMaxHeight">37.4</sys:Double>
+    <Visibility x:Key="DsTileEffectPillVisibility">Collapsed</Visibility>
 
     <!-- Type ramp (FontSize is a double in pixels). Readable is the 13 px floor for sentences. -->
     <sys:Double x:Key="DsFontSizeCaption">12</sys:Double>

@@ -135,6 +135,8 @@ public class RenderedFitTests
                                 var tile = new ShortcutTile
                                 {
                                     Width = slot.Width, Height = slot.Height,
+                                    // The real window rounds layout to whole pixels, which rounds a 36.4 px title box down to 36 and cut the second line; the test lays out the same way.
+                                    UseLayoutRounding = true,
                                     DataContext = new ShortcutTileViewModel(new Shortcut { Name = name, Description = "Sorts the folder", Color = "mint" }, explicitActions: true),
                                 };
                                 for (var i = 0; i < 3; i++) { tile.Measure(slot); tile.Arrange(new Rect(slot)); tile.UpdateLayout(); }
@@ -144,13 +146,16 @@ public class RenderedFitTests
                                     Text = name, FontFamily = title.FontFamily, FontSize = title.FontSize, FontWeight = title.FontWeight, TextWrapping = TextWrapping.Wrap,
                                     LineHeight = title.LineHeight, LineStackingStrategy = title.LineStackingStrategy,
                                 };
-                                natural.Measure(new Size(title.ActualWidth, double.PositiveInfinity));
+                                // The room the title really has: the card's inner width (the chip row spans the same columns), not the width the laid-out text happens to take.
+                                var room = ((FrameworkElement)tile.FindName("InfoRow")).ActualWidth;
+                                natural.Measure(new Size(room > 0 ? room : title.ActualWidth, double.PositiveInfinity));
                                 var lines = Math.Round(natural.DesiredSize.Height / title.LineHeight);
                                 if (lines <= 2 && title.ActualHeight + 0.5 < natural.DesiredSize.Height)
                                     bad.Add($"{culture} {size} {scale}%: \"{name}\" needs {lines} line(s) ({natural.DesiredSize.Height:0.#} px) but its box is {title.ActualHeight:0.#} px");
                                 var info = (FrameworkElement)tile.FindName("InfoRow");
-                                if (info.ActualWidth > 0 && Box(title, tile).Bottom > Box(info, tile).Top + 0.5)
-                                    bad.Add($"{culture} {size} {scale}%: \"{name}\" runs into the chip row");
+                                var stack = (FrameworkElement)tile.FindName("NameStack");
+                                if (info.ActualWidth > 0 && Box(stack, tile).Bottom > Box(info, tile).Top + 0.5)
+                                    bad.Add($"{culture} {size} {scale}%: \"{name}\" (with the effect pill) runs into the chip row");
                             }
                         }
             }

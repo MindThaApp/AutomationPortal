@@ -84,7 +84,10 @@ public static class AppearanceTokens
         var lineHeight = Math.Round(AppearanceMath.FontSize(TypeRamp.Body, s.TextScale) * 1.3, 1);
         t["DsTileTitleLineHeight"] = lineHeight;
         // Two lines, then an ellipsis (the full name is always in the tooltip): a title is never cut where a second line would show it.
-        t["DsTileTitleMaxHeight"] = lineHeight * 2;
+        // The window rounds layout to whole pixels (UseLayoutRounding), which would round 2 x 18.2 down to 36 and cut the second line, so the box gets one pixel more.
+        t["DsTileTitleMaxHeight"] = lineHeight * 2 + 1;
+        // The medium card has no room under two title lines for the effect pill (it is in the tooltip and the automation name); the other sizes show it.
+        t["DsTileEffectPillVisibility"] = s.TileSize == TileSize.Medium && !compact ? Visibility.Collapsed : Visibility.Visible;
         return t;
     }
 

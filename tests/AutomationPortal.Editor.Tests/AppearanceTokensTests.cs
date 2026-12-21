@@ -43,8 +43,8 @@ public class AppearanceTokensTests
         Assert.Equal(1, small["DsTileNameColumn"]);
         Assert.True((double)small["DsTileHeight"] < (double)AppearanceTokens.Tokens(new AppSettings())["DsTileHeight"]);
         var medium = AppearanceTokens.Tokens(new AppSettings());
-        Assert.Equal((double)medium["DsTileTitleLineHeight"] * 2, (double)medium["DsTileTitleMaxHeight"], 3);
-        Assert.Equal((double)small["DsTileTitleLineHeight"] * 2, (double)small["DsTileTitleMaxHeight"], 3);
+        Assert.Equal((double)medium["DsTileTitleLineHeight"] * 2 + 1, (double)medium["DsTileTitleMaxHeight"], 3);   // two lines plus a pixel for layout rounding
+        Assert.Equal((double)small["DsTileTitleLineHeight"] * 2 + 1, (double)small["DsTileTitleMaxHeight"], 3);
     }
 
     [Fact]
@@ -115,7 +115,7 @@ public class AppearanceTokensTests
             Assert.Equal((double)one["DsTileWidth"] * 1.5, (double)big["DsTileWidth"], 0);
             Assert.Equal((double)one["DsTileHeight"] * 1.5, (double)big["DsTileHeight"], 0);
             Assert.True((double)big["DsTileTitleMaxHeight"] > (double)one["DsTileTitleMaxHeight"]);
-            Assert.Equal((double)big["DsTileTitleLineHeight"] * 2, (double)big["DsTileTitleMaxHeight"], 3);   // two title lines in every look and size
+            Assert.Equal((double)big["DsTileTitleLineHeight"] * 2 + 1, (double)big["DsTileTitleMaxHeight"], 3);   // two title lines (plus a pixel for layout rounding) in every look and size
         }
     }
 
