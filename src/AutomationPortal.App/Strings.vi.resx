@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Trang hiện tại</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Các cài đặt này do phiên bản Automation Portal mới hơn lưu. Phiên bản này không động đến tệp, đã giữ một bản sao và đang dùng cài đặt mặc định. Thay đổi bạn thực hiện bây giờ chỉ có hiệu lực đến khi bạn đóng ứng dụng.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Hiện không đọc được tệp cài đặt. Cài đặt mặc định đang được dùng và tệp của bạn không bị động đến. Thay đổi bạn thực hiện bây giờ chỉ có hiệu lực đến khi bạn đóng ứng dụng.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Tệp cài đặt bị hỏng. Một bản sao được giữ bên cạnh và cài đặt mặc định đang được dùng.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Sao chép chi tiết</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Sao chép chi tiết kỹ thuật của sự cố này để dán vào tin nhắn</value></data>
 </root>

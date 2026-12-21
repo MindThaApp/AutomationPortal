@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>目前頁面</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>這些設定是由較新版本的 Automation Portal 儲存的。此版本未變更該檔案，已保留一份複本，並使用預設設定。您現在所做的變更只會維持到關閉應用程式為止。</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>目前無法讀取設定檔。將使用預設設定，檔案保持不變。您現在所做的變更只會維持到關閉應用程式為止。</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>設定檔已損毀。已在旁邊保留一份複本，並使用預設設定。</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>複製詳細資料</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>複製此問題的技術詳細資料，以便貼到訊息中</value></data>
 </root>

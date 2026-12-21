@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Page actuelle</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Ces paramètres ont été enregistrés par une version plus récente d'Automation Portal. Cette version n'a pas modifié le fichier, en a gardé une copie et utilise les paramètres par défaut. Vos changements ne durent que jusqu'à la fermeture de l'application.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Le fichier de paramètres est illisible pour le moment. Les paramètres par défaut sont utilisés et votre fichier reste intact. Vos changements ne durent que jusqu'à la fermeture de l'application.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Le fichier de paramètres était endommagé. Une copie est conservée à côté et les paramètres par défaut sont utilisés.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copier les détails</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copier les détails techniques de ce problème pour les coller dans un message</value></data>
 </root>

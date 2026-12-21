@@ -21,6 +21,30 @@ public class SettingsPageStateModelTests
         IsSearchActive: false,
         MatchingSectionCount: 10);
 
+    [Theory]
+    [InlineData(AutomationPortal.Core.SettingsLoadProblem.NewerVersion, "newer version")]
+    [InlineData(AutomationPortal.Core.SettingsLoadProblem.CantRead, "can't be read")]
+    [InlineData(AutomationPortal.Core.SettingsLoadProblem.Damaged, "damaged")]
+    public void A_settings_file_that_was_not_loaded_shows_its_cause_and_one_copy_details_action(AutomationPortal.Core.SettingsLoadProblem problem, string cause)
+    {
+        var state = SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = problem });
+
+        Assert.Equal(SettingsPageStatusKind.SettingsFileProblem, state.Kind);
+        Assert.True(state.ShowStatusBanner);
+        Assert.Contains(cause, state.StatusText);
+        Assert.Equal(SettingsPagePrimaryAction.CopyDetails, state.PrimaryAction);
+        Assert.False(string.IsNullOrWhiteSpace(state.PrimaryActionLabel));
+        Assert.False(string.IsNullOrWhiteSpace(state.PrimaryActionTooltip));
+    }
+
+    [Fact]
+    public void A_normal_load_shows_no_settings_file_problem()
+    {
+        var state = SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.None });
+        Assert.Equal(SettingsPageStatusKind.Ready, state.Kind);
+        Assert.False(state.ShowStatusBanner);
+    }
+
     [Fact]
     public void Ready_state_enables_all_applicable_controls_and_hides_banner()
     {
@@ -203,6 +227,9 @@ public class SettingsPageStateModelTests
             SettingsPageStateModel.Evaluate(ReadyInput() with { LinksAreOff = true }),
             SettingsPageStateModel.Evaluate(ReadyInput() with { IsLocating = true }),
             SettingsPageStateModel.Evaluate(ReadyInput() with { LocationProblem = "Latitude out of range." }),
+            SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.NewerVersion }),
+            SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.CantRead }),
+            SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.Damaged }),
         };
 
         Assert.All(states, s => Assert.False(string.IsNullOrWhiteSpace(s.StatusText)));

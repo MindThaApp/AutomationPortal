@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>الصفحة الحالية</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>حُفظت هذه الإعدادات بواسطة إصدار أحدث من Automation Portal. لم يغيّر هذا الإصدار الملف، واحتفظ بنسخة منه، ويستخدم الإعدادات الافتراضية. التغييرات التي تجريها الآن تدوم فقط حتى تغلق التطبيق.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>تعذّرت قراءة ملف الإعدادات الآن. تُستخدم الإعدادات الافتراضية ويبقى ملفك دون تغيير. التغييرات التي تجريها الآن تدوم فقط حتى تغلق التطبيق.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>كان ملف الإعدادات تالفًا. حُفظت نسخة بجانبه وتُستخدم الإعدادات الافتراضية.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>انسخ التفاصيل التقنية لهذه المشكلة للصقها في رسالة</value></data>
 </root>

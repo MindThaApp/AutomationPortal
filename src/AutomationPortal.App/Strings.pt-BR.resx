@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Página atual</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Estas configurações foram salvas por uma versão mais recente do Automation Portal. Esta versão não alterou o arquivo, guardou uma cópia e usa as configurações padrão. As mudanças feitas agora duram só até você fechar o app.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>O arquivo de configurações não pode ser lido agora. As configurações padrão são usadas e o arquivo não é alterado. As mudanças duram só até você fechar o app.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>O arquivo de configurações estava danificado. Uma cópia foi guardada ao lado e as configurações padrão são usadas.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copiar detalhes</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copie os detalhes técnicos deste problema para colar em uma mensagem</value></data>
 </root>

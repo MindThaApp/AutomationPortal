@@ -5,6 +5,9 @@ using System.Text.Json;
 
 namespace AutomationPortal.Core;
 
+/// <summary>Why settings.json was not loaded as written.</summary>
+public enum SettingsLoadProblem { None, CantRead, Damaged, NewerVersion }
+
 public sealed class JsonSettingsStore : ISettingsStore
 {
     private readonly AutomationPortalPaths _paths;
@@ -12,8 +15,16 @@ public sealed class JsonSettingsStore : ISettingsStore
     private AppSettings _current;
     private bool _unreadable;
 
-    /// <summary>Set when settings.json exists but couldn't be read: defaults are used in memory and the file is left untouched.</summary>
+    /// <summary>Set when settings.json exists but couldn't be read, is damaged, or was saved by a newer version: defaults are used in memory and the file is left untouched.</summary>
     public string? LoadError { get; private set; }
+
+    /// <summary>Why <see cref="LoadError"/> is set (None when it is not).</summary>
+    public SettingsLoadProblem LoadProblem { get; private set; }
+
+    /// <summary>The copy kept next to settings.json when it was saved by a newer version; null when no copy was made.</summary>
+    public string? NewerVersionBackup { get; private set; }
+
+    private bool _newerBackupTried;
 
     public JsonSettingsStore(AutomationPortalPaths paths)
     {
@@ -27,11 +38,12 @@ public sealed class JsonSettingsStore : ISettingsStore
     private AppSettings Load()
     {
         var r = StoreFile.ReadText(_paths.SettingsFile);
-        _unreadable = false; LoadError = null;
+        _unreadable = false; LoadError = null; LoadProblem = SettingsLoadProblem.None;
         switch (r.Status)
         {
             case StoreReadStatus.Unreadable:
                 _unreadable = true;
+                LoadProblem = SettingsLoadProblem.CantRead;
                 LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
                 StoreDiagnostics.Report(LoadError);
                 return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
@@ -39,12 +51,26 @@ public sealed class JsonSettingsStore : ISettingsStore
                 try
                 {
                     var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? new AppSettings();
+                    if (loaded.SettingsVersion > AppSettings.CurrentVersion)
+                    {
+                        // Saved by a newer build: this class would drop the fields it doesn't know on the next save. Keep one copy, use defaults,
+                        // and never write the file (the unreadable path does the same: Update changes memory only).
+                        _unreadable = true;
+                        LoadProblem = SettingsLoadProblem.NewerVersion;
+                        if (!_newerBackupTried) { _newerBackupTried = true; NewerVersionBackup = CopyAside(_paths.SettingsFile, loaded.SettingsVersion); }
+                        LoadError = $"settings.json was saved by a newer version of Automation Portal (settings version {loaded.SettingsVersion}; this version reads up to {AppSettings.CurrentVersion}). "
+                            + "The file is left untouched" + (NewerVersionBackup is null ? " (a copy could not be made)" : $" and a copy was kept as {Path.GetFileName(NewerVersionBackup)}")
+                            + ". Default settings are used for this session and changes are not saved.";
+                        StoreDiagnostics.Report(LoadError);
+                        return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+                    }
                     if (Migrate(loaded)) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
                     return loaded;
                 }
                 catch (JsonException ex)
                 {
                     StoreFile.Quarantine(_paths.SettingsFile);
+                    LoadProblem = SettingsLoadProblem.Damaged;
                     LoadError = $"settings.json is damaged ({ex.Message}). A copy was kept next to it and defaults are used.";
                     StoreDiagnostics.Report(LoadError, ex);
                     break;
@@ -52,6 +78,21 @@ public sealed class JsonSettingsStore : ISettingsStore
         }
         return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
     }
+    /// <summary>Copies the file next to itself as <c>settings.json.newer-v{version}-{time}</c> (then <c> (2)</c>, <c> (3)</c> ...), never over an existing file. Null when the copy fails.</summary>
+    private static string? CopyAside(string path, int version)
+    {
+        var stem = path + ".newer-v" + version + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        for (var n = 1; n < 100; n++)
+        {
+            var target = n == 1 ? stem : stem + " (" + n + ")";
+            if (File.Exists(target)) continue;
+            try { File.Copy(path, target, overwrite: false); return target; }
+            catch (IOException) when (File.Exists(target)) { /* lost a race for the name: try the next one */ }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+        }
+        return null;
+    }
+
     /// <summary>Moves defaults forward, but only for people still on the old default. Returns true when something changed.</summary>
     private static bool Migrate(AppSettings s)
     {

@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Halaman saat ini</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Pengaturan ini disimpan oleh Automation Portal versi yang lebih baru. Versi ini tidak mengubah berkas, menyimpan salinannya, dan memakai pengaturan bawaan. Perubahan yang Anda buat sekarang hanya berlaku sampai aplikasi ditutup.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Berkas pengaturan tidak bisa dibaca sekarang. Pengaturan bawaan dipakai dan berkas Anda tidak diubah. Perubahan yang Anda buat sekarang hanya berlaku sampai aplikasi ditutup.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Berkas pengaturan rusak. Salinannya disimpan di sampingnya dan pengaturan bawaan dipakai.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Salin detail teknis masalah ini agar bisa ditempel ke pesan</value></data>
 </root>

@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>현재 페이지</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>이 설정은 더 새로운 버전의 Automation Portal에서 저장했습니다. 이 버전은 파일을 건드리지 않고 사본을 보관했으며 기본 설정을 사용합니다. 지금 바꾼 내용은 앱을 닫을 때까지만 유지됩니다.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>지금은 설정 파일을 읽을 수 없습니다. 기본 설정을 사용하며 파일은 그대로 둡니다. 지금 바꾼 내용은 앱을 닫을 때까지만 유지됩니다.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>설정 파일이 손상되었습니다. 옆에 사본을 보관했으며 기본 설정을 사용합니다.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>세부 정보 복사</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>이 문제의 기술 세부 정보를 복사해 메시지에 붙여넣을 수 있습니다</value></data>
 </root>

@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>वर्तमान पृष्ठ</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>ये सेटिंग्स Automation Portal के नए संस्करण ने सहेजी थीं। इस संस्करण ने फ़ाइल को नहीं छुआ, एक प्रति रख ली और डिफ़ॉल्ट सेटिंग्स इस्तेमाल कर रहा है। अभी किए गए बदलाव सिर्फ़ ऐप बंद होने तक रहेंगे।</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>सेटिंग्स फ़ाइल अभी पढ़ी नहीं जा सकती। डिफ़ॉल्ट सेटिंग्स इस्तेमाल हो रही हैं और आपकी फ़ाइल को छुआ नहीं गया है। अभी किए गए बदलाव सिर्फ़ ऐप बंद होने तक रहेंगे।</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>सेटिंग्स फ़ाइल क्षतिग्रस्त थी। उसके पास एक प्रति रखी गई है और डिफ़ॉल्ट सेटिंग्स इस्तेमाल हो रही हैं।</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>इस समस्या का तकनीकी विवरण कॉपी करें ताकि संदेश में चिपका सकें</value></data>
 </root>

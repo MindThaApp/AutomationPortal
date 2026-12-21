@@ -446,3 +446,12 @@ const AutomationPortal.Core.BuildStamp.CommitKey = "AutomationPortalBuildCommit"
 const AutomationPortal.Core.BuildStamp.DateKey = "AutomationPortalBuildDate" -> string!
 static AutomationPortal.Core.BuildStamp.Describe(string? commit, string? date) -> string!
 static AutomationPortal.Core.BuildStamp.AboutLine(string! versionLine, bool isPersonal, string! personalNotice, string? commit, string? date) -> string!
+AutomationPortal.Core.ISettingsStore.LoadError.get -> string
+AutomationPortal.Core.ISettingsStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonSettingsStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonSettingsStore.NewerVersionBackup.get -> string
+AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.CantRead = 1 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.Damaged = 2 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.NewerVersion = 3 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.None = 0 -> AutomationPortal.Core.SettingsLoadProblem

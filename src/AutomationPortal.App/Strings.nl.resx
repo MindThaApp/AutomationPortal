@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Huidige pagina</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Deze instellingen zijn opgeslagen door een nieuwere versie van Automation Portal. Deze versie heeft het bestand ongemoeid gelaten, een kopie bewaard en gebruikt standaardinstellingen. Wijzigingen die je nu maakt, gelden alleen tot je de app sluit.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Het instellingenbestand kan nu niet worden gelezen. Standaardinstellingen worden gebruikt en je bestand blijft ongemoeid. Wijzigingen gelden alleen tot je de app sluit.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Het instellingenbestand was beschadigd. Er is een kopie naast bewaard en standaardinstellingen worden gebruikt.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Kopieer de technische details van dit probleem om ze in een bericht te plakken</value></data>
 </root>

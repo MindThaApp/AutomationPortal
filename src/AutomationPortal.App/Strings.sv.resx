@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Aktuell sida</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Inställningarna sparades av en nyare version av Automation Portal. Den här versionen lät filen vara, sparade en kopia och använder standardinställningar. Ändringar du gör nu gäller bara tills du stänger appen.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Inställningsfilen kan inte läsas just nu. Standardinställningar används och filen lämnas orörd. Ändringar du gör nu gäller bara tills du stänger appen.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Inställningsfilen var skadad. En kopia sparades bredvid och standardinställningar används.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Kopiera de tekniska detaljerna om problemet så att du kan klistra in dem i ett meddelande</value></data>
 </root>

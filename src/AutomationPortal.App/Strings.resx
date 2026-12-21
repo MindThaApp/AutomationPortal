@@ -1445,4 +1445,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Current page</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>These settings were saved by a newer version of Automation Portal. This version left the file untouched, kept a copy, and is using default settings. Changes you make now last only until you close the app.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>The settings file can't be read right now. Default settings are used and your file is left untouched. Changes you make now last only until you close the app.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>The settings file was damaged. A copy was kept next to it and default settings are used.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copy the technical details of this problem so you can paste them into a message</value></data>
 </root>

@@ -39,7 +39,7 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="SettingsStatusText" VerticalAlignment="Center" TextWrapping="Wrap"
+                    <TextBlock x:Name="SettingsStatusText" VerticalAlignment="Center" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" />
                     <ui:Button x:Name="SettingsStatusActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Margin="12,0,0,0" Visibility="Collapsed"
                                Appearance="Primary" VerticalAlignment="Center" Click="OnSettingsStatusAction" />

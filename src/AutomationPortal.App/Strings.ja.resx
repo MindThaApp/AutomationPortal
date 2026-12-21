@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>現在のページ</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>この設定は新しいバージョンの Automation Portal によって保存されました。このバージョンはファイルを変更せず、コピーを保存し、既定の設定を使っています。今行った変更は、アプリを閉じるまでのみ有効です。</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>設定ファイルを今は読み取れません。既定の設定を使い、ファイルには手を加えません。今行った変更は、アプリを閉じるまでのみ有効です。</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>設定ファイルが破損していました。隣にコピーを保存し、既定の設定を使っています。</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>この問題の技術的な詳細をコピーして、メッセージに貼り付けられます</value></data>
 </root>

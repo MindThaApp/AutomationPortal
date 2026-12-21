@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Текущая страница</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Эти настройки сохранила более новая версия Automation Portal. Эта версия не тронула файл, сохранила копию и использует настройки по умолчанию. Внесённые сейчас изменения действуют только до закрытия приложения.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Файл настроек сейчас не читается. Используются настройки по умолчанию, файл не изменяется. Внесённые изменения действуют только до закрытия приложения.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Файл настроек был повреждён. Рядом сохранена копия, используются настройки по умолчанию.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Копировать сведения</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Скопировать технические сведения об этой проблеме, чтобы вставить их в сообщение</value></data>
 </root>

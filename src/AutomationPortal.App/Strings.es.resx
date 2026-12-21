@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Página actual</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Estos ajustes los guardó una versión más reciente de Automation Portal. Esta versión no ha tocado el archivo, ha guardado una copia y usa los ajustes predeterminados. Los cambios que hagas solo duran hasta que cierres la aplicación.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Ahora mismo no se puede leer el archivo de ajustes. Se usan los ajustes predeterminados y el archivo no se toca. Los cambios solo duran hasta que cierres la aplicación.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>El archivo de ajustes estaba dañado. Se guardó una copia al lado y se usan los ajustes predeterminados.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copiar detalles</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copia los detalles técnicos de este problema para pegarlos en un mensaje</value></data>
 </root>

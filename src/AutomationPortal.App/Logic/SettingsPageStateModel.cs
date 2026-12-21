@@ -1,8 +1,11 @@
+using AutomationPortal.Core;
+
 namespace AutomationPortal.App.Logic;
 
 public enum SettingsPageStatusKind
 {
     Ready,
+    SettingsFileProblem,
     RemovingData,
     SearchNoMatches,
     HotkeyConflict,
@@ -18,6 +21,7 @@ public enum SettingsPagePrimaryAction
     JumpToKeyboard,
     RestoreLinks,
     JumpToGeneral,
+    CopyDetails,
 }
 
 public sealed record SettingsPageStateInput(
@@ -34,7 +38,8 @@ public sealed record SettingsPageStateInput(
     string? LocationProblem,
     bool HasCoordinates,
     bool IsSearchActive,
-    int MatchingSectionCount);
+    int MatchingSectionCount,
+    SettingsLoadProblem LoadProblem = SettingsLoadProblem.None);
 
 public sealed record SettingsPageState(
     SettingsPageStatusKind Kind,
@@ -84,7 +89,22 @@ public static class SettingsPageStateModel
         string? primaryActionLabel = null;
         string? primaryActionTooltip = null;
 
-        if (input.IsRemovingData)
+        if (input.LoadProblem != SettingsLoadProblem.None)
+        {
+            // The stored settings were not loaded as written (unreadable, damaged, or saved by a newer version): the file is never overwritten and
+            // changes last for this session only. One status line names the cause; the one action copies the technical details.
+            kind = SettingsPageStatusKind.SettingsFileProblem;
+            statusText = Strings.Get(input.LoadProblem switch
+            {
+                SettingsLoadProblem.NewerVersion => "SettingsPage_Status_NewerVersion",
+                SettingsLoadProblem.Damaged => "SettingsPage_Status_SettingsDamaged",
+                _ => "SettingsPage_Status_SettingsUnreadable",
+            });
+            primaryAction = SettingsPagePrimaryAction.CopyDetails;
+            primaryActionLabel = Strings.Get("SettingsPage_CopyDetails");
+            primaryActionTooltip = Strings.Get("SettingsPage_CopyDetails_Tip");
+        }
+        else if (input.IsRemovingData)
         {
             kind = SettingsPageStatusKind.RemovingData;
             statusText = Strings.Get("SettingsPage_Status_RemovingData");

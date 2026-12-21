@@ -181,6 +181,10 @@ public interface ISettingsStore
     /// <summary>Applies the change, saves, and raises <see cref="Changed"/>.</summary>
     void Update(Action<AppSettings> change);
     event EventHandler<AppSettings>? Changed;
+    /// <summary>Why the stored settings were not loaded as written (None for a normal load). Stores that can't fail to load keep the defaults.</summary>
+    SettingsLoadProblem LoadProblem => SettingsLoadProblem.None;
+    /// <summary>The technical details behind <see cref="LoadProblem"/> (shown with a Copy details action), or null.</summary>
+    string? LoadError => null;
 }
 
 /// <summary>Runs work on the single STA dispatcher thread (clipboard, WIC imaging, dialogs). The Cli supplies its own STA thread.</summary>

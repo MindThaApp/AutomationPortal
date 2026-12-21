@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Bieżąca strona</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Te ustawienia zapisała nowsza wersja Automation Portal. Ta wersja nie zmieniła pliku, zachowała kopię i używa ustawień domyślnych. Wprowadzone teraz zmiany obowiązują tylko do zamknięcia aplikacji.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Pliku ustawień nie można teraz odczytać. Używane są ustawienia domyślne, a plik pozostaje nietknięty. Zmiany obowiązują tylko do zamknięcia aplikacji.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Plik ustawień był uszkodzony. Obok zapisano kopię, a używane są ustawienia domyślne.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Kopiuj szczegóły</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Skopiuj szczegóły techniczne tego problemu, aby wkleić je do wiadomości</value></data>
 </root>

@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>Geçerli sayfa</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Bu ayarlar Automation Portal'ın daha yeni bir sürümü tarafından kaydedilmiş. Bu sürüm dosyaya dokunmadı, bir kopya sakladı ve varsayılan ayarları kullanıyor. Şimdi yaptığınız değişiklikler yalnızca uygulamayı kapatana kadar geçerlidir.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Ayar dosyası şu anda okunamıyor. Varsayılan ayarlar kullanılıyor ve dosyanıza dokunulmuyor. Yaptığınız değişiklikler yalnızca uygulamayı kapatana kadar geçerlidir.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Ayar dosyası bozulmuştu. Yanına bir kopya kaydedildi ve varsayılan ayarlar kullanılıyor.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Bu sorunun teknik ayrıntılarını bir iletiye yapıştırmak üzere kopyalayın</value></data>
 </root>

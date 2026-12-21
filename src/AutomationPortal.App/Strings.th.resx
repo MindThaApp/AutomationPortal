@@ -3663,4 +3663,9 @@
   <data name="Nav_Current" xml:space="preserve">
     <value>หน้าปัจจุบัน</value>
   </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>การตั้งค่านี้ถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า เวอร์ชันนี้ไม่ได้แก้ไขไฟล์ เก็บสำเนาไว้ และใช้การตั้งค่าเริ่มต้น การเปลี่ยนแปลงที่ทำตอนนี้จะอยู่ได้จนกว่าจะปิดแอป</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>ตอนนี้อ่านไฟล์การตั้งค่าไม่ได้ ระบบใช้การตั้งค่าเริ่มต้นและไม่แตะต้องไฟล์ของคุณ การเปลี่ยนแปลงที่ทำตอนนี้จะอยู่ได้จนกว่าจะปิดแอป</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>ไฟล์การตั้งค่าเสียหาย เก็บสำเนาไว้ข้างกันและใช้การตั้งค่าเริ่มต้น</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>คัดลอกรายละเอียด</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>คัดลอกรายละเอียดทางเทคนิคของปัญหานี้เพื่อวางในข้อความ</value></data>
 </root>

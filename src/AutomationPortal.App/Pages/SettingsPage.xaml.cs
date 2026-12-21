@@ -380,7 +380,8 @@ public partial class SettingsPage : UserControl, IAppPage
             LocationProblem: _locationProblem,
             HasCoordinates: _showCoordinates,
             IsSearchActive: _searchActive,
-            MatchingSectionCount: _matchingSectionCount));
+            MatchingSectionCount: _matchingSectionCount,
+            LoadProblem: _host.Settings.LoadProblem));
         _pageState = state;
 
         SettingsStatusBanner.Visibility = state.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
@@ -437,6 +438,9 @@ public partial class SettingsPage : UserControl, IAppPage
                 break;
             case SettingsPagePrimaryAction.JumpToGeneral:
                 JumpTo("SecGeneral");
+                break;
+            case SettingsPagePrimaryAction.CopyDetails:
+                try { Clipboard.SetText(_host.Settings.LoadError ?? SettingsStatusText.Text); } catch (System.Runtime.InteropServices.ExternalException) { /* clipboard busy: the line stays selectable */ }
                 break;
         }
     }
