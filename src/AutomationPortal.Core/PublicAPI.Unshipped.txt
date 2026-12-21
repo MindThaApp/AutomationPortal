@@ -455,3 +455,18 @@ AutomationPortal.Core.SettingsLoadProblem.CantRead = 1 -> AutomationPortal.Core.
 AutomationPortal.Core.SettingsLoadProblem.Damaged = 2 -> AutomationPortal.Core.SettingsLoadProblem
 AutomationPortal.Core.SettingsLoadProblem.NewerVersion = 3 -> AutomationPortal.Core.SettingsLoadProblem
 AutomationPortal.Core.SettingsLoadProblem.None = 0 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.AppearanceRevert
+AutomationPortal.Core.AppearanceRevert.AppearanceRevert(AutomationPortal.Core.AutomationPortalPaths paths) -> void
+AutomationPortal.Core.AppearanceRevert.BeforeChange(AutomationPortal.Core.AppSettings current) -> void
+AutomationPortal.Core.AppearanceRevert.CanRevert(AutomationPortal.Core.AppSettings current) -> bool
+AutomationPortal.Core.AppearanceRevert.Revert(AutomationPortal.Core.AppSettings settings) -> void
+AutomationPortal.Core.AppearanceRevert.Snapshot.get -> AutomationPortal.Core.AppearanceSnapshot
+const AutomationPortal.Core.AppearanceRevert.FileName = "appearance-before.json" -> string
+AutomationPortal.Core.AppearanceSnapshot
+AutomationPortal.Core.AppearanceSnapshot.AccentMode.get -> AutomationPortal.Core.AccentMode
+AutomationPortal.Core.AppearanceSnapshot.AccentMode.init -> void
+AutomationPortal.Core.AppearanceSnapshot.AccentPreset.get -> string
+AutomationPortal.Core.AppearanceSnapshot.AccentPreset.init -> void
+AutomationPortal.Core.AppearanceSnapshot.AppearanceSnapshot(AutomationPortal.Core.ThemeSetting Theme, AutomationPortal.Core.AccentMode AccentMode, string AccentPreset, AutomationPortal.Core.MaterialSetting Material, AutomationPortal.Core.CornerStyle CornerStyle, AutomationPortal.Core.Density Density, int TextScale, AutomationPortal.Core.MotionSetting MotionMode, AutomationPortal.Core.TileLook TileLook, AutomationPortal.Core.TileSize TileSize, AutomationPortal.Core.TileColouring TileColouring) -> void
+AutomationPortal.Core.AppearanceSnapshot.ApplyTo(AutomationPortal.Core.AppSettings s) -> void
+static AutomationPortal.Core.AppearanceSnapshot.Of(AutomationPortal.Core.AppSettings s) -> AutomationPortal.Core.AppearanceSnapshot

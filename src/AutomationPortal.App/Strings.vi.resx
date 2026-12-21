@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Tệp cài đặt bị hỏng. Một bản sao được giữ bên cạnh và cài đặt mặc định đang được dùng.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Sao chép chi tiết</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Sao chép chi tiết kỹ thuật của sự cố này để dán vào tin nhắn</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Hoàn nguyên thay đổi giao diện</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Hoàn nguyên</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Đưa giao diện về như trước khi bạn thay đổi</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Đưa chủ đề, màu nhấn, nền, góc, mật độ, cỡ chữ, chuyển động và ô về như trước khi bạn bắt đầu thay đổi</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Hoàn nguyên sẽ trả lại giao diện như trước khi bạn thay đổi.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Chưa có gì để hoàn nguyên.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Không có gì để hoàn nguyên: giao diện giống như trước thay đổi đầu tiên của bạn</value></data>
 </root>

@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>O arquivo de configurações estava danificado. Uma cópia foi guardada ao lado e as configurações padrão são usadas.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copiar detalhes</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copie os detalhes técnicos deste problema para colar em uma mensagem</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Reverter as mudanças de aparência</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Reverter</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Reverter a aparência para como estava antes das suas mudanças</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Devolve tema, destaque, plano de fundo, cantos, densidade, tamanho do texto, movimento e blocos ao que eram antes de você começar a mudar</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>As mudanças de aparência valem na hora. Reverter devolve o visual de antes das suas mudanças.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>As mudanças de aparência valem na hora. Ainda não há nada para reverter.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada para reverter: a aparência é a mesma de antes da sua primeira mudança</value></data>
 </root>

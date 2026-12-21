@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>설정 파일이 손상되었습니다. 옆에 사본을 보관했으며 기본 설정을 사용합니다.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>세부 정보 복사</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>이 문제의 기술 세부 정보를 복사해 메시지에 붙여넣을 수 있습니다</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>모양 변경 되돌리기</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>되돌리기</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>모양을 변경하기 전 상태로 되돌리기</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>테마, 강조 색, 배경, 모서리, 밀도, 글꼴 크기, 모션, 타일을 바꾸기 시작하기 전 상태로 되돌립니다</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>모양 변경은 바로 적용됩니다. 되돌리기를 누르면 변경하기 전 모습으로 돌아갑니다.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>모양 변경은 바로 적용됩니다. 아직 되돌릴 내용이 없습니다.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>되돌릴 내용 없음: 모양이 첫 변경 전과 같습니다</value></data>
 </root>

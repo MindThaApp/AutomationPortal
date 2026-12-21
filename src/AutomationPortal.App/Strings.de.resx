@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Die Einstellungsdatei war beschädigt. Eine Kopie liegt daneben, es gelten Standardeinstellungen.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Details kopieren</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Die technischen Details dieses Problems kopieren, um sie in eine Nachricht einzufügen</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Darstellungsänderungen rückgängig machen</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Zurücksetzen</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Die Darstellung auf den Stand vor Ihren Änderungen zurücksetzen</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Setzt Design, Akzent, Hintergrund, Ecken, Dichte, Textgröße, Bewegung und Kacheln auf den Stand vor Ihren ersten Änderungen zurück</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Änderungen der Darstellung gelten sofort. Mit Zurücksetzen kommt der Stand vor Ihren Änderungen wieder.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Änderungen der Darstellung gelten sofort. Es gibt noch nichts zurückzusetzen.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nichts zurückzusetzen: Die Darstellung entspricht dem Stand vor Ihrer ersten Änderung</value></data>
 </root>

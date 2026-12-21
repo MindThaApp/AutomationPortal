@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Ayar dosyası bozulmuştu. Yanına bir kopya kaydedildi ve varsayılan ayarlar kullanılıyor.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Bu sorunun teknik ayrıntılarını bir iletiye yapıştırmak üzere kopyalayın</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Görünüm değişikliklerini geri al</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Geri al</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Görünümü değişikliklerinizden önceki haline döndür</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Tema, vurgu, arka plan, köşeler, yoğunluk, metin boyutu, hareket ve kutucukları değiştirmeye başlamadan önceki haline döndürür</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Görünüm değişiklikleri hemen uygulanır. Geri al, değiştirmeye başlamadan önceki görünümü geri getirir.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Görünüm değişiklikleri hemen uygulanır. Henüz geri alınacak bir şey yok.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Geri alınacak bir şey yok: görünüm ilk değişikliğinizden önceki gibi</value></data>
 </root>

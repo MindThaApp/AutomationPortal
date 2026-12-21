@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>सेटिंग्स फ़ाइल क्षतिग्रस्त थी। उसके पास एक प्रति रखी गई है और डिफ़ॉल्ट सेटिंग्स इस्तेमाल हो रही हैं।</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>इस समस्या का तकनीकी विवरण कॉपी करें ताकि संदेश में चिपका सकें</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>रूप-रंग के बदलाव वापस लें</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>वापस लें</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>रूप-रंग को बदलावों से पहले जैसा करें</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>थीम, एक्सेंट, बैकग्राउंड, कोने, घनत्व, टेक्स्ट आकार, गति और टाइल को बदलाव शुरू करने से पहले जैसा कर देता है</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। वापस लें दबाने पर वह रूप लौट आता है जो बदलाव शुरू करने से पहले था।</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। अभी वापस लेने के लिए कुछ नहीं है।</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>वापस लेने के लिए कुछ नहीं: रूप-रंग पहले बदलाव से पहले जैसा ही है</value></data>
 </root>

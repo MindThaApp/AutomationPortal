@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>設定ファイルが破損していました。隣にコピーを保存し、既定の設定を使っています。</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>詳細をコピー</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>この問題の技術的な詳細をコピーして、メッセージに貼り付けられます</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>外観の変更を元に戻す</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>外観を変更前の状態に戻す</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>テーマ、アクセント、背景、角、密度、文字サイズ、モーション、タイルを、変更を始める前の状態に戻します</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外観の変更はすぐに反映されます。「元に戻す」で、変更を始める前の見た目に戻ります。</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外観の変更はすぐに反映されます。まだ元に戻す変更はありません。</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>元に戻す変更はありません。外観は最初の変更の前と同じです</value></data>
 </root>

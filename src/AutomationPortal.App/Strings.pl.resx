@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Plik ustawień był uszkodzony. Obok zapisano kopię, a używane są ustawienia domyślne.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Kopiuj szczegóły</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Skopiuj szczegóły techniczne tego problemu, aby wkleić je do wiadomości</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Cofnij zmiany wyglądu</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Cofnij</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Przywróć wygląd sprzed zmian</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Przywraca motyw, kolor akcentu, tło, narożniki, gęstość, rozmiar tekstu, ruch i kafelki do stanu sprzed zmian</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Cofnij przywraca wygląd sprzed zmian.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Na razie nie ma czego cofać.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nie ma czego cofać: wygląd jest taki sam jak przed pierwszą zmianą</value></data>
 </root>

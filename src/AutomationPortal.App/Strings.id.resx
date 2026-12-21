@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Berkas pengaturan rusak. Salinannya disimpan di sampingnya dan pengaturan bawaan dipakai.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Salin detail</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Salin detail teknis masalah ini agar bisa ditempel ke pesan</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Kembalikan perubahan tampilan</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Kembalikan</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Kembalikan tampilan seperti sebelum perubahan Anda</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Mengembalikan tema, aksen, latar, sudut, kepadatan, ukuran teks, gerakan, dan ubin seperti sebelum Anda mulai mengubahnya</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Perubahan tampilan langsung berlaku. Kembalikan memulihkan tampilan seperti sebelum Anda mulai mengubahnya.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Perubahan tampilan langsung berlaku. Belum ada yang bisa dikembalikan.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Tidak ada yang bisa dikembalikan: tampilan sama seperti sebelum perubahan pertama Anda</value></data>
 </root>

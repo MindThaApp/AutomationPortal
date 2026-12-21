@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Il file delle impostazioni era danneggiato. Una copia è stata conservata accanto e vengono usate le impostazioni predefinite.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copia dettagli</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copia i dettagli tecnici di questo problema per incollarli in un messaggio</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Ripristina le modifiche all'aspetto</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Ripristina</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Ripristina l'aspetto com'era prima delle tue modifiche</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Riporta tema, colore principale, sfondo, angoli, densità, dimensione del testo, movimento e riquadri a com'erano prima delle tue modifiche</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Le modifiche all'aspetto si applicano subito. Ripristina riporta l'aspetto di prima delle tue modifiche.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Le modifiche all'aspetto si applicano subito. Non c'è ancora nulla da ripristinare.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niente da ripristinare: l'aspetto è lo stesso di prima della tua prima modifica</value></data>
 </root>

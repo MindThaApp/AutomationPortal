@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Le fichier de paramètres était endommagé. Une copie est conservée à côté et les paramètres par défaut sont utilisés.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copier les détails</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copier les détails techniques de ce problème pour les coller dans un message</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Annuler les changements d'apparence</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Annuler</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Rétablir l'apparence telle qu'elle était avant vos changements</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Remet le thème, l'accent, l'arrière-plan, les coins, la densité, la taille du texte, les animations et les tuiles comme avant vos premiers changements</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Les changements d'apparence s'appliquent tout de suite. Annuler rétablit l'aspect d'avant vos changements.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Les changements d'apparence s'appliquent tout de suite. Il n'y a encore rien à annuler.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Rien à annuler : l'apparence est la même qu'avant votre premier changement</value></data>
 </root>

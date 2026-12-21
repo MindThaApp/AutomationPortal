@@ -64,6 +64,27 @@ public class HarnessNeverTakesInputTests
     }
 
     [Fact]
+    public void Every_flyout_audit_test_that_launches_the_real_app_is_real_screen_gated_and_no_file_on_disk_turns_them_on()
+    {
+        var path = Path.Combine(RepoRoot(), "tests", "AutomationPortal.Flyout.Tests", "FlyoutAuditTests.cs");
+        var text = File.ReadAllText(path);
+        // No plain [Fact] (it would run on every test run and open windows on the owner's screen): every test carries [RealScreenFact].
+        Assert.DoesNotContain("[Fact]", text);
+        Assert.DoesNotContain("[Theory]", text);
+        Assert.Equal(7, Regex.Matches(text, @"\[RealScreenFact\]").Count);
+        // The only switch is the environment variable the owner sets for one run: no marker file read from disk.
+        Assert.Contains("Environment.GetEnvironmentVariable(\"AP_REAL_SCREEN_TESTS\") != \"1\"", text);
+        Assert.DoesNotContain(".flag", text);
+        Assert.DoesNotContain("OwnerAway", text);
+        foreach (var f in Directory.GetFiles(RepoRoot(), "*", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(RepoRoot(), f);
+            if (rel.StartsWith(".") || rel.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar) || rel.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)) continue;
+            Assert.False(Path.GetFileName(f).Equals("owner-away.flag", StringComparison.OrdinalIgnoreCase), rel);
+        }
+    }
+
+    [Fact]
     public void Main_window_activation_goes_through_the_suppressible_helper()
     {
         var host = File.ReadAllText(Path.Combine(RepoRoot(), "src", "AutomationPortal.App", "AppHost.cs"));

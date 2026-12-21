@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>設定檔已損毀。已在旁邊保留一份複本，並使用預設設定。</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>複製詳細資料</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>複製此問題的技術詳細資料，以便貼到訊息中</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>還原外觀變更</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>還原</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>將外觀還原為變更之前的樣子</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>將主題、強調色、背景、圓角、密度、文字大小、動態和磚塊還原為開始變更之前的樣子</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外觀變更會立即生效。按「還原」即可恢復到您開始變更之前的樣子。</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外觀變更會立即生效。目前沒有可還原的內容。</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>沒有可還原的內容：外觀與第一次變更之前相同</value></data>
 </root>

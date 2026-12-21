@@ -34,6 +34,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     public IShortcutLibrary Library => LibraryStore;
     public IRunHistory History { get; private set; } = null!;
     public ISettingsStore Settings { get; private set; } = null!;
+    /// <summary>The values the Appearance settings had before the first change this session, for the Revert button.</summary>
+    public AppearanceRevert AppearanceRevert { get; private set; } = null!;
     public ISecretStore Secrets { get; private set; } = null!;
     public ReminderStore Reminders { get; private set; } = null!;
     public TriggerHost TriggerHost { get; private set; } = null!;
@@ -117,6 +119,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
         UiThread = new DispatcherUiThread(Dispatcher);
         Settings = new JsonSettingsStore(basePaths);
+        AppearanceRevert = new AppearanceRevert(basePaths);
         Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);

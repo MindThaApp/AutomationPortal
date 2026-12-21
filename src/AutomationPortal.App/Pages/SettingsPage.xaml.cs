@@ -303,6 +303,7 @@ public partial class SettingsPage : UserControl, IAppPage
         AskFileToggle.IsChecked = s.AskBeforeFileChangingRuns;
         ThemeBox.SelectedIndex = s.Theme switch { ThemeSetting.Light => 1, ThemeSetting.Dark => 2, _ => 0 };
         ShowAppearance(s);
+        ShowRevertState(s);
         QuickRunKey.Value = s.QuickRunHotkey;
         SelectionKey.Value = s.RunOnSelectionHotkey;
         PanelKey.Value = s.QuickPanelHotkey;
@@ -554,7 +555,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         if (_loading || ThemeBox.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
         var theme = Enum.Parse<ThemeSetting>(tag);
-        _host.Settings.Update(s => s.Theme = theme);   // Settings.Changed re-applies the theme live
+        _host.Settings.Update(s => { _host.AppearanceRevert.BeforeChange(s); s.Theme = theme; });   // Settings.Changed re-applies the theme live
     }
 
     // ---- appearance ------------------------------------------------------------------------
@@ -605,13 +606,24 @@ public partial class SettingsPage : UserControl, IAppPage
         var text = int.TryParse(TagOf(TextSizeBox), out var pct) ? AppearanceMath.ClampTextScale(pct) : AppearanceMath.DefaultTextScale;
         _host.Settings.Update(s =>
         {
+            _host.AppearanceRevert.BeforeChange(s);
             s.AccentMode = preset ? AccentMode.Preset : AccentMode.Windows;
             if (preset) s.AccentPreset = accent!;
             s.Material = material; s.CornerStyle = corners; s.Density = density; s.TextScale = text; s.MotionMode = motion; s.TileLook = tiles; s.TileSize = tileSize; s.TileColouring = tileColouring;
         });   // Settings.Changed applies it live
     }
 
-    private void OnResetAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => s.ResetAppearance());
+    private void OnResetAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => { _host.AppearanceRevert.BeforeChange(s); s.ResetAppearance(); });
+
+    /// <summary>Puts the appearance back to how it was before the first change this session (or the last session, right after a restart).</summary>
+    private void OnRevertAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => _host.AppearanceRevert.Revert(s));
+
+    private void ShowRevertState(AppSettings s)
+    {
+        var state = AppearanceRevertStateModel.Evaluate(_host.AppearanceRevert.CanRevert(s));
+        RevertStatusText.Text = state.StatusText;
+        ApplyControlState(RevertButton, state.RevertEnabled, state.RevertTooltip, state.RevertTooltip);
+    }
     // ---- keyboard --------------------------------------------------------------------------
 
     private void OnQuickRunKey(object? sender, EventArgs e) { if (!_loading) _host.Settings.Update(s => s.QuickRunHotkey = QuickRunKey.Value); }

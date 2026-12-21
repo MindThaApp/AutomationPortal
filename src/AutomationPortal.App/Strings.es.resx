@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>El archivo de ajustes estaba dañado. Se guardó una copia al lado y se usan los ajustes predeterminados.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copiar detalles</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copia los detalles técnicos de este problema para pegarlos en un mensaje</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Revertir los cambios de apariencia</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Revertir</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Revertir la apariencia a como estaba antes de tus cambios</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Devuelve el tema, el acento, el fondo, las esquinas, la densidad, el tamaño del texto, el movimiento y los iconos a como estaban antes de empezar a cambiarlos</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Los cambios de apariencia se aplican al instante. Revertir devuelve el aspecto que tenía antes de tus cambios.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Los cambios de apariencia se aplican al instante. Todavía no hay nada que revertir.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada que revertir: la apariencia es la misma que antes de tu primer cambio</value></data>
 </root>

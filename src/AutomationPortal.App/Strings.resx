@@ -1450,4 +1450,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>The settings file was damaged. A copy was kept next to it and default settings are used.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copy the technical details of this problem so you can paste them into a message</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Revert appearance changes</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Revert changes</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Revert the appearance to how it was before your changes</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Puts theme, accent, background, corners, density, text size, motion and tiles back to how they were before you started changing them</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Appearance changes apply at once. Revert puts back how it looked before you started changing it.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Appearance changes apply at once. There is nothing to revert yet.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nothing to revert: the appearance is the same as before your first change</value></data>
 </root>

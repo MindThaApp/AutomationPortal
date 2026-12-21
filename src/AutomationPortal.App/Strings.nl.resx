@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Het instellingenbestand was beschadigd. Er is een kopie naast bewaard en standaardinstellingen worden gebruikt.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Details kopiëren</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Kopieer de technische details van dit probleem om ze in een bericht te plakken</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Weergavewijzigingen ongedaan maken</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Terugdraaien</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>De weergave terugzetten naar hoe die was voor je wijzigingen</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Zet thema, accent, achtergrond, hoeken, dichtheid, tekstgrootte, beweging en tegels terug naar hoe ze waren voordat je begon te wijzigen</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Weergavewijzigingen gelden direct. Terugdraaien brengt de weergave terug zoals die was voordat je begon.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Weergavewijzigingen gelden direct. Er is nog niets om terug te draaien.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niets om terug te draaien: de weergave is gelijk aan die voor je eerste wijziging</value></data>
 </root>

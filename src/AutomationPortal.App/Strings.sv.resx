@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Inställningsfilen var skadad. En kopia sparades bredvid och standardinställningar används.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Kopiera detaljer</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Kopiera de tekniska detaljerna om problemet så att du kan klistra in dem i ett meddelande</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Ångra utseendeändringar</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Ångra</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Återställ utseendet till hur det var före dina ändringar</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Återställer tema, accent, bakgrund, hörn, täthet, textstorlek, rörelse och brickor till hur de var innan du började ändra</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Utseendeändringar gäller direkt. Ångra återställer utseendet som det var innan du började ändra.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Utseendeändringar gäller direkt. Det finns inget att ångra än.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Inget att ångra: utseendet är detsamma som före din första ändring</value></data>
 </root>

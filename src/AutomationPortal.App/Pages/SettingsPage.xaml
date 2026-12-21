@@ -39,8 +39,10 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="SettingsStatusText" VerticalAlignment="Center" TextWrapping="Wrap" IsTextSelectionEnabled="True"
-                               FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                    <!-- A read-only box, so the status line (cause and all) can be selected and copied -->
+                    <TextBox x:Name="SettingsStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0"
+                             VerticalAlignment="Center" TextWrapping="Wrap" FocusVisualStyle="{x:Null}"
+                             FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" />
                     <ui:Button x:Name="SettingsStatusActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Margin="12,0,0,0" Visibility="Collapsed"
                                Appearance="Primary" VerticalAlignment="Center" Click="OnSettingsStatusAction" />
                 </Grid>
@@ -55,6 +57,18 @@
 
             <!-- Appearance -->
             <TextBlock Text="{local:Str SettingsPage_Appearance}" x:Name="SecAppearance" Style="{StaticResource SectionTitle}" />
+            <!-- Changes below apply at once. One big Revert puts back how it all looked before the first change (kept across a restart). -->
+            <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon ArrowUndo24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{local:Str SettingsPage_Revert}" Style="{StaticResource CardTitle}" />
+                        <TextBox x:Name="RevertStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" TextWrapping="Wrap"
+                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:Button x:Name="RevertButton" Content="{local:Str SettingsPage_Revert_Button}" Icon="{ui:SymbolIcon ArrowUndo24}" Appearance="Primary" MinWidth="170" MinHeight="44"
+                           FontSize="{DynamicResource DsFontSizeBody}" Click="OnRevertAppearance" AutomationProperties.Name="{local:Str SettingsPage_Revert_Name}" />
+            </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon PaintBrush24}">
                 <ui:CardControl.Header>
                     <StackPanel>
@@ -76,6 +90,7 @@
                     </StackPanel>
                 </ui:CardControl.Header>
                 <ComboBox x:Name="AccentBox" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_AccentColour_Name}">
+                    <ComboBoxItem Content="{local:Str SettingsPage_AccentJade}" Tag="Jade" />
                     <ComboBoxItem Content="{local:Str SettingsPage_WindowsAccent}" Tag="Windows" />
                     <ComboBoxItem Content="{local:Str SettingsPage_AccentBlue}" Tag="Blue" />
                     <ComboBoxItem Content="{local:Str SettingsPage_AccentIndigo}" Tag="Indigo" />

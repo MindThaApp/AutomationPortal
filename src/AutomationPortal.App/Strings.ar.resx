@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>كان ملف الإعدادات تالفًا. حُفظت نسخة بجانبه وتُستخدم الإعدادات الافتراضية.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>نسخ التفاصيل</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>انسخ التفاصيل التقنية لهذه المشكلة للصقها في رسالة</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>التراجع عن تغييرات المظهر</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>تراجع</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>إعادة المظهر إلى ما كان عليه قبل تغييراتك</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>يعيد السمة واللون المميز والخلفية والزوايا والكثافة وحجم النص والحركة والبلاطات إلى ما كانت عليه قبل أن تبدأ بتغييرها</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>تُطبَّق تغييرات المظهر فورًا. يعيد زر التراجع المظهر كما كان قبل أن تبدأ بتغييره.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>تُطبَّق تغييرات المظهر فورًا. لا يوجد ما يمكن التراجع عنه بعد.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>لا شيء للتراجع عنه: المظهر مطابق لما كان قبل أول تغيير</value></data>
 </root>

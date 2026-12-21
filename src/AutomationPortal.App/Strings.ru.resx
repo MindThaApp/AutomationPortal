@@ -3668,4 +3668,12 @@
   <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Файл настроек был повреждён. Рядом сохранена копия, используются настройки по умолчанию.</value></data>
   <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Копировать сведения</value></data>
   <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Скопировать технические сведения об этой проблеме, чтобы вставить их в сообщение</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Отменить изменения внешнего вида</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Отменить</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Вернуть внешний вид, как он был до изменений</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Возвращает тему, акцент, фон, углы, плотность, размер текста, анимацию и плитки к состоянию до ваших изменений</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Изменения внешнего вида применяются сразу. «Отменить» вернёт вид, который был до ваших изменений.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Изменения внешнего вида применяются сразу. Пока нечего отменять.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Нечего отменять: внешний вид такой же, как до первого изменения</value></data>
 </root>
