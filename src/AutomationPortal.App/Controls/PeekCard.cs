@@ -247,8 +247,8 @@ public sealed class PeekCard : Border
         _details.Visibility = _model.ShowDetails ? Visibility.Visible : Visibility.Collapsed;
         _detailsText.Text = _model.ShowDetails ? _result?.Error ?? "" : "";
 
-        _actions.Children.Clear();
-        _secondary.Children.Clear();
+        var primaryButtons = new List<UIElement>();
+        var secondaryButtons = new List<UIElement>();
         foreach (var c in _model.Controls.Where(c => c.Visible))
         {
             var b = _buttons[c.Action];
@@ -258,10 +258,21 @@ public sealed class PeekCard : Border
             AutomationProperties.SetName(b, c.Label);
             AutomationProperties.SetHelpText(b, c.Tip);
             b.Appearance = c.Action == _model.Primary ? ControlAppearance.Primary : ControlAppearance.Secondary;
-            (c.Action == _model.Primary ? _actions : (Panel)_secondary).Children.Add(b);
+            (c.Action == _model.Primary ? primaryButtons : secondaryButtons).Add(b);
         }
-        _secondary.Columns = Math.Max(1, _secondary.Children.Count);
-        if (_secondary.Children.Count > 0) _actions.Children.Add(_secondary);
+        // The buttons are the same instances every time: only a change in which ones show, or their order, touches the panels (a button the user just used keeps its focus).
+        SetChildren(_secondary, secondaryButtons);
+        _secondary.Columns = Math.Max(1, secondaryButtons.Count);
+        if (secondaryButtons.Count > 0) primaryButtons.Add(_secondary);
+        SetChildren(_actions, primaryButtons);
+    }
+
+    /// <summary>Makes the panel hold exactly these children in this order, leaving it untouched when it already does.</summary>
+    private static void SetChildren(Panel panel, IReadOnlyList<UIElement> wanted)
+    {
+        if (panel.Children.Count == wanted.Count && wanted.Select((c, i) => ReferenceEquals(panel.Children[i], c)).All(same => same)) return;
+        panel.Children.Clear();
+        foreach (var c in wanted) panel.Children.Add(c);
     }
 
     private void ShowSteps()
@@ -313,7 +324,7 @@ public sealed class PeekCard : Border
         var dot = new Border { Width = 24, Height = 24, CornerRadius = new CornerRadius(12), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 1, 0, 0) };
         dot.SetResourceReference(Border.BackgroundProperty, brush);
         var icon = new SymbolIcon(glyph) { FontSize = 13, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        icon.SetResourceReference(SymbolIcon.ForegroundProperty, HighContrast.Active ? "DsTextPrimaryBrush" : "FlowChipForeground");
+        icon.SetResourceReference(SymbolIcon.ForegroundProperty, HighContrast.Active ? "DsTextPrimaryBrush" : Logic.StateDotInk.ForFill(brush));
         if (HighContrast.Active) { dot.Background = Brushes.Transparent; dot.BorderThickness = new Thickness(1); dot.BorderBrush = SystemColors.WindowTextBrush; }
         dot.Child = icon;
         AutomationProperties.SetName(dot, s.Number.ToString(System.Globalization.CultureInfo.CurrentCulture));

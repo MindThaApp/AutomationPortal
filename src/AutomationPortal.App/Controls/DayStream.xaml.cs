@@ -37,6 +37,8 @@ public partial class DayStream : UserControl
     private DayData? _data;
     private DayStreamModel? _model;
     private readonly HashSet<string> _shownKeys = new();
+    private KeyedRows? _rows;
+    private KeyedRows? _eventRows;
     private readonly Dictionary<string, string> _notes = new();
     private readonly DispatcherTimer _minute = new(DispatcherPriority.Background);
     private Grid? _nowLine;
@@ -475,20 +477,26 @@ public partial class DayStream : UserControl
         // Where the Now line was, so it can glide to its new place (the shared settle curve) instead of jumping.
         double? oldNowY = _nowLine is { IsVisible: true } && Rows.Children.Contains(_nowLine) ? _nowLine.TranslatePoint(new Point(0, 0), Rows).Y : null;
         var firstShow = _shownKeys.Count == 0;
-        var keys = new HashSet<string>();
-        Rows.Children.Clear();
-        if (!model.ShowList) { _shownKeys.Clear(); return; }
+        _rows ??= new KeyedRows(Rows);
+        if (!model.ShowList) { _rows.Sync(Array.Empty<object>()); _shownKeys.Clear(); return; }
 
-        foreach (var p in past) Add(PastRow(p), "run:" + p.RunId);
+        // Patched in place by key: a row whose content is unchanged stays the same element (keeps focus, hover and scroll); only new or changed rows are built.
+        var sequence = new List<object>();
+        foreach (var p in past) sequence.Add(PastKeyedRow(p));
         if (model.ShowNowLine)
         {
             _nowLine ??= MakeNowLine();
             _nowText!.Text = NowLabel(now);
-            Rows.Children.Add(_nowLine);
+            sequence.Add(_nowLine);
         }
-        foreach (var u in upcoming) Add(UpcomingRow(u, paused), $"next:{u.AutomationId}:{u.At:yyyyMMddHHmm}");
+        foreach (var u in upcoming) sequence.Add(UpcomingKeyedRow(u, paused));
+        var built = _rows.Sync(sequence);
+        // A row that wasn't there before (a run that just finished, an item that crossed the line) cross-fades in.
+        if (animate && !firstShow)
+            foreach (var key in built)
+                if (!_shownKeys.Contains(key) && _rows.Get(key) is { } fresh) Motion.Animate(fresh, OpacityProperty, 0, 1, MotionRole.EnterLong);
         _shownKeys.Clear();
-        _shownKeys.UnionWith(keys);
+        _shownKeys.UnionWith(_rows.Keys);
 
         // When the day first shows, bring Now into view with what just ran above it and what comes next below.
         if (firstShow && model.ShowNowLine && _nowLine is { } line)
@@ -506,15 +514,20 @@ public partial class DayStream : UserControl
             if (Math.Abs(nowY - was) > 0.5 && _nowLine.RenderTransform is TranslateTransform slide)
                 Motion.Animate(slide, TranslateTransform.YProperty, was - nowY, 0, MotionRole.EnterLong, Motion.Settle);
         }
-
-        void Add(FrameworkElement row, string key)
-        {
-            keys.Add(key);
-            Rows.Children.Add(row);
-            // A row that wasn't there before (a run that just finished, an item that crossed the line) cross-fades in.
-            if (animate && !firstShow && !_shownKeys.Contains(key)) Motion.Animate(row, OpacityProperty, 0, 1, MotionRole.EnterLong);
-        }
     }
+
+    /// <summary>Everything that changes how a run's row looks or what its buttons do: when any of it changes the row is built again, otherwise it is kept.</summary>
+    private KeyedRow PastKeyedRow(PastStreamItem p)
+    {
+        var note = _notes.TryGetValue(p.RunId, out var n) ? n : p.Note;
+        var again = p.Outcome == StreamOutcome.DidntFinish && _host is not null
+            ? RunHistoryActions.RunAgain(_host.Library.GetById(p.ShortcutId), inRecentlyDeleted: false) : null;
+        var signature = string.Join("\u001f", p.RunId, p.ShortcutId, p.Name, p.At.Ticks, p.Outcome, p.Family, p.What, note, p.CanUndo, again?.Enabled, again?.Tooltip, again?.AsksForFiles);
+        return new KeyedRow("run:" + p.RunId, signature, () => PastRow(p));
+    }
+
+    private KeyedRow UpcomingKeyedRow(UpcomingStreamItem u, bool paused) =>
+        new($"next:{u.AutomationId}:{u.At:yyyyMMddHHmm}", string.Join("\u001f", u.Name, u.When, u.Family, u.AsksFirst, paused, u.ShortcutId), () => UpcomingRow(u, paused));
 
     private Grid MakeNowLine()
     {
@@ -567,7 +580,7 @@ public partial class DayStream : UserControl
         dot.SetResourceReference(Border.BackgroundProperty, fillKey);
         dot.SetResourceReference(Border.BorderBrushProperty, "DsCardBrush");
         var icon = new SymbolIcon(glyph) { FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        icon.SetResourceReference(SymbolIcon.ForegroundProperty, "FlowChipForeground");
+        icon.SetResourceReference(SymbolIcon.ForegroundProperty, Logic.StateDotInk.ForFill(fillKey));
         dot.Child = icon;
         return dot;
     }
@@ -691,10 +704,19 @@ public partial class DayStream : UserControl
     private void BuildEvents(DayStreamModel model, IReadOnlyList<(Automation Automation, EventStreamItem Item)> events)
     {
         EventsPanel.Visibility = model.ShowEvents ? Visibility.Visible : Visibility.Collapsed;
-        EventRows.Children.Clear();
-        if (!model.ShowEvents || _host is null) return;
+        _eventRows ??= new KeyedRows(EventRows);
+        if (!model.ShowEvents || _host is null) { _eventRows.Sync(Array.Empty<object>()); return; }
         EventsCount.Text = Strings.Format("DayStream_EventsOn", events.Count(e => e.Item.Enabled));
+        // Patched in place by automation: after a click the switch the user used is the same control (it keeps focus); its value and the sentence are updated.
+        var sequence = new List<object>();
         foreach (var (automation, e) in events)
+            sequence.Add(new KeyedRow("event:" + automation.Id, string.Join("\u001f", e.When, e.ShortcutName, e.Family), () => EventRow(automation, e),
+                el => { if (((Grid)el).Tag is ToggleSwitch t && t.IsChecked != e.Enabled) t.IsChecked = e.Enabled; }));
+        _eventRows.Sync(sequence);
+    }
+
+    private FrameworkElement EventRow(Automation automation, EventStreamItem e)
+    {
         {
             var g = new Grid { MinHeight = 36 };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -716,7 +738,8 @@ public partial class DayStream : UserControl
             toggle.Click += (_, _) => { if (_host is not null) AutomationToggle.SetEnabled(_host.Library, automation, toggle.IsChecked == true); };
             Grid.SetColumn(toggle, 2);
             g.Children.Add(toggle);
-            EventRows.Children.Add(g);
+            g.Tag = toggle;
+            return g;
         }
     }
 

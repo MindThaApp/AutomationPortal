@@ -237,15 +237,100 @@ public class ClickNeverRebuildsTests
     }
 
     /// <summary>
-    /// OPEN DEFECT (listed in the audit, not rewritten here): the day stream throws its rows away and builds them again on every refresh, and a
-    /// refresh follows a switch click and every settings change. This test states the wanted behaviour and is skipped until the stream patches its rows in place.
+    /// The day stream used to throw its rows away and build them again on every refresh, and a refresh follows a switch click and every settings change, so the
+    /// switch the user had just used was replaced (keyboard focus lost). The stream now patches its rows by key (<see cref="KeyedRows"/>): this runs the same
+    /// sync the stream calls, with real panels, scroll viewer and switches, and checks that the clicked switch is the same control afterwards.
     /// </summary>
-    [Fact(Skip = "Open: DayStream.BuildRows / BuildEvents clear and rebuild every row (DayStream.xaml.cs, Rows.Children.Clear and EventRows.Children.Clear), so an automation switch loses keyboard focus after its own click.")]
+    [Fact]
     public void Toggling_an_automation_switch_in_the_day_stream_keeps_the_switch_control()
     {
         var code = Src("Controls", "DayStream.xaml.cs");
         Assert.DoesNotContain("EventRows.Children.Clear()", code);
         Assert.DoesNotContain("Rows.Children.Clear()", code);
+        Assert.Contains("new KeyedRows(EventRows)", code);
+        Assert.Contains("new KeyedRows(Rows)", code);
+
+        SharedSta.Run(() =>
+        {
+            NewApp();
+            var panel = new StackPanel();
+            var scroll = new ScrollViewer { Content = panel, Height = 80, Width = 300, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+            var rows = new KeyedRows(panel);
+            var built = new Dictionary<string, int>();
+            var enabled = new Dictionary<string, bool> { ["a"] = true, ["b"] = false, ["c"] = true, ["d"] = false };
+            KeyedRow Row(string key) => new("event:" + key, "sentence " + key, () =>
+            {
+                built[key] = built.GetValueOrDefault(key) + 1;
+                var toggle = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = enabled[key], Height = 36 };
+                return new Grid { Height = 36, Tag = toggle, Children = { toggle } };
+            }, el => { if (((Grid)el).Tag is Wpf.Ui.Controls.ToggleSwitch t && t.IsChecked != enabled[key]) t.IsChecked = enabled[key]; });
+            void Layout() { scroll.Measure(new Size(300, 80)); scroll.Arrange(new Rect(0, 0, 300, 80)); scroll.UpdateLayout(); }
+
+            rows.Sync(new object[] { Row("a"), Row("b"), Row("c"), Row("d") });
+            Layout();
+            scroll.ScrollToVerticalOffset(50);
+            Layout();
+            var offset = scroll.VerticalOffset;
+            Assert.True(offset > 0);
+            var rowA = rows.Get("event:a"); var rowD = rows.Get("event:d");
+            var switchB = (Wpf.Ui.Controls.ToggleSwitch)((Grid)rows.Get("event:b")!).Tag;
+
+            // The user flips switch b; the library changes and the stream refreshes: b's value follows, nothing is rebuilt, the scroll offset stays.
+            switchB.IsChecked = true; enabled["b"] = true;
+            rows.Sync(new object[] { Row("a"), Row("b"), Row("c"), Row("d") });
+            Layout();
+            Assert.Same(switchB, ((Grid)rows.Get("event:b")!).Tag);
+            Assert.Same(switchB, ((Grid)panel.Children[1]).Tag);
+            Assert.True(switchB.IsChecked);
+            Assert.All(built.Values, n => Assert.Equal(1, n));
+            Assert.Equal(offset, scroll.VerticalOffset);
+            Assert.Equal(4, panel.Children.Count);
+
+            // Another refresh with an unrelated change (a new row on top, one removed): the rows that stay are the same controls, in the new order.
+            enabled["e"] = false;
+            rows.Sync(new object[] { Row("e"), Row("a"), Row("b"), Row("d") });
+            Layout();
+            Assert.Equal(new[] { "event:a", "event:b", "event:d", "event:e" }, rows.Keys.OrderBy(k => k, StringComparer.Ordinal).ToArray());
+            Assert.Same(rows.Get("event:e"), panel.Children[0]);
+            Assert.Same(rowA, panel.Children[1]);
+            Assert.Same(switchB, ((Grid)panel.Children[2]).Tag);
+            Assert.Same(rowD, panel.Children[3]);
+            Assert.Equal(1, built["e"]);
+            Assert.Equal(1, built["a"]);
+            Assert.Equal(1, built["d"]);
+            Assert.Equal(4, panel.Children.Count);
+
+            // A row whose own content changed is the one that is built again.
+            var changed = new KeyedRow("event:a", "a new sentence", () => { built["a"]++; return new Grid { Height = 36, Tag = new Wpf.Ui.Controls.ToggleSwitch() }; });
+            rows.Sync(new object[] { Row("e"), changed, Row("b"), Row("d") });
+            Assert.Equal(2, built["a"]);
+            Assert.Equal(1, built["b"]);
+            Assert.Same(switchB, ((Grid)panel.Children[2]).Tag);
+        });
+    }
+
+    [Fact]
+    public void A_fixed_element_such_as_the_Now_line_keeps_its_place_between_the_rows_as_they_change()
+    {
+        SharedSta.Run(() =>
+        {
+            NewApp();
+            var panel = new StackPanel();
+            var rows = new KeyedRows(panel);
+            var now = new Grid();
+            KeyedRow Row(string key) => new(key, key, () => new Border());
+            rows.Sync(new object[] { Row("run:1"), now, Row("next:1"), Row("next:2") });
+            var run1 = rows.Get("run:1");
+            var next1 = rows.Get("next:1");
+            // next:1 became due: it crosses the line and is a different row (a run), the Now line stays the same element.
+            rows.Sync(new object[] { Row("run:1"), Row("run:2"), now, Row("next:2") });
+            Assert.Same(now, panel.Children[2]);
+            Assert.Same(run1, panel.Children[0]);
+            Assert.Equal(4, panel.Children.Count);
+            Assert.DoesNotContain(next1, panel.Children.Cast<object>());
+            rows.Sync(Array.Empty<object>());
+            Assert.Empty(panel.Children);
+        });
     }
 
     [Fact]
@@ -253,8 +338,9 @@ public class ClickNeverRebuildsTests
     {
         // Pins the audit: if a new Children.Clear() or Items.Clear() appears on a surface a click can reach, this fails and asks for a review.
         int Count(string file, string needle) => Regex.Matches(Src(file.Split('/')), Regex.Escape(needle)).Count;
-        Assert.Equal(3, Count("Controls/DayStream.xaml.cs", ".Children.Clear()"));   // rows, event rows (open defect above), rail dots
+        Assert.Equal(1, Count("Controls/DayStream.xaml.cs", ".Children.Clear()"));   // the rail's dots (decoration only); rows and event rows are patched by key
         Assert.Equal(1, Count("Pages/LaunchpadPage.xaml.cs", "FolderChips.Children.Clear()"));   // behind the signature guard
-        Assert.Equal(3, Count("Controls/PeekCard.cs", ".Children.Clear()"));   // actions, secondary actions, steps: redrawn when the card's own state changes
+        Assert.Equal(2, Count("Controls/PeekCard.cs", ".Children.Clear()"));   // SetChildren (only when the set of buttons changes) and the steps (only when a new result arrives)
+        Assert.Equal(0, Count("Pages/LibraryPage.xaml.cs", "StartHereItems.Children.Clear()"));   // the Start here row is patched by key
     }
 }

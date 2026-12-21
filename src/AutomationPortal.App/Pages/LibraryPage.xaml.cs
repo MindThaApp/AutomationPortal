@@ -275,7 +275,9 @@ public partial class LibraryPage : UserControl, IAppPage
     /// <summary>The "Start here" row: up to four Gallery shortcuts that need no questions and aren't in the library yet.</summary>
     private void RefreshStartHere(bool show)
     {
-        StartHereItems.Children.Clear();
+        // Patched by gallery file: a card that is still offered stays the same element across library reloads; only a card that appears or goes changes.
+        _startHere ??= new KeyedRows(StartHereItems);
+        var cards = new List<object>();
         if (show)
         {
             var have = new HashSet<string>(_host.Library.All.Select(s => s.Name), StringComparer.OrdinalIgnoreCase);
@@ -283,13 +285,17 @@ public partial class LibraryPage : UserControl, IAppPage
             foreach (var section in _host.GallerySections())
                 foreach (var item in section.Items.Where(i => i.Shortcut.ImportQuestions.Count == 0 && !have.Contains(i.Shortcut.Name)))
                     offered.Add((item.FilePath, item));
-            foreach (var item in FirstRun.PickStarters(offered, 4)) StartHereItems.Children.Add(BuildStartCard(item));
-            show = StartHereItems.Children.Count > 0;
+            foreach (var item in FirstRun.PickStarters(offered, 4))
+                cards.Add(new KeyedRow("start:" + item.FilePath, string.Join("\u001f", item.Shortcut.Name, item.Shortcut.Description, item.Shortcut.Icon, item.Shortcut.Color), () => BuildStartCard(item)));
         }
+        _startHere.Sync(cards);
+        show = show && cards.Count > 0;
         StartHerePanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private UIElement BuildStartCard(GalleryItem item)
+    private KeyedRows? _startHere;
+
+    private FrameworkElement BuildStartCard(GalleryItem item)
     {
         var s = item.Shortcut;
         var card = new Border { Width = 182, Margin = new Thickness(6, 0, 6, 8), Padding = new Thickness(12), CornerRadius = AutomationPortal.Editor.Radius.Card, BorderThickness = new Thickness(1) };
