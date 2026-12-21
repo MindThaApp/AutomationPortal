@@ -20,12 +20,29 @@
   <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
     <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- Keep local build paths out of the shipped binaries (PDB paths, caller-file strings), whatever the casing of the checkout path. -->
+    <_RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</_RepoRootDir>
+    <_RepoRootDirLower>$([System.String]::new('$(_RepoRootDir)').ToLowerInvariant())</_RepoRootDirLower>
+    <!-- Other tools (the XAML compiler) record the same files with a different casing of the drive letter / "Dev" folder
+         than the casing the build was launched from. PathMap is case-sensitive and the generic drive rule below leaves the
+         repo-relative remainder in place, so map the repo root under every casing of that prefix (real and lower-case remainder). -->
+    <_RepoRootTail Condition="$(_RepoRootDir.Length) &gt; 7 and '$(_RepoRootDir.Substring(1, 6))' == ':\dev\'">$(_RepoRootDir.Substring(7))</_RepoRootTail>
+    <_RepoRootTailLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootTail.ToLowerInvariant())</_RepoRootTailLower>
+    <_RepoDriveUpper Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToUpperInvariant())</_RepoDriveUpper>
+    <_RepoDriveLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToLowerInvariant())</_RepoDriveLower>
+    <_RepoRootCasings Condition="'$(_RepoRootTail)' != ''">$(_RepoDriveUpper):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTail)=/_/</_RepoRootCasings>
+    <_RepoRootCasings Condition="'$(_RepoRootTail)' != '' and '$(_RepoRootTailLower)' != '$(_RepoRootTail)'">$(_RepoRootCasings),$(_RepoDriveUpper):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTailLower)=/_/</_RepoRootCasings>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(PathMap)' == ''">
-    <PathMap>$(MSBuildThisFileDirectory)=/_/,C:\Dev\=/_/dev/</PathMap>
-    <PathMap Condition="'$(NUGET_PACKAGES)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))=/_/nuget/</PathMap>
-    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\.nuget\packages\=/_/nuget/</PathMap>
-    <PathMap Condition="'$(LOCALAPPDATA)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))=/_/localappdata/</PathMap>
-    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\=/_/user/</PathMap>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <PathMap Condition="'$(_RepoRootDirLower)' != '$(_RepoRootDir)'">$(PathMap),$(_RepoRootDirLower)=/_/</PathMap>
+    <PathMap Condition="'$(_RepoRootCasings)' != ''">$(PathMap),$(_RepoRootCasings)</PathMap>
+    <PathMap>$(PathMap),C:\Dev\=/_/dev/,C:\dev\=/_/dev/,c:\dev\=/_/dev/,C:\DEV\=/_/dev/,c:\Dev\=/_/dev/</PathMap>
+    <PathMap Condition="'$(NUGET_PACKAGES)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))=/_/nuget/,$([System.String]::new('$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))').ToLowerInvariant())=/_/nuget/</PathMap>
+    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\.nuget\packages\=/_/nuget/,$([System.String]::new('$(USERPROFILE)').ToLowerInvariant())\.nuget\packages\=/_/nuget/</PathMap>
+    <PathMap Condition="'$(LOCALAPPDATA)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))=/_/localappdata/,$([System.String]::new('$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))').ToLowerInvariant())=/_/localappdata/</PathMap>
+    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\=/_/user/,$([System.String]::new('$(USERPROFILE)').ToLowerInvariant())\=/_/user/</PathMap>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
     <DebugType>embedded</DebugType>

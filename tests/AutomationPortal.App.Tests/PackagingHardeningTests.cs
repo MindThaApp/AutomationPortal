@@ -164,6 +164,39 @@ public class PackagingHardeningTests
     }
 
     [Fact]
+    public void DirectoryBuildTargets_and_Props_map_all_and_on_disk_repo_root_casings()
+    {
+        var root = Root();
+        var propsPath = Path.Combine(root, "Directory.Build.props");
+        var targetsPath = Path.Combine(root, "Directory.Build.targets");
+
+        Assert.True(File.Exists(propsPath), "Directory.Build.props is missing.");
+        Assert.True(File.Exists(targetsPath), "Directory.Build.targets is missing.");
+
+        var propsDoc = XDocument.Load(propsPath);
+        var propsElements = propsDoc.Descendants().ToList();
+        Assert.Contains(propsElements, e => e.Name.LocalName == "_RepoRootTail");
+        Assert.Contains(propsElements, e => e.Name.LocalName == "_RepoRootCasings");
+        var pathMapText = string.Join(",", propsElements
+            .Where(e => e.Name.LocalName == "PathMap")
+            .Select(e => e.Value));
+        Assert.Contains("$(_RepoRootCasings)", pathMapText, StringComparison.Ordinal);
+
+        var targetsDoc = XDocument.Load(targetsPath);
+        var usingTask = targetsDoc.Descendants("UsingTask")
+            .FirstOrDefault(t => (string?)t.Attribute("TaskName") == "ApCanonicalCasePath");
+        Assert.NotNull(usingTask);
+        Assert.Equal("RoslynCodeTaskFactory", (string?)usingTask!.Attribute("TaskFactory"));
+
+        var target = targetsDoc.Descendants("Target")
+            .FirstOrDefault(t => (string?)t.Attribute("Name") == "_ApPathMapOnDiskCasing");
+        Assert.NotNull(target);
+        Assert.Contains("CoreCompile", (string?)target!.Attribute("BeforeTargets") ?? string.Empty, StringComparison.Ordinal);
+        Assert.Contains("_OnDiskTail", target.ToString(), StringComparison.Ordinal);
+        Assert.Contains("PathMap", target.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void PackagingScripts_have_valid_PowerShell_AST_and_Store_DryRun_succeeds()
     {
         var root = Root();
