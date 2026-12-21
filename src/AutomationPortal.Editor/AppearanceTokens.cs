@@ -41,6 +41,9 @@ public static class AppearanceTokens
         _ => (MediumTileWidth, MediumTileHeight),
     };
 
+    /// <summary>Quick Panel tile: 144 px wide (scaled with the text), at least 108 px high; <see cref="QuickTileFixedHeight"/> is everything except the name box.</summary>
+    public const double QuickTileWidth = 144, QuickTileMinHeight = 108, QuickTileFixedHeight = 12 + 22 + 34 + 6 + 8;
+
     /// <summary>The name sits beside the icon (rather than under it) for the compact look and for small tiles.</summary>
     public static bool NameBesideIcon(TileSize size, TileLook look) => look == TileLook.Compact || size == TileSize.Small;
 
@@ -86,6 +89,10 @@ public static class AppearanceTokens
         // Two lines, then an ellipsis (the full name is always in the tooltip): a title is never cut where a second line would show it.
         // The window rounds layout to whole pixels (UseLayoutRounding), which would round 2 x 18.2 down to 36 and cut the second line, so the box gets one pixel more.
         t["DsTileTitleMaxHeight"] = lineHeight * 2 + 1;
+        // The Quick Panel tile: its own width and height so the name always gets two lines (it never uses the compact layout, see QuickPanelTile.xaml). Height = the
+        // tile's fixed parts (6 px margin each side, 12 / 10 px padding, the 34 px icon, a 6 px gap and the 8 px above the name) + the two-line name box + a pixel for rounding.
+        t["DsQuickTileWidth"] = Math.Round(QuickTileWidth * scale, 1);
+        t["DsQuickTileHeight"] = Math.Max(QuickTileMinHeight, Math.Round(QuickTileFixedHeight + lineHeight * 2 + 1 + 1, 1));
         // The medium card has no room under two title lines for the effect pill (it is in the tooltip and the automation name); the other sizes show it.
         t["DsTileEffectPillVisibility"] = s.TileSize == TileSize.Medium && !compact ? Visibility.Collapsed : Visibility.Visible;
         return t;

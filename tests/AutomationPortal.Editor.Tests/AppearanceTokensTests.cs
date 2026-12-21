@@ -22,6 +22,22 @@ public class AppearanceTokensTests
         Assert.Equal(true, t["DsTileColourByFamily"]);
     }
 
+    [Theory]
+    [InlineData(100)]
+    [InlineData(125)]
+    [InlineData(150)]
+    public void The_quick_panel_tile_is_tall_enough_for_the_icon_and_a_two_line_name_at_every_text_size(int scale)
+    {
+        foreach (var size in Enum.GetValues<TileSize>())
+        {
+            var t = AppearanceTokens.Tokens(new AppSettings { TextScale = scale, TileSize = size });
+            // 12 + 22 padding and margins, the 34 px icon, a 6 px gap, 8 px above the name, then two title lines plus a pixel for layout rounding.
+            Assert.True((double)t["DsQuickTileHeight"] >= 82 + (double)t["DsTileTitleLineHeight"] * 2 + 1, $"{size} {scale}%");
+            Assert.Equal(Math.Round(144 * scale / 100.0, 1), (double)t["DsQuickTileWidth"], 1);
+        }
+        Assert.True((double)AppearanceTokens.Tokens(new AppSettings())["DsQuickTileHeight"] >= 108);
+    }
+
     [Fact]
     public void Large_tiles_are_still_selectable_and_keep_the_earlier_182_by_176_slot()
     {

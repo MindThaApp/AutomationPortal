@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -161,6 +162,89 @@ public class RenderedFitTests
             }
             finally { CultureInfo.CurrentUICulture = old; }
             Assert.True(bad.Count == 0, string.Join("\n", bad.Take(25)));
+        });
+    }
+
+    private static string QuickPanelXaml() => File.ReadAllText(Path.Combine(Repo(), "src", "AutomationPortal.App", "Shell", "QuickPanelWindow.xaml"));
+
+    /// <summary>One attribute of the Quick Panel's tile element, read from the window's own XAML (a number, or the token a DynamicResource names).</summary>
+    private static double QuickTileAttribute(string xaml, string attribute)
+    {
+        var tag = Regex.Match(xaml, @"<ctl:ShortcutTile\b[^>]*>").Value;
+        var m = Regex.Match(tag, @"\s" + attribute + "=\"([^\"]+)\"");
+        Assert.True(m.Success, $"the Quick Panel tile has no {attribute}");
+        var value = m.Groups[1].Value;
+        var token = Regex.Match(value, @"^\{DynamicResource (\w+)\}$");
+        return token.Success ? (double)Application.Current!.Resources[token.Groups[1].Value] : double.Parse(value, CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>The tile dictionaries the Quick Panel's item list merges (none in the old XAML), so the test lays the tile out under the same resources the window gives it.</summary>
+    private static List<ResourceDictionary> QuickPanelTileResources(string xaml)
+    {
+        var list = new List<ResourceDictionary>();
+        foreach (Match m in Regex.Matches(xaml, "<ResourceDictionary Source=\"(pack://[^\"]+)\""))
+            list.Add(new ResourceDictionary { Source = new Uri(m.Groups[1].Value, UriKind.Absolute) });
+        return list;
+    }
+
+    /// <summary>
+    /// A Quick Panel tile name is never cut where a second line would show it ("Organize Downloads", "Copy as Plain Text"): the real tile is laid out at the size the
+    /// Quick Panel window gives it (read from its XAML), with whole-pixel layout rounding as in the window, at 100 % and 150 % text in every UI language, in every tile
+    /// size and look the person can pick, with 16 long titles. The title box must be as tall as the title needs whenever that is two lines or fewer.
+    /// Before: the tile was a fixed 144 x 108, which left room for one and a bit lines under the icon, so the second line was cut in half.
+    /// </summary>
+    [Fact]
+    public void The_quick_panel_tile_shows_every_name_that_fits_in_two_lines_in_every_language_size_and_look()
+    {
+        SharedSta.Run(() =>
+        {
+            var old = CultureInfo.CurrentUICulture;
+            var bad = new List<string>();
+            var tiles = 0;
+            var xaml = QuickPanelXaml();
+            try
+            {
+                foreach (var culture in Cultures)
+                    foreach (var scale in new[] { 100, 150 })
+                        foreach (var (size, look) in new[] { (TileSize.Medium, TileLook.Cards), (TileSize.Large, TileLook.Cards), (TileSize.Small, TileLook.Cards), (TileSize.Medium, TileLook.Compact), (TileSize.Large, TileLook.Compact) })
+                        {
+                            CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                            NewApp(new AppSettings { TextScale = scale, TileSize = size, TileLook = look });
+                            var slot = new Size(QuickTileAttribute(xaml, "Width"), QuickTileAttribute(xaml, "Height"));
+                            foreach (var name in LongTitles)
+                            {
+                                var tile = new ShortcutTile { Width = slot.Width, Height = slot.Height, ShowMoreButton = false, UseLayoutRounding = true, DataContext = new ShortcutTileViewModel(new Shortcut { Name = name, Color = "mint" }) };
+                                var host = new ContentControl { Content = tile };
+                                foreach (var d in QuickPanelTileResources(xaml)) host.Resources.MergedDictionaries.Add(d);
+                                var hostSize = new Size(slot.Width + 40, slot.Height + 40);
+                                for (var i = 0; i < 3; i++) { host.Measure(hostSize); host.Arrange(new Rect(hostSize)); host.UpdateLayout(); }
+                                tiles++;
+                                var title = (TextBlock)tile.FindName("NameText");
+                                var natural = new TextBlock
+                                {
+                                    Text = name, FontFamily = title.FontFamily, FontSize = title.FontSize, FontWeight = title.FontWeight, TextWrapping = TextWrapping.Wrap,
+                                    LineHeight = title.LineHeight, LineStackingStrategy = title.LineStackingStrategy,
+                                };
+                                // The room the title really has: the card's inner width (the title spans the tile's columns), not the width the laid-out text happens to take.
+                                var stack = (FrameworkElement)tile.FindName("NameStack");
+                                var room = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(stack).Width - stack.Margin.Left - stack.Margin.Right;
+                                natural.Measure(new Size(room, double.PositiveInfinity));
+                                var lines = Math.Round(natural.DesiredSize.Height / title.LineHeight);
+                                // The row the tile leaves for the name: a name taller than its row is cut by the layout clip even though its own box is tall enough.
+                                var rowRoom = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(stack).Height - stack.Margin.Top - stack.Margin.Bottom;
+                                // The name has the width of the card, not the thin column left beside the icon (the compact look squeezes it into a few letters at the tile's width).
+                                if (room < slot.Width * 0.6)
+                                    bad.Add($"{culture} {size}/{look} {scale}%: \"{name}\" gets only {room:0.#} px of the {slot.Width:0.#} px tile (name beside the icon)");
+                                else if (lines <= 2 && (title.ActualHeight + 0.5 < natural.DesiredSize.Height || stack.ActualHeight > rowRoom + 0.5))
+                                    bad.Add($"{culture} {size}/{look} {scale}%: \"{name}\" needs {lines} line(s) ({natural.DesiredSize.Height:0.#} px); its box is {title.ActualHeight:0.#} px and the tile leaves {rowRoom:0.#} px for it (tile {slot.Width:0.#} x {slot.Height:0.#})");
+                            }
+                        }
+            }
+            finally { CultureInfo.CurrentUICulture = old; }
+            _out.WriteLine($"{tiles} Quick Panel tiles laid out, {bad.Count} problems");
+            // One line per tile size, look and text size (how many tiles are cut, and one example), so the report shows the whole spread, not 25 copies of the first.
+            var spread = bad.GroupBy(b => b[(b.IndexOf(' ') + 1)..b.IndexOf(':')]).Select(g => $"{g.Key}: {g.Count()} tiles cut, e.g. {g.First()}");
+            Assert.True(bad.Count == 0, $"{bad.Count} of {tiles} tiles are cut:\n" + string.Join("\n", spread));
         });
     }
 

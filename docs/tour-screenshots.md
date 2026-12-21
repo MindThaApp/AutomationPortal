@@ -17,7 +17,6 @@ Files live in `src/AutomationPortal.App/Assets/Tour/`, named `<id>.png`, matchin
 |---|---|---|
 | `library.png` | Your shortcuts, all in one place | Main window, All Shortcuts page with the demo tiles (Cards look), sidebar visible, one tile hovered. |
 | `editor.png` | Build a shortcut from steps | Editor open on "Rename by Date": 4 to 5 steps in the list, the step search box open on the right with a few results, one blank filled with a magic variable. |
-| `run.png` | Run it and see what happened | Editor after pressing F5 on "Make it Shout": results drawer open, every step showing a green tick and its short result. |
 | `quickrun.png` | Quick Run from anywhere | Quick Run bar over a plain desktop with "gm" typed and "Good Morning" highlighted as the top match. |
 | `tray.png` | In the tray, and at your pointer | Quick Panel open at the pointer with 3 pinned shortcuts plus Open, Quick Run, Record and Pause rows; the tray area visible behind it if it fits. |
 | `automations.png` | Let things start themselves | Automations page with 3 automations (for example "New file in Downloads", "Every weekday 08:00", "On battery"), one showing its next run time. |

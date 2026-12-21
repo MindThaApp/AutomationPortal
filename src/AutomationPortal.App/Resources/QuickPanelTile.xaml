@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- The Quick Panel's tiles: icon on top, name below across the whole card, whatever tile size and look the library uses.
+         The compact look puts the name in a column beside the icon, which at the panel's tile width leaves about 24 px. The effect pill has no room here (it is in the tooltip). -->
+    <sys:Int32 x:Key="DsTileNameRow">1</sys:Int32>
+    <sys:Int32 x:Key="DsTileNameColumn">0</sys:Int32>
+    <sys:Int32 x:Key="DsTileNameColumnSpan">4</sys:Int32>
+    <Thickness x:Key="DsTileNameMargin">0,8,0,0</Thickness>
+    <VerticalAlignment x:Key="DsTileNameVerticalAlignment">Top</VerticalAlignment>
+    <Visibility x:Key="DsTileEffectPillVisibility">Collapsed</Visibility>
+</ResourceDictionary>

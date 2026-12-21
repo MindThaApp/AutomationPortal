@@ -17,7 +17,7 @@ var set = opts.Set is null ? null : Scenes.Sets.FirstOrDefault(x => x.Name.Equal
 if (opts.Set is not null && set is null) { Console.Error.WriteLine("Unknown set. Known: " + string.Join(", ", Scenes.Sets.Select(x => x.Name))); return 2; }
 if (set is not null) opts = opts with { Width = set.Width, Height = set.Height };
 var fileFor = set?.Items.ToDictionary(i => i.Scene, i => i.File, StringComparer.OrdinalIgnoreCase);
-var scenes = Scenes.All.Where(s => fileFor is not null ? fileFor.ContainsKey(s.Name) : opts.Scenes.Count == 0 || opts.Scenes.Contains(s.Name)).ToList();
+var scenes = Scenes.All.Where(s => (fileFor is null || fileFor.ContainsKey(s.Name)) && (opts.Scenes.Count == 0 || opts.Scenes.Contains(s.Name))).ToList();
 if (scenes.Count == 0) { Console.Error.WriteLine("No scene matches. Known: " + string.Join(", ", Scenes.All.Select(s => s.Name))); return 2; }
 
 var work = Path.Combine(Path.GetTempPath(), "ap-shots-" + Guid.NewGuid().ToString("N")[..8]);
@@ -35,6 +35,9 @@ try
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT", dataRoot);
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS", "1");
 
+        var held = scene.ShippedOnly && set is { ShippedOnly: true } ? HoldTemplates(appCopy, work) : null;
+        try
+        {
         using var desk = new Native.PrivateDesktop();
         desk.Start(exe, $"--data-root \"{dataRoot}\" --no-global-input --no-activate {scene.Args}".Trim());
         var window = WaitFor(desk, scene, TimeSpan.FromSeconds(30));
@@ -51,6 +54,8 @@ try
             : Native.Capture(window.Hwnd, path, out why);
         if (done) Console.WriteLine($"OK   {scene.Name} -> {path}");
         else { Console.WriteLine($"FAIL {scene.Name}: {why}"); failures++; }
+        }
+        finally { if (held is not null) RestoreTemplates(held, appCopy); }
     }
 }
 finally
@@ -79,6 +84,27 @@ static Native.WindowInfo? WaitFor(Native.PrivateDesktop desk, Scene scene, TimeS
         Thread.Sleep(250);
     }
     return null;
+}
+
+// The gallery's template cards bring a "Coming soon" card with them. A picture shows shipped features only, so for a scene that asks for it the template files
+// are moved out of this tool's own temp copy of the app (never the build output) and moved back after the scene.
+static (string From, string To)[] HoldTemplates(string appCopy, string work)
+{
+    var held = Path.Combine(work, "held-templates");
+    Directory.CreateDirectory(held);
+    var moved = new List<(string From, string To)>();
+    foreach (var f in Directory.EnumerateFiles(Path.Combine(appCopy, "gallery"), "template-*.autoportal"))
+    {
+        var to = Path.Combine(held, Path.GetFileName(f));
+        File.Move(f, to);
+        moved.Add((f, to));
+    }
+    return moved.ToArray();
+}
+
+static void RestoreTemplates((string From, string To)[] held, string appCopy)
+{
+    foreach (var (from, to) in held) if (File.Exists(to) && !File.Exists(from)) File.Move(to, from);
 }
 
 static void CopyFolder(string from, string to)
