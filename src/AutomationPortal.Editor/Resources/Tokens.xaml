@@ -15,9 +15,12 @@
     <Color x:Key="DsCategoryGreenColor">#1A7F37</Color>
     <Color x:Key="DsCategoryTealColor">#0B7A75</Color>
     <Color x:Key="DsCategorySlateColor">#52606D</Color>
-    <!-- Flow violet art gradient (empty-state and onboarding art) -->
-    <Color x:Key="DsFlowArtStartColor">#6E5BF0</Color>
-    <Color x:Key="DsFlowArtEndColor">#9B4DEB</Color>
+    <!-- Flow Jade: Automation's identity colour (light / dark). Offered as the first accent in Settings > Appearance. -->
+    <Color x:Key="DsFlowJadeColor">#0A7A5A</Color>
+    <Color x:Key="DsFlowJadeDarkColor">#1CA067</Color>
+    <!-- Flow jade art gradient (empty-state and onboarding art); white glyphs on it keep 3:1 at both stops -->
+    <Color x:Key="DsFlowArtStartColor">#0E9470</Color>
+    <Color x:Key="DsFlowArtEndColor">#06604A</Color>
     <SolidColorBrush x:Key="DsCategoryBlueBrush" Color="{StaticResource DsCategoryBlueColor}" />
     <SolidColorBrush x:Key="DsCategoryIndigoBrush" Color="{StaticResource DsCategoryIndigoColor}" />
     <SolidColorBrush x:Key="DsCategoryVioletBrush" Color="{StaticResource DsCategoryVioletColor}" />
@@ -28,6 +31,7 @@
     <SolidColorBrush x:Key="DsCategoryGreenBrush" Color="{StaticResource DsCategoryGreenColor}" />
     <SolidColorBrush x:Key="DsCategoryTealBrush" Color="{StaticResource DsCategoryTealColor}" />
     <SolidColorBrush x:Key="DsCategorySlateBrush" Color="{StaticResource DsCategorySlateColor}" />
+    <SolidColorBrush x:Key="DsFlowJadeBrush" Color="{StaticResource DsFlowJadeColor}" />
 
     <!-- Radii -->
     <CornerRadius x:Key="DsRadiusControl">4</CornerRadius>

@@ -62,6 +62,11 @@
 
     <!-- Launchpad: identity colour and the three families (what a shortcut touches). High contrast: system colours, no tints. -->
     <SolidColorBrush x:Key="FlowIdentityBrush" Color="{x:Static sw:SystemColors.HotTrackColor}" />
+    <SolidColorBrush x:Key="FlowIdentityTextBrush" Color="{x:Static sw:SystemColors.HotTrackColor}" />
+    <!-- Run state dots and marks: the selection pair, as the family squares use -->
+    <SolidColorBrush x:Key="FlowSuccessBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFailBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowOnStatusBrush" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
     <SolidColorBrush x:Key="FlowFamilyFilesBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
     <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
     <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />

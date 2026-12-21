@@ -45,9 +45,14 @@ public sealed class ThemeService
         _ => WindowBackdropType.Mica,
     };
 
-    /// <summary>The colour of a preset accent: a category colour name or an old palette key (yellow, purple, pink ...). Null for anything else, which means the Windows accent.</summary>
-    public static Color? PresetColor(string? name) =>
-        Palette.CategoryNameOrNull(name) is { } category && Application.Current?.TryFindResource("DsCategory" + category + "Color") is Color c ? c : null;
+    /// <summary>The colour of a preset accent: a category colour name or an old palette key (yellow, purple, pink ...). Null for anything else, which means the Windows accent.
+    /// Flow Jade has a deeper value for the light theme and a brighter one for the dark theme (<paramref name="dark"/>).</summary>
+    public static Color? PresetColor(string? name, bool dark = false)
+    {
+        if (Palette.CategoryNameOrNull(name) is not { } category) return null;
+        var key = category == "Jade" ? (dark ? "DsFlowJadeDarkColor" : "DsFlowJadeColor") : "DsCategory" + category + "Color";
+        return Application.Current?.TryFindResource(key) is Color c ? c : null;
+    }
 
     /// <summary>Applies the Appearance settings. Does nothing when none of them changed since the last call, unless <paramref name="force"/> is set.</summary>
     public void Apply(AppSettings settings, bool force = false)
@@ -62,7 +67,7 @@ public sealed class ThemeService
         AppearanceTokens.Apply(app, settings);
 
         var theme = Effective;
-        var preset = settings.AccentMode == AccentMode.Preset ? PresetColor(settings.AccentPreset) : null;
+        var preset = settings.AccentMode == AccentMode.Preset ? PresetColor(settings.AccentPreset, theme == ApplicationTheme.Dark) : null;
         ApplicationThemeManager.Apply(theme, HighContrast.Backdrop(BackdropFor(_material)), updateAccent: preset is null);
         if (preset is { } color) ApplicationAccentColorManager.Apply(color, theme);
         DesignTokens.AccentOverride = preset;

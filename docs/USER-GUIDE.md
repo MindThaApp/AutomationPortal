@@ -540,7 +540,7 @@ Open with Ctrl+, or the sidebar. Use **Search settings** (Ctrl+F) at the top to 
 | Setting | Options | Default |
 |---|---|---|
 | **Theme** | **Same as Windows**, **Light**, **Dark** | Same as Windows |
-| **Accent colour** | **Windows accent** or one of ten colours (Blue, Indigo, Violet, Magenta, Red, Orange, Amber, Green, Teal, Slate) | Windows accent |
+| **Accent colour** | **Flow Jade**, **Windows accent** or one of ten colours (Blue, Indigo, Violet, Magenta, Red, Orange, Amber, Green, Teal, Slate) | Flow Jade |
 | **Window background** | **Mica (soft, default)**, **Acrylic (frosted)**, **Solid** | Mica |
 | **Corners** | **Rounded (default)**, **Square**, **Extra round** | Rounded |
 | **Density** | **Compact**, **Standard (default)**, **Comfortable** | Standard |

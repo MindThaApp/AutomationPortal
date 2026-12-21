@@ -140,6 +140,6 @@ public class OldNavigationWalkTests
             Assert.Contains($"x:Name=\"{name}\"", xaml);
         var code = File.ReadAllText(Path.Combine(dir!, "src", "AutomationPortal.App", "Pages", "LaunchpadPage.xaml.cs"));
         Assert.Contains("\"NewFolderChip\"", code);
-        Assert.Contains("\"FolderChip_\" + folderId", code);
+        Assert.Contains("\"FolderChip_\" + c.Id", code);   // set in CreateFolderChip, which BuildFolderChips calls for every chip
     }
 }

@@ -36,9 +36,9 @@ public static class AppearanceMath
     public const int MinTextScale = 90, MaxTextScale = 150, DefaultTextScale = 100;
     public static readonly IReadOnlyList<int> TextScaleSteps = new[] { 90, 100, 110, 125, 150 };
 
-    /// <summary>Colour keys a preset accent can use: the ten category colours.</summary>
+    /// <summary>Colour keys a preset accent can use: Flow Jade (the app's identity, the default) and the ten category colours.</summary>
     public static readonly IReadOnlyList<string> CategoryColors =
-        new[] { "Blue", "Indigo", "Violet", "Magenta", "Red", "Orange", "Amber", "Green", "Teal", "Slate" };
+        new[] { "Jade", "Blue", "Indigo", "Violet", "Magenta", "Red", "Orange", "Amber", "Green", "Teal", "Slate" };
 
     public static int ClampTextScale(int percent) => Math.Clamp(percent, MinTextScale, MaxTextScale);
 

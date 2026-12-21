@@ -20,7 +20,8 @@ public sealed class AppearanceSettingsTests : IDisposable
     {
         var s = new AppSettings();
         Assert.Equal(ThemeSetting.System, s.Theme);
-        Assert.Equal(AccentMode.Windows, s.AccentMode);
+        Assert.Equal(AccentMode.Preset, s.AccentMode);   // Flow Jade, the app's identity colour; the Windows accent stays selectable
+        Assert.Equal("Jade", s.AccentPreset);
         Assert.Equal(MaterialSetting.Mica, s.Material);
         Assert.Equal(CornerStyle.Rounded, s.CornerStyle);
         Assert.Equal(Density.Standard, s.Density);
@@ -151,7 +152,7 @@ public sealed class AppearanceSettingsTests : IDisposable
     {
         var tokens = new Dictionary<string, (byte, byte, byte)>
         {
-            ["Blue"] = (0x0F, 0x6C, 0xBD), ["Indigo"] = (0x4F, 0x52, 0xD9), ["Violet"] = (0x7A, 0x3F, 0xD1), ["Magenta"] = (0xB8, 0x2D, 0x74), ["Red"] = (0xC9, 0x34, 0x34),
+            ["Jade"] = (0x0A, 0x7A, 0x5A), ["Blue"] = (0x0F, 0x6C, 0xBD), ["Indigo"] = (0x4F, 0x52, 0xD9), ["Violet"] = (0x7A, 0x3F, 0xD1), ["Magenta"] = (0xB8, 0x2D, 0x74), ["Red"] = (0xC9, 0x34, 0x34),
             ["Orange"] = (0xC2, 0x57, 0x0C), ["Amber"] = (0x8F, 0x62, 0x00), ["Green"] = (0x1A, 0x7F, 0x37), ["Teal"] = (0x0B, 0x7A, 0x75), ["Slate"] = (0x52, 0x60, 0x6D),
         };
         Assert.Equal(AppearanceMath.CategoryColors.OrderBy(x => x), tokens.Keys.OrderBy(x => x));

@@ -45,15 +45,21 @@
     <SolidColorBrush x:Key="DsTileRim2Brush" Color="#0C000000" />
     <SolidColorBrush x:Key="DsTileRim3Brush" Color="#12000000" />
 
-    <!-- Launchpad: identity colour (Flow violet) and the three families (what a shortcut touches): files orange, text teal, PC magenta. -->
-    <SolidColorBrush x:Key="FlowIdentityBrush" Color="#7A3FD1" />
+    <!-- Launchpad: identity colour (Flow Jade; text in it uses the deeper FlowIdentityTextBrush) and the three families (what a shortcut touches):
+         files orange, text blue, PC magenta. The families sit at least 25 CIE76 from jade, from the success green and from AI Host teal. -->
+    <SolidColorBrush x:Key="FlowIdentityBrush" Color="#0A7A5A" />
+    <SolidColorBrush x:Key="FlowIdentityTextBrush" Color="#007253" />
     <SolidColorBrush x:Key="FlowFamilyFilesBrush" Color="#C2570C" />
-    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="#0B7A75" />
+    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="#0A77DA" />
     <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="#B82D74" />
     <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="#1FC2570C" />
-    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="#1F0B7A75" />
+    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="#1F0A77DA" />
+    <!-- Run state dots and marks: the success and critical colours, with the mark drawn on them -->
+    <SolidColorBrush x:Key="FlowSuccessBrush" Color="#0F7B0F" />
+    <SolidColorBrush x:Key="FlowFailBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="FlowOnStatusBrush" Color="#FFFFFF" />
     <!-- Day stream: the Now line's time bubble (identity colour) and its text -->
-    <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="#7A3FD1" />
+    <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="#0A7A5A" />
     <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="#1FB82D74" />
 </ResourceDictionary>

@@ -67,7 +67,7 @@ public partial class MainWindow : FluentWindow
     {
         var w = ActualWidth > 0 ? ActualWidth : Width;
         var folders = _host.Library.Folders.Select(f => new NavFolder(f.Id, f.Name, f.Icon)).ToList();
-        return NavigationStateModel.Evaluate(new NavInput(_current.Page, _current.FolderId, folders, w, _host.Plan.TrialChipDays));
+        return NavigationStateModel.Evaluate(new NavInput(_current.Page, _current.FolderId, folders, w, _host.Plan.TrialChipDays, NavStripFit.LabelsWidth()));
     }
 
     /// <summary>Draws the title bar strip and the ask bar from the navigation model: icon buttons (label when there is room), the "More" flyout when narrow, the current page marked.</summary>
@@ -99,7 +99,7 @@ public partial class MainWindow : FluentWindow
         System.Windows.Automation.AutomationProperties.SetAcceleratorKey(btn, accelerator ?? "");
         System.Windows.Automation.AutomationProperties.SetItemStatus(btn, current ? Strings.Get("Nav_Current") : "");
         btn.Appearance = current ? Wpf.Ui.Controls.ControlAppearance.Secondary : Wpf.Ui.Controls.ControlAppearance.Transparent;
-        if (current) btn.SetResourceReference(Control.ForegroundProperty, "FlowIdentityBrush");
+        if (current) btn.SetResourceReference(Control.ForegroundProperty, "FlowIdentityTextBrush");
         else btn.ClearValue(Control.ForegroundProperty);
     }
 

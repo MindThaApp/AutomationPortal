@@ -19,7 +19,8 @@ public sealed record NavInput(
     Guid? CurrentFolderId,
     IReadOnlyList<NavFolder> Folders,
     double WindowWidth,
-    int? TrialDaysLeft);
+    int? TrialDaysLeft,
+    double LabelsWidth = 0);
 
 /// <summary>One icon button of the title bar strip. <see cref="InOverflow"/> means it lives in the "More" flyout instead of the strip.</summary>
 public sealed record NavButton(
@@ -65,11 +66,24 @@ public static class NavigationStateModel
     public const double OverflowBelow = 600;
     /// <summary>Below this width the ask bar gives way to Ctrl+K and Ctrl+F opening the command palette.</summary>
     public const double SearchHiddenBelow = 520;
+    /// <summary>What the title bar holds besides the ask bar and the strip: app icon and title, the Actions button and the caption buttons.</summary>
+    public const double TitleChrome = 330;
+    /// <summary>The ask bar must keep at least this width for the strip to show labels; otherwise the strip shows icons only.</summary>
+    public const double MinSearchWithLabels = 300;
+    /// <summary>The ask bar's widest size.</summary>
+    public const double MaxSearch = 380;
+    /// <summary>The labelled strip's width when the caller did not measure it (the English labels, with rounding).</summary>
+    public const double DefaultLabelsWidth = 360;
+    /// <summary>The labelled "Pro trial" chip beside the strip; its icon-only form needs about 40.</summary>
+    public const double TrialLabelWidth = 170;
 
     public static NavigationModel Evaluate(NavInput i)
     {
         var width = i.WindowWidth;
-        var layout = width <= 0 || width >= LabelsBelow ? NavStripLayout.Labels
+        var trialUp = i.TrialDaysLeft is not null;
+        // Labels need the room the real labels take in this language (measured by the caller): German, Spanish and others need 430 to 480 px, not 360.
+        var layout = width <= 0 ? NavStripLayout.Labels
+            : width >= LabelsBelow && LabelsFit(width, i.LabelsWidth, trialUp) ? NavStripLayout.Labels
             : width >= OverflowBelow ? NavStripLayout.IconsOnly
             : NavStripLayout.Overflow;
         var overflow = layout == NavStripLayout.Overflow;
@@ -114,17 +128,23 @@ public static class NavigationStateModel
             NewFolderShowLabel: foldersState == NavFoldersState.Empty,
             NewFolderTip: Strings.Get(foldersState == NavFoldersState.Empty ? "Nav_NoFolders_Tip" : "MainWindow_NewFolder_Tip"),
             shelf,
-            SearchWidth(width, layout, trialShown),
+            SearchWidth(width, layout, trialShown, i.LabelsWidth),
             SearchShown: width <= 0 || width >= SearchHiddenBelow);
     }
 
+    private static double LabelledStrip(double labelsWidth) => labelsWidth > 0 ? Math.Ceiling(labelsWidth) + 4 : DefaultLabelsWidth;   // 4 px of rounding
+
+    /// <summary>True when the labelled strip (and the labelled trial chip, when it shows) leaves the ask bar at least <see cref="MinSearchWithLabels"/>.</summary>
+    public static bool LabelsFit(double windowWidth, double labelsWidth, bool trialShown) =>
+        windowWidth - TitleChrome - LabelledStrip(labelsWidth) - (trialShown ? TrialLabelWidth : 0) >= MinSearchWithLabels;
+
     /// <summary>The ask bar's width: what is left of the title bar after the app icon and title, the Actions button, the strip and the caption buttons.</summary>
-    public static double SearchWidth(double windowWidth, NavStripLayout layout, bool trialShown)
+    public static double SearchWidth(double windowWidth, NavStripLayout layout, bool trialShown, double labelsWidth = 0)
     {
-        if (windowWidth <= 0) return 380;
-        var strip = layout switch { NavStripLayout.Labels => 360, NavStripLayout.IconsOnly => 150, _ => 90 };
-        if (trialShown && layout == NavStripLayout.Labels) strip += 170;
+        if (windowWidth <= 0) return MaxSearch;
+        var strip = layout switch { NavStripLayout.Labels => LabelledStrip(labelsWidth), NavStripLayout.IconsOnly => 150, _ => 90 };
+        if (trialShown && layout == NavStripLayout.Labels) strip += TrialLabelWidth;
         else if (trialShown) strip += 40;
-        return Math.Clamp(windowWidth - 330 - strip, 120, 380);
+        return Math.Clamp(windowWidth - TitleChrome - strip, 120, MaxSearch);
     }
 }

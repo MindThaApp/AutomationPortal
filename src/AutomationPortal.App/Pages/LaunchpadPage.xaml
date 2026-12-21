@@ -6,7 +6,7 @@
              xmlns:ctl="clr-namespace:AutomationPortal.App.Controls"
              Focusable="False" Foreground="{DynamicResource DsTextPrimaryBrush}">
     <UserControl.Resources>
-        <!-- One shelf of the switcher: icon, label and a count. The selected shelf takes the identity colour (Flow violet) as a tint, text and a system-colour border in high contrast. -->
+        <!-- One shelf of the switcher: icon, label and a count. The selected shelf takes the identity colour (Flow Jade) as a tint, text and a system-colour border in high contrast. -->
         <Style x:Key="ShelfChip" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
             <Setter Property="FontSize" Value="{DynamicResource DsFontSizeBody}" />
@@ -30,7 +30,7 @@
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Fill" Property="Opacity" Value="0.16" />
                                 <Setter TargetName="Rim" Property="BorderBrush" Value="{DynamicResource FlowSelectedBorderBrush}" />
-                                <Setter Property="Foreground" Value="{DynamicResource FlowIdentityBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource FlowIdentityTextBrush}" />
                                 <Setter Property="FontWeight" Value="SemiBold" />
                             </Trigger>
                         </ControlTemplate.Triggers>

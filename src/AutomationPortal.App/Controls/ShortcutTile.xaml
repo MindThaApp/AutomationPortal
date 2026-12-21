@@ -118,10 +118,10 @@
               RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
             <Grid.RenderTransform><ScaleTransform x:Name="BadgeScale" /></Grid.RenderTransform>
             <Border x:Name="SuccessMark" CornerRadius="12" Background="{DynamicResource FlowSuccessBrush}" Visibility="Collapsed">
-                <ui:SymbolIcon Symbol="Checkmark20" FontSize="15" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ui:SymbolIcon Symbol="Checkmark20" FontSize="15" Foreground="{DynamicResource FlowOnStatusBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
             <Border x:Name="FailMark" CornerRadius="12" Background="{DynamicResource FlowFailBrush}" Visibility="Collapsed">
-                <ui:SymbolIcon Symbol="Dismiss20" FontSize="14" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ui:SymbolIcon Symbol="Dismiss20" FontSize="14" Foreground="{DynamicResource FlowOnStatusBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
         </Grid>
 

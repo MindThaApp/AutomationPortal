@@ -146,19 +146,8 @@ public partial class LaunchpadPage : UserControl, IAppPage
         foreach (var c in nav.Chips)
         {
             var folderId = c.Id;
-            var label = new TextBlock { Text = c.Name, Margin = new Thickness(7, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, MaxWidth = 160, TextTrimming = TextTrimming.CharacterEllipsis };
-            var content = new StackPanel { Orientation = Orientation.Horizontal };
-            content.Children.Add(new Wpf.Ui.Controls.SymbolIcon(AutomationPortal.App.Infrastructure.Icons.Parse(c.Icon)) { FontSize = 16, VerticalAlignment = VerticalAlignment.Center });
-            content.Children.Add(label);
-            var chip = new RadioButton
-            {
-                Content = content, GroupName = "Folder", IsChecked = c.Current, Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(1, 1, 6, 5),
-                Style = (Style)Resources["ShelfChip"],
-            };
-            System.Windows.Automation.AutomationProperties.SetName(chip, c.Name);
-            System.Windows.Automation.AutomationProperties.SetAutomationId(chip, "FolderChip_" + folderId);
-            chip.Click += (_, _) => Main?.NavigateTo(new NavTarget(AppPage.Folder, folderId));
-            WireShortcutDrop(chip, Strings.Get("MainWindow_Folder_Tip"), sid => Main?.GetPage<LibraryPage>()?.MoveToFolder(sid, folderId));
+            var chip = CreateFolderChip(c, (Style)Resources["ShelfChip"], Strings.Get("MainWindow_Folder_Tip"),
+                () => Main?.NavigateTo(new NavTarget(AppPage.Folder, folderId)), sid => Main?.GetPage<LibraryPage>()?.MoveToFolder(sid, folderId));
             var folder = _host.Library.Folders.FirstOrDefault(f => f.Id == folderId);
             if (folder is not null && Main is { } main) chip.ContextMenu = main.BuildFolderMenu(folder);
             FolderChips.Children.Add(chip);
@@ -174,6 +163,28 @@ public partial class LaunchpadPage : UserControl, IAppPage
         System.Windows.Automation.AutomationProperties.SetAutomationId(add, "NewFolderChip");
         add.Click += async (_, _) => { if (Main is { } main) await main.CreateFolderAsync(); };
         FolderChips.Children.Add(add);
+    }
+
+    /// <summary>The widest a folder chip's name gets before it is cut with an ellipsis. Names up to this width show in full; the tooltip always carries the whole name.</summary>
+    public const double FolderChipMaxLabelWidth = 240;
+
+    /// <summary>The chip's tooltip: the full folder name, then the drop hint on its own line.</summary>
+    public static string FolderChipTip(string name, string dropHint) => string.IsNullOrWhiteSpace(dropHint) ? name : name + Environment.NewLine + dropHint;
+
+    /// <summary>One folder chip: icon and name (trimmed with an ellipsis only past <see cref="FolderChipMaxLabelWidth"/>), the full name plus the drop hint as its tooltip, and a drop target for shortcut tiles.</summary>
+    public static RadioButton CreateFolderChip(NavFolderChip c, Style? style, string dropHint, Action onClick, Action<Guid> onDrop)
+    {
+        var label = new TextBlock { Text = c.Name, Margin = new Thickness(7, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, MaxWidth = FolderChipMaxLabelWidth, TextTrimming = TextTrimming.CharacterEllipsis };
+        var content = new StackPanel { Orientation = Orientation.Horizontal };
+        content.Children.Add(new Wpf.Ui.Controls.SymbolIcon(AutomationPortal.App.Infrastructure.Icons.Parse(c.Icon)) { FontSize = 16, VerticalAlignment = VerticalAlignment.Center });
+        content.Children.Add(label);
+        var chip = new RadioButton { Content = content, GroupName = "Folder", IsChecked = c.Current, Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(1, 1, 6, 5), MinWidth = 44 };
+        if (style is not null) chip.Style = style;
+        System.Windows.Automation.AutomationProperties.SetName(chip, c.Name);
+        System.Windows.Automation.AutomationProperties.SetAutomationId(chip, "FolderChip_" + c.Id);
+        chip.Click += (_, _) => onClick();
+        WireShortcutDrop(chip, FolderChipTip(c.Name, dropHint), onDrop);
+        return chip;
     }
 
     /// <summary>Makes an element accept a dragged shortcut (the tile drag format) and hand its id on; moved here unchanged from the left pane.</summary>

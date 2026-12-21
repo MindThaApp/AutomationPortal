@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using AutomationPortal.App.Controls;
+using AutomationPortal.App.Logic;
+using AutomationPortal.App.Pages;
 using AutomationPortal.App.ViewModels;
 using AutomationPortal.Core;
 using Wpf.Ui.Appearance;
@@ -118,43 +120,61 @@ public class RenderedFitTests
 
     // ---- title bar strip ---------------------------------------------------------------------
 
-    private static double TextWidth(string text, double size)
+    /// <summary>The strip's real buttons are measured (icon, gap, label, padding, border, margin), so the width the model plans with is the width WPF gives them.</summary>
+    [Fact]
+    public void The_strip_width_the_model_plans_with_matches_a_real_labelled_button()
     {
-        var face = new Typeface(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
-        return new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, face, size, Brushes.Black, 1.0).WidthIncludingTrailingWhitespace;
+        SharedSta.Run(() =>
+        {
+            NewApp(new AppSettings());
+            foreach (var label in new[] { "Automations", "Run history", "Settings" })
+            {
+                var button = new Wpf.Ui.Controls.Button { Content = label, Icon = new Wpf.Ui.Controls.SymbolIcon(Wpf.Ui.Controls.SymbolRegular.Settings24), Appearance = Wpf.Ui.Controls.ControlAppearance.Transparent, Margin = new Thickness(0, 0, 2, 0), FontSize = NavStripFit.FontSize };
+                button.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                var real = button.DesiredSize.Width + 2;   // the left margin the title bar adds beside the 2 px on the right
+                var planned = NavStripFit.ButtonWidth(label);
+                _out.WriteLine($"{label}: real {real:0.0}, planned {planned:0.0}");
+                Assert.InRange(planned, real - 8, real + 8);
+            }
+        });
     }
 
-    /// <summary>One strip button with its label: icon 16 + gap 8, the label, the button's padding (11 each side), its border and 2 px margin.</summary>
-    private static double ButtonWidth(string label, double fontSize) => 16 + 8 + TextWidth(label, fontSize) + 22 + 2 + 2;
-
     /// <summary>
-    /// OPEN defect (listed in the audit): from 1100 px the model gives the strip 360 px for three labelled buttons, but these languages need 430 to 480 px,
-    /// so the strip crowds the ask bar. The title bar font is not scaled by the app text size, so 100 % is the real case. The test pins exactly this list.
+    /// The title bar strip in every language: wherever the model shows labels, the three labelled buttons (and the trial chip when it shows) plus the title chrome
+    /// and the ask bar fit the window and leave the ask bar a usable width; where they would not, the strip is icons only. English keeps its labels at 1100 px.
+    /// Before: the model reserved a flat 360 px, but de, es, fr, it, nl, pl, pt-BR, ru and sv need 430 to 480 px, so the strip crowded the ask bar.
     /// </summary>
-    private static readonly string[] KnownStripOverflow = { "de", "es", "fr", "it", "nl", "pl", "pt-BR", "ru", "sv" };
-
     [Fact]
-    public void The_title_bar_strip_labels_fit_the_width_the_navigation_model_reserves_except_the_known_languages()
+    public void The_title_bar_strip_fits_in_every_language_at_every_width_and_drops_labels_where_it_cannot()
     {
-        const double textSize = 1.0;
         SharedSta.Run(() =>
         {
             var old = CultureInfo.CurrentUICulture;
             var bad = new List<string>();
             try
             {
-                // The model hands the strip 360 px from 1100 px up, and leaves the title 30 px of slack at exactly that width (1100 - 330 - 380 - 360).
-                var budget = 360 + 30.0 + 4;   // 4 px of rounding
                 foreach (var culture in Cultures)
                 {
                     CultureInfo.CurrentUICulture = new CultureInfo(culture);
-                    var width = new[] { "AutomationsPage_Automations", "MainWindow_RunHistory", "SettingsPage_Settings" }.Sum(k => ButtonWidth(Strings.Get(k), 14 * textSize));
-                    _out.WriteLine($"{culture} @{textSize}: strip needs {width:0} of {budget:0}");
-                    if (width > budget) bad.Add($"{culture}: strip needs {width:0} px, the model reserves {budget:0}");
+                    var labels = NavStripFit.LabelsWidth();
+                    var firstLabelled = double.NaN;
+                    foreach (var window in new double[] { 1100, 1105, 1120, 1150, 1200, 1280, 1366, 1440, 1600, 1920, 2560 })
+                        foreach (var trial in new int?[] { null, 3 })
+                        {
+                            var m = NavigationStateModel.Evaluate(new NavInput(AppPage.Library, null, [], window, trial, labels));
+                            if (m.Layout != NavStripLayout.Labels) { Assert.All(m.Buttons.Where(b => b.Shown), b => Assert.False(b.ShowLabel)); continue; }
+                            if (double.IsNaN(firstLabelled) && trial is null) firstLabelled = window;
+                            var used = NavigationStateModel.TitleChrome + labels + (m.TrialShown ? NavigationStateModel.TrialLabelWidth : 0) + m.SearchWidth;
+                            if (used > window + 0.5) bad.Add($"{culture} @{window}{(trial is null ? "" : " + trial")}: needs {used:0} of {window:0}");
+                            if (m.SearchWidth < NavigationStateModel.MinSearchWithLabels) bad.Add($"{culture} @{window}: ask bar only {m.SearchWidth:0}");
+                        }
+                    _out.WriteLine($"{culture}: labels need {labels:0}, shown from {firstLabelled:0}");
                 }
+                CultureInfo.CurrentUICulture = new CultureInfo("en");
+                Assert.Equal(NavStripLayout.Labels, NavigationStateModel.Evaluate(new NavInput(AppPage.Library, null, [], 1100, null, NavStripFit.LabelsWidth())).Layout);
             }
             finally { CultureInfo.CurrentUICulture = old; }
-            Assert.Equal(KnownStripOverflow.OrderBy(c => c).ToArray(), bad.Select(b => b[..b.IndexOf(':')]).OrderBy(c => c).ToArray());
+            Assert.True(bad.Count == 0, string.Join("\n", bad));
         });
     }
 

@@ -119,7 +119,7 @@
                         </Grid>
                     </ScrollViewer>
 
-                    <!-- Empty day: violet sunrise, one line, one action -->
+                    <!-- Empty day: jade sunrise, one line, one action -->
                     <StackPanel x:Name="EmptyPanel" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24" Visibility="Collapsed">
                         <Viewbox Width="56" Height="56" HorizontalAlignment="Center" IsHitTestVisible="False">
                             <Canvas Width="48" Height="48">

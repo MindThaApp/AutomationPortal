@@ -97,7 +97,8 @@ public class SettingsLayoutTests
         Assert.Equal("Amber", tags.Accent);
         Assert.Equal("Acrylic", tags.Material);
         Assert.Equal("125", tags.TextSize);
-        Assert.Equal("Windows", Pages.SettingsPage.AppearanceTags(new AutomationPortal.Core.AppSettings()).Accent);
+        Assert.Equal("Jade", Pages.SettingsPage.AppearanceTags(new AutomationPortal.Core.AppSettings()).Accent);   // Flow Jade is the default accent
+        Assert.Equal("Windows", Pages.SettingsPage.AppearanceTags(new AutomationPortal.Core.AppSettings { AccentMode = AutomationPortal.Core.AccentMode.Windows }).Accent);   // the Windows accent stays selectable
         Assert.Equal("Windows", Pages.SettingsPage.AppearanceTags(new AutomationPortal.Core.AppSettings { AccentMode = AutomationPortal.Core.AccentMode.Preset, AccentPreset = "chartreuse" }).Accent);
     }
 

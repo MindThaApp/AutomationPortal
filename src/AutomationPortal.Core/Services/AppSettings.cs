@@ -40,9 +40,9 @@ public sealed class AppSettings
     public TileStyleSetting TileStyle { get; set; } = TileStyleSetting.Neutral;
     // Appearance: every default equals the look the app had before these settings existed.
     [JsonConverter(typeof(TolerantEnumConverter<AccentMode>))]
-    public AccentMode AccentMode { get; set; }
-    /// <summary>The category colour (Blue, Indigo ... Slate) used when <see cref="AccentMode"/> is Preset.</summary>
-    public string AccentPreset { get; set; } = "Blue";
+    public AccentMode AccentMode { get; set; } = AccentMode.Preset;
+    /// <summary>The accent colour (Jade, Blue, Indigo ... Slate) used when <see cref="AccentMode"/> is Preset. Flow Jade is the app's identity colour and the default; Windows stays selectable.</summary>
+    public string AccentPreset { get; set; } = "Jade";
     [JsonConverter(typeof(TolerantEnumConverter<MaterialSetting>))]
     public MaterialSetting Material { get; set; }
     [JsonConverter(typeof(TolerantEnumConverter<CornerStyle>))]
@@ -64,8 +64,8 @@ public sealed class AppSettings
     public void ResetAppearance()
     {
         Theme = ThemeSetting.System;
-        AccentMode = AccentMode.Windows;
-        AccentPreset = "Blue";
+        AccentMode = AccentMode.Preset;
+        AccentPreset = "Jade";
         Material = MaterialSetting.Mica;
         CornerStyle = CornerStyle.Rounded;
         Density = Density.Standard;

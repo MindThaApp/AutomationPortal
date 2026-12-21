@@ -30,7 +30,12 @@ public class HighContrastTokenContrastTests
         ("FlowFamilyFilesTintBrush", "DsTextSecondaryBrush"), ("FlowFamilyTextTintBrush", "DsTextSecondaryBrush"), ("FlowFamilyPcTintBrush", "DsTextSecondaryBrush"),
         ("FlowNowBubbleBrush", "FlowNowBubbleTextBrush"),
         ("DsCardBrush", "FlowIdentityBrush"),
+        ("DsCardBrush", "FlowIdentityTextBrush"),
         ("DsCardBrush", "DsAccentTextBrush"),
+        // Glyphs and state dots: the family colour and the status colours as a glyph or dot on the card, and the mark drawn on each state dot.
+        ("DsCardBrush", "FlowFamilyFilesBrush"), ("DsCardBrush", "FlowFamilyTextBrush"), ("DsCardBrush", "FlowFamilyPcBrush"),
+        ("DsCardBrush", "FlowSuccessBrush"), ("DsCardBrush", "FlowFailBrush"),
+        ("FlowSuccessBrush", "FlowOnStatusBrush"), ("FlowFailBrush", "FlowOnStatusBrush"),
     };
 
     private static string HighContrastXaml()
@@ -75,7 +80,8 @@ public class HighContrastTokenContrastTests
     public void The_contrast_formula_matches_known_values()
     {
         Assert.Equal(21.0, Contrast("#000000", "#FFFFFF"), 1);
-        Assert.InRange(Contrast("#7A3FD1", "#FFFFFF"), 6.0, 6.3);   // Flow violet on white, as the concept says
+        Assert.InRange(Contrast("#0A7A5A", "#FFFFFF"), 5.3, 5.4);   // Flow Jade (light) on white, as the swatch sheet says
+        Assert.InRange(Contrast("#1CA067", "#202020"), 4.8, 4.95);   // Flow Jade (dark) on the dark window
     }
 
     [Fact]
