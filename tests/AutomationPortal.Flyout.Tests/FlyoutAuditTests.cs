@@ -9,11 +9,20 @@ using System.Windows.Media.Imaging;
 
 namespace AutomationPortal.Flyout.Tests;
 
+/// <summary>A test that takes the foreground and sends real key presses on the person's own screen. It is skipped unless AP_REAL_SCREEN_TESTS=1 is set, so a normal test run never takes the owner's input or focus.</summary>
+public sealed class RealScreenFactAttribute : FactAttribute
+{
+    public RealScreenFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("AP_REAL_SCREEN_TESTS") != "1") Skip = "Uses the real screen (foreground and key presses). Set AP_REAL_SCREEN_TESTS=1 when the PC is free.";
+    }
+}
+
 public class FlyoutAuditTests
 {
     private const string UiSmokeLockName = @"Global\PortalMarathonUiSmokeLock";
 
-    [Fact]
+    [RealScreenFact]
     public void QuickPanel_InsideClickPreserved_OutsideActivationDismisses_ZeroGhostWindows()
     {
         RunIfOwnerAway(() =>
@@ -66,7 +75,7 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void QuickRun_InsideInputPreserved_EscapeDismisses_ZeroGhostWindows()
     {
         RunIfOwnerAway(() =>
@@ -107,7 +116,7 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void CommandPalette_InsideInputPreserved_OutsideActivationDismisses_ZeroGhostWindows()
     {
         RunIfOwnerAway(() =>
@@ -265,7 +274,7 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void ArabicRtl_WindowsAndFlyouts_RenderRightToLeft_ZeroGhostWindows()
     {
         RunIfOwnerAway(() =>

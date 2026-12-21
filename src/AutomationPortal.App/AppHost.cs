@@ -106,8 +106,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         _noGlobalInput = args.Any(a => a.Equals("--no-global-input", StringComparison.OrdinalIgnoreCase))
             || Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_GLOBAL_INPUT") == "1";
         // Test harnesses: never take focus or come to the foreground while the owner uses the PC.
-        WindowActivation.Set(WindowActivation.Parse(args, Environment.GetEnvironmentVariable(WindowActivation.EnvVar)));
-        if (WindowActivation.Suppressed) AppLog.Write("Windows will not be activated (--no-activate): the app never takes focus or comes to the foreground.");
+        WindowActivation.Set(WindowActivation.Decide(args, Environment.GetEnvironmentVariable(WindowActivation.EnvVar), _customDataRoot));
+        if (WindowActivation.Suppressed) AppLog.Write("Windows will not be activated (--no-activate, or a throwaway data root): the app never takes focus or comes to the foreground.");
         UserFolders.UseRoot(dataRoot);
         var basePaths = !string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.ForRoot(dataRoot)
             : portableRoot is not null ? AutomationPortalPaths.ForPortableRoot(portableRoot)

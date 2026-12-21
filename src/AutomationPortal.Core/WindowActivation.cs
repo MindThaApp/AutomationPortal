@@ -14,6 +14,9 @@ public static class WindowActivation
 
     public static void Set(bool suppressed) => Suppressed = suppressed;
 
+    /// <summary>The start-up decision: the switch or the environment value, or a throwaway data root (a test or demo run never takes focus or comes to the front).</summary>
+    public static bool Decide(IEnumerable<string> args, string? envValue, bool customDataRoot) => customDataRoot || Parse(args, envValue);
+
     /// <summary>Parses the switch from the command line or the environment value.</summary>
     public static bool Parse(IEnumerable<string> args, string? envValue) =>
         args.Any(a => a.Equals(Flag, StringComparison.OrdinalIgnoreCase)) || envValue == "1";
