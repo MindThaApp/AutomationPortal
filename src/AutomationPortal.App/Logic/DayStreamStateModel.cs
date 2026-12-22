@@ -41,7 +41,9 @@ public sealed record DayStreamInput(
     /// <summary>"Paused until 14:30", when paused.</summary>
     string? PauseText,
     bool Narrow,
-    bool OverlayOpen);
+    bool OverlayOpen,
+    /// <summary>Why the automations can't be read or changed now (<see cref="LibraryPageStateModel.AwayReason"/>), or null.</summary>
+    string? AutomationsAwayReason = null);
 
 public sealed record DayStreamModel(
     DayStreamState State,
@@ -62,7 +64,9 @@ public sealed record DayStreamModel(
     bool CanGoForward,
     string ForwardTip,
     string DayTitle,
-    string DaySubtitle);
+    string DaySubtitle,
+    /// <summary>False when the primary action can't work now; <see cref="PrimaryTip"/> then says why.</summary>
+    bool PrimaryEnabled = true);
 
 /// <summary>
 /// The one state model of the day stream: each state has one status line naming its real cause, one primary action, and only the
@@ -131,6 +135,16 @@ public static class DayStreamStateModel
         }
 
         var (label, tip) = Labels(primary);
+        // With the automations unreadable, "nothing scheduled" isn't known: the cause is the line and the empty title, and "New automation" is off with it.
+        var away = i.AutomationsAwayReason;
+        if (away is not null && !isPast && state is DayStreamState.NothingScheduled or DayStreamState.NoRunsYet or DayStreamState.NarrowRail
+            && !(i.Ran > 0 || i.Upcoming > 0) && !i.Loading && !(i.HistoryError is not null))
+        {
+            status = away;
+            emptyTitle = away;
+        }
+        var primaryEnabled = !(away is not null && primary == DayStreamAction.NewAutomation);
+        if (!primaryEnabled) tip = away!;
         return new DayStreamModel(
             state, status, primary, label, tip,
             ShowList: !rail && (listable || (state == DayStreamState.HistoryUnavailable && i.Upcoming > 0)),
@@ -152,7 +166,8 @@ public static class DayStreamStateModel
                 1 => Strings.Get("DayStream_Tomorrow"),
                 _ => day.ToString("dddd", CultureInfo.CurrentCulture),
             },
-            DaySubtitle: dayText);
+            DaySubtitle: dayText,
+            PrimaryEnabled: primaryEnabled);
     }
 
     public static (string Label, string Tip) Labels(DayStreamAction a) => a switch

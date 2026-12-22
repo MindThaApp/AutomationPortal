@@ -409,7 +409,8 @@ public partial class DayStream : UserControl
             Ran: past.Count, Upcoming: upcoming.Count, Events: events.Count, EventsOn: events.Count(e => e.Item.Enabled),
             AnyRunsEver: _data?.AnyRunsEver ?? false, Paused: paused,
             PauseText: paused ? TrayMenuLogic.PauseStatus(true, s.AutomationsPausedUntil, DateTimeOffset.Now) : null,
-            Narrow: _narrow, OverlayOpen: _overlayOpen));
+            Narrow: _narrow, OverlayOpen: _overlayOpen,
+            AutomationsAwayReason: LibraryPageStateModel.AwayReason(_host.Library.WhyReadOnly(LibraryChange.Automations), _host.LibraryStore.IsLibraryMissing, _host.LibraryStore.FolderState)));
         _model = model;
 
         StreamPanel.Visibility = model.ShowRail ? Visibility.Collapsed : Visibility.Visible;
@@ -431,17 +432,15 @@ public partial class DayStream : UserControl
         PrimaryButton.Visibility = hasPrimary && !model.ShowEmpty ? Visibility.Visible : Visibility.Collapsed;
         PrimaryButton.Content = model.PrimaryLabel;
         PrimaryButton.Icon = new SymbolIcon(PrimaryIcon(model.Primary));
-        PrimaryButton.ToolTip = model.PrimaryTip;
         AutomationProperties.SetName(PrimaryButton, model.PrimaryLabel);
-        AutomationProperties.SetHelpText(PrimaryButton, model.PrimaryTip);
+        ReadOnlyUi.Set(PrimaryButton, model.PrimaryEnabled ? null : model.PrimaryTip, model.PrimaryTip);
 
         EmptyReveal.Set(EmptyPanel, model.ShowEmpty);
         EmptyTitle.Text = model.EmptyTitle;
         EmptyButton.Visibility = hasPrimary ? Visibility.Visible : Visibility.Collapsed;
         EmptyButton.Content = model.PrimaryLabel;
-        EmptyButton.ToolTip = model.PrimaryTip;
         AutomationProperties.SetName(EmptyButton, model.PrimaryLabel);
-        AutomationProperties.SetHelpText(EmptyButton, model.PrimaryTip);
+        ReadOnlyUi.Set(EmptyButton, model.PrimaryEnabled ? null : model.PrimaryTip, model.PrimaryTip);
 
         ErrorPanel.Visibility = model.ShowErrorDetails ? Visibility.Visible : Visibility.Collapsed;
         ErrorText.Text = _data?.HistoryError ?? "";

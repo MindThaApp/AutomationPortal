@@ -126,7 +126,10 @@ public partial class LaunchpadPage : UserControl, IAppPage
         GalleryShelf.IsChecked = nav.HighlightedShelf == LaunchpadShelf.Gallery;
         BuildFolderChips(nav);
 
-        var model = LaunchpadStateModel.Evaluate(new LaunchpadInput(shelf, LibraryLoaded: true, all.Count, pinned, snippets, _target.Query, _selected, AiReady()));
+        var store = _host.LibraryStore;
+        var model = LaunchpadStateModel.Evaluate(new LaunchpadInput(shelf, LibraryLoaded: true, all.Count, pinned, snippets, _target.Query, _selected, AiReady(),
+            ShortcutsAwayReason: LibraryPageStateModel.AwayReason(_host.Library.WhyReadOnly(LibraryChange.Shortcuts), store.IsLibraryMissing, store.FolderState),
+            SnippetsAwayReason: LibraryPageStateModel.AwayReason(_host.Library.WhyReadOnly(LibraryChange.Snippets), store.IsLibraryMissing, store.FolderState)));
         StatusText.Text = model.StatusLine;
     }
 

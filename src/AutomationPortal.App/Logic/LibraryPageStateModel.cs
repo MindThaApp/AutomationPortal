@@ -85,7 +85,7 @@ public static class LibraryPageStateModel
     public static LibraryPageModel Evaluate(LibraryPageInput input)
     {
         var model = EvaluateWritable(input);
-        var why = input.ReadOnlyReason ?? MissingTitle(input.FolderState);
+        var why = AwayReason(input.ReadOnlyReason, true, input.FolderState)!;
         if (input.LibraryMissing && input.TotalLibraryCount <= 0)
         {
             var missing = EvaluateMissing(input, why);
@@ -104,6 +104,14 @@ public static class LibraryPageStateModel
             PrimaryAction = model.PrimaryAction == LibraryPrimaryAction.NewShortcut ? LibraryPrimaryAction.None : model.PrimaryAction, ShowNewShortcutTile = false, ShowStartHere = false,
         };
     }
+
+    /// <summary>
+    /// Why a part of the library can't be shown or changed right now, or null when it can: what the library says about that part
+    /// (<c>WhyReadOnly</c>), else, while the library folder is away, what is wrong with the folder. Every surface takes its line from here,
+    /// so none of them says "nothing yet" when the app can't know.
+    /// </summary>
+    public static string? AwayReason(string? readOnlyReason, bool libraryMissing, LibraryFolderState folderState) =>
+        readOnlyReason ?? (libraryMissing ? MissingTitle(folderState) : null);
 
     public static string MissingTitle(LibraryFolderState state) => Strings.Get(state == LibraryFolderState.NotFound ? "LibraryPage_Missing_Title" : "LibraryPage_NotReady_Title");
 

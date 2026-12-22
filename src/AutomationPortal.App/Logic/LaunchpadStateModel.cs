@@ -19,6 +19,8 @@ public enum LaunchpadState
     Selected,
     SnippetsShelf,
     GalleryShelf,
+    /// <summary>The shelf's part of the library can't be read or changed now (locked, missing, not ready): the line names the cause.</summary>
+    LibraryAway,
 }
 
 /// <summary>The one action that fixes the state. The hosted page shows its button (its empty state or header), so the launchpad doesn't draw a second one; None on Snippets and Gallery, which keep their own.</summary>
@@ -32,7 +34,11 @@ public sealed record LaunchpadInput(
     int SnippetCount,
     string? SearchQuery,
     string? SelectedName,
-    bool AiReady);
+    bool AiReady,
+    /// <summary>Why the shortcuts can't be shown or changed now (<see cref="LibraryPageStateModel.AwayReason"/>), or null.</summary>
+    string? ShortcutsAwayReason = null,
+    /// <summary>The same for the snippets.</summary>
+    string? SnippetsAwayReason = null);
 
 public sealed record LaunchpadModel(
     LaunchpadState State,
@@ -66,6 +72,17 @@ public static class LaunchpadStateModel
         {
             state = LaunchpadState.Loading;
             status = Strings.Get("Launchpad_Status_Loading");
+        }
+        else if (i.Shelf == LaunchpadShelf.Snippets && i.SnippetsAwayReason is { } snippetsAway)
+        {
+            state = LaunchpadState.LibraryAway;
+            status = snippetsAway;
+        }
+        else if (holds && i.ShortcutsAwayReason is { } shortcutsAway)
+        {
+            // Never "no shortcuts yet" or "nothing pinned" when the library couldn't be read: the cause, and the page's banner, say what helps.
+            state = LaunchpadState.LibraryAway;
+            status = shortcutsAway;
         }
         else if (i.Shelf == LaunchpadShelf.Snippets)
         {
