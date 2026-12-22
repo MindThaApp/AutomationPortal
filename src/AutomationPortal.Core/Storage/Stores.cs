@@ -230,6 +230,8 @@ public sealed class JsonlRunHistory : IRunHistory
     private readonly AutomationPortalPaths _paths;
     private readonly object _gate = new();
     private int _count = -1;
+    /// <summary>Writes a history file's text; a test seam for simulating a failed write.</summary>
+    internal Action<string, string> WriteText = File.WriteAllText;
 
     public JsonlRunHistory(AutomationPortalPaths paths) { _paths = paths; }
 
@@ -258,13 +260,26 @@ public sealed class JsonlRunHistory : IRunHistory
         }
     }
 
-    private void Trim()
+    internal void Trim()
     {
         var all = Files().SelectMany(f => ReadFile(f)).OrderBy(r => r.Started).ToList();
         var keep = all.Skip(Math.Max(0, all.Count - MaxRecords)).ToList();
-        foreach (var f in Files()) File.Delete(f);
+        var existing = Files().ToList();
+        var rewritten = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // Each kept file is replaced in one step from a verified temp file, so the old version is never gone before the new one is complete.
         foreach (var g in keep.GroupBy(r => _paths.HistoryFile(r.Started)))
-            File.WriteAllText(g.Key, string.Concat(g.Select(r => AutomationPortalJson.Serialize(r) + "\n")));
+        {
+            var lines = g.Select(r => AutomationPortalJson.Serialize(r) + "\n").ToList();
+            PathSafety.WriteViaTemp(g.Key, temp =>
+            {
+                WriteText(temp, string.Concat(lines));
+                if (File.ReadLines(temp).Count(l => l.Length > 0) != lines.Count)
+                    throw new IOException("The trimmed run history didn't verify, so the existing history was left as it was.");
+            });
+            rewritten.Add(Path.GetFullPath(g.Key));
+        }
+        // Only now are files left with no kept record (all of them older than the kept runs) removed.
+        foreach (var f in existing.Where(f => !rewritten.Contains(Path.GetFullPath(f)))) File.Delete(f);
         _count = keep.Count;
     }
 
