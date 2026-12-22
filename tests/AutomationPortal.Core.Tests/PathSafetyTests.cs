@@ -235,6 +235,18 @@ public class PathSafetyTests : IDisposable
         Assert.Equal("original", File.ReadAllText(Path.Combine(_root, BackupKeeper.FolderName, "book.first.bak.xlsx")));
     }
 
+    [Fact]
+    public void CanonicalPath_gives_one_name_to_a_file_reached_through_a_link_and_the_full_path_to_a_new_file()
+    {
+        var real = Path.Combine(_root, "real"); Directory.CreateDirectory(real);
+        File.WriteAllText(Path.Combine(real, "f.txt"), "x");
+        Assert.Equal(Path.Combine(_root, "new.txt"), PathSafety.CanonicalPath(Path.Combine(_root, "sub", "..", "new.txt")));
+        var link = Path.Combine(_root, "alias");
+        try { Directory.CreateSymbolicLink(link, real); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }   // this account may not create links
+        Assert.Equal(PathSafety.CanonicalPath(Path.Combine(real, "f.txt")), PathSafety.CanonicalPath(Path.Combine(link, "f.txt")), ignoreCase: true);
+    }
+
     private sealed class FolderAction : ShortcutAction
     {
         public override ActionDescriptor Descriptor { get; } = new()

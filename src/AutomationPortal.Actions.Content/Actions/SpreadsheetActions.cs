@@ -81,7 +81,7 @@ public sealed class AddRowToSpreadsheetAction : ShortcutAction
         var ext = Path.GetExtension(path).ToLowerInvariant();
         if (ext.Length == 0) path += ext = ".xlsx";
         if (!SheetIO.IsExcel(path) && ext is not (".csv" or ".tsv" or ".txt"))
-            throw new ActionException($"Automation Portal can add rows to .xlsx and .csv files, not '{ext}'.");
+            throw new ActionException($"Automation Portal can add rows to .xlsx, .xlsm, .xltx and .xltm workbooks and to .csv, .tsv and .txt text files, not '{ext}'.");
         var sheet = (await ctx.GetTextAsync("sheet")).Trim();
         await Task.Run(() => SheetIO.AppendRow(path, row, sheet), ctx.CancellationToken);
         return ContentValue.Files(new[] { path });
