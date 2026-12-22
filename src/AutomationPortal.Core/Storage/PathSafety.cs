@@ -40,6 +40,10 @@ public static class PathSafety
             || name.Contains(".autoportal-new-", StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>True for anything inside a folder named like the one <see cref="BackupKeeper"/> keeps backups in. Folder triggers ignore it.</summary>
+    public static bool IsInOwnBackupFolder(string path) =>
+        path.Split('\\', '/').SkipLast(1).Any(seg => seg.Equals(BackupKeeper.FolderName, StringComparison.OrdinalIgnoreCase));
+
     internal static bool IsProtected(string? path, IReadOnlyCollection<string> protectedFolders)
     {
         if (string.IsNullOrWhiteSpace(path)) return true;
