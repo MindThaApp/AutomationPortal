@@ -327,7 +327,7 @@ public static class SheetIO
             var ext = Path.GetExtension(path).ToLowerInvariant();
             // Only workbooks and CSV text can be added to; anything else (binary spreadsheets, documents, archives, pictures...) is refused, never appended to.
             if (!IsExcel(path) && ext is not ("" or ".csv" or ".tsv" or ".txt"))
-                throw new ActionException($"Automation Portal can add rows to .xlsx and .csv files, not '{ext}' ('{Path.GetFileName(path)}').");
+                throw new ActionException($"Automation Portal can add rows to .xlsx, .xlsm, .xltx and .xltm workbooks and to .csv, .tsv and .txt text files, not '{ext}' ('{Path.GetFileName(path)}').");
             var dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
             using (LockFile(path))
@@ -351,16 +351,25 @@ public static class SheetIO
     /// </summary>
     private static IDisposable LockFile(string fullPath)
     {
-        var name = @"Local\AutomationPortal.SheetIO." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(fullPath.ToLowerInvariant())))[..32];
-        var mutex = new Mutex(false, name);
+        // Named after where the file really is (short 8.3 names, mapped drives, subst and linked folders all lead to one name);
+        // a file that doesn't exist yet can only be named by its full path.
+        var key = PathSafety.CanonicalPath(fullPath);
+        var name = @"Local\AutomationPortal.SheetIO." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(key.ToLowerInvariant())))[..32];
+        Mutex? mutex = null;
         try
         {
+            mutex = new Mutex(false, name);
             if (!mutex.WaitOne(TimeSpan.FromSeconds(60)))
                 throw new ActionException($"Another step is still changing '{Path.GetFileName(fullPath)}'. Try again in a moment; the file was not changed.");
         }
         catch (AbandonedMutexException) { /* the other run died holding it: we own it now */ }
-        catch { mutex.Dispose(); throw; }
-        return new MutexLease(mutex);
+        catch (UnauthorizedAccessException)
+        {
+            mutex?.Dispose();
+            throw new ActionException($"Another run of Automation Portal at a different privilege level (for example as administrator) is working on '{Path.GetFileName(fullPath)}', so this run can't take its turn. Close that run or run both the same way; the file was not changed.");
+        }
+        catch { mutex?.Dispose(); throw; }
+        return new MutexLease(mutex!);
     }
 
     private sealed class MutexLease(Mutex mutex) : IDisposable

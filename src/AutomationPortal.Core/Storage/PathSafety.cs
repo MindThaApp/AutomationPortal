@@ -24,6 +24,16 @@ public static class PathSafety
     /// </summary>
     public static bool IsProtected(string? path) => IsProtected(path, Protected.Value);
 
+    /// <summary>
+    /// One name for one file: where an existing file really is (8.3 short names, mapped drives, subst, junctions and links all
+    /// resolve to the same path), or its full path when it doesn't exist yet. For keying locks.
+    /// </summary>
+    public static string CanonicalPath(string path)
+    {
+        var full = Path.GetFullPath(path);
+        return File.Exists(full) && FinalPath(full) is { } real ? real : full;
+    }
+
     /// <summary>Part of the name of the temporary file <see cref="WriteViaTemp"/> writes before the swap.</summary>
     public const string TempMarker = ".autoportal-tmp";
 

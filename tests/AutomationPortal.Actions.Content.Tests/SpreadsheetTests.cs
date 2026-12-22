@@ -434,7 +434,7 @@ public class SheetFileTests : IDisposable
         var path = P(name);
         File.WriteAllBytes(path, new byte[] { 1, 2, 3, 4 });
         var ex = Assert.Throws<ActionException>(() => SheetIO.AppendRow(path, ContentValue.Dict(("Item", "Food"))));
-        Assert.Contains("can add rows to .xlsx and .csv files", ex.Message);
+        Assert.Contains("can add rows to .xlsx, .xlsm, .xltx and .xltm workbooks and to .csv, .tsv and .txt text files", ex.Message);
         Assert.Equal(new byte[] { 1, 2, 3, 4 }, File.ReadAllBytes(path));
         Assert.Single(Directory.GetFileSystemEntries(Dir));
     }
@@ -493,6 +493,22 @@ public class SheetFileTests : IDisposable
         var rows = await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path));
         Assert.Equal(8, rows.Count);
         Assert.Equal(original, await File.ReadAllBytesAsync(Path.Combine(Backups, "busy.first.bak.xlsx")));
+    }
+
+    [Fact]
+    public async Task Appends_through_two_names_for_one_file_still_take_turns()
+    {
+        var real = Path.Combine(Dir, "real"); Directory.CreateDirectory(real);
+        var link = Path.Combine(Dir, "alias");
+        try { Directory.CreateSymbolicLink(link, real); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }   // this account may not create links: nothing to test here
+        var path = Path.Combine(real, "shared.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+
+        await Task.WhenAll(Enumerable.Range(0, 8).Select(i => Task.Run(() =>
+            SheetIO.AppendRow(Path.Combine(i % 2 == 0 ? real : link, "shared.xlsx"), ContentValue.Dict(("Item", "row" + i))))));
+
+        Assert.Equal(8, (await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path))).Count);
     }
 
     [Fact]

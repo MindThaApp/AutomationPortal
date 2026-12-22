@@ -480,3 +480,4 @@ AutomationPortal.Core.BackupKeeper.Ticket.Rollback() -> void
 const AutomationPortal.Core.BackupKeeper.DailyToKeep = 14 -> int
 const AutomationPortal.Core.BackupKeeper.FolderName = "Automation Portal backups" -> string
 static AutomationPortal.Core.PathSafety.IsInOwnBackupFolder(string path) -> bool
+static AutomationPortal.Core.PathSafety.CanonicalPath(string path) -> string
