@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Esegui di nuovo questa scorciatoia.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Se Windows dice che un elemento è troppo grande per il Cestino e chiede di eliminarlo definitivamente, scegli No per conservarlo.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Un elemento che non può andare nel Cestino resta com'è.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>non c'è più, non confermato nel Cestino</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>forse nel Cestino</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Queste modifiche sono già state annullate.</value>

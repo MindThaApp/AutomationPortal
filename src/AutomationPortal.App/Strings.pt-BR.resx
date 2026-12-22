@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Executar este atalho de novo.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Se o Windows disser que um item é grande demais para a Lixeira e perguntar se deve excluí-lo definitivamente, escolha Não para mantê-lo.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Um item que não pode ir para a Lixeira é deixado como está.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>sumiu, não confirmado na Lixeira</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>pode estar na Lixeira</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Estas alterações já foram desfeitas.</value>

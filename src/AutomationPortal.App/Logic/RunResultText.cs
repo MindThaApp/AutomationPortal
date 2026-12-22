@@ -57,6 +57,8 @@ public static class RunResultText
         FileChangeKind.Renamed => $"renamed {Files(n)}",
         FileChangeKind.Recycled => $"sent {Files(n)} to the Recycle Bin",
         FileChangeKind.Deleted => $"deleted {Files(n)} for good",
+        FileChangeKind.GoneUnconfirmed => $"couldn't confirm {Files(n)} in the Recycle Bin",
+        FileChangeKind.RecycleUnfinished => $"stopped waiting for {Files(n)} to reach the Recycle Bin",
         FileChangeKind.Replaced => $"replaced {Files(n)}",
         _ => $"changed {Files(n)}",
     };

@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>تشغيل هذا الاختصار مرة أخرى.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>إذا قال Windows إن عنصرًا أكبر من أن يوضع في سلة المحذوفات وطلب حذفه نهائيًا، فاختر لا للاحتفاظ به.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>العنصر الذي لا يمكن إرساله إلى سلة المحذوفات يُترك كما هو.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>لم يعد موجودًا، ولم يتأكد وصوله إلى سلة المحذوفات</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>قد يكون في سلة المحذوفات</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>تم التراجع عن هذه التغييرات بالفعل.</value>
