@@ -1567,7 +1567,7 @@
     <value>Не знаю сведения «{0}». Выберите одно из списка.</value>
   </data>
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
-    <value>Automation Portal не станет трогать {1} сама (это защищённая папка). Проверьте, что путь и переменные в нём указывают на то, что вы имели в виду.</value>
+    <value>Automation Portal отказывается {0} {1} (это защищённая папка). Проверьте, что путь и переменные в нём всё ещё указывают на то, что вы имели в виду.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Не найдено.</value>
@@ -1639,10 +1639,10 @@
     <value>файл с таким именем уже есть</value>
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
-    <value>{1} → {2} (тот, что там сейчас, отправится в корзину)</value>
+    <value>{0} {1} → {2} (тот, что там сейчас, отправится в корзину)</value>
   </data>
   <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{1} → {2} (тот, что там сейчас, будет удалён безвозвратно: {3})</value>
+    <value>{0} {1} → {2} (тот, что там сейчас, будет удалён безвозвратно: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>заменён новым</value>
@@ -1657,10 +1657,10 @@
     <value>Нельзя заменить «{0}», потому что внутри него находится «{1}». Выберите другую папку назначения.</value>
   </data>
   <data name="Transfer_Error_CouldnTItMay" xml:space="preserve">
-    <value>Не удалось переместить или скопировать «{1}». Возможно, он открыт в другой программе. ({2})</value>
+    <value>Не удалось {0} «{1}». Возможно, он открыт в другой программе. ({2})</value>
   </data>
   <data name="Transfer_Error_AutomationPortalIsnT" xml:space="preserve">
-    <value>Automation Portal не разрешено переместить или скопировать «{1}» туда.</value>
+    <value>Automation Portal не разрешено {0} «{1}» туда.</value>
   </data>
   <data name="Transfer_Error_CouldnTReplaceIt" xml:space="preserve">
     <value>Не удалось заменить «{0}». Возможно, он открыт в другой программе.</value>

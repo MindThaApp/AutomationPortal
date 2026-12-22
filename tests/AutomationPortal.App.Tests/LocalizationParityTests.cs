@@ -10,7 +10,7 @@ using Xunit;
 
 namespace AutomationPortal.App.Tests;
 
-/// <summary>Every translated Strings resource has exactly the English keys, and uses only placeholders the English text has (a language may leave out one it doesn't need, such as a plural ending).</summary>
+/// <summary>Every translated Strings resource has exactly the English keys and the same placeholder set as English, except for two English-only "-s" plural suffix tokens.</summary>
 public class LocalizationParityTests
 {
     /// <summary>The Store languages the app ships besides English.</summary>
@@ -28,9 +28,20 @@ public class LocalizationParityTests
         yield return new object[] { "AutomationPortal.Actions.Windows", "AutomationPortal.Actions.Windows.Strings" };
         yield return new object[] { "AutomationPortal.Ai.Windows", "AutomationPortal.Ai.Windows.Strings" };
         yield return new object[] { "AutomationPortal.Actions.Documents", "AutomationPortal.Actions.Documents.Strings" };
+        yield return new object[] { "AutomationPortal.Triggers", "AutomationPortal.Triggers.Strings" };
     }
 
-    private static readonly Regex Placeholder = new(@"\{\d+(:[^}]*)?\}", RegexOptions.CultureInvariant);
+    private static readonly Regex Placeholder = new(@"\{(\d+|[a-zA-Z_][a-zA-Z0-9_]*)(:[^}]*)?\}|%\d+\$[sd]|%[sd]", RegexOptions.CultureInvariant);
+
+    // Keys whose English string appends an English "-s" suffix placeholder that non-"-s" locales omit rather than printing a literal "s".
+    private static readonly Dictionary<string, string> OptionalEnglishPluralSuffix = new(System.StringComparer.Ordinal)
+    {
+        ["AiProviderStore_Message_ConnectedToModelAvailable"] = "{2}",
+        ["PageRanges_Error_ThePDFHasPage"] = "{1}",
+    };
+
+    private static HashSet<string> Placeholders(string text) =>
+        Placeholder.Matches(text).Select(m => m.Value).ToHashSet(System.StringComparer.Ordinal);
 
     private static Dictionary<string, string> Read(ResourceManager manager, CultureInfo culture)
     {
@@ -61,7 +72,16 @@ public class LocalizationParityTests
             foreach (var key in english.Keys.Where(k => !translated.ContainsKey(k)).Take(5)) problems.Add($"{language}: missing {key}");
             foreach (var key in translated.Keys.Where(k => !english.ContainsKey(k)).Take(5)) problems.Add($"{language}: extra {key}");
             foreach (var (key, text) in english)
-                if (translated.TryGetValue(key, out var t) && !Placeholder.Matches(t).Select(m => m.Value).All(Placeholder.Matches(text).Select(m => m.Value).Contains)) problems.Add($"{language}: unknown placeholder in {key}");
+            {
+                if (!translated.TryGetValue(key, out var t)) continue;
+                var expected = Placeholders(text);
+                var actual = Placeholders(t);
+                foreach (var extra in actual.Where(p => !expected.Contains(p)))
+                    problems.Add($"{language}: unknown placeholder {extra} in {key}");
+                OptionalEnglishPluralSuffix.TryGetValue(key, out var optionalSuffix);
+                foreach (var missing in expected.Where(p => !actual.Contains(p) && p != optionalSuffix))
+                    problems.Add($"{language}: missing placeholder {missing} in {key}");
+            }
         }
         Assert.True(problems.Count == 0, string.Join("\n", problems.Take(40)));
     }
