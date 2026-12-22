@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Deze snelkoppeling kon niet worden opgeslagen. Probeer het opnieuw.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>"{0}" is een niet-opgeslagen concept. Opslaan bij je snelkoppelingen vóór sluiten?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Sluiten zonder opslaan</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Kan deze snelkoppeling niet opslaan</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>"{0}" kan niet worden opgeslagen.
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>Uitvoeren stoppen en sluiten?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>"{0}" wordt nog uitgevoerd. Dit venster sluiten stopt het.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Opnemen in "{0}" is nog actief. Dit venster sluiten stopt dit.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stoppen en sluiten</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Open houden</value></data>
 </root>

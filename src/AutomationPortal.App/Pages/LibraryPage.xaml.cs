@@ -1096,11 +1096,20 @@ public partial class LibraryPage : UserControl, IAppPage
     {
         if (!IsOurDrag(e))
         {
-            var files = DroppedShortcutFiles(e);
-            e.Effects = files.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
             e.Handled = true;
-            if (files.Count == 0) return;
-            foreach (var f in files) await _host.ImportFromFileAsync(f, fromLink: false);
+            await PageActionGuards.ImportDroppedFilesAsync(
+                getFiles: () =>
+                {
+                    var files = DroppedShortcutFiles(e);
+                    e.Effects = files.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+                    return files;
+                },
+                importFileAsync: f => _host.ImportFromFileAsync(f, fromLink: false),
+                reportError: msg =>
+                {
+                    ShowBar(BarLook.Problem, Strings.Get("LibraryPage_CouldntImportShortcut"), msg, null, null);
+                    return Task.CompletedTask;
+                });
             return;
         }
         if (!IsOurDrag(e) || !Guid.TryParse(e.Data.GetData(DragFormat) as string, out var movedId)) return;

@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>無法儲存此捷徑。請再試一次。</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>「{0}」是尚未儲存的草稿。關閉前要將它儲存到你的捷徑嗎？</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>不儲存並關閉</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>儲存</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>無法儲存此捷徑</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>無法儲存「{0}」。
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>停止執行並關閉嗎？</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>「{0}」仍在執行。關閉此視窗將會停止它。</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>正在錄製到「{0}」。關閉此視窗將會停止錄製。</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>停止並關閉</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>保持開啟</value></data>
 </root>

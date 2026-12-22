@@ -643,6 +643,7 @@ public partial class MainWindow : FluentWindow
                 }
                 return;
             case Logic.AppCloseAction.ExitApplication:
+                e.Cancel = true;
                 _host.Exit();
                 return;
         }

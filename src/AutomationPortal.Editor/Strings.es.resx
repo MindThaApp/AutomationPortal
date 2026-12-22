@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>No se pudo guardar este atajo. Inténtalo de nuevo.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>"{0}" es un borrador sin guardar. ¿Guardarlo en tus atajos antes de cerrar?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Cerrar sin guardar</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>No se pudo guardar este atajo</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>No se pudo guardar "{0}".
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>¿Detener la ejecución y cerrar?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>"{0}" sigue ejecutándose. Si cierras esta ventana, se detendrá.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>La grabación en "{0}" sigue activa. Si cierras esta ventana, se detendrá.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Detener y cerrar</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Mantener abierta</value></data>
 </root>

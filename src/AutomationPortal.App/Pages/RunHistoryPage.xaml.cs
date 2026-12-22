@@ -454,8 +454,11 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
     private async void OnClear(object sender, RoutedEventArgs e)
     {
-        if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("RunHistoryPage_ClearRunHistory"), Strings.Get("RunHistoryPage_DeleteTheWholeRun"), Strings.Get("RunHistoryPage_ClearHistory2"), danger: true)) return;
-        _host.History.Clear();
-        Reload();
+        var owner = Window.GetWindow(this);
+        await PageActionGuards.ClearHistoryAsync(
+            confirmAsync: () => Prompts.ConfirmAsync(owner, Strings.Get("RunHistoryPage_ClearRunHistory"), Strings.Get("RunHistoryPage_DeleteTheWholeRun"), Strings.Get("RunHistoryPage_ClearHistory2"), danger: true),
+            clear: () => _host.History.Clear(),
+            reload: Reload,
+            showError: msg => Prompts.MessageAsync(owner, Strings.Get("RunHistoryPage_CouldntClearHistory"), msg));
     }
 }

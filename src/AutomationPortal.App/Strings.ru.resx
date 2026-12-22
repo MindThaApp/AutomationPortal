@@ -3813,4 +3813,38 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>удалён</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>заменён в {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>изменён в {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Не удалось создать резервную копию библиотеки</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Не удалось восстановить резервную копию</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Не удалось изменить расположение библиотеки</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Не удалось импортировать быструю команду</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Не удалось добавить быструю команду</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Не удалось удалить автоматизацию</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Не удалось изменить автоматизацию</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Не удалось очистить журнал запусков</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Не удалось удалить фрагмент</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Сохранить изменения перед закрытием?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>В «{0}» есть несохранённые изменения.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>В этих элементах есть несохранённые изменения:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+«{0}» также ещё выполняется и будет остановлена при выходе.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Эти элементы также ещё выполняются и будут остановлены при выходе:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Закрыть без сохранения</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Остановить выполнение и выйти?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>«{0}» ещё выполняется. Выход остановит её.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Эти элементы ещё выполняются и будут остановлены при выходе:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Остановить и выйти</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Не удалось сохранить перед закрытием</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>Не удалось сохранить «{0}».
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Некоторые изменения не удалось сохранить:
+{0}</value></data>
 </root>

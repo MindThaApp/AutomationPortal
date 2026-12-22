@@ -3813,4 +3813,38 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>削除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} で置き換え</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} で変更</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>ライブラリをバックアップできませんでした</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>バックアップを復元できませんでした</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>ライブラリの場所を変更できませんでした</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>ショートカットをインポートできませんでした</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>ショートカットを追加できませんでした</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>オートメーションを削除できませんでした</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>オートメーションを変更できませんでした</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>実行履歴を消去できませんでした</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>スニペットを削除できませんでした</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>閉じる前に変更を保存しますか？</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>「{0}」には保存されていない変更があります。</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>次の項目に保存されていない変更があります:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+「{0}」もまだ実行中であり、終了すると停止します。</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+次の項目もまだ実行中であり、終了すると停止します:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>保存せずに閉じる</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>実行を停止して終了しますか？</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>「{0}」はまだ実行中です。終了すると停止します。</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>次の項目はまだ実行中であり、終了すると停止します:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>停止して終了</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>閉じる前に保存できませんでした</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>「{0}」を保存できませんでした。
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>一部の変更を保存できませんでした:
+{0}</value></data>
 </root>

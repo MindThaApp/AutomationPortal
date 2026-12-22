@@ -3813,4 +3813,38 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Nie udało się utworzyć kopii zapasowej biblioteki</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Nie udało się przywrócić kopii zapasowej</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Nie udało się zmienić lokalizacji biblioteki</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Nie udało się zaimportować skrótu</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Nie udało się dodać skrótu</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Nie udało się usunąć automatyzacji</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Nie udało się zmienić automatyzacji</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Nie udało się wyczyścić historii uruchomień</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Nie udało się usunąć fragmentu</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Zapisać zmiany przed zamknięciem?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>Element „{0}” ma niezapisane zmiany.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Te elementy mają niezapisane zmiany:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+„{0}” nadal działa i zostanie zatrzymane po wyjściu.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Te elementy nadal działają i zostaną zatrzymane po wyjściu:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Zamknij bez zapisywania</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Zatrzymać działanie i wyjść?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>„{0}” nadal działa. Wyjście je zatrzyma.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Te elementy nadal działają i zostaną zatrzymane po wyjściu:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Zatrzymaj i wyjdź</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Nie udało się zapisać przed zamknięciem</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>Nie udało się zapisać elementu „{0}”.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Niektórych zmian nie udało się zapisać:
+{0}</value></data>
 </root>

@@ -3813,4 +3813,38 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="RunHistory_Deleted" xml:space="preserve"><value>silindi</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} içinde yenisiyle değiştirildi</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde düzenlendi</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Kitaplığınız yedeklenemedi</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Yedek geri yüklenemedi</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Kitaplık konumu değiştirilemedi</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Kısayol içe aktarılamadı</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Kısayol eklenemedi</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Otomasyon silinemedi</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Otomasyon değiştirilemedi</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Çalıştırma geçmişi temizlenemedi</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Parçacık silinemedi</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Kapatmadan önce değişiklikler kaydedilsin mi?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" kaydedilmemiş değişiklikler içeriyor.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Şu öğelerde kaydedilmemiş değişiklikler var:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" da hâlâ çalışıyor ve çıkarsanız duracak.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Bunlar da hâlâ çalışıyor ve çıkarsanız duracak:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Kaydetmeden kapat</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Çalışmayı durdurup çıkılsın mı?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" hâlâ çalışıyor. Çıkmak onu durdurur.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Bunlar hâlâ çalışıyor ve çıkarsanız duracak:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Durdur ve çık</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Kapatmadan önce kaydedilemedi</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>"{0}" kaydedilemedi.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Bazı değişiklikler kaydedilemedi:
+{0}</value></data>
 </root>

@@ -3813,4 +3813,38 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="RunHistory_Deleted" xml:space="preserve"><value>supprimé</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>remplacé dans {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modifié dans {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Impossible de sauvegarder votre bibliothèque</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Impossible de restaurer la sauvegarde</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Impossible de modifier l'emplacement de la bibliothèque</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Impossible d'importer le raccourci</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Impossible d'ajouter le raccourci</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Impossible de supprimer l'automatisation</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Impossible de modifier l'automatisation</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Impossible d'effacer l'historique d'exécution</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Impossible de supprimer l'extrait</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Enregistrer les modifications avant de fermer ?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>« {0} » contient des modifications non enregistrées.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Ces éléments contiennent des modifications non enregistrées :
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+« {0} » est aussi en cours d'exécution et sera arrêté si vous quittez.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Ces éléments sont aussi en cours d'exécution et seront arrêtés si vous quittez :
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Fermer sans enregistrer</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Arrêter l'exécution et quitter ?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>« {0} » est encore en cours d'exécution. Quitter l'arrêtera.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Ces éléments sont encore en cours d'exécution et seront arrêtés si vous quittez :
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Arrêter et quitter</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Impossible d'enregistrer avant de fermer</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>« {0} » n'a pas pu être enregistré.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Certaines modifications n'ont pas pu être enregistrées :
+{0}</value></data>
 </root>

@@ -482,7 +482,7 @@ public sealed partial class AppHost
             try { text = await Task.Run(() => File.ReadAllText(path)); }   // a slow or network drive must not freeze the window
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                await Prompts.MessageAsync(null, "Couldn't open the file", $"Automation Portal couldn't read \"{path}\". Check the file still exists.");
+                await Prompts.MessageAsync(null, "Couldn't open the file", $"Automation Portal couldn't read \"{path}\". {ex.Message}");
                 return;
             }
 
@@ -491,8 +491,12 @@ public sealed partial class AppHost
             await FinishImportAsync(result, null, warningsShown: true);
             ShowImported(result);
         }
-        catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); }
-        catch (Exception ex) { AppLog.Write("Import from file failed: " + ex); }
+        catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); }
+        catch (Exception ex) when (Logic.PageActionGuards.IsOperationalFailure(ex))
+        {
+            AppLog.Write("Import from file failed: " + ex);
+            await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message);
+        }
     }
 
     /// <summary>
@@ -612,11 +616,7 @@ public sealed partial class AppHost
         if (exe is not null)
         {
             var extra = Logic.LibraryStart.RestartArgs(_args, automatic).Select(a => " \"" + a.Replace("\"", "") + "\"");
-            try
-            {
-                Process.Start(new ProcessStartInfo("cmd.exe", $"/c ping -n 3 127.0.0.1 >nul & \"{exe}\"{string.Concat(extra)}") { UseShellExecute = false, CreateNoWindow = true });
-            }
-            catch (Exception ex) { AppLog.Write("Restart: " + ex.Message); }
+            _pendingRestart = new ProcessStartInfo("cmd.exe", $"/c ping -n 3 127.0.0.1 >nul & \"{exe}\"{string.Concat(extra)}") { UseShellExecute = false, CreateNoWindow = true };
         }
         Exit();
     }

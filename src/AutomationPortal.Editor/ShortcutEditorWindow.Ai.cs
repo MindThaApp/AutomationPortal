@@ -426,17 +426,4 @@ internal sealed partial class ShortcutEditorWindow
         }
         finally { _recording = false; RecordButton.IsEnabled = true; }
     }
-
-    // ---- closing with an unkept draft ------------------------------------------------------------------
-
-    /// <summary>False when the user cancelled the close.</summary>
-    private bool ResolveUnkeptDraft()
-    {
-        if (!_vm.HasUnkeptDraft) return true;
-        var answer = EditorDialog.Ask(this, Strings.Get("ShortcutEditorWindow_SaveThisDraft"), Strings.Get("ShortcutEditorWindow_YourDraftHasntBeen"),
-            Strings.Get("ShortcutEditorWindow_SaveDraft"), Strings.Get("ShortcutEditorWindow_DiscardDraft"), "Cancel", enter: DialogChoice.Primary);
-        if (answer == DialogChoice.Cancel) return false;
-        if (answer == DialogChoice.Secondary) _vm.DiscardDraft();
-        return true;
-    }
 }

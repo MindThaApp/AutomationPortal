@@ -3813,4 +3813,38 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminado</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>reemplazado en {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificado en {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>No se pudo hacer una copia de seguridad de tu biblioteca</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>No se pudo restaurar la copia de seguridad</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>No se pudo cambiar la ubicación de la biblioteca</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>No se pudo importar el atajo</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>No se pudo agregar el atajo</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>No se pudo eliminar la automatización</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>No se pudo cambiar la automatización</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>No se pudo borrar el historial de ejecución</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>No se pudo eliminar el fragmento</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>¿Guardar cambios antes de cerrar?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" tiene cambios sin guardar.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Estos elementos tienen cambios sin guardar:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" también sigue ejecutándose y se detendrá si sales.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Estos también siguen ejecutándose y se detendrán si sales:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Cerrar sin guardar</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>¿Detener la ejecución y salir?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" sigue ejecutándose. Si sales, se detendrá.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Estos siguen ejecutándose y se detendrán si sales:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Detener y salir</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>No se pudo guardar antes de cerrar</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>No se pudo guardar "{0}".
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Algunos cambios no se pudieron guardar:
+{0}</value></data>
 </root>

@@ -3813,4 +3813,38 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="RunHistory_Deleted" xml:space="preserve"><value>dihapus</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ditimpa di {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>diubah di {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Tidak dapat mencadangkan pustaka Anda</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Tidak dapat memulihkan cadangan</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Tidak dapat mengubah lokasi pustaka</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Tidak dapat mengimpor pintasan</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Tidak dapat menambahkan pintasan</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Tidak dapat menghapus otomasi</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Tidak dapat mengubah otomasi</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Tidak dapat menghapus riwayat proses</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Tidak dapat menghapus cuplikan</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Simpan perubahan sebelum menutup?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" memiliki perubahan yang belum disimpan.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Item berikut memiliki perubahan yang belum disimpan:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" juga masih berjalan dan akan berhenti jika Anda keluar.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Ini juga masih berjalan dan akan berhenti jika Anda keluar:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Tutup tanpa menyimpan</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Hentikan proses dan keluar?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" masih berjalan. Keluar akan menghentikannya.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Ini masih berjalan dan akan berhenti jika Anda keluar:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Hentikan dan keluar</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Tidak dapat menyimpan sebelum menutup</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>"{0}" tidak dapat disimpan.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Beberapa perubahan tidak dapat disimpan:
+{0}</value></data>
 </root>

@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить этот ярлык. Повторите попытку.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>«{0}» — несохранённый черновик. Сохранить его перед закрытием?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Закрыть без сохранения</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Не удалось сохранить эту быструю команду</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>Не удалось сохранить «{0}».
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>Остановить выполнение и закрыть?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>«{0}» ещё выполняется. Закрытие этого окна остановит её.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Запись в «{0}» ещё идёт. Закрытие этого окна остановит её.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Остановить и закрыть</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Оставить открытым</value></data>
 </root>

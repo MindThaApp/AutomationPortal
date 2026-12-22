@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>"{0}" مسودة غير محفوظة. هل تريد حفظها في اختصاراتك قبل الإغلاق؟</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>إغلاق بدون حفظ</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>تعذر حفظ هذا الاختصار</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>تعذر حفظ "{0}".
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>هل تريد إيقاف التشغيل والإغلاق؟</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>لا يزال "{0}" قيد التشغيل. سيؤدي إغلاق هذه النافذة إلى إيقافه.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>لا يزال التسجيل في "{0}" نشطاً. سيؤدي إغلاق هذه النافذة إلى إيقافه.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>إيقاف وإغلاق</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>الإبقاء مفتوحة</value></data>
 </root>

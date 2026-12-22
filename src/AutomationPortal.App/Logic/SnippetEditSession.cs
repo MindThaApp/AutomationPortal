@@ -26,6 +26,7 @@ public sealed class SnippetEditSession
     public SnippetEditSession(Snippet snippet) { _basedOn = snippet.Clone(); }
 
     public Guid Id => _basedOn.Id;
+    public string OriginalAbbreviation => _basedOn.Abbreviation;
     /// <summary>True while the editor holds text that isn't in the library.</summary>
     public bool Unsaved { get; private set; }
     public SnippetNotice? Notice { get; private set; }

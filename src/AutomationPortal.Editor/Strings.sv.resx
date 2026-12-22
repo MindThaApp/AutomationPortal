@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Det gick inte att spara genvägen. Försök igen.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>"{0}" är ett osparat utkast. Spara det i dina genvägar innan du stänger?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Stäng utan att spara</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Spara</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Det gick inte att spara den här genvägen</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>Det gick inte att spara "{0}".
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>Stoppa körningen och stäng?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>"{0}" körs fortfarande. Om du stänger det här fönstret stoppas den.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Inspelning till "{0}" pågår fortfarande. Om du stänger det här fönstret stoppas den.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stoppa och stäng</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Behåll öppen</value></data>
 </root>

@@ -525,6 +525,24 @@ public sealed class AutomationEngine : IDisposable
                 || _runEnded.TryGetValue(automationId, out var end) && _clock() - end < grace;
     }
 
+    /// <summary>Names of the shortcuts currently running from triggered automations.</summary>
+    public IReadOnlyList<string> RunningShortcutNames()
+    {
+        List<Guid> ids;
+        lock (_gate) ids = _running.ToList();
+        if (ids.Count == 0) return Array.Empty<string>();
+        var automations = _services.Library.Automations.ToDictionary(a => a.Id);
+        var names = new List<string>(ids.Count);
+        foreach (var id in ids)
+        {
+            var name = automations.TryGetValue(id, out var a)
+                ? _services.Library.GetById(a.ShortcutId)?.Name
+                : null;
+            names.Add(string.IsNullOrWhiteSpace(name) ? "Automation" : name);
+        }
+        return names;
+    }
+
     internal bool WasTouchedByOwnRun(Guid automationId, string path)
     {
         lock (_gate)

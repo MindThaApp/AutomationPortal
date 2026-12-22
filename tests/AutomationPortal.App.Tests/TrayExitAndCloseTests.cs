@@ -43,6 +43,8 @@ public class TrayExitAndCloseTests
     {
         var root = Root();
         var host = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.cs"));
+        var app = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "App.xaml.cs"));
+        var mainWindow = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "MainWindow.xaml.cs"));
         var launch = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.Launch.cs"));
         var editor = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.Editor", "ShortcutEditorWindow.xaml.cs"));
         var motion = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Infrastructure", "DialogMotion.cs"));
@@ -52,6 +54,11 @@ public class TrayExitAndCloseTests
         Assert.Contains("_trialTimer?.Stop()", host);
         Assert.Contains("TriggerHost.Dispose()", host);
         Assert.Contains("ShortcutEditor.CloseAllForExit()", host);
+        Assert.Contains("AppExitCoordinator.ConfirmExitAsync", host);
+        Assert.Contains("ExitOnSystemShutdown", host);
+        Assert.Contains("OnSessionEnding", app);
+        Assert.Contains("ExitApplication", mainWindow);
+        Assert.Contains("e.Cancel = true;", mainWindow);
         Assert.Contains("app.Windows.OfType<Window>()", host);
         Assert.Contains("Application.Current?.Shutdown()", host);
         Assert.Contains("ShowFromTray", host);

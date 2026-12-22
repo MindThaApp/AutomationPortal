@@ -94,7 +94,7 @@ public static class ImportRestore
                 await host.FinishImportAsync(result, owner, warningsShown: false);
                 added++;
             }
-            catch (LibraryException ex)
+            catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
             {
                 failed++;
                 lastError = ex.Message;

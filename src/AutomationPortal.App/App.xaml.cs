@@ -98,6 +98,12 @@ public partial class App : Application
         base.OnExit(e);
     }
 
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        base.OnSessionEnding(e);
+        _host?.ExitOnSystemShutdown();
+    }
+
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         AppLog.Write("UI error: " + e.Exception);

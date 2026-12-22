@@ -668,7 +668,50 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     // ---- closing -------------------------------------------------------------------------------
 
-    /// <summary>Closes all open editor windows during full application exit without showing modal prompts.</summary>
+    internal static IReadOnlyList<ShortcutEditor.OpenEditorUnsaved> GetUnsavedEditors()
+    {
+        var list = new List<ShortcutEditor.OpenEditorUnsaved>();
+        foreach (var win in OpenWindows.Values.ToList())
+        {
+            win.CommitName();
+            if (win._vm.HasUnsavedWork)
+                list.Add(new ShortcutEditor.OpenEditorUnsaved(win._vm.Shortcut.Id, win._vm.Name, win._vm.HasUnkeptDraft));
+        }
+        return list;
+    }
+
+    internal static IReadOnlyList<string> GetRunningEditorNames()
+    {
+        var list = new List<string>();
+        foreach (var win in OpenWindows.Values.ToList())
+            if (win._vm.IsRunning || win._recording) list.Add(win._vm.Name);
+        return list;
+    }
+
+    internal static bool TrySaveAllEditors(out IReadOnlyList<(string Name, string Error)> failures)
+    {
+        var list = new List<(string Name, string Error)>();
+        foreach (var win in OpenWindows.Values.ToList())
+        {
+            win.CommitName();
+            if (!win._vm.HasUnsavedWork) continue;
+            if (!win._vm.SaveNow())
+                list.Add((win._vm.Name, win._vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")));
+        }
+        failures = list;
+        return list.Count == 0;
+    }
+
+    internal static void DiscardAllUnsavedEditors()
+    {
+        foreach (var win in OpenWindows.Values.ToList())
+            win._vm.DiscardUnsavedChanges();
+    }
+
+    internal static Window? FirstVisibleEditorWindow() =>
+        OpenWindows.Values.FirstOrDefault(w => w.IsVisible);
+
+    /// <summary>Closes all open editor windows during confirmed application exit or system shutdown without showing modal prompts.</summary>
     internal static void CloseAllForExit()
     {
         foreach (var win in OpenWindows.Values.ToList())
@@ -684,30 +727,70 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     private void OnClosing(object? sender, CancelEventArgs e)
     {
-        CommitName();
-        if (_forceClosing)
+        var shuttingDown = Dispatcher.HasShutdownStarted || (Application.Current?.Dispatcher.HasShutdownStarted ?? false);
+        var cancel = EditorCloseCoordinator.ShouldCancelClose(
+            forceClosing: _forceClosing,
+            isShuttingDown: shuttingDown,
+            commitName: CommitName,
+            hasUnkeptDraft: _vm.HasUnkeptDraft,
+            hasUnsavedChanges: _vm.HasUnsavedChanges,
+            isRunning: _vm.IsRunning,
+            isRecording: _recording,
+            saveNow: _vm.SaveNow,
+            discardUnsaved: _vm.DiscardUnsavedChanges,
+            stopRun: _vm.Stop,
+            askDraft: AskSaveDraftOnClose,
+            askSaveFailed: AskSaveFailedOnClose,
+            tellSaveFailed: () => EditorDialog.Tell(this, Strings.Get("ShortcutEditorWindow_CouldntSaveTitle"),
+                Strings.Format("ShortcutEditorWindow_CouldntSaveNamed", _vm.Name, _vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe"))),
+            askStopRunning: AskStopRunningOnClose);
+
+        if (cancel)
         {
-            if (_vm.HasUnkeptDraft) _vm.DiscardDraft();
-            _vm.Stop();
-            _vm.SaveNow();
-            _describeCts?.Cancel();
-            UnwireHandlers();
-            _vm.Detach();
+            e.Cancel = true;
             return;
-        }
-        if (!ResolveUnkeptDraft()) { e.Cancel = true; return; }
-        _vm.Stop();
-        if (!_vm.SaveNow())
-        {
-            var answer = EditorDialog.Ask(this, "Couldn't save this shortcut",
-                (_vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")) + "\n\nClose anyway and lose your latest changes?",
-                Strings.Get("ShortcutEditorWindow_CloseAndLoseThem"), Strings.Get("ShortcutEditorWindow_KeepEditing"), danger: true);
-            if (answer != DialogChoice.Primary) { e.Cancel = true; return; }
         }
         _describeCts?.Cancel();
         UnwireHandlers();
         _vm.Detach();
     }
+
+    private EditorUnsavedAction AskSaveDraftOnClose() =>
+        EditorDialog.Ask(
+            this,
+            Strings.Get("ShortcutEditorWindow_SaveThisDraft"),
+            Strings.Format("ShortcutEditorWindow_SaveDraftNamed", _vm.Name),
+            Strings.Get("ShortcutEditorWindow_Save"),
+            Strings.Get("ShortcutEditorWindow_CloseWithoutSaving"),
+            "Cancel",
+            enter: DialogChoice.Primary) switch
+        {
+            DialogChoice.Primary => EditorUnsavedAction.Save,
+            DialogChoice.Secondary => EditorUnsavedAction.CloseWithoutSaving,
+            _ => EditorUnsavedAction.Cancel,
+        };
+
+    private EditorUnsavedAction AskSaveFailedOnClose() =>
+        EditorDialog.Ask(
+            this,
+            Strings.Get("ShortcutEditorWindow_CouldntSaveTitle"),
+            (_vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")) + "\n\nClose anyway and lose your latest changes?",
+            Strings.Get("ShortcutEditorWindow_CloseAndLoseThem"),
+            Strings.Get("ShortcutEditorWindow_KeepEditing"),
+            danger: true,
+            enter: DialogChoice.Secondary) == DialogChoice.Primary
+            ? EditorUnsavedAction.CloseWithoutSaving
+            : EditorUnsavedAction.Cancel;
+
+    private bool AskStopRunningOnClose() =>
+        EditorDialog.Ask(
+            this,
+            Strings.Get("ShortcutEditorWindow_StopRunningTitle"),
+            Strings.Format(_recording ? "ShortcutEditorWindow_StopRecordingBody" : "ShortcutEditorWindow_StopRunningBody", _vm.Name),
+            Strings.Get("ShortcutEditorWindow_StopAndClose"),
+            Strings.Get("ShortcutEditorWindow_KeepOpen"),
+            danger: true,
+            enter: DialogChoice.Secondary) == DialogChoice.Primary;
 
     private void UnwireHandlers()
     {

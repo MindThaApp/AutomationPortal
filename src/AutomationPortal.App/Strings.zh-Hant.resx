@@ -3813,4 +3813,38 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已刪除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被取代</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被變更</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>無法備份你的程式庫</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>無法還原備份</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>無法變更程式庫位置</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>無法匯入捷徑</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>無法新增捷徑</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>無法刪除自動化</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>無法變更自動化</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>無法清除執行記錄</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>無法刪除文字片段</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>關閉前要儲存變更嗎？</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>「{0}」有尚未儲存的變更。</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>下列項目有尚未儲存的變更：
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+「{0}」也仍在執行，結束將會停止它。</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+下列項目也仍在執行，結束將會停止它們：
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>儲存</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>不儲存並關閉</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>停止執行並結束嗎？</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>「{0}」仍在執行。結束將會停止它。</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>下列項目仍在執行，結束將會停止它們：
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>停止並結束</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>關閉前無法儲存</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>無法儲存「{0}」。
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>部分變更無法儲存：
+{0}</value></data>
 </root>

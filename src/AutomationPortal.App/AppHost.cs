@@ -492,19 +492,133 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         });
     }
 
+    private bool _exitPromptOpen;
+    private System.Diagnostics.ProcessStartInfo? _pendingRestart;
+
     public void Exit()
     {
-        if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
+        if (IsExiting) return;
         if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
+        {
+            ExitOnSystemShutdown();
+            return;
+        }
+        if (Dispatcher.CheckAccess()) _ = RequestExitAsync();
+        else Dispatcher.BeginInvoke(() => _ = RequestExitAsync());
+    }
+
+    internal void ExitOnSystemShutdown()
+    {
+        _pendingRestart = null;
+        if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
+        if (Dispatcher.HasShutdownFinished)
         {
             Dispose();
             return;
         }
-        Dispatcher.BeginInvoke(ExecuteExit);
+        if (Dispatcher.CheckAccess())
+        {
+            MainWindow?.GetPage<SnippetsPage>()?.FlushSaveSafe();
+            ExecuteExit();
+        }
+        else
+        {
+            try
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    MainWindow?.GetPage<SnippetsPage>()?.FlushSaveSafe();
+                    ExecuteExit();
+                }, DispatcherPriority.Send, CancellationToken.None, TimeSpan.FromSeconds(2));
+            }
+            catch { Dispose(); }
+        }
+    }
+
+    private async Task RequestExitAsync()
+    {
+        if (_exitPromptOpen || IsExiting) return;
+        _exitPromptOpen = true;
+        try
+        {
+            var snippets = MainWindow?.GetPage<SnippetsPage>();
+            var proceed = await AppExitCoordinator.ConfirmExitAsync(
+                getUnsavedNames: () => CollectUnsavedNames(snippets),
+                getRunningNames: CollectRunningNames,
+                promptAsync: async plan =>
+                {
+                    var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
+                    if (!plan.HasUnsavedWork) return await ConfirmStopAndQuitAsync(owner, plan);
+                    return await Dialogs.Prompts.AskThreeAsync(owner, plan.Title, plan.Message, plan.PrimaryText, plan.SecondaryText!, plan.CancelText, secondaryDanger: true) switch
+                    {
+                        Dialogs.PromptChoice.Primary => ExitPromptChoice.Save,
+                        Dialogs.PromptChoice.Secondary => ExitPromptChoice.CloseWithoutSaving,
+                        _ => ExitPromptChoice.Cancel,
+                    };
+                },
+                trySaveAll: () => TrySaveAllUnsaved(snippets),
+                discardAll: () =>
+                {
+                    AutomationPortal.Editor.ShortcutEditor.DiscardAllUnsavedEditors();
+                    snippets?.DiscardUnsaved();
+                },
+                showSaveFailedAsync: msg =>
+                {
+                    var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
+                    return Dialogs.Prompts.MessageAsync(owner, Strings.Get("AppExit_CouldntSaveTitle"), msg);
+                });
+
+            if (!proceed)
+            {
+                _pendingRestart = null;
+                return;
+            }
+            if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
+            ExecuteExit();
+        }
+        finally
+        {
+            _exitPromptOpen = false;
+        }
+    }
+
+    private static async Task<ExitPromptChoice> ConfirmStopAndQuitAsync(Window? owner, ExitConfirmationPlan plan) =>
+        await Dialogs.Prompts.ConfirmAsync(owner, plan.Title, plan.Message, plan.PrimaryText, danger: true, cancelText: plan.CancelText, cancelIsDefault: true)
+            ? ExitPromptChoice.CloseWithoutSaving
+            : ExitPromptChoice.Cancel;
+
+    private IReadOnlyList<string> CollectUnsavedNames(SnippetsPage? snippets)
+    {
+        var list = AutomationPortal.Editor.ShortcutEditor.GetUnsavedEditors().Select(e => e.Name).ToList();
+        if (snippets?.UnsavedItemName is { Length: > 0 } snippetName) list.Add(snippetName);
+        return list;
+    }
+
+    private IReadOnlyList<string> CollectRunningNames()
+    {
+        var list = new List<string>();
+        list.AddRange(Runs.RunningNames());
+        list.AddRange(TriggerHost.Automations.RunningShortcutNames());
+        list.AddRange(AutomationPortal.Editor.ShortcutEditor.GetRunningEditorNames());
+        return list;
+    }
+
+    private static (bool Success, IReadOnlyList<(string Name, string Error)> Failures) TrySaveAllUnsaved(SnippetsPage? snippets)
+    {
+        AutomationPortal.Editor.ShortcutEditor.TrySaveAllEditors(out var editorFailures);
+        var failures = editorFailures.ToList();
+        if (snippets is { UnsavedItemName: { Length: > 0 } snippetName } && !snippets.TrySaveUnsaved(out var snippetError))
+            failures.Add((snippetName, snippetError ?? Strings.Get("AppExit_CouldntSaveTitle")));
+        return (failures.Count == 0, failures);
     }
 
     private void ExecuteExit()
     {
+        if (Interlocked.Exchange(ref _pendingRestart, null) is { } restartInfo)
+        {
+            try { System.Diagnostics.Process.Start(restartInfo); }
+            catch (Exception ex) { AppLog.Write("Restart: " + ex.Message); }
+        }
         try { _trialTimer?.Stop(); } catch { }
         try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
         try { _settingsTimer?.Dispose(); _settingsTimer = null; } catch { }

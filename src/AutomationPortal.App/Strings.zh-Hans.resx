@@ -3813,4 +3813,38 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已删除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被替换</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被更改</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>无法备份你的库</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>无法还原备份</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>无法更改库位置</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>无法导入快捷方式</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>无法添加快捷方式</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>无法删除自动化</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>无法更改自动化</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>无法清除运行历史记录</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>无法删除文本片段</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>关闭前保存更改吗？</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>“{0}”有未保存的更改。</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>以下项目有未保存的更改：
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+“{0}”也仍在运行，退出将会停止它。</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+以下项目也仍在运行，退出将会停止它们：
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>不保存并关闭</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>停止运行并退出吗？</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>“{0}”仍在运行。退出将停止它。</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>以下项目仍在运行，退出将会停止它们：
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>停止并退出</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>关闭前无法保存</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>无法保存“{0}”。
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>部分更改无法保存：
+{0}</value></data>
 </root>

@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossible d&apos;enregistrer ce raccourci. Réessayez.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>« {0} » est un brouillon non enregistré. L'enregistrer dans vos raccourcis avant de fermer ?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Fermer sans enregistrer</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Impossible d'enregistrer ce raccourci</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>« {0} » n'a pas pu être enregistré.
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>Arrêter l'exécution et fermer ?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>« {0} » est encore en cours d'exécution. Fermer cette fenêtre l'arrêtera.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>L'enregistrement dans « {0} » est encore actif. Fermer cette fenêtre l'arrêtera.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Arrêter et fermer</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Laisser ouvert</value></data>
 </root>

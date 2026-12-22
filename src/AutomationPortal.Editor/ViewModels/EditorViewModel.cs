@@ -438,7 +438,7 @@ internal sealed partial class EditorViewModel : ObservableObject
             return true;
         }
         catch (LibraryException ex) { SaveError = ex.Message; SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
-        catch (Exception ex) { StoreDiagnostics.Report("Save failed: " + ex.Message, ex); SaveError = Strings.Get("EditorViewModel_SaveFailed"); SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
+        catch (Exception ex) { StoreDiagnostics.Report("Save failed: " + ex.Message, ex); SaveError = string.IsNullOrWhiteSpace(ex.Message) ? Strings.Get("EditorViewModel_SaveFailed") : ex.Message; SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
         finally { _saving = false; }
     }
 
@@ -632,6 +632,20 @@ internal sealed partial class EditorViewModel : ObservableObject
 
     /// <summary>True for an AI draft with steps that was never kept, edited or run (closing the window asks what to do with it).</summary>
     public bool HasUnkeptDraft => DraftPending && _dirty && !IsEmpty;
+
+    /// <summary>True when there are pending or failed edits not yet saved to the library (including an unkept draft).</summary>
+    public bool HasUnsavedChanges => _dirty;
+
+    /// <summary>True when closing or quitting would lose unsaved work unless saved or discarded.</summary>
+    public bool HasUnsavedWork => HasUnkeptDraft || (!DraftPending && _dirty);
+
+    /// <summary>Drops pending edits or an unkept draft so closing does not save them.</summary>
+    public void DiscardUnsavedChanges()
+    {
+        _saveTimer.Stop();
+        DraftPending = false;
+        _dirty = false;
+    }
 
     /// <summary>Inserts recorded steps after the selection as one undo step.</summary>
     public IReadOnlyList<ActionInstance> InsertRecorded(IReadOnlyList<ActionInstance> steps)

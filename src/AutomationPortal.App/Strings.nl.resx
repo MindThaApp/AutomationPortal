@@ -3813,4 +3813,38 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="RunHistory_Deleted" xml:space="preserve"><value>verwijderd</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>vervangen in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>gewijzigd in {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Kan geen back-up van je bibliotheek maken</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Kan de back-up niet herstellen</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Kan de locatie van de bibliotheek niet wijzigen</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Kan de snelkoppeling niet importeren</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Kan de snelkoppeling niet toevoegen</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Kan de automatisering niet verwijderen</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Kan de automatisering niet wijzigen</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Kan de uitvoeringsgeschiedenis niet wissen</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Kan het fragment niet verwijderen</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Wijzigingen opslaan vóór sluiten?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" heeft niet-opgeslagen wijzigingen.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Deze items hebben niet-opgeslagen wijzigingen:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" wordt ook nog uitgevoerd en stopt als je afsluit.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Deze worden ook nog uitgevoerd en stoppen als je afsluit:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Sluiten zonder opslaan</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Uitvoeren stoppen en afsluiten?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" wordt nog uitgevoerd. Afsluiten stopt dit.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Deze worden nog uitgevoerd en stoppen als je afsluit:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Stoppen en afsluiten</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Kan niet opslaan vóór sluiten</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>"{0}" kan niet worden opgeslagen.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Sommige wijzigingen kunnen niet worden opgeslagen:
+{0}</value></data>
 </root>

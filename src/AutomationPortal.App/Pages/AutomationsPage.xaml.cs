@@ -345,7 +345,15 @@ public partial class AutomationsPage : UserControl, IAppPage
 
     private string ActivityTitle(Automation a) => _host.Library.GetById(a.ShortcutId)?.Name ?? "automation";
 
-    private void SetEnabled(Automation a, bool enabled) => AutomationToggle.SetEnabled(_host.Library, a, enabled);
+    private async void SetEnabled(Automation a, bool enabled)
+    {
+        try { AutomationToggle.SetEnabled(_host.Library, a, enabled); }
+        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        {
+            Reload();
+            await Prompts.MessageAsync(Owner, Strings.Get("AutomationsPage_CouldntChangeAutomation"), ex.Message);
+        }
+    }
 
     private void ShowMenu(Automation a, FrameworkElement anchor)
     {
@@ -361,8 +369,11 @@ public partial class AutomationsPage : UserControl, IAppPage
         var delete = new Wpf.Ui.Controls.MenuItem { Header = "Delete", Icon = new SymbolIcon(SymbolRegular.Delete24) };
         delete.Click += async (_, _) =>
         {
-            if (await Prompts.ConfirmAsync(Owner, Strings.Get("AutomationsPage_DeleteAutomation"), Strings.Get("AutomationsPage_DeleteThisAutomationThe"), "Delete", danger: true))
-                _host.Library.DeleteAutomation(a.Id);
+            var owner = Owner;
+            await PageActionGuards.DeleteAsync(
+                confirmAsync: () => Prompts.ConfirmAsync(owner, Strings.Get("AutomationsPage_DeleteAutomation"), Strings.Get("AutomationsPage_DeleteThisAutomationThe"), "Delete", danger: true),
+                delete: () => _host.Library.DeleteAutomation(a.Id),
+                showError: msg => Prompts.MessageAsync(owner, Strings.Get("AutomationsPage_CouldntDeleteAutomation"), msg));
         };
         if (IsReadOnly(a))
             foreach (var item in new[] { edit, delete }) ReadOnlyUi.Disable(item, WhyReadOnly(a));

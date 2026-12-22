@@ -1577,4 +1577,38 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="RunHistory_Deleted" xml:space="preserve"><value>deleted</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>replaced in {0}</value><comment>Run History file row. {0} = folder</comment></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>changed in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Couldn't back up your library</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Couldn't restore backup</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Couldn't change library location</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Couldn't import shortcut</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Couldn't add the shortcut</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Couldn't delete automation</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Couldn't change automation</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Couldn't clear run history</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Couldn't delete snippet</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Save changes before closing?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" has unsaved changes.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>These items have unsaved changes:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" is also still running and will stop if you quit.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+These are also still running and will stop if you quit:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Close without saving</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Stop running and quit?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" is still running. Quitting stops it.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>These are still running and will stop if you quit:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Stop and quit</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Couldn't save before closing</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>"{0}" couldn't be saved.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Some changes couldn't be saved:
+{0}</value></data>
 </root>

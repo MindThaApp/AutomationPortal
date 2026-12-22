@@ -45,6 +45,14 @@ public static class Prompts
         return dlg.ShowTopmostAsync(default, owner);
     }
 
+    public static Task<PromptChoice> AskThreeAsync(Window? owner, string title, string message, string primaryText, string secondaryText, string cancelText, bool secondaryDanger = false)
+    {
+        var body = new StackPanel();
+        body.Children.Add(Ui.Text(message));
+        var dlg = new FlowDialog(title, body, primaryText, cancelText, width: 480, middleText: secondaryText, middleDanger: secondaryDanger);
+        return dlg.ShowTopmostChoiceAsync(default, owner);
+    }
+
     /// <summary>
     /// Another app wants to run a shortcut. The headline is the question itself, then the file-change badge, the items and text it
     /// would get (full paths) and what it would do. Buttons: Run, and Don't run with the seconds left in its label (no answer means

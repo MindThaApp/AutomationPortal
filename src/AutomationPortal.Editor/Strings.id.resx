@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Pintasan ini tidak dapat disimpan. Coba lagi.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>"{0}" adalah draf yang belum disimpan. Simpan ke pintasan Anda sebelum menutup?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Tutup tanpa menyimpan</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Tidak dapat menyimpan pintasan ini</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>"{0}" tidak dapat disimpan.
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>Hentikan proses dan tutup?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>"{0}" masih berjalan. Menutup jendela ini akan menghentikannya.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Perekaman ke "{0}" masih aktif. Menutup jendela ini akan menghentikannya.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Hentikan dan tutup</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Biarkan terbuka</value></data>
 </root>

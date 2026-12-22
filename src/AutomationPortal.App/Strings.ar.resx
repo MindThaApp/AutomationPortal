@@ -3813,4 +3813,38 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>حُذف</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>استُبدل في {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>غُيّر في {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>تعذر نسخ مكتبتك احتياطياً</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>تعذرت استعادة النسخة الاحتياطية</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>تعذر تغيير موقع المكتبة</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>تعذر استيراد الاختصار</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>تعذرت إضافة الاختصار</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>تعذر حذف الأتمتة</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>تعذر تغيير الأتمتة</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>تعذر مسح سجل التشغيل</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>تعذر حذف المقتطف</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>هل تريد حفظ التغييرات قبل الإغلاق؟</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>يحتوي "{0}" على تغييرات غير محفوظة.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>تحتوي هذه العناصر على تغييرات غير محفوظة:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+لا يزال "{0}" قيد التشغيل أيضاً وسيتوقف إذا خرجت.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+لا تزال هذه العناصر قيد التشغيل وستتوقف إذا خرجت:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>إغلاق بدون حفظ</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>هل تريد إيقاف التشغيل والخروج؟</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>لا يزال "{0}" قيد التشغيل. سيؤدي الخروج إلى إيقافه.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>لا تزال هذه العناصر قيد التشغيل وستتوقف إذا خرجت:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>إيقاف وخروج</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>تعذر الحفظ قبل الإغلاق</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>تعذر حفظ "{0}".
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>تعذر حفظ بعض التغييرات:
+{0}</value></data>
 </root>

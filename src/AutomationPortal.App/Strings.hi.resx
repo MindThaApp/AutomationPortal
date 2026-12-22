@@ -3813,4 +3813,38 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>हटाया गया</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} में नए से बदला गया</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} में बदलाव किया गया</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>आपकी लाइब्रेरी का बैकअप नहीं लिया जा सका</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>बैकअप पुनर्स्थापित नहीं किया जा सका</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>लाइब्रेरी का स्थान नहीं बदला जा सका</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>शॉर्टकट आयात नहीं किया जा सका</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>शॉर्टकट जोड़ा नहीं जा सका</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>स्वचालन हटाया नहीं जा सका</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>स्वचालन बदला नहीं जा सका</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>रन इतिहास साफ़ नहीं किया जा सका</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>स्निपेट हटाया नहीं जा सका</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>बंद करने से पहले बदलाव सहेजें?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" में सहेजे न गए बदलाव हैं।</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>इन आइटम में सहेजे न गए बदलाव हैं:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" भी अभी चल रहा है और बाहर निकलने पर रुक जाएगा।</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+ये भी अभी चल रहे हैं और बाहर निकलने पर रुक जाएंगे:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>सहेजे बिना बंद करें</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>चलना बंद करें और बाहर निकलें?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" अभी चल रहा है। बाहर निकलने से यह रुक जाएगा।</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>ये अभी चल रहे हैं और बाहर निकलने पर रुक जाएंगे:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>रोकें और बाहर निकलें</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>बंद करने से पहले सहेजा नहीं जा सका</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>"{0}" सहेजा नहीं जा सका।
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>कुछ बदलाव सहेजे नहीं जा सके:
+{0}</value></data>
 </root>

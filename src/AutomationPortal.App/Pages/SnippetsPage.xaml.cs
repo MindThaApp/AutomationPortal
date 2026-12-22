@@ -381,11 +381,15 @@ public partial class SnippetsPage : UserControl, IAppPage
     private async void OnDelete(object sender, RoutedEventArgs e)
     {
         if (_session is null || _host.Library.Snippets.FirstOrDefault(x => x.Id == _session.Id) is not { } s) return;
-        if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_DeleteSnippet"), $"Delete the snippet \"{s.Abbreviation}\"?", "Delete", danger: true)) return;
-        _saveTimer.Stop();
-        _host.Library.DeleteSnippet(s.Id);
-        _session = null;
-        Reload();
+        var owner = Window.GetWindow(this);
+        if (await PageActionGuards.DeleteAsync(
+            confirmAsync: () => Prompts.ConfirmAsync(owner, Strings.Get("SnippetsPage_DeleteSnippet"), $"Delete the snippet \"{s.Abbreviation}\"?", "Delete", danger: true),
+            delete: () => { _saveTimer.Stop(); _host.Library.DeleteSnippet(s.Id); },
+            showError: msg => Prompts.MessageAsync(owner, Strings.Get("SnippetsPage_CouldntDeleteSnippet"), msg)))
+        {
+            _session = null;
+            Reload();
+        }
     }
 
     // ---- editor ----------------------------------------------------------------------------
@@ -425,6 +429,41 @@ public partial class SnippetsPage : UserControl, IAppPage
         if (problem is not null) { _saveTimer.Stop(); return; }
         _saveTimer.Stop();
         _saveTimer.Start();
+    }
+
+    internal string? UnsavedItemName
+    {
+        get
+        {
+            if (!_saveTimer.IsEnabled && _session is not { Unsaved: true }) return null;
+            var abbr = AbbrBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(abbr)) abbr = _session?.OriginalAbbreviation ?? "Snippet";
+            return abbr;
+        }
+    }
+
+    internal bool TrySaveUnsaved(out string? error)
+    {
+        _saveTimer.Stop();
+        if (_session is null) { error = null; return true; }
+        if (AbbrError.Visibility == Visibility.Visible) { error = AbbrError.Text; return false; }
+        SaveEditing();
+        if (_session is { Unsaved: true, Notice: { } notice }) { error = notice.Text; return false; }
+        error = null;
+        return true;
+    }
+
+    internal void DiscardUnsaved()
+    {
+        _saveTimer.Stop();
+        _session = null;
+    }
+
+    internal void FlushSaveSafe()
+    {
+        _saveTimer.Stop();
+        if (_session is null || AbbrError.Visibility == Visibility.Visible) return;
+        try { SaveEditing(); } catch { }
     }
 
     private void FlushSave()

@@ -32,7 +32,15 @@ public static class LibraryRecovery
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_Choose_Message", folder), Strings.Get("LibraryPage_Missing_Choose_Ok"))) return;
         if (onlyLists && !await MakeShortcutsAsync(owner, () => Directory.CreateDirectory(Path.Combine(folder, "shortcuts")))) return;
         // As in Settings: automations of a library that is taken over never start on their own.
-        host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; });
+        try
+        {
+            host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_NotReady_Title"), ex.Message);
+            return;
+        }
         host.Restart();
     }
 

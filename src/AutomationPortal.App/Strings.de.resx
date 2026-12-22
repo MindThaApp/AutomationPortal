@@ -3813,4 +3813,38 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>gelöscht</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersetzt in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>geändert in {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Bibliothek konnte nicht gesichert werden</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>Sicherung konnte nicht wiederhergestellt werden</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>Speicherort der Bibliothek konnte nicht geändert werden</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>Verknüpfung konnte nicht importiert werden</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Verknüpfung konnte nicht hinzugefügt werden</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>Automatisierung konnte nicht gelöscht werden</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>Automatisierung konnte nicht geändert werden</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>Ausführungsverlauf konnte nicht gelöscht werden</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>Textbaustein konnte nicht gelöscht werden</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>Änderungen vor dem Schließen speichern?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>„{0}“ hat ungespeicherte Änderungen.</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>Diese Elemente haben ungespeicherte Änderungen:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+„{0}“ wird außerdem noch ausgeführt und wird beendet, wenn Sie die App schließen.</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+Diese werden außerdem noch ausgeführt und beim Beenden gestoppt:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>Ohne Speichern schließen</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>Ausführung stoppen und beenden?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>„{0}“ wird noch ausgeführt. Durch das Beenden wird es gestoppt.</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>Diese werden noch ausgeführt und beim Beenden gestoppt:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>Stoppen und beenden</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>Konnte vor dem Schließen nicht gespeichert werden</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>„{0}“ konnte nicht gespeichert werden.
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Einige Änderungen konnten nicht gespeichert werden:
+{0}</value></data>
 </root>

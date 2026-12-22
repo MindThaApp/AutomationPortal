@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>यह शॉर्टकट सहेजा नहीं जा सका। फिर से कोशिश करें।</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>"{0}" एक सहेजा न गया ड्राफ़्ट है। बंद करने से पहले इसे अपने शॉर्टकट में सहेजें?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>सहेजे बिना बंद करें</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>यह शॉर्टकट सहेजा नहीं जा सका</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>"{0}" सहेजा नहीं जा सका।
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>चलना बंद करें और बंद करें?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>"{0}" अभी चल रहा है। इस विंडो को बंद करने से यह रुक जाएगा।</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>"{0}" में रिकॉर्डिंग अभी सक्रिय है। इस विंडो को बंद करने से यह रुक जाएगी।</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>रोकें और बंद करें</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>खुला रखें</value></data>
 </root>

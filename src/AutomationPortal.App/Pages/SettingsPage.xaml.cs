@@ -652,36 +652,71 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private async void OnBackUpLibrary(object sender, RoutedEventArgs e)
     {
-        // The picker can only show a folder that exists; the default one isn't made here, so cancelling leaves nothing behind.
-        var initial = LibraryBackup.DefaultFolder;
-        if (!Directory.Exists(initial)) initial = Path.GetDirectoryName(initial)!;
-        if (PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("SettingsPage_ChooseWhereToSave"), InitialDirectory: initial, Owner: Owner)) is not { } backupFolder) return;
-        try
-        {
-            TestRootGuard.Check(backupFolder);
-            var zip = LibraryBackup.Create(_host.Paths, backupFolder, DateTime.Now);
-            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_LibraryBackedUp"), $"Your library was saved to:\n{zip}\n\nTo bring shortcuts back later, use \"Restore from a backup\" in Settings.");
-        }
-        catch (LibraryException ex) { await Prompts.MessageAsync(Owner, "Couldn't back up your library", ex.Message); }
+        var owner = Owner;
+        await PageActionGuards.RunBackupAsync(
+            pickFolder: () =>
+            {
+                // The picker can only show a folder that exists; the default one isn't made here, so cancelling leaves nothing behind.
+                var initial = LibraryBackup.DefaultFolder;
+                if (!Directory.Exists(initial)) initial = Path.GetDirectoryName(initial)!;
+                return PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("SettingsPage_ChooseWhereToSave"), InitialDirectory: initial, Owner: owner));
+            },
+            createBackup: backupFolder =>
+            {
+                TestRootGuard.Check(backupFolder);
+                return LibraryBackup.Create(_host.Paths, backupFolder, DateTime.Now);
+            },
+            showSuccess: zip => Prompts.MessageAsync(owner, Strings.Get("SettingsPage_LibraryBackedUp"),
+                $"Your library was saved to:\n{zip}\n\nTo bring shortcuts back later, use \"Restore from a backup\" in Settings."),
+            showError: msg => Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntBackUpLibrary"), msg),
+            setBusy: busy =>
+            {
+                if (busy) BackUpLibraryButton.IsEnabled = false;
+                else ApplyState();
+            });
     }
 
-    private async void OnRestoreBackup(object sender, RoutedEventArgs e) => await ImportRestore.RestoreAsync(_host, Owner);
+    private async void OnRestoreBackup(object sender, RoutedEventArgs e)
+    {
+        var owner = Owner;
+        try { await ImportRestore.RestoreAsync(_host, owner); }
+        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntRestoreBackup"), ex.Message);
+        }
+    }
 
     private async void OnChangeLibrary(object sender, RoutedEventArgs e)
     {
-        if (PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("SettingsPage_ChooseWhereToKeep"), Owner: Owner)) is not { } folder) return;
-        await ChangeLibraryAsync(folder);
+        var owner = Owner;
+        try
+        {
+            if (PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("SettingsPage_ChooseWhereToKeep"), Owner: owner)) is not { } folder) return;
+            await ChangeLibraryAsync(folder);
+        }
+        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), ex.Message);
+        }
     }
 
     private async void OnMoveToOneDrive(object sender, RoutedEventArgs e)
     {
-        var oneDrive = UserFolders.Map("onedrive") ?? Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
-        if (string.IsNullOrWhiteSpace(oneDrive) || !Directory.Exists(oneDrive))
+        var owner = Owner;
+        try
         {
-            await Prompts.MessageAsync(Owner, "OneDrive wasn't found", Strings.Get("SettingsPage_AutomationPortalCouldntFind"));
-            return;
+            var oneDrive = UserFolders.Map("onedrive") ?? Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
+            if (string.IsNullOrWhiteSpace(oneDrive) || !Directory.Exists(oneDrive))
+            {
+                await Prompts.MessageAsync(owner, "OneDrive wasn't found", Strings.Get("SettingsPage_AutomationPortalCouldntFind"));
+                return;
+            }
+            await ChangeLibraryAsync(Path.Combine(oneDrive, "Automation Portal Library"));
         }
-        await ChangeLibraryAsync(Path.Combine(oneDrive, "Automation Portal Library"));
+        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), ex.Message);
+        }
     }
 
     private async Task ChangeLibraryAsync(string target)
@@ -695,7 +730,13 @@ public partial class SettingsPage : UserControl, IAppPage
         if (_host.LibraryStore.IsLibraryMissing) { await Services.LibraryRecovery.UseFolderAsync(_host, Owner, target); return; }
         var current = Path.GetFullPath(_host.Paths.LibraryFolder).TrimEnd('\\');
         var next = Path.GetFullPath(target).TrimEnd('\\');
-        var kind = ClassifyLibraryTarget(current, next);
+        LibraryTarget kind;
+        try { kind = ClassifyLibraryTarget(current, next); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), ex.Message);
+            return;
+        }
         switch (kind)
         {
             case LibraryTarget.Same: return;
@@ -723,12 +764,20 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(Owner, "Couldn't copy your shortcuts", $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
             return;
         }
-        _host.Settings.Update(s =>
+        try
         {
-            s.LibraryFolder = next;
-            // An adopted library's automations never start on their own: the user turns them on after looking at them.
-            if (targetHasLibrary) s.AutomationsPaused = true;
-        });
+            _host.Settings.Update(s =>
+            {
+                s.LibraryFolder = next;
+                // An adopted library's automations never start on their own: the user turns them on after looking at them.
+                if (targetHasLibrary) s.AutomationsPaused = true;
+            });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
+            return;
+        }
         await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_AutomationPortalWillRestart"), Strings.Get("SettingsPage_YourShortcutsAreReady"));
         _host.Restart();
     }

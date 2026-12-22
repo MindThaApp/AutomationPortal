@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>「{0}」は保存されていない下書きです。閉じる前にショートカットに保存しますか？</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>保存せずに閉じる</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>このショートカットを保存できませんでした</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>「{0}」を保存できませんでした。
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>実行を停止して閉じますか？</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>「{0}」はまだ実行中です。このウィンドウを閉じると停止します。</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>「{0}」への記録がまだ進行中です。このウィンドウを閉じると停止します。</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>停止して閉じる</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>開いたままにする</value></data>
 </root>

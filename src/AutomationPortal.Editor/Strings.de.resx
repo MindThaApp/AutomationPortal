@@ -975,4 +975,16 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
   </data>
+  <data name="ShortcutEditorWindow_SaveDraftNamed" xml:space="preserve"><value>„{0}“ ist ein ungespeicherter Entwurf. Vor dem Schließen in Ihren Verknüpfungen speichern?</value></data>
+  <data name="ShortcutEditorWindow_CloseWithoutSaving" xml:space="preserve"><value>Ohne Speichern schließen</value></data>
+  <data name="ShortcutEditorWindow_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Diese Verknüpfung konnte nicht gespeichert werden</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveNamed" xml:space="preserve"><value>„{0}“ konnte nicht gespeichert werden.
+
+{1}</value></data>
+  <data name="ShortcutEditorWindow_StopRunningTitle" xml:space="preserve"><value>Ausführung stoppen und schließen?</value></data>
+  <data name="ShortcutEditorWindow_StopRunningBody" xml:space="preserve"><value>„{0}“ wird noch ausgeführt. Durch das Schließen dieses Fensters wird es gestoppt.</value></data>
+  <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Die Aufnahme in „{0}“ ist noch aktiv. Durch das Schließen dieses Fensters wird sie gestoppt.</value></data>
+  <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stoppen und schließen</value></data>
+  <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Geöffnet lassen</value></data>
 </root>

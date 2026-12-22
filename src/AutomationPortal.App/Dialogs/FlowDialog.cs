@@ -7,6 +7,8 @@ using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Dialogs;
 
+public enum PromptChoice { Primary, Secondary, Cancel }
+
 /// <summary>
 /// Small Fluent dialog window built in code: title bar, body, and a button row. Used by every host dialog.
 /// Topmost and centred on the monitor under the pointer, so it works while the main window is hidden.
@@ -15,11 +17,13 @@ public class FlowDialog : FluentWindow
 {
     private readonly TaskCompletionSource<bool> _closed = new();
     private readonly Wpf.Ui.Controls.Button _primary;
+    private readonly Wpf.Ui.Controls.Button? _middle;
     private readonly Wpf.Ui.Controls.Button? _secondary;
     private bool _result;
+    public PromptChoice Choice { get; private set; } = PromptChoice.Cancel;
 
     public FlowDialog(string title, FrameworkElement body, string? primaryText = "OK", string? secondaryText = "Cancel",
-                      double width = 460, bool danger = false)
+                      double width = 460, bool danger = false, string? middleText = null, bool middleDanger = false)
     {
         Title = title;
         Width = Math.Min(width, SystemParameters.WorkArea.Width * 0.95);
@@ -63,10 +67,20 @@ public class FlowDialog : FluentWindow
             buttons.Children.Add(_primary);
         }
         else _primary = new Wpf.Ui.Controls.Button();
+        if (middleText is not null)
+        {
+            _middle = new Wpf.Ui.Controls.Button
+            {
+                Content = middleText, MinWidth = 96, Margin = new Thickness(8, 0, 0, 0),
+                Appearance = middleDanger ? ControlAppearance.Danger : ControlAppearance.Secondary,
+            };
+            _middle.Click += (_, _) => { Choice = PromptChoice.Secondary; _result = false; Close(); };
+            buttons.Children.Add(_middle);
+        }
         if (secondaryText is not null)
         {
             _secondary = new Wpf.Ui.Controls.Button { Content = secondaryText, MinWidth = 96, IsCancel = true, Margin = new Thickness(8, 0, 0, 0) };
-            _secondary.Click += (_, _) => { _result = false; Close(); };
+            _secondary.Click += (_, _) => { Choice = PromptChoice.Cancel; _result = false; Close(); };
             buttons.Children.Add(_secondary);
         }
         Grid.SetRow(buttons, 2);
@@ -112,6 +126,14 @@ public class FlowDialog : FluentWindow
     private void RefreshAccessKeys() =>
         AssignAccessKeys(_buttons.Children.Contains(_primary) ? _primary : null, _primaryHasAccessKey, _secondary,
             _buttons.Children.OfType<Wpf.Ui.Controls.Button>().Where(b => b != _primary && b != _secondary));
+
+    public void Accept()
+    {
+        Choice = PromptChoice.Primary;
+        _result = true;
+        Accepted?.Invoke(this, EventArgs.Empty);
+        Close();
+    }
 
     /// <summary>Access keys for the button row, main button first. Without <paramref name="primaryKey"/> the main button gets none and any underscore is taken out.</summary>
     internal static void AssignAccessKeys(ButtonBase? primary, bool primaryKey, ButtonBase? secondary, IEnumerable<ButtonBase> left)
@@ -166,11 +188,11 @@ public class FlowDialog : FluentWindow
         FocusWhenShown(_secondary);
     }
 
-    public void Accept()
+    /// <summary>Shows the dialog without blocking and completes with which button was pressed.</summary>
+    public async Task<PromptChoice> ShowTopmostChoiceAsync(CancellationToken ct = default, Window? centerOn = null)
     {
-        _result = true;
-        Accepted?.Invoke(this, EventArgs.Empty);
-        Close();
+        await ShowTopmostAsync(ct, centerOn);
+        return Choice;
     }
 
     private void TryAccept()

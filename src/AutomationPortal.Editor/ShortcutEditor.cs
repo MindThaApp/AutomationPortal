@@ -86,6 +86,25 @@ public static class ShortcutEditor
         return window;
     }
 
+    /// <summary>An open editor window that has unsaved changes or an unkept draft.</summary>
+    public sealed record OpenEditorUnsaved(Guid ShortcutId, string Name, bool IsUnkeptDraft);
+
+    /// <summary>Commits pending inline names and returns open editor windows with unsaved work.</summary>
+    public static IReadOnlyList<OpenEditorUnsaved> GetUnsavedEditors() => ShortcutEditorWindow.GetUnsavedEditors();
+
+    /// <summary>Names of open editor windows currently running or recording.</summary>
+    public static IReadOnlyList<string> GetRunningEditorNames() => ShortcutEditorWindow.GetRunningEditorNames();
+
+    /// <summary>Tries to save all open editors that have unsaved work. Returns false with per-shortcut reasons on any failure.</summary>
+    public static bool TrySaveAllEditors(out IReadOnlyList<(string Name, string Error)> failures) =>
+        ShortcutEditorWindow.TrySaveAllEditors(out failures);
+
+    /// <summary>Discards unsaved edits and unkept drafts across all open editor windows.</summary>
+    public static void DiscardAllUnsavedEditors() => ShortcutEditorWindow.DiscardAllUnsavedEditors();
+
+    /// <summary>Returns the first visible open editor window, if any.</summary>
+    public static Window? FirstVisibleEditorWindow() => ShortcutEditorWindow.FirstVisibleEditorWindow();
+
     /// <summary>Closes all open editor windows when the host application is exiting.</summary>
     public static void CloseAllForExit() => ShortcutEditorWindow.CloseAllForExit();
 

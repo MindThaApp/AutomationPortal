@@ -3813,4 +3813,38 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>ไม่สามารถสำรองข้อมูลคลังของคุณได้</value></data>
+  <data name="SettingsPage_CouldntRestoreBackup" xml:space="preserve"><value>ไม่สามารถกู้คืนข้อมูลสำรองได้</value></data>
+  <data name="SettingsPage_CouldntChangeLibrary" xml:space="preserve"><value>ไม่สามารถเปลี่ยนตำแหน่งคลังได้</value></data>
+  <data name="LibraryPage_CouldntImportShortcut" xml:space="preserve"><value>ไม่สามารถนำเข้าทางลัดได้</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>ไม่สามารถเพิ่มทางลัดได้</value></data>
+  <data name="AutomationsPage_CouldntDeleteAutomation" xml:space="preserve"><value>ไม่สามารถลบการทำงานอัตโนมัติได้</value></data>
+  <data name="AutomationsPage_CouldntChangeAutomation" xml:space="preserve"><value>ไม่สามารถเปลี่ยนการทำงานอัตโนมัติได้</value></data>
+  <data name="RunHistoryPage_CouldntClearHistory" xml:space="preserve"><value>ไม่สามารถล้างประวัติการทำงานได้</value></data>
+  <data name="SnippetsPage_CouldntDeleteSnippet" xml:space="preserve"><value>ไม่สามารถลบข้อความย่อได้</value></data>
+  <data name="AppExit_UnsavedTitle" xml:space="preserve"><value>บันทึกการเปลี่ยนแปลงก่อนปิดหรือไม่?</value></data>
+  <data name="AppExit_UnsavedSingle" xml:space="preserve"><value>"{0}" มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก</value></data>
+  <data name="AppExit_UnsavedMultiple" xml:space="preserve"><value>รายการต่อไปนี้มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก:
+{0}</value></data>
+  <data name="AppExit_RunningNoteSingle" xml:space="preserve"><value>
+
+"{0}" ยังทำงานอยู่ด้วย และจะหยุดลงหากคุณออก</value></data>
+  <data name="AppExit_RunningNoteMultiple" xml:space="preserve"><value>
+
+รายการเหล่านี้ยังทำงานอยู่ด้วย และจะหยุดลงหากคุณออก:
+{0}</value></data>
+  <data name="AppExit_Save" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="AppExit_CloseWithoutSaving" xml:space="preserve"><value>ปิดโดยไม่บันทึก</value></data>
+  <data name="AppExit_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="AppExit_RunningTitle" xml:space="preserve"><value>หยุดการทำงานและออกหรือไม่?</value></data>
+  <data name="AppExit_RunningSingle" xml:space="preserve"><value>"{0}" ยังทำงานอยู่ การออกจะหยุดการทำงาน</value></data>
+  <data name="AppExit_RunningMultiple" xml:space="preserve"><value>รายการเหล่านี้ยังทำงานอยู่และจะหยุดลงหากคุณออก:
+{0}</value></data>
+  <data name="AppExit_StopAndQuit" xml:space="preserve"><value>หยุดและออก</value></data>
+  <data name="AppExit_CouldntSaveTitle" xml:space="preserve"><value>ไม่สามารถบันทึกก่อนปิดได้</value></data>
+  <data name="AppExit_CouldntSaveSingle" xml:space="preserve"><value>ไม่สามารถบันทึก "{0}"
+
+{1}</value></data>
+  <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>ไม่สามารถบันทึกการเปลี่ยนแปลงบางอย่างได้:
+{0}</value></data>
 </root>
