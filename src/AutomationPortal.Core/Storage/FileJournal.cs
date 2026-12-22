@@ -526,9 +526,9 @@ public sealed class FileJournal
         var state = new PurgeState();
         foreach (var p in root.EnumerateObject())
         {
-            if (p.Value.ValueKind != JsonValueKind.Object) { state.Other[p.Name] = p.Value.Clone(); continue; }
-            // A note without a time would count as made long ago.
-            if (p.Value.Deserialize<PurgeMark>(Json) is { } mark && mark.SeenExpiredAt != default) state.Marks[p.Name] = mark;
+            // A note without a time would count as made long ago, so it is kept but not used: it may be something of a newer version.
+            if (p.Value.ValueKind == JsonValueKind.Object && p.Value.Deserialize<PurgeMark>(Json) is { } mark && mark.SeenExpiredAt != default) state.Marks[p.Name] = mark;
+            else state.Other[p.Name] = p.Value.Clone();
         }
         return state;
     });

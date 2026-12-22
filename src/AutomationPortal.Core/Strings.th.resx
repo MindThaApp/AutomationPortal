@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" สร้างด้วย Automation Portal เวอร์ชันที่ใหม่กว่า อัปเดต Automation Portal เพื่อเรียกใช้หรือแก้ไข</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>บันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า อัปเดต Automation Portal เพื่อใช้ที่นี่</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" มีค่าที่บันทึกไว้ซึ่งเวอร์ชันนี้อ่านไม่ได้ ค่านั้นถูกเก็บไว้ตามเดิม</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" เสียหาย เก็บสำเนาไว้ในชื่อ "{1}" และเวอร์ชันล่าสุดที่ใช้ได้ในชื่อ "{2}"</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>จนกว่าจะถึงตอนนั้น รายการเก่าจะไม่ถูกล้าง</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>ไม่พบโฟลเดอร์คลังของคุณในขณะนี้ จึงบันทึกการเปลี่ยนแปลงไม่ได้ เชื่อมต่อไดรฟ์อีกครั้งหรือนำโฟลเดอร์กลับมาที่เดิม Automation Portal จะแสดงสิ่งที่มีอยู่ต่อไป</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" ถูกเปลี่ยนโดยพีซีหรือโปรแกรมอื่นในระหว่างนั้น การเปลี่ยนแปลงของคุณจึงไม่ถูกบันทึก ขณะนี้แสดงเวอร์ชันใหม่อยู่ ตรวจสอบแล้วลองอีกครั้ง</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>การทำงานอัตโนมัติของคุณหยุดชั่วคราวบนพีซีนี้ เพราะ "{0}" ถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า อัปเดต Automation Portal เพื่อใช้ที่นี่</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>การเตือนที่เลยกำหนดในไฟล์ที่เวอร์ชันใหม่กว่าบันทึกไว้: {0} รายการ อัปเดต Automation Portal เพื่อดู</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>อ่านคีย์ที่บันทึกไว้ได้ จึงไม่ต้องเริ่มใหม่</value></data>
 </root>

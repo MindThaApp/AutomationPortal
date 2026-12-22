@@ -47,4 +47,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" was made with a newer version of Automation Portal. Update Automation Portal to run or change it.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>saved by a newer version of Automation Portal. Update Automation Portal to use it here.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" has a saved value this version can't read. It is kept as it is.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" is damaged. A copy was kept as "{1}", and the last good one as "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Until then, old items are not cleaned up.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Your library folder can't be found right now, so changes can't be saved. Reconnect the drive or put the folder back. Automation Portal keeps showing what it had.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" was changed by another PC or program meanwhile, so your change wasn't saved. The new version is shown now. Check it and try again.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Your automations are paused on this PC, because "{0}" was saved by a newer version of Automation Portal. Update Automation Portal to use them here.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Overdue reminders in a file a newer version saved: {0}. Update Automation Portal to see them.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Your saved keys can be read, so there is nothing to start again.</value></data>
 </root>

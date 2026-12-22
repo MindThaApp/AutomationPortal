@@ -153,13 +153,19 @@ public sealed class RecentlyDeleted
     /// </summary>
     internal DeletedShortcut Add(string sourceFile, Guid shortcutId, string name, int automationCount, DateTimeOffset now)
     {
-        EnsureFolder();
         var fileName = Path.GetFileName(sourceFile);
         var original = StoreFile.ReadBytes(sourceFile);
         if (original.Status != StoreReadStatus.Ok)
             throw new LibraryException($"Couldn't read '{fileName}', so it wasn't deleted. {original.Error}");
-        var stem = Path.GetFileNameWithoutExtension(sourceFile);
-        var ext = Path.GetExtension(sourceFile);
+        return AddContent(original.Bytes!, fileName, shortcutId, name, automationCount, now, sourceFile);
+    }
+
+    /// <summary>The same for content that isn't what the file holds (a shortcut whose file was damaged). With a <paramref name="sourceFile"/>, that must still match it.</summary>
+    internal DeletedShortcut AddContent(byte[] content, string fileName, Guid shortcutId, string name, int automationCount, DateTimeOffset now, string? sourceFile = null)
+    {
+        EnsureFolder();
+        var stem = Path.GetFileNameWithoutExtension(fileName);
+        var ext = Path.GetExtension(fileName);
         var key = stem + ext;
         for (var n = 2; Taken(key); n++) key = $"{stem} ({n}){ext}";
         var dataPath = OwnPath(key);
@@ -172,14 +178,13 @@ public sealed class RecentlyDeleted
             using (var fs = CreateNewDurable(dataPath))
             {
                 dataCreated = true;
-                fs.Write(original.Bytes!);
+                fs.Write(content);
                 fs.Flush(flushToDisk: true);
             }
             var copy = StoreFile.ReadBytes(dataPath);
-            var source = StoreFile.ReadBytes(sourceFile);
-            if (copy.Status != StoreReadStatus.Ok || !original.Bytes!.AsSpan().SequenceEqual(copy.Bytes))
+            if (copy.Status != StoreReadStatus.Ok || !content.AsSpan().SequenceEqual(copy.Bytes))
                 throw new LibraryException($"Couldn't make a safe copy of '{fileName}', so it wasn't deleted. Try again in a moment.");
-            if (source.Status != StoreReadStatus.Ok || !original.Bytes!.AsSpan().SequenceEqual(source.Bytes))
+            if (sourceFile is not null && (StoreFile.ReadBytes(sourceFile) is not { Status: StoreReadStatus.Ok } source || !content.AsSpan().SequenceEqual(source.Bytes)))
                 throw new LibraryException($"'{fileName}' changed while it was being deleted, so it wasn't deleted. Try again in a moment.");
 
             var info = new Info { ShortcutId = shortcutId, Name = name, DeletedAt = now, OriginalFileName = fileName, AutomationCount = automationCount };

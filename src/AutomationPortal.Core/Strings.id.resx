@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" dibuat dengan Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk menjalankan atau mengubahnya.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" berisi nilai tersimpan yang tidak dapat dibaca versi ini. Nilai itu dibiarkan apa adanya.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" rusak. Salinannya disimpan sebagai "{1}", dan versi baik terakhir sebagai "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Sampai saat itu, item lama tidak dibersihkan.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan saat ini, jadi perubahan tidak dapat disimpan. Sambungkan lagi drive atau kembalikan foldernya. Automation Portal tetap menampilkan isi yang sudah dimuat.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" sementara itu diubah oleh PC atau program lain, jadi perubahan Anda tidak disimpan. Versi baru kini ditampilkan. Periksa lalu coba lagi.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Otomasi Anda dijeda di PC ini, karena "{0}" disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Pengingat yang terlewat dalam berkas yang disimpan versi lebih baru: {0}. Perbarui Automation Portal untuk melihatnya.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Kunci tersimpan Anda dapat dibaca, jadi tidak perlu memulai lagi.</value></data>
 </root>

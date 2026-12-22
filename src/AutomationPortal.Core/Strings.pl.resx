@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>„{0}” utworzono w nowszej wersji Automation Portal. Aby to uruchomić lub zmienić, zaktualizuj Automation Portal.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>zapisano w nowszej wersji Automation Portal. Aby użyć jej tutaj, zaktualizuj Automation Portal.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>Plik „{0}” zawiera zapisaną wartość, której ta wersja nie może odczytać. Pozostaje bez zmian.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>Plik „{0}” jest uszkodzony. Zachowano kopię jako „{1}”, a ostatnią dobrą wersję jako „{2}”.</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Do tego czasu stare elementy nie są usuwane.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Nie można teraz znaleźć folderu biblioteki, więc zmian nie da się zapisać. Podłącz ponownie dysk lub przywróć folder na miejsce. Automation Portal nadal pokazuje to, co miał.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>W międzyczasie inny komputer lub program zmienił „{0}”, więc Twoja zmiana nie została zapisana. Teraz widać nową wersję. Sprawdź ją i spróbuj ponownie.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Automatyzacje na tym komputerze są wstrzymane, ponieważ plik „{0}” zapisała nowsza wersja Automation Portal. Aby używać ich tutaj, zaktualizuj Automation Portal.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Zaległe przypomnienia w pliku zapisanym przez nowszą wersję: {0}. Aby je zobaczyć, zaktualizuj Automation Portal.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Zapisane klucze można odczytać, więc nie trzeba zaczynać od nowa.</value></data>
 </root>

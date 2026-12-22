@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>أُنشئ "{0}" بإصدار أحدث من Automation Portal. حدّث Automation Portal لتشغيله أو تغييره.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامه هنا.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>يحتوي "{0}" على قيمة محفوظة لا يستطيع هذا الإصدار قراءتها. تبقى كما هي.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>الملف "{0}" تالف. تم الاحتفاظ بنسخة باسم "{1}"، وبآخر نسخة سليمة باسم "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>حتى ذلك الحين، لن تُنظَّف العناصر القديمة.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>تعذّر العثور على مجلد مكتبتك الآن، لذلك لا يمكن حفظ التغييرات. أعد توصيل محرك الأقراص أو أعد المجلد إلى مكانه. يواصل Automation Portal عرض ما كان لديه.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>غيّر كمبيوتر أو برنامج آخر "{0}" في هذه الأثناء، لذلك لم يُحفظ تغييرك. تظهر الآن النسخة الجديدة. راجعها ثم حاول مرة أخرى.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>عمليات الأتمتة متوقفة مؤقتًا على هذا الكمبيوتر، لأن "{0}" حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامها هنا.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>تذكيرات متأخرة في ملف حفظه إصدار أحدث: {0}. حدّث Automation Portal لرؤيتها.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>يمكن قراءة مفاتيحك المحفوظة، فلا حاجة للبدء من جديد.</value></data>
 </root>

@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>「{0}」は新しいバージョンの Automation Portal で作成されました。実行または変更するには Automation Portal を更新してください。</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>新しいバージョンの Automation Portal で保存されました。ここで使うには Automation Portal を更新してください。</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>「{0}」に、このバージョンでは読み取れない保存値があります。そのまま残しています。</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>「{0}」は破損しています。コピーを「{1}」、最後の正常な版を「{2}」として保存しました。</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>それまで古い項目は整理されません。</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>ライブラリのフォルダーが今は見つからないため、変更を保存できません。ドライブを接続し直すか、フォルダーを元に戻してください。Automation Portal は読み込み済みの内容を表示し続けます。</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>「{0}」は別の PC またはプログラムによって変更されたため、あなたの変更は保存されませんでした。今は新しい内容が表示されています。確認してからもう一度お試しください。</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>「{0}」が新しいバージョンの Automation Portal で保存されたため、この PC ではオートメーションが一時停止しています。ここで使うには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>新しいバージョンが保存したファイルに、期限を過ぎたリマインダーが {0} 件あります。見るには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>保存したキーは読み取れるため、やり直す必要はありません。</value></data>
 </root>

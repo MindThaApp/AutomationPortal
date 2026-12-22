@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace AutomationPortal.Core;
@@ -80,6 +81,9 @@ public sealed class AppSettings
     public bool HideStartHere { get; set; }
     /// <summary>Bumped when a default changes so <see cref="JsonSettingsStore"/> can move users who never changed the old default.</summary>
     public int SettingsVersion { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
     public const int CurrentVersion = 1;
     public const string OldQuickRunHotkey = "Ctrl+Alt+Space";
     public const string DefaultQuickRunHotkey = "Win+Alt+Space";

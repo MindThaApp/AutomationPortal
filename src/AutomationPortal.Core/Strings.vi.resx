@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" được tạo bằng phiên bản Automation Portal mới hơn. Hãy cập nhật Automation Portal để chạy hoặc thay đổi.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>được lưu bằng phiên bản Automation Portal mới hơn. Hãy cập nhật Automation Portal để dùng ở đây.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" có một giá trị đã lưu mà phiên bản này không đọc được. Giá trị đó được giữ nguyên.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" bị hỏng. Một bản sao đã được giữ với tên "{1}", và bản tốt gần nhất với tên "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Cho đến lúc đó, các mục cũ sẽ không được dọn dẹp.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Hiện không tìm thấy thư mục thư viện của bạn, nên không thể lưu thay đổi. Hãy kết nối lại ổ đĩa hoặc đặt thư mục về chỗ cũ. Automation Portal vẫn hiển thị những gì đã có.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" vừa được máy tính hoặc chương trình khác thay đổi, nên thay đổi của bạn chưa được lưu. Phiên bản mới đang được hiển thị. Hãy kiểm tra rồi thử lại.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Các tự động hóa của bạn đang tạm dừng trên PC này, vì "{0}" được lưu bằng phiên bản Automation Portal mới hơn. Hãy cập nhật Automation Portal để dùng ở đây.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Số lời nhắc quá hạn trong tệp do phiên bản mới hơn lưu: {0}. Hãy cập nhật Automation Portal để xem.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Các khóa đã lưu vẫn đọc được, nên không cần bắt đầu lại.</value></data>
 </root>

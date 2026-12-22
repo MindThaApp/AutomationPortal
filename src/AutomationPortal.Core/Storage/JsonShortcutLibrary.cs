@@ -24,6 +24,16 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     /// <summary>True when some shortcut file couldn't be read, so a shortcut that isn't in the library may still exist.</summary>
     private bool _shortcutsIncomplete;
     private string? _reportedNewer;
+    private bool _reportedPaused;
+    /// <summary>Hash of each file as this library last read or wrote it ("" = there was none), so a change made by something else is never written over.</summary>
+    private readonly Dictionary<string, string> _known = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Shortcuts something else changed since they were last saved here: the next save keeps that version in the history whatever the merge window says.</summary>
+    private readonly HashSet<Guid> _editedElsewhere = new();
+    /// <summary>True while the library folder itself is gone (drive removed, sync folder moved): everything stays in memory and nothing is saved.</summary>
+    private bool _folderGone;
+    private bool _watch;
+    private volatile bool _watcherLost;
+    private int _explained;
     private readonly Dictionary<Guid, string> _fileOf = new();
     private readonly Dictionary<Guid, List<string>> _dupFiles = new();
     private long _rev;
@@ -42,8 +52,27 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     public static string? WhyReadOnly(Shortcut shortcut) =>
         shortcut.SchemaVersion > Shortcut.CurrentSchemaVersion ? Strings.Format("StoreGuard_ShortcutNewerVersion", shortcut.Name) : null;
 
-    /// <summary>How many of the library's files were saved by a newer version. They are shown as far as this version understands them and never written.</summary>
-    public int NewerVersionFiles { get { lock (Gate) return _unsafe.Values.Count(b => b.Problem == SettingsLoadProblem.NewerVersion); } }
+    /// <summary>What is known from the last read or save; a locked file is looked at again by itself, and <see cref="IShortcutLibrary.Changed"/> tells when that changes this.</summary>
+    public string? WhyReadOnly(LibraryChange what)
+    {
+        lock (Gate)
+        {
+            if (_folderGone) return Strings.Get("StoreGuard_LibraryGone");
+            var file = what switch
+            {
+                LibraryChange.Folders => _paths.FoldersFile,
+                LibraryChange.Automations => _paths.AutomationsFile,
+                LibraryChange.Snippets => SnippetsFile,
+                _ => null,   // each shortcut has its own file
+            };
+            if (file is null || !_unsafe.TryGetValue(file, out var b)) return null;
+            return what == LibraryChange.Automations && b.Problem == SettingsLoadProblem.NewerVersion
+                ? Strings.Format("StoreGuard_AutomationsPaused", b.Label) : StoreGuard.MessageFor(b.Problem, b.Label);
+        }
+    }
+
+    /// <summary>How many of the <see cref="LoadErrors"/> already had a message of their own (newer version, damaged list), so a summary doesn't count them again.</summary>
+    public int ExplainedLoadErrors { get { lock (Gate) return _explained; } }
 
     /// <summary>Where <see cref="ShortcutLibraryBase.Delete"/> puts shortcuts; see <see cref="Restore"/>.</summary>
     public RecentlyDeleted RecentlyDeleted { get; }
@@ -59,6 +88,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         RecentlyDeleted.RemovedForGood = OnRemovedForGood;
         Directory.CreateDirectory(paths.ShortcutsFolder);
         Load();
+        _watch = watch;
         if (watch) { StartWatching(); bool retry; lock (Gate) retry = CanRetry(_unsafe); if (retry) ScheduleReload(5000); }
     }
 
@@ -71,6 +101,9 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         public readonly Dictionary<Guid, List<string>> Dups = new();
         public readonly Dictionary<string, Blocked> Unsafe = new(StringComparer.OrdinalIgnoreCase);
         public bool Incomplete;
+        public bool FolderGone;
+        public int Explained;
+        public readonly Dictionary<string, string> Known = new(StringComparer.OrdinalIgnoreCase);
         public readonly List<string> Errors = new();
         public List<ShortcutFolder>? Folders;
         public List<Automation>? Automations;
@@ -89,23 +122,30 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         {
             long start;
             Dictionary<string, Shortcut> prevByFile;
+            Dictionary<string, string> known;
             bool first;
             lock (Gate)
             {
                 start = _rev;
                 first = !_loadedOnce;
+                known = new(_known, StringComparer.OrdinalIgnoreCase);
                 prevByFile = new(StringComparer.OrdinalIgnoreCase);
                 foreach (var (id, s) in ShortcutMap)
                     if (_fileOf.TryGetValue(id, out var f)) prevByFile[f] = s;
             }
 
-            var snap = ReadAll(prevByFile, first);
+            var snap = ReadAll(prevByFile, known, first);
 
             lock (Gate)
             {
                 if (_rev != start) continue;
+                if (snap.FolderGone) { NoteFolder(gone: true); return true; }
+                NoteFolder(gone: false);
+                foreach (var (k, v) in snap.Known) _known[k] = v;
                 if (snap.Map is not null)
                 {
+                    foreach (var (id, file) in snap.FileOf)
+                        if (known.TryGetValue(file, out var was) && snap.Known.TryGetValue(file, out var now) && was != now) _editedElsewhere.Add(id);
                     ShortcutMap = snap.Map;
                     _fileOf.Clear(); foreach (var (k, v) in snap.FileOf) _fileOf[k] = v;
                     _dupFiles.Clear(); foreach (var (k, v) in snap.Dups) _dupFiles[k] = v;
@@ -115,12 +155,14 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                 if (snap.Snippets is not null) SnippetList = snap.Snippets;
                 _unsafe.Clear(); foreach (var (k, v) in snap.Unsafe) _unsafe[k] = v;
                 _shortcutsIncomplete = snap.Incomplete;
+                _explained = snap.Explained;
                 LoadErrors.Clear();
                 LoadErrors.AddRange(snap.Errors);
                 _loadedOnce = true;
                 if (!CanRetry(snap.Unsafe)) _retries = 0;
             }
-            ReportNewer(snap.Unsafe.Values.Where(b => b.Problem == SettingsLoadProblem.NewerVersion).Select(b => b.Label).ToList());
+            var newer = snap.Unsafe.Where(b => b.Value.Problem == SettingsLoadProblem.NewerVersion).ToList();
+            ReportNewer(newer.Where(b => !Same(b.Key, _paths.AutomationsFile)).Select(b => b.Value.Label).ToList(), automations: newer.Any(b => Same(b.Key, _paths.AutomationsFile)));
             if (CanRetry(snap.Unsafe))
                 StoreDiagnostics.Report("Some library files can't be read right now, so Automation Portal won't change them: " + string.Join("; ", snap.Errors));
             return true;
@@ -128,9 +170,11 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         return false;
     }
 
-    /// <summary>One message however many files it is, and only when it changed since the last load.</summary>
-    private void ReportNewer(List<string> labels)
+    /// <summary>One message however many files it is, and only when it changed since the last load. Automations stop running then, so they have their own.</summary>
+    private void ReportNewer(List<string> labels, bool automations)
     {
+        if (automations && !_reportedPaused) StoreDiagnostics.Report(Strings.Format("StoreGuard_AutomationsPaused", Path.GetFileName(_paths.AutomationsFile)));
+        _reportedPaused = automations;
         var message = labels.Count switch
         {
             0 => null,
@@ -166,9 +210,31 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         return s;
     }
 
-    private Snapshot ReadAll(Dictionary<string, Shortcut> prevByFile, bool first)
+    /// <summary>Says once that the library folder is gone, and keeps looking for it. The caller holds the lock.</summary>
+    private void NoteFolder(bool gone)
+    {
+        if (gone && !_folderGone) StoreDiagnostics.Report(Strings.Get("StoreGuard_LibraryGone"));
+        if (gone) _watcherLost = true;   // a watcher doesn't come back by itself, and one on a renamed folder follows that folder
+        _folderGone = gone;
+    }
+
+    /// <summary>Throws while the library folder is gone. A save would make a new, nearly empty library in its place.</summary>
+    private void CheckFolder()
+    {
+        if (Directory.Exists(_paths.LibraryFolder)) return;
+        if (!_folderGone) ReadAgain |= All;
+        NoteFolder(gone: true);
+        if (_watch) ScheduleReload(FolderCheckMs);
+        throw new LibraryException(Strings.Get("StoreGuard_LibraryGone"));
+    }
+
+    /// <summary>How often to look for a library folder that is gone.</summary>
+    internal int FolderCheckMs { get; set; } = 5000;
+
+    private Snapshot ReadAll(Dictionary<string, Shortcut> prevByFile, Dictionary<string, string> known, bool first)
     {
         var snap = new Snapshot();
+        if (!first && !Directory.Exists(_paths.LibraryFolder)) { snap.FolderGone = true; return snap; }
         List<string>? files = null;
         try
         {
@@ -188,6 +254,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             {
                 var c = StoreGuard.Read(file, Shortcut.CurrentSchemaVersion, r => r.Deserialize<Shortcut>(AutomationPortalJson.Options));
                 if (c.Missing) continue;
+                if (c.Problem != SettingsLoadProblem.CantRead) snap.Known[file] = c.Hash;
                 var s = c.Value;
                 switch (c.Problem)
                 {
@@ -195,6 +262,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                         s = ReadNewer(c);
                         snap.Errors.Add($"{Path.GetFileName(file)}: saved by a newer version (format {c.Version}).");
                         snap.Unsafe[file] = new(c.Problem, s?.Name ?? Path.GetFileName(file));
+                        snap.Explained++;
                         break;
                     case SettingsLoadProblem.CantRead:
                         snap.Errors.Add($"{Path.GetFileName(file)}: {c.Detail}");
@@ -231,9 +299,9 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             }
         }
 
-        snap.Folders = ReadList<ShortcutFolder>(_paths.FoldersFile, ShortcutFolder.CurrentSchemaVersion, snap, first);
-        snap.Automations = ReadList<Automation>(_paths.AutomationsFile, Automation.CurrentSchemaVersion, snap, first);
-        snap.Snippets = ReadList<Snippet>(SnippetsFile, Snippet.CurrentSchemaVersion, snap, first);
+        snap.Folders = ReadList<ShortcutFolder>(_paths.FoldersFile, ShortcutFolder.CurrentSchemaVersion, snap, known, first);
+        snap.Automations = ReadList<Automation>(_paths.AutomationsFile, Automation.CurrentSchemaVersion, snap, known, first);
+        snap.Snippets = ReadList<Snippet>(SnippetsFile, Snippet.CurrentSchemaVersion, snap, known, first);
         // An automation may have limits this version doesn't know, so none from a newer version runs here. Only in memory: the file stays as it is.
         if (snap.Unsafe.TryGetValue(_paths.AutomationsFile, out var b) && b.Problem == SettingsLoadProblem.NewerVersion)
             foreach (var a in snap.Automations ?? new())
@@ -245,17 +313,72 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         return snap;
     }
 
-    /// <summary>Null = keep what's in memory (unreadable, or damaged while the app was running; a save then copies the damaged file aside first, see Write).</summary>
-    private static List<T>? ReadList<T>(string file, int version, Snapshot snap, bool first)
+    /// <summary>
+    /// Null = keep what's in memory: the file can't be read, is damaged while the app was running (a save then copies it aside first, see
+    /// Write), or was there before and isn't now (a sync client replacing it, say).
+    /// </summary>
+    private static List<T>? ReadList<T>(string file, int version, Snapshot snap, Dictionary<string, string> known, bool first)
     {
         var (c, items) = StoreGuard.ReadList<T>(file, version);
+        if (c.Missing && !first && known.TryGetValue(file, out var was) && was.Length > 0) return null;
+        if (c.Problem != SettingsLoadProblem.CantRead) snap.Known[file] = c.Hash;
         if (c.Problem == SettingsLoadProblem.None) return items;
         var name = Path.GetFileName(file);
         snap.Errors.Add(c.Problem == SettingsLoadProblem.NewerVersion ? $"{name}: saved by a newer version (format {c.Version})." : $"{name}: {c.Detail}");
+        if (c.Problem == SettingsLoadProblem.Damaged && !first) return null;
         // Damaged when the app starts: start again with an empty list, but only once a copy of the file is safe.
-        if (c.Problem == SettingsLoadProblem.Damaged && (!first || StoreGuard.KeepDamagedCopy(file, c) is not null)) return first ? new() : null;
+        if (c.Problem == SettingsLoadProblem.Damaged && StoreGuard.KeepDamagedCopy(file, c) is { } kept)
+        {
+            snap.Explained++;
+            StoreDiagnostics.Report(StoreGuard.MessageFor(c.Problem, name, kept));
+            return new();
+        }
+        if (c.Problem == SettingsLoadProblem.NewerVersion) snap.Explained++;
         snap.Unsafe[file] = new(c.Problem, name);
         return c.Problem == SettingsLoadProblem.NewerVersion ? items : null;
+    }
+
+    private protected override void PrepareListChange(LibraryChange list, Guid id)
+    {
+        CheckFolder();
+        switch (list)
+        {
+            case LibraryChange.Folders: FolderList = Current(_paths.FoldersFile, ShortcutFolder.CurrentSchemaVersion, FolderList, f => f.Id == id, list); break;
+            case LibraryChange.Automations: AutomationList = Current(_paths.AutomationsFile, Automation.CurrentSchemaVersion, AutomationList, a => a.Id == id, list); break;
+            case LibraryChange.Snippets: SnippetList = Current(SnippetsFile, Snippet.CurrentSchemaVersion, SnippetList, s => s.Id == id, list); break;
+        }
+    }
+
+    /// <summary>
+    /// The list as it is in the file now: <paramref name="mine"/> when nothing else wrote the file since it was read or saved here. Throws
+    /// when it can't be read or saved, or when the item about to change was changed by something else (then the new one is in the library).
+    /// </summary>
+    private List<T> Current<T>(string file, int version, List<T> mine, Predicate<T> item, LibraryChange what)
+    {
+        var r = StoreFile.ReadBytes(file);
+        var blocked = _unsafe.ContainsKey(file);
+        if (!blocked && (r.Status == StoreReadStatus.Missing || (r.Status == StoreReadStatus.Ok && _known.TryGetValue(file, out var was) && was == Hash(r.Bytes!)))) return mine;
+
+        var snap = new Snapshot();
+        var list = ReadList<T>(file, version, snap, _known, first: false);
+        _unsafe.Remove(file);
+        if (snap.Unsafe.TryGetValue(file, out var b))
+        {
+            _unsafe[file] = b;
+            if (!blocked) { ReadAgain |= what; if (_watch) ScheduleReload(5000); }   // the screens turn off what can't be saved now, and a reload finds out when it can again
+            throw new LibraryException(StoreGuard.MessageFor(b.Problem, b.Label));
+        }
+        foreach (var (k, v) in snap.Known) _known[k] = v;
+        if (list is null) return mine;
+        var before = mine.Find(item);
+        var after = list.Find(item);
+        ReadAgain |= what;
+        if (AutomationPortalJson.Serialize(before) == AutomationPortalJson.Serialize(after)) return list;
+        // Assigned here because the caller doesn't get it: the person should see what is there now.
+        if (list is List<ShortcutFolder> folders) FolderList = folders;
+        else if (list is List<Automation> automations) AutomationList = automations;
+        else if (list is List<Snippet> snippets) SnippetList = snippets;
+        throw new LibraryException(Strings.Format("StoreGuard_ChangedElsewhere", Path.GetFileName(file)));
     }
 
     private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
@@ -273,13 +396,39 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         if (c.Problem is SettingsLoadProblem.NewerVersion or SettingsLoadProblem.CantRead) throw new LibraryException(StoreGuard.MessageFor(c.Problem, label));
     }
 
-    /// <summary>The file a save would write, and the one the shortcut was loaded from when that has another name.</summary>
+    /// <summary>
+    /// Looks at the file a save would write, and at the one the shortcut was loaded from when that has another name. When something else
+    /// changed it since, its version is taken into the library and the save is refused, so nobody's change is lost without being seen.
+    /// </summary>
     private protected override void CheckCanPersist(Shortcut s)
     {
         base.CheckCanPersist(s);
+        CheckFolder();
         var path = _paths.ShortcutFile(s.Id);
-        CheckUnchangedByNewer(path, Shortcut.CurrentSchemaVersion, s.Name);
-        if (_fileOf.TryGetValue(s.Id, out var from) && !Same(from, path)) CheckUnchangedByNewer(from, Shortcut.CurrentSchemaVersion, s.Name);
+        CheckFile(path, s, own: !_fileOf.TryGetValue(s.Id, out var from) || Same(from, path));
+        if (from is not null && !Same(from, path)) CheckFile(from, s, own: true);
+    }
+
+    private void CheckFile(string file, Shortcut s, bool own)
+    {
+        var c = StoreGuard.Read(file, Shortcut.CurrentSchemaVersion, r => r.Deserialize<Shortcut>(AutomationPortalJson.Options));
+        if (c.Problem is SettingsLoadProblem.NewerVersion or SettingsLoadProblem.CantRead)
+        {
+            _unsafe[file] = new(c.Problem, s.Name);
+            throw new LibraryException(StoreGuard.MessageFor(c.Problem, s.Name));
+        }
+        _unsafe.Remove(file);
+        // Damaged: the save copies it aside first. Another file with the same id: the save keeps it in the version history.
+        if (c.Value is not { } there || !own || (_known.TryGetValue(file, out var was) && was == c.Hash)) return;
+        _known[file] = c.Hash;
+        there.Id = s.Id;
+        ShortcutMap.TryGetValue(s.Id, out var mine);
+        if (mine is not null && AutomationPortalJson.Serialize(mine) == AutomationPortalJson.Serialize(there)) return;
+        ShortcutMap[s.Id] = there;
+        _fileOf[s.Id] = file;
+        _editedElsewhere.Add(s.Id);
+        ReadAgain |= LibraryChange.Shortcuts;
+        throw new LibraryException(Strings.Format("StoreGuard_ChangedElsewhere", s.Name));
     }
 
     private void Write(string path, string text, int version, bool backup, bool createNew = false)
@@ -287,7 +436,8 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         CheckWritable(path);
         var healthy = StoreGuard.CheckBeforeWrite(path, version);
         var bytes = new UTF8Encoding(false).GetBytes(text);
-        _selfWrites[path] = Hash(bytes);
+        var hash = Hash(bytes);
+        _selfWrites[path] = hash;
         try
         {
             if (createNew) WriteNew(path, bytes);
@@ -301,6 +451,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         {
             throw new LibraryException($"Couldn't save '{Path.GetFileName(path)}'. {ex.Message}", ex);
         }
+        _known[path] = hash;
         _rev++;
     }
 
@@ -324,7 +475,6 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 
     protected override void PersistShortcut(Shortcut s)
     {
-        CheckCanPersist(s);
         var path = _paths.ShortcutFile(s.Id);
         var text = AutomationPortalJson.Serialize(s, indented: true);
         if (!_createOnly) KeepPreviousVersion(s.Id, path, text);
@@ -341,8 +491,10 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 
         // Primary file being replaced keeps merge: true so rapid edits coalesce as before.
         var primary = File.Exists(path) ? path : _fileOf.TryGetValue(id, out var f) && File.Exists(f) ? f : null;
+        // One that something else wrote is kept whatever the window says: it was never one of this session's own edits.
+        var elsewhere = _editedElsewhere.Remove(id);
         if (primary is not null && seen.Add(primary))
-            KeepOneVersion(id, primary, now, nextBytes, merge: true);
+            KeepOneVersion(id, primary, now, nextBytes, merge: !elsewhere, onlyIfNew: elsewhere);
 
         // Conflicting synced copies each get their own version (merge: false); identical bytes are still deduplicated by hash.
         if (_fileOf.TryGetValue(id, out var tracked) && File.Exists(tracked) && seen.Add(tracked))
@@ -407,7 +559,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     {
         var old = Versions.Read(version);
         string? renamedFrom = null, clearedHotkey = null, clearedAlias = null;
-        lock (Gate)
+        Locked(() =>
         {
             if (!ShortcutMap.TryGetValue(version.ShortcutId, out var current))
                 throw new LibraryException("That shortcut isn't in the library any more, so the version can't be restored. Use \"Open as copy\" instead.");
@@ -438,7 +590,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                 old.Name = current.Name;
             }
             SaveLocked(old);
-        }
+        });
         RaiseChanged(LibraryChange.Shortcuts);
         return new RestoreResult(GetById(old.Id) ?? old, asCopy: false, renamedFrom, removedFromDeleted: true, clearedHotkey, clearedAlias);
     }
@@ -459,6 +611,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     /// </summary>
     protected override void PersistShortcutDeleted(Guid id)
     {
+        CheckFolder();
         var canonical = _paths.ShortcutFile(id);
         var main = _fileOf.TryGetValue(id, out var src) ? src : canonical;
         var paths = new List<string>();
@@ -472,7 +625,15 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         try
         {
             foreach (var p in paths.Where(File.Exists))
-                staged.Add((p, RecentlyDeleted.Add(p, id, NameIn(p), automations, now)));
+            {
+                // Its file was damaged while the app ran: Recently deleted gets the shortcut as the app still has it, and the damaged file a copy next to where it was.
+                if (Same(p, main) && Deleting is { } mine && StoreGuard.Read(p, Shortcut.CurrentSchemaVersion, r => r.Deserialize<Shortcut>(AutomationPortalJson.Options)) is { Problem: SettingsLoadProblem.Damaged } c)
+                {
+                    if (StoreGuard.KeepDamagedCopy(p, c) is null) throw new LibraryException(StoreGuard.MessageFor(c.Problem, mine.Name));
+                    staged.Add((p, RecentlyDeleted.AddContent(new UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(mine, indented: true)), Path.GetFileName(p), id, mine.Name, automations, now)));
+                }
+                else staged.Add((p, RecentlyDeleted.Add(p, id, NameIn(p), automations, now)));
+            }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
         {
@@ -520,6 +681,9 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     {
         var text = new UTF8Encoding(false).GetString(RecentlyDeleted.ReadData(entry)).TrimStart('﻿');
         Shortcut s;
+        // A newer version's shortcut that this one can't parse is not damaged.
+        if (StoreGuard.Parse(Encoding.UTF8.GetBytes(text), Shortcut.CurrentSchemaVersion, _ => new object()).Problem == SettingsLoadProblem.NewerVersion)
+            throw new LibraryException(Strings.Format("StoreGuard_ShortcutNewerVersion", entry.Name));
         try { s = AutomationPortalJson.Deserialize<Shortcut>(text) ?? throw new LibraryException($"\"{entry.Name}\" is empty and can't be restored."); }
         catch (JsonException ex) { throw new LibraryException($"\"{entry.Name}\" is damaged and can't be restored.", ex); }
 
@@ -593,7 +757,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         FileSystemEventHandler h = (_, e) => OnFileEvent(e.FullPath);
         _watcher.Changed += h; _watcher.Created += h; _watcher.Deleted += h;
         _watcher.Renamed += (_, e) => OnFileEvent(e.FullPath);
-        _watcher.Error += (_, e) => { StoreDiagnostics.Report("The library folder watcher stopped.", e.GetException()); ScheduleReload(400); };
+        _watcher.Error += (_, _) => { _watcherLost = true; ScheduleReload(400); };
     }
 
     private bool IsOurOwnWrite(string path)
@@ -630,11 +794,23 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     {
         try
         {
+            // Before reading: a change that lands after the read is then seen by the new watcher.
+            if (_watcherLost && Directory.Exists(_paths.LibraryFolder))
+            {
+                _watcherLost = false;
+                _watcher?.Dispose();
+                try { StartWatching(); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { _watcherLost = true; }
+            }
             var swapped = Load();
-            bool again;
-            lock (Gate) again = !swapped || (CanRetry(_unsafe) && _retries++ < 6);
-            if (again) ScheduleReload(swapped ? 5000 : 200);
-            if (swapped) RaiseChanged(All, external: true);
+            bool gone, retry;
+            int tries;
+            lock (Gate) { gone = _folderGone; retry = CanRetry(_unsafe); tries = retry ? _retries++ : 0; }
+            if (!swapped) ScheduleReload(200);
+            else if (gone || _watcherLost) ScheduleReload(FolderCheckMs);
+            // A file that can't be read may be free again any time: keep trying, up to once a minute.
+            else if (retry) ScheduleReload(Math.Min(60_000, 5000 << Math.Min(tries, 4)));
+            if (swapped && !gone) RaiseChanged(All, external: true);
         }
         catch (Exception ex)
         {

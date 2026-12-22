@@ -485,5 +485,16 @@ const AutomationPortal.Core.ShortcutFolder.CurrentSchemaVersion = 1 -> int
 const AutomationPortal.Core.Snippet.CurrentSchemaVersion = 1 -> int
 AutomationPortal.Core.DpapiSecretStore.LoadError.get -> string
 AutomationPortal.Core.DpapiSecretStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
-AutomationPortal.Core.JsonShortcutLibrary.NewerVersionFiles.get -> int
+AutomationPortal.Core.JsonShortcutLibrary.ExplainedLoadErrors.get -> int
 static AutomationPortal.Core.JsonShortcutLibrary.WhyReadOnly(AutomationPortal.Core.Shortcut shortcut) -> string
+AutomationPortal.Core.DpapiSecretStore.CanStartAgain.get -> bool
+AutomationPortal.Core.DpapiSecretStore.StartAgain() -> string
+AutomationPortal.Core.GuardedJsonFile<T>
+AutomationPortal.Core.GuardedJsonFile<T>.GuardedJsonFile(string path, System.Text.Json.JsonSerializerOptions options = null) -> void
+AutomationPortal.Core.GuardedJsonFile<T>.LoadError.get -> string
+AutomationPortal.Core.GuardedJsonFile<T>.Read() -> T
+AutomationPortal.Core.GuardedJsonFile<T>.Update(System.Action<T> change) -> void
+const AutomationPortal.Core.GuardedJsonFile<T>.CurrentSchemaVersion = 1 -> int
+AutomationPortal.Core.ISecretStore.LoadError.get -> string
+AutomationPortal.Core.IShortcutLibrary.WhyReadOnly(AutomationPortal.Core.LibraryChange what) -> string
+AutomationPortal.Core.JsonShortcutLibrary.WhyReadOnly(AutomationPortal.Core.LibraryChange what) -> string

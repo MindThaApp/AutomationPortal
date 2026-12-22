@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>«{0}»: создано в более новой версии Automation Portal. Чтобы запустить или изменить, обновите Automation Portal.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>сохранено более новой версией Automation Portal. Чтобы использовать здесь, обновите Automation Portal.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>В файле «{0}» есть сохранённое значение, которое эта версия не может прочитать. Оно оставлено как есть.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>Файл «{0}» повреждён. Копия сохранена как «{1}», а последняя исправная версия — как «{2}».</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>До этого старые элементы не удаляются.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Папка библиотеки сейчас не найдена, поэтому изменения сохранить нельзя. Подключите диск снова или верните папку на место. Automation Portal продолжает показывать то, что было загружено.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>Тем временем «{0}» изменил другой компьютер или программа, поэтому ваше изменение не сохранено. Сейчас показана новая версия. Проверьте её и попробуйте снова.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Автоматизации на этом компьютере приостановлены, потому что файл «{0}» сохранён более новой версией Automation Portal. Чтобы использовать их здесь, обновите Automation Portal.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Просроченные напоминания в файле, сохранённом более новой версией: {0}. Чтобы увидеть их, обновите Automation Portal.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Сохранённые ключи читаются, начинать заново не нужно.</value></data>
 </root>

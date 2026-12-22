@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}"은(는) 더 새로운 버전의 Automation Portal에서 만들어졌습니다. 실행하거나 변경하려면 Automation Portal을 업데이트하세요.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>더 새로운 버전의 Automation Portal에서 저장되었습니다. 여기서 사용하려면 Automation Portal을 업데이트하세요.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" 파일에 이 버전에서 읽을 수 없는 저장된 값이 있습니다. 그대로 보관됩니다.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" 파일이 손상되었습니다. 사본은 "{1}"(으)로, 마지막 정상 버전은 "{2}"(으)로 보관했습니다.</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>그때까지 오래된 항목은 정리되지 않습니다.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>지금 라이브러리 폴더를 찾을 수 없어 변경 내용을 저장할 수 없습니다. 드라이브를 다시 연결하거나 폴더를 원래 위치로 옮기세요. Automation Portal은 가지고 있던 내용을 계속 표시합니다.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>그사이 다른 PC나 프로그램에서 "{0}"을(를) 변경하여 내 변경 내용은 저장되지 않았습니다. 지금은 새 버전이 표시됩니다. 확인한 후 다시 시도하세요.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>"{0}" 파일이 더 새로운 버전의 Automation Portal에서 저장되어 이 PC에서 자동화가 일시 중지되었습니다. 여기서 사용하려면 Automation Portal을 업데이트하세요.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>더 새로운 버전이 저장한 파일에 기한이 지난 알림이 {0}개 있습니다. 보려면 Automation Portal을 업데이트하세요.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>저장된 키를 읽을 수 있으므로 다시 시작할 필요가 없습니다.</value></data>
 </root>

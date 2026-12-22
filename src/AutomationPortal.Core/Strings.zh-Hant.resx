@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>「{0}」是用較新版本的 Automation Portal 建立的。若要執行或變更它，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>由較新版本的 Automation Portal 儲存。若要在此使用，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>「{0}」中有一個此版本無法讀取的已儲存值。它會原樣保留。</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>「{0}」已損毀。已保留一份複本「{1}」，最後一個完好的版本保留為「{2}」。</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>在此之前，不會清理舊項目。</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>目前找不到您的資料庫資料夾，因此無法儲存變更。請重新連接磁碟機或將資料夾放回原處。Automation Portal 會繼續顯示已有內容。</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>「{0}」同時被另一部電腦或程式變更，因此您的變更未儲存。現在顯示的是新版本。請檢查後再試一次。</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>您的自動化已在此電腦上暫停，因為「{0}」是由較新版本的 Automation Portal 儲存的。若要在此使用，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>較新版本儲存的檔案中有 {0} 個逾期提醒。若要查看，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>您儲存的金鑰可以讀取，無需重新開始。</value></data>
 </root>

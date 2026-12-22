@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" is gemaakt met een nieuwere versie van Automation Portal. Werk Automation Portal bij om het uit te voeren of te wijzigen.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>opgeslagen door een nieuwere versie van Automation Portal. Werk Automation Portal bij om deze hier te gebruiken.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" bevat een opgeslagen waarde die deze versie niet kan lezen. De waarde blijft zoals die is.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" is beschadigd. Er is een kopie bewaard als "{1}" en de laatste goede versie als "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Tot die tijd worden oude items niet opgeruimd.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>De map van je bibliotheek is nu niet te vinden, dus wijzigingen kunnen niet worden opgeslagen. Sluit het station weer aan of zet de map terug. Automation Portal blijft tonen wat het had.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" is intussen gewijzigd door een andere pc of een ander programma, dus je wijziging is niet opgeslagen. De nieuwe versie wordt nu getoond. Controleer die en probeer het opnieuw.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Je automatiseringen zijn op deze pc gepauzeerd, omdat "{0}" is opgeslagen door een nieuwere versie van Automation Portal. Werk Automation Portal bij om ze hier te gebruiken.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Verlopen herinneringen in een bestand dat een nieuwere versie heeft opgeslagen: {0}. Werk Automation Portal bij om ze te zien.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Je opgeslagen sleutels zijn leesbaar, dus opnieuw beginnen is niet nodig.</value></data>
 </root>

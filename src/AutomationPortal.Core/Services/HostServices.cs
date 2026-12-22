@@ -165,6 +165,8 @@ public interface IShortcutLibrary
     /// <summary>Returns <c>.autoportal</c> file text for the shortcut.</summary>
     string Export(Guid id);
     event EventHandler<LibraryChangedEventArgs>? Changed;
+    /// <summary>Why that part of the library can't be changed right now, in one plain sentence; null when it can. For turning off what couldn't be saved.</summary>
+    string? WhyReadOnly(LibraryChange what) => null;
 }
 
 public interface IShortcutRunner
@@ -177,9 +179,12 @@ public interface IShortcutRunner
 /// <summary>Per-user encrypted secrets (DPAPI), e.g. <c>ai.apiKey</c>.</summary>
 public interface ISecretStore
 {
+    /// <summary>Null when there is no such secret. Throws <see cref="LibraryException"/> when that can't be told, because the saved secrets can't be read.</summary>
     string? Get(string name);
     void Set(string name, string value);
     void Remove(string name);
+    /// <summary>Why secrets can't be saved or removed right now, in one plain sentence; null when they can. Looks at the store, so it can be asked before starting something that ends in a save.</summary>
+    string? LoadError => null;
 }
 
 public interface ISettingsStore
@@ -207,6 +212,7 @@ public interface IUiThread
 /// <summary>Saved values that persist across runs (Save Value / Get Saved Value).</summary>
 public interface IKeyValueStore
 {
+    /// <summary>Null when nothing was saved under the name. Throws <see cref="LibraryException"/> when that can't be told, because the saved values can't be read.</summary>
     ContentValue? Get(string key);
     void Set(string key, ContentValue value);
     bool Remove(string key);
