@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal не станет трогать {1} сама (это защищённая папка). Проверьте, что путь и переменные в нём указывают на то, что вы имели в виду.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>«{0}» не удалён: {1}. Он оставлен как есть. Чтобы удалить его безвозвратно, включите «{2}» в этом шаге.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>его путь слишком длинный для корзины</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>он хранится только в сети или содержит такие файлы, поэтому не может попасть в корзину этого компьютера</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{1} → {2} (тот, что там сейчас, не может попасть в корзину, поэтому сохраняется как {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Прежний «{0}» не удалось отправить в корзину, поэтому он сохранён как «{1}».</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>«{0}» в {1} нельзя безопасно отменить: {2}. Удалите его сами, если хотите.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Прежняя версия находится здесь: {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Прежняя версия возвращена, но Windows не подтвердила, что новая попала в корзину.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Он оставлен как есть: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Не найдено.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>«{0}» не удалён. Возможно, он открыт в другой программе или не смог попасть в корзину. Ничего не удалено безвозвратно.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>«{0}» не удалён. Возможно, он открыт в другой программе, или на этом диске его нельзя отправить в корзину, а вы решили его оставить.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>никогда так не делают</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>«{0}» не удалён: {1}. Ярлыки, которые запускаются сами, {2}. Запустите ярлык сами, чтобы выбрать.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>на его диске нет корзины, поэтому он будет удалён безвозвратно</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal не смогла проверить, помещается ли он в корзину, поэтому он может быть удалён безвозвратно</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>никогда не рискуют этим</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>на этом диске нет корзины</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Не удалось найти «{0}». Проверьте, что файл ещё существует.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{1} → {2} (тот, что там сейчас, отправится в корзину)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{1} → {2} (тот, что там сейчас, будет удалён безвозвратно: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>заменён новым</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>«{0}» перемещена в «{1}», но часть файлов осталась в «{2}» ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>заменён новым; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Пропущена связанная папка {0} в «{1}». Это соединение или ссылка на другое место, поэтому её содержимое не копировалось.</value>

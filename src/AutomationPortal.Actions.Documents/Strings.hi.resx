@@ -1561,6 +1561,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal खुद {1} पर यह क्रिया नहीं करेगा: {0} (यह एक सुरक्षित फ़ोल्डर है)। जाँचें कि पथ, और उसमें मौजूद वेरिएबल, अब भी वही बताते हैं जो आपका मतलब था।</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' नहीं हटाई गई: {1}। उसे जैसी है वैसी छोड़ दिया गया। उसे हमेशा के लिए हटाने के लिए इस चरण में "{2}" चालू करें।</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>इसका पथ रीसायकल बिन के लिए बहुत लंबा है</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>यह केवल ऑनलाइन रखी है या इसमें ऐसी फ़ाइलें हैं, इसलिए यह इस PC के रीसायकल बिन में नहीं जा सकती</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (अभी वहाँ जो है वह रीसायकल बिन में नहीं जा सकती, इसलिए उसे {3} नाम से रखा जाता है)</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>पहले वाली '{0}' रीसायकल बिन में नहीं जा सकी, इसलिए उसे '{1}' नाम से रखा गया।</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>{1} में '{0}' को सुरक्षित रूप से पहले जैसा नहीं किया जा सकता: {2}। चाहें तो उसे खुद हटा दें।</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>पहले वाला संस्करण यहाँ है: {0}।</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>पहले वाला संस्करण वापस आ गया है, लेकिन Windows ने पुष्टि नहीं की कि नया वाला रीसायकल बिन में गया।</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>उसे जैसी है वैसी छोड़ दिया गया: {0}।</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>नहीं मिला।</value>
   </data>
@@ -1579,15 +1606,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' नहीं हटाई गई। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या रीसायकल बिन में न जा सकी हो। कुछ भी हमेशा के लिए नहीं हटा।</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' नहीं हटाई गई। हो सकता है वह किसी दूसरे प्रोग्राम में खुली हो, या इस ड्राइव पर रीसायकल बिन में न जा सकती हो और आपने उसे रखना चुना हो।</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>ऐसा कभी नहीं करते</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' नहीं हटाई गई: {1}। अपने आप चलने वाले शॉर्टकट {2}। चुनने के लिए शॉर्टकट खुद चलाएँ।</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>इसके ड्राइव पर रीसायकल बिन नहीं है, इसलिए यह हमेशा के लिए हट जाएगी</value>
   </data>
@@ -1599,12 +1617,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal जाँच नहीं सका कि यह रीसायकल बिन में समाएगी या नहीं, इसलिए यह हमेशा के लिए हट सकती है</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>ऐसा जोखिम कभी नहीं लेते</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>इस ड्राइव पर रीसायकल बिन नहीं है</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>'{0}' नहीं मिली। जाँचें कि फ़ाइल अभी भी मौजूद है।</value>
@@ -1632,9 +1644,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (अभी वहाँ जो है वह रीसायकल बिन में जाता है)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (अभी वहाँ जो है वह स्थायी रूप से हटा दिया जाता है: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>नई वाली से बदली गई</value>
@@ -1674,9 +1683,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>'{0}' को '{1}' में ले जाया गया, लेकिन कुछ फ़ाइलें '{2}' में ही रह गईं ({3})।</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>नई वाली से बदली गई; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>'{1}' में लिंक किया हुआ फ़ोल्डर {0} छोड़ दिया गया। यह किसी दूसरी जगह का जंक्शन या लिंक है, इसलिए उसकी सामग्री कॉपी नहीं की गई।</value>

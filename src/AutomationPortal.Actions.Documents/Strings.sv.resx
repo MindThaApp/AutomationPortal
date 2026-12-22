@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal kan inte {0} {1} själv (en skyddad mapp). Kontrollera att sökvägen, och eventuella variabler i den, fortfarande pekar dit du menade.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' togs inte bort: {1}. Den lämnades som den är. Slå på "{2}" i det här steget om du vill ta bort den permanent.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>dess sökväg är för lång för papperskorgen</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>den finns bara online eller innehåller sådana filer, så den kan inte hamna i papperskorgen på den här datorn</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (den som finns där nu kan inte flyttas till papperskorgen, så den behålls som {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Den tidigare '{0}' kunde inte flyttas till papperskorgen, så den behölls som '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>'{0}' i {1} kan inte ångras säkert: {2}. Ta bort den själv om du vill.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Den tidigare versionen finns i {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Den tidigare versionen är tillbaka, men Windows bekräftade inte att den nyare hamnade i papperskorgen.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Den lämnades som den är: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Hittades inte.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' togs inte bort. Den kan vara öppen i ett annat program, eller så kunde den inte flyttas till papperskorgen. Inget togs bort permanent.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' togs inte bort. Den kan vara öppen i ett annat program, eller så går den inte till papperskorgen på den här enheten och du valde att behålla den.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>gör aldrig så</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' togs inte bort: {1}. Genvägar som körs av sig själva {2}. Kör genvägen själv för att välja.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>dess enhet har ingen papperskorg, så den skulle tas bort permanent</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal kunde inte kontrollera att den ryms i papperskorgen, så den kan tas bort permanent</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>riskera aldrig det</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>den här enheten har ingen papperskorg</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Hittade inte '{0}'. Kontrollera att filen fortfarande finns.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (den som finns där nu går till papperskorgen)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (den som finns där nu tas bort permanent: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>ersätts av den nya</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Flyttade '{0}' till '{1}', men vissa filer stannade kvar i '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>ersätts av den nya; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Hoppade över den länkade mappen {0} i '{1}'. Den är en koppling eller länk till en annan plats, så dess innehåll kopierades inte.</value>

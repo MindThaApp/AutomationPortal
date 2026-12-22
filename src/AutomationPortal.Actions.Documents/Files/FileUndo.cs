@@ -8,7 +8,7 @@ public sealed record UndoOutcome(UndoStep Step, bool Done, string? Problem);
 
 /// <summary>
 /// Reverses a run's file changes, newest first. Nothing is forced: items go to the Recycle Bin only when unchanged since the run and
-/// only on drives that have one, items are moved back only when unchanged and nothing is in the way, and whatever can't be done
+/// only when they certainly go there, items are moved back only when unchanged and nothing is in the way, and whatever can't be done
 /// safely is skipped and reported. The journal is read as untrusted input: damaged entries, device paths, protected folders and
 /// copies outside the run's own backup folder are refused.
 /// </summary>
@@ -18,17 +18,25 @@ public static class FileUndo
 
     public static bool CanUndo(JournaledRun? run) => run is { UndoneAt: null } && run.Changes.Count > 0;
 
-    public static IReadOnlyList<UndoStep> Plan(JournaledRun run) => Plan(run, DriveHasRecycleBin);
+    public static IReadOnlyList<UndoStep> Plan(JournaledRun run) => PlanWith(run, QuickCheck);
+
+    /// <summary>What can be told without adding up folders; undoing itself checks again, folders included.</summary>
+    private static RecycleBin.BinCheck QuickCheck(string path) => RecycleBin.CheckItem(path, lookInside: false);
+
+    private static Func<string, RecycleBin.BinCheck> CheckFrom(Func<string, bool> canRecycle) =>
+        p => canRecycle(p) ? RecycleBin.BinCheck.Fits : RecycleBin.BinCheck.NoBin;
 
     /// <param name="canRecycle">Whether the drive of a path has a Recycle Bin. Tests pass their own.</param>
-    public static IReadOnlyList<UndoStep> Plan(JournaledRun run, Func<string, bool> canRecycle) =>
-        run.Changes.Reverse().Select(c => StepFor(c, run, canRecycle)).ToList();
+    public static IReadOnlyList<UndoStep> Plan(JournaledRun run, Func<string, bool> canRecycle) => PlanWith(run, CheckFrom(canRecycle));
 
-    private static UndoStep StepFor(FileChange c, JournaledRun run, Func<string, bool> canRecycle)
+    private static IReadOnlyList<UndoStep> PlanWith(JournaledRun run, Func<string, RecycleBin.BinCheck> check) =>
+        run.Changes.Reverse().Select(c => StepFor(c, run, check)).ToList();
+
+    private static UndoStep StepFor(FileChange c, JournaledRun run, Func<string, RecycleBin.BinCheck> check)
     {
         if (!WellFormed(c)) return new UndoStep(c, DamagedEntry, false);
-        if (c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced && !canRecycle(c.Path))
-            return new UndoStep(c, NoRecycleBin(c), false);
+        if (c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced && check(c.Path) is not RecycleBin.BinCheck.Fits and var no)
+            return new UndoStep(c, CantRecycle(c, no), false);
         var automatic = c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced;
         var description = Describe(c);
         if (automatic && run.Final is { } final && final.TryGetValue(c.Path, out var fp) && fp.Sha256 is null)
@@ -39,9 +47,11 @@ public static class FileUndo
     private static string Name(string path) => Path.GetFileName(path.TrimEnd('\\', '/'));
     private static string? Dir(string path) => Path.GetDirectoryName(path.TrimEnd('\\', '/'));
 
-    private static string NoRecycleBin(FileChange c)
+    private static string CantRecycle(FileChange c, RecycleBin.BinCheck check)
     {
-        var text = Strings.Format("FileUndo_Message_InIsOnA", Name(c.Path), Dir(c.Path));
+        var text = check == RecycleBin.BinCheck.NoBin
+            ? Strings.Format("FileUndo_Message_InIsOnA", Name(c.Path), Dir(c.Path))
+            : Strings.Format("FileUndo_Message_CantBeUndoneSafely", Name(c.Path), Dir(c.Path), RecycleBin.Reason(check));
         return c.Kind == FileChangeKind.Replaced && c.Backup is not null
             ? text + Strings.Format("FileUndo_Message_ACopyOfThe", c.Backup)
             : text;
@@ -64,14 +74,15 @@ public static class FileUndo
         };
     }
 
-    /// <param name="recycle">Sends a path to the Recycle Bin and returns true when it is gone. Tests pass their own.</param>
+    /// <param name="recycle">Sends a path to the Recycle Bin and returns true when it is there. Tests pass their own.</param>
     /// <param name="canRecycle">Whether the drive of a path has a Recycle Bin. Tests pass their own.</param>
     /// <exception cref="ActionException">The run is already being undone, or was undone already.</exception>
     public static IReadOnlyList<UndoOutcome> Execute(JournaledRun run, FileJournal store, Func<string, bool>? recycle = null, CancellationToken ct = default,
         Func<string, bool>? canRecycle = null)
     {
-        recycle ??= RecycleBin.TrySend;
-        canRecycle ??= DriveHasRecycleBin;
+        Func<string, RecycleBin.Result> send = recycle is null
+            ? p => RecycleBin.Try(p, ct)
+            : p => new RecycleBin.Result(recycle(p) ? ShellRecycle.Outcome.Recycled : ShellRecycle.Outcome.Failed);
         var claim = store.BeginUndo(run.RunId);
         if (claim is not null) throw new ActionException(claim);
         var finished = false;
@@ -79,11 +90,11 @@ public static class FileUndo
         {
             var expected = new Dictionary<string, FileFingerprint>(run.Final ?? new Dictionary<string, FileFingerprint>(), StringComparer.OrdinalIgnoreCase);
             var results = new List<UndoOutcome>();
-            foreach (var step in Plan(run, canRecycle))
+            foreach (var step in canRecycle is null ? Plan(run) : Plan(run, canRecycle))
             {
                 ct.ThrowIfCancellationRequested();
                 string? problem;
-                try { problem = step.Automatic ? Reverse(step.Change, run, store, expected, recycle) : Strings.Get("FileUndo_Message_NotDoneAutomatically"); }
+                try { problem = step.Automatic ? Reverse(step.Change, run, store, expected, send) : Strings.Get("FileUndo_Message_NotDoneAutomatically"); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ActionException)
                 {
                     problem = ex.Message;
@@ -97,7 +108,7 @@ public static class FileUndo
     }
 
     /// <summary>Undoes one change; returns null when done, else why it was skipped.</summary>
-    private static string? Reverse(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, bool> recycle)
+    private static string? Reverse(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, RecycleBin.Result> recycle)
     {
         var finished = run.Final is not null;
         switch (c.Kind)
@@ -107,7 +118,7 @@ public static class FileUndo
             {
                 ProtectedPaths.Ensure(c.Path, FileVerb.Delete);
                 if (!Exists(c.Path)) return Strings.Get("FileUndo_Message_ItIsnTThere");
-                var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle);
+                var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle, out _);
                 if (problem is null) expected.Remove(c.Path);
                 return problem;
             }
@@ -137,9 +148,10 @@ public static class FileUndo
 
     /// <summary>
     /// The backup is checked before anything is touched, then copied next to the file and checked again; only then does the newer
-    /// file go to the Recycle Bin and the copy take its name.
+    /// file go to the Recycle Bin and the copy take its name. When the newer file can't go there it keeps its place; should it be gone
+    /// without Windows confirming where it went, the earlier version still takes its place, so there is always one of the two.
     /// </summary>
-    private static string? PutBackEarlier(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, bool> recycle)
+    private static string? PutBackEarlier(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, RecycleBin.Result> recycle)
     {
         var finished = run.Final is not null;
         ProtectedPaths.Ensure(c.Path, FileVerb.Replace);
@@ -147,7 +159,7 @@ public static class FileUndo
         if (c.Backup is null)
         {
             if (!current) return Strings.Get("FileUndo_Message_NoCopyOfThe");
-            var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle);
+            var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle, out _);
             if (problem is not null) return problem;
             expected.Remove(c.Path);
             return Strings.Get("FileUndo_Message_TheNewerOneWent");
@@ -182,14 +194,18 @@ public static class FileUndo
             return Strings.Format("FileUndo_Message_CouldnTCopyThe", ex.Message);
         }
 
+        var confirmed = true;
         if (current)
         {
-            var problem = Recycle(c.Path, recycle);
-            if (problem is not null)
+            var problem = Recycle(c.Path, recycle, out var outcome);
+            if (problem is not null && Exists(c.Path))
             {
+                // Windows may still be moving the newer file to the bin, so the earlier version stays next to it.
+                if (outcome == ShellRecycle.Outcome.Unfinished) return problem + " " + Strings.Format("FileUndo_Message_TheEarlierVersionIsAt", staged);
                 DeleteStaged(staged);
                 return problem;
             }
+            confirmed = problem is null;
             expected.Remove(c.Path);
         }
         try { File.Move(staged, c.Path, overwrite: false); }
@@ -198,13 +214,17 @@ public static class FileUndo
             return Strings.Format("FileUndo_Message_SomethingIsAlreadyAt", c.Path, staged);
         }
         if (FileFingerprint.Of(c.Path) is { } now) expected[c.Path] = now;
-        return null;
+        return confirmed ? null : Strings.Get("FileUndo_Message_TheEarlierVersionIsBack");
     }
 
     // Only for the file this class just made under a new unique name, before it took the place of anything.
     private static void DeleteStaged(string staged)
     {
-        try { File.Delete(staged); }
+        try
+        {
+            File.SetAttributes(staged, FileAttributes.Normal);   // a copy of a read-only file is read-only too
+            File.Delete(staged);
+        }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
@@ -249,20 +269,6 @@ public static class FileUndo
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
     }
 
-    /// <summary>Only a fixed local NTFS or ReFS drive is sure to have a Recycle Bin; elsewhere the shell would delete for good.</summary>
-    internal static bool DriveHasRecycleBin(string path)
-    {
-        try
-        {
-            var root = Path.GetPathRoot(Path.GetFullPath(path));
-            if (string.IsNullOrEmpty(root) || root.StartsWith(@"\\", StringComparison.Ordinal)) return false;
-            var drive = new DriveInfo(root);
-            return drive.IsReady && drive.DriveType == DriveType.Fixed
-                   && (string.Equals(drive.DriveFormat, "NTFS", StringComparison.OrdinalIgnoreCase) || string.Equals(drive.DriveFormat, "ReFS", StringComparison.OrdinalIgnoreCase));
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { return false; }
-    }
-
     private static string? Unchanged(string path, Dictionary<string, FileFingerprint> expected, bool finished)
     {
         if (!finished) return Strings.Get("FileUndo_Message_TheRunDidnT");
@@ -271,10 +277,19 @@ public static class FileUndo
         return null;
     }
 
-    private static string? Recycle(string path, Func<string, bool> recycle)
+    /// <summary>Null when Windows confirmed the item is in the Recycle Bin, else what happened instead.</summary>
+    private static string? Recycle(string path, Func<string, RecycleBin.Result> recycle, out ShellRecycle.Outcome outcome)
     {
         ProtectedPaths.Ensure(path, FileVerb.Delete);
-        return recycle(path) ? null : Strings.Get("FileUndo_Message_ItCouldnTGo");
+        var result = recycle(path);
+        outcome = result.Outcome;
+        return outcome switch
+        {
+            ShellRecycle.Outcome.Recycled => null,
+            ShellRecycle.Outcome.WouldBePermanent => Strings.Format("FileUndo_Message_ItWasLeftAsItIs", result.Why),
+            ShellRecycle.Outcome.Failed => Strings.Get("FileUndo_Message_ItCouldnTGo"),
+            _ => RecycleBin.Problem(path, outcome, CancellationToken.None),
+        };
     }
 
     private static bool Exists(string path) => File.Exists(path) || Directory.Exists(path);

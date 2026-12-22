@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal จะไม่{0} {1} เอง (เป็นโฟลเดอร์ที่ได้รับการป้องกัน) โปรดตรวจสอบว่าเส้นทางและตัวแปรในนั้นยังชี้ไปที่สิ่งที่คุณหมายถึง</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>ไม่ได้ลบ '{0}': {1} ไฟล์ถูกปล่อยไว้ตามเดิม หากต้องการลบถาวร โปรดเปิด "{2}" ในขั้นตอนนี้</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>เส้นทางยาวเกินกว่าจะใส่ในถังขยะ</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>จัดเก็บไว้ทางออนไลน์เท่านั้นหรือมีไฟล์แบบนั้นอยู่ข้างใน จึงไปที่ถังขยะของพีซีเครื่องนี้ไม่ได้</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (ไฟล์ที่อยู่ตรงนั้นตอนนี้ไปที่ถังขยะไม่ได้ จึงเก็บไว้ในชื่อ {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>ส่ง '{0}' ตัวก่อนหน้าไปที่ถังขยะไม่ได้ จึงเก็บไว้ในชื่อ '{1}'</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>เลิกทำ '{0}' ใน {1} อย่างปลอดภัยไม่ได้: {2} หากต้องการ โปรดลบด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>เวอร์ชันก่อนหน้าอยู่ที่ {0}</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>เวอร์ชันก่อนหน้ากลับมาแล้ว แต่ Windows ไม่ได้ยืนยันว่าไฟล์ใหม่กว่าไปที่ถังขยะแล้ว</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>ปล่อยไว้ตามเดิม: {0}</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>ไม่พบ</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>ไม่ได้ลบ '{0}' ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น หรือส่งไปที่ถังขยะไม่ได้ ไม่มีสิ่งใดถูกลบถาวร</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>ไม่ได้ลบ '{0}' ไฟล์อาจเปิดอยู่ในโปรแกรมอื่น หรือส่งไปที่ถังขยะบนไดรฟ์นี้ไม่ได้ และคุณเลือกให้เก็บไว้</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>ไม่ทำเช่นนั้น</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>ไม่ได้ลบ '{0}': {1} ชอร์ตคัตที่ทำงานเองจะ{2} โปรดเรียกใช้ชอร์ตคัตด้วยตัวเองเพื่อเลือก</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>ไดรฟ์ของไฟล์ไม่มีถังขยะ จึงจะถูกลบถาวร</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal ตรวจสอบไม่ได้ว่าไฟล์พอดีกับถังขยะหรือไม่ จึงอาจถูกลบถาวร</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>ไม่เสี่ยงเช่นนั้น</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>ไดรฟ์นี้ไม่มีถังขยะ</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>ไม่พบ '{0}' โปรดตรวจสอบว่าไฟล์ยังอยู่</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (ไฟล์ที่อยู่ตรงนั้นตอนนี้จะไปที่ถังขยะ)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (ไฟล์ที่อยู่ตรงนั้นตอนนี้จะถูกลบถาวร: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>ถูกแทนที่ด้วยไฟล์ใหม่</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>ย้าย '{0}' ไปที่ '{1}' แล้ว แต่บางไฟล์ยังอยู่ใน '{2}' ({3})</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>ถูกแทนที่ด้วยไฟล์ใหม่ {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>ข้ามโฟลเดอร์ลิงก์ {0} ใน '{1}' เพราะเป็นจังก์ชันหรือลิงก์ไปยังที่อื่น จึงไม่ได้คัดลอกเนื้อหา</value>
