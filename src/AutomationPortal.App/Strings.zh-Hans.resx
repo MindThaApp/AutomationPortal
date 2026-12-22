@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>没有可还原的内容：外观与第一次更改之前相同</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>重新开始…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>重新开始</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>将旧的密钥文件放到一边，以便你再次添加密钥</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>将旧的已保存密钥文件放到一边，以便你重新添加密钥</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>用新密钥重新开始？</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此电脑上保存的 AI 密钥和 Portal AI Host 权限将在此失效，你需要再次添加。桌面、“发送到”和右键菜单中的快捷方式在运行前可能会询问。
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此电脑上保存的 AI 密钥和 Portal AI Host 权限将在此失效，你需要重新添加。桌面、“发送到”和右键菜单中的快捷方式在运行前可能会询问确认。
 
 旧文件会重命名并保留。不会删除任何内容。</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>现在可以再次添加密钥。旧文件已保留为“{0}”。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>现在可以重新添加你的密钥了。旧文件已保留为“{0}”。</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>找不到你的库文件夹</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal 查找的位置：
 {0}
@@ -3736,6 +3736,6 @@
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>使用最后可用的密钥</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>恢复上次更改之前的密钥。无法打开的文件会保留</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最后可用的密钥已恢复。另一个文件已保留为“{0}”。如果你刚更改过某个密钥，请重新添加。</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在工作电脑上，请先连接工作网络再试一次：密钥可能仍能打开。如果将旧文件改回原名，它会像以前一样工作。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在工作电脑上，请先连接到工作网络再试一次：密钥可能仍能打开。如果将旧文件改回原名，它会像以前一样正常工作。</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>此快捷方式同时被删除，因此未做任何更改。</value></data>
 </root>

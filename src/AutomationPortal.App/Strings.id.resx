@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Tidak ada yang bisa dikembalikan: tampilan sama seperti sebelum perubahan pertama Anda</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Mulai lagi…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Mulai lagi</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Menyisihkan berkas kunci yang lama agar Anda dapat menambahkan kunci lagi</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Menyisihkan berkas kunci lama yang tersimpan agar Anda dapat menambahkan kunci Anda lagi</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Mulai lagi dengan kunci baru?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Kunci AI dan izin Portal AI Host yang tersimpan di PC ini tidak berfungsi lagi di sini, dan Anda perlu menambahkannya lagi. Pintasan di desktop, di Kirim ke, dan di menu klik kanan mungkin bertanya sebelum berjalan.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Kunci AI dan izin Portal AI Host yang tersimpan di PC ini berhenti berfungsi di sini, dan Anda perlu menambahkannya lagi. Pintasan di desktop, di Kirim ke, dan di menu klik kanan mungkin meminta konfirmasi sebelum berjalan.
 
-Berkas lama diganti namanya dan disimpan. Tidak ada yang dihapus.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sekarang Anda dapat menambahkan kunci lagi. Berkas lama disimpan sebagai "{0}".</value></data>
+Berkas lama diganti namanya dan tetap disimpan. Tidak ada yang dihapus.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sekarang Anda dapat menambahkan kunci Anda lagi. Berkas lama tetap disimpan sebagai "{0}".</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal mencari di
 {0}
@@ -3736,6 +3736,6 @@ Simpan milik Anda? Versi lainnya disimpan sebagai salinan.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Gunakan kunci baik terakhir</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Mengembalikan kunci dari sebelum perubahan terakhir. Berkas yang tidak dapat dibuka tetap disimpan</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Kunci baik terakhir sudah kembali. Berkas lainnya disimpan sebagai "{0}". Jika Anda baru saja mengubah sebuah kunci, tambahkan lagi.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Di PC kantor, sambungkan dulu ke jaringan kantor lalu coba lagi: kunci mungkin masih bisa dibuka. Jika nama berkas lama dikembalikan, berkas itu berfungsi seperti semula.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Di PC kantor, sambungkan dulu ke jaringan kantor lalu coba lagi: kunci mungkin masih bisa dibuka. Jika Anda mengembalikan nama berkas lama, berkas itu berfungsi seperti sebelumnya.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Pintasan ini sementara itu dihapus, jadi tidak ada yang diubah.</value></data>
 </root>

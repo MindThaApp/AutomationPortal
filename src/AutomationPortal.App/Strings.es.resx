@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada que revertir: la apariencia es la misma que antes de tu primer cambio</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Empezar de nuevo…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Empezar de nuevo</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Aparta el archivo antiguo de claves para que puedas añadir tus claves otra vez</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Aparta el archivo antiguo de claves guardadas para que puedas añadir tus claves otra vez</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>¿Empezar de nuevo con claves nuevas?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Las claves de IA y el permiso de Portal AI Host guardados en este PC dejan de funcionar aquí y tendrás que añadirlos otra vez. Los accesos directos del escritorio, de Enviar a y del menú contextual pueden preguntar antes de ejecutarse.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Las claves de IA y el permiso de Portal AI Host guardados en este PC dejan de funcionar aquí y tendrás que añadirlos otra vez. Los accesos directos del escritorio, de Enviar a y del menú contextual pueden pedir confirmación antes de ejecutarse.
 
 El archivo antiguo se renombra y se conserva. No se elimina nada.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Ya puedes añadir tus claves otra vez. El archivo antiguo se guardó como "{0}".</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Ya puedes añadir tus claves otra vez. El archivo antiguo se conservó como "{0}".</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>No se encontró la carpeta de tu biblioteca</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal buscó en
 {0}
@@ -3736,6 +3736,6 @@ La tuya es:
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Usar las últimas claves válidas</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Recupera las claves de antes del último cambio. El archivo que no se puede abrir se conserva</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Las últimas claves válidas han vuelto. El otro archivo se guardó como "{0}". Si lo último que hiciste fue cambiar una clave, añádela otra vez.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>En un PC del trabajo, conéctate primero a la red del trabajo e inténtalo de nuevo: puede que las claves aún se abran. Si devuelves su nombre al archivo antiguo, funciona como antes.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>En un PC del trabajo, conéctate primero a la red del trabajo e inténtalo de nuevo: puede que las claves aún se abran. Si devuelves su nombre al archivo antiguo, funcionará como antes.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Este acceso directo se eliminó mientras tanto, así que no se cambió nada.</value></data>
 </root>

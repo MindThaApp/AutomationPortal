@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Không có gì để hoàn nguyên: giao diện giống như trước thay đổi đầu tiên của bạn</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Bắt đầu lại…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Bắt đầu lại</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Cất riêng tệp khóa cũ để bạn có thể thêm lại các khóa</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Đặt riêng tệp khóa đã lưu cũ sang một bên để bạn có thể thêm lại các khóa</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Bắt đầu lại với khóa mới?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Các khóa AI và quyền của Portal AI Host đã lưu trên PC này sẽ không còn dùng được ở đây, và bạn cần thêm lại. Các phím tắt trên màn hình, trong Gửi tới và trong menu chuột phải có thể hỏi trước khi chạy.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Các khóa AI và quyền Portal AI Host đã lưu trên PC này sẽ ngừng hoạt động tại đây, và bạn cần thêm lại chúng. Các phím tắt trên màn hình nền, trong Send to và trong menu chuột phải có thể hỏi xác nhận trước khi chạy.
 
 Tệp cũ được đổi tên và giữ lại. Không có gì bị xóa.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Giờ bạn có thể thêm lại các khóa. Tệp cũ được giữ với tên "{0}".</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Giờ bạn có thể thêm lại các khóa. Tệp cũ được giữ lại dưới tên "{0}".</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Không tìm thấy thư mục thư viện của bạn</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal đã tìm ở
 {0}
@@ -3736,6 +3736,6 @@ Lưu bản của bạn? Phiên bản kia được giữ thành bản sao.</value
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Dùng các khóa tốt gần nhất</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Khôi phục các khóa trước lần thay đổi cuối. Tệp không mở được vẫn được giữ lại</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Các khóa tốt gần nhất đã trở lại. Tệp kia được giữ với tên "{0}". Nếu bạn vừa đổi một khóa, hãy thêm lại khóa đó.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Trên máy tính cơ quan, hãy kết nối mạng cơ quan trước rồi thử lại: các khóa có thể vẫn mở được. Nếu bạn đổi tên tệp cũ về như trước, tệp sẽ hoạt động như cũ.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Trên máy tính cơ quan, hãy kết nối với mạng cơ quan trước rồi thử lại: các khóa có thể vẫn mở được. Nếu bạn đổi tên tệp cũ trở lại như trước, tệp sẽ hoạt động như cũ.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Phím tắt này vừa bị xóa, nên không có gì được thay đổi.</value></data>
 </root>

@@ -3678,11 +3678,11 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nichts zurückzusetzen: Die Darstellung entspricht dem Stand vor Ihrer ersten Änderung</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Neu beginnen…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Neu beginnen</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Legt die alte Datei mit den Schlüsseln beiseite, damit Sie Ihre Schlüssel erneut hinzufügen können</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Legt die alte Datei mit gespeicherten Schlüsseln beiseite, damit Sie Ihre Schlüssel erneut hinzufügen können</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Mit neuen Schlüsseln neu beginnen?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Die auf diesem PC gespeicherten KI-Schlüssel und die Erlaubnis für Portal AI Host gelten hier nicht mehr, und Sie müssen sie erneut hinzufügen. Verknüpfungen auf dem Desktop, unter „Senden an“ und im Rechtsklickmenü fragen eventuell, bevor sie laufen.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Die auf diesem PC gespeicherten KI-Schlüssel und die Berechtigung für Portal AI Host funktionieren hier nicht mehr, und Sie müssen sie erneut hinzufügen. Verknüpfungen auf dem Desktop, unter „Senden an“ und im Kontextmenü fragen vor dem Ausführen möglicherweise nach.
 
-Die alte Datei wird umbenannt und aufbewahrt. Nichts wird gelöscht.</value></data>
+Die alte Datei wird umbenannt und aufbewahrt. Es wird nichts gelöscht.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sie können Ihre Schlüssel jetzt erneut hinzufügen. Die alte Datei wurde als „{0}“ aufbewahrt.</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Ihr Bibliotheksordner wurde nicht gefunden</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal hat hier gesucht:
@@ -3736,6 +3736,6 @@ Ihre speichern? Die andere Fassung wird als Kopie aufbewahrt.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Letzte gute Schlüssel verwenden</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Holt die Schlüssel von vor der letzten Änderung zurück. Die Datei, die sich nicht öffnen lässt, wird aufbewahrt</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Die letzten guten Schlüssel sind wieder da. Die andere Datei wurde als „{0}“ aufbewahrt. Falls Sie zuletzt einen Schlüssel geändert haben, fügen Sie ihn erneut hinzu.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Auf einem Firmen-PC: Verbinden Sie sich zuerst mit dem Firmennetzwerk und versuchen Sie es erneut, vielleicht lassen sich die Schlüssel doch öffnen. Wenn Sie die alte Datei zurückbenennen, funktioniert sie wie zuvor.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Auf einem Firmen-PC: Verbinden Sie sich zuerst mit dem Firmennetzwerk und versuchen Sie es erneut – möglicherweise lassen sich die Schlüssel noch öffnen. Wenn Sie der alten Datei wieder ihren Namen geben, funktioniert sie wie zuvor.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Diese Verknüpfung wurde inzwischen gelöscht, daher wurde nichts geändert.</value></data>
 </root>

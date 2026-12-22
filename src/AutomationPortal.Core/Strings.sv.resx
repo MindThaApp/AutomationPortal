@@ -112,26 +112,26 @@
   <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" sparades av en nyare version av Automation Portal, så den här versionen ändrar inte filen. Uppdatera Automation Portal för att göra ändringar.</value></data>
   <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} biblioteksfiler sparades av en nyare version av Automation Portal, så den här versionen ändrar dem inte. Uppdatera Automation Portal för att göra ändringar.</value></data>
   <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" kan inte läsas just nu, så Automation Portal ändrar inte filen. Stäng det som har den öppen och försök igen.</value></data>
-  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" är skadad. En kopia sparades som "{1}".</value></data>
-  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" är skadad och kunde inte kopieras, så Automation Portal ändrar inte filen.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" är skadad. En kopia behölls som "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" är skadad och en kopia kunde inte göras, så Automation Portal ändrar inte filen.</value></data>
   <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Dina sparade nycklar kan inte låsas upp med det här Windows-kontot, så Automation Portal ändrar dem inte. Om du vill börja om byter du namn på "{0}" och lägger till nycklarna igen.</value></data>
   <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Dina sparade nycklar är skadade, så Automation Portal ändrar dem inte. Om du vill börja om byter du namn på "{0}" och lägger till nycklarna igen.</value></data>
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" skapades med en nyare version av Automation Portal. Uppdatera Automation Portal för att köra eller ändra den.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>sparades av en nyare version av Automation Portal. Uppdatera Automation Portal för att använda den här.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" innehåller ett sparat värde som den här versionen inte kan läsa. Det behålls som det är.</value></data>
-  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" är skadad. En kopia sparades som "{1}" och den senaste fungerande versionen som "{2}".</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" är skadad. En kopia behölls som "{1}" och den senaste fungerande som "{2}".</value></data>
   <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Tills dess rensas inte gamla objekt.</value></data>
   <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Biblioteksmappen kan inte hittas just nu, så ändringar kan inte sparas. Anslut enheten igen eller lägg tillbaka mappen. Automation Portal fortsätter att visa det den hade.</value></data>
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" ändrades under tiden av en annan dator eller ett annat program, så din ändring sparades inte. Den nya versionen visas nu. Kontrollera den och försök igen.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Dina automatiseringar är pausade på den här datorn, eftersom "{0}" sparades av en nyare version av Automation Portal. Uppdatera Automation Portal för att använda dem här.</value></data>
-  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Försenade påminnelser i en fil som en nyare version sparade: {0}. Uppdatera Automation Portal för att se dem.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Förfallna påminnelser i en fil som en nyare version sparade: {0}. Uppdatera Automation Portal för att se dem.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Dina sparade nycklar kan läsas, så du behöver inte börja om.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": objektet togs under tiden bort på en annan dator eller av ett annat program, så din ändring sparades inte.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Biblioteksmappen hittades inte, så dina genvägar kan inte visas och ingenting sparas. Anslut enheten igen eller lägg tillbaka mappen, eller välj vad som ska göras under Alla genvägar.</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Biblioteksmappen är tillbaka, men innehållet är annorlunda. Det som fanns här förut är sparat: ändrade genvägar i versionshistoriken, saknade under Nyligen borttagna.</value></data>
-  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>De andra listorna sparades som {0}.</value></data>
-  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Något i "{0}" ändrades här och på ett annat ställe samtidigt. Din ändring är sparad. Den andra versionen sparades som "{1}".</value></data>
-  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" ändrades här och på ett annat ställe samtidigt. Din ändring är sparad. Den andra versionen finns i versionshistoriken.</value></data>
-  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" ändrades under tiden på ett annat ställe och den versionen kunde inte sparas undan. Din ändring är därför inte sparad än. Försök igen om en stund.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Din biblioteksmapp är tillbaka, men innehållet är annorlunda. Det som fanns här förut är sparat: ändrade genvägar i Versionshistorik, saknade i Nyligen borttagna.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>De andra listorna behålls som {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Något i "{0}" ändrades här och på ett annat ställe samtidigt. Din ändring är sparad. Den andra versionen behölls som "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" ändrades här och på ett annat ställe samtidigt. Din ändring är sparad. Den andra versionen finns i Versionshistorik.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" ändrades under tiden på ett annat ställe, och den versionen kunde inte behållas. Så din ändring sparades inte än. Försök igen om en stund.</value></data>
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows kan inte låsa upp dina sparade nycklar just nu, så Automation Portal ändrar dem inte. Logga in igen eller anslut till jobbnätverket och försök igen.</value></data>
 </root>

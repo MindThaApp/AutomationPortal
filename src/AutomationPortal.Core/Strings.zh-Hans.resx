@@ -109,29 +109,29 @@
     <value>条件只能用在需要比较的位置。</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>剪贴板中的图像</value></data>
-  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>“{0}”由较新版本的 Automation Portal 保存，因此此版本不会更改它。要进行更改，请更新 Automation Portal。</value></data>
-  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>库中有 {0} 个文件由较新版本的 Automation Portal 保存，因此此版本不会更改它们。要进行更改，请更新 Automation Portal。</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>“{0}”是由较新版本的 Automation Portal 保存的，因此当前版本不会更改它。请更新 Automation Portal 以进行更改。</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>库中有 {0} 个文件是由较新版本的 Automation Portal 保存的，因此当前版本不会更改它们。请更新 Automation Portal 以进行更改。</value></data>
   <data name="StoreGuard_CantRead" xml:space="preserve"><value>现在无法读取“{0}”，因此 Automation Portal 不会更改它。请关闭正在使用它的程序，然后重试。</value></data>
   <data name="StoreGuard_Damaged" xml:space="preserve"><value>“{0}”已损坏。已保留一份副本，名为“{1}”。</value></data>
-  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>“{0}”已损坏且无法复制，因此 Automation Portal 不会更改它。</value></data>
-  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>此 Windows 帐户无法解锁你保存的密钥，因此 Automation Portal 不会更改它们。要重新开始，请重命名“{0}”，然后再次添加密钥。</value></data>
-  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>你保存的密钥已损坏，因此 Automation Portal 不会更改它们。要重新开始，请重命名“{0}”，然后再次添加密钥。</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>“{0}”已损坏，且无法创建副本，因此 Automation Portal 不会更改它。</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>无法使用此 Windows 账户解锁你保存的密钥，因此 Automation Portal 不会更改它们。要重新开始，请重命名“{0}”并重新添加密钥。</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>你保存的密钥已损坏，因此 Automation Portal 不会更改它们。要重新开始，请重命名“{0}”并重新添加密钥。</value></data>
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>“{0}”是用较新版本的 Automation Portal 创建的。要运行或更改它，请更新 Automation Portal。</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>由较新版本的 Automation Portal 保存。要在此处使用，请更新 Automation Portal。</value></data>
-  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>“{0}”中有一个此版本无法读取的已保存值。它会原样保留。</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>“{0}”包含当前版本无法读取的已保存值。该值已原样保留。</value></data>
   <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>“{0}”已损坏。已保留一份副本“{1}”，最后一个完好的版本保留为“{2}”。</value></data>
   <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>在此之前，不会清理旧项目。</value></data>
   <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>现在找不到你的库文件夹，因此无法保存更改。请重新连接驱动器或将文件夹放回原处。Automation Portal 会继续显示已有内容。</value></data>
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>“{0}”同时被另一台电脑或程序更改，因此你的更改未保存。现在显示的是新版本。请检查后重试。</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>你的自动化已在此电脑上暂停，因为“{0}”由较新版本的 Automation Portal 保存。要在此处使用，请更新 Automation Portal。</value></data>
-  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>较新版本保存的文件中有 {0} 个过期提醒。要查看它们，请更新 Automation Portal。</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>较新版本保存的文件中有 {0} 个已过期的提醒。请更新 Automation Portal 以查看。</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>你保存的密钥可以读取，无需重新开始。</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>“{0}”：此项目同时在另一台电脑上或被其他程序删除，因此你的更改未保存。</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>找不到你的库文件夹，因此无法显示快捷方式，也不会保存任何内容。请重新连接驱动器或将文件夹放回原处，或在“所有快捷方式”中选择如何处理。</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>库文件夹已恢复，但内容不同。之前的内容已保留：有更改的快捷方式在版本历史中，缺少的在“最近删除”中。</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>你的库文件夹已恢复，但内容不同。之前的内容已保留：更改过的快捷方式在版本历史记录中，缺失的在“最近删除”中。</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>其他列表已保留为 {0}。</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>“{0}”中的内容在此处和别处同时被更改。你的更改已保存。另一个版本已保留为“{1}”。</value></data>
-  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>“{0}”在此处和别处同时被更改。你的更改已保存。另一个版本在其版本历史中。</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>“{0}”同时在此处和别处被更改。你的更改已保存。另一个版本在其版本历史记录中。</value></data>
   <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>“{0}”同时在别处被更改，且无法保留该版本，因此你的更改尚未保存。请稍后重试。</value></data>
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows 现在无法解锁你保存的密钥，因此 Automation Portal 不会更改它们。请重新登录或连接到工作网络，然后重试。</value></data>
 </root>

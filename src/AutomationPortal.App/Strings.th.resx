@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>ไม่มีอะไรให้ย้อนกลับ: รูปลักษณ์เหมือนกับก่อนการเปลี่ยนครั้งแรกของคุณ</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>เริ่มใหม่…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>เริ่มใหม่</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>เก็บไฟล์คีย์เก่าไว้ต่างหาก เพื่อให้คุณเพิ่มคีย์ได้อีกครั้ง</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>แยกไฟล์คีย์ที่บันทึกไว้เดิมออกไปต่างหาก เพื่อให้คุณเพิ่มคีย์ได้อีกครั้ง</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>เริ่มใหม่ด้วยคีย์ใหม่หรือไม่</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>คีย์ AI และสิทธิ์ของ Portal AI Host ที่บันทึกไว้ในพีซีนี้จะใช้ที่นี่ไม่ได้อีก และคุณต้องเพิ่มใหม่ ทางลัดบนเดสก์ท็อป ในส่งไปที่ และในเมนูคลิกขวาอาจถามก่อนทำงาน
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>คีย์ AI และสิทธิ์ Portal AI Host ที่บันทึกไว้บนพีซีเครื่องนี้จะหยุดทำงานที่นี่ และคุณต้องเพิ่มใหม่อีกครั้ง ทางลัดบนเดสก์ท็อป ในส่งไปยัง และในเมนูคลิกขวาอาจถามยืนยันก่อนทำงาน
 
-ไฟล์เก่าจะถูกเปลี่ยนชื่อและเก็บไว้ ไม่มีการลบสิ่งใด</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>ตอนนี้คุณเพิ่มคีย์ได้อีกครั้งแล้ว ไฟล์เก่าถูกเก็บไว้ในชื่อ "{0}"</value></data>
+ไฟล์เดิมจะถูกเปลี่ยนชื่อและเก็บไว้ ไม่มีการลบสิ่งใด</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>ตอนนี้คุณเพิ่มคีย์ได้อีกครั้งแล้ว ไฟล์เดิมถูกเก็บไว้เป็น "{0}"</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>ไม่พบโฟลเดอร์คลังของคุณ</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal ค้นหาใน
 {0}
@@ -3736,6 +3736,6 @@
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>ใช้คีย์ล่าสุดที่ใช้ได้</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>นำคีย์จากก่อนการเปลี่ยนแปลงครั้งล่าสุดกลับมา ไฟล์ที่เปิดไม่ได้จะถูกเก็บไว้</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>คีย์ล่าสุดที่ใช้ได้กลับมาแล้ว อีกไฟล์หนึ่งถูกเก็บไว้ในชื่อ "{0}" หากคุณเพิ่งเปลี่ยนคีย์ใด ให้เพิ่มคีย์นั้นอีกครั้ง</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>บนพีซีที่ทำงาน ให้เชื่อมต่อเครือข่ายที่ทำงานก่อนแล้วลองอีกครั้ง: คีย์อาจยังเปิดได้ หากเปลี่ยนชื่อไฟล์เก่ากลับ ไฟล์จะใช้ได้เหมือนเดิม</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>บนพีซีที่ทำงาน ให้เชื่อมต่อกับเครือข่ายที่ทำงานก่อนแล้วลองอีกครั้ง: คีย์อาจยังเปิดได้ หากคุณเปลี่ยนชื่อไฟล์เดิมกลับ ไฟล์จะทำงานได้เหมือนเดิม</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>ทางลัดนี้ถูกลบในระหว่างนั้น จึงไม่มีการเปลี่ยนแปลงใด ๆ</value></data>
 </root>

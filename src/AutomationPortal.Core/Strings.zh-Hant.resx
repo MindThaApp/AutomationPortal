@@ -112,23 +112,23 @@
   <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>「{0}」是由較新版本的 Automation Portal 儲存的，因此此版本不會變更它。若要變更，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>資料庫中有 {0} 個檔案是由較新版本的 Automation Portal 儲存的，因此此版本不會變更它們。若要變更，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_CantRead" xml:space="preserve"><value>目前無法讀取「{0}」，因此 Automation Portal 不會變更它。請關閉正在使用它的程式，然後再試一次。</value></data>
-  <data name="StoreGuard_Damaged" xml:space="preserve"><value>「{0}」已損毀。已保留一份複本，名為「{1}」。</value></data>
-  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>「{0}」已損毀且無法複製，因此 Automation Portal 不會變更它。</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>「{0}」已損毀。已將複本保留為「{1}」。</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>「{0}」已損毀且無法建立複本，因此 Automation Portal 不會變更它。</value></data>
   <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>此 Windows 帳戶無法解鎖您儲存的金鑰，因此 Automation Portal 不會變更它們。若要重新開始，請重新命名「{0}」，然後再次新增金鑰。</value></data>
   <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>您儲存的金鑰已損毀，因此 Automation Portal 不會變更它們。若要重新開始，請重新命名「{0}」，然後再次新增金鑰。</value></data>
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>「{0}」是用較新版本的 Automation Portal 建立的。若要執行或變更它，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>由較新版本的 Automation Portal 儲存。若要在此使用，請更新 Automation Portal。</value></data>
-  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>「{0}」中有一個此版本無法讀取的已儲存值。它會原樣保留。</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>「{0}」包含此版本無法讀取的已儲存值。它會原樣保留。</value></data>
   <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>「{0}」已損毀。已保留一份複本「{1}」，最後一個完好的版本保留為「{2}」。</value></data>
   <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>在此之前，不會清理舊項目。</value></data>
   <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>目前找不到您的資料庫資料夾，因此無法儲存變更。請重新連接磁碟機或將資料夾放回原處。Automation Portal 會繼續顯示已有內容。</value></data>
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>「{0}」同時被另一部電腦或程式變更，因此您的變更未儲存。現在顯示的是新版本。請檢查後再試一次。</value></data>
-  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>您的自動化已在此電腦上暫停，因為「{0}」是由較新版本的 Automation Portal 儲存的。若要在此使用，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>您的自動化已在此電腦上暫停，因為「{0}」是由較新版本的 Automation Portal 儲存的。請更新 Automation Portal 以在此使用它們。</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>較新版本儲存的檔案中有 {0} 個逾期提醒。若要查看，請更新 Automation Portal。</value></data>
-  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>您儲存的金鑰可以讀取，無需重新開始。</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>您儲存的金鑰可以讀取，因此無需重新開始。</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>「{0}」：此項目同時在另一部電腦上或被其他程式刪除，因此您的變更未儲存。</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>找不到您的資料庫資料夾，因此無法顯示捷徑，也不會儲存任何內容。請重新連接磁碟機或將資料夾放回原處，或在「所有捷徑」中選擇如何處理。</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>資料庫資料夾已恢復，但內容不同。先前的內容已保留：有變更的捷徑在版本歷程記錄中，缺少的在「最近刪除」中。</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>您的資料庫資料夾已恢復，但內容不同。先前在這裡的內容已保留：已變更的捷徑在版本歷程記錄中，遺失的在「最近刪除」中。</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>其他清單已保留為 {0}。</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>「{0}」中的內容在此處和別處同時被變更。您的變更已儲存。另一個版本已保留為「{1}」。</value></data>
   <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>「{0}」在此處和別處同時被變更。您的變更已儲存。另一個版本在其版本歷程記錄中。</value></data>

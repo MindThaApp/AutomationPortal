@@ -110,28 +110,28 @@
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>صورة في الحافظة</value></data>
   <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>حُفظ "{0}" بواسطة إصدار أحدث من Automation Portal، لذلك لن يغيّره هذا الإصدار. حدّث Automation Portal لإجراء تغييرات.</value></data>
-  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>حُفظت ملفات في المكتبة (العدد: {0}) بواسطة إصدار أحدث من Automation Portal، لذلك لن يغيّرها هذا الإصدار. حدّث Automation Portal لإجراء تغييرات.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>حُفظت {0} من ملفات المكتبة بواسطة إصدار أحدث من Automation Portal، لذلك لن يغيّرها هذا الإصدار. حدّث Automation Portal لإجراء تغييرات.</value></data>
   <data name="StoreGuard_CantRead" xml:space="preserve"><value>تتعذّر قراءة "{0}" الآن، لذلك لن يغيّره Automation Portal. أغلق أي برنامج يفتحه ثم حاول مرة أخرى.</value></data>
-  <data name="StoreGuard_Damaged" xml:space="preserve"><value>الملف "{0}" تالف. تم الاحتفاظ بنسخة باسم "{1}".</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>الملف "{0}" تالف. احتُفظ بنسخة باسم "{1}".</value></data>
   <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>الملف "{0}" تالف وتعذّر إنشاء نسخة منه، لذلك لن يغيّره Automation Portal.</value></data>
-  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>لا يمكن فتح مفاتيحك المحفوظة بحساب Windows هذا، لذلك لن يغيّرها Automation Portal. للبدء من جديد، أعد تسمية "{0}" ثم أضف مفاتيحك مرة أخرى.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>لا يمكن إلغاء قفل مفاتيحك المحفوظة بحساب Windows هذا، لذلك لن يغيّرها Automation Portal. للبدء من جديد، أعد تسمية "{0}" وأضف مفاتيحك مرة أخرى.</value></data>
   <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>مفاتيحك المحفوظة تالفة، لذلك لن يغيّرها Automation Portal. للبدء من جديد، أعد تسمية "{0}" ثم أضف مفاتيحك مرة أخرى.</value></data>
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>أُنشئ "{0}" بإصدار أحدث من Automation Portal. حدّث Automation Portal لتشغيله أو تغييره.</value></data>
-  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامه هنا.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>حُفظت بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامها هنا.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>يحتوي "{0}" على قيمة محفوظة لا يستطيع هذا الإصدار قراءتها. تبقى كما هي.</value></data>
-  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>الملف "{0}" تالف. تم الاحتفاظ بنسخة باسم "{1}"، وبآخر نسخة سليمة باسم "{2}".</value></data>
-  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>حتى ذلك الحين، لن تُنظَّف العناصر القديمة.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>الملف "{0}" تالف. احتُفظ بنسخة باسم "{1}"، وبآخر نسخة سليمة باسم "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>حتى ذلك الحين، لا تُنظَّف العناصر القديمة.</value></data>
   <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>تعذّر العثور على مجلد مكتبتك الآن، لذلك لا يمكن حفظ التغييرات. أعد توصيل محرك الأقراص أو أعد المجلد إلى مكانه. يواصل Automation Portal عرض ما كان لديه.</value></data>
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>غيّر كمبيوتر أو برنامج آخر "{0}" في هذه الأثناء، لذلك لم يُحفظ تغييرك. تظهر الآن النسخة الجديدة. راجعها ثم حاول مرة أخرى.</value></data>
-  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>عمليات الأتمتة متوقفة مؤقتًا على هذا الكمبيوتر، لأن "{0}" حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامها هنا.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>الأتمتة متوقفة مؤقتًا على هذا الكمبيوتر، لأن "{0}" حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامها هنا.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>تذكيرات متأخرة في ملف حفظه إصدار أحدث: {0}. حدّث Automation Portal لرؤيتها.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>يمكن قراءة مفاتيحك المحفوظة، فلا حاجة للبدء من جديد.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": حُذف هذا العنصر في هذه الأثناء على كمبيوتر آخر أو بواسطة برنامج آخر، لذلك لم يُحفظ تغييرك.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>لم يُعثر على مجلد مكتبتك، لذلك لا يمكن عرض اختصاراتك ولا يُحفظ أي شيء. أعد توصيل محرك الأقراص أو أعد المجلد إلى مكانه، أو اختر ما تريد فعله في «كل الاختصارات».</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>عاد مجلد مكتبتك، لكن محتوياته مختلفة. احتُفظ بما كان هنا من قبل: الاختصارات التي تغيّرت في سجل الإصدارات، والمفقودة في «المحذوفة مؤخرًا».</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>عاد مجلد مكتبتك، لكن محتوياته مختلفة. احتُفظ بما كان هنا من قبل: الاختصارات التي تغيّرت في «محفوظات الإصدارات»، والمفقودة في «المحذوفة مؤخرًا».</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>احتُفظ بالقوائم الأخرى باسم {0}.</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>تغيّر شيء في "{0}" هنا وفي مكان آخر في الوقت نفسه. حُفظ تغييرك. احتُفظ بالنسخة الأخرى باسم "{1}".</value></data>
-  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>تغيّر "{0}" هنا وفي مكان آخر في الوقت نفسه. حُفظ تغييرك. النسخة الأخرى في سجل الإصدارات الخاص به.</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>تغيّر "{0}" هنا وفي مكان آخر في الوقت نفسه. حُفظ تغييرك. النسخة الأخرى موجودة في «محفوظات الإصدارات» الخاصة به.</value></data>
   <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>تغيّر "{0}" في مكان آخر في هذه الأثناء، وتعذّر الاحتفاظ بتلك النسخة. لذلك لم يُحفظ تغييرك بعد. حاول مرة أخرى بعد قليل.</value></data>
-  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>لا يستطيع Windows فتح مفاتيحك المحفوظة الآن، لذلك لن يغيّرها Automation Portal. سجّل الدخول مرة أخرى أو اتصل بشبكة العمل ثم حاول مجددًا.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>لا يستطيع Windows إلغاء قفل مفاتيحك المحفوظة الآن، لذلك لن يغيّرها Automation Portal. سجّل الدخول مرة أخرى أو اتصل بشبكة العمل، ثم حاول مرة أخرى.</value></data>
 </root>

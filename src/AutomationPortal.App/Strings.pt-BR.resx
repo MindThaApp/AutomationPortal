@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada para reverter: a aparência é a mesma de antes da sua primeira mudança</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Recomeçar…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Recomeçar</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Separa o arquivo antigo de chaves para você poder adicionar suas chaves de novo</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Separa o arquivo antigo de chaves salvas para você poder adicionar suas chaves de novo</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Recomeçar com chaves novas?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>As chaves de IA e a permissão do Portal AI Host salvas neste PC deixam de funcionar aqui, e você precisará adicioná-las de novo. Os atalhos na área de trabalho, em Enviar para e no menu do botão direito podem perguntar antes de executar.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>As chaves de IA e a permissão do Portal AI Host salvas neste PC deixam de funcionar aqui, e você precisará adicioná-las de novo. Os atalhos na área de trabalho, em Enviar para e no menu do botão direito podem pedir confirmação antes de serem executados.
 
 O arquivo antigo é renomeado e mantido. Nada é excluído.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Agora você pode adicionar suas chaves de novo. O arquivo antigo foi guardado como "{0}".</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Agora você pode adicionar suas chaves de novo. O arquivo antigo foi mantido como "{0}".</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>O Automation Portal procurou em
 {0}
@@ -3736,6 +3736,6 @@ Salvar a sua? A outra versão é guardada como cópia.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Usar as últimas chaves boas</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Traz de volta as chaves de antes da última mudança. O arquivo que não abre é mantido</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>As últimas chaves boas voltaram. O outro arquivo foi guardado como "{0}". Se você tinha acabado de mudar uma chave, adicione-a de novo.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Em um PC do trabalho, conecte-se primeiro à rede do trabalho e tente de novo: as chaves ainda podem abrir. Se você devolver o nome ao arquivo antigo, ele funciona como antes.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Em um PC do trabalho, conecte-se primeiro à rede do trabalho e tente de novo: as chaves ainda podem abrir. Se você renomear o arquivo antigo de volta, ele funciona como antes.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Este atalho foi excluído nesse meio-tempo, então nada foi alterado.</value></data>
 </root>

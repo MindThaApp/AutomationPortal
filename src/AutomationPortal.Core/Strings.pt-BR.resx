@@ -109,29 +109,29 @@
     <value>Condições só podem ser usadas onde se espera uma comparação.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Imagem na área de transferência</value></data>
-  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" foi salvo por uma versão mais recente do Automation Portal, então esta versão não vai alterá-lo. Atualize o Automation Portal para fazer mudanças.</value></data>
-  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} arquivos da biblioteca foram salvos por uma versão mais recente do Automation Portal, então esta versão não vai alterá-los. Atualize o Automation Portal para fazer mudanças.</value></data>
-  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" não pode ser lido agora, então o Automation Portal não vai alterá-lo. Feche o que estiver usando o arquivo e tente de novo.</value></data>
-  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" está danificado. Uma cópia foi guardada como "{1}".</value></data>
-  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" está danificado e não foi possível copiá-lo, então o Automation Portal não vai alterá-lo.</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" foi salvo por uma versão mais recente do Automation Portal, então esta versão não vai alterá-lo. Atualize o Automation Portal para fazer alterações.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} arquivos da biblioteca foram salvos por uma versão mais recente do Automation Portal, então esta versão não vai alterá-los. Atualize o Automation Portal para fazer alterações.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" não pode ser lido agora, então o Automation Portal não vai alterá-lo. Feche qualquer programa que o esteja usando e tente de novo.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" está danificado. Uma cópia foi mantida como "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" está danificado e não foi possível fazer uma cópia, então o Automation Portal não vai alterá-lo.</value></data>
   <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Suas chaves salvas não podem ser desbloqueadas com esta conta do Windows, então o Automation Portal não vai alterá-las. Para recomeçar, renomeie "{0}" e adicione suas chaves de novo.</value></data>
   <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Suas chaves salvas estão danificadas, então o Automation Portal não vai alterá-las. Para recomeçar, renomeie "{0}" e adicione suas chaves de novo.</value></data>
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" foi criado com uma versão mais recente do Automation Portal. Atualize o Automation Portal para executá-lo ou alterá-lo.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>salva por uma versão mais recente do Automation Portal. Atualize o Automation Portal para usá-la aqui.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" tem um valor salvo que esta versão não consegue ler. Ele é mantido como está.</value></data>
-  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" está danificado. Uma cópia foi guardada como "{1}" e a última versão boa como "{2}".</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" está danificado. Uma cópia foi mantida como "{1}" e a última versão válida como "{2}".</value></data>
   <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Até lá, os itens antigos não são limpos.</value></data>
-  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada agora, então as mudanças não podem ser salvas. Reconecte a unidade ou coloque a pasta de volta. O Automation Portal continua mostrando o que tinha.</value></data>
-  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" foi alterado por outro PC ou programa nesse meio-tempo, então sua mudança não foi salva. A nova versão está sendo mostrada. Confira e tente de novo.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada agora, então as alterações não podem ser salvas. Reconecte a unidade ou coloque a pasta de volta. O Automation Portal continua mostrando o que tinha.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" foi alterado por outro PC ou programa nesse meio-tempo, então sua alteração não foi salva. A nova versão está sendo mostrada agora. Confira e tente de novo.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Suas automações estão pausadas neste PC, porque "{0}" foi salvo por uma versão mais recente do Automation Portal. Atualize o Automation Portal para usá-las aqui.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Lembretes atrasados em um arquivo salvo por uma versão mais recente: {0}. Atualize o Automation Portal para vê-los.</value></data>
-  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Suas chaves salvas podem ser lidas, então não é preciso recomeçar.</value></data>
-  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": este item foi excluído nesse meio-tempo em outro PC ou por outro programa, então sua mudança não foi salva.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Suas chaves salvas podem ser lidas, então não há nada para recomeçar.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": este item foi excluído nesse meio-tempo em outro PC ou por outro programa, então sua alteração não foi salva.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada, então seus atalhos não podem ser mostrados e nada é salvo. Reconecte a unidade ou coloque a pasta de volta, ou escolha o que fazer em Todos os atalhos.</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>A pasta da sua biblioteca voltou, mas com conteúdo diferente. O que havia aqui antes foi mantido: atalhos alterados no histórico de versões e os que faltam em Excluídos recentemente.</value></data>
-  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>As outras listas foram guardadas como {0}.</value></data>
-  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Algo em "{0}" foi alterado aqui e em outro lugar ao mesmo tempo. Sua mudança está salva. A outra versão foi guardada como "{1}".</value></data>
-  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" foi alterado aqui e em outro lugar ao mesmo tempo. Sua mudança está salva. A outra versão está no histórico de versões.</value></data>
-  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" foi alterado em outro lugar nesse meio-tempo e essa versão não pôde ser guardada. Por isso sua mudança ainda não foi salva. Tente de novo daqui a pouco.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>A pasta da sua biblioteca voltou, mas o conteúdo é diferente. O que havia aqui antes foi mantido: atalhos alterados no Histórico de versões e os que faltam em Excluídos recentemente.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>As outras listas são mantidas como {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Algo em "{0}" foi alterado aqui e em outro lugar ao mesmo tempo. Sua alteração foi salva. A outra versão foi mantida como "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" foi alterado aqui e em outro lugar ao mesmo tempo. Sua alteração foi salva. A outra versão está no Histórico de versões.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" foi alterado em outro lugar nesse meio-tempo e não foi possível manter essa versão. Por isso sua alteração ainda não foi salva. Tente de novo em um instante.</value></data>
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>O Windows não consegue desbloquear suas chaves salvas agora, então o Automation Portal não vai alterá-las. Entre de novo ou conecte-se à rede do trabalho e tente outra vez.</value></data>
 </root>

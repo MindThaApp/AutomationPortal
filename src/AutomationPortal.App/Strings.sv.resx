@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Inget att ångra: utseendet är detsamma som före din första ändring</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Börja om…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Börja om</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Lägger undan den gamla nyckelfilen så att du kan lägga till dina nycklar igen</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Lägger undan den gamla filen med sparade nycklar så att du kan lägga till dina nycklar igen</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Börja om med nya nycklar?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>AI-nycklarna och tillståndet för Portal AI Host som sparats på den här datorn slutar fungera här, och du måste lägga till dem igen. Genvägar på skrivbordet, i Skicka till och i högerklicksmenyn kan fråga innan de körs.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>AI-nycklarna och behörigheten för Portal AI Host som sparats på den här datorn slutar fungera här, och du måste lägga till dem igen. Genvägar på skrivbordet, i Skicka till och i högerklicksmenyn kan fråga innan de körs.
 
-Den gamla filen får ett nytt namn och behålls. Ingenting tas bort.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Du kan lägga till dina nycklar igen nu. Den gamla filen sparades som "{0}".</value></data>
+Den gamla filen byter namn och behålls. Ingenting tas bort.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Du kan lägga till dina nycklar igen nu. Den gamla filen behölls som "{0}".</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Biblioteksmappen hittades inte</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal letade i
 {0}
@@ -3736,6 +3736,6 @@ Spara din? Den andra versionen sparas som en kopia.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Använd de senaste fungerande nycklarna</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Tar tillbaka nycklarna från före den senaste ändringen. Filen som inte går att öppna behålls</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>De senaste fungerande nycklarna är tillbaka. Den andra filen sparades som "{0}". Om du nyss ändrade en nyckel, lägg till den igen.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>På en jobbdator: anslut först till jobbnätverket och försök igen, nycklarna kanske går att öppna ändå. Om du ger den gamla filen sitt namn tillbaka fungerar den som förut.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>På en jobbdator: anslut först till jobbnätverket och försök igen – nycklarna kanske går att öppna ändå. Om du byter tillbaka namnet på den gamla filen fungerar den som förut.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Den här genvägen togs bort under tiden, så ingenting ändrades.</value></data>
 </root>

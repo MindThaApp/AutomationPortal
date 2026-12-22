@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nie ma czego cofać: wygląd jest taki sam jak przed pierwszą zmianą</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Zacznij od nowa…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Zacznij od nowa</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Odkłada stary plik z kluczami, aby można było dodać klucze ponownie</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Odkłada stary plik z zapisanymi kluczami na bok, aby można było dodać klucze ponownie</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Zacząć od nowa z nowymi kluczami?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Klucze AI i zgoda Portal AI Host zapisane na tym komputerze przestaną tu działać i trzeba będzie dodać je ponownie. Skróty na pulpicie, w menu Wyślij do i w menu podręcznym mogą pytać przed uruchomieniem.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Klucze AI i uprawnienie Portal AI Host zapisane na tym komputerze przestaną tu działać i trzeba będzie dodać je ponownie. Skróty na pulpicie, w menu Wyślij do i w menu kontekstowym mogą pytać przed uruchomieniem.
 
-Stary plik otrzyma nową nazwę i zostanie zachowany. Nic nie jest usuwane.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Możesz teraz ponownie dodać klucze. Stary plik zachowano jako „{0}”.</value></data>
+Nazwa starego pliku zostanie zmieniona, a sam plik zostanie zachowany. Nic nie jest usuwane.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Możesz teraz ponownie dodać swoje klucze. Stary plik został zachowany jako „{0}”.</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Nie znaleziono folderu biblioteki</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal szukał w:
 {0}
@@ -3736,6 +3736,6 @@ Zapisać Twoją? Druga wersja zostanie zachowana jako kopia.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Użyj ostatnich dobrych kluczy</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Przywraca klucze sprzed ostatniej zmiany. Plik, którego nie da się otworzyć, zostaje zachowany</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Ostatnie dobre klucze zostały przywrócone. Drugi plik zachowano jako „{0}”. Jeśli ostatnio zmieniano klucz, dodaj go ponownie.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Na komputerze służbowym najpierw połącz się z siecią firmową i spróbuj ponownie: klucze mogą się jeszcze otworzyć. Jeśli przywrócisz staremu plikowi nazwę, będzie działał jak wcześniej.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Na komputerze służbowym najpierw połącz się z siecią firmową i spróbuj ponownie: klucze mogą się jeszcze otworzyć. Jeśli przywrócisz staremu plikowi pierwotną nazwę, będzie działał jak wcześniej.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Ten skrót został w międzyczasie usunięty, więc nic nie zmieniono.</value></data>
 </root>

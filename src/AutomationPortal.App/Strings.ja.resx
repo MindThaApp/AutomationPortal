@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>元に戻す変更はありません。外観は最初の変更の前と同じです</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>やり直す…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>やり直す</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>古いキーのファイルを別名で残し、キーをもう一度追加できるようにします</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>古い保存済みキーのファイルを別に残し、キーをもう一度追加できるようにします</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>新しいキーでやり直しますか?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>この PC に保存した AI キーと Portal AI Host の許可はここでは使えなくなり、もう一度追加する必要があります。デスクトップ、「送る」、右クリック メニューのショートカットは、実行前に確認することがあります。
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>この PC に保存されている AI キーと Portal AI Host の許可はここでは使えなくなり、もう一度追加する必要があります。デスクトップ、「送る」、右クリック メニューのショートカットは、実行前に確認を求める場合があります。
 
-古いファイルは名前を変えて残します。何も削除されません。</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>キーをもう一度追加できます。古いファイルは「{0}」として残しました。</value></data>
+古いファイルは名前を変えて残されます。何も削除されません。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>キーをもう一度追加できるようになりました。古いファイルは「{0}」として残しました。</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>ライブラリのフォルダーが見つかりません</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal が探した場所:
 {0}
@@ -3736,6 +3736,6 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>最後の正常なキーを使う</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>最後の変更より前のキーを戻します。開けないファイルは残します</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最後の正常なキーに戻しました。もう一方のファイルは「{0}」として残しました。直前にキーを変更していた場合は、もう一度追加してください。</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>職場の PC では、まず職場のネットワークに接続してもう一度お試しください。キーを開ける場合があります。古いファイルの名前を元に戻すと、以前と同じように使えます。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>職場の PC では、まず職場のネットワークに接続してもう一度お試しください。キーが開ける場合があります。古いファイルの名前を元に戻すと、以前と同じように動作します。</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>このショートカットはその間に削除されたため、何も変更していません。</value></data>
 </root>

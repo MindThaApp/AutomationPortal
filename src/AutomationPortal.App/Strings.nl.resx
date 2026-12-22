@@ -3678,9 +3678,9 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niets om terug te draaien: de weergave is gelijk aan die voor je eerste wijziging</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Opnieuw beginnen…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Opnieuw beginnen</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Zet het oude bestand met sleutels opzij, zodat je je sleutels opnieuw kunt toevoegen</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Zet het oude bestand met opgeslagen sleutels apart, zodat je je sleutels opnieuw kunt toevoegen</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Opnieuw beginnen met nieuwe sleutels?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>De AI-sleutels en de toestemming voor Portal AI Host op deze pc werken hier niet meer; je moet ze opnieuw toevoegen. Snelkoppelingen op het bureaublad, in Kopiëren naar en in het snelmenu vragen mogelijk eerst voordat ze starten.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>De AI-sleutels en de toestemming voor Portal AI Host die op deze pc zijn opgeslagen werken hier niet meer en je moet ze opnieuw toevoegen. Snelkoppelingen op het bureaublad, in Verzenden naar en in het rechtermuisknopmenu vragen mogelijk eerst om bevestiging voordat ze worden uitgevoerd.
 
 Het oude bestand krijgt een andere naam en blijft bewaard. Er wordt niets verwijderd.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Je kunt je sleutels nu opnieuw toevoegen. Het oude bestand is bewaard als "{0}".</value></data>
@@ -3736,6 +3736,6 @@ Die van jou opslaan? De andere versie blijft als kopie bewaard.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Laatste goede sleutels gebruiken</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Haalt de sleutels van vóór de laatste wijziging terug. Het bestand dat niet opengaat, blijft bewaard</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>De laatste goede sleutels zijn terug. Het andere bestand is bewaard als "{0}". Heb je als laatste een sleutel gewijzigd, voeg die dan opnieuw toe.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Maak op een werk-pc eerst verbinding met het bedrijfsnetwerk en probeer het opnieuw: misschien gaan de sleutels nog open. Als je het oude bestand zijn naam teruggeeft, werkt het weer als voorheen.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Maak op een werk-pc eerst verbinding met het bedrijfsnetwerk en probeer het opnieuw: de sleutels gaan misschien nog open. Als je het oude bestand weer de oorspronkelijke naam geeft, werkt het als voorheen.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Deze snelkoppeling is intussen verwijderd, dus er is niets gewijzigd.</value></data>
 </root>

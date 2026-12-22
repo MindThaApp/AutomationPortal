@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Rien à annuler : l'apparence est la même qu'avant votre premier changement</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Repartir de zéro…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Repartir de zéro</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Met de côté l'ancien fichier de clés pour que vous puissiez ajouter de nouveau vos clés</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Met de côté l'ancien fichier de clés enregistrées pour vous permettre d'ajouter de nouveau vos clés</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Repartir de zéro avec de nouvelles clés ?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Les clés d'IA et l'autorisation de Portal AI Host enregistrées sur ce PC ne fonctionneront plus ici ; vous devrez les ajouter de nouveau. Les raccourcis du bureau, d'« Envoyer vers » et du menu contextuel demanderont peut-être avant de s'exécuter.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Les clés d'IA et l'autorisation de Portal AI Host enregistrées sur ce PC cessent de fonctionner ici, et vous devez les ajouter de nouveau. Les raccourcis sur le bureau, dans « Envoyer vers » et dans le menu contextuel peuvent demander confirmation avant de s'exécuter.
 
 L'ancien fichier est renommé et conservé. Rien n'est supprimé.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Vous pouvez maintenant ajouter de nouveau vos clés. L'ancien fichier a été gardé sous le nom « {0} ».</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Vous pouvez maintenant ajouter de nouveau vos clés. L'ancien fichier a été conservé sous le nom « {0} ».</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Le dossier de votre bibliothèque est introuvable</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal a cherché dans
 {0}
@@ -3736,6 +3736,6 @@ Enregistrer la vôtre ? L'autre version est gardée en copie.</value></data>
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Utiliser les dernières bonnes clés</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Rétablit les clés d'avant le dernier changement. Le fichier qui ne s'ouvre pas est conservé</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Les dernières bonnes clés sont rétablies. L'autre fichier a été gardé sous « {0} ». Si vous veniez de changer une clé, ajoutez-la de nouveau.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Sur un PC professionnel, connectez-vous d'abord au réseau de l'entreprise et réessayez : les clés peuvent encore s'ouvrir. Si vous redonnez son nom à l'ancien fichier, il fonctionne comme avant.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Sur un PC professionnel, connectez-vous d'abord au réseau de l'entreprise et réessayez : les clés peuvent encore s'ouvrir. Si vous redonnez son ancien nom au fichier, il fonctionne comme avant.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Ce raccourci a été supprimé entre-temps ; rien n'a été modifié.</value></data>
 </root>

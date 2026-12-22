@@ -109,14 +109,14 @@
     <value>Voorwaarden kunnen alleen worden gebruikt waar een vergelijking wordt verwacht.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Afbeelding op het klembord</value></data>
-  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" is opgeslagen door een nieuwere versie van Automation Portal, dus deze versie wijzigt het niet. Werk Automation Portal bij om wijzigingen te maken.</value></data>
-  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} bibliotheekbestanden zijn opgeslagen door een nieuwere versie van Automation Portal, dus deze versie wijzigt ze niet. Werk Automation Portal bij om wijzigingen te maken.</value></data>
-  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" kan nu niet worden gelezen, dus Automation Portal wijzigt het niet. Sluit wat het bestand open heeft en probeer het opnieuw.</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" is opgeslagen door een nieuwere versie van Automation Portal, dus deze versie wijzigt het niet. Werk Automation Portal bij om wijzigingen aan te brengen.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} bibliotheekbestanden zijn opgeslagen door een nieuwere versie van Automation Portal, dus deze versie wijzigt ze niet. Werk Automation Portal bij om wijzigingen aan te brengen.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" kan nu niet worden gelezen, dus Automation Portal wijzigt het niet. Sluit programma's die het geopend hebben en probeer het opnieuw.</value></data>
   <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" is beschadigd. Er is een kopie bewaard als "{1}".</value></data>
   <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" is beschadigd en kon niet worden gekopieerd, dus Automation Portal wijzigt het niet.</value></data>
-  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Je opgeslagen sleutels kunnen niet worden ontgrendeld met dit Windows-account, dus Automation Portal wijzigt ze niet. Wil je opnieuw beginnen, hernoem dan "{0}" en voeg je sleutels opnieuw toe.</value></data>
-  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Je opgeslagen sleutels zijn beschadigd, dus Automation Portal wijzigt ze niet. Wil je opnieuw beginnen, hernoem dan "{0}" en voeg je sleutels opnieuw toe.</value></data>
-  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" is gemaakt met een nieuwere versie van Automation Portal. Werk Automation Portal bij om het uit te voeren of te wijzigen.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Je opgeslagen sleutels kunnen niet worden ontgrendeld met dit Windows-account, dus Automation Portal wijzigt ze niet. Om opnieuw te beginnen hernoem je "{0}" en voeg je je sleutels opnieuw toe.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Je opgeslagen sleutels zijn beschadigd, dus Automation Portal wijzigt ze niet. Om opnieuw te beginnen hernoem je "{0}" en voeg je je sleutels opnieuw toe.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" is gemaakt met een nieuwere versie van Automation Portal. Werk Automation Portal bij om de snelkoppeling uit te voeren of te wijzigen.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>opgeslagen door een nieuwere versie van Automation Portal. Werk Automation Portal bij om deze hier te gebruiken.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" bevat een opgeslagen waarde die deze versie niet kan lezen. De waarde blijft zoals die is.</value></data>
   <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" is beschadigd. Er is een kopie bewaard als "{1}" en de laatste goede versie als "{2}".</value></data>
@@ -124,14 +124,14 @@
   <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>De map van je bibliotheek is nu niet te vinden, dus wijzigingen kunnen niet worden opgeslagen. Sluit het station weer aan of zet de map terug. Automation Portal blijft tonen wat het had.</value></data>
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" is intussen gewijzigd door een andere pc of een ander programma, dus je wijziging is niet opgeslagen. De nieuwe versie wordt nu getoond. Controleer die en probeer het opnieuw.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Je automatiseringen zijn op deze pc gepauzeerd, omdat "{0}" is opgeslagen door een nieuwere versie van Automation Portal. Werk Automation Portal bij om ze hier te gebruiken.</value></data>
-  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Verlopen herinneringen in een bestand dat een nieuwere versie heeft opgeslagen: {0}. Werk Automation Portal bij om ze te zien.</value></data>
-  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Je opgeslagen sleutels zijn leesbaar, dus opnieuw beginnen is niet nodig.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Achterstallige herinneringen in een bestand dat een nieuwere versie heeft opgeslagen: {0}. Werk Automation Portal bij om ze te bekijken.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Je opgeslagen sleutels zijn leesbaar, dus er valt niets opnieuw te beginnen.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": dit item is intussen verwijderd op een andere pc of door een ander programma, dus je wijziging is niet opgeslagen.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>De map van je bibliotheek is niet gevonden, dus je snelkoppelingen kunnen niet worden getoond en er wordt niets opgeslagen. Sluit het station weer aan of zet de map terug, of kies in Alle snelkoppelingen wat je wilt doen.</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>De map van je bibliotheek is terug, maar de inhoud is anders. Wat hier eerst was, is bewaard: gewijzigde snelkoppelingen in de versiegeschiedenis, ontbrekende in Onlangs verwijderd.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>De map van je bibliotheek is terug, maar de inhoud is anders. Wat hier eerder was, is bewaard: gewijzigde snelkoppelingen in Versiegeschiedenis, ontbrekende in Recent verwijderd.</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>De andere lijsten zijn bewaard als {0}.</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Iets in "{0}" is hier en elders tegelijk gewijzigd. Je wijziging is opgeslagen. De andere versie is bewaard als "{1}".</value></data>
-  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" is hier en elders tegelijk gewijzigd. Je wijziging is opgeslagen. De andere versie staat in de versiegeschiedenis.</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" is hier en elders tegelijk gewijzigd. Je wijziging is opgeslagen. De andere versie staat in de Versiegeschiedenis.</value></data>
   <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" is intussen elders gewijzigd en die versie kon niet worden bewaard. Je wijziging is daarom nog niet opgeslagen. Probeer het zo opnieuw.</value></data>
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows kan je opgeslagen sleutels nu niet ontgrendelen, dus Automation Portal wijzigt ze niet. Meld je opnieuw aan of maak verbinding met het bedrijfsnetwerk en probeer het opnieuw.</value></data>
 </root>

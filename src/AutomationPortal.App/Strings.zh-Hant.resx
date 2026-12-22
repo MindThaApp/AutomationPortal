@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>沒有可還原的內容：外觀與第一次變更之前相同</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>重新開始…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>重新開始</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>將舊的金鑰檔案放到一旁，讓您再次新增金鑰</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>將舊的已儲存金鑰檔案放到一旁，讓您再次新增金鑰</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>用新金鑰重新開始？</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此電腦上儲存的 AI 金鑰和 Portal AI Host 權限將在此失效，您需要再次新增。桌面、「傳送到」和右鍵選單中的捷徑在執行前可能會詢問。
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此電腦上儲存的 AI 金鑰和 Portal AI Host 權限將在此停止運作，您需要再次新增。桌面、「傳送到」和右鍵選單中的捷徑在執行前可能會先詢問。
 
 舊檔案會重新命名並保留。不會刪除任何內容。</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>現在可以再次新增金鑰。舊檔案已保留為「{0}」。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>現在您可以再次新增金鑰了。舊檔案已保留為「{0}」。</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>找不到您的資料庫資料夾</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal 尋找的位置：
 {0}
@@ -3736,6 +3736,6 @@
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>使用最後可用的金鑰</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>還原上次變更之前的金鑰。無法開啟的檔案會保留</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最後可用的金鑰已還原。另一個檔案已保留為「{0}」。如果您剛變更過某個金鑰，請重新新增。</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在公司電腦上，請先連線到公司網路再試一次：金鑰可能仍能開啟。如果將舊檔案改回原名，它會像以前一樣運作。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在公司電腦上，請先連線到公司網路再試一次：金鑰可能仍可開啟。如果將舊檔案改回原名，它會像以前一樣正常運作。</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>此捷徑同時被刪除，因此未做任何變更。</value></data>
 </root>

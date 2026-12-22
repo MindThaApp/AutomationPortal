@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Нечего отменять: внешний вид такой же, как до первого изменения</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Начать заново…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Начать заново</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Откладывает старый файл ключей, чтобы вы могли добавить ключи снова</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Откладывает старый файл сохранённых ключей, чтобы вы могли добавить их снова</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Начать заново с новыми ключами?</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Ключи ИИ и разрешение Portal AI Host, сохранённые на этом компьютере, перестанут здесь работать, и их нужно будет добавить снова. Ярлыки на рабочем столе, в меню «Отправить» и в контекстном меню могут спрашивать перед запуском.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Ключи ИИ и разрешение Portal AI Host, сохранённые на этом компьютере, перестанут здесь работать, и их нужно будет добавить снова. Ярлыки на рабочем столе, в меню «Отправить» и в контекстном меню могут запрашивать подтверждение перед запуском.
 
 Старый файл переименовывается и сохраняется. Ничего не удаляется.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Теперь можно снова добавить ключи. Старый файл сохранён как «{0}».</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Теперь вы можете снова добавить ключи. Старый файл сохранён как «{0}».</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Папка библиотеки не найдена</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal искал здесь:
 {0}
@@ -3736,6 +3736,6 @@
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Использовать последние рабочие ключи</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Возвращает ключи, какими они были до последнего изменения. Файл, который не открывается, сохраняется</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Последние рабочие ключи возвращены. Другой файл сохранён как «{0}». Если вы только что меняли ключ, добавьте его снова.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>На рабочем компьютере сначала подключитесь к рабочей сети и попробуйте ещё раз: ключи, возможно, откроются. Если вернуть старому файлу прежнее имя, он будет работать как раньше.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>На рабочем компьютере сначала подключитесь к рабочей сети и попробуйте снова: ключи, возможно, ещё откроются. Если вернуть старому файлу прежнее имя, он будет работать как прежде.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Этот ярлык тем временем удалён, поэтому ничего не изменено.</value></data>
 </root>

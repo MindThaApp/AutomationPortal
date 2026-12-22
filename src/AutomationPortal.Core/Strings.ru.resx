@@ -109,18 +109,18 @@
     <value>Условия можно использовать только там, где ожидается сравнение.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Изображение в буфере обмена</value></data>
-  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>Файл «{0}» сохранён более новой версией Automation Portal, поэтому эта версия не будет его менять. Чтобы внести изменения, обновите Automation Portal.</value></data>
-  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>Файлы библиотеки ({0}) сохранены более новой версией Automation Portal, поэтому эта версия не будет их менять. Чтобы внести изменения, обновите Automation Portal.</value></data>
-  <data name="StoreGuard_CantRead" xml:space="preserve"><value>Файл «{0}» сейчас не удаётся прочитать, поэтому Automation Portal не будет его менять. Закройте программы, в которых он открыт, и попробуйте снова.</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>Файл «{0}» был сохранён в более новой версии Automation Portal, поэтому эта версия не будет его изменять. Чтобы внести изменения, обновите Automation Portal.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>Файлы библиотеки ({0}) были сохранены в более новой версии Automation Portal, поэтому эта версия не будет их изменять. Чтобы внести изменения, обновите Automation Portal.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>Сейчас не удаётся прочитать «{0}», поэтому Automation Portal не будет его изменять. Закройте всё, где этот файл открыт, и попробуйте снова.</value></data>
   <data name="StoreGuard_Damaged" xml:space="preserve"><value>Файл «{0}» повреждён. Копия сохранена как «{1}».</value></data>
-  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>Файл «{0}» повреждён, и сделать копию не удалось, поэтому Automation Portal не будет его менять.</value></data>
-  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Сохранённые ключи нельзя открыть с этой учётной записью Windows, поэтому Automation Portal не будет их менять. Чтобы начать заново, переименуйте «{0}» и добавьте ключи ещё раз.</value></data>
-  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Сохранённые ключи повреждены, поэтому Automation Portal не будет их менять. Чтобы начать заново, переименуйте «{0}» и добавьте ключи ещё раз.</value></data>
-  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>«{0}»: создано в более новой версии Automation Portal. Чтобы запустить или изменить, обновите Automation Portal.</value></data>
-  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>сохранено более новой версией Automation Portal. Чтобы использовать здесь, обновите Automation Portal.</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>Файл «{0}» повреждён, и создать копию не удалось, поэтому Automation Portal не будет его изменять.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Сохранённые ключи не удаётся разблокировать с этой учётной записью Windows, поэтому Automation Portal не будет их изменять. Чтобы начать заново, переименуйте «{0}» и добавьте ключи снова.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Сохранённые ключи повреждены, поэтому Automation Portal не будет их изменять. Чтобы начать заново, переименуйте «{0}» и добавьте ключи снова.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>«{0}» создан в более новой версии Automation Portal. Чтобы запустить или изменить его, обновите Automation Portal.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>сохранена в более новой версии Automation Portal. Чтобы использовать её здесь, обновите Automation Portal.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>В файле «{0}» есть сохранённое значение, которое эта версия не может прочитать. Оно оставлено как есть.</value></data>
   <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>Файл «{0}» повреждён. Копия сохранена как «{1}», а последняя исправная версия — как «{2}».</value></data>
-  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>До этого старые элементы не удаляются.</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>До тех пор старые элементы не удаляются.</value></data>
   <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Папка библиотеки сейчас не найдена, поэтому изменения сохранить нельзя. Подключите диск снова или верните папку на место. Automation Portal продолжает показывать то, что было загружено.</value></data>
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>Тем временем «{0}» изменил другой компьютер или программа, поэтому ваше изменение не сохранено. Сейчас показана новая версия. Проверьте её и попробуйте снова.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Автоматизации на этом компьютере приостановлены, потому что файл «{0}» сохранён более новой версией Automation Portal. Чтобы использовать их здесь, обновите Automation Portal.</value></data>
@@ -128,10 +128,10 @@
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Сохранённые ключи читаются, начинать заново не нужно.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>«{0}»: этот элемент тем временем удалён на другом компьютере или другой программой, поэтому ваше изменение не сохранено.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Папка библиотеки не найдена, поэтому ярлыки не показаны и ничего не сохраняется. Подключите диск снова или верните папку на место либо выберите, что делать, в разделе «Все ярлыки».</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Папка библиотеки снова на месте, но её содержимое другое. То, что было здесь раньше, сохранено: изменённые ярлыки — в истории версий, недостающие — в «Недавно удалённых».</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Папка библиотеки вернулась, но её содержимое отличается. Прежнее содержимое сохранено: изменённые ярлыки — в Истории версий, недостающие — в «Недавно удалённых».</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Остальные списки сохранены как {0}.</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Что-то в файле «{0}» изменено одновременно здесь и в другом месте. Ваше изменение сохранено. Другая версия сохранена как «{1}».</value></data>
-  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>«{0}»: изменено одновременно здесь и в другом месте. Ваше изменение сохранено. Другая версия — в истории версий.</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>«{0}» был изменён одновременно здесь и в другом месте. Ваше изменение сохранено. Другая версия находится в Истории версий.</value></data>
   <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>Тем временем «{0}» изменено в другом месте, и сохранить ту версию не удалось. Поэтому ваше изменение ещё не сохранено. Попробуйте чуть позже.</value></data>
-  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows сейчас не может открыть сохранённые ключи, поэтому Automation Portal не будет их менять. Войдите в систему снова или подключитесь к рабочей сети и попробуйте ещё раз.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows сейчас не может разблокировать сохранённые ключи, поэтому Automation Portal не будет их изменять. Войдите в систему снова или подключитесь к рабочей сети и попробуйте ещё раз.</value></data>
 </root>

@@ -3678,12 +3678,12 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>वापस लेने के लिए कुछ नहीं: रूप-रंग पहले बदलाव से पहले जैसा ही है</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>फिर से शुरू करें…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>फिर से शुरू करें</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>कुंजियों की पुरानी फ़ाइल अलग रख देता है, ताकि आप अपनी कुंजियाँ फिर से जोड़ सकें</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>सहेजी गई कुंजियों की पुरानी फ़ाइल अलग रख देता है, ताकि आप अपनी कुंजियाँ फिर से जोड़ सकें</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>नई कुंजियों के साथ फिर से शुरू करें?</value></data>
   <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>इस PC पर सहेजी गई AI कुंजियाँ और Portal AI Host की अनुमति यहाँ काम करना बंद कर देंगी और आपको उन्हें फिर से जोड़ना होगा। डेस्कटॉप, Send to और राइट-क्लिक मेनू के शॉर्टकट चलने से पहले पूछ सकते हैं।
 
 पुरानी फ़ाइल का नाम बदलकर उसे रखा जाता है। कुछ भी हटाया नहीं जाता।</value></data>
-  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>अब आप अपनी कुंजियाँ फिर से जोड़ सकते हैं। पुरानी फ़ाइल "{0}" नाम से रखी गई है।</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>अब आप अपनी कुंजियाँ फिर से जोड़ सकते हैं। पुरानी फ़ाइल "{0}" के रूप में रखी गई है।</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर नहीं मिला</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal ने यहाँ देखा:
 {0}
@@ -3736,6 +3736,6 @@
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>आख़िरी सही कुंजियाँ इस्तेमाल करें</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>आख़िरी बदलाव से पहले की कुंजियाँ वापस लाता है। जो फ़ाइल नहीं खुलती उसे रखा जाता है</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>आख़िरी सही कुंजियाँ वापस आ गई हैं। दूसरी फ़ाइल "{0}" नाम से रखी गई है। अगर आपने हाल में कोई कुंजी बदली थी, तो उसे फिर से जोड़ें।</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>काम वाले PC पर पहले काम के नेटवर्क से जुड़कर फिर कोशिश करें: कुंजियाँ शायद अब भी खुल जाएँ। पुरानी फ़ाइल का नाम वापस पहले जैसा कर दें, तो वह पहले की तरह काम करेगी।</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>काम वाले PC पर पहले काम के नेटवर्क से जुड़कर फिर कोशिश करें: कुंजियाँ शायद अब भी खुल जाएँ। यदि आप पुरानी फ़ाइल का नाम वापस पहले जैसा कर दें, तो वह पहले की तरह काम करेगी।</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>इस बीच यह शॉर्टकट हटा दिया गया, इसलिए कुछ भी नहीं बदला गया।</value></data>
 </root>

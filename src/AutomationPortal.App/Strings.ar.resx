@@ -3678,11 +3678,11 @@
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>لا شيء للتراجع عنه: المظهر مطابق لما كان قبل أول تغيير</value></data>
   <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>البدء من جديد…</value></data>
   <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>البدء من جديد</value></data>
-  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>يضع ملف المفاتيح القديم جانبًا لتتمكن من إضافة مفاتيحك مرة أخرى</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>يضع ملف المفاتيح المحفوظة القديم جانبًا لتتمكن من إضافة مفاتيحك مرة أخرى</value></data>
   <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>البدء من جديد بمفاتيح جديدة؟</value></data>
-  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>ستتوقف مفاتيح الذكاء الاصطناعي وإذن Portal AI Host المحفوظة على هذا الكمبيوتر عن العمل هنا، وستحتاج إلى إضافتها مرة أخرى. قد تسألك الاختصارات على سطح المكتب وفي «إرسال إلى» وفي قائمة النقر بالزر الأيمن قبل تشغيلها.
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>ستتوقف مفاتيح الذكاء الاصطناعي وإذن Portal AI Host المحفوظة على هذا الكمبيوتر عن العمل هنا، وستحتاج إلى إضافتها مرة أخرى. قد تطلب الاختصارات على سطح المكتب وفي «إرسال إلى» وفي قائمة النقر بزر الماوس الأيمن التأكيد قبل تشغيلها.
 
-يُعاد تسمية الملف القديم ويُحتفظ به. لا يُحذف أي شيء.</value></data>
+تُعاد تسمية الملف القديم ويُحتفظ به. لا يُحذف أي شيء.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>يمكنك الآن إضافة مفاتيحك مرة أخرى. احتُفظ بالملف القديم باسم "{0}".</value></data>
   <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>لم يُعثر على مجلد مكتبتك</value></data>
   <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>بحث Automation Portal في:
@@ -3736,6 +3736,6 @@
   <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>استخدام آخر مفاتيح سليمة</value></data>
   <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>يعيد المفاتيح كما كانت قبل آخر تغيير. يُحتفظ بالملف الذي لا يمكن فتحه</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>عادت آخر المفاتيح السليمة. احتُفظ بالملف الآخر باسم "{0}". إذا كنت قد غيّرت مفتاحًا للتو، فأضفه مرة أخرى.</value></data>
-  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>على كمبيوتر العمل، اتصل بشبكة العمل أولًا ثم حاول مرة أخرى: قد تظل المفاتيح قابلة للفتح. إذا أعدت إلى الملف القديم اسمه، فسيعمل كما كان.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>على كمبيوتر العمل، اتصل بشبكة العمل أولًا ثم حاول مرة أخرى: قد تظل المفاتيح قابلة للفتح. إذا أعدت تسمية الملف القديم إلى اسمه السابق، فسيعمل كما كان من قبل.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>حُذف هذا الاختصار في هذه الأثناء، لذلك لم يتغيّر شيء.</value></data>
 </root>
