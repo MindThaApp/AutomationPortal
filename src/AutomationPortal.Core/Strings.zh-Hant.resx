@@ -136,10 +136,10 @@
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows 目前無法解鎖您儲存的金鑰，因此 Automation Portal 不會變更它們。請重新登入或連線到公司網路，然後再試一次。</value></data>
   <data name="StoreGuard_LibraryNotInFolder" xml:space="preserve"><value>資料庫資料夾存在，但裡面沒有您的資料庫。它可能仍在同步。在它恢復之前，無法儲存任何內容。</value></data>
   <data name="StoreGuard_LibraryComingBack" xml:space="preserve"><value>資料庫資料夾已恢復。等不再有新內容進入後，Automation Portal 會重新使用它。在此之前無法儲存任何內容。</value></data>
-  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>資料庫資料夾已恢復，但 Automation Portal 無法保留先前內容的複本，因此暫不使用該資料夾。請檢查磁碟機是否已滿或為唯讀。</value></data>
+  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>資料庫資料夾已恢復，但 Automation Portal 無法保留先前內容的複本，因此暫不使用該資料夾。請檢查該磁碟機和此電腦本身的磁碟機是否已滿或為唯讀。</value></data>
   <data name="StoreGuard_LibraryUnknownCantRead" xml:space="preserve"><value>目前無法讀取您的設定，因此 Automation Portal 不知道您的資料庫在哪裡。在能夠讀取之前，不會執行自動化，也不會儲存任何內容。請關閉正在使用 settings.json 的程式。</value></data>
   <data name="StoreGuard_LibraryUnknownNewer" xml:space="preserve"><value>您的設定是由較新版本的 Automation Portal 儲存的，因此此版本不知道您的資料庫在哪裡。不會執行自動化，也不會儲存任何內容。若要在此使用您的資料庫，請更新 Automation Portal。</value></data>
-  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>您的設定檔已損壞，因此 Automation Portal 無法確定您的資料庫在哪裡。在「所有捷徑」中選擇它之前，不會執行自動化，也不會儲存任何內容。</value></data>
+  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>您的設定檔遺失或已損壞，因此 Automation Portal 無法確定您的資料庫在哪裡。在「所有捷徑」中選擇它之前，不會執行自動化，也不會儲存任何內容。</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>您的資料庫似乎在兩台電腦上同時被變更，同步應用程式建立了一個複本：{0}。Automation Portal 不會動它。如果缺少您儲存過的內容，可能就在該複本中。</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>以下捷徑沒有隨資料庫資料夾一起恢復，現在位於「最近刪除」中：{0}。</value></data>
 </root>

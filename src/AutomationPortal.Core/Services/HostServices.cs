@@ -61,6 +61,9 @@ public sealed class Reminder
     public string Title { get; set; } = "";
     public string? Body { get; set; }
     public Guid? ShortcutIdToRun { get; set; }
+    /// <summary>When it was first due, while it waits for the library so its shortcut can run; null otherwise. <see cref="When"/> is the next look then.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? FirstDue { get; set; }
     public bool Sound { get; set; } = true;
     /// <summary>The newest item format this version can read.</summary>
     public const int CurrentSchemaVersion = 1;

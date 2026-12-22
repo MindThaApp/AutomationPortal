@@ -10,7 +10,8 @@ namespace AutomationPortal.Core;
 /// A file that exists but can't be read is never treated as empty: the previous in-memory data is kept and writes to that file are refused until a reload can read it.
 /// A file saved by a newer version is shown as far as it can be read and never written (<see cref="StoreGuard"/>).
 /// </summary>
-public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
+/// <remarks>Names <see cref="IShortcutLibrary"/> itself: a member the base class doesn't have, like <see cref="WhyReadOnly(LibraryChange)"/>, would otherwise never be reached through it.</remarks>
+public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary, IDisposable
 {
     private const LibraryChange All = LibraryChange.Shortcuts | LibraryChange.Folders | LibraryChange.Automations | LibraryChange.Snippets;
 
@@ -99,7 +100,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         if (_watch) ScheduleReload(FolderCheckMs);
     }
 
-    /// <summary>Makes the library folder where it should be, empty. Only for a person who chose to start a new library. Changes nothing that is there.</summary>
+    /// <summary>Makes the library folder where it should be. Only for a person who chose to start a new library, or to use a folder that holds only lists. Changes nothing that is there.</summary>
     public void CreateLibraryFolder()
     {
         try { Directory.CreateDirectory(_paths.ShortcutsFolder); }
@@ -362,7 +363,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                     // One more shortcut or list since the last look: it is still filling.
                     var arrived = string.Join("|", map.Keys.Order()) + "|" + (_awaitedLists.Count - seenLists.Count);
                     if (arrived != _arrived) { _arrived = arrived; _arrivedAt = Environment.TickCount64; }
-                    var wait = _awaitedLists.Except(seenLists, StringComparer.OrdinalIgnoreCase).Any(f => !File.Exists(f)) ? 10L * ArrivalWaitMs : ArrivalWaitMs;
+                    var wait = _awaitedLists.Except(seenLists, StringComparer.OrdinalIgnoreCase).Any(f => !File.Exists(f)) ? 2L * ArrivalWaitMs : ArrivalWaitMs;
                     var stopped = Environment.TickCount64 - _arrivedAt >= wait;
                     var deleted = stopped ? RecentlyDeleted.List() : new List<DeletedShortcut>();
                     foreach (var s in missing)
@@ -454,8 +455,8 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     /// <summary>How often to look for a library folder that is gone.</summary>
     internal int FolderCheckMs { get; set; } = 5000;
 
-    /// <summary>How long nothing more may arrive in a folder that came back before a shortcut that isn't in it counts as deleted; ten times that while a list isn't there either.</summary>
-    internal int ArrivalWaitMs { get; set; } = 60_000;
+    /// <summary>How long nothing more may arrive in a folder that came back before a shortcut that isn't in it counts as deleted; twice that while a list isn't there either.</summary>
+    internal int ArrivalWaitMs { get; set; } = 5 * 60_000;
 
     private Snapshot ReadAll(Dictionary<string, Shortcut> prevByFile, Dictionary<string, string> known, bool first)
     {

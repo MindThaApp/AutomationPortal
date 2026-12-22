@@ -19,6 +19,17 @@ public sealed class AutomationPortalPaths
     /// <summary>True when the folder holds a library: the app always makes "shortcuts" in one. Anything else would look like an empty library.</summary>
     public static bool HoldsLibrary(string folder) => Directory.Exists(Path.Combine(folder, "shortcuts"));
 
+    /// <summary>
+    /// True when "shortcuts" isn't there but folders, automations or snippets are. Some backup and clean-up tools drop empty folders, so it may
+    /// be the library of someone without shortcuts; it may also still be syncing. Only for a person to decide.
+    /// </summary>
+    public static bool HoldsOnlyLists(string folder)
+    {
+        bool Any<T>(string name, int version) => StoreGuard.ReadList<T>(Path.Combine(folder, name), version).Content is { Problem: SettingsLoadProblem.None, Value.Count: > 0 };
+        return !HoldsLibrary(folder) && (Any<Snippet>("snippets.json", Snippet.CurrentSchemaVersion) || Any<Automation>("automations.json", Automation.CurrentSchemaVersion)
+            || Any<ShortcutFolder>("folders.json", ShortcutFolder.CurrentSchemaVersion));
+    }
+
     internal LibraryFolderState LookAtLibrary() =>
         SettingsProblem != SettingsLoadProblem.None ? LibraryFolderState.SettingsUnreadable
         : HoldsLibrary(LibraryFolder) ? LibraryFolderState.Ready
