@@ -3800,17 +3800,189 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>A alteração foi desfeita.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Todas as {0} alterações foram desfeitas.</value></data>
   <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Nada foi desfeito</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{0} de {1} alterações desfeitas</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Alterações desfeitas: {0} de {1}</value></data>
   <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Não desfeito:</value></data>
   <data name="RunResultText_AndMore" xml:space="preserve"><value>…e mais {0}. Veja os detalhes para a lista completa.</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>Hoje</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Ontem</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>movido para {0}</value></data>
-  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>renomeado de {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>renomeado do nome antigo</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>nome anterior: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>renomeado</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>criado em {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>enviado para a Lixeira</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>excluído</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>substituído em {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>alterado em {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Excluir</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Continuar</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Resultados da pesquisa</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Adicionar {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" não foi concluído</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Antes de parar, {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplicar</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Renomear</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Fixar</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Desafixar</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Tecla de atalho…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Não foi possível salvar</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} cópia</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} cópia {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Não foi possível duplicar</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Nome</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Já existe um atalho chamado "{0}". Escolha outro nome.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Tecla de atalho</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Limpar</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Não foi possível adicionar à área de trabalho</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Atalho do Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Não foi possível exportar</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>O Automation Portal não conseguiu salvar o arquivo. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Mover "{0}" para Excluídos recentemente? Ele fica guardado neste PC por {1} dias para que você possa restaurá-lo até lá.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Uma automação o utiliza. Ela permanece na sua lista, mas não será executada enquanto o atalho estiver excluído. Restaurar o atalho faz com que funcione novamente.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automações o utilizam. Elas permanecem na sua lista, mas não serão executadas enquanto o atalho estiver excluído. Restaurar o atalho faz com que funcionem novamente.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Não foi possível excluir o atalho</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" excluído.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Ele permanece em Excluídos recentemente por {0} dias.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Algo deu errado ao desfazer: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Algo deu errado ao desfazer: {0} Veja os detalhes para saber o que foi restaurado.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, expande para {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, expande para {1}, desativado</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(sem código curto ainda)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(vazio)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Todos os trechos</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Excluir o trecho "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Digite o código curto que deseja usar, como ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Um código curto não pode conter espaços.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Você já tem um trecho com o código curto {0}. Escolha outro.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(o que você copiou por último)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Inserir</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>O que o Automation Portal deve perguntar a você? (por exemplo: Nome)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Não instalado</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Instalado</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Em execução</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Controle desativado</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Ative "Permitir que o Automation Portal e outros aplicativos controlem o Desk Pal" nas Configurações do Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Ative "Permitir links de outros aplicativos" no Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Começa às 08:00, altere depois</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Quando eu conectar ao Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Qualquer rede ou uma escolhida</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Todos os dias às {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Nos dias úteis às {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Nos fins de semana às {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>A cada {0} às {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" altera arquivos neste PC. Etapas que fazem isso: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" clica e digita em outros aplicativos neste PC. Etapas que fazem isso: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" altera arquivos e clica e digita em outros aplicativos neste PC. Etapas que fazem isso: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Digite um nome primeiro.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Ele receberia este item:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Ele receberia estes {0} itens:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Ele receberia este texto:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>O que ele faria:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Não executar</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Não executar ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Todos os arquivos (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Digite um número</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Não foi possível encontrar sua localização agora. Tente novamente ou digite os números aqui.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Quando outro aplicativo solicita executar um dos seus atalhos, o Automation Portal pergunta primeiro. Quando você marca "Não perguntar novamente", esse aplicativo executa o atalho sem perguntar.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Remover {0} dos aplicativos autorizados a executar atalhos</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>um atalho excluído</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} executa "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Perguntar novamente quando {0} executar {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Rápido: respostas rápidas com o menor custo.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Melhor: as respostas mais completas, porém mais lentas e caras.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Inteligente: bom equilíbrio entre qualidade e velocidade. Recomendado.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Não foi possível alterar</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Sua biblioteca foi salva em:
+{0}
+
+Para trazer os atalhos de volta depois, use "Restaurar de um backup" nas Configurações.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Não foi possível fazer backup da sua biblioteca</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>O OneDrive não foi encontrado</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Não permitido em uma execução de teste</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Esta execução usa uma raiz de dados de teste, portanto a biblioteca só pode ser movida para uma pasta dentro dela.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+já contém arquivos. Escolha uma pasta vazia ou uma pasta que já contenha uma biblioteca do Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>O Automation Portal usará os atalhos que já estão em
+{0}
+
+Seus atalhos atuais permanecem onde estão. As automações ficam pausadas até você reativá-las em Automações, para que você possa verificar as automações dessa biblioteca primeiro.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>O Automation Portal copiará seus atalhos para
+{0}
+
+e passará a usar essa pasta. Sua cópia atual permanece onde está como backup.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Não foi possível copiar seus atalhos</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+O Automation Portal continua usando sua biblioteca atual.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Requer {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Adicionado</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Adicionar…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Em breve: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" adicionado aos seus atalhos.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" adicionado aos seus atalhos. Você já tinha um chamado "{1}", então este recebeu um novo nome.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (não disponível neste PC)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Atenção: este atalho inclui {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Este atalho ainda não tem etapas.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Algumas perguntas rápidas para que este atalho funcione para você.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Atalho do Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Não foi possível abrir esse arquivo</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Configurar {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Adicionar sem agendar ainda</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Funciona nas imagens que você escolher ou enviar. Escolha "Mostrar o que faria" para selecionar algumas e ver os novos arquivos que seriam criados. Nada é alterado.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Adicionar e ativar</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Escolher…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Escolher a pasta</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>escolher uma pasta</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Em que horário</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>às</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Digite o horário no formato 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Prévia agora:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Não foi possível adicionar</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Adicionado, mas não foi possível ativar o agendamento</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 arquivo de atalho foi deixado intacto porque o Automation Portal não conseguiu lê-lo. Os detalhes estão no registro.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} arquivos de atalho foram deixados intactos porque o Automation Portal não conseguiu lê-los. Os detalhes estão no registro.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Não foi possível executar esse atalho</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Não foi possível encontrar esse atalho</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>O Automation Portal não tem um atalho chamado "{0}". Ele pode ter sido renomeado ou excluído.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Um link pediu para executar "{0}". Os links estão desativados em Configurações › Links, portanto ele não foi executado.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Um link ou outro aplicativo quer executar seu atalho "{0}". O Windows não informa ao Automation Portal qual aplicativo ou página enviou isso, portanto continue apenas se confiar na origem.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Um link ou outro aplicativo quer executar seu atalho "{0}"{1} O Windows não informa ao Automation Portal qual aplicativo ou página enviou isso, portanto continue apenas se confiar na origem.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Por isso desta vez perguntamos primeiro.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>O texto parece um arquivo ou pasta neste PC. As etapas que trabalham com arquivos o utilizariam.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Este atalho clica e digita em outros aplicativos.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>com este texto:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…e mais {0}</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>com este arquivo:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>com estes arquivos:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>e com este arquivo:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>e com estes arquivos:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" não foi executado</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Você optou por não executá-lo novamente.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" não iniciou: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Não foi possível adicionar o atalho</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Um link ou outro aplicativo quer adicionar um atalho a partir deste arquivo:
+
+{0}
+
+O Automation Portal irá abri-lo e mostrar o que o atalho faz antes de adicionar qualquer coisa. Continue apenas se confiar na origem.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Abrir</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Não foi possível abrir o arquivo</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>O Automation Portal não conseguiu ler "{0}". Verifique se o arquivo ainda existe.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" tem 1 etapa. Adicionar aos seus atalhos?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" tem {1} etapas. Adicionar aos seus atalhos?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Atenção: inclui {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" agora está nos seus atalhos.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" agora está nos seus atalhos. Você já tinha um chamado "{1}", então este recebeu um novo nome.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" inclui {1}. Mantenha-o apenas se confiar na origem.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>a tecla de atalho {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>o nome de Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>uma entrada nos menus Enviar para e de clique com o botão direito</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Ativar os extras?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" veio com {1}. Eles estão desativados por enquanto. Ativá-los?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Deixar desativado</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>O nome de Quick Run "{0}" já está sendo usado por outro atalho.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Alguns extras permaneceram desativados</value></data>
 </root>

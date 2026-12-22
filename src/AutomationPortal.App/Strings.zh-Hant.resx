@@ -3813,4 +3813,176 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已刪除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被取代</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被變更</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>新增</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>刪除</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>儲存</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>繼續</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>搜尋結果</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>新增「{0}」</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>「{0}」未能完成</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>在停止前，它{0}。</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>重新命名</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>釘選</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>取消釘選</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>快捷鍵…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>匯出…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>無法儲存</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} 複本</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} 複本 {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>無法複製</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>名稱</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>已存在名為「{0}」的捷徑。請選擇其他名稱。</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>快捷鍵</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>無法新增至桌面</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal 捷徑 (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>無法匯出</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal 無法儲存檔案。{0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>要將「{0}」移至「最近刪除」嗎？它會在此電腦上保留 {1} 天，在此之前您隨時可以還原。</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>有 1 個自動化正在使用它。它會保留在您的清單中，但在捷徑被刪除期間不會執行。還原捷徑後即可重新運作。</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>有 {0} 個自動化正在使用它。它們會保留在您的清單中，但在捷徑被刪除期間不會執行。還原捷徑後即可重新運作。</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>無法刪除捷徑</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>已刪除「{0}」。</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>它會在「最近刪除」中保留 {0} 天。</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>復原時發生問題：{0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>復原時發生問題：{0} 請查看詳細資料以了解已還原的項目。</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}，展開為 {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}，展開為 {1}，已關閉</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>（尚無簡碼）</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>（空白）</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>所有文字片段</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>要刪除文字片段「{0}」嗎？</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>請輸入要使用的簡碼，例如 ;sig。</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>簡碼不能包含空格。</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>您已有使用簡碼 {0} 的文字片段。請更換其他簡碼。</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>（您上次複製的內容）</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>插入</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal 應向您詢問什麼？（例如：姓名）</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>未安裝</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>已安裝</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>正在執行</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>控制已關閉</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>請在 Desk Pal 設定中開啟「允許 Automation Portal 和其他應用程式控制 Desk Pal」。</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>請在 Power Plan Manager 中開啟「允許來自其他應用程式的連結」。</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>從 08:00 開始，之後可更改</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>當我連線至 Wi-Fi 時</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>任何網路或您選擇的網路</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>每天 {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>每個工作日 {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>每週末 {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>每{0} {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>「{0}」會變更此電腦上的檔案。執行此操作的步驟：{1}。</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>「{0}」會在此電腦上的其他應用程式中點擊和輸入。執行此操作的步驟：{1}。</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>「{0}」會變更此電腦上的檔案並在其他應用程式中點擊和輸入。執行此操作的步驟：{1}。</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>請先輸入名稱。</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>它會收到此項目：</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>它會收到這 {0} 個項目：</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>它會收到此文字：</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>將執行的操作：</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>不執行</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>不執行 ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>所有檔案 (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>輸入數字</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>目前無法取得您的位置。請重試，或在此輸入經緯度。</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>當其他應用程式要求執行您的捷徑時，Automation Portal 會先詢問您。勾選「不再詢問」後，該應用程式即可直接執行該捷徑而不再詢問。</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>將 {0} 從允許執行捷徑的應用程式中移除</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>已刪除的捷徑</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} 執行「{1}」</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>當 {0} 執行 {1} 時再次詢問</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>快速：以最低成本快速回答。</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>最佳：能力最強的回答，但速度較慢且成本較高。</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>智慧：品質與速度的良好平衡。建議使用。</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>無法變更</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>您的庫已儲存至：
+{0}
+
+若要稍後還原捷徑，請在設定中使用「從備份還原」。</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>無法備份您的庫</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>找不到 OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>測試執行中不允許</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>此執行使用測試資料根目錄，因此只能將庫移動到其內部的資料夾中。</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+中已有檔案。請選擇空資料夾，或已包含 Automation Portal 庫的資料夾。</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal 將使用以下資料夾中已有的捷徑：
+{0}
+
+您目前的捷徑會保留在原位。在您於「自動化」中重新開啟之前，自動化會保持暫停，以便您先檢查該庫中的自動化。</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal 會將您的捷徑複製到
+{0}
+
+並從現在起使用該資料夾。您目前的複本會留在原位作為備份。</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>無法複製您的捷徑</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal 會繼續使用您目前的庫。</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>需要 {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>已新增</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>新增…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>即將推出：{0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>已將「{0}」新增至您的捷徑。</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>已將「{0}」新增至您的捷徑。您已有「{1}」，因此這個捷徑使用了新名稱。</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0}（在此電腦上無法使用）</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>提醒：此捷徑包含 {0}。</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>此捷徑尚無步驟。</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>回答幾個簡單問題，讓此捷徑更符合您的需求。</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal 捷徑 (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>無法開啟該檔案</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>設定「{0}」</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>新增，暫不排程</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>它會處理您選擇或傳送的圖片。選擇「顯示將會執行的操作」來挑選圖片並查看將建立的新檔案。不會變更任何內容。</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>新增並開啟</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>選擇…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>選擇資料夾</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>選擇資料夾</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>時間</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>於</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>請依 08:00 的格式輸入時間。</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>目前預覽：</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>無法新增</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>已新增，但無法開啟排程</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>有 1 個捷徑檔案因 Automation Portal 無法讀取而未作更動。詳細資訊請見記錄。</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>有 {0} 個捷徑檔案因 Automation Portal 無法讀取而未作更動。詳細資訊請見記錄。</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>無法執行該捷徑</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>找不到該捷徑</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal 中沒有名為「{0}」的捷徑。它可能已被重新命名或刪除。</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>有連結要求執行「{0}」。由於在設定 › 連結中已關閉連結，因此未執行。</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>有連結或其他應用程式想要執行您的捷徑「{0}」。Windows 不會告訴 Automation Portal 是哪個應用程式或網頁傳送此要求，因此僅在您信任來源時才繼續。</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>有連結或其他應用程式想要執行您的捷徑「{0}」{1} Windows 不會告訴 Automation Portal 是哪個應用程式或網頁傳送此要求，因此僅在您信任來源時才繼續。</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} 因此這次會先詢問您。</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>該文字看起來像此電腦上的檔案或資料夾。處理檔案的步驟將會使用它。</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>此捷徑會在其他應用程式中點擊和輸入。</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>附帶此文字：</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…還有 {0} 項</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>附帶此檔案：</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>附帶這些檔案：</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>以及此檔案：</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>以及這些檔案：</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>「{0}」未執行</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} 您選擇不再執行。</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>「{0}」未能啟動：{1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>無法新增捷徑</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>有連結或其他應用程式想要從此檔案新增捷徑：
+
+{0}
+
+Automation Portal 會先開啟它並向您顯示功能，然後再新增。僅在您信任來源時才繼續。</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>開啟</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>無法開啟檔案</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal 無法讀取「{0}」。請檢查該檔案是否仍然存在。</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>「{0}」有 1 個步驟。要新增至您的捷徑嗎？</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>「{0}」有 {1} 個步驟。要新增至您的捷徑嗎？</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>提醒：它包含 {0}。</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>「{0}」現已加入您的捷徑。</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>「{0}」現已加入您的捷徑。您已有「{1}」，因此這個捷徑使用了新名稱。</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>「{0}」包含 {1}。僅在您信任來源時才保留。</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>快捷鍵 {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>Quick Run 名稱「{0}」</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>「傳送到」和右鍵選單中的項目</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>要開啟附加設定嗎？</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>「{0}」附帶了 {1}。這些功能目前處於關閉狀態。要開啟嗎？</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>保持關閉</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Quick Run 名稱「{0}」已被另一個捷徑使用。</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>部分附加設定保持關閉</value></data>
 </root>

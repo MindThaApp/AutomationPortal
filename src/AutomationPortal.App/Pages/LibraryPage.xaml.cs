@@ -236,11 +236,11 @@ public partial class LibraryPage : UserControl, IAppPage
 
         // Header
         var folder = _target.Page == AppPage.Folder ? _host.Library.Folders.FirstOrDefault(f => f.Id == _target.FolderId) : null;
-        TitleText.Text = searching ? "Search results" : _target.Page switch
+        TitleText.Text = searching ? Strings.Get("LibraryPage_SearchResults") : _target.Page switch
         {
-            AppPage.Pinned => "Pinned",
-            AppPage.Folder => folder?.Name ?? "Folder",
-            _ => "All Shortcuts",
+            AppPage.Pinned => Strings.Get("ShortcutTileViewModel_Pinned"),
+            AppPage.Folder => folder?.Name ?? Strings.Get("SnippetsPage_Folder_Name"),
+            _ => Strings.Get("LibraryPage_AllShortcuts"),
         };
         ApplyStateModel(model);
         RefreshStartHere(model.ShowStartHere);
@@ -323,8 +323,8 @@ public partial class LibraryPage : UserControl, IAppPage
         var desc = Ui.Text(s.Description ?? "", secondary: true, size: 12);
         desc.MaxHeight = 34; desc.TextTrimming = TextTrimming.CharacterEllipsis; desc.Margin = new Thickness(0, 6, 0, 8);
         stack.Children.Add(desc);
-        var add = new Wpf.Ui.Controls.Button { Content = "Add", Icon = new SymbolIcon(SymbolRegular.Add16), Padding = new Thickness(12, 3, 12, 3), FontSize = 12 };
-        System.Windows.Automation.AutomationProperties.SetName(add, "Add " + s.Name);
+        var add = new Wpf.Ui.Controls.Button { Content = Strings.Get("Common_Add"), Icon = new SymbolIcon(SymbolRegular.Add16), Padding = new Thickness(12, 3, 12, 3), FontSize = 12 };
+        System.Windows.Automation.AutomationProperties.SetName(add, Strings.Format("LibraryPage_AddShortcutName", s.Name));
         add.Click += (_, _) => _ = NewShortcutMenu.AddGalleryItemAsync(_host, item, Main);
         stack.Children.Add(add);
         card.Child = stack;
@@ -522,7 +522,7 @@ public partial class LibraryPage : UserControl, IAppPage
     {
         if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad) { launchpad.PeekShortcut(tile.Shortcut.Id); return; }
         var host = new StackPanel();
-        var dlg = new FlowDialog(tile.Shortcut.Name, host, "Close", null, width: 520);
+        var dlg = new FlowDialog(tile.Shortcut.Name, host, Strings.Get("Plan_Close"), null, width: 520);
         var shown = dlg.ShowTopmostAsync(default, Main);
         await FilePlanView.ShowPreviewAsync(host, _host.Runner, tile.Shortcut, ContentValue.Empty);
         await shown;
@@ -547,7 +547,7 @@ public partial class LibraryPage : UserControl, IAppPage
         var preview = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
         body.Children.Add(preview);
         body.Children.Add(dontShow);
-        var dlg = new FlowDialog(Strings.Get("LibraryPage_BeforeTheFirstRun"), body, "Run", "Cancel", width: 520);
+        var dlg = new FlowDialog(Strings.Get("LibraryPage_BeforeTheFirstRun"), body, Strings.Get("DropRun_Run"), Strings.Get("DropRun_Cancel"), width: 520);
         var openFirst = false;
         dlg.AddLeftButton(Strings.Get("LibraryPage_OpenItFirst"), () => { openFirst = true; dlg.Close(); });
         // Lists what it would move, rename or delete right now; only reads, changes nothing.
@@ -598,8 +598,8 @@ public partial class LibraryPage : UserControl, IAppPage
                     // What it changed before it stopped can be undone from here too.
                     var failed = e.Result;
                     var partial = await Task.Run(() => _host.DescribeRun(failed));
-                    ShowBar(BarLook.Problem, $"\"{e.ShortcutName}\" didn't finish",
-                        (failed.ErrorMessage ?? Strings.Get("UnattendedFailure_SomethingWentWrong")) + (partial is null ? "" : $" Before it stopped, it {partial.Summary}."),
+                    ShowBar(BarLook.Problem, Strings.Format("LibraryPage_ShortcutDidntFinish", e.ShortcutName),
+                        (failed.ErrorMessage ?? Strings.Get("UnattendedFailure_SomethingWentWrong")) + (partial is null ? "" : " " + Strings.Format("LibraryPage_BeforeItStoppedIt", partial.Summary)),
                         partial is { CanUndo: true } ? () => UndoRunAsync(failed.RunId) : null, failed.RunId, failedShortcut: vm.Shortcut, failedRun: failed.ToRecord());
                 }
                 await Task.Delay(3000);
@@ -837,12 +837,12 @@ public partial class LibraryPage : UserControl, IAppPage
             peek.ToolTip = Strings.Get("Peek_Tip");
             System.Windows.Automation.AutomationProperties.SetHelpText(peek, Strings.Get("Peek_Tip"));
         }
-        Add("Edit", SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E", newer);
-        Add("Duplicate", SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D", locked);
-        Add("Rename", SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2", locked);
+        Add(Strings.Get("ShortcutTile_Edit"), SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E", newer);
+        Add(Strings.Get("LibraryPage_Duplicate"), SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D", locked);
+        Add(Strings.Get("LibraryPage_Rename"), SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2", locked);
         Add(Strings.Get("MainWindow_ChangeIcon"), SymbolRegular.Emoji24, () => _ = ChangeIconAsync(s), off: locked);
         menu.Items.Add(new Separator());
-        Add(s.Pinned ? "Unpin" : "Pin", s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned), off: locked);
+        Add(Strings.Get(s.Pinned ? "LibraryPage_Unpin" : "LibraryPage_Pin"), s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned), off: locked);
 
         var moveIcon = new SymbolIcon(SymbolRegular.FolderArrowRight24);
         AutomationPortal.Editor.RtlLayout.SetMirrorInRtl(moveIcon, true);
@@ -859,15 +859,15 @@ public partial class LibraryPage : UserControl, IAppPage
         ReadOnlyUi.Disable(move, locked);
         menu.Items.Add(move);
 
-        Add("Hotkey…", SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s), off: locked);
+        Add(Strings.Get("LibraryPage_HotkeyEllipsis"), SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s), off: locked);
         // The keyboard route to what dragging a tile onto the day stream does.
         if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad)
             Add(Strings.Get("Schedule_Menu"), SymbolRegular.CalendarClock24, () => launchpad.ScheduleShortcut(s.Id), off: newer ?? _host.Library.WhyReadOnly(LibraryChange.Automations));
         menu.Items.Add(new Separator());
         Add(Strings.Get("LibraryPage_AddToDesktop"), SymbolRegular.Desktop24, () => _ = AddToDesktopAsync(s), off: newer);
-        Add("Export…", SymbolRegular.ArrowExport24, () => Export(s), off: newer);
+        Add(Strings.Get("LibraryPage_ExportEllipsis"), SymbolRegular.ArrowExport24, () => Export(s), off: newer);
         menu.Items.Add(new Separator());
-        Add("Delete", SymbolRegular.Delete24, () => _ = DeleteAsync(s), "Del", locked);
+        Add(Strings.Get("Common_Delete"), SymbolRegular.Delete24, () => _ = DeleteAsync(s), "Del", locked);
         return menu;
     }
 
@@ -878,7 +878,7 @@ public partial class LibraryPage : UserControl, IAppPage
         var copy = latest.Clone();
         change(copy);
         try { _host.Library.Save(copy); }
-        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, "Couldn't save", ex.Message); }
+        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, Strings.Get("LibraryPage_CouldntSave"), ex.Message); }
     }
 
     private void Duplicate(Shortcut s)
@@ -891,19 +891,19 @@ public partial class LibraryPage : UserControl, IAppPage
         copy.Hotkey = null;
         copy.Alias = null;
         copy.CreatedAt = DateTimeOffset.Now;
-        var name = s.Name + " copy";
-        for (var n = 2; _host.Library.IsNameTaken(name); n++) name = $"{s.Name} copy {n}";
+        var name = Strings.Format("LibraryPage_CopyName", s.Name);
+        for (var n = 2; _host.Library.IsNameTaken(name); n++) name = Strings.Format("LibraryPage_CopyNameNumbered", s.Name, n);
         copy.Name = name;
         copy.SortOrder = _host.Library.All.Count == 0 ? 0 : _host.Library.All.Max(x => x.SortOrder) + 1;
         try { _host.Library.Save(copy); }
-        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, "Couldn't duplicate", ex.Message); }
+        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, Strings.Get("LibraryPage_CouldntDuplicate"), ex.Message); }
     }
 
     private async Task RenameAsync(Shortcut s)
     {
         if (SaysReadOnly(s, change: true)) return;
-        var name = await Prompts.AskTextAsync(Main, Strings.Get("LibraryPage_RenameShortcut"), "Name", s.Name, "Rename",
-            n => _host.Library.IsNameTaken(n, s.Id) ? $"A shortcut named \"{n}\" already exists. Choose a different name." : null);
+        var name = await Prompts.AskTextAsync(Main, Strings.Get("LibraryPage_RenameShortcut"), Strings.Get("LibraryPage_NameLabel"), s.Name, Strings.Get("LibraryPage_Rename"),
+            n => _host.Library.IsNameTaken(n, s.Id) ? Strings.Format("LibraryPage_ShortcutNameExists", n) : null);
         if (name is not null) Mutate(s, c => c.Name = name);
     }
 
@@ -922,8 +922,8 @@ public partial class LibraryPage : UserControl, IAppPage
         body.Children.Add(Ui.Text(Strings.Get("LibraryPage_PressTheKeysYou"), secondary: true, size: 13));
         recorder.Margin = new Thickness(0, 14, 0, 0);
         body.Children.Add(recorder);
-        var dlg = new FlowDialog("Hotkey", body, "Save", "Cancel", width: 440);
-        dlg.AddLeftButton("Clear", () => recorder.Value = "");
+        var dlg = new FlowDialog(Strings.Get("LibraryPage_Hotkey"), body, Strings.Get("Common_Save"), Strings.Get("DropRun_Cancel"), width: 440);
+        dlg.AddLeftButton(Strings.Get("LibraryPage_Clear"), () => recorder.Value = "");
         dlg.FocusWhenShown(recorder);
         if (await dlg.ShowTopmostAsync(default, Main))
             Mutate(s, c => c.Hotkey = string.IsNullOrWhiteSpace(recorder.Value) ? null : recorder.Value);
@@ -933,15 +933,15 @@ public partial class LibraryPage : UserControl, IAppPage
     {
         try { await Task.Run(() => _host.Shell.AddToDesktop(s)); }   // the link is written off the UI thread
         catch (NotSupportedException ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_NotAvailableYet"), ex.Message); }
-        catch (Exception ex) { await Prompts.MessageAsync(Main, "Couldn't add it to the desktop", ex.Message); }
+        catch (Exception ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_CouldntAddToDesktop"), ex.Message); }
     }
 
     private void Export(Shortcut s)
     {
-        if (PickerHost.Current.PickPath(new PickRequest(PickKind.SaveFile, Strings.Get("LibraryPage_ExportShortcut"), "Automation Portal shortcut (*.autoportal)|*.autoportal", SuggestedName: Sanitize(s.Name) + ".autoportal", Owner: Main)) is not { } file) return;
+        if (PickerHost.Current.PickPath(new PickRequest(PickKind.SaveFile, Strings.Get("LibraryPage_ExportShortcut"), Strings.Get("LibraryPage_ExportFilter"), SuggestedName: Sanitize(s.Name) + ".autoportal", Owner: Main)) is not { } file) return;
         try { TestRootGuard.Check(file); File.WriteAllText(file, _host.Library.Export(s.Id)); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
-        { _ = Prompts.MessageAsync(Main, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
+        { _ = Prompts.MessageAsync(Main, Strings.Get("LibraryPage_CouldntExport"), Strings.Format("LibraryPage_CouldntSaveFile", ex.Message)); }
     }
 
     private static string Sanitize(string name)
@@ -957,13 +957,15 @@ public partial class LibraryPage : UserControl, IAppPage
         var automations = _host.Library.Automations.Count(a => a.ShortcutId == s.Id);
         if (automations > 0)
         {
-            var msg = $"Move \"{s.Name}\" to Recently deleted? It's kept on this PC for {RecentlyDeleted.KeepFor.Days} days, so you can restore it until then.";
-            msg += $"\n\n{(automations == 1 ? "An automation uses it. It stays in your list but won't run" : automations + " automations use it. They stay in your list but won't run")} while the shortcut is deleted. Restoring the shortcut makes {(automations == 1 ? "it" : "them")} work again.";
-            if (!await Prompts.ConfirmAsync(Main, Strings.Get("LibraryPage_DeleteShortcut"), msg, "Delete", danger: true)) return;
+            var msg = Strings.Format("LibraryPage_MoveToRecentlyDeleted", s.Name, RecentlyDeleted.KeepFor.Days);
+            msg += "\n\n" + (automations == 1
+                ? Strings.Get("LibraryPage_OneAutomationUsesIt")
+                : Strings.Format("LibraryPage_ManyAutomationsUseIt", automations));
+            if (!await Prompts.ConfirmAsync(Main, Strings.Get("LibraryPage_DeleteShortcut"), msg, Strings.Get("Common_Delete"), danger: true)) return;
         }
         var since = DateTimeOffset.Now;
         try { _host.Library.Delete(s.Id); }
-        catch (LibraryException ex) { await Prompts.MessageAsync(Main, "Couldn't delete the shortcut", ex.Message); return; }
+        catch (LibraryException ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_CouldntDeleteShortcut"), ex.Message); return; }
         RefreshRecentlyDeletedButton();
         var id = s.Id;
         var name = s.Name;
@@ -977,7 +979,7 @@ public partial class LibraryPage : UserControl, IAppPage
         };
         _undoDelete = undoDelete;
         _undoDeleteAt = DateTimeOffset.Now;
-        ShowBar(BarLook.Deleted, $"Deleted \"{name}\".", $"It stays in Recently deleted for {RecentlyDeleted.KeepFor.Days} days.", undoDelete, null, DeleteUndo.BarTime);
+        ShowBar(BarLook.Deleted, Strings.Format("LibraryPage_DeletedShortcutBarTitle", name), Strings.Format("LibraryPage_StaysInRecentlyDeleted", RecentlyDeleted.KeepFor.Days), undoDelete, null, DeleteUndo.BarTime);
     }
 
     private async void OnRecentlyDeleted(object sender, RoutedEventArgs e)
@@ -1141,6 +1143,6 @@ public partial class LibraryPage : UserControl, IAppPage
         if (_host.Library.GetById(shortcutId) is not { } s) return;
         if (SidebarDrop.ApplyDrop(s, kind, folderId) is not { } copy) return;
         try { _host.Library.Save(copy); }
-        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, "Couldn't save", ex.Message); }
+        catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, Strings.Get("LibraryPage_CouldntSave"), ex.Message); }
     }
 }

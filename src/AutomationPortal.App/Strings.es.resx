@@ -3800,9 +3800,9 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Se deshizo el cambio.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Se deshicieron los {0} cambios.</value></data>
   <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>No se deshizo nada</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Se deshicieron {0} de {1} cambios</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Cambios deshechos: {0} de {1}</value></data>
   <data name="RunResultText_NotPutBack" xml:space="preserve"><value>No deshecho:</value></data>
-  <data name="RunResultText_AndMore" xml:space="preserve"><value>…y {0} más. Consulta los detalles para ver la lista completa.</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…y {0} más. Consulte los detalles para ver la lista completa.</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>Hoy</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Ayer</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>movido a {0}</value></data>
@@ -3813,4 +3813,176 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminado</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>reemplazado en {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificado en {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Agregar</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Continuar</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Resultados de búsqueda</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Agregar {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" no terminó</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Antes de detenerse, {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplicar</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Cambiar nombre</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Fijar</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Desfijar</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Atajo…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>No se pudo guardar</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} copia</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} copia {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>No se pudo duplicar</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Nombre</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Ya existe un acceso directo llamado "{0}". Elija otro nombre.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Atajo</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Borrar</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>No se pudo agregar al escritorio</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Acceso directo de Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>No se pudo exportar</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal no pudo guardar el archivo. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>¿Mover "{0}" a Eliminados recientemente? Se conservará en este PC durante {1} días para que pueda restaurarlo hasta entonces.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Una automatización lo usa. Seguirá en su lista, pero no se ejecutará mientras el acceso directo esté eliminado. Al restaurarlo volverá a funcionar.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automatizaciones lo usan. Seguirán en su lista, pero no se ejecutarán mientras el acceso directo esté eliminado. Al restaurarlo volverán a funcionar.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>No se pudo eliminar el acceso directo</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>Se eliminó "{0}".</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Permanecerá en Eliminados recientemente durante {0} días.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Algo salió mal al deshacer: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Algo salió mal al deshacer: {0} Consulte los detalles para ver qué se restauró.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, se expande a {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, se expande a {1}, desactivado</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(sin código corto aún)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(vacío)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Todos los fragmentos</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>¿Eliminar el fragmento "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Escriba el código corto que desea usar, como ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Un código corto no puede contener espacios.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Ya tiene un fragmento con el código corto {0}. Elija otro.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(lo último que copió)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Insertar</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>¿Qué debe preguntarle Automation Portal? (por ejemplo: Nombre)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>No instalada</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Instalada</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>En ejecución</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Control desactivado</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Active "Permitir que Automation Portal y otras aplicaciones controlen Desk Pal" en la configuración de Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Active "Permitir enlaces desde otras aplicaciones" en Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Empieza a las 08:00; puede cambiarlo después</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Cuando me conecto a una red Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Cualquier red o una que elija</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Todos los días a las {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Entre semana a las {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Fines de semana a las {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Cada {0} a las {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" cambia archivos en este PC. Pasos que lo hacen: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" hace clic y escribe en otras aplicaciones en este PC. Pasos que lo hacen: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" cambia archivos y hace clic y escribe en otras aplicaciones en este PC. Pasos que lo hacen: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Escriba un nombre primero.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Recibiría este elemento:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Recibiría estos {0} elementos:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Recibiría este texto:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Qué haría:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>No ejecutar</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>No ejecutar ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Todos los archivos (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Escriba un número</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>No se pudo encontrar su ubicación ahora mismo. Inténtelo de nuevo o escriba los números aquí.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Cuando otra aplicación solicita ejecutar uno de sus accesos directos, Automation Portal le pregunta primero. Si marca "No volver a preguntar", esa aplicación ejecutará ese acceso directo sin preguntar.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Quitar a {0} de las aplicaciones autorizadas para ejecutar accesos directos</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>un acceso directo eliminado</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} ejecuta "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Preguntar de nuevo cuando {0} ejecute {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Rápido: respuestas rápidas al menor costo.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Mejor: las respuestas más capaces, pero más lentas y costosas.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Inteligente: buen equilibrio entre calidad y velocidad. Recomendado.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>No se pudo cambiar eso</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Su biblioteca se guardó en:
+{0}
+
+Para recuperar los accesos directos más adelante, use "Restaurar desde una copia de seguridad" en Configuración.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>No se pudo hacer una copia de seguridad de su biblioteca</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>No se encontró OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>No permitido en una ejecución de prueba</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Esta ejecución usa una raíz de datos de prueba, por lo que la biblioteca solo puede moverse a una carpeta dentro de ella.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+ya contiene archivos. Elija una carpeta vacía o una carpeta que ya contenga una biblioteca de Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal usará los accesos directos que ya están en
+{0}
+
+Sus accesos directos actuales permanecen donde están. Las automatizaciones quedan pausadas hasta que vuelva a activarlas en Automatizaciones, para que pueda revisarlas primero.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal copiará sus accesos directos a
+{0}
+
+y usará esa carpeta a partir de ahora. Su copia actual permanecerá donde está como respaldo.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>No se pudieron copiar sus accesos directos</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal sigue usando su biblioteca actual.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Requiere {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Agregado</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Agregar…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Próximamente: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>Se agregó "{0}" a sus accesos directos.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>Se agregó "{0}" a sus accesos directos. Ya tenía uno llamado "{1}", así que este recibió un nombre nuevo.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (no disponible en este PC)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Aviso: este acceso directo incluye {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Este acceso directo aún no tiene pasos.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Unas preguntas rápidas para que este acceso directo funcione para usted.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Acceso directo de Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>No se pudo abrir ese archivo</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Configurar {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Agregar sin programar aún</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Funciona con las imágenes que elija o envíe. Elija "Mostrar lo que haría" para seleccionar algunas y ver los archivos nuevos que crearía. No se cambia nada.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Agregar y activar</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Elegir…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Elegir la carpeta</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>elegir una carpeta</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>A qué hora</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>a las</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Escriba la hora como 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Vista previa ahora mismo:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>No se pudo agregar</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Se agregó, pero no se pudo activar la programación</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>Se dejó intacto 1 archivo de acceso directo porque Automation Portal no pudo leerlo. Los detalles están en el registro.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Se dejaron intactos {0} archivos de acceso directo porque Automation Portal no pudo leerlos. Los detalles están en el registro.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>No se pudo ejecutar ese acceso directo</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>No se pudo encontrar ese acceso directo</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal no tiene ningún acceso directo llamado "{0}". Puede que se haya renombrado o eliminado.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Un enlace solicitó ejecutar "{0}". Los enlaces están desactivados en Configuración › Enlaces, por lo que no se ejecutó.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Un enlace u otra aplicación quiere ejecutar su acceso directo "{0}". Windows no informa a Automation Portal qué aplicación o página web lo envió, así que continúe solo si confía en su origen.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Un enlace u otra aplicación quiere ejecutar su acceso directo "{0}"{1} Windows no informa a Automation Portal qué aplicación o página web lo envió, así que continúe solo si confía en su origen.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Por eso esta vez se le pregunta primero.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>El texto parece un archivo o una carpeta de este PC. Los pasos que trabajan con archivos lo usarían.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Este acceso directo hace clic y escribe en otras aplicaciones.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>con este texto:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…y {0} más</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>con este archivo:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>con estos archivos:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>y con este archivo:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>y con estos archivos:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" no se ejecutó</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Eligió no volver a ejecutarlo.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" no se inició: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>No se pudo agregar el acceso directo</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Un enlace u otra aplicación quiere agregar un acceso directo desde este archivo:
+
+{0}
+
+Automation Portal lo abrirá y le mostrará qué hace antes de agregar nada. Continúe solo si confía en su origen.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Abrir</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>No se pudo abrir el archivo</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal no pudo leer "{0}". Compruebe que el archivo siga existiendo.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" tiene 1 paso. ¿Agregarlo a sus accesos directos?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" tiene {1} pasos. ¿Agregarlo a sus accesos directos?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Aviso: incluye {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" ya está en sus accesos directos.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" ya está en sus accesos directos. Ya tenía uno llamado "{1}", así que este recibió un nombre nuevo.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" incluye {1}. Consérvelo solo si confía en su origen.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>el atajo {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>el nombre de Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>una entrada en los menús Enviar a y contextual</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>¿Activar los extras?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" incluye {1}. Por ahora están desactivados. ¿Quiere activarlos?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Dejar desactivados</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Otro acceso directo ya usa el nombre de Quick Run "{0}".</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Algunos extras quedaron desactivados</value></data>
 </root>

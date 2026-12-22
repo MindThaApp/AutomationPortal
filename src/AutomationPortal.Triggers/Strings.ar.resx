@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>تعذّر حفظ الإيقاف المؤقت حتى الآن. تبقى الأتمتة متوقفة مؤقتًا حتى إغلاق Automation Portal، وسيحاول حفظ الإيقاف مرة أخرى في المرة التالية التي يحين فيها تشغيل الأتمتة.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>ينتظر اختصار هذا التذكير مكتبتك لمدة ساعة على الأكثر.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>لم يعمل اختصاره، لأن ذلك كان قبل أكثر من ساعة.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>تذكير</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (فائت)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>كان موعده {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>تم حذف الاختصار الخاص بهذا التذكير، لذا لم يتم تشغيله.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>عند تسجيل الدخول</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>عند تسجيل الدخول أو بدء تشغيل Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>يعمل مرة واحدة في كل مرة يبدأ فيها Automation Portal، وعادةً ما يكون ذلك عند تسجيل الدخول إلى Windows (فعّل "البدء مع Windows" في الإعدادات).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>تاريخ ووقت بدء تشغيل Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>قمت بتسجيل الدخول</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>عند استيقاظ الكمبيوتر</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>عند استيقاظ الكمبيوتر</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>يعمل بعد بضع ثوانٍ من استيقاظ الكمبيوتر من السكون أو الإسبات، لإتاحة وقت لإعادة اتصال Wi-Fi.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>تاريخ ووقت الاستيقاظ</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>استيقظ الكمبيوتر</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>عند قفل الكمبيوتر</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>عند قفل الكمبيوتر</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>يعمل عند قفل Windows (Win + L) أو عندما يقفل تلقائيًا.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>تاريخ ووقت القفل</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>تم قفل الكمبيوتر</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>عند إلغاء قفل الكمبيوتر</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>عند إلغاء قفل الكمبيوتر</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>يعمل عند إعادة تسجيل الدخول بعد قفل الكمبيوتر.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>تاريخ ووقت إلغاء القفل</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>تم إلغاء قفل الكمبيوتر</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>عندما أكون بعيدًا</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>عندما لا أستخدم الكمبيوتر لمدة {minutes} دقائق</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>يعمل عندما لا تلمس لوحة المفاتيح أو الماوس لعدد الدقائق الذي تختاره. يعمل مرة واحدة لكل استراحة.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>عدد الدقائق التي قضيتها بعيدًا</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>دقائق الغياب</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>كنت بعيدًا لمدة دقيقة واحدة</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>كنت بعيدًا لمدة {0} دقائق</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>عندما أعود</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>عندما أعود بعد غياب {minutes} دقائق</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>يعمل عندما تبدأ في استخدام لوحة المفاتيح أو الماوس مرة أخرى بعد غياب لا يقل عن عدد الدقائق الذي تختاره.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>عدد الدقائق التي قضيتها بعيدًا</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>مرحبًا بعودتك، كنت بعيدًا لمدة دقيقة واحدة</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>مرحبًا بعودتك، كنت بعيدًا لمدة {0} دقائق</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>اختر تطبيقًا لهذا المشغّل.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>تم فتح {0}</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>تم إغلاق {0}</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>عند فتح تطبيق</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>عند فتح {app}</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>يعمل عندما يبدأ تشغيل التطبيق الذي تختاره. إذا كان مفتوحًا بالفعل عند بدء Automation Portal، فلن يحدث شيء حتى تغلقه وتفتحه مرة أخرى.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>التطبيق الذي تم فتحه</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>عند إغلاق تطبيق</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>عند إغلاق {app}</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>يعمل عندما تُغلق آخر نافذة للتطبيق الذي تختاره ويتوقف التطبيق عن العمل.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>التطبيق الذي تم إغلاقه</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>عند انتقال تطبيق إلى المقدمة</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>عند انتقال {app} إلى المقدمة</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>يعمل في كل مرة تنتقل فيها إلى التطبيق الذي تختاره. ولا يعمل مرة أخرى طالما بقيت فيه.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>التطبيق الذي انتقل إلى المقدمة</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>انتقل {0} إلى المقدمة</value></data>
 </root>

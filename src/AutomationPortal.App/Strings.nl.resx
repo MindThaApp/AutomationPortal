@@ -3806,11 +3806,183 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="RunHistory_Today" xml:space="preserve"><value>Vandaag</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Gisteren</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>verplaatst naar {0}</value></data>
-  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>hernoemd van {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>hernoemd van de oude naam</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>vorige naam: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>hernoemd</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>gemaakt in {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>naar de prullenbak gestuurd</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>verwijderd</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>vervangen in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>gewijzigd in {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Doorgaan</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Zoekresultaten</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>{0} toevoegen</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" is niet voltooid</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Voordat het stopte: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Dupliceren</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Naam wijzigen</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Vastmaken</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Losmaken</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Sneltoets…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Exporteren…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Kan niet opslaan</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} kopie</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} kopie {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Kan niet dupliceren</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Naam</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Er bestaat al een snelkoppeling met de naam "{0}". Kies een andere naam.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Sneltoets</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Wissen</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Kan het niet aan het bureaublad toevoegen</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal-snelkoppeling (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Kan niet exporteren</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal kan het bestand niet opslaan. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>"{0}" verplaatsen naar Onlangs verwijderd? Het blijft {1} dagen op deze pc bewaard, zodat u het tot die tijd kunt herstellen.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Een automatisering gebruikt deze snelkoppeling. Deze blijft in uw lijst staan maar wordt niet uitgevoerd zolang de snelkoppeling is verwijderd. Door de snelkoppeling te herstellen werkt deze weer.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automatiseringen gebruiken deze snelkoppeling. Ze blijven in uw lijst staan maar worden niet uitgevoerd zolang de snelkoppeling is verwijderd. Door de snelkoppeling te herstellen werken ze weer.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Kan de snelkoppeling niet verwijderen</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" verwijderd.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Deze blijft {0} dagen in Onlangs verwijderd.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Er is iets misgegaan bij het ongedaan maken: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Er is iets misgegaan bij het ongedaan maken: {0} Bekijk de details om te zien wat is teruggezet.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, wordt uitgebreid naar {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, wordt uitgebreid naar {1}, uitgeschakeld</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(nog geen korte code)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(leeg)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Alle fragmenten</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Fragment "{0}" verwijderen?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Typ de korte code die u wilt gebruiken, zoals ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Een korte code mag geen spaties bevatten.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>U hebt al een fragment met de korte code {0}. Kies een andere.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(wat u als laatste hebt gekopieerd)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Invoegen</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Wat moet Automation Portal u vragen? (bijvoorbeeld: Naam)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Niet geïnstalleerd</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Actief</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Bediening uit</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Schakel 'Automation Portal en andere apps toestaan Desk Pal te bedienen' in bij Desk Pal-instellingen.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Schakel 'Koppelingen vanuit andere apps toestaan' in bij Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Start om 08:00, daarna aanpasbaar</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Wanneer ik verbinding maak met wifi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Elk netwerk of een gekozen netwerk</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Elke dag om {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Elke werkdag om {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Elke weekenddag om {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Elke {0} om {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" wijzigt bestanden op deze pc. Stappen die dit doen: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" klikt en typt in andere apps op deze pc. Stappen die dit doen: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" wijzigt bestanden en klikt en typt in andere apps op deze pc. Stappen die dit doen: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Typ eerst een naam.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Het krijgt dit item:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Het krijgt deze {0} items:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Het krijgt deze tekst:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Wat het zou doen:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Niet uitvoeren</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Niet uitvoeren ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Alle bestanden (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Typ een getal</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Kan uw locatie nu niet vinden. Probeer het opnieuw of typ de getallen hier.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Wanneer een andere app vraagt om een van uw snelkoppelingen uit te voeren, vraagt Automation Portal u eerst om toestemming. Als u 'Niet meer vragen' aanvinkt, voert die app die snelkoppeling zonder te vragen uit.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>{0} verwijderen uit de apps die snelkoppelingen mogen uitvoeren</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>een verwijderde snelkoppeling</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} voert "{1}" uit</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Opnieuw vragen wanneer {0} {1} uitvoert</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Snel: snelle antwoorden tegen de laagste kosten.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Beste: de meest uitgebreide antwoorden, maar langzamer en duurder.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Slim: een goede balans tussen kwaliteit en snelheid. Aanbevolen.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Kan dat niet wijzigen</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Uw bibliotheek is opgeslagen op:
+{0}
+
+Gebruik later 'Herstellen vanuit een back-up' in Instellingen om snelkoppelingen terug te zetten.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Kan geen back-up maken van uw bibliotheek</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive niet gevonden</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Niet toegestaan in een testuitvoering</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Deze uitvoering gebruikt een hoofdmap voor testgegevens, dus de bibliotheek kan alleen naar een map daarbinnen worden verplaatst.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+bevat al bestanden. Kies een lege map of een map die al een Automation Portal-bibliotheek bevat.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal gaat de snelkoppelingen gebruiken die al aanwezig zijn in
+{0}
+
+Uw huidige snelkoppelingen blijven staan waar ze zijn. Automatiseringen worden gepauzeerd totdat u ze weer inschakelt bij Automatiseringen, zodat u ze eerst kunt controleren.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal kopieert uw snelkoppelingen naar
+{0}
+
+en gebruikt voortaan die map. Uw huidige kopie blijft als back-up op de huidige locatie staan.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Kan uw snelkoppelingen niet kopiëren</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal blijft uw huidige bibliotheek gebruiken.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>{0} vereist</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Toegevoegd</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Toevoegen…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Binnenkort beschikbaar: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" is aan uw snelkoppelingen toegevoegd.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" is aan uw snelkoppelingen toegevoegd. U had er al een met de naam "{1}", dus deze heeft een nieuwe naam gekregen.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (niet beschikbaar op deze pc)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Let op: deze snelkoppeling bevat {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Deze snelkoppeling heeft nog geen stappen.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Een paar korte vragen zodat deze snelkoppeling voor u werkt.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal-snelkoppeling (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Kan dat bestand niet openen</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>{0} instellen</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Toevoegen, nog niet plannen</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Het werkt op de afbeeldingen die u kiest of ernaar verzendt. Kies 'Tonen wat het zou doen' om afbeeldingen te kiezen en de nieuwe bestanden te bekijken. Er wordt niets gewijzigd.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Toevoegen en inschakelen</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Kiezen…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>De map kiezen</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>kies een map</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Op welk tijdstip</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>om</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Typ de tijd zoals 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Voorbeeld op dit moment:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Kan het niet toevoegen</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Toegevoegd, maar kan het schema niet inschakelen</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 snelkoppelingsbestand is ongemoeid gelaten omdat Automation Portal het niet kon lezen. Details staan in het logboek.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} snelkoppelingsbestanden zijn ongemoeid gelaten omdat Automation Portal ze niet kon lezen. Details staan in het logboek.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Kan die snelkoppeling niet uitvoeren</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Kan die snelkoppeling niet vinden</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal heeft geen snelkoppeling met de naam "{0}". Mogelijk is de naam gewijzigd of is deze verwijderd.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Een koppeling vroeg om "{0}" uit te voeren. Koppelingen zijn uitgeschakeld in Instellingen › Koppelingen, dus het is niet uitgevoerd.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Een koppeling of een andere app wil uw snelkoppeling "{0}" uitvoeren. Windows vertelt Automation Portal niet welke app of webpagina dit heeft verzonden, dus ga alleen door als u de herkomst vertrouwt.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Een koppeling of een andere app wil uw snelkoppeling "{0}"{1} uitvoeren. Windows vertelt Automation Portal niet welke app of webpagina dit heeft verzonden, dus ga alleen door als u de herkomst vertrouwt.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Daarom wordt het u deze keer eerst gevraagd.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>De tekst lijkt op een bestand of map op deze pc. Stappen die met bestanden werken, zouden het gebruiken.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Deze snelkoppeling klikt en typt in andere apps.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>met deze tekst:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…en nog {0}</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>met dit bestand:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>met deze bestanden:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>en met dit bestand:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>en met deze bestanden:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" is niet uitgevoerd</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} U hebt ervoor gekozen het niet opnieuw uit te voeren.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" is niet gestart: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Kan de snelkoppeling niet toevoegen</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Een koppeling of een andere app wil een snelkoppeling toevoegen vanuit dit bestand:
+
+{0}
+
+Automation Portal opent het en laat zien wat de snelkoppeling doet voordat er iets wordt toegevoegd. Ga alleen door als u de herkomst vertrouwt.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Openen</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Kan het bestand niet openen</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal kan "{0}" niet lezen. Controleer of het bestand nog bestaat.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" heeft 1 stap. Toevoegen aan uw snelkoppelingen?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" heeft {1} stappen. Toevoegen aan uw snelkoppelingen?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Let op: het bevat {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" staat nu in uw snelkoppelingen.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" staat nu in uw snelkoppelingen. U had er al een met de naam "{1}", dus deze heeft een nieuwe naam gekregen.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" bevat {1}. Bewaar het alleen als u de herkomst vertrouwt.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>de sneltoets {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>de Quick Run-naam "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>een vermelding in het menu Kopiëren naar en het contextmenu</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Extra's inschakelen?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" bevat {1}. Deze staan voorlopig uit. Inschakelen?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Uit laten</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>De Quick Run-naam "{0}" wordt al gebruikt door een andere snelkoppeling.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Sommige extra's zijn uit gebleven</value></data>
 </root>

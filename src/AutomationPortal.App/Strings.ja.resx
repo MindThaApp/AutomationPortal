@@ -3813,4 +3813,176 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>削除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} で置き換え</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} で変更</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>続行</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>検索結果</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>{0} を追加</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>「{0}」は完了しませんでした</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>停止前の処理：{0}。</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>名前を変更</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>ピン留め</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>ピン留めを外す</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>ホットキー…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>エクスポート…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>保存できませんでした</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} のコピー</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} のコピー {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>複製できませんでした</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>名前</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>「{0}」という名前のショートカットはすでに存在します。別の名前を選択してください。</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>ホットキー</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>クリア</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>デスクトップに追加できませんでした</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal ショートカット (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>エクスポートできませんでした</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal はファイルを保存できませんでした。{0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>「{0}」を「最近削除した項目」に移動しますか？この PC に {1} 日間保持されるため、それまで復元できます。</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>1 件のオートメーションがこのショートカットを使用しています。一覧には残りますが、ショートカットが削除されている間は実行されません。復元すると再び動作します。</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} 件のオートメーションがこのショートカットを使用しています。一覧には残りますが、ショートカットが削除されている間は実行されません。復元すると再び動作します。</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>ショートカットを削除できませんでした</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>「{0}」を削除しました。</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>「最近削除した項目」に {0} 日間保持されます。</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>元に戻す処理中に問題が発生しました：{0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>元に戻す処理中に問題が発生しました：{0} 元に戻された内容は詳細をご確認ください。</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}、展開後：{1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}、展開後：{1}、オフ</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>（ショートコード未設定）</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>（空）</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>すべてのスニペット</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>スニペット「{0}」を削除しますか？</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>使用するショートコードを入力してください（例：;sig）。</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>ショートコードに空白を含めることはできません。</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>ショートコード {0} のスニペットはすでに存在します。別のコードを選択してください。</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>（最後にコピーした内容）</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>挿入</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal が確認する項目名を入力してください（例：名前）</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>未インストール</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>実行中</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>制御オフ</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Desk Pal の設定で「Automation Portal や他のアプリによる Desk Pal の制御を許可」をオンにしてください。</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Power Plan Manager で「他のアプリからのリンクを許可」をオンにしてください。</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>08:00 開始（後で変更可能）</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Wi-Fi に接続したとき</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>任意のネットワークまたは指定したネットワーク</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>毎日 {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>毎週平日 {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>毎週末 {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>毎週 {0} {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>「{0}」はこの PC 上のファイルを変更します。該当するステップ：{1}。</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>「{0}」はこの PC 上の他のアプリでクリックや入力を行います。該当するステップ：{1}。</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>「{0}」はこの PC 上のファイルを変更し、他のアプリでクリックや入力を行います。該当するステップ：{1}。</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>最初に名前を入力してください。</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>次の項目を受け取ります：</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>次の {0} 件の項目を受け取ります：</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>次のテキストを受け取ります：</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>実行内容：</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>実行しない</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>実行しない ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>すべてのファイル (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>数値を入力</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>現在地を取得できませんでした。もう一度お試しいただくか、数値を直接入力してください。</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>他のアプリがショートカットの実行を要求すると、Automation Portal は最初に確認を求めます。「次回から確認しない」にチェックを入れると、そのアプリは確認なしでそのショートカットを実行します。</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>ショートカットの実行を許可されたアプリから {0} を削除</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>削除されたショートカット</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} が「{1}」を実行</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>{0} が {1} を実行するときに再度確認する</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>高速：最小コストですばやく回答します。</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>最高品質：最も高度な回答が得られますが、時間がかかりコストも高くなります。</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>スマート：品質と速度のバランスが取れています（推奨）。</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>変更できませんでした</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>ライブラリは次の場所に保存されました：
+{0}
+
+後でショートカットを戻すには、設定の「バックアップから復元」を使用してください。</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>ライブラリをバックアップできませんでした</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive が見つかりませんでした</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>テスト実行では許可されていません</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>この実行ではテスト用データルートを使用しているため、ライブラリはその内部のフォルダーにのみ移動できます。</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+にはすでにファイルが含まれています。空のフォルダーか、すでに Automation Portal ライブラリが含まれているフォルダーを選択してください。</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal は次の場所にある既存のショートカットを使用します：
+{0}
+
+現在のショートカットはそのまま残ります。そのライブラリのオートメーションを先に確認できるよう、オートメーションは「オートメーション」で再度オンにするまで一時停止されます。</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal はショートカットを次の場所にコピーし、今後はこのフォルダーを使用します：
+{0}
+
+現在のコピーはバックアップとしてそのまま残ります。</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>ショートカットをコピーできませんでした</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal は引き続き現在のライブラリを使用します。</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>{0} が必要</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>追加済み</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>追加…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>近日公開：{0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>「{0}」をショートカットに追加しました。</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>「{0}」をショートカットに追加しました。「{1}」という名前がすでにあったため、新しい名前が付けられました。</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0}（この PC では利用できません）</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>ご注意：このショートカットには {0} が含まれています。</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>このショートカットにはまだステップがありません。</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>このショートカットをあなたの環境に合わせて動かすための簡単な質問です。</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal ショートカット (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>そのファイルを開けませんでした</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>{0} をセットアップ</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>追加（スケジュールは未設定）</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>選択した画像や送信した画像に対して動作します。「実行内容を表示」を選ぶと、画像を選んで作成される新しいファイルを確認できます。実際には何も変更されません。</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>追加してオンにする</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>選択…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>フォルダーを選択</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>フォルダーを選択</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>時刻</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>時刻</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>08:00 のように時刻を入力してください。</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>現在のプレビュー：</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>追加できませんでした</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>追加されましたが、スケジュールをオンにできませんでした</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>Automation Portal が読み取れなかったため、1 個のショートカットファイルをそのままにしました。詳細はログにあります。</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Automation Portal が読み取れなかったため、{0} 個のショートカットファイルをそのままにしました。詳細はログにあります。</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>そのショートカットを実行できませんでした</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>そのショートカットが見つかりませんでした</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal に「{0}」という名前のショートカットはありません。名前が変更されたか削除された可能性があります。</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>リンクが「{0}」の実行を要求しました。「設定 › リンク」でリンクがオフになっているため、実行されませんでした。</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>リンクまたは他のアプリがショートカット「{0}」を実行しようとしています。Windows は送信元のアプリや Web ページを Automation Portal に通知しないため、送信元を信頼できる場合のみ続行してください。</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>リンクまたは他のアプリがショートカット「{0}」{1}を実行しようとしています。Windows は送信元のアプリや Web ページを Automation Portal に通知しないため、送信元を信頼できる場合のみ続行してください。</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} そのため今回は事前に確認しています。</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>このテキストはこの PC 上のファイルまたはフォルダーのように見えます。ファイルを扱うステップで使用されます。</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>このショートカットは他のアプリでクリックや入力を行います。</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>次のテキスト：</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…ほか {0} 件</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>次のファイル：</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>次のファイル：</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>および次のファイル：</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>および次のファイル：</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>「{0}」は実行されませんでした</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} 再実行しないことを選択しました。</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>「{0}」を開始できませんでした：{1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>ショートカットを追加できませんでした</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>リンクまたは他のアプリが次のファイルからショートカットを追加しようとしています：
+
+{0}
+
+Automation Portal は追加する前にファイルを開き、処理内容を表示します。送信元を信頼できる場合のみ続行してください。</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>開く</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>ファイルを開けませんでした</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal は「{0}」を読み取れませんでした。ファイルがまだ存在するか確認してください。</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>「{0}」には 1 個のステップがあります。ショートカットに追加しますか？</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>「{0}」には {1} 個のステップがあります。ショートカットに追加しますか？</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>ご注意：{0} が含まれています。</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>「{0}」がショートカットに追加されました。</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>「{0}」がショートカットに追加されました。「{1}」という名前がすでにあったため、新しい名前が付けられました。</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>「{0}」には {1} が含まれています。送信元を信頼できる場合のみ保持してください。</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>ホットキー {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>Quick Run 名「{0}」</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>「送る」および右クリックメニューの項目</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>追加設定をオンにしますか？</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>「{0}」には {1} が含まれています。現在はオフになっています。オンにしますか？</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>オフのままにする</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Quick Run 名「{0}」はすでに別のショートカットで使用されています。</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>一部の追加設定はオフのままになりました</value></data>
 </root>

@@ -3813,4 +3813,176 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>ดำเนินการต่อ</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>ผลการค้นหา</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>เพิ่ม {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" ทำงานไม่เสร็จ</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>ก่อนหยุดทำงาน: {0}</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>ทำสำเนา</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>เปลี่ยนชื่อ</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>ปักหมุด</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>เลิกปักหมุด</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>ปุ่มลัด…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>ส่งออก…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>ไม่สามารถบันทึกได้</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} สำเนา</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} สำเนา {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>ไม่สามารถทำสำเนาได้</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>ชื่อ</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>มีทางลัดชื่อ "{0}" อยู่แล้ว โปรดเลือกชื่ออื่น</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>ปุ่มลัด</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>ล้าง</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>ไม่สามารถเพิ่มไปยังเดสก์ท็อปได้</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>ทางลัด Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>ไม่สามารถส่งออกได้</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal ไม่สามารถบันทึกไฟล์ได้ {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>ย้าย "{0}" ไปยังที่เพิ่งลบหรือไม่ รายการนี้จะถูกเก็บไว้บนพีซีเครื่องนี้เป็นเวลา {1} วัน คุณจึงกู้คืนได้จนถึงเวลานั้น</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>มีระบบอัตโนมัติ 1 รายการที่ใช้งานอยู่ โดยจะยังคงอยู่ในรายการของคุณแต่จะไม่ทำงานขณะทางลัดถูกลบ การกู้คืนทางลัดจะทำให้กลับมาทำงานได้อีกครั้ง</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>มีระบบอัตโนมัติ {0} รายการที่ใช้งานอยู่ โดยจะยังคงอยู่ในรายการของคุณแต่จะไม่ทำงานขณะทางลัดถูกลบ การกู้คืนทางลัดจะทำให้กลับมาทำงานได้อีกครั้ง</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>ไม่สามารถลบทางลัดได้</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>ลบ "{0}" แล้ว</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>จะอยู่ในที่เพิ่งลบเป็นเวลา {0} วัน</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>เกิดข้อผิดพลาดขณะเลิกทำ: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>เกิดข้อผิดพลาดขณะเลิกทำ: {0} ดูรายละเอียดเพื่อตรวจสอบสิ่งที่ถูกย้อนกลับ</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0} ขยายเป็น {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0} ขยายเป็น {1} ปิดอยู่</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(ยังไม่มีรหัสย่อ)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(ว่าง)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>ข้อความย่อทั้งหมด</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>ลบข้อความย่อ "{0}" หรือไม่</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>พิมพ์รหัสย่อที่ต้องการใช้ เช่น ;sig</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>รหัสย่อต้องไม่มีช่องว่าง</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>คุณมีข้อความย่อที่ใช้รหัสย่อ {0} อยู่แล้ว โปรดเลือกรหัสอื่น</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(สิ่งที่คุณคัดลอกล่าสุด)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>แทรก</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal ควรถามอะไรคุณ (เช่น ชื่อ)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>ไม่ได้ติดตั้ง</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>ติดตั้งแล้ว</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>ปิดการควบคุมอยู่</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>เปิด "อนุญาตให้ Automation Portal และแอปอื่นควบคุม Desk Pal" ในการตั้งค่า Desk Pal</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>เปิด "อนุญาตลิงก์จากแอปอื่น" ใน Power Plan Manager</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>เริ่มเวลา 08:00 น. เปลี่ยนทีหลังได้</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>เมื่อฉันเชื่อมต่อ Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>เครือข่ายใดก็ได้ หรือเครือข่ายที่เลือก</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>ทุกวันเวลา {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>ทุกวันธรรมดาเวลา {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>ทุกวันหยุดสุดสัปดาห์เวลา {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>ทุกวัน {0} เวลา {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" เปลี่ยนแปลงไฟล์บนพีซีเครื่องนี้ ขั้นตอนที่ทำ: {1}</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" คลิกและพิมพ์ในแอปอื่นบนพีซีเครื่องนี้ ขั้นตอนที่ทำ: {1}</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" เปลี่ยนแปลงไฟล์ รวมถึงคลิกและพิมพ์ในแอปอื่นบนพีซีเครื่องนี้ ขั้นตอนที่ทำ: {1}</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>พิมพ์ชื่อก่อน</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>ทางลัดจะได้รับรายการนี้:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>ทางลัดจะได้รับ {0} รายการนี้:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>ทางลัดจะได้รับข้อความนี้:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>สิ่งที่จะทำ:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>ไม่ต้องเรียกใช้</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>ไม่ต้องเรียกใช้ ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>ไฟล์ทั้งหมด (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>พิมพ์ตัวเลข</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>ไม่สามารถระบุตำแหน่งของคุณได้ในขณะนี้ ลองอีกครั้งหรือพิมพ์ตัวเลขที่นี่</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>เมื่อแอปอื่นขอเรียกใช้ทางลัดของคุณ Automation Portal จะถามคุณก่อน หากคุณเลือก "ไม่ต้องถามอีก" แอปนั้นจะเรียกใช้ทางลัดดังกล่าวโดยไม่ถาม</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>นำ {0} ออกจากแอปที่ได้รับอนุญาตให้เรียกใช้ทางลัด</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>ทางลัดที่ถูกลบ</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} เรียกใช้ "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>ถามอีกครั้งเมื่อ {0} เรียกใช้ {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>เร็ว: ได้คำตอบไวในค่าใช้จ่ายต่ำสุด</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>ดีที่สุด: คำตอบที่มีความสามารถสูงสุด แต่ช้ากว่าและมีค่าใช้จ่ายมากกว่า</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>อัจฉริยะ: สมดุลที่ดีระหว่างคุณภาพและความเร็ว (แนะนำ)</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>ไม่สามารถเปลี่ยนการตั้งค่านี้ได้</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>บันทึกไลบรารีของคุณไว้ที่:
+{0}
+
+หากต้องการนำทางลัดกลับมาภายหลัง ให้ใช้ "กู้คืนจากข้อมูลสำรอง" ในการตั้งค่า</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>ไม่สามารถสำรองข้อมูลไลบรารีของคุณได้</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>ไม่พบ OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>ไม่อนุญาตในการทดสอบ</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>การเรียกใช้นี้ใช้โฟลเดอร์หลักสำหรับข้อมูลทดสอบ จึงย้ายไลบรารีไปยังโฟลเดอร์ภายในนั้นได้เท่านั้น</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+มีไฟล์อยู่แล้ว โปรดเลือกโฟลเดอร์ว่าง หรือโฟลเดอร์ที่มีไลบรารี Automation Portal อยู่แล้ว</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal จะใช้ทางลัดที่มีอยู่แล้วใน
+{0}
+
+ทางลัดปัจจุบันของคุณจะยังคงอยู่ที่เดิม ระบบอัตโนมัติจะถูกหยุดชั่วคราวจนกว่าคุณจะเปิดอีกครั้งในหน้าการทำงานอัตโนมัติ เพื่อให้คุณตรวจสอบรายการเหล่านั้นก่อน</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal จะคัดลอกทางลัดของคุณไปยัง
+{0}
+
+และใช้โฟลเดอร์นั้นต่อจากนี้ สำเนาปัจจุบันของคุณจะยังคงอยู่ที่เดิมเพื่อเป็นข้อมูลสำรอง</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>ไม่สามารถคัดลอกทางลัดของคุณได้</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal จะยังคงใช้ไลบรารีปัจจุบันของคุณต่อไป</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>ต้องใช้ {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>เพิ่มแล้ว</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>เพิ่ม…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>เร็วๆ นี้: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>เพิ่ม "{0}" ไปยังทางลัดของคุณแล้ว</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>เพิ่ม "{0}" ไปยังทางลัดของคุณแล้ว คุณมีทางลัดชื่อ "{1}" อยู่แล้ว ทางลัดนี้จึงได้รับชื่อใหม่</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (ไม่พร้อมใช้งานบนพีซีเครื่องนี้)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>โปรดทราบ: ทางลัดนี้ประกอบด้วย {0}</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>ทางลัดนี้ยังไม่มีขั้นตอน</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>คำถามสั้นๆ ไม่กี่ข้อเพื่อให้ทางลัดนี้ทำงานเหมาะกับคุณ</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>ทางลัด Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>ไม่สามารถเปิดไฟล์นั้นได้</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>ตั้งค่า {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>เพิ่มโดยยังไม่ตั้งเวลา</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>ทำงานกับรูปภาพที่คุณเลือกหรือส่งให้ เลือก "แสดงสิ่งที่จะทำ" เพื่อเลือกรูปและดูไฟล์ใหม่ที่จะสร้าง โดยไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>เพิ่มและเปิดใช้งาน</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>เลือก…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>เลือกโฟลเดอร์</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>เลือกโฟลเดอร์</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>เวลาใด</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>เวลา</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>พิมพ์เวลาในรูปแบบ 08:00</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>ตัวอย่างในตอนนี้:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>ไม่สามารถเพิ่มได้</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>เพิ่มแล้ว แต่ไม่สามารถเปิดใช้งานกำหนดการได้</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>ไฟล์ทางลัด 1 ไฟล์ไม่ถูกแก้ไขเนื่องจาก Automation Portal ไม่สามารถอ่านได้ ดูรายละเอียดได้ในบันทึก</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>ไฟล์ทางลัด {0} ไฟล์ไม่ถูกแก้ไขเนื่องจาก Automation Portal ไม่สามารถอ่านได้ ดูรายละเอียดได้ในบันทึก</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>ไม่สามารถเรียกใช้ทางลัดนั้นได้</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>ไม่พบทางลัดนั้น</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal ไม่มีทางลัดชื่อ "{0}" อาจถูกเปลี่ยนชื่อหรือลบไปแล้ว</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>ลิงก์ขอเรียกใช้ "{0}" แต่ลิงก์ถูกปิดไว้ในการตั้งค่า › ลิงก์ จึงไม่ได้ทำงาน</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>ลิงก์หรือแอปอื่นต้องการเรียกใช้ทางลัดของคุณ "{0}" Windows ไม่ได้แจ้ง Automation Portal ว่าแอปหรือหน้าเว็บใดส่งคำขอนี้มา โปรดดำเนินการต่อเมื่อคุณเชื่อถือแหล่งที่มาเท่านั้น</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>ลิงก์หรือแอปอื่นต้องการเรียกใช้ทางลัดของคุณ "{0}"{1} Windows ไม่ได้แจ้ง Automation Portal ว่าแอปหรือหน้าเว็บใดส่งคำขอนี้มา โปรดดำเนินการต่อเมื่อคุณเชื่อถือแหล่งที่มาเท่านั้น</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} ดังนั้นครั้งนี้จึงถามคุณก่อน</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>ข้อความนี้ดูเหมือนไฟล์หรือโฟลเดอร์บนพีซีเครื่องนี้ ขั้นตอนที่ทำงานกับไฟล์จะใช้ข้อมูลนี้</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>ทางลัดนี้คลิกและพิมพ์ในแอปอื่น</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>พร้อมข้อความนี้:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…และอีก {0} รายการ</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>พร้อมไฟล์นี้:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>พร้อมไฟล์เหล่านี้:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>และพร้อมไฟล์นี้:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>และพร้อมไฟล์เหล่านี้:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" ไม่ได้ทำงาน</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} คุณเลือกที่จะไม่เรียกใช้อีก</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" ไม่เริ่มต้น: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>ไม่สามารถเพิ่มทางลัดได้</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>ลิงก์หรือแอปอื่นต้องการเพิ่มทางลัดจากไฟล์นี้:
+
+{0}
+
+Automation Portal จะเปิดไฟล์และแสดงให้คุณเห็นว่าทางลัดนี้ทำอะไรก่อนที่จะเพิ่ม โปรดดำเนินการต่อเมื่อคุณเชื่อถือแหล่งที่มาเท่านั้น</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>เปิดดู</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>ไม่สามารถเปิดไฟล์ได้</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal ไม่สามารถอ่าน "{0}" โปรดตรวจสอบว่าไฟล์ยังมีอยู่</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" มี 1 ขั้นตอน เพิ่มลงในทางลัดของคุณหรือไม่</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" มี {1} ขั้นตอน เพิ่มลงในทางลัดของคุณหรือไม่</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>โปรดทราบ: รายการนี้ประกอบด้วย {0}</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" อยู่ในทางลัดของคุณแล้ว</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" อยู่ในทางลัดของคุณแล้ว คุณมีทางลัดชื่อ "{1}" อยู่แล้ว ทางลัดนี้จึงได้รับชื่อใหม่</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" ประกอบด้วย {1} โปรดเก็บไว้เฉพาะเมื่อคุณเชื่อถือแหล่งที่มาเท่านั้น</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>ปุ่มลัด {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>ชื่อ Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>รายการในเมนูส่งไปยังและเมนูคลิกขวา</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>เปิดใช้งานตัวเลือกเพิ่มเติมหรือไม่</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" มาพร้อมกับ {1} ซึ่งตอนนี้ปิดอยู่ ต้องการเปิดใช้งานหรือไม่</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>ปิดไว้ก่อน</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>ชื่อ Quick Run "{0}" ถูกใช้โดยทางลัดอื่นแล้ว</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>ตัวเลือกเพิ่มเติมบางรายการยังคงปิดอยู่</value></data>
 </root>

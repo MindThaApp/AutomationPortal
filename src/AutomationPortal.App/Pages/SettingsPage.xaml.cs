@@ -281,7 +281,7 @@ public partial class SettingsPage : UserControl, IAppPage
         catch (Exception ex)
         {
             AppLog.Write("Use my location: " + ex.Message);
-            ShowHomeProblem("Couldn't find your location just now. Try again, or type the numbers here.");
+            ShowHomeProblem(Strings.Get("SettingsPage_CouldntFindLocation"));
         }
         finally
         {
@@ -459,7 +459,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         AllowedCallersHost.Children.Clear();
         AllowedCallersHost.Children.Add(Infrastructure.Ui.Text(
-            "When another app asks to run one of your shortcuts, Automation Portal asks you first. When you tick \"Don't ask again\", that app runs that shortcut without asking.",
+            Strings.Get("SettingsPage_AllowedCallersIntro"),
             secondary: true, size: 12));
         if (callers.Count == 0 && pairs.Count == 0)
         {
@@ -478,8 +478,8 @@ public partial class SettingsPage : UserControl, IAppPage
             text.Children.Add(Infrastructure.Ui.Text(name, size: 14));
             if (name != id) text.Children.Add(Infrastructure.Ui.Text(id, secondary: true, size: 12));
             grid.Children.Add(text);
-            var remove = new Wpf.Ui.Controls.Button { Content = "Remove", VerticalAlignment = VerticalAlignment.Center };
-            System.Windows.Automation.AutomationProperties.SetName(remove, "Remove " + name + " from the apps allowed to run shortcuts");
+            var remove = new Wpf.Ui.Controls.Button { Content = Strings.Get("SettingsPage_RemoveOk"), VerticalAlignment = VerticalAlignment.Center };
+            System.Windows.Automation.AutomationProperties.SetName(remove, Strings.Format("SettingsPage_RemoveAllowedAppName", name));
             remove.Click += (_, _) => CallerConsent.Forget(_host.Settings, id);   // Settings.Changed reloads this list
             AddAllowedRow(grid, remove);
         }
@@ -491,13 +491,13 @@ public partial class SettingsPage : UserControl, IAppPage
             grid.ColumnDefinitions.Add(new ColumnDefinition());
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             var app = Callers.FriendlyName(callerId);
-            var shortcut = _host.Library.GetById(shortcutId)?.Name ?? "a deleted shortcut";
+            var shortcut = _host.Library.GetById(shortcutId)?.Name ?? Strings.Get("SettingsPage_ADeletedShortcut");
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            text.Children.Add(Infrastructure.Ui.Text($"{app} runs \"{shortcut}\"", size: 14));
+            text.Children.Add(Infrastructure.Ui.Text(Strings.Format("SettingsPage_AppRunsShortcut", app, shortcut), size: 14));
             text.Children.Add(Infrastructure.Ui.Text(Strings.Get("SettingsPage_OnlyThisShortcutWithout"), secondary: true, size: 12));
             grid.Children.Add(text);
-            var remove = new Wpf.Ui.Controls.Button { Content = "Remove", VerticalAlignment = VerticalAlignment.Center };
-            System.Windows.Automation.AutomationProperties.SetName(remove, $"Ask again when {app} runs {shortcut}");
+            var remove = new Wpf.Ui.Controls.Button { Content = Strings.Get("SettingsPage_RemoveOk"), VerticalAlignment = VerticalAlignment.Center };
+            System.Windows.Automation.AutomationProperties.SetName(remove, Strings.Format("SettingsPage_AskAgainWhenAppRuns", app, shortcut));
             var k = key;
             remove.Click += (_, _) => CallerConsent.ForgetPair(_host.Settings, k);
             AddAllowedRow(grid, remove);
@@ -516,9 +516,9 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private static string ModelText(AiModelTier t) => t switch
     {
-        AiModelTier.Fast => "Fast: quick answers at the lowest cost.",
-        AiModelTier.Best => "Best: the most capable answers, but slower and more costly.",
-        _ => "Smart: a good balance of quality and speed. Recommended.",
+        AiModelTier.Fast => Strings.Get("SettingsPage_ModelFast"),
+        AiModelTier.Best => Strings.Get("SettingsPage_ModelBest"),
+        _ => Strings.Get("SettingsPage_ModelSmart"),
     };
 
     // ---- general ---------------------------------------------------------------------------
@@ -543,7 +543,7 @@ public partial class SettingsPage : UserControl, IAppPage
                 await Task.Run(() => _host.Shell.SetStartWithWindows(value));
                 _host.Settings.Update(s => s.StartWithWindows = value);
             },
-            onError: ex => _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message));
+            onError: ex => _ = Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntChangeThat"), ex.Message));
     }
 
     private void OnAskFileToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.AskBeforeFileChangingRuns = AskFileToggle.IsChecked == true); }
@@ -660,9 +660,9 @@ public partial class SettingsPage : UserControl, IAppPage
         {
             TestRootGuard.Check(backupFolder);
             var zip = LibraryBackup.Create(_host.Paths, backupFolder, DateTime.Now);
-            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_LibraryBackedUp"), $"Your library was saved to:\n{zip}\n\nTo bring shortcuts back later, use \"Restore from a backup\" in Settings.");
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_LibraryBackedUp"), Strings.Format("SettingsPage_LibraryBackedUpBody", zip));
         }
-        catch (LibraryException ex) { await Prompts.MessageAsync(Owner, "Couldn't back up your library", ex.Message); }
+        catch (LibraryException ex) { await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntBackUpLibrary"), ex.Message); }
     }
 
     private async void OnRestoreBackup(object sender, RoutedEventArgs e) => await ImportRestore.RestoreAsync(_host, Owner);
@@ -678,7 +678,7 @@ public partial class SettingsPage : UserControl, IAppPage
         var oneDrive = UserFolders.Map("onedrive") ?? Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
         if (string.IsNullOrWhiteSpace(oneDrive) || !Directory.Exists(oneDrive))
         {
-            await Prompts.MessageAsync(Owner, "OneDrive wasn't found", Strings.Get("SettingsPage_AutomationPortalCouldntFind"));
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_OneDriveWasntFound"), Strings.Get("SettingsPage_AutomationPortalCouldntFind"));
             return;
         }
         await ChangeLibraryAsync(Path.Combine(oneDrive, "Automation Portal Library"));
@@ -688,7 +688,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         if (!UserFolders.IsInsideRoot(target))
         {
-            await Prompts.MessageAsync(Owner, "Not allowed in a test run", "This run uses a test data root, so the library can only be moved to a folder inside it.");
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_NotAllowedInTestRunTitle"), Strings.Get("SettingsPage_NotAllowedInTestRunBody"));
             return;
         }
         // There is nothing to copy from while the library is missing: only a folder that holds one can take its place.
@@ -705,14 +705,14 @@ public partial class SettingsPage : UserControl, IAppPage
             case LibraryTarget.NotEmpty:
                 // Copying into a folder that already holds other files could replace them. Only empty folders or existing libraries.
                 await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_ChooseAnEmptyFolder"),
-                    $"{next}\n\nalready has files in it. Choose an empty folder, or a folder that already holds an Automation Portal library.");
+                    Strings.Format("SettingsPage_FolderNotEmptyBody", next));
                 return;
         }
         var targetHasLibrary = kind == LibraryTarget.ExistingLibrary;
         var message = targetHasLibrary
-            ? $"Automation Portal will use the shortcuts already in\n{next}\n\nYour current shortcuts stay where they are. Automations are paused until you turn them back on in Automations, so you can check that library's automations first."
-            : $"Automation Portal will copy your shortcuts to\n{next}\n\nand use that folder from now on. Your current copy stays where it is as a backup.";
-        if (!await Prompts.ConfirmAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), message, "Continue")) return;
+            ? Strings.Format("SettingsPage_AdoptLibraryConfirm", next)
+            : Strings.Format("SettingsPage_MoveLibraryConfirm", next);
+        if (!await Prompts.ConfirmAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), message, Strings.Get("Common_Continue"))) return;
         try
         {
             if (!targetHasLibrary && Directory.Exists(current)) CopyDirectory(current, next);
@@ -720,7 +720,7 @@ public partial class SettingsPage : UserControl, IAppPage
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await Prompts.MessageAsync(Owner, "Couldn't copy your shortcuts", $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntCopyShortcuts"), Strings.Format("SettingsPage_CouldntCopyShortcutsBody", ex.Message));
             return;
         }
         _host.Settings.Update(s =>

@@ -15,15 +15,14 @@ internal static class IdleTime
 
 public sealed class SignInTrigger : TriggerProvider
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "system.signIn", Title = "When I sign in", Category = TP.CatSystem, Icon = "Person24",
-        Summary = "When I sign in or Automation Portal starts",
-        Description = "Runs once each time Automation Portal starts, which is normally when you sign in to Windows (turn on \"Start with Windows\" in Settings).",
-        OutputKind = ContentKind.Date, OutputDescription = "The date and time Automation Portal started",
+        Id = "system.signIn", Title = Strings.Get("SystemTrigger_SignIn_Title"), Category = TP.CatSystem, Icon = "Person24",
+        Summary = Strings.Get("SystemTrigger_SignIn_Summary"),
+        Description = Strings.Get("SystemTrigger_SignIn_Description"),
+        OutputKind = ContentKind.Date, OutputDescription = Strings.Get("SystemTrigger_SignIn_Output"),
         Parameters = Array.Empty<ParameterDescriptor>(),
     };
-    public override TriggerDescriptor Descriptor => D;
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
@@ -32,7 +31,7 @@ public sealed class SignInTrigger : TriggerProvider
         {
             _ = Task.Run(async () =>
             {
-                try { await Task.Delay(TimeSpan.FromSeconds(4), cts.Token); sink.Fire(TP.Now(), "You signed in"); }
+                try { await Task.Delay(TimeSpan.FromSeconds(4), cts.Token); sink.Fire(TP.Now(), Strings.Get("SystemTrigger_SignIn_Fired")); }
                 catch (OperationCanceledException) { }
             });
         }
@@ -42,15 +41,14 @@ public sealed class SignInTrigger : TriggerProvider
 
 public sealed class WakeTrigger : TriggerProvider
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "system.wake", Title = "When the PC wakes up", Category = TP.CatSystem, Icon = "WeatherMoon24",
-        Summary = "When the PC wakes up",
-        Description = "Runs a few seconds after the PC wakes from sleep or hibernation, so Wi-Fi has a moment to reconnect.",
-        OutputKind = ContentKind.Date, OutputDescription = "The date and time it woke",
+        Id = "system.wake", Title = Strings.Get("SystemTrigger_Wake_Title"), Category = TP.CatSystem, Icon = "WeatherMoon24",
+        Summary = Strings.Get("SystemTrigger_Wake_Summary"),
+        Description = Strings.Get("SystemTrigger_Wake_Description"),
+        OutputKind = ContentKind.Date, OutputDescription = Strings.Get("SystemTrigger_Wake_Output"),
         Parameters = Array.Empty<ParameterDescriptor>(),
     };
-    public override TriggerDescriptor Descriptor => D;
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
@@ -58,7 +56,7 @@ public sealed class WakeTrigger : TriggerProvider
         var cts = new CancellationTokenSource();
         void OnResume() => _ = Task.Run(async () =>
         {
-            try { await Task.Delay(TimeSpan.FromSeconds(5), cts.Token); sink.Fire(TP.Now(), "The PC woke up"); }
+            try { await Task.Delay(TimeSpan.FromSeconds(5), cts.Token); sink.Fire(TP.Now(), Strings.Get("SystemTrigger_Wake_Fired")); }
             catch (OperationCanceledException) { }
         });
         hub.Resumed += OnResume;
@@ -75,7 +73,7 @@ public abstract class SessionLockTriggerBase : TriggerProvider
         var hub = TP.Env.Hub;
         void OnChange(bool locked)
         {
-            if (locked == FireOnLock) sink.Fire(TP.Now(), locked ? "The PC was locked" : "The PC was unlocked");
+            if (locked == FireOnLock) sink.Fire(TP.Now(), Strings.Get(locked ? "SystemTrigger_Lock_Fired" : "SystemTrigger_Unlock_Fired"));
         }
         hub.SessionLockChanged += OnChange;
         return new DisposableAction(() => hub.SessionLockChanged -= OnChange);
@@ -84,43 +82,40 @@ public abstract class SessionLockTriggerBase : TriggerProvider
 
 public sealed class LockTrigger : SessionLockTriggerBase
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "system.lock", Title = "When the PC is locked", Category = TP.CatSystem, Icon = "LockClosed24",
-        Summary = "When the PC is locked",
-        Description = "Runs when you lock Windows (Win + L) or it locks itself.",
-        OutputKind = ContentKind.Date, OutputDescription = "The date and time it was locked",
+        Id = "system.lock", Title = Strings.Get("SystemTrigger_Lock_Title"), Category = TP.CatSystem, Icon = "LockClosed24",
+        Summary = Strings.Get("SystemTrigger_Lock_Summary"),
+        Description = Strings.Get("SystemTrigger_Lock_Description"),
+        OutputKind = ContentKind.Date, OutputDescription = Strings.Get("SystemTrigger_Lock_Output"),
         Parameters = Array.Empty<ParameterDescriptor>(),
     };
-    public override TriggerDescriptor Descriptor => D;
     protected override bool FireOnLock => true;
 }
 
 public sealed class UnlockTrigger : SessionLockTriggerBase
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "system.unlock", Title = "When the PC is unlocked", Category = TP.CatSystem, Icon = "LockOpen24",
-        Summary = "When the PC is unlocked",
-        Description = "Runs when you sign back in after the PC was locked.",
-        OutputKind = ContentKind.Date, OutputDescription = "The date and time it was unlocked",
+        Id = "system.unlock", Title = Strings.Get("SystemTrigger_Unlock_Title"), Category = TP.CatSystem, Icon = "LockOpen24",
+        Summary = Strings.Get("SystemTrigger_Unlock_Summary"),
+        Description = Strings.Get("SystemTrigger_Unlock_Description"),
+        OutputKind = ContentKind.Date, OutputDescription = Strings.Get("SystemTrigger_Unlock_Output"),
         Parameters = Array.Empty<ParameterDescriptor>(),
     };
-    public override TriggerDescriptor Descriptor => D;
     protected override bool FireOnLock => false;
 }
 
 public sealed class IdleTrigger : TriggerProvider
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "system.idle", Title = "When I've been away", Category = TP.CatSystem, Icon = "PersonClock24",
-        Summary = "When I haven't used the PC for {minutes} minutes",
-        Description = "Runs when you haven't touched the keyboard or mouse for the number of minutes you choose. It runs once per break.",
-        OutputKind = ContentKind.Number, OutputDescription = "How many minutes you've been away",
-        Parameters = new[] { ParameterDescriptor.Number("minutes", "Minutes away", 5, 1, 720) },
+        Id = "system.idle", Title = Strings.Get("SystemTrigger_Idle_Title"), Category = TP.CatSystem, Icon = "PersonClock24",
+        Summary = Strings.Get("SystemTrigger_Idle_Summary"),
+        Description = Strings.Get("SystemTrigger_Idle_Description"),
+        OutputKind = ContentKind.Number, OutputDescription = Strings.Get("SystemTrigger_Idle_Output"),
+        Parameters = new[] { ParameterDescriptor.Number("minutes", Strings.Get("SystemTrigger_MinutesAway_Label"), 5, 1, 720) },
     };
-    public override TriggerDescriptor Descriptor => D;
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
@@ -133,7 +128,8 @@ public sealed class IdleTrigger : TriggerProvider
             else if (!fired && idle >= limit)
             {
                 fired = true;
-                sink.Fire(ContentValue.Number(Math.Round(idle.TotalMinutes)), PluralAgreement.Fix($"You've been away for {Math.Round(idle.TotalMinutes)} minutes"));
+                var away = Math.Round(idle.TotalMinutes);
+                sink.Fire(ContentValue.Number(away), away == 1 ? Strings.Get("SystemTrigger_Idle_FiredOne") : Strings.Format("SystemTrigger_Idle_FiredMany", away));
             }
         }, "Idle trigger"), null, 5000, 5000);
     }
@@ -141,15 +137,14 @@ public sealed class IdleTrigger : TriggerProvider
 
 public sealed class BackTrigger : TriggerProvider
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "system.back", Title = "When I come back", Category = TP.CatSystem, Icon = "PersonArrowRight24",
-        Summary = "When I'm back after {minutes} minutes away",
-        Description = "Runs when you start using the keyboard or mouse again after being away for at least the number of minutes you choose.",
-        OutputKind = ContentKind.Number, OutputDescription = "How many minutes you were away",
-        Parameters = new[] { ParameterDescriptor.Number("minutes", "Minutes away", 5, 1, 720) },
+        Id = "system.back", Title = Strings.Get("SystemTrigger_Back_Title"), Category = TP.CatSystem, Icon = "PersonArrowRight24",
+        Summary = Strings.Get("SystemTrigger_Back_Summary"),
+        Description = Strings.Get("SystemTrigger_Back_Description"),
+        OutputKind = ContentKind.Number, OutputDescription = Strings.Get("SystemTrigger_Back_Output"),
+        Parameters = new[] { ParameterDescriptor.Number("minutes", Strings.Get("SystemTrigger_MinutesAway_Label"), 5, 1, 720) },
     };
-    public override TriggerDescriptor Descriptor => D;
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
@@ -163,7 +158,7 @@ public sealed class BackTrigger : TriggerProvider
             {
                 var away = Math.Round(longest.TotalMinutes);
                 longest = TimeSpan.Zero;
-                sink.Fire(ContentValue.Number(away), PluralAgreement.Fix($"Welcome back, you were away for {away} minutes"));
+                sink.Fire(ContentValue.Number(away), away == 1 ? Strings.Get("SystemTrigger_Back_FiredOne") : Strings.Format("SystemTrigger_Back_FiredMany", away));
             }
             else if (idle < TimeSpan.FromSeconds(4)) longest = TimeSpan.Zero;
         }, "Welcome-back trigger"), null, 2000, 2000);
@@ -183,7 +178,7 @@ public abstract class AppProcessTriggerBase : TriggerProvider
     {
         var env = TP.Env;
         var app = AppFrom(config);
-        if (app is null) { sink.ReportProblem("Choose an app for this trigger."); return new DisposableAction(() => { }); }
+        if (app is null) { sink.ReportProblem(Strings.Get("SystemTrigger_ChooseAppProblem")); return new DisposableAction(() => { }); }
         var label = app.Name ?? app.Id;
         var running = new HashSet<int>();
         var gate = new object();
@@ -194,13 +189,13 @@ public abstract class AppProcessTriggerBase : TriggerProvider
             if (!Matches(p)) return;
             bool first;
             lock (gate) { first = running.Count == 0; running.Add(p.Pid); }
-            if (first && FireOnOpen) sink.Fire(ContentValue.From(new AppItem(p.Path ?? app.Id, label, p.Path)), $"{label} opened");
+            if (first && FireOnOpen) sink.Fire(ContentValue.From(new AppItem(p.Path ?? app.Id, label, p.Path)), Strings.Format("SystemTrigger_AppOpened_Fired", label));
         }
         void OnExited(ProcInfo p)
         {
             bool last;
             lock (gate) { if (!running.Remove(p.Pid)) return; last = running.Count == 0; }
-            if (last && !FireOnOpen) sink.Fire(ContentValue.From(new AppItem(p.Path ?? app.Id, label, p.Path)), $"{label} closed");
+            if (last && !FireOnOpen) sink.Fire(ContentValue.From(new AppItem(p.Path ?? app.Id, label, p.Path)), Strings.Format("SystemTrigger_AppClosed_Fired", label));
         }
 
         var sub = env.Processes.Subscribe();
@@ -213,49 +208,46 @@ public abstract class AppProcessTriggerBase : TriggerProvider
 
 public sealed class AppOpenedTrigger : AppProcessTriggerBase
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "app.opened", Title = "When an app opens", Category = TP.CatApps, Icon = "Apps24",
-        Summary = "When {app} opens",
-        Description = "Runs when the app you choose starts. If it's already open when Automation Portal starts, nothing happens until you close it and open it again.",
-        OutputKind = ContentKind.App, OutputDescription = "The app that opened",
+        Id = "app.opened", Title = Strings.Get("SystemTrigger_AppOpened_Title"), Category = TP.CatApps, Icon = "Apps24",
+        Summary = Strings.Get("SystemTrigger_AppOpened_Summary"),
+        Description = Strings.Get("SystemTrigger_AppOpened_Description"),
+        OutputKind = ContentKind.App, OutputDescription = Strings.Get("SystemTrigger_AppOpened_Output"),
         Parameters = new[] { TP.AppParam() },
     };
-    public override TriggerDescriptor Descriptor => D;
     protected override bool FireOnOpen => true;
 }
 
 public sealed class AppClosedTrigger : AppProcessTriggerBase
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "app.closed", Title = "When an app closes", Category = TP.CatApps, Icon = "AppsListDetail24",
-        Summary = "When {app} closes",
-        Description = "Runs when the last window of the app you choose is closed and the app stops running.",
-        OutputKind = ContentKind.App, OutputDescription = "The app that closed",
+        Id = "app.closed", Title = Strings.Get("SystemTrigger_AppClosed_Title"), Category = TP.CatApps, Icon = "AppsListDetail24",
+        Summary = Strings.Get("SystemTrigger_AppClosed_Summary"),
+        Description = Strings.Get("SystemTrigger_AppClosed_Description"),
+        OutputKind = ContentKind.App, OutputDescription = Strings.Get("SystemTrigger_AppClosed_Output"),
         Parameters = new[] { TP.AppParam() },
     };
-    public override TriggerDescriptor Descriptor => D;
     protected override bool FireOnOpen => false;
 }
 
 public sealed class AppFocusedTrigger : TriggerProvider
 {
-    private static readonly TriggerDescriptor D = new()
+    public override TriggerDescriptor Descriptor => new()
     {
-        Id = "app.focused", Title = "When an app comes to the front", Category = TP.CatApps, Icon = "WindowArrowUp24",
-        Summary = "When {app} comes to the front",
-        Description = "Runs each time you switch to the app you choose. It doesn't run again while you stay in that app.",
-        OutputKind = ContentKind.App, OutputDescription = "The app that came to the front",
+        Id = "app.focused", Title = Strings.Get("SystemTrigger_AppFocused_Title"), Category = TP.CatApps, Icon = "WindowArrowUp24",
+        Summary = Strings.Get("SystemTrigger_AppFocused_Summary"),
+        Description = Strings.Get("SystemTrigger_AppFocused_Description"),
+        OutputKind = ContentKind.App, OutputDescription = Strings.Get("SystemTrigger_AppFocused_Output"),
         Parameters = new[] { TP.AppParam() },
     };
-    public override TriggerDescriptor Descriptor => D;
 
     public override IDisposable Start(TriggerConfig config, ITriggerSink sink)
     {
         var hub = TP.Env.Hub;
         var app = config.GetApp("app") ?? (config.GetString("app") is { Length: > 0 } s ? new AppValue(s, s) : null);
-        if (app is null) { sink.ReportProblem("Choose an app for this trigger."); return new DisposableAction(() => { }); }
+        if (app is null) { sink.ReportProblem(Strings.Get("SystemTrigger_ChooseAppProblem")); return new DisposableAction(() => { }); }
         var wasMatching = false;
         var last = DateTime.MinValue;
         var gate = new object();
@@ -271,7 +263,7 @@ public sealed class AppFocusedTrigger : TriggerProvider
                 if (!fire) return;
                 last = DateTime.UtcNow;
             }
-            sink.Fire(ContentValue.From(info.ToItem()), $"{app.Name ?? info.DisplayName} came to the front");
+            sink.Fire(ContentValue.From(info.ToItem()), Strings.Format("SystemTrigger_AppFocused_Fired", app.Name ?? info.DisplayName));
         });
         hub.ForegroundChanged += OnForeground;
         return new DisposableAction(() => hub.ForegroundChanged -= OnForeground);

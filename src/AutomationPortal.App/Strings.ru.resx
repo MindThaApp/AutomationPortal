@@ -573,21 +573,13 @@
   <data name="RunResultText_MovedPartly_One" xml:space="preserve">
     <value>частично переместил папку</value>
   </data>
-  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
-    <value>частично переместил папки: {0}</value>
-  </data>
-  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
-    <value>не смог подтвердить 1 файл в корзине</value>
-  </data>
-  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
-    <value>не смог подтвердить файлы в корзине: {0}</value>
-  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>частично переместил папки ({0})</value></data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve"><value>не смог подтвердить наличие 1 файла в корзине</value></data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve"><value>не смог подтвердить наличие файлов в корзине ({0})</value></data>
   <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
     <value>перестал ждать, пока 1 файл попадёт в корзину</value>
   </data>
-  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
-    <value>перестал ждать, пока файлы попадут в корзину: {0}</value>
-  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve"><value>перестал ждать, пока файлы попадут в корзину ({0})</value></data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>исчез, в корзине не подтверждён</value>
   </data>
@@ -3783,19 +3775,19 @@
   <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} и {1}</value></data>
   <data name="RunResultText_Made_One" xml:space="preserve"><value>создал 1 файл</value></data>
-  <data name="RunResultText_Made_Many" xml:space="preserve"><value>создал файлы: {0}</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>создал файлы ({0})</value></data>
   <data name="RunResultText_Moved_One" xml:space="preserve"><value>переместил 1 файл</value></data>
-  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>переместил файлы: {0}</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>переместил файлы ({0})</value></data>
   <data name="RunResultText_Renamed_One" xml:space="preserve"><value>переименовал 1 файл</value></data>
-  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>переименовал файлы: {0}</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>переименовал файлы ({0})</value></data>
   <data name="RunResultText_Recycled_One" xml:space="preserve"><value>отправил 1 файл в корзину</value></data>
-  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>отправил файлы в корзину: {0}</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>отправил файлы в корзину ({0})</value></data>
   <data name="RunResultText_Deleted_One" xml:space="preserve"><value>удалил 1 файл навсегда</value></data>
-  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>удалил файлы навсегда: {0}</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>удалил файлы навсегда ({0})</value></data>
   <data name="RunResultText_Replaced_One" xml:space="preserve"><value>заменил 1 файл</value></data>
-  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>заменил файлы: {0}</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>заменил файлы ({0})</value></data>
   <data name="RunResultText_Changed_One" xml:space="preserve"><value>изменил 1 файл</value></data>
-  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>изменил файлы: {0}</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>изменил файлы ({0})</value></data>
   <data name="RunResultText_Undone" xml:space="preserve"><value>Отменено</value></data>
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Изменение отменено.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Все изменения отменены ({0}).</value></data>
@@ -3813,4 +3805,176 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>удалён</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>заменён в {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>изменён в {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Продолжить</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Результаты поиска</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Добавить «{0}»</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>«{0}» не завершилось</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>До остановки: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Дублировать</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Переименовать</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Закрепить</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Открепить</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Горячая клавиша…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Экспорт…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Не удалось сохранить</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} (копия)</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} (копия {1})</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Не удалось дублировать</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Название</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Быстрая команда с названием «{0}» уже существует. Выберите другое название.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Горячая клавиша</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Очистить</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Не удалось добавить на рабочий стол</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Быстрая команда Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Не удалось экспортировать</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal не удалось сохранить файл. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Переместить «{0}» в «Недавно удалённые»? Команда хранится на этом ПК {1} дн., и до этого срока её можно восстановить.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Его использует одна автоматизация. Она останется в списке, но не будет запускаться, пока быстрая команда удалена. После восстановления команды она снова заработает.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>Его используют несколько автоматизаций ({0}). Они останутся в списке, но не будут запускаться, пока быстрая команда удалена. После восстановления команды они снова заработают.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Не удалось удалить быструю команду</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>Команда «{0}» удалена.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Остаётся в «Недавно удалённых» {0} дн.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>При отмене произошла ошибка: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>При отмене произошла ошибка: {0} Подробности о том, что удалось вернуть, см. в деталях.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, раскрывается в {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, раскрывается в {1}, выключено</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(код пока не задан)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(пусто)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Все сниппеты</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Удалить сниппет «{0}»?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Введите короткий код, например ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Короткий код не может содержать пробелы.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>У вас уже есть сниппет с кодом {0}. Выберите другой.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(последнее скопированное)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Вставить</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Что должен спросить у вас Automation Portal? (например: Имя)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Не установлено</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Установлено</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Запущено</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Управление отключено</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Включите «Разрешить Automation Portal и другим приложениям управлять Desk Pal» в настройках Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Включите «Разрешить ссылки из других приложений» в Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Запуск в 08:00, можно изменить позже</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>При подключении к Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Любая сеть или выбранная вами</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Каждый день в {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>По будням в {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>По выходным в {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Каждый {0} в {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>«{0}» изменяет файлы на этом ПК. Задействованные шаги: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>«{0}» нажимает и вводит текст в других приложениях на этом ПК. Задействованные шаги: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>«{0}» изменяет файлы, а также нажимает и вводит текст в других приложениях на этом ПК. Задействованные шаги: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Сначала введите название.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Будет передан этот элемент:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Будут переданы следующие элементы ({0}):</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Будет передан этот текст:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Что будет сделано:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Не запускать</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Не запускать ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Все файлы (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Введите число</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Не удалось определить ваше местоположение. Попробуйте еще раз или введите координаты здесь.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Когда другое приложение запрашивает запуск вашей быстрой команды, Automation Portal сначала спрашивает вас. Если отметить «Больше не спрашивать», это приложение будет запускать команду без запроса.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Удалить {0} из списка приложений, которым разрешено запускать быстрые команды</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>удалённая быстрая команда</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} запускает «{1}»</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Спрашивать снова, когда {0} запускает {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Быстрая: быстрые ответы с минимальными затратами.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Лучшая: наиболее точные и полные ответы, но медленнее и дороже.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Умная: хороший баланс качества и скорости. Рекомендуется.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Не удалось изменить</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Ваша библиотека сохранена в:
+{0}
+
+Чтобы восстановить команды позже, используйте «Восстановить из резервной копии» в Настройках.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Не удалось создать резервную копию библиотеки</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive не найден</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Недопустимо в тестовом запуске</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Этот запуск использует тестовый корневой каталог данных, поэтому библиотеку можно переместить только в папку внутри него.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+уже содержит файлы. Выберите пустую папку или папку, в которой уже есть библиотека Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal будет использовать быстрые команды, уже находящиеся в
+{0}
+
+Текущие команды останутся на месте. Автоматизации приостановлены, пока вы не включите их снова в разделе «Автоматизации», чтобы вы могли сначала их проверить.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal скопирует ваши быстрые команды в
+{0}
+
+и в дальнейшем будет использовать эту папку. Текущая копия останется на месте в качестве резервной.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Не удалось скопировать быстрые команды</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal продолжает использовать текущую библиотеку.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Требуется {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Добавлено</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Добавить…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Скоро: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>«{0}» добавлена в ваши быстрые команды.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>«{0}» добавлена в ваши быстрые команды. У вас уже была команда «{1}», поэтому эта получила новое имя.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (недоступно на этом ПК)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Внимание: эта быстрая команда включает {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>В этой быстрой команде пока нет шагов.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Несколько быстрых вопросов, чтобы эта команда работала как нужно.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Быстрая команда Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Не удалось открыть этот файл</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Настроить «{0}»</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Добавить без расписания</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Работает с выбранными или отправленными изображениями. Нажмите «Показать, что сделает», чтобы выбрать файлы и увидеть, какие новые файлы будут созданы. Ничего не изменится.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Добавить и включить</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Выбрать…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Выбрать папку</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>выбрать папку</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>В какое время</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>в</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Введите время в формате 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Предпросмотр на данный момент:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Не удалось добавить</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Добавлено, но не удалось включить расписание</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 файл быстрой команды оставлен без изменений, так как Automation Portal не смог его прочитать. Подробности в журнале.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Файлы быстрых команд ({0}) оставлены без изменений, так как Automation Portal не смог их прочитать. Подробности в журнале.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Не удалось запустить эту быструю команду</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Не удалось найти эту быструю команду</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>В Automation Portal нет быстрой команды с названием «{0}». Возможно, она была переименована или удалена.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Ссылка запросила запуск «{0}». Ссылки отключены в разделе Настройки › Ссылки, поэтому запуск не выполнен.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Ссылка или другое приложение пытается запустить вашу быструю команду «{0}». Windows не сообщает Automation Portal, какое приложение или веб-страница отправила запрос, поэтому продолжайте, только если доверяете источнику.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Ссылка или другое приложение пытается запустить вашу быструю команду «{0}»{1} Windows не сообщает Automation Portal, какое приложение или веб-страница отправила запрос, поэтому продолжайте, только если доверяете источнику.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Поэтому на этот раз запрашивается подтверждение.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Текст похож на файл или папку на этом ПК. Шаги, работающие с файлами, будут использовать его.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Эта быстрая команда нажимает и вводит текст в других приложениях.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>с этим текстом:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…и ещё {0}</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>с этим файлом:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>с этими файлами:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>и с этим файлом:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>и с этими файлами:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>«{0}» не запущена</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Вы решили не запускать её повторно.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>«{0}» не запустилась: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Не удалось добавить быструю команду</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Ссылка или другое приложение пытается добавить быструю команду из этого файла:
+
+{0}
+
+Automation Portal откроет его и покажет, что делает команда, прежде чем что-либо добавлять. Продолжайте, только если доверяете источнику.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Открыть</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Не удалось открыть файл</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal не удалось прочитать «{0}». Проверьте, существует ли файл.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>«{0}» содержит 1 шаг. Добавить в ваши быстрые команды?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>«{0}» содержит {1} шагов. Добавить в ваши быстрые команды?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Внимание: содержит {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>«{0}» теперь в ваших быстрых командах.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>«{0}» теперь в ваших быстрых командах. У вас уже была команда «{1}», поэтому эта получила новое имя.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>«{0}» включает {1}. Сохраняйте её, только если доверяете источнику.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>горячую клавишу {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>имя Quick Run «{0}»</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>пункт в меню «Отправить» и контекстном меню</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Включить дополнительные параметры?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>«{0}» включает {1}. Сейчас они отключены. Включить их?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Оставить выключенными</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Имя Quick Run «{0}» уже используется другой быстрой командой.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Некоторые дополнительные параметры остались выключены</value></data>
 </root>

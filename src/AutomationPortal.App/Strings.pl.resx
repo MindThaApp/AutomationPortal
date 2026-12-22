@@ -570,24 +570,12 @@
   <data name="RunHistory_MovedPartly" xml:space="preserve">
     <value>przeniesiono częściowo do {0}, zostało: {1}</value>
   </data>
-  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
-    <value>przeniesiono częściowo folder</value>
-  </data>
-  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
-    <value>przeniesiono częściowo foldery: {0}</value>
-  </data>
-  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
-    <value>nie potwierdzono 1 pliku w Koszu</value>
-  </data>
-  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
-    <value>nie potwierdzono plików w Koszu: {0}</value>
-  </data>
-  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
-    <value>nie czekano dłużej, aż 1 plik trafi do Kosza</value>
-  </data>
-  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
-    <value>nie czekano dłużej, aż pliki trafią do Kosza: {0}</value>
-  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve"><value>częściowo przeniósł folder</value></data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>częściowo przeniósł foldery ({0})</value></data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve"><value>nie potwierdził 1 pliku w Koszu</value></data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve"><value>nie potwierdził plików w Koszu ({0})</value></data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve"><value>przestał czekać, aż 1 plik trafi do Kosza</value></data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve"><value>przestał czekać, aż pliki trafią do Kosza ({0})</value></data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>zniknął, brak potwierdzenia w Koszu</value>
   </data>
@@ -3783,19 +3771,19 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} i {1}</value></data>
   <data name="RunResultText_Made_One" xml:space="preserve"><value>utworzył 1 plik</value></data>
-  <data name="RunResultText_Made_Many" xml:space="preserve"><value>utworzone pliki: {0}</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>utworzył pliki ({0})</value></data>
   <data name="RunResultText_Moved_One" xml:space="preserve"><value>przeniósł 1 plik</value></data>
-  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>przeniesione pliki: {0}</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>przeniósł pliki ({0})</value></data>
   <data name="RunResultText_Renamed_One" xml:space="preserve"><value>zmienił nazwę 1 pliku</value></data>
-  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>pliki ze zmienioną nazwą: {0}</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>zmienił nazwę plików ({0})</value></data>
   <data name="RunResultText_Recycled_One" xml:space="preserve"><value>przeniósł 1 plik do Kosza</value></data>
-  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>pliki przeniesione do Kosza: {0}</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>przeniósł pliki do Kosza ({0})</value></data>
   <data name="RunResultText_Deleted_One" xml:space="preserve"><value>trwale usunął 1 plik</value></data>
-  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>trwale usunięte pliki: {0}</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>trwale usunął pliki ({0})</value></data>
   <data name="RunResultText_Replaced_One" xml:space="preserve"><value>zastąpił 1 plik</value></data>
-  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>zastąpione pliki: {0}</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>zastąpił pliki ({0})</value></data>
   <data name="RunResultText_Changed_One" xml:space="preserve"><value>zmienił 1 plik</value></data>
-  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>zmienione pliki: {0}</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>zmienił pliki ({0})</value></data>
   <data name="RunResultText_Undone" xml:space="preserve"><value>Cofnięto</value></data>
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Zmiana została cofnięta.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Wszystkie zmiany zostały cofnięte ({0}).</value></data>
@@ -3813,4 +3801,176 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Kontynuuj</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Wyniki wyszukiwania</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Dodaj {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>Nie ukończono „{0}”</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Zanim zatrzymano: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplikuj</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Zmień nazwę</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Przypnij</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Odepnij</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Skrót klawiszowy…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Eksportuj…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Nie udało się zapisać</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} – kopia</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} – kopia {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Nie udało się zduplikować</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Skrót o nazwie „{0}” już istnieje. Wybierz inną nazwę.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Skrót klawiszowy</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Wyczyść</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Nie udało się dodać do pulpitu</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Skrót Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Nie udało się wyeksportować</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal nie mógł zapisać pliku. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Przenieść „{0}” do Ostatnio usuniętych? Będzie przechowywany na tym komputerze przez {1} dni, więc do tego czasu można go przywrócić.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Jedna automatyzacja go używa. Pozostanie na liście, ale nie uruchomi się, dopóki skrót jest usunięty. Przywrócenie skrótu sprawi, że znów zadziała.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>Używa go kilka automatyzacji ({0}). Pozostaną na liście, ale nie uruchomią się, dopóki skrót jest usunięty. Przywrócenie skrótu sprawi, że znów zadziałają.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Nie udało się usunąć skrótu</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>Usunięto „{0}”.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Pozostanie w Ostatnio usuniętych przez {0} dni.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Coś poszło nie tak podczas cofania: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Coś poszło nie tak podczas cofania: {0} Sprawdź szczegóły, aby zobaczyć, co zostało przywrócone.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, rozwija się do {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, rozwija się do {1}, wyłączono</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(brak krótkiego kodu)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(puste)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Wszystkie fragmenty</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Usunąć fragment „{0}”?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Wpisz krótki kod, którego chcesz używać, np. ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Krótki kod nie może zawierać spacji.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Masz już fragment z krótkim kodem {0}. Wybierz inny.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(ostatnio skopiowana zawartość)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Wstaw</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>O co Automation Portal ma Cię zapytać? (na przykład: Imię)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Niezainstalowana</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Zainstalowana</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Działa</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Sterowanie wyłączone</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Włącz opcję „Zezwalaj Automation Portal i innym aplikacjom na sterowanie Desk Pal” w ustawieniach Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Włącz opcję „Zezwalaj na linki z innych aplikacji” w Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Zaczyna o 08:00, można zmienić później</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Po połączeniu z siecią Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Dowolna sieć lub wybrana sieć</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Codziennie o {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>W dni robocze o {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>W weekendy o {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>W {0} o {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>„{0}” zmienia pliki na tym komputerze. Kroki, które to robią: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>„{0}” klika i pisze w innych aplikacjach na tym komputerze. Kroki, które to robią: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>„{0}” zmienia pliki oraz klika i pisze w innych aplikacjach na tym komputerze. Kroki, które to robią: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Najpierw wpisz nazwę.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Otrzyma ten element:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Otrzyma te elementy ({0}):</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Otrzyma ten tekst:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Co zrobi:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Nie uruchamiaj</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Nie uruchamiaj ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Wszystkie pliki (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Wpisz liczbę</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Nie udało się teraz ustalić Twojej lokalizacji. Spróbuj ponownie lub wpisz liczby tutaj.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Gdy jedna z Twoich automatyzacji lub inna aplikacja prosi o uruchomienie skrótu, Automation Portal najpierw pyta Cię o zgodę. Gdy zaznaczysz „Nie pytaj ponownie”, ta aplikacja uruchomi ten skrót bez pytania.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Usuń {0} z aplikacji uprawnionych do uruchamiania skrótów</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>usunięty skrót</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} uruchamia „{1}”</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Pytaj ponownie, gdy {0} uruchamia {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Szybki: szybkie odpowiedzi przy najniższym koszcie.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Najlepszy: najbardziej zaawansowane odpowiedzi, ale wolniejszy i droższy.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Inteligentny: dobra równowaga między jakością a szybkością. Zalecany.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Nie udało się zmienić</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Twoja biblioteka została zapisana w:
+{0}
+
+Aby później przywrócić skróty, użyj opcji „Przywróć z kopii zapasowej” w Ustawieniach.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Nie udało się utworzyć kopii zapasowej biblioteki</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>Nie znaleziono usługi OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Niedozwolone w uruchomieniu testowym</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>To uruchomienie korzysta z katalogu testowego, więc bibliotekę można przenieść tylko do folderu wewnątrz niego.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+zawiera już pliki. Wybierz pusty folder lub folder, który zawiera już bibliotekę Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal użyje skrótów znajdujących się już w
+{0}
+
+Obecne skróty pozostaną na swoim miejscu. Automatyzacje są wstrzymane do momentu ich ponownego włączenia w sekcji Automatyzacje, abyś mógł najpierw je sprawdzić.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal skopiuje Twoje skróty do
+{0}
+
+i odtąd będzie korzystać z tego folderu. Obecna kopia pozostanie na miejscu jako kopia zapasowa.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Nie udało się skopiować skrótów</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal nadal korzysta z obecnej biblioteki.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Wymaga {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Dodano</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Dodaj…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Wkrótce: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>Dodano „{0}” do Twoich skrótów.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>Dodano „{0}” do Twoich skrótów. Istniał już skrót o nazwie „{1}”, więc ten otrzymał nową nazwę.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (niedostępne na tym komputerze)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Uwaga: ten skrót zawiera {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Ten skrót nie ma jeszcze kroków.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Kilka krótkich pytań, aby ten skrót działał tak, jak potrzebujesz.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Skrót Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Nie udało się otworzyć tego pliku</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Skonfiguruj {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Dodaj bez planowania</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Działa na wybranych lub przesłanych zdjęciach. Wybierz „Pokaż, co zrobi”, aby wskazać kilka zdjęć i zobaczyć nowe pliki, które powstaną. Nic nie zostanie zmienione.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Dodaj i włącz</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Wybierz…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Wybierz folder</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>wybierz folder</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>O której godzinie</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>o</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Wpisz godzinę w formacie 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Podgląd na teraz:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Nie udało się dodać</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Dodano, ale nie udało się włączyć harmonogramu</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 plik skrótu pozostawiono bez zmian, ponieważ Automation Portal nie mógł go odczytać. Szczegóły znajdują się w dzienniku.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Następująca liczba plików skrótów pozostała bez zmian ({0}), ponieważ Automation Portal nie mógł ich odczytać. Szczegóły w dzienniku.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Nie udało się uruchomić tego skrótu</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Nie znaleziono tego skrótu</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal nie ma skrótu o nazwie „{0}”. Mógł zostać przemianowany lub usunięty.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Link próbował uruchomić „{0}”. Linki są wyłączone w Ustawienia › Linki, więc nie został uruchomiony.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Link lub inna aplikacja chce uruchomić Twój skrót „{0}”. System Windows nie informuje Automation Portal, która aplikacja lub strona to wysłała, więc kontynuuj tylko wtedy, gdy ufasz źródłu.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Link lub inna aplikacja chce uruchomić Twój skrót „{0}”{1} System Windows nie informuje Automation Portal, która aplikacja lub strona to wysłała, więc kontynuuj tylko wtedy, gdy ufasz źródłu.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Dlatego tym razem najpierw pytamy Cię o zgodę.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Tekst wygląda jak plik lub folder na tym komputerze. Kroki operujące na plikach użyłyby go.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Ten skrót klika i pisze w innych aplikacjach.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>z tym tekstem:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…i jeszcze {0}</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>z tym plikiem:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>z tymi plikami:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>i z tym plikiem:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>i z tymi plikami:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>Nie uruchomiono „{0}”</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Wybrano nieuruchamianie ponownie.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>Nie uruchomiono „{0}”: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Nie udało się dodać skrótu</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Link lub inna aplikacja chce dodać skrót z tego pliku:
+
+{0}
+
+Automation Portal otworzy go i pokaże jego działanie przed dodaniem. Kontynuuj tylko wtedy, gdy ufasz źródłu.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Otwórz</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Nie udało się otworzyć pliku</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal nie mógł odczytać „{0}”. Sprawdź, czy plik nadal istnieje.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>„{0}” ma 1 krok. Dodać do Twoich skrótów?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>„{0}” ma {1} kroki(-ów). Dodać do Twoich skrótów?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Uwaga: zawiera {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>„{0}” jest teraz w Twoich skrótach.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>„{0}” jest teraz w Twoich skrótach. Istniał już skrót o nazwie „{1}”, więc ten otrzymał nową nazwę.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>„{0}” zawiera {1}. Zachowaj go tylko wtedy, gdy ufasz źródłu.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>skrót klawiszowy {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>nazwę Quick Run „{0}”</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>wpis w menu Wyślij do i menu kontekstowym</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Włączyć dodatki?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>„{0}” zawiera {1}. Na razie są wyłączone. Włączyć je?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Pozostaw wyłączone</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Nazwa Quick Run „{0}” jest już używana przez inny skrót.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Niektóre dodatki pozostały wyłączone</value></data>
 </root>

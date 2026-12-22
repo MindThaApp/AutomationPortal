@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>暫停狀態尚未儲存。在 Automation Portal 關閉之前，此自動化會保持暫停；下次該自動化應當執行時，Automation Portal 會再次嘗試儲存暫停狀態。</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>此提醒的捷徑最多等待您的資料庫一小時。</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>由於已超過一小時，其捷徑未執行。</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>提醒</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0}（已錯過）</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>原定時間：{0}。</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>此提醒的捷徑已被刪除，因此未執行。</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>當我登入時</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>當我登入或 Automation Portal 啟動時</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>每次啟動 Automation Portal 時執行一次，通常是在您登入 Windows 時（請在設定中開啟「隨 Windows 啟動」）。</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>Automation Portal 啟動的日期和時間</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>您已登入</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>當電腦喚醒時</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>當電腦喚醒時</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>在電腦從睡眠或休眠喚醒幾秒後執行，以便 Wi-Fi 有時間重新連線。</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>喚醒的日期和時間</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>電腦已喚醒</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>當電腦鎖定時</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>當電腦鎖定時</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>在您鎖定 Windows（Win + L）或系統自動鎖定時執行。</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>鎖定的日期和時間</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>電腦已鎖定</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>當電腦解鎖時</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>當電腦解鎖時</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>在電腦鎖定後您重新登入時執行。</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>解鎖的日期和時間</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>電腦已解鎖</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>當我離開一段時間後</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>當我 {minutes} 分鐘未使用電腦時</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>在您超過所選分鐘數未觸碰鍵盤或滑鼠時執行。每次離開只執行一次。</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>您離開的分鐘數</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>離開分鐘數</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>您已離開 1 分鐘</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>您已離開 {0} 分鐘</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>當我回來時</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>當我離開 {minutes} 分鐘後回來時</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>在離開至少所選分鐘數後重新開始使用鍵盤或滑鼠時執行。</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>您離開的分鐘數</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>歡迎回來，您離開了 1 分鐘</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>歡迎回來，您離開了 {0} 分鐘</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>請為此觸發條件選擇一個應用程式。</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} 已開啟</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>已關閉 {0}</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>當應用程式開啟時</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>當 {app} 開啟時</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>在您選擇的應用程式啟動時執行。如果在 Automation Portal 啟動時該應用程式已開啟，則直到您關閉並重新開啟它時才會觸發。</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>開啟的應用程式</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>當應用程式關閉時</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>當 {app} 關閉時</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>在您選擇的應用程式的最後一個視窗關閉且應用程式停止執行時執行。</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>關閉的應用程式</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>當應用程式切換到前景時</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>當 {app} 切換到前景時</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>每次切換到您選擇的應用程式時執行。停留在該應用程式期間不會重複執行。</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>切換到前景的應用程式</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} 已切換到前景</value></data>
 </root>

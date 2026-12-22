@@ -573,21 +573,13 @@
   <data name="RunResultText_MovedPartly_One" xml:space="preserve">
     <value>نقل مجلدًا جزئيًا</value>
   </data>
-  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
-    <value>نقل مجلدات جزئيًا: {0}</value>
-  </data>
-  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
-    <value>تعذّر تأكيد وجود ملف واحد في سلة المحذوفات</value>
-  </data>
-  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
-    <value>تعذّر تأكيد وجود ملفات في سلة المحذوفات: {0}</value>
-  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>نقل مجلدات جزئيًا ({0})</value></data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve"><value>لم يتمكن من تأكيد وجود ملف واحد في سلة المحذوفات</value></data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve"><value>لم يتمكن من تأكيد وجود ملفات في سلة المحذوفات ({0})</value></data>
   <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
     <value>توقف عن انتظار وصول ملف واحد إلى سلة المحذوفات</value>
   </data>
-  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
-    <value>توقف عن انتظار وصول ملفات إلى سلة المحذوفات: {0}</value>
-  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve"><value>توقف عن انتظار وصول ملفات إلى سلة المحذوفات ({0})</value></data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>لم يعد موجودًا، ولم يتأكد وصوله إلى سلة المحذوفات</value>
   </data>
@@ -3783,26 +3775,26 @@
   <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}، {1}</value></data>
   <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} و{1}</value></data>
   <data name="RunResultText_Made_One" xml:space="preserve"><value>أنشأ ملفًا واحدًا</value></data>
-  <data name="RunResultText_Made_Many" xml:space="preserve"><value>أنشأ ملفات: {0}</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>أنشأ ملفات ({0})</value></data>
   <data name="RunResultText_Moved_One" xml:space="preserve"><value>نقل ملفًا واحدًا</value></data>
-  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>نقل ملفات: {0}</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>نقل ملفات ({0})</value></data>
   <data name="RunResultText_Renamed_One" xml:space="preserve"><value>أعاد تسمية ملف واحد</value></data>
-  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>أعاد تسمية ملفات: {0}</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>أعاد تسمية ملفات ({0})</value></data>
   <data name="RunResultText_Recycled_One" xml:space="preserve"><value>أرسل ملفًا واحدًا إلى سلة المحذوفات</value></data>
-  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>أرسل ملفات إلى سلة المحذوفات: {0}</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>أرسل ملفات إلى سلة المحذوفات ({0})</value></data>
   <data name="RunResultText_Deleted_One" xml:space="preserve"><value>حذف ملفًا واحدًا نهائيًا</value></data>
-  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>حذف ملفات نهائيًا: {0}</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>حذف ملفات نهائيًا ({0})</value></data>
   <data name="RunResultText_Replaced_One" xml:space="preserve"><value>استبدل ملفًا واحدًا</value></data>
-  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>استبدل ملفات: {0}</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>استبدل ملفات ({0})</value></data>
   <data name="RunResultText_Changed_One" xml:space="preserve"><value>غيّر ملفًا واحدًا</value></data>
-  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>غيّر ملفات: {0}</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>غيّر ملفات ({0})</value></data>
   <data name="RunResultText_Undone" xml:space="preserve"><value>تم التراجع</value></data>
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>تم التراجع عن التغيير.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>تم التراجع عن كل التغييرات ({0}).</value></data>
   <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>لم يتم التراجع عن أي شيء</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>تم التراجع عن {0} من {1} تغييرات</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>تم التراجع عن {0} من أصل {1} من التغييرات</value></data>
   <data name="RunResultText_NotPutBack" xml:space="preserve"><value>لم يتم التراجع عن:</value></data>
-  <data name="RunResultText_AndMore" xml:space="preserve"><value>…و{0} أخرى. راجع التفاصيل للاطلاع على القائمة الكاملة.</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…وغيرها ({0}). راجع التفاصيل للاطلاع على القائمة الكاملة.</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>اليوم</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>أمس</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>نُقل إلى {0}</value></data>
@@ -3813,4 +3805,176 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>حُذف</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>استُبدل في {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>غُيّر في {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>متابعة</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>نتائج البحث</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>إضافة {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>لم يكتمل "{0}"</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>قبل توقفه، {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>تكرار</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>إعادة التسمية</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>اختصار لوحة المفاتيح…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>تصدير…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>تعذر الحفظ</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} (نسخة)</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} (نسخة {1})</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>تعذر التكرار</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>الاسم</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>يوجد اختصار باسم "{0}" بالفعل. اختر اسمًا مختلفًا.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>اختصار لوحة المفاتيح</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>مسح</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>تعذرت إضافته إلى سطح المكتب</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>اختصار Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>تعذر التصدير</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>تعذر على Automation Portal حفظ الملف. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>نقل "{0}" إلى المحذوفة مؤخرًا؟ يُحتفظ به على هذا الكمبيوتر لمدة {1} يومًا، لتتمكن من استعادته حتى ذلك الحين.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>تستخدمه إحدى الأتمتات. تبقى في قائمتك لكنها لن تعمل ما دام الاختصار محذوفًا. استعادة الاختصار تجعلها تعمل مجددًا.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>تستخدمه {0} أتمتات. تبقى في قائمتك لكنها لن تعمل ما دام الاختصار محذوفًا. استعادة الاختصار تجعلها تعمل مجددًا.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>تعذر حذف الاختصار</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>تم حذف "{0}".</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>يبقى في المحذوفة مؤخرًا لمدة {0} يومًا.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>حدث خطأ أثناء التراجع: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>حدث خطأ أثناء التراجع: {0} راجع التفاصيل لمعرفة ما تمت إعادته.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}، يتوسع إلى {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}، يتوسع إلى {1}، متوقف</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(لا يوجد رمز مختصر بعد)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(فارغ)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>كل المقتطفات</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>حذف المقتطف "{0}"؟</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>اكتب الرمز المختصر الذي تريد استخدامه، مثل ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>لا يمكن أن يحتوي الرمز المختصر على مسافات.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>لديك بالفعل مقتطف بالرمز المختصر {0}. اختر رمزًا مختلفًا.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(آخر ما نسخته)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>إدراج</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>ما الذي يجب أن يسألك عنه Automation Portal؟ (على سبيل المثال: الاسم)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>غير مثبّت</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>مثبّت</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>قيد التشغيل</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>التحكم متوقف</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>فعّل "السماح لـ Automation Portal والتطبيقات الأخرى بالتحكم في Desk Pal" في إعدادات Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>فعّل "السماح بالروابط من التطبيقات الأخرى" في Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>يبدأ في 08:00، يمكنك تغييره لاحقًا</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>عند الاتصال بشبكة Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>أي شبكة، أو شبكة تختارها</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>كل يوم الساعة {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>في أيام العمل الساعة {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>في عطلة نهاية الأسبوع الساعة {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>كل {0} الساعة {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>يغيّر "{0}" ملفات على هذا الكمبيوتر. الخطوات التي تفعل ذلك: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>ينقر "{0}" ويكتب في تطبيقات أخرى على هذا الكمبيوتر. الخطوات التي تفعل ذلك: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>يغيّر "{0}" ملفات وينقر ويكتب في تطبيقات أخرى على هذا الكمبيوتر. الخطوات التي تفعل ذلك: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>اكتب اسمًا أولاً.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>سيحصل على هذا العنصر:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>سيحصل على هذه العناصر ({0}):</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>سيحصل على هذا النص:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>ما سيفعله:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>عدم التشغيل</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>عدم التشغيل ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>كل الملفات (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>اكتب رقمًا</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>تعذر العثور على موقعك الآن. حاول مرة أخرى، أو اكتب الأرقام هنا.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>عندما يطلب تطبيق آخر تشغيل أحد اختصاراتك، يسألك Automation Portal أولاً. وعندما تحدد "عدم السؤال مرة أخرى"، يشغّل ذلك التطبيق ذلك الاختصار دون سؤال.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>إزالة {0} من التطبيقات المسموح لها بتشغيل الاختصارات</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>اختصار محذوف</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>يشغّل {0} الاختصار "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>اسأل مرة أخرى عندما يشغّل {0} الاختصار {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>سريع: إجابات سريعة بأقل تكلفة.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>الأفضل: أدق الإجابات وأكثرها قدرة، لكنها أبطأ وأعلى تكلفة.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>ذكي: توازن جيد بين الجودة والسرعة. موصى به.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>تعذر تغيير ذلك</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>تم حفظ مكتبتك في:
+{0}
+
+لاستعادة الاختصارات لاحقًا، استخدم "الاستعادة من نسخة احتياطية" في الإعدادات.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>تعذر نسخ مكتبتك احتياطيًا</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>لم يتم العثور على OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>غير مسموح به في التشغيل التجريبي</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>يستخدم هذا التشغيل جذر بيانات تجريبي، لذا لا يمكن نقل المكتبة إلا إلى مجلد داخله.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+يحتوي على ملفات بالفعل. اختر مجلدًا فارغًا، أو مجلدًا يضم مكتبة Automation Portal بالفعل.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>سيستخدم Automation Portal الاختصارات الموجودة بالفعل في
+{0}
+
+ستبقى اختصاراتك الحالية في مكانها. سيتم إيقاف الأتمتات مؤقتًا حتى تعيد تشغيلها في الأتمتات، لتتمكن من مراجعة أتمتات تلك المكتبة أولاً.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>سينسخ Automation Portal اختصاراتك إلى
+{0}
+
+وسيستخدم هذا المجلد من الآن فصاعدًا. ستبقى النسخة الحالية في مكانها كنسخة احتياطية.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>تعذر نسخ اختصاراتك</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+يستمر Automation Portal في استخدام مكتبتك الحالية.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>يتطلب {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>تمت الإضافة</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>إضافة…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>قريبًا: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>تمت إضافة "{0}" إلى اختصاراتك.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>تمت إضافة "{0}" إلى اختصاراتك. كان لديك واحد باسم "{1}" بالفعل، لذا حصل هذا على اسم جديد.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (غير متوفر على هذا الكمبيوتر)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>تنبيه: يتضمن هذا الاختصار {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>لا يحتوي هذا الاختصار على خطوات بعد.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>بضعة أسئلة سريعة حتى يعمل هذا الاختصار بالشكل المناسب لك.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>اختصار Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>تعذر فتح هذا الملف</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>إعداد {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>إضافة دون جدولة الآن</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>يعمل على الصور التي تختارها أو ترسلها إليه. اختر "عرض ما سيفعله" لاختيار بعض الصور ومعاينة الملفات الجديدة التي سينشئها. لن يتغير شيء.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>إضافة وتشغيل</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>اختيار…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>اختر المجلد</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>اختر مجلدًا</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>في أي وقت</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>الساعة</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>اكتب الوقت مثل 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>معاينة فورية:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>تعذرت إضافته</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>تمت الإضافة، لكن تعذر تشغيل الجدول</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>تم ترك ملف اختصار واحد دون مساس لأن Automation Portal تعذر عليه قراءته. التفاصيل موجودة في السجل.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>تم ترك {0} ملفات اختصار دون مساس لأن Automation Portal تعذر عليه قراءتها. التفاصيل موجودة في السجل.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>تعذر تشغيل هذا الاختصار</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>تعذر العثور على هذا الاختصار</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>لا يحتوي Automation Portal على اختصار باسم "{0}". ربما تمت إعادة تسميته أو حذفه.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>طلب رابط تشغيل "{0}". الروابط متوقفة في الإعدادات › الروابط، لذا لم يتم تشغيله.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>يريد رابط أو تطبيق آخر تشغيل اختصارك "{0}". لا يخبر Windows تطبيق Automation Portal بالتطبيق أو صفحة الويب التي أرسلت هذا الطلب، لذا لا تتابع إلا إذا كنت تثق بمصدره.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>يريد رابط أو تطبيق آخر تشغيل اختصارك "{0}"{1} لا يخبر Windows تطبيق Automation Portal بالتطبيق أو صفحة الويب التي أرسلت هذا الطلب، لذا لا تتابع إلا إذا كنت تثق بمصدره.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} لذلك يُطلب منك الإذن أولاً هذه المرة.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>يبدو النص كملف أو مجلد على هذا الكمبيوتر. ستستخدمه الخطوات التي تتعامل مع الملفات.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>ينقر هذا الاختصار ويكتب في تطبيقات أخرى.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>مع هذا النص:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…و{0} أخرى</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>مع هذا الملف:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>مع هذه الملفات:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>ومع هذا الملف:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>ومع هذه الملفات:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>لم يتم تشغيل "{0}"</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} اخترت عدم تشغيله مرة أخرى.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>لم يبدأ "{0}": {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>تعذرت إضافة الاختصار</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>يريد رابط أو تطبيق آخر إضافة اختصار من هذا الملف:
+
+{0}
+
+سيفتحه Automation Portal ويعرض لك ما يفعله الاختصار قبل إضافة أي شيء. لا تتابع إلا إذا كنت تثق بمصدره.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>فتحه</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>تعذر فتح الملف</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>تعذر على Automation Portal قراءة "{0}". تأكد من أن الملف لا يزال موجودًا.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>يحتوي "{0}" على خطوة واحدة. إضافته إلى اختصاراتك؟</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>يحتوي "{0}" على {1} خطوات. إضافته إلى اختصاراتك؟</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>تنبيه: يتضمن {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>أصبح "{0}" الآن في اختصاراتك.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>أصبح "{0}" الآن في اختصاراتك. كان لديك واحد باسم "{1}" بالفعل، لذا حصل هذا على اسم جديد.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>يتضمن "{0}" {1}. احتفظ به فقط إذا كنت تثق بمصدره.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>اختصار لوحة المفاتيح {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>اسم Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>إدخالاً في قائمتي الإرسال إلى والنقر بزر الماوس الأيمن</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>تشغيل الإضافات؟</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>جاء "{0}" مع {1}. وهي متوقفة حاليًا. هل تريد تشغيلها؟</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>إبقاؤها متوقفة</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>اسم Quick Run "{0}" مستخدم بالفعل بواسطة اختصار آخر.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>بقيت بعض الإضافات متوقفة</value></data>
 </root>

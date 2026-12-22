@@ -22,7 +22,7 @@ public sealed partial class SnippetRow : ObservableObject
     [ObservableProperty] private bool _enabled;
 
     /// <summary>What a screen reader announces for the list entry ("gm, expands to Good morning, on").</summary>
-    public override string ToString() => $"{Abbreviation}, expands to {Preview}{(Enabled ? "" : ", turned off")}";
+    public override string ToString() => Strings.Format(Enabled ? "SnippetsPage_RowAccessibleEnabled" : "SnippetsPage_RowAccessibleDisabled", Abbreviation, Preview);
 
     public Visibility FolderVisibility => string.IsNullOrWhiteSpace(Folder) ? Visibility.Collapsed : Visibility.Visible;
 
@@ -50,9 +50,9 @@ public sealed partial class SnippetRow : ObservableObject
     {
         _refreshing = true;
         Snippet = s;
-        Abbreviation = s.Abbreviation.Length == 0 ? "(no short code yet)" : s.Abbreviation;
+        Abbreviation = s.Abbreviation.Length == 0 ? Strings.Get("SnippetsPage_NoShortCodeYet") : s.Abbreviation;
         var oneLine = s.Text.Replace("\r", " ").Replace("\n", " ");
-        Preview = oneLine.Length == 0 ? "(empty)" : oneLine.Length > 70 ? oneLine[..70] + "…" : oneLine;
+        Preview = oneLine.Length == 0 ? Strings.Get("SnippetsPage_Empty") : oneLine.Length > 70 ? oneLine[..70] + "…" : oneLine;
         Folder = s.Folder;
         Enabled = s.Enabled;
         OnPropertyChanged(nameof(FolderVisibility));
@@ -67,8 +67,12 @@ public sealed partial class SnippetRow : ObservableObject
 
 public partial class SnippetsPage : UserControl, IAppPage
 {
-    private const string AllFolders = "All snippets";
-    private const string NoFolder = "No folder";
+    private enum FolderFilterKind { All, NoFolder, Named }
+
+    private sealed record FolderFilterItem(FolderFilterKind Kind, string? Folder, string Label)
+    {
+        public override string ToString() => Label;
+    }
 
     private readonly AppHost _host;
     private readonly ObservableCollection<SnippetRow> _rows = new();
@@ -171,18 +175,32 @@ public partial class SnippetsPage : UserControl, IAppPage
         var folders = all.Select(s => s.Folder).Where(f => !string.IsNullOrWhiteSpace(f)).Distinct(StringComparer.CurrentCultureIgnoreCase).OrderBy(f => f).ToList();
 
         _loading = true;
-        var chosen = FolderFilter.SelectedItem as string ?? AllFolders;
-        var filterItems = new List<string> { AllFolders };
-        if (folders.Count > 0) { filterItems.AddRange(folders!); filterItems.Add(NoFolder); }
+        var prev = FolderFilter.SelectedItem as FolderFilterItem;
+        var allItem = new FolderFilterItem(FolderFilterKind.All, null, Strings.Get("SnippetsPage_AllSnippets"));
+        var filterItems = new List<FolderFilterItem> { allItem };
+        FolderFilterItem? nextSelected = null;
+        if (folders.Count > 0)
+        {
+            foreach (var f in folders)
+            {
+                var item = new FolderFilterItem(FolderFilterKind.Named, f, f!);
+                filterItems.Add(item);
+                if (prev is { Kind: FolderFilterKind.Named } && string.Equals(prev.Folder, f, StringComparison.CurrentCultureIgnoreCase))
+                    nextSelected = item;
+            }
+            var noneItem = new FolderFilterItem(FolderFilterKind.NoFolder, null, Strings.Get("LibraryPage_NoFolder"));
+            filterItems.Add(noneItem);
+            if (prev is { Kind: FolderFilterKind.NoFolder }) nextSelected = noneItem;
+        }
         FolderFilter.ItemsSource = filterItems;
-        FolderFilter.SelectedItem = filterItems.Contains(chosen) ? chosen : AllFolders;
+        FolderFilter.SelectedItem = nextSelected ?? allItem;
         FolderBox.ItemsSource = folders;
 
         var query = SearchBox.Text.Trim();
-        var folderFilter = FolderFilter.SelectedItem as string ?? AllFolders;
+        var folderFilter = FolderFilter.SelectedItem as FolderFilterItem ?? allItem;
         IEnumerable<Snippet> list = all;
-        if (folderFilter == NoFolder) list = list.Where(s => string.IsNullOrWhiteSpace(s.Folder));
-        else if (folderFilter != AllFolders) list = list.Where(s => string.Equals(s.Folder, folderFilter, StringComparison.CurrentCultureIgnoreCase));
+        if (folderFilter.Kind == FolderFilterKind.NoFolder) list = list.Where(s => string.IsNullOrWhiteSpace(s.Folder));
+        else if (folderFilter.Kind == FolderFilterKind.Named) list = list.Where(s => string.Equals(s.Folder, folderFilter.Folder, StringComparison.CurrentCultureIgnoreCase));
         if (query.Length > 0)
             list = list.Where(s => s.Abbreviation.Contains(query, StringComparison.CurrentCultureIgnoreCase) || s.Text.Contains(query, StringComparison.CurrentCultureIgnoreCase));
         var ordered = list.OrderBy(s => s.Abbreviation, StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -294,7 +312,7 @@ public partial class SnippetsPage : UserControl, IAppPage
         FlushSave();
         _loading = true;
         SearchBox.Text = "";
-        FolderFilter.SelectedItem = AllFolders;
+        FolderFilter.SelectedItem = (FolderFilter.ItemsSource as IEnumerable<FolderFilterItem>)?.FirstOrDefault(i => i.Kind == FolderFilterKind.All);
         _loading = false;
         Reload();
         SearchBox.Focus();
@@ -381,7 +399,7 @@ public partial class SnippetsPage : UserControl, IAppPage
     private async void OnDelete(object sender, RoutedEventArgs e)
     {
         if (_session is null || _host.Library.Snippets.FirstOrDefault(x => x.Id == _session.Id) is not { } s) return;
-        if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_DeleteSnippet"), $"Delete the snippet \"{s.Abbreviation}\"?", "Delete", danger: true)) return;
+        if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_DeleteSnippet"), Strings.Format("SnippetsPage_DeleteSnippetConfirm", s.Abbreviation), Strings.Get("Common_Delete"), danger: true)) return;
         _saveTimer.Stop();
         _host.Library.DeleteSnippet(s.Id);
         _session = null;
@@ -416,10 +434,10 @@ public partial class SnippetsPage : UserControl, IAppPage
         UpdatePreview();
         var abbr = AbbrBox.Text.Trim();
         string? problem = null;
-        if (abbr.Length == 0) problem = "Type the short code you want to use, like ;sig.";
-        else if (abbr.Any(char.IsWhiteSpace)) problem = "A short code can't contain spaces.";
+        if (abbr.Length == 0) problem = Strings.Get("SnippetsPage_TypeShortCode");
+        else if (abbr.Any(char.IsWhiteSpace)) problem = Strings.Get("SnippetsPage_ShortCodeNoSpaces");
         else if (_host.Library.Snippets.Any(x => x.Id != _session.Id && x.Abbreviation.Equals(abbr, StringComparison.CurrentCultureIgnoreCase)))
-            problem = $"You already have a snippet with the short code {abbr}. Pick a different one.";
+            problem = Strings.Format("SnippetsPage_ShortCodeExists", abbr);
         AbbrError.Text = problem ?? "";
         AbbrError.Visibility = problem is null ? Visibility.Collapsed : Visibility.Visible;
         if (problem is not null) { _saveTimer.Stop(); return; }
@@ -516,7 +534,7 @@ public partial class SnippetsPage : UserControl, IAppPage
         var text = BodyBox.Text;
         if (text.Length == 0) { PreviewText.Text = Strings.Get("SnippetsPage_YourTextWillShow"); return; }
         var fillIns = SnippetExpander.FillInLabels(text).ToDictionary(l => l, l => $"‹{l}›");
-        var (result, cursor) = SnippetExpander.Expand(text, DateTimeOffset.Now, "(whatever you copied last)", fillIns);
+        var (result, cursor) = SnippetExpander.Expand(text, DateTimeOffset.Now, Strings.Get("SnippetsPage_WhateverCopiedLast"), fillIns);
         if (cursor is { } fromEnd) result = result.Insert(result.Length - fromEnd, "▌");
         PreviewText.Text = result;
     }
@@ -540,13 +558,13 @@ public partial class SnippetsPage : UserControl, IAppPage
     private async void OnDateFormat(object sender, RoutedEventArgs e)
     {
         var owner = Window.GetWindow(this);
-        var format = await Prompts.AskTextAsync(owner, Strings.Get("SnippetsPage_DateFormat"), Strings.Get("SnippetsPage_FormatForExampleYyyy"), "yyyy-MM-dd", "Insert");
+        var format = await Prompts.AskTextAsync(owner, Strings.Get("SnippetsPage_DateFormat"), Strings.Get("SnippetsPage_FormatForExampleYyyy"), "yyyy-MM-dd", Strings.Get("SnippetsPage_Insert"));
         if (format is not null) InsertAtCaret("{date:" + format + "}");
     }
 
     private async void OnFillIn(object sender, RoutedEventArgs e)
     {
-        var label = await Prompts.AskTextAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_AskMe"), "What should Automation Portal ask you? (for example: Name)", "", "Insert");
+        var label = await Prompts.AskTextAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_AskMe"), Strings.Get("SnippetsPage_AskMePrompt"), "", Strings.Get("SnippetsPage_Insert"));
         if (label is not null) InsertAtCaret("{input:" + label + "}");
     }
 }

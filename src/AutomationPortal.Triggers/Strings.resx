@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>The pause couldn't be saved yet. The automation stays paused until Automation Portal closes, and Automation Portal tries to save the pause again the next time the automation is due to run.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>The reminder's shortcut waits up to an hour for your library.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Its shortcut didn't run, because that is more than an hour ago.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Reminder</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (missed)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>This was due {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>The shortcut for this reminder was deleted, so it didn't run.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>When I sign in</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>When I sign in or Automation Portal starts</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Runs once each time Automation Portal starts, which is normally when you sign in to Windows (turn on "Start with Windows" in Settings).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>The date and time Automation Portal started</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>You signed in</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>When the PC wakes up</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>When the PC wakes up</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Runs a few seconds after the PC wakes from sleep or hibernation, so Wi-Fi has a moment to reconnect.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>The date and time it woke</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>The PC woke up</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>When the PC is locked</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>When the PC is locked</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Runs when you lock Windows (Win + L) or it locks itself.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>The date and time it was locked</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>The PC was locked</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>When the PC is unlocked</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>When the PC is unlocked</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Runs when you sign back in after the PC was locked.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>The date and time it was unlocked</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>The PC was unlocked</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>When I've been away</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>When I haven't used the PC for {minutes} minutes</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Runs when you haven't touched the keyboard or mouse for the number of minutes you choose. It runs once per break.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>How many minutes you've been away</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Minutes away</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>You've been away for 1 minute</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>You've been away for {0} minutes</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>When I come back</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>When I'm back after {minutes} minutes away</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Runs when you start using the keyboard or mouse again after being away for at least the number of minutes you choose.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>How many minutes you were away</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Welcome back, you were away for 1 minute</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Welcome back, you were away for {0} minutes</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Choose an app for this trigger.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} opened</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} closed</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>When an app opens</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>When {app} opens</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Runs when the app you choose starts. If it's already open when Automation Portal starts, nothing happens until you close it and open it again.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>The app that opened</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>When an app closes</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>When {app} closes</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Runs when the last window of the app you choose is closed and the app stops running.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>The app that closed</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>When an app comes to the front</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>When {app} comes to the front</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Runs each time you switch to the app you choose. It doesn't run again while you stay in that app.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>The app that came to the front</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} came to the front</value></data>
 </root>

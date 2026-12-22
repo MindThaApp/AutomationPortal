@@ -573,9 +573,7 @@
   <data name="RunResultText_MovedPartly_One" xml:space="preserve">
     <value>đã di chuyển một phần của một thư mục</value>
   </data>
-  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
-    <value>đã di chuyển một phần của {0} thư mục</value>
-  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>đã di chuyển một phần {0} thư mục</value></data>
   <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
     <value>không xác nhận được 1 tệp trong Thùng rác</value>
   </data>
@@ -3813,4 +3811,176 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>đã xóa</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>đã thay thế trong {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>đã thay đổi trong {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Kết quả tìm kiếm</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Thêm {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" chưa hoàn tất</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Trước khi dừng, phím tắt đã {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Nhân bản</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Ghim</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Bỏ ghim</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Phím nóng…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Xuất…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Không thể lưu</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} bản sao</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} bản sao {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Không thể nhân bản</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Tên</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Đã có phím tắt tên "{0}". Hãy chọn tên khác.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Phím nóng</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Xóa</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Không thể thêm vào màn hình nền</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Phím tắt Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Không thể xuất</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal không thể lưu tệp. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Chuyển "{0}" vào Đã xóa gần đây? Phím tắt được giữ trên máy tính này trong {1} ngày để bạn có thể khôi phục trước khi hết hạn.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Có 1 tự động hóa đang dùng phím tắt này. Nó vẫn ở trong danh sách của bạn nhưng sẽ không chạy khi phím tắt bị xóa. Khôi phục phím tắt sẽ giúp nó hoạt động lại.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>Có {0} tự động hóa đang dùng phím tắt này. Chúng vẫn ở trong danh sách của bạn nhưng sẽ không chạy khi phím tắt bị xóa. Khôi phục phím tắt sẽ giúp chúng hoạt động lại.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Không thể xóa phím tắt</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>Đã xóa "{0}".</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Phím tắt sẽ ở trong Đã xóa gần đây trong {0} ngày.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Đã xảy ra sự cố khi hoàn tác: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Đã xảy ra sự cố khi hoàn tác: {0} Hãy xem chi tiết để biết những gì đã được khôi phục.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, mở rộng thành {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, mở rộng thành {1}, đã tắt</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(chưa có mã ngắn)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(trống)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Tất cả đoạn văn bản</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Xóa đoạn văn bản "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Nhập mã ngắn bạn muốn dùng, ví dụ ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Mã ngắn không được chứa dấu cách.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Bạn đã có đoạn văn bản với mã ngắn {0}. Hãy chọn mã khác.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(nội dung bạn đã sao chép gần nhất)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Chèn</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal nên hỏi bạn điều gì? (ví dụ: Tên)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Chưa cài đặt</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Đã cài đặt</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Đang tắt điều khiển</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Bật "Cho phép Automation Portal và các ứng dụng khác điều khiển Desk Pal" trong Cài đặt Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Bật "Cho phép liên kết từ các ứng dụng khác" trong Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Bắt đầu lúc 08:00, có thể đổi sau</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Khi tôi kết nối Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Mạng bất kỳ hoặc mạng bạn chọn</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Hằng ngày lúc {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Các ngày trong tuần lúc {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Cuối tuần lúc {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Mỗi {0} lúc {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" thay đổi tệp trên máy tính này. Các bước thực hiện: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" nhấp và nhập văn bản trong các ứng dụng khác trên máy tính này. Các bước thực hiện: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" thay đổi tệp cũng như nhấp và nhập văn bản trong các ứng dụng khác trên máy tính này. Các bước thực hiện: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Hãy nhập tên trước.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Phím tắt sẽ nhận mục này:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Phím tắt sẽ nhận {0} mục này:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Phím tắt sẽ nhận văn bản này:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Những gì phím tắt sẽ làm:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Không chạy</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Không chạy ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Tất cả tệp (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Nhập một số</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Hiện không thể tìm thấy vị trí của bạn. Hãy thử lại hoặc nhập các số vào đây.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Khi một ứng dụng khác yêu cầu chạy phím tắt của bạn, Automation Portal sẽ hỏi bạn trước. Khi bạn chọn "Không hỏi lại", ứng dụng đó sẽ chạy phím tắt đó mà không cần hỏi.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Xóa {0} khỏi danh sách ứng dụng được phép chạy phím tắt</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>một phím tắt đã xóa</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} chạy "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Hỏi lại khi {0} chạy {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Nhanh: trả lời nhanh với chi phí thấp nhất.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Tốt nhất: câu trả lời chất lượng nhất, nhưng chậm và tốn kém hơn.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Thông minh: cân bằng tốt giữa chất lượng và tốc độ. Khuyên dùng.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Không thể thay đổi</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Thư viện của bạn đã được lưu tại:
+{0}
+
+Để khôi phục phím tắt sau này, hãy dùng "Khôi phục từ bản sao lưu" trong Cài đặt.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Không thể sao lưu thư viện của bạn</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>Không tìm thấy OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Không được phép trong lần chạy thử nghiệm</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Lần chạy này đang dùng thư mục gốc dữ liệu thử nghiệm nên chỉ có thể di chuyển thư viện vào một thư mục bên trong đó.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+đã có tệp bên trong. Hãy chọn một thư mục trống hoặc thư mục đã chứa sẵn thư viện Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal sẽ dùng các phím tắt đã có trong
+{0}
+
+Các phím tắt hiện tại của bạn vẫn giữ nguyên. Tự động hóa sẽ tạm dừng cho đến khi bạn bật lại trong mục Tự động hóa để bạn có thể kiểm tra trước.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal sẽ sao chép các phím tắt của bạn sang
+{0}
+
+và dùng thư mục đó từ nay về sau. Bản sao hiện tại vẫn giữ nguyên làm bản sao lưu.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Không thể sao chép phím tắt của bạn</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal tiếp tục sử dụng thư viện hiện tại của bạn.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Cần {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Đã thêm</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Thêm…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Sắp ra mắt: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>Đã thêm "{0}" vào phím tắt của bạn.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>Đã thêm "{0}" vào phím tắt của bạn. Bạn đã có một phím tắt tên "{1}", nên phím tắt này được đặt tên mới.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (không khả dụng trên máy tính này)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Lưu ý: phím tắt này bao gồm {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Phím tắt này chưa có bước nào.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Một vài câu hỏi nhanh để phím tắt này hoạt động phù hợp với bạn.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Phím tắt Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Không thể mở tệp đó</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Thiết lập {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Thêm, chưa lên lịch</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Hoạt động trên các ảnh bạn chọn hoặc gửi tới. Hãy chọn "Xem phím tắt sẽ làm gì" để chọn ảnh và xem các tệp mới sẽ tạo. Không có gì bị thay đổi.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Thêm và bật</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Chọn…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Chọn thư mục</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>chọn một thư mục</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Vào lúc nào</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>lúc</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Nhập giờ theo dạng 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Xem trước ngay lúc này:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Không thể thêm</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Đã thêm nhưng không thể bật lịch chạy</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>Đã giữ nguyên 1 tệp phím tắt vì Automation Portal không thể đọc được. Chi tiết có trong nhật ký.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Đã giữ nguyên {0} tệp phím tắt vì Automation Portal không thể đọc được. Chi tiết có trong nhật ký.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Không thể chạy phím tắt đó</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Không tìm thấy phím tắt đó</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal không có phím tắt tên "{0}". Có thể phím tắt này đã được đổi tên hoặc bị xóa.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Một liên kết đã yêu cầu chạy "{0}". Liên kết đang tắt trong Cài đặt › Liên kết nên đã không chạy.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Một liên kết hoặc ứng dụng khác muốn chạy phím tắt "{0}" của bạn. Windows không cho Automation Portal biết ứng dụng hay trang web nào đã gửi yêu cầu này, vì vậy chỉ tiếp tục nếu bạn tin tưởng nguồn gửi.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Một liên kết hoặc ứng dụng khác muốn chạy phím tắt "{0}"{1} của bạn. Windows không cho Automation Portal biết ứng dụng hay trang web nào đã gửi yêu cầu này, vì vậy chỉ tiếp tục nếu bạn tin tưởng nguồn gửi.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Vì vậy lần này ứng dụng hỏi bạn trước.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Văn bản này giống như một tệp hoặc thư mục trên máy tính này. Các bước xử lý tệp sẽ dùng nó.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Phím tắt này nhấp và nhập văn bản trong các ứng dụng khác.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>với văn bản này:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…và {0} mục nữa</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>với tệp này:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>với các tệp này:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>và với tệp này:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>và với các tệp này:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" đã không chạy</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Bạn đã chọn không chạy lại.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" không khởi động được: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Không thể thêm phím tắt</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Một liên kết hoặc ứng dụng khác muốn thêm phím tắt từ tệp này:
+
+{0}
+
+Automation Portal sẽ mở tệp và cho bạn xem phím tắt làm gì trước khi thêm. Chỉ tiếp tục nếu bạn tin tưởng nguồn gửi.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Mở tệp</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Không thể mở tệp</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal không thể đọc "{0}". Hãy kiểm tra xem tệp còn tồn tại không.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" có 1 bước. Thêm vào phím tắt của bạn?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" có {1} bước. Thêm vào phím tắt của bạn?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Lưu ý: phím tắt bao gồm {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" hiện đã có trong phím tắt của bạn.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" hiện đã có trong phím tắt của bạn. Bạn đã có một phím tắt tên "{1}", nên phím tắt này được đặt tên mới.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" bao gồm {1}. Chỉ giữ lại nếu bạn tin tưởng nguồn gửi.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>phím nóng {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>tên Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>một mục trong menu Gửi tới và menu chuột phải</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Bật các tùy chọn bổ sung?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" đi kèm {1}. Hiện tại chúng đang tắt. Bật chúng lên chứ?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Giữ tắt</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Tên Quick Run "{0}" đã được phím tắt khác sử dụng.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Một số tùy chọn bổ sung vẫn tắt</value></data>
 </root>

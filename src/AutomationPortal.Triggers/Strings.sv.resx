@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Pausen kunde inte sparas än. Automatiseringen är pausad tills Automation Portal stängs. Automation Portal försöker spara pausen igen nästa gång automatiseringen ska köras.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Genvägen för den här påminnelsen väntar på ditt bibliotek i högst en timme.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Dess genväg kördes inte, eftersom det är mer än en timme sedan.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Påminnelse</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (missad)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Den skulle visas {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>Genvägen för den här påminnelsen har tagits bort, så den kördes inte.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>När jag loggar in</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>När jag loggar in eller Automation Portal startar</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Körs en gång varje gång Automation Portal startar, vanligtvis när du loggar in i Windows (aktivera "Starta med Windows" i Inställningar).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>Datum och tid då Automation Portal startade</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>Du loggade in</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>När datorn vaknar</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>När datorn vaknar</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Körs några sekunder efter att datorn vaknat ur strömspar- eller viloläge, så att Wi-Fi hinner återansluta.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>Datum och tid då datorn vaknade</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>Datorn vaknade</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>När datorn låses</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>När datorn låses</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Körs när du låser Windows (Win + L) eller när det låses automatiskt.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>Datum och tid då datorn låstes</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>Datorn låstes</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>När datorn låses upp</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>När datorn låses upp</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Körs när du loggar in igen efter att datorn varit låst.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>Datum och tid då datorn låstes upp</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>Datorn låstes upp</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>När jag har varit borta</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>När jag inte har använt datorn på {minutes} minuter</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Körs när du inte har rört tangentbordet eller musen under det antal minuter du väljer. Körs en gång per paus.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Hur många minuter du har varit borta</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Minuter borta</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>Du har varit borta i 1 minut</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>Du har varit borta i {0} minuter</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>När jag kommer tillbaka</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>När jag är tillbaka efter {minutes} minuter borta</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Körs när du börjar använda tangentbordet eller musen igen efter att ha varit borta minst det antal minuter du väljer.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Hur många minuter du var borta</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Välkommen tillbaka, du var borta i 1 minut</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Välkommen tillbaka, du var borta i {0} minuter</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Välj en app för den här utlösaren.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} öppnades</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} stängdes</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>När en app öppnas</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>När {app} öppnas</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Körs när appen du väljer startar. Om den redan är öppen när Automation Portal startar händer inget förrän du stänger och öppnar den igen.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>Appen som öppnades</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>När en app stängs</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>När {app} stängs</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Körs när det sista fönstret för appen du väljer stängs och appen slutar köras.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>Appen som stängdes</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>När en app kommer i förgrunden</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>När {app} kommer i förgrunden</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Körs varje gång du växlar till appen du väljer. Den körs inte igen medan du stannar i den appen.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>Appen som kom i förgrunden</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} kom i förgrunden</value></data>
 </root>

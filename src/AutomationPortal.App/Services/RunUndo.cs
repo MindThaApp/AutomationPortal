@@ -9,6 +9,9 @@ namespace AutomationPortal.App.Services;
 /// <summary>"Undo file changes" for one run, shared by Run History and the editor: confirm, undo, then report.</summary>
 public static class RunUndo
 {
+    /// <summary>Raised after file changes for a run were undone (fully or partly), so open views can drop the Undo link.</summary>
+    public static event EventHandler<string>? Undone;
+
     public static bool CanUndo(AutomationPortalPaths paths, string runId)
     {
         try { return FileUndo.CanUndo(new FileJournal(paths).Read(runId)); }
@@ -35,7 +38,7 @@ public static class RunUndo
             return false;
         }
         var plan = FileUndo.Plan(run!);
-        if (!await Prompts.ConfirmAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), RunHistoryActions.UndoConfirmText(plan), "Undo")) return false;
+        if (!await Prompts.ConfirmAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), RunHistoryActions.UndoConfirmText(plan), Strings.Get("DayStream_Undo"))) return false;
         IReadOnlyList<UndoOutcome> results;
         try { results = await Task.Run(() => FileUndo.Execute(run!, store)); }
         catch (ActionException ex)
@@ -46,9 +49,10 @@ public static class RunUndo
         catch (Exception ex)
         {
             AppLog.Write("Undo file changes failed: " + ex.Message);
-            await Prompts.MessageAsync(owner, "Couldn't undo", "Something went wrong while undoing: " + ex.Message);
+            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_CouldntUndo"), Strings.Format("RunUndo_SomethingWentWrong", ex.Message));
             return true;
         }
+        Undone?.Invoke(null, runId);
         await Prompts.MessageAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), RunHistoryActions.UndoReportText(results));
         return true;
     }
@@ -86,12 +90,15 @@ public static class RunUndo
                 ? Strings.Get("RunUndo_ThisRunsFileChanges")
                 : Strings.Get("RunUndo_ThisRunDidntChange"), false);
         if (store.IsUndoing(runId)) return (Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_ThisRunsFileChanges2"), false);
-        try { return RunResultText.UndoReport(await Task.Run(() => FileUndo.Execute(run!, store))); }
-        catch (ActionException ex) { return ("Couldn't undo", ex.Message, false); }
+        IReadOnlyList<UndoOutcome> results;
+        try { results = await Task.Run(() => FileUndo.Execute(run!, store)); }
+        catch (ActionException ex) { return (Strings.Get("LibraryPage_CouldntUndo"), ex.Message, false); }
         catch (Exception ex)
         {
             AppLog.Write("Undo file changes failed: " + ex.Message);
-            return ("Couldn't undo", "Something went wrong while undoing: " + ex.Message + " See details for what was put back.", false);
+            return (Strings.Get("LibraryPage_CouldntUndo"), Strings.Format("RunUndo_SomethingWentWrongSeeDetails", ex.Message), false);
         }
+        Undone?.Invoke(null, runId);
+        return RunResultText.UndoReport(results);
     }
 }

@@ -18,7 +18,10 @@ public class FlowDialog : FluentWindow
     private readonly Wpf.Ui.Controls.Button? _secondary;
     private bool _result;
 
-    public FlowDialog(string title, FrameworkElement body, string? primaryText = "OK", string? secondaryText = "Cancel",
+    public FlowDialog(string title, FrameworkElement body, double width = 460, bool danger = false)
+        : this(title, body, Strings.Get("Trial_Ok"), Strings.Get("DropRun_Cancel"), width, danger) { }
+
+    public FlowDialog(string title, FrameworkElement body, string? primaryText, string? secondaryText,
                       double width = 460, bool danger = false)
     {
         Title = title;

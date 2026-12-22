@@ -93,7 +93,7 @@ public sealed class ConnectedAppsPanel : StackPanel
         var text = new StackPanel();
         text.Children.Add(Ui.Text(row.Name, size: 14));
         var statusLine = ConnectedApps.StatusText(status);
-        text.Children.Add(Ui.Text(statusLine == "Control off" ? statusLine + ". " + ConnectedApps.FixText(status, row.Name) : $"{statusLine}. {row.Blurb}", secondary: true, size: 12));
+        text.Children.Add(Ui.Text(status == SiblingStatus.ControlOff ? statusLine + ". " + ConnectedApps.FixText(status, row.Name) : $"{statusLine}. {row.Blurb}", secondary: true, size: 12));
         grid.Children.Add(text);
 
         var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };

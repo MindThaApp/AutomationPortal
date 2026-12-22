@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>一時停止をまだ保存できていません。Automation Portal を終了するまで、このオートメーションは一時停止のままです。次に実行されるタイミングで、もう一度保存を試みます。</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>このリマインダーのショートカットは、ライブラリが使えるようになるまで最長 1 時間待機します。</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>1 時間以上過ぎているため、このリマインダーのショートカットは実行されませんでした。</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>リマインダー</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (期限切れ)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>予定日時: {0}。</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>このリマインダーのショートカットは削除されたため、実行されませんでした。</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>サインインしたとき</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>サインイン時または Automation Portal の起動時</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Automation Portal が起動するたびに 1 回実行されます（通常は Windows へのサインイン時。設定で「Windows と同時に起動」をオンにしてください）。</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>Automation Portal が起動した日時</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>サインインしました</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>PC がスリープ解除されたとき</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>PC がスリープ解除されたとき</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>PC がスリープまたは休止状態から復帰して数秒後に実行され、Wi-Fi が再接続する時間を確保します。</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>スリープ解除された日時</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>PC がスリープ解除されました</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>PC がロックされたとき</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>PC がロックされたとき</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Windows をロック（Win + L）したとき、または自動ロックされたときに実行されます。</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>ロックされた日時</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>PC がロックされました</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>PC のロックが解除されたとき</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>PC のロックが解除されたとき</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>PC のロック後に再度サインインしたときに実行されます。</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>ロック解除された日時</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>PC のロックが解除されました</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>離席したとき</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>PC を {minutes} 分間操作していないとき</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>指定した時間（分）キーボードやマウスを操作しないときに実行されます。離席ごとに 1 回実行されます。</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>離席していた時間（分）</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>離席時間（分）</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>1 分間離席しています</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>{0} 分間離席しています</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>戻ってきたとき</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>{minutes} 分以上の離席から戻ったとき</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>指定した分数以上の離席後、キーボードまたはマウスの操作を再開したときに実行されます。</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>離席していた時間（分）</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>おかえりなさい、1 分間離席していました</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>おかえりなさい、{0} 分間離席していました</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>このトリガーのアプリを選択してください。</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} が開きました</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} が閉じました</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>アプリが開いたとき</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>{app} が開いたとき</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>選択したアプリが起動したときに実行されます。Automation Portal の起動時にすでに開いている場合は、一度閉じて開き直すまで実行されません。</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>開いたアプリ</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>アプリが閉じたとき</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>{app} が閉じたとき</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>選択したアプリの最後のウィンドウが閉じられ、アプリが終了したときに実行されます。</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>閉じたアプリ</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>アプリが前面に来たとき</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>{app} が前面に来たとき</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>選択したアプリに切り替えるたびに実行されます。そのアプリ内に留まっている間は再実行されません。</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>前面に来たアプリ</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} が前面に来ました</value></data>
 </root>

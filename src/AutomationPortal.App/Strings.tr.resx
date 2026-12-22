@@ -3807,10 +3807,182 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Dün</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>{0} konumuna taşındı</value></data>
   <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>eski adı: {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>eski adından yeniden adlandırıldı</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>yeniden adlandırıldı</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>{0} içinde oluşturuldu</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>Geri Dönüşüm Kutusu'na gönderildi</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>silindi</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} içinde yenisiyle değiştirildi</value></data>
-  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde düzenlendi</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde değiştirildi</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Ekle</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Devam et</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Arama sonuçları</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>{0} ekle</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" tamamlanamadı</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Durmadan önce: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Çoğalt</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Yeniden adlandır</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Sabitle</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Sabitlemeyi kaldır</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Kısayol tuşu…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Dışa aktar…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Kaydedilemedi</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} kopya</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} kopya {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Çoğaltılamadı</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Ad</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>"{0}" adlı bir kısayol zaten var. Farklı bir ad seçin.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Kısayol tuşu</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Temizle</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Masaüstüne eklenemedi</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal kısayolu (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Dışa aktarılamadı</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal dosyayı kaydedemedi. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>"{0}" öğesini Son silinenlere taşıyın mı? Bu bilgisayarda {1} gün boyunca saklanır, böylece o zamana kadar geri yükleyebilirsiniz.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Bir otomasyon bunu kullanıyor. Listenizde kalır ancak kısayol silindiği sürece çalışmaz. Kısayolu geri yüklediğinizde yeniden çalışır.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} otomasyon bunu kullanıyor. Listenizde kalırlar ancak kısayol silindiği sürece çalışmazlar. Kısayolu geri yüklediğinizde yeniden çalışırlar.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Kısayol silinemedi</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" silindi.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>{0} gün boyunca Son silinenlerde kalır.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Geri alınırken bir sorun oluştu: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Geri alınırken bir sorun oluştu: {0} Nelerin geri yüklendiğini görmek için ayrıntılara bakın.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, şuna genişler: {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, şuna genişler: {1}, kapalı</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(henüz kısa kod yok)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(boş)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Tüm parçacıklar</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>"{0}" parçacığı silinsin mi?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Kullanmak istediğiniz kısa kodu yazın, örneğin ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Kısa kod boşluk içeremez.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>{0} kısa koduna sahip bir parçacığınız zaten var. Farklı bir tane seçin.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(en son kopyaladığınız)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Ekle</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal size ne sormalı? (örneğin: Ad)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Yüklü değil</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Yüklü</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Denetim kapalı</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Desk Pal Ayarları'nda "Automation Portal ve diğer uygulamaların Desk Pal'ı denetlemesine izin ver" seçeneğini açın.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Power Plan Manager'da "Diğer uygulamalardan bağlantılara izin ver" seçeneğini açın.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>08:00'de başlar, sonrasında değiştirebilirsiniz</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Wi-Fi ağına bağlandığımda</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Herhangi bir ağ veya seçtiğiniz biri</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Her gün {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Hafta içi her gün {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Hafta sonu her gün {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Her {0} {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" bu bilgisayardaki dosyaları değiştirir. Bunu yapan adımlar: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" bu bilgisayardaki diğer uygulamalarda tıklar ve yazar. Bunu yapan adımlar: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" bu bilgisayardaki dosyaları değiştirir ve diğer uygulamalarda tıklar ve yazar. Bunu yapan adımlar: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Önce bir ad yazın.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Şu öğeyi alacak:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Şu {0} öğeyi alacak:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Şu metni alacak:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Ne yapacağı:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Çalıştırma</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Çalıştırma ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Tüm dosyalar (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Bir sayı yazın</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Şu anda konumunuz bulunamadı. Tekrar deneyin veya sayıları buraya yazın.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Başka bir uygulama kısayollarınızdan birini çalıştırmak istediğinde Automation Portal önce size sorar. "Bir daha sorma" seçeneğini işaretlediğinizde o uygulama o kısayolu sormadan çalıştırır.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>{0} uygulamasını kısayol çalıştırmasına izin verilen uygulamalardan kaldır</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>silinmiş bir kısayol</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0}, "{1}" öğesini çalıştırır</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>{0}, {1} çalıştırdığında tekrar sor</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Hızlı: en düşük maliyetle hızlı yanıtlar.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>En iyi: en kapsamlı yanıtlar, ancak daha yavaş ve daha maliyetli.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Akıllı: kalite ve hız arasında iyi bir denge. Önerilir.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Değiştirilemedi</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Kitaplığınız şuraya kaydedildi:
+{0}
+
+Kısayolları daha sonra geri getirmek için Ayarlar'daki "Yedekten geri yükle"yi kullanın.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Kitaplığınız yedeklenemedi</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive bulunamadı</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Test çalıştırmasında izin verilmiyor</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Bu çalıştırma bir test veri kökü kullanıyor; bu nedenle kitaplık yalnızca bunun içindeki bir klasöre taşınabilir.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+içinde zaten dosyalar var. Boş bir klasör veya halihazırda bir Automation Portal kitaplığı içeren bir klasör seçin.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal şu klasörde zaten bulunan kısayolları kullanacak:
+{0}
+
+Mevcut kısayollarınız olduğu yerde kalır. Önce bu kitaplıktaki otomasyonları kontrol edebilmeniz için otomasyonlar, Otomasyonlar bölümünden tekrar açılana kadar duraklatılır.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal kısayollarınızı şuraya kopyalayacak:
+{0}
+
+ve bundan sonra o klasörü kullanacak. Mevcut kopyanız yedek olarak olduğu yerde kalır.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Kısayollarınız kopyalanamadı</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal mevcut kitaplığınızı kullanmaya devam ediyor.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>{0} gerekli</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Ekle…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Yakında: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" kısayollarınıza eklendi.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" kısayollarınıza eklendi. "{1}" adlı bir kısayolunuz zaten vardı, bu yüzden buna yeni bir ad verildi.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (bu bilgisayarda kullanılamıyor)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Bilgi: bu kısayol şunları içeriyor: {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Bu kısayolda henüz adım yok.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Bu kısayolun sizin için çalışması adına birkaç kısa soru.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal kısayolu (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Bu dosya açılamadı</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>{0} kur</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Ekle, şimdilik zamanlama</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Seçtiğiniz veya gönderdiğiniz resimler üzerinde çalışır. Birkaç resim seçip oluşturulacak yeni dosyaları görmek için "Ne yapacağını göster"i seçin. Hiçbir şey değiştirilmez.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Ekle ve aç</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Seç…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Klasörü seçin</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>bir klasör seçin</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Saat kaçta</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>saat</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Saati 08:00 şeklinde yazın.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Şu anki önizleme:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Eklenemedi</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Eklendi ancak zamanlama açılamadı</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>Automation Portal okuyamadığı için 1 kısayol dosyasına dokunulmadı. Ayrıntılar günlükte yer alıyor.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Automation Portal okuyamadığı için {0} kısayol dosyasına dokunulmadı. Ayrıntılar günlükte yer alıyor.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Bu kısayol çalıştırılamadı</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Bu kısayol bulunamadı</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal'da "{0}" adlı bir kısayol yok. Yeniden adlandırılmış veya silinmiş olabilir.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Bir bağlantı "{0}" öğesini çalıştırmak istedi. Ayarlar › Bağlantılar bölümünde bağlantılar kapalı olduğu için çalıştırılmadı.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Bir bağlantı veya başka bir uygulama "{0}" kısayolunuzu çalıştırmak istiyor. Windows, bunu hangi uygulamanın veya web sayfasının gönderdiğini Automation Portal'a bildirmez; bu nedenle yalnızca kaynağına güveniyorsanız devam edin.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Bir bağlantı veya başka bir uygulama "{0}" kısayolunuzu{1} çalıştırmak istiyor. Windows, bunu hangi uygulamanın veya web sayfasının gönderdiğini Automation Portal'a bildirmez; bu nedenle yalnızca kaynağına güveniyorsanız devam edin.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Bu yüzden bu sefer önce size soruluyor.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Metin bu bilgisayardaki bir dosya veya klasör gibi görünüyor. Dosyalarla çalışan adımlar bunu kullanacaktır.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Bu kısayol diğer uygulamalarda tıklar ve yazar.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>şu metinle:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…ve {0} tane daha</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>şu dosyayla:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>şu dosyalarla:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>ve şu dosyayla:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>ve şu dosyalarla:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" çalıştırılmadı</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Tekrar çalıştırmamayı seçtiniz.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" başlatılamadı: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Kısayol eklenemedi</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Bir bağlantı veya başka bir uygulama bu dosyadan bir kısayol eklemek istiyor:
+
+{0}
+
+Automation Portal dosyayı açacak ve herhangi bir şey eklemeden önce kısayolun ne yaptığını gösterecektir. Yalnızca kaynağına güveniyorsanız devam edin.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Aç</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Dosya açılamadı</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal "{0}" dosyasını okuyamadı. Dosyanın hâlâ mevcut olup olmadığını kontrol edin.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" içinde 1 adım var. Kısayollarınıza eklensin mi?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" içinde {1} adım var. Kısayollarınıza eklensin mi?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Bilgi: şunları içerir: {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" artık kısayollarınızda.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" artık kısayollarınızda. "{1}" adlı bir kısayolunuz zaten vardı, bu yüzden buna yeni bir ad verildi.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" şunları içerir: {1}. Yalnızca kaynağına güveniyorsanız saklayın.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>{0} kısayol tuşu</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>"{0}" Quick Run adı</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>Gönder ve sağ tık menülerinde bir giriş</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Ekstralar açılsın mı?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" şunlarla birlikte geldi: {1}. Bunlar şimdilik kapalı. Açılsın mı?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Kapalı bırak</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>"{0}" Quick Run adı zaten başka bir kısayol tarafından kullanılıyor.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Bazı ekstralar kapalı kaldı</value></data>
 </root>

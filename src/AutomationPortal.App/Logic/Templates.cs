@@ -66,7 +66,7 @@ public sealed record TemplateWhen : TemplatePart;
 public sealed record TemplateInfo(
     string File, string Title, string Summary, string Icon, string Color, string Badge, bool ChangesFiles,
     IReadOnlyList<string> Story, string Sentence, TemplateSchedule? Schedule = null, bool RunIfMissed = false,
-    IReadOnlyDictionary<int, IReadOnlyList<TemplateOption>>? Options = null, bool ComingSoon = false)
+    IReadOnlyDictionary<int, IReadOnlyList<TemplateOption>>? Options = null, bool ComingSoon = false, bool IsCaution = false)
 {
     public IReadOnlyList<TemplateOption>? OptionsFor(int question) =>
         Options is not null && Options.TryGetValue(question, out var o) ? o : null;
@@ -84,7 +84,7 @@ public static class TemplateCatalog
             Options: new Dictionary<int, IReadOnlyList<TemplateOption>>
             {
                 [1] = new[] { new TemplateOption("{kind}", "type"), new TemplateOption("{year}-{month}", "month"), new TemplateOption("{year}", "year"), new TemplateOption("{ext}", "file extension") },
-            }),
+            }, IsCaution: true),
         new TemplateInfo("template-convert-pictures.autoportal", Strings.Get("Templates_ConvertPictures"),
             Strings.Get("Templates_SavesThePicturesYou"), "ImageArrowBack24", "purple", Strings.Get("Templates_MakesCopies"), true,
             new[] { Strings.Get("Templates_TakeThePicturesYou"), Strings.Get("Templates_SaveEachOneIn"), Strings.Get("Templates_NextToTheOriginals") },

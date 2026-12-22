@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Паузу пока не удалось сохранить. Автоматизация остаётся на паузе до закрытия Automation Portal. Automation Portal снова попробует сохранить паузу, когда автоматизация должна будет запуститься в следующий раз.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Ярлык этого напоминания ждёт библиотеку не дольше часа.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Его ярлык не запущен, потому что с тех пор прошло больше часа.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Напоминание</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (пропущено)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Срок был: {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>Быстрая команда для этого напоминания была удалена, поэтому она не запустилась.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>При входе в систему</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>При входе или запуске Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Запускается один раз при каждом старте Automation Portal, обычно при входе в Windows (включите «Запускать с Windows» в Настройках).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>Дата и время запуска Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>Вы вошли в систему</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>При пробуждении ПК</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>При пробуждении ПК</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Запускается через несколько секунд после выхода ПК из сна или гибернации, чтобы Wi-Fi успел переподключиться.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>Дата и время пробуждения</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>ПК пробудился</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>При блокировке ПК</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>При блокировке ПК</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Запускается при блокировке Windows (Win + L) или при автоматической блокировке.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>Дата и время блокировки</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>ПК был заблокирован</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>При разблокировке ПК</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>При разблокировке ПК</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Запускается при повторном входе после блокировки ПК.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>Дата и время разблокировки</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>ПК был разблокирован</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>Когда меня нет за ПК</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>Когда ПК не используется {minutes} мин.</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Запускается, если вы не прикасались к клавиатуре и мыши выбранное число минут. Срабатывает один раз за перерыв.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Сколько минут вас не было</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Минут отсутствия</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>Вас не было 1 минуту</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>Вас не было {0} мин.</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>Когда я возвращаюсь</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>Когда я возвращаюсь после {minutes} мин. отсутствия</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Запускается, когда вы снова начинаете пользоваться клавиатурой или мышью после отсутствия не меньше выбранного числа минут.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Сколько минут вас не было</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>С возвращением, вас не было 1 минуту</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>С возвращением, вас не было {0} мин.</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Выберите приложение для этого триггера.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} открыто</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} закрыто</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>При открытии приложения</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>При открытии {app}</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Запускается при старте выбранного приложения. Если оно уже открыто при запуске Automation Portal, ничего не произойдет, пока вы не закроете и снова не откроете его.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>Открывшееся приложение</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>При закрытии приложения</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>При закрытии {app}</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Запускается, когда закрывается последнее окно выбранного приложения и оно завершает работу.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>Закрывшееся приложение</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>Когда приложение выходит на передний план</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>Когда {app} выходит на передний план</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Запускается каждый раз при переключении на выбранное приложение. Повторно не срабатывает, пока вы остаетесь в нем.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>Приложение, вышедшее на передний план</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} вышло на передний план</value></data>
 </root>

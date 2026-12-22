@@ -11,7 +11,7 @@ public static class Prompts
     /// <summary>How long Run stays disabled after a request or link sheet appears.</summary>
     public static readonly TimeSpan RunButtonDelay = TimeSpan.FromSeconds(1);
 
-    public static async Task<string?> AskTextAsync(Window? owner, string title, string label, string initial = "", string okText = "OK",
+    public static async Task<string?> AskTextAsync(Window? owner, string title, string label, string initial = "", string? okText = null,
         Func<string, string?>? validate = null, string? placeholder = null)
     {
         var body = new StackPanel();
@@ -22,11 +22,11 @@ public static class Prompts
         error.Visibility = Visibility.Collapsed;
         body.Children.Add(error);
 
-        var dlg = new FlowDialog(title, body, okText, "Cancel", width: 440);
+        var dlg = new FlowDialog(title, body, okText ?? Strings.Get("Trial_Ok"), Strings.Get("DropRun_Cancel"), width: 440);
         dlg.Validate = () =>
         {
             var text = box.Text.Trim();
-            var msg = text.Length == 0 ? "Type a name first." : validate?.Invoke(text);
+            var msg = text.Length == 0 ? Strings.Get("Prompts_TypeANameFirst") : validate?.Invoke(text);
             error.Text = msg ?? "";
             error.Visibility = msg is null ? Visibility.Collapsed : Visibility.Visible;
             return msg is null;
@@ -36,11 +36,11 @@ public static class Prompts
         return await dlg.ShowTopmostAsync(default, owner) ? box.Text.Trim() : null;
     }
 
-    public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string okText = "OK", bool danger = false, string cancelText = "Cancel", bool cancelIsDefault = false)
+    public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string? okText = null, bool danger = false, string? cancelText = null, bool cancelIsDefault = false)
     {
         var body = new StackPanel();
         body.Children.Add(Ui.Text(message));
-        var dlg = new FlowDialog(title, body, okText, cancelText, width: 440, danger: danger);
+        var dlg = new FlowDialog(title, body, okText ?? Strings.Get("Trial_Ok"), cancelText ?? Strings.Get("DropRun_Cancel"), width: 440, danger: danger);
         if (cancelIsDefault) dlg.MakeSecondaryDefault();
         return dlg.ShowTopmostAsync(default, owner);
     }
@@ -79,17 +79,17 @@ public static class Prompts
         if (prompt.ChangesFilesLine is { } changes) Line(changes);
         if (prompt.Files.Count > 0)
         {
-            Line(prompt.Files.Count == 1 ? "It would get this item:" : $"It would get these {prompt.Files.Count} items:", 10);
+            Line(prompt.Files.Count == 1 ? Strings.Get("Prompts_ItWouldGetThisItem") : Strings.Format("Prompts_ItWouldGetTheseItems", prompt.Files.Count), 10);
             Box(string.Join("\n", prompt.Files));
         }
         if (prompt.InputText is { } input)
         {
-            Line("It would get this text:", 10);
+            Line(Strings.Get("Prompts_ItWouldGetThisText"), 10);
             Box(input.Length > 2000 ? input[..2000] + "…" : input);
         }
         if (prompt.PreviewText is { } preview)
         {
-            Line("What it would do:", 10);
+            Line(Strings.Get("Prompts_WhatItWouldDo"), 10);
             Box(preview);
         }
         var dontAsk = new CheckBox { Content = prompt.DontAskAgainText, Margin = new Thickness(0, 14, 0, 0) };
@@ -102,12 +102,12 @@ public static class Prompts
         }
 
         var seconds = (int)Math.Round(timeout.TotalSeconds);
-        var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, "Run", CallerPrompt.DontRunLabel(seconds), width: 520);
+        var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, Strings.Get("DropRun_Run"), Strings.Format("Prompts_DontRunSeconds", Math.Max(0, seconds)), width: 520);
         dlg.MakeSecondaryDefault();
         dlg.ProtectPrimary(RunButtonDelay);
         var started = DateTime.UtcNow;
         var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        timer.Tick += (_, _) => dlg.SetSecondaryText(CallerPrompt.DontRunLabel(seconds - (int)(DateTime.UtcNow - started).TotalSeconds));
+        timer.Tick += (_, _) => dlg.SetSecondaryText(Strings.Format("Prompts_DontRunSeconds", Math.Max(0, seconds - (int)(DateTime.UtcNow - started).TotalSeconds)));
         dlg.Closed += (_, _) => timer.Stop();
         timer.Start();
         var ok = await dlg.ShowTopmostAsync(ct);
@@ -121,18 +121,18 @@ public static class Prompts
         body.Children.Add(Ui.Text(message));
         var remember = new CheckBox { Content = Strings.Get("Prompts_DontAskAgainFor"), Margin = new Thickness(0, 14, 0, 0) };
         if (offerRemember) body.Children.Add(remember);
-        var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, "Run", "Don't run", width: 480);
+        var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, Strings.Get("DropRun_Run"), Strings.Get("Prompts_DontRun"), width: 480);
         dlg.MakeSecondaryDefault();
         dlg.ProtectPrimary(RunButtonDelay);
         var ok = await dlg.ShowTopmostAsync();
         return (ok, ok && offerRemember && remember.IsChecked == true);
     }
 
-    public static Task MessageAsync(Window? owner, string title, string message, string okText = "OK")
+    public static Task MessageAsync(Window? owner, string title, string message, string? okText = null)
     {
         var body = new StackPanel();
         body.Children.Add(Ui.Text(message));
-        var dlg = new FlowDialog(title, body, okText, null, width: 440);
+        var dlg = new FlowDialog(title, body, okText ?? Strings.Get("Trial_Ok"), null, width: 440);
         return dlg.ShowTopmostAsync(default, owner);
     }
 }

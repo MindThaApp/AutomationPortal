@@ -263,6 +263,7 @@ public partial class DayStream : UserControl
         _host.Runs.StateChanged += OnRunStateChanged;
         _host.Library.Changed += OnLibraryChanged;
         _host.Settings.Changed += OnSettingsChanged;
+        RunUndo.Undone += OnRunUndone;
         ArmMinute();
     }
 
@@ -273,8 +274,11 @@ public partial class DayStream : UserControl
         _host.Runs.StateChanged -= OnRunStateChanged;
         _host.Library.Changed -= OnLibraryChanged;
         _host.Settings.Changed -= OnSettingsChanged;
+        RunUndo.Undone -= OnRunUndone;
         _minute.Stop();
     }
+
+    private void OnRunUndone(object? sender, string runId) => Dispatcher.BeginInvoke(Refresh);
 
     private void OnRunStateChanged(object? sender, RunStateChangedEventArgs e)
     {

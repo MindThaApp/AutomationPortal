@@ -3809,8 +3809,180 @@
   <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>이전 이름: {0}</value></data>
   <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>이름이 바뀜</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>{0}에 만들어짐</value></data>
-  <data name="RunHistory_Recycled" xml:space="preserve"><value>휴지통으로 보내짐</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>휴지통으로 이동됨</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>삭제됨</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0}에서 대체됨</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0}에서 변경됨</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>추가</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>저장</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>계속</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>검색 결과</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>{0} 추가</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}"이(가) 완료되지 않았습니다</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>중지되기 전에 {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>복제</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>고정</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>고정 해제</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>단축키…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>내보내기…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>저장할 수 없음</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} 복사본</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} 복사본 {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>복제할 수 없음</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>이름</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>"{0}" 이름의 단축어가 이미 있습니다. 다른 이름을 선택하세요.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>단축키</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>지우기</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>바탕 화면에 추가할 수 없음</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal 단축어 (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>내보낼 수 없음</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal에서 파일을 저장할 수 없습니다. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>"{0}"을(를) 최근 삭제된 항목으로 이동할까요? 이 PC에 {1}일 동안 보관되므로 그전까지 복원할 수 있습니다.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>자동화 1개가 이 단축어를 사용합니다. 목록에는 남지만 단축어가 삭제된 동안에는 실행되지 않습니다. 단축어를 복원하면 다시 작동합니다.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>자동화 {0}개가 이 단축어를 사용합니다. 목록에는 남지만 단축어가 삭제된 동안에는 실행되지 않습니다. 단축어를 복원하면 다시 작동합니다.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>단축어를 삭제할 수 없음</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}"을(를) 삭제했습니다.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>최근 삭제된 항목에 {0}일 동안 보관됩니다.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>실행 취소 중 문제가 발생했습니다: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>실행 취소 중 문제가 발생했습니다: {0} 되돌려진 내용은 세부 정보를 확인하세요.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, 확장됨: {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, 확장됨: {1}, 꺼짐</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(단축 코드 없음)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(비어 있음)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>모든 스니펫</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>스니펫 "{0}"을(를) 삭제할까요?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>사용할 단축 코드를 입력하세요(예: ;sig).</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>단축 코드에는 공백을 포함할 수 없습니다.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>단축 코드 {0}을(를) 사용하는 스니펫이 이미 있습니다. 다른 코드를 선택하세요.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(마지막으로 복사한 내용)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>삽입</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal이 무엇을 물어볼까요? (예: 이름)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>설치되지 않음</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>설치됨</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>실행 중</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>제어 꺼짐</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Desk Pal 설정에서 "Automation Portal 및 다른 앱이 Desk Pal을 제어하도록 허용"을 켜세요.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Power Plan Manager에서 "다른 앱의 링크 허용"을 켜세요.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>08:00에 시작(나중에 변경 가능)</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Wi-Fi에 연결할 때</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>모든 네트워크 또는 선택한 네트워크</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>매일 {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>매주 평일 {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>매주 주말 {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>매주 {0} {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}"은(는) 이 PC의 파일을 변경합니다. 해당 단계: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}"은(는) 이 PC의 다른 앱에서 클릭하고 입력합니다. 해당 단계: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}"은(는) 이 PC의 파일을 변경하고 다른 앱에서 클릭하고 입력합니다. 해당 단계: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>먼저 이름을 입력하세요.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>다음 항목을 받게 됩니다:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>다음 {0}개 항목을 받게 됩니다:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>다음 텍스트를 받게 됩니다:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>실행할 작업:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>실행 안 함</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>실행 안 함 ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>모든 파일 (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>숫자 입력</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>지금은 위치를 찾을 수 없습니다. 다시 시도하거나 여기에 숫자를 입력하세요.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>다른 앱이 단축어 실행을 요청하면 Automation Portal이 먼저 사용자에게 확인합니다. "다시 묻지 않음"을 선택하면 해당 앱은 묻지 않고 그 단축어를 실행합니다.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>단축어 실행이 허용된 앱에서 {0} 제거</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>삭제된 단축어</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0}이(가) "{1}"을(를) 실행함</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>{0}이(가) {1}을(를) 실행할 때 다시 묻기</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>빠름: 가장 낮은 비용으로 빠른 답변.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>최고: 가장 뛰어난 답변이지만 더 느리고 비용이 더 듭니다.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>스마트: 품질과 속도의 균형이 좋습니다(권장).</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>변경할 수 없음</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>라이브러리가 다음 위치에 저장되었습니다:
+{0}
+
+나중에 단축어를 복원하려면 설정에서 "백업에서 복원"을 사용하세요.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>라이브러리를 백업할 수 없음</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive를 찾을 수 없음</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>테스트 실행에서는 허용되지 않음</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>이 실행은 테스트 데이터 루트를 사용하므로 라이브러리를 그 안의 폴더로만 이동할 수 있습니다.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+에는 이미 파일이 있습니다. 빈 폴더나 이미 Automation Portal 라이브러리가 들어 있는 폴더를 선택하세요.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal이 다음 위치에 이미 있는 단축어를 사용합니다:
+{0}
+
+현재 단축어는 그대로 유지됩니다. 해당 라이브러리의 자동화를 먼저 확인할 수 있도록 자동화에서 다시 켤 때까지 자동화가 일시 중지됩니다.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal이 단축어를 다음 위치로 복사하고 앞으로 이 폴더를 사용합니다:
+{0}
+
+현재 사본은 백업용으로 원래 위치에 그대로 유지됩니다.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>단축어를 복사할 수 없음</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal이 현재 라이브러리를 계속 사용합니다.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>{0} 필요</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>추가됨</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>추가…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>출시 예정: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}"이(가) 단축어에 추가되었습니다.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}"이(가) 단축어에 추가되었습니다. "{1}"이(가) 이미 있어 새 이름이 지정되었습니다.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0}(이 PC에서 사용할 수 없음)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>참고: 이 단축어에는 {0}이(가) 포함되어 있습니다.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>이 단축어에는 아직 단계가 없습니다.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>이 단축어가 사용자에게 맞게 작동하도록 몇 가지 간단한 질문에 답해주세요.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal 단축어 (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>해당 파일을 열 수 없음</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>{0} 설정</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>추가(일정은 나중에)</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>선택하거나 보낸 사진에 작동합니다. "무엇을 할지 보기"를 선택해 사진을 고르고 새로 만들어질 파일을 확인하세요. 아무것도 변경되지 않습니다.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>추가 및 켜기</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>선택…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>폴더 선택</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>폴더 선택</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>시간</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>시간</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>08:00 형식으로 시간을 입력하세요.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>현재 미리 보기:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>추가할 수 없음</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>추가되었지만 일정을 켤 수 없음</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>Automation Portal에서 읽을 수 없어 단축어 파일 1개를 건드리지 않았습니다. 세부 정보는 로그에 있습니다.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>Automation Portal에서 읽을 수 없어 단축어 파일 {0}개를 건드리지 않았습니다. 세부 정보는 로그에 있습니다.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>해당 단축어를 실행할 수 없음</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>해당 단축어를 찾을 수 없음</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal에 "{0}" 이름의 단축어가 없습니다. 이름이 변경되었거나 삭제되었을 수 있습니다.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>링크가 "{0}" 실행을 요청했습니다. 설정 › 링크에서 링크가 꺼져 있어 실행되지 않았습니다.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>링크 또는 다른 앱이 단축어 "{0}"을(를) 실행하려고 합니다. Windows는 이를 보낸 앱이나 웹 페이지를 Automation Portal에 알리지 않으므로, 출처를 신뢰하는 경우에만 계속하세요.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>링크 또는 다른 앱이 단축어 "{0}"{1}을(를) 실행하려고 합니다. Windows는 이를 보낸 앱이나 웹 페이지를 Automation Portal에 알리지 않으므로, 출처를 신뢰하는 경우에만 계속하세요.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} 따라서 이번에는 먼저 확인을 요청합니다.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>텍스트가 이 PC의 파일이나 폴더처럼 보입니다. 파일에서 작동하는 단계가 이를 사용하게 됩니다.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>이 단축어는 다른 앱에서 클릭하고 입력합니다.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>다음 텍스트:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…외 {0}개</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>다음 파일:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>다음 파일:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>및 다음 파일:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>및 다음 파일:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}"이(가) 실행되지 않았습니다</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} 다시 실행하지 않도록 선택했습니다.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}"이(가) 시작되지 않음: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>단축어를 추가할 수 없음</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>링크 또는 다른 앱이 다음 파일에서 단축어를 추가하려고 합니다:
+
+{0}
+
+Automation Portal이 파일을 열어 추가하기 전에 동작을 먼저 보여줍니다. 출처를 신뢰하는 경우에만 계속하세요.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>열기</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>파일을 열 수 없음</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal에서 "{0}"을(를) 읽을 수 없습니다. 파일이 아직 존재하는지 확인하세요.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}"에 1개의 단계가 있습니다. 단축어에 추가할까요?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}"에 {1}개의 단계가 있습니다. 단축어에 추가할까요?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>참고: {0}이(가) 포함되어 있습니다.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}"이(가) 이제 단축어에 있습니다.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}"이(가) 이제 단축어에 있습니다. "{1}"이(가) 이미 있어 새 이름이 지정되었습니다.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}"에 {1}이(가) 포함되어 있습니다. 출처를 신뢰하는 경우에만 보관하세요.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>단축키 {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>Quick Run 이름 "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>보내기 및 오른쪽 클릭 메뉴 항목</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>추가 기능을 켤까요?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}"에 {1}이(가) 포함되어 있습니다. 지금은 꺼져 있습니다. 켤까요?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>꺼진 상태로 두기</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Quick Run 이름 "{0}"은(는) 다른 단축어에서 이미 사용 중입니다.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>일부 추가 기능이 꺼진 상태로 남음</value></data>
 </root>

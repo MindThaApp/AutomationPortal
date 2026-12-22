@@ -570,12 +570,8 @@
   <data name="RunHistory_MovedPartly" xml:space="preserve">
     <value>dipindahkan sebagian ke {0}, tertinggal: {1}</value>
   </data>
-  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
-    <value>memindahkan sebagian folder</value>
-  </data>
-  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
-    <value>memindahkan sebagian dari {0} folder</value>
-  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve"><value>memindahkan satu folder sebagian</value></data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>memindahkan {0} folder sebagian</value></data>
   <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
     <value>tidak dapat memastikan 1 file di Tong Sampah</value>
   </data>
@@ -3792,8 +3788,8 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>mengirim {0} file ke Tong Sampah</value></data>
   <data name="RunResultText_Deleted_One" xml:space="preserve"><value>menghapus 1 file secara permanen</value></data>
   <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>menghapus {0} file secara permanen</value></data>
-  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>menimpa 1 file</value></data>
-  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>menimpa {0} file</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>mengganti 1 file</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>mengganti {0} file</value></data>
   <data name="RunResultText_Changed_One" xml:space="preserve"><value>mengubah 1 file</value></data>
   <data name="RunResultText_Changed_Many" xml:space="preserve"><value>mengubah {0} file</value></data>
   <data name="RunResultText_Undone" xml:space="preserve"><value>Dibatalkan</value></data>
@@ -3811,6 +3807,178 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>dibuat di {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>dikirim ke Tong Sampah</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>dihapus</value></data>
-  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ditimpa di {0}</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>diganti di {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>diubah di {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Lanjutkan</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Hasil pencarian</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Tambah {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" tidak selesai</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Sebelum berhenti, pintasan ini {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplikat</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Ubah nama</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Sematkan</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Lepas sematan</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Tombol pintas…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Ekspor…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Tidak dapat menyimpan</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} salinan</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} salinan {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Tidak dapat menduplikat</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Nama</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Pintasan bernama "{0}" sudah ada. Pilih nama lain.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Tombol pintas</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Hapus</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Tidak dapat menambahkannya ke desktop</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Pintasan Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Tidak dapat mengekspor</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal tidak dapat menyimpan file. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Pindahkan "{0}" ke Baru saja dihapus? Item ini disimpan di PC ini selama {1} hari, sehingga Anda dapat memulihkannya hingga saat itu.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Sebuah otomatisasi menggunakannya. Otomatisasi tetap ada di daftar Anda tetapi tidak akan berjalan selama pintasan dihapus. Memulihkan pintasan membuatnya berfungsi kembali.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} otomatisasi menggunakannya. Semua tetap ada di daftar Anda tetapi tidak akan berjalan selama pintasan dihapus. Memulihkan pintasan membuatnya berfungsi kembali.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Tidak dapat menghapus pintasan</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" dihapus.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Item tetap di Baru saja dihapus selama {0} hari.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Terjadi kesalahan saat membatalkan: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Terjadi kesalahan saat membatalkan: {0} Lihat detail untuk melihat apa yang dikembalikan.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, berkembang menjadi {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, berkembang menjadi {1}, nonaktif</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(belum ada kode singkat)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(kosong)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Semua cuplikan</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Hapus cuplikan "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Ketik kode singkat yang ingin Anda gunakan, seperti ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Kode singkat tidak boleh berisi spasi.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Anda sudah memiliki cuplikan dengan kode singkat {0}. Pilih yang lain.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(apa pun yang terakhir Anda salin)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Sisipkan</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Apa yang harus ditanyakan Automation Portal kepada Anda? (misalnya: Nama)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Belum terpasang</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Terpasang</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Sedang berjalan</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Kontrol nonaktif</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Aktifkan "Izinkan Automation Portal dan aplikasi lain mengontrol Desk Pal" di Pengaturan Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Aktifkan "Izinkan tautan dari aplikasi lain" di Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Mulai pukul 08:00, ubah setelahnya</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Saat saya terhubung ke Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Jaringan apa saja, atau yang Anda pilih</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Setiap hari pukul {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Setiap hari kerja pukul {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Setiap akhir pekan pukul {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Setiap {0} pukul {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" mengubah file di PC ini. Langkah yang melakukannya: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" mengeklik dan mengetik di aplikasi lain di PC ini. Langkah yang melakukannya: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" mengubah file serta mengeklik dan mengetik di aplikasi lain di PC ini. Langkah yang melakukannya: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Ketik nama terlebih dahulu.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Pintasan akan menerima item ini:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Pintasan akan menerima {0} item ini:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Pintasan akan menerima teks ini:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Yang akan dilakukannya:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Jangan jalankan</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Jangan jalankan ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Semua file (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Ketik angka</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Tidak dapat menemukan lokasi Anda saat ini. Coba lagi, atau ketik angkanya di sini.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Saat aplikasi lain meminta untuk menjalankan salah satu pintasan Anda, Automation Portal akan bertanya kepada Anda terlebih dahulu. Jika Anda mencentang "Jangan tanya lagi", aplikasi tersebut akan menjalankan pintasan itu tanpa bertanya.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Hapus {0} dari aplikasi yang diizinkan menjalankan pintasan</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>pintasan yang dihapus</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} menjalankan "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Tanya lagi saat {0} menjalankan {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Cepat: jawaban cepat dengan biaya terendah.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Terbaik: jawaban paling mumpuni, tetapi lebih lambat dan lebih mahal.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Cerdas: keseimbangan baik antara kualitas dan kecepatan. Disarankan.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Tidak dapat mengubahnya</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Pustaka Anda disimpan ke:
+{0}
+
+Untuk mengembalikan pintasan nanti, gunakan "Pulihkan dari cadangan" di Pengaturan.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Tidak dapat mencadangkan pustaka Anda</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive tidak ditemukan</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Tidak diizinkan dalam uji coba</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Eksekusi ini menggunakan root data uji, sehingga pustaka hanya dapat dipindahkan ke folder di dalamnya.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+sudah berisi file. Pilih folder kosong, atau folder yang sudah berisi pustaka Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal akan menggunakan pintasan yang sudah ada di
+{0}
+
+Pintasan Anda saat ini tetap berada di tempatnya. Otomatisasi dijeda hingga Anda mengaktifkannya kembali di Otomatisasi, agar Anda dapat memeriksa otomatisasi pustaka tersebut terlebih dahulu.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal akan menyalin pintasan Anda ke
+{0}
+
+dan menggunakan folder tersebut mulai sekarang. Salinan Anda saat ini tetap berada di tempatnya sebagai cadangan.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Tidak dapat menyalin pintasan Anda</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal tetap menggunakan pustaka Anda saat ini.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Memerlukan {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Tambah…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Segera hadir: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" ditambahkan ke pintasan Anda.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" ditambahkan ke pintasan Anda. Anda sudah memiliki pintasan bernama "{1}", jadi yang ini diberi nama baru.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (tidak tersedia di PC ini)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Perhatian: pintasan ini menyertakan {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Pintasan ini belum memiliki langkah.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Beberapa pertanyaan singkat agar pintasan ini berfungsi untuk Anda.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Pintasan Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Tidak dapat membuka file itu</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Siapkan {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Tambahkan, jangan jadwalkan dulu</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Berfungsi pada gambar yang Anda pilih atau kirimkan. Pilih "Tampilkan apa yang akan dilakukan" untuk memilih beberapa gambar dan melihat file baru yang akan dibuat. Tidak ada yang diubah.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Tambah dan aktifkan</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Pilih…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Pilih folder</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>pilih folder</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Pada pukul berapa</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>pukul</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Ketik waktu seperti 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Pratinjau saat ini:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Tidak dapat menambahkannya</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Ditambahkan, tetapi tidak dapat mengaktifkan jadwal</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 file pintasan dibiarkan tanpa perubahan karena Automation Portal tidak dapat membacanya. Detail ada di log.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} file pintasan dibiarkan tanpa perubahan karena Automation Portal tidak dapat membacanya. Detail ada di log.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Tidak dapat menjalankan pintasan itu</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Tidak dapat menemukan pintasan itu</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal tidak memiliki pintasan bernama "{0}". Mungkin sudah diubah namanya atau dihapus.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Sebuah tautan meminta untuk menjalankan "{0}". Tautan dimatikan di Pengaturan › Tautan, sehingga tidak dijalankan.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Tautan atau aplikasi lain ingin menjalankan pintasan Anda "{0}". Windows tidak memberi tahu Automation Portal aplikasi atau halaman web mana yang mengirim ini, jadi lanjutkan hanya jika Anda memercayai sumbernya.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Tautan atau aplikasi lain ingin menjalankan pintasan Anda "{0}"{1} Windows tidak memberi tahu Automation Portal aplikasi atau halaman web mana yang mengirim ini, jadi lanjutkan hanya jika Anda memercayai sumbernya.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Jadi kali ini Anda ditanya terlebih dahulu.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Teks terlihat seperti file atau folder di PC ini. Langkah yang memproses file akan menggunakannya.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Pintasan ini mengeklik dan mengetik di aplikasi lain.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>dengan teks ini:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…dan {0} lainnya</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>dengan file ini:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>dengan file-file ini:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>dan dengan file ini:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>dan dengan file-file ini:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" tidak dijalankan</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Anda memilih untuk tidak menjalankannya lagi.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" tidak dimulai: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Tidak dapat menambahkan pintasan</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Tautan atau aplikasi lain ingin menambahkan pintasan dari file ini:
+
+{0}
+
+Automation Portal akan membukanya dan menunjukkan apa yang dilakukan pintasan sebelum apa pun ditambahkan. Lanjutkan hanya jika Anda memercayai sumbernya.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Buka</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Tidak dapat membuka file</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal tidak dapat membaca "{0}". Periksa apakah file masih ada.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" memiliki 1 langkah. Tambahkan ke pintasan Anda?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" memiliki {1} langkah. Tambahkan ke pintasan Anda?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Perhatian: ini menyertakan {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" sekarang ada di pintasan Anda.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" sekarang ada di pintasan Anda. Anda sudah memiliki pintasan bernama "{1}", jadi yang ini diberi nama baru.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" menyertakan {1}. Simpan hanya jika Anda memercayai sumbernya.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>tombol pintas {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>nama Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>entri di menu Kirim ke dan klik kanan</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Aktifkan fitur tambahan?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" disertai {1}. Fitur ini dinonaktifkan untuk sementara. Aktifkan?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Biarkan nonaktif</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Nama Quick Run "{0}" sudah digunakan oleh pintasan lain.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Beberapa fitur tambahan tetap nonaktif</value></data>
 </root>

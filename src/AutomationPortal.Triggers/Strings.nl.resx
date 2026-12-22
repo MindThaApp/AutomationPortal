@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>De pauze kon nog niet worden opgeslagen. De automatisering blijft gepauzeerd tot Automation Portal wordt afgesloten. Automation Portal probeert de pauze opnieuw op te slaan wanneer de automatisering de volgende keer zou moeten starten.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>De snelkoppeling bij deze herinnering wacht maximaal een uur op je bibliotheek.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>De snelkoppeling is niet uitgevoerd, omdat dat meer dan een uur geleden is.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Herinnering</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (gemist)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Dit was gepland voor {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>De snelkoppeling voor deze herinnering is verwijderd en is daarom niet uitgevoerd.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>Wanneer ik mij aanmeld</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>Wanneer ik mij aanmeld of Automation Portal start</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Wordt eenmaal uitgevoerd telkens wanneer Automation Portal start, meestal wanneer u zich aanmeldt bij Windows (schakel 'Starten met Windows' in bij Instellingen).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>De datum en tijd waarop Automation Portal is gestart</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>U bent aangemeld</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>Wanneer de pc ontwaakt</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>Wanneer de pc ontwaakt</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Wordt enkele seconden na het ontwaken uit slaap- of sluimerstand uitgevoerd, zodat wifi even tijd heeft om opnieuw te verbinden.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>De datum en tijd van ontwaken</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>De pc is ontwaakt</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>Wanneer de pc wordt vergrendeld</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>Wanneer de pc wordt vergrendeld</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Wordt uitgevoerd wanneer u Windows vergrendelt (Win + L) of wanneer het zichzelf vergrendelt.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>De datum en tijd van vergrendelen</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>De pc is vergrendeld</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>Wanneer de pc wordt ontgrendeld</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>Wanneer de pc wordt ontgrendeld</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Wordt uitgevoerd wanneer u zich weer aanmeldt nadat de pc was vergrendeld.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>De datum en tijd van ontgrendelen</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>De pc is ontgrendeld</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>Wanneer ik weg ben geweest</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>Wanneer ik de pc {minutes} minuten niet heb gebruikt</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Wordt uitgevoerd wanneer u het toetsenbord of de muis gedurende het gekozen aantal minuten niet hebt gebruikt. Loopt eenmaal per pauze.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Hoeveel minuten u weg bent geweest</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Minuten afwezig</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>U bent 1 minuut weg geweest</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>U bent {0} minuten weg geweest</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>Wanneer ik terugkom</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>Wanneer ik terug ben na {minutes} minuten afwezigheid</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Wordt uitgevoerd wanneer u het toetsenbord of de muis weer gebruikt na minstens het gekozen aantal minuten afwezigheid.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Hoeveel minuten u weg was</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Welkom terug, u was 1 minuut weg</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Welkom terug, u was {0} minuten weg</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Kies een app voor deze trigger.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} is geopend</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} is gesloten</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>Wanneer een app wordt geopend</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>Wanneer {app} wordt geopend</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Wordt uitgevoerd wanneer de gekozen app start. Als deze al open is wanneer Automation Portal start, gebeurt er niets totdat u deze sluit en opnieuw opent.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>De geopende app</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>Wanneer een app wordt gesloten</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>Wanneer {app} wordt gesloten</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Wordt uitgevoerd wanneer het laatste venster van de gekozen app wordt gesloten en de app stopt.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>De gesloten app</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>Wanneer een app naar de voorgrond komt</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>Wanneer {app} naar de voorgrond komt</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Wordt uitgevoerd telkens wanneer u naar de gekozen app overschakelt. Wordt niet opnieuw uitgevoerd zolang u in die app blijft.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>De app die naar de voorgrond kwam</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} kwam naar de voorgrond</value></data>
 </root>

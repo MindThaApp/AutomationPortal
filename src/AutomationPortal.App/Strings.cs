@@ -10,5 +10,7 @@ internal static class Strings
 
     public static string Get(string key) => Manager.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 
+    public static string English(string key) => Manager.GetString(key, CultureInfo.InvariantCulture) ?? key;
+
     public static string Format(string key, params object?[] args) => string.Format(CultureInfo.CurrentCulture, Get(key), args);
 }

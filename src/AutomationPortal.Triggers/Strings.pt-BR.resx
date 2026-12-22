@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>A pausa ainda não pôde ser salva. A automação continua pausada até o Automation Portal ser fechado, e ele tenta salvar a pausa de novo na próxima vez que a automação tiver que ser executada.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>O atalho deste lembrete espera sua biblioteca por até uma hora.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>O atalho dele não foi executado, porque isso foi há mais de uma hora.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Lembrete</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (perdido)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Estava previsto para {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>O atalho deste lembrete foi excluído, portanto não foi executado.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>Quando eu entrar</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>Quando eu entrar ou o Automation Portal iniciar</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>É executado uma vez sempre que o Automation Portal é iniciado, normalmente ao entrar no Windows (ative "Iniciar com o Windows" nas Configurações).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>A data e a hora em que o Automation Portal foi iniciado</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>Você entrou</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>Quando o PC despertar</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>Quando o PC despertar</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>É executado alguns segundos após o PC sair da suspensão ou hibernação, dando um momento para o Wi-Fi se reconectar.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>A data e a hora em que despertou</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>O PC despertou</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>Quando o PC for bloqueado</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>Quando o PC for bloqueado</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>É executado quando você bloqueia o Windows (Win + L) ou ele é bloqueado automaticamente.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>A data e a hora em que foi bloqueado</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>O PC foi bloqueado</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>Quando o PC for desbloqueado</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>Quando o PC for desbloqueado</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>É executado quando você entra novamente após o PC ter sido bloqueado.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>A data e a hora em que foi desbloqueado</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>O PC foi desbloqueado</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>Quando eu estiver ausente</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>Quando eu não usar o PC por {minutes} minutos</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>É executado quando você não toca no teclado ou mouse pelo número de minutos escolhido. Executa uma vez por pausa.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Quantos minutos você ficou ausente</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Minutos ausente</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>Você ficou ausente por 1 minuto</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>Você ficou ausente por {0} minutos</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>Quando eu voltar</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>Quando eu voltar após {minutes} minutos ausente</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>É executado quando você volta a usar o teclado ou mouse após ficar ausente pelo menos pelo número de minutos escolhido.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Quantos minutos você ficou ausente</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Bem-vindo de volta, você ficou ausente por 1 minuto</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Bem-vindo de volta, você ficou ausente por {0} minutos</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Escolha um aplicativo para este gatilho.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} foi aberto</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} foi fechado</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>Quando um aplicativo abrir</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>Quando {app} abrir</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>É executado quando o aplicativo escolhido é iniciado. Se ele já estiver aberto quando o Automation Portal iniciar, nada acontecerá até que você o feche e abra novamente.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>O aplicativo que foi aberto</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>Quando um aplicativo fechar</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>Quando {app} fechar</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>É executado quando a última janela do aplicativo escolhido é fechada e o aplicativo para de executar.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>O aplicativo que foi fechado</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>Quando um aplicativo vier para a frente</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>Quando {app} vier para a frente</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>É executado sempre que você alterna para o aplicativo escolhido. Não é executado novamente enquanto você permanecer nele.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>O aplicativo que veio para a frente</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} veio para a frente</value></data>
 </root>

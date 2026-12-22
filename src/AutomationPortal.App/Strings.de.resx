@@ -591,9 +591,7 @@
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>weg, nicht im Papierkorb bestätigt</value>
   </data>
-  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
-    <value>vielleicht im Papierkorb</value>
-  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve"><value>möglicherweise im Papierkorb</value></data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Diese Änderungen wurden bereits rückgängig gemacht.</value>
   </data>
@@ -3806,11 +3804,183 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="RunHistory_Today" xml:space="preserve"><value>Heute</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Gestern</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>verschoben nach {0}</value></data>
-  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>umbenannt von {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>vom alten Namen umbenannt</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>umbenannt (zuvor {0})</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>umbenannt</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>erstellt in {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>in den Papierkorb verschoben</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>gelöscht</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersetzt in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>geändert in {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Weiter</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Suchergebnisse</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>{0} hinzufügen</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>„{0}“ wurde nicht abgeschlossen</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Vor dem Stopp: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplizieren</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Umbenennen</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Anheften</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Lösen</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Tastenkürzel …</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Exportieren …</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Speichern nicht möglich</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} (Kopie)</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} (Kopie {1})</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Duplizieren nicht möglich</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Name</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Es gibt bereits eine Verknüpfung mit dem Namen „{0}“. Wählen Sie einen anderen Namen.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Tastenkürzel</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Löschen</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Konnte nicht zum Desktop hinzugefügt werden</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal-Verknüpfung (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Exportieren nicht möglich</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal konnte die Datei nicht speichern. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>„{0}“ in „Zuletzt gelöscht“ verschieben? Die Verknüpfung bleibt {1} Tage lang auf diesem PC gespeichert, sodass Sie sie bis dahin wiederherstellen können.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Eine Automatisierung verwendet sie. Sie bleibt in Ihrer Liste, wird aber nicht ausgeführt, solange die Verknüpfung gelöscht ist. Wenn Sie die Verknüpfung wiederherstellen, funktioniert sie wieder.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} Automatisierungen verwenden sie. Sie bleiben in Ihrer Liste, werden aber nicht ausgeführt, solange die Verknüpfung gelöscht ist. Wenn Sie die Verknüpfung wiederherstellen, funktionieren sie wieder.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Verknüpfung konnte nicht gelöscht werden</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>„{0}“ gelöscht.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Sie bleibt {0} Tage lang in „Zuletzt gelöscht“.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Beim Rückgängigmachen ist ein Fehler aufgetreten: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Beim Rückgängigmachen ist ein Fehler aufgetreten: {0} In den Details sehen Sie, was wiederhergestellt wurde.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, wird erweitert zu {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, wird erweitert zu {1}, ausgeschaltet</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(noch kein Kurzkürzel)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(leer)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Alle Snippets</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Snippet „{0}“ löschen?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Geben Sie das Kurzkürzel ein, das Sie verwenden möchten, z. B. ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Ein Kurzkürzel darf keine Leerzeichen enthalten.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Sie haben bereits ein Snippet mit dem Kurzkürzel {0}. Wählen Sie ein anderes.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(was Sie zuletzt kopiert haben)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Einfügen</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Was soll Automation Portal Sie fragen? (zum Beispiel: Name)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Nicht installiert</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Installiert</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Wird ausgeführt</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Steuerung aus</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Aktivieren Sie „Automation Portal und anderen Apps die Steuerung von Desk Pal erlauben“ in den Desk Pal-Einstellungen.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Aktivieren Sie „Links von anderen Apps zulassen“ in Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Startet um 08:00 Uhr, danach änderbar</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Wenn ich einem WLAN beitrete</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Jedes Netzwerk oder ein bestimmtes</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Jeden Tag um {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>An jedem Wochentag um {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>An jedem Wochenendtag um {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Jeden {0} um {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>„{0}“ ändert Dateien auf diesem PC. Schritte, die das tun: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>„{0}“ klickt und tippt in anderen Apps auf diesem PC. Schritte, die das tun: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>„{0}“ ändert Dateien und klickt und tippt in anderen Apps auf diesem PC. Schritte, die das tun: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Geben Sie zuerst einen Namen ein.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Es würde dieses Element erhalten:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Es würde diese {0} Elemente erhalten:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Es würde diesen Text erhalten:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Was es tun würde:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Nicht ausführen</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Nicht ausführen ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Alle Dateien (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Zahl eingeben</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Ihr Standort konnte gerade nicht ermittelt werden. Versuchen Sie es erneut oder geben Sie die Zahlen hier ein.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Wenn eine andere App eine Ihrer Verknüpfungen ausführen möchte, fragt Automation Portal Sie zuerst. Wenn Sie „Nicht mehr nachfragen“ aktivieren, führt diese App die Verknüpfung ohne Nachfrage aus.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>{0} aus den Apps entfernen, die Verknüpfungen ausführen dürfen</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>eine gelöschte Verknüpfung</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} führt „{1}“ aus</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Erneut fragen, wenn {0} „{1}“ ausführt</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Schnell: schnelle Antworten zu den geringsten Kosten.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Beste Qualität: die leistungsfähigsten Antworten, aber langsamer und teurer.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Intelligent: eine gute Balance aus Qualität und Geschwindigkeit. Empfohlen.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Konnte nicht geändert werden</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Ihre Bibliothek wurde gespeichert unter:
+{0}
+
+Um Verknüpfungen später wiederherzustellen, verwenden Sie „Aus Sicherung wiederherstellen“ in den Einstellungen.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Bibliothek konnte nicht gesichert werden</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive wurde nicht gefunden</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>In einem Testlauf nicht zulässig</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Dieser Lauf verwendet einen Testdaten-Stammordner, daher kann die Bibliothek nur in einen Ordner darin verschoben werden.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+enthält bereits Dateien. Wählen Sie einen leeren Ordner oder einen Ordner, der bereits eine Automation Portal-Bibliothek enthält.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal verwendet die bereits vorhandenen Verknüpfungen in
+{0}
+
+Ihre aktuellen Verknüpfungen bleiben dort, wo sie sind. Automatisierungen werden pausiert, bis Sie sie unter Automatisierungen wieder einschalten, damit Sie die Automatisierungen dieser Bibliothek zuerst prüfen können.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal kopiert Ihre Verknüpfungen nach
+{0}
+
+und verwendet diesen Ordner ab sofort. Ihre aktuelle Kopie bleibt als Sicherung dort, wo sie ist.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Verknüpfungen konnten nicht kopiert werden</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal verwendet weiterhin Ihre aktuelle Bibliothek.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Benötigt {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Hinzugefügt</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Hinzufügen …</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Demnächst verfügbar: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>„{0}“ wurde Ihren Verknüpfungen hinzugefügt.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>„{0}“ wurde Ihren Verknüpfungen hinzugefügt. Sie hatten bereits eine Verknüpfung namens „{1}“, daher hat diese einen neuen Namen erhalten.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (auf diesem PC nicht verfügbar)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Hinweis: Diese Verknüpfung enthält {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Diese Verknüpfung hat noch keine Schritte.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Ein paar kurze Fragen, damit diese Verknüpfung für Sie funktioniert.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal-Verknüpfung (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Diese Datei konnte nicht geöffnet werden</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>{0} einrichten</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Hinzufügen, noch nicht planen</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Es arbeitet mit den Bildern, die Sie auswählen oder an die Verknüpfung senden. Wählen Sie „Zeigen, was sie tun würde“, um Bilder auszuwählen und die neuen Dateien zu sehen. Nichts wird geändert.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Hinzufügen und einschalten</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Auswählen …</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Ordner auswählen</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>Ordner auswählen</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Zu welcher Uhrzeit</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>um</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Geben Sie die Uhrzeit ein, z. B. 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Vorschau (aktuell):</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Konnte nicht hinzugefügt werden</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Hinzugefügt, aber der Zeitplan konnte nicht aktiviert werden</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 Verknüpfungsdatei blieb unberührt, weil Automation Portal sie nicht lesen konnte. Details stehen im Protokoll.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} Verknüpfungsdateien blieben unberührt, weil Automation Portal sie nicht lesen konnte. Details stehen im Protokoll.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Diese Verknüpfung konnte nicht ausgeführt werden</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Diese Verknüpfung wurde nicht gefunden</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal hat keine Verknüpfung namens „{0}“. Sie wurde möglicherweise umbenannt oder gelöscht.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Ein Link wollte „{0}“ ausführen. Links sind unter Einstellungen › Links deaktiviert, daher wurde die Verknüpfung nicht ausgeführt.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Ein Link oder eine andere App möchte Ihre Verknüpfung „{0}“ ausführen. Windows teilt Automation Portal nicht mit, welche App oder Webseite dies gesendet hat. Fahren Sie nur fort, wenn Sie der Quelle vertrauen.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Ein Link oder eine andere App möchte Ihre Verknüpfung „{0}“{1} ausführen. Windows teilt Automation Portal nicht mit, welche App oder Webseite dies gesendet hat. Fahren Sie nur fort, wenn Sie der Quelle vertrauen.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Daher werden Sie diesmal zuerst gefragt.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Der Text sieht wie eine Datei oder ein Ordner auf diesem PC aus. Schritte, die mit Dateien arbeiten, würden ihn verwenden.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Diese Verknüpfung klickt und tippt in anderen Apps.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>mit diesem Text:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>… und {0} weitere</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>mit dieser Datei:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>mit diesen Dateien:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>und mit dieser Datei:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>und mit diesen Dateien:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>„{0}“ wurde nicht ausgeführt</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Sie haben sich entschieden, sie nicht erneut auszuführen.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>„{0}“ konnte nicht gestartet werden: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Verknüpfung konnte nicht hinzugefügt werden</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Ein Link oder eine andere App möchte eine Verknüpfung aus dieser Datei hinzufügen:
+
+{0}
+
+Automation Portal öffnet sie und zeigt Ihnen, was die Verknüpfung tut, bevor etwas hinzugefügt wird. Fahren Sie nur fort, wenn Sie der Quelle vertrauen.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Die Datei konnte nicht geöffnet werden</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal konnte „{0}“ nicht lesen. Prüfen Sie, ob die Datei noch vorhanden ist.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>„{0}“ hat 1 Schritt. Zu Ihren Verknüpfungen hinzufügen?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>„{0}“ hat {1} Schritte. Zu Ihren Verknüpfungen hinzufügen?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Hinweis: Enthält {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>„{0}“ befindet sich jetzt in Ihren Verknüpfungen.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>„{0}“ befindet sich jetzt in Ihren Verknüpfungen. Sie hatten bereits eine Verknüpfung namens „{1}“, daher hat diese einen neuen Namen erhalten.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>„{0}“ enthält {1}. Behalten Sie die Verknüpfung nur, wenn Sie der Quelle vertrauen.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>das Tastenkürzel {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>den Quick-Run-Namen „{0}“</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>einen Eintrag in den Menüs „Senden an“ und im Kontextmenü</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Extras einschalten?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>„{0}“ enthält {1}. Diese sind vorerst ausgeschaltet. Einschalten?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Aus lassen</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Der Quick-Run-Name „{0}“ wird bereits von einer anderen Verknüpfung verwendet.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Einige Extras blieben ausgeschaltet</value></data>
 </root>

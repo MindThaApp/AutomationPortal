@@ -3806,11 +3806,183 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="RunHistory_Today" xml:space="preserve"><value>I dag</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>I går</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>flyttad till {0}</value></data>
-  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>namnbytt från {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>namnbytt från sitt gamla namn</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>tidigare namn: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>bytte namn</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>skapad i {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>skickad till papperskorgen</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>borttagen</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersatt i {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>ändrad i {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Spara</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Fortsätt</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Sökresultat</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Lägg till {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" slutfördes inte</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Innan den stoppade: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplicera</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Byt namn</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Fäst</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Lossa</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Snabbtangent…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Exportera…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Det gick inte att spara</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} kopia</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} kopia {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Det gick inte att duplicera</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Namn</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Det finns redan en genväg som heter "{0}". Välj ett annat namn.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Snabbtangent</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Rensa</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Det gick inte att lägga till den på skrivbordet</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal-genväg (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Det gick inte att exportera</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal kunde inte spara filen. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Flytta "{0}" till Nyligen borttagna? Den sparas på den här datorn i {1} dagar så att du kan återställa den tills dess.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>En automatisering använder den. Den finns kvar i listan men körs inte medan genvägen är borttagen. Om du återställer genvägen fungerar den igen.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automatiseringar använder den. De finns kvar i listan men körs inte medan genvägen är borttagen. Om du återställer genvägen fungerar de igen.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Det gick inte att ta bort genvägen</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" togs bort.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Den stannar i Nyligen borttagna i {0} dagar.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Något gick fel när ändringarna skulle ångras: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Något gick fel när ändringarna skulle ångras: {0} Se detaljer för vad som återställdes.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, expanderar till {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, expanderar till {1}, avstängd</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(ingen kortkod ännu)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(tom)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Alla textutdrag</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Ta bort textutdraget "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Skriv den kortkod du vill använda, till exempel ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>En kortkod får inte innehålla blanksteg.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Du har redan ett textutdrag med kortkoden {0}. Välj en annan.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(det du kopierade senast)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Infoga</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Vad ska Automation Portal fråga dig? (till exempel: Namn)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Inte installerad</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Installerad</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Körs</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Styrning av</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Aktivera "Tillåt att Automation Portal och andra appar styr Desk Pal" i Desk Pal-inställningarna.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Aktivera "Tillåt länkar från andra appar" i Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Startar kl. 08:00, ändra efteråt</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>När jag ansluter till Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Valfritt nätverk eller ett du väljer</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Varje dag kl. {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Varje vardag kl. {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Varje helgdag kl. {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Varje {0} kl. {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" ändrar filer på den här datorn. Steg som gör det: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" klickar och skriver i andra appar på den här datorn. Steg som gör det: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" ändrar filer samt klickar och skriver i andra appar på den här datorn. Steg som gör det: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Skriv ett namn först.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Den skulle få det här objektet:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Den skulle få dessa {0} objekt:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Den skulle få den här texten:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Vad den skulle göra:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Kör inte</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Kör inte ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Alla filer (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Skriv ett tal</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Det gick inte att hitta din plats just nu. Försök igen eller skriv in siffrorna här.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>När en annan app begär att få köra en av dina genvägar frågar Automation Portal dig först. Om du kryssar i "Fråga inte igen" kör den appen genvägen utan att fråga.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Ta bort {0} från apparna som får köra genvägar</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>en borttagen genväg</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} kör "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Fråga igen när {0} kör {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Snabb: snabba svar till lägsta kostnad.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Bäst: de mest kapabla svaren, men långsammare och dyrare.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Smart: en bra balans mellan kvalitet och hastighet. Rekommenderas.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Det gick inte att ändra</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Ditt bibliotek sparades i:
+{0}
+
+För att ta tillbaka genvägar senare, använd "Återställ från en säkerhetskopia" i Inställningar.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Det gick inte att säkerhetskopiera biblioteket</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive hittades inte</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Inte tillåtet i en testkörning</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Den här körningen använder en rotmapp för testdata, så biblioteket kan bara flyttas till en mapp inuti den.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+innehåller redan filer. Välj en tom mapp eller en mapp som redan innehåller ett Automation Portal-bibliotek.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal kommer att använda de genvägar som redan finns i
+{0}
+
+Dina nuvarande genvägar ligger kvar där de är. Automatiseringar pausas tills du slår på dem igen under Automatiseringar så att du kan granska bibliotekets automatiseringar först.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal kopierar dina genvägar till
+{0}
+
+och använder den mappen framöver. Din nuvarande kopia ligger kvar som säkerhetskopia.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Det gick inte att kopiera dina genvägar</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal fortsätter att använda ditt nuvarande bibliotek.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Kräver {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Tillagd</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Lägg till…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Kommer snart: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" lades till i dina genvägar.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" lades till i dina genvägar. Du hade redan en som hette "{1}", så den här fick ett nytt namn.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (inte tillgänglig på den här datorn)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Obs: den här genvägen innehåller {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Den här genvägen har inga steg ännu.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Några snabba frågor så att genvägen fungerar för dig.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal-genväg (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Det gick inte att öppna filen</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Konfigurera {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Lägg till, schemalägg inte än</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Den arbetar med bilderna du väljer eller skickar till den. Välj "Visa vad den skulle göra" för att välja några och se de nya filerna som skulle skapas. Inget ändras.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Lägg till och slå på</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Välj…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Välj mappen</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>välj en mapp</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>Vilken tid</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>kl.</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Skriv tiden som 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Förhandsgranskning just nu:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Det gick inte att lägga till den</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Tillagd, men det gick inte att slå på schemat</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 genvägsfil lämnades orörd eftersom Automation Portal inte kunde läsa den. Information finns i loggen.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} genvägsfiler lämnades orörda eftersom Automation Portal inte kunde läsa dem. Information finns i loggen.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Det gick inte att köra genvägen</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Det gick inte att hitta genvägen</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal har ingen genväg som heter "{0}". Den kan ha bytt namn eller tagits bort.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>En länk begärde att få köra "{0}". Länkar är avstängda i Inställningar › Länkar, så den kördes inte.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>En länk eller en annan app vill köra din genväg "{0}". Windows talar inte om för Automation Portal vilken app eller webbsida som skickade detta, så fortsätt bara om du litar på källan.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>En länk eller en annan app vill köra din genväg "{0}"{1} Windows talar inte om för Automation Portal vilken app eller webbsida som skickade detta, så fortsätt bara om du litar på källan.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Därför frågas du först den här gången.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Texten ser ut som en fil eller mapp på den här datorn. Steg som arbetar med filer skulle använda den.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Den här genvägen klickar och skriver i andra appar.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>med den här texten:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…och {0} till</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>med den här filen:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>med de här filerna:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>och med den här filen:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>och med de här filerna:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" kördes inte</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Du valde att inte köra den igen.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" startade inte: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Det gick inte att lägga till genvägen</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>En länk eller en annan app vill lägga till en genväg från den här filen:
+
+{0}
+
+Automation Portal öppnar den och visar vad genvägen gör innan något läggs till. Fortsätt bara om du litar på källan.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Öppna den</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Det gick inte att öppna filen</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal kunde inte läsa "{0}". Kontrollera att filen fortfarande finns.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" har 1 steg. Lägga till den i dina genvägar?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" har {1} steg. Lägga till den i dina genvägar?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Obs: den innehåller {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" finns nu i dina genvägar.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" finns nu i dina genvägar. Du hade redan en som hette "{1}", så den här fick ett nytt namn.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" innehåller {1}. Behåll den bara om du litar på källan.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>snabbtangenten {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>Quick Run-namnet "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>en post i menyerna Skicka till och högerklicksmenyn</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Slå på tilläggen?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" kom med {1}. De är avstängda just nu. Slå på dem?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Lämna av</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Quick Run-namnet "{0}" används redan av en annan genväg.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Vissa tillägg förblev avstängda</value></data>
 </root>

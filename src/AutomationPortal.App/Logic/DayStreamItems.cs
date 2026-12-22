@@ -83,8 +83,13 @@ public static class DayStreamItems
         return new PastStreamItem(r.RunId, r.ShortcutId, r.ShortcutName, r.Started.ToLocalTime().DateTime, outcome, family, what, bar?.Message, bar?.CanUndo == true, r);
     }
 
-    private static bool IsBare(string line) =>
-        line.Length == 0 || string.Equals(line.TrimEnd('.', '!', ' '), "Done", StringComparison.OrdinalIgnoreCase);
+    private static bool IsBare(string line)
+    {
+        var trimmed = line.TrimEnd('.', '!', ' ');
+        return trimmed.Length == 0
+            || string.Equals(trimmed, Strings.English("Welcome2_TryDone").TrimEnd('.', '!', ' '), StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trimmed, Strings.Get("Welcome2_TryDone").TrimEnd('.', '!', ' '), StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>The title of the last step that ran without a problem and has a title, from the run's own history record; null when there is none.</summary>
     public static string? LastStepTitle(RunRecord r)

@@ -1,3 +1,4 @@
+using System.Globalization;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Logic;
@@ -11,14 +12,14 @@ public static class WhenSummary
     /// <summary>The time a new schedule starts at.</summary>
     public static readonly TimeOnly DefaultTime = new(8, 0);
 
-    public static IReadOnlyList<PopularTrigger> Popular { get; } = new[]
+    public static IReadOnlyList<PopularTrigger> Popular => new[]
     {
-        new PopularTrigger("time.daily", Strings.Get("WhenSummary_EveryDayAtA"), "Starts at 08:00, change it after"),
+        new PopularTrigger("time.daily", Strings.Get("WhenSummary_EveryDayAtA"), Strings.Get("WhenSummary_StartsAt0800")),
         new PopularTrigger("key.shortcut", Strings.Get("WhenSummary_WhenIPressA"), Strings.Get("WhenSummary_AnywhereInWindows")),
         new PopularTrigger("system.signIn", Strings.Get("WhenSummary_WhenISignIn"), Strings.Get("WhenSummary_EachTimeYouStart")),
         new PopularTrigger("file.changed", Strings.Get("WhenSummary_WhenAFileAppears"), Strings.Get("WhenSummary_SuchAsANew")),
         new PopularTrigger("app.opened", Strings.Get("WhenSummary_WhenAnAppOpens"), Strings.Get("WhenSummary_PickTheAppNext")),
-        new PopularTrigger("net.wifiJoined", "When I join Wi-Fi", "Any network, or one you pick"),
+        new PopularTrigger("net.wifiJoined", Strings.Get("WhenSummary_WhenIJoinWiFi"), Strings.Get("WhenSummary_AnyNetworkOrOne")),
         new PopularTrigger("device.usb", Strings.Get("WhenSummary_WhenAUSBDevice"), Strings.Get("WhenSummary_OrAnyDeviceThat")),
     };
 
@@ -26,19 +27,25 @@ public static class WhenSummary
     public static IReadOnlyList<PopularTrigger> AvailablePopular(TriggerRegistry triggers) =>
         Popular.Where(p => triggers.Get(p.TriggerId) is not null).ToList();
 
+    private static readonly (string Key, DayOfWeek Day)[] OrderedDays =
+    {
+        ("mon", DayOfWeek.Monday), ("tue", DayOfWeek.Tuesday), ("wed", DayOfWeek.Wednesday),
+        ("thu", DayOfWeek.Thursday), ("fri", DayOfWeek.Friday), ("sat", DayOfWeek.Saturday), ("sun", DayOfWeek.Sunday),
+    };
+
     /// <summary>"Every day at 08:00", "Every weekday at 08:00", "Every Mon, Wed at 08:00".</summary>
     public static string DailyText(TimeOnly time, IReadOnlyCollection<string> days)
     {
-        var at = time.ToString("HH':'mm", System.Globalization.CultureInfo.InvariantCulture);
+        var at = time.ToString("HH':'mm", CultureInfo.InvariantCulture);
         var set = new HashSet<string>(days.Select(d => d.ToLowerInvariant()));
         string[] week = { "mon", "tue", "wed", "thu", "fri" };
         string[] weekend = { "sat", "sun" };
-        if (set.Count == 0 || set.Count == 7) return "Every day at " + at;
-        if (set.SetEquals(week)) return "Every weekday at " + at;
-        if (set.SetEquals(weekend)) return "Every weekend day at " + at;
-        string[] order = { "mon", "tue", "wed", "thu", "fri", "sat", "sun" };
-        var names = order.Where(set.Contains).Select(d => char.ToUpperInvariant(d[0]) + d.Substring(1));
-        return "Every " + string.Join(", ", names) + " at " + at;
+        if (set.Count == 0 || set.Count == 7) return Strings.Format("WhenSummary_EveryDayAt", at);
+        if (set.SetEquals(week)) return Strings.Format("WhenSummary_EveryWeekdayAt", at);
+        if (set.SetEquals(weekend)) return Strings.Format("WhenSummary_EveryWeekendAt", at);
+        var fmt = CultureInfo.CurrentUICulture.DateTimeFormat;
+        var names = OrderedDays.Where(d => set.Contains(d.Key)).Select(d => fmt.GetAbbreviatedDayName(d.Day));
+        return Strings.Format("WhenSummary_EveryDaysAt", string.Join(", ", names), at);
     }
 
     /// <summary>The "when" half of the sentence for a trigger and its values.</summary>

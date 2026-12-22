@@ -3800,17 +3800,189 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>La modifica è stata annullata.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Tutte le {0} modifiche sono state annullate.</value></data>
   <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Non è stato annullato nulla</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Annullate {0} modifiche su {1}</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Modifiche annullate: {0} su {1}</value></data>
   <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Non annullato:</value></data>
-  <data name="RunResultText_AndMore" xml:space="preserve"><value>…e altri {0}. L'elenco completo è nei dettagli.</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…e {0} in più. L'elenco completo è nei dettagli.</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>Oggi</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Ieri</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>spostato in {0}</value></data>
-  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>rinominato da {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>rinominato dal vecchio nome</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>nome precedente: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>rinominato</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>creato in {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>inviato al Cestino</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminato</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>sostituito in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificato in {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Salva</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Continua</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Risultati della ricerca</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Aggiungi {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" non è stato completato</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Prima di fermarsi: {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplica</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Rinomina</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Scorciatoia…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Esporta…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Impossibile salvare</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} copia</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} copia {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Impossibile duplicare</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Nome</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Esiste già un comando rapido chiamato "{0}". Scelga un altro nome.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Scorciatoia</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Cancella</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Impossibile aggiungerlo al desktop</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Comando rapido di Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Impossibile esportare</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal non è riuscito a salvare il file. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Spostare "{0}" in Eliminati di recente? Viene conservato su questo PC per {1} giorni, così potrà ripristinarlo fino ad allora.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Un'automazione lo usa. Rimane nell'elenco ma non verrà eseguita finché il comando rapido è eliminato. Ripristinandolo tornerà a funzionare.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automazioni lo usano. Rimangono nell'elenco ma non verranno eseguite finché il comando rapido è eliminato. Ripristinandolo torneranno a funzionare.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Impossibile eliminare il comando rapido</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" eliminato.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Rimane in Eliminati di recente per {0} giorni.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Si è verificato un problema durante l'annullamento: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Si è verificato un problema durante l'annullamento: {0} Controlli i dettagli per vedere cosa è stato ripristinato.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, si espande in {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, si espande in {1}, disattivato</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(nessun codice breve)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(vuoto)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Tutti gli snippet</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Eliminare lo snippet "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Digiti il codice breve che vuole usare, ad esempio ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Un codice breve non può contenere spazi.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Ha già uno snippet con il codice breve {0}. Ne scelga un altro.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(l'ultimo contenuto copiato)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Inserisci</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Cosa deve chiederle Automation Portal? (ad esempio: Nome)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Non installata</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Installata</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>In esecuzione</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Controllo disattivato</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Attivi "Consenti ad Automation Portal e ad altre app di controllare Desk Pal" nelle Impostazioni di Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Attivi "Consenti collegamenti da altre app" in Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Inizia alle 08:00, può cambiarlo dopo</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Quando mi connetto al Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Qualsiasi rete o una a scelta</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Ogni giorno alle {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Nei giorni feriali alle {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Nel fine settimana alle {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Ogni {0} alle {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" modifica file su questo PC. Passaggi coinvolti: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" fa clic e digita in altre app su questo PC. Passaggi coinvolti: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" modifica file e fa clic e digita in altre app su questo PC. Passaggi coinvolti: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Digiti prima un nome.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Riceverebbe questo elemento:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Riceverebbe questi {0} elementi:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Riceverebbe questo testo:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Cosa farebbe:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Non eseguire</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Non eseguire ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Tutti i file (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Digiti un numero</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Impossibile trovare la sua posizione in questo momento. Riprovi o digiti i numeri qui.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Quando un'altra app chiede di eseguire uno dei suoi comandi rapidi, Automation Portal chiede prima a lei. Quando seleziona "Non chiedere più", quell'app esegue quel comando rapido senza chiedere.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Rimuovi {0} dalle app autorizzate a eseguire comandi rapidi</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>un comando rapido eliminato</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} esegue "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Chiedi di nuovo quando {0} esegue {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Veloce: risposte rapide al costo più basso.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Migliore: risposte più accurate, ma più lente e costose.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Intelligente: un buon equilibrio tra qualità e velocità. Consigliato.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Impossibile modificare</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>La libreria è stata salvata in:
+{0}
+
+Per ripristinare i comandi rapidi in seguito, usi "Ripristina da un backup" nelle Impostazioni.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Impossibile eseguire il backup della libreria</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive non trovato</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Non consentito in un'esecuzione di test</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Questa esecuzione usa una radice di dati di test, quindi la libreria può essere spostata solo in una cartella al suo interno.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+contiene già dei file. Scelga una cartella vuota oppure una cartella che contiene già una libreria di Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal userà i comandi rapidi già presenti in
+{0}
+
+I comandi rapidi attuali restano dove sono. Le automazioni vengono messe in pausa finché non le riattiva in Automazioni, così può prima controllare quelle di quella libreria.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal copierà i suoi comandi rapidi in
+{0}
+
+e userà quella cartella d'ora in poi. La copia attuale resta dov'è come backup.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Impossibile copiare i comandi rapidi</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal continua a usare la libreria attuale.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Richiede {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Aggiunto</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Aggiungi…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Prossimamente: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" aggiunto ai suoi comandi rapidi.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" aggiunto ai suoi comandi rapidi. Ne aveva già uno chiamato "{1}", quindi questo ha ricevuto un nuovo nome.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (non disponibile su questo PC)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Attenzione: questo comando rapido include {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Questo comando rapido non ha ancora passaggi.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Qualche breve domanda per adattare questo comando rapido alle sue esigenze.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Comando rapido di Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Impossibile aprire il file</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Configura {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Aggiungi senza pianificare</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Funziona sulle immagini che sceglie o invia. Scelga "Mostra cosa farebbe" per selezionarne alcune e vedere i nuovi file che creerebbe. Non viene modificato nulla.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Aggiungi e attiva</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Scegli…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Scegli la cartella</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>scegliere una cartella</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>A che ora</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>alle</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Digiti l'ora nel formato 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Anteprima attuale:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Impossibile aggiungerlo</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Aggiunto, ma impossibile attivare la pianificazione</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 file di comando rapido non è stato toccato perché Automation Portal non è riuscito a leggerlo. I dettagli sono nel registro.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} file di comando rapido non sono stati toccati perché Automation Portal non è riuscito a leggerli. I dettagli sono nel registro.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Impossibile eseguire quel comando rapido</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Impossibile trovare quel comando rapido</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal non ha alcun comando rapido chiamato "{0}". Potrebbe essere stato rinominato o eliminato.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Un collegamento ha chiesto di eseguire "{0}". I collegamenti sono disattivati in Impostazioni › Collegamenti, quindi non è stato eseguito.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Un collegamento o un'altra app vuole eseguire il suo comando rapido "{0}". Windows non comunica ad Automation Portal quale app o pagina web lo abbia inviato, quindi continui solo se si fida della provenienza.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Un collegamento o un'altra app vuole eseguire il suo comando rapido "{0}"{1} Windows non comunica ad Automation Portal quale app o pagina web lo abbia inviato, quindi continui solo se si fida della provenienza.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} Quindi questa volta glielo viene chiesto prima.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Il testo sembra un file o una cartella su questo PC. I passaggi che operano sui file lo userebbero.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Questo comando rapido fa clic e digita in altre app.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>con questo testo:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…e {0} in più</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>con questo file:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>con questi file:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>e con questo file:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>e con questi file:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" non è stato eseguito</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Ha scelto di non eseguirlo di nuovo.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" non si è avviato: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Impossibile aggiungere il comando rapido</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Un collegamento o un'altra app vuole aggiungere un comando rapido da questo file:
+
+{0}
+
+Automation Portal lo aprirà e le mostrerà cosa fa prima di aggiungere qualsiasi cosa. Continui solo se si fida della provenienza.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Apri</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Impossibile aprire il file</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal non è riuscito a leggere "{0}". Verifichi che il file esista ancora.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" ha 1 passaggio. Aggiungerlo ai suoi comandi rapidi?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" ha {1} passaggi. Aggiungerlo ai suoi comandi rapidi?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Attenzione: include {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" è ora nei suoi comandi rapidi.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" è ora nei suoi comandi rapidi. Ne aveva già uno chiamato "{1}", quindi questo ha ricevuto un nuovo nome.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" include {1}. Lo conservi solo se si fida della provenienza.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>la scorciatoia {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>il nome Quick Run "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>una voce nei menu Invia a e contestuale</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Attivare gli extra?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" include {1}. Per ora sono disattivati. Attivarli?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Lascia disattivato</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Il nome Quick Run "{0}" è già utilizzato da un altro comando rapido.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Alcuni extra sono rimasti disattivati</value></data>
 </root>

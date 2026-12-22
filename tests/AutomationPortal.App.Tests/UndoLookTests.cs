@@ -45,6 +45,30 @@ public class UndoLookTests : IDisposable
     }
 
     [Fact]
+    public void Undo_success_never_shows_as_a_problem_in_any_shipped_language()
+    {
+        var one = FileUndo.Plan(new JournaledRun { RunId = "r1", Changes = new[] { new FileChange { Kind = FileChangeKind.Moved, From = @"C:\in\a.txt", Path = @"C:\out\a.txt" } } }, _ => true);
+        var two = FileUndo.Plan(new JournaledRun
+        {
+            RunId = "r2",
+            Changes = new[]
+            {
+                new FileChange { Kind = FileChangeKind.Moved, From = @"C:\in\a.txt", Path = @"C:\out\a.txt" },
+                new FileChange { Kind = FileChangeKind.Moved, From = @"C:\in\b.txt", Path = @"C:\out\b.txt" },
+            },
+        }, _ => true);
+        foreach (var culture in LocalizationParityTests.Languages.Prepend("en"))
+        {
+            var single = InLanguage(culture, () => RunResultText.UndoReport(new[] { new UndoOutcome(one[0], true, null) }));
+            var multi = InLanguage(culture, () => RunResultText.UndoReport(new[] { new UndoOutcome(two[0], true, null), new UndoOutcome(two[1], true, null) }));
+            Assert.True(single.Done, culture);
+            Assert.True(multi.Done, culture);
+            Assert.False(string.IsNullOrWhiteSpace(single.Title), culture);
+            Assert.False(string.IsNullOrWhiteSpace(multi.Message), culture);
+        }
+    }
+
+    [Fact]
     public async Task A_one_click_undo_in_German_that_puts_everything_back_is_done()
     {
         var inDir = Directory.CreateDirectory(Path.Combine(_root, "in")).FullName;

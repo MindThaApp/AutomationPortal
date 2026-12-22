@@ -3800,17 +3800,189 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>La modification a été annulée.</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Les {0} modifications ont été annulées.</value></data>
   <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Rien n'a été annulé</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{0} modifications sur {1} annulées</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Modifications annulées : {0} sur {1}</value></data>
   <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Non annulé :</value></data>
   <data name="RunResultText_AndMore" xml:space="preserve"><value>…et {0} de plus. La liste complète figure dans les détails.</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>Aujourd'hui</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>Hier</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>déplacé vers {0}</value></data>
-  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>renommé depuis {0}</value></data>
-  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>renommé depuis son ancien nom</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>ancien nom : {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>renommé</value></data>
   <data name="RunHistory_CreatedIn" xml:space="preserve"><value>créé dans {0}</value></data>
   <data name="RunHistory_Recycled" xml:space="preserve"><value>envoyé à la Corbeille</value></data>
   <data name="RunHistory_Deleted" xml:space="preserve"><value>supprimé</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>remplacé dans {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modifié dans {0}</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Continuer</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Résultats de recherche</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Ajouter {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>« {0} » ne s'est pas terminé</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Avant de s'arrêter, il a {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Dupliquer</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Renommer</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Épingler</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Détacher</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Raccourci clavier…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Exporter…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Impossible d'enregistrer</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} copie</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} copie {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Impossible de dupliquer</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Nom</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>Un raccourci nommé « {0} » existe déjà. Choisissez un autre nom.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Raccourci clavier</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Effacer</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Impossible de l'ajouter au bureau</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Raccourci Automation Portal (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Impossible d'exporter</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal n'a pas pu enregistrer le fichier. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Déplacer « {0} » vers Suppressions récentes ? Il est conservé sur ce PC pendant {1} jours afin que vous puissiez le restaurer d'ici là.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>Une automatisation l'utilise. Elle reste dans votre liste mais ne s'exécutera pas tant que le raccourci est supprimé. La restauration du raccourci la fera fonctionner à nouveau.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automatisations l'utilisent. Elles restent dans votre liste mais ne s'exécuteront pas tant que le raccourci est supprimé. La restauration du raccourci les fera fonctionner à nouveau.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Impossible de supprimer le raccourci</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>« {0} » supprimé.</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>Il reste dans Suppressions récentes pendant {0} jours.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Une erreur s'est produite lors de l'annulation : {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Une erreur s'est produite lors de l'annulation : {0} Consultez les détails pour voir ce qui a été rétabli.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, se développe en {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, se développe en {1}, désactivé</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(pas encore de raccourci)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(vide)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>Tous les extraits</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Supprimer l'extrait « {0} » ?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Saisissez le raccourci souhaité, par exemple ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>Un raccourci ne peut pas contenir d'espaces.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>Vous avez déjà un extrait avec le raccourci {0}. Choisissez-en un autre.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(ce que vous avez copié en dernier)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Insérer</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Que doit vous demander Automation Portal ? (par exemple : Nom)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Non installée</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Installée</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>En cours d'exécution</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Contrôle désactivé</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Activez « Autoriser Automation Portal et d'autres applications à contrôler Desk Pal » dans les paramètres de Desk Pal.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Activez « Autoriser les liens depuis d'autres applications » dans Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Commence à 08:00, modifiable ensuite</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>Lorsque je rejoins un réseau Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>N'importe quel réseau ou un réseau choisi</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Tous les jours à {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>En semaine à {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Le week-end à {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Chaque {0} à {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>« {0} » modifie des fichiers sur ce PC. Étapes concernées : {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>« {0} » clique et saisit du texte dans d'autres applications sur ce PC. Étapes concernées : {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>« {0} » modifie des fichiers et clique et saisit du texte dans d'autres applications sur ce PC. Étapes concernées : {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Saisissez d'abord un nom.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>Il recevrait cet élément :</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>Il recevrait ces {0} éléments :</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>Il recevrait ce texte :</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>Ce qu'il ferait :</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Ne pas exécuter</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Ne pas exécuter ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>Tous les fichiers (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Saisissez un nombre</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Impossible de trouver votre position pour le moment. Réessayez ou saisissez les coordonnées ici.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>Lorsqu'une autre application demande à exécuter l'un de vos raccourcis, Automation Portal vous le demande d'abord. Si vous cochez « Ne plus demander », cette application exécute ce raccourci sans demander.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Supprimer {0} des applications autorisées à exécuter des raccourcis</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>un raccourci supprimé</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} exécute « {1} »</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Demander à nouveau lorsque {0} exécute {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Rapide : réponses rapides au coût le plus bas.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Optimal : les réponses les plus avancées, mais plus lentes et plus coûteuses.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Intelligent : un bon équilibre entre qualité et rapidité. Recommandé.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Impossible de modifier cela</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Votre bibliothèque a été enregistrée dans :
+{0}
+
+Pour restaurer vos raccourcis plus tard, utilisez « Restaurer à partir d'une sauvegarde » dans les paramètres.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Impossible de sauvegarder votre bibliothèque</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive est introuvable</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Non autorisé lors d'une exécution de test</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>Cette exécution utilise une racine de données de test ; la bibliothèque ne peut donc être déplacée que vers un dossier qu'elle contient.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+contient déjà des fichiers. Choisissez un dossier vide ou un dossier qui contient déjà une bibliothèque Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal utilisera les raccourcis déjà présents dans
+{0}
+
+Vos raccourcis actuels restent à leur place. Les automatisations sont mises en pause jusqu'à ce que vous les réactiviez dans Automatisations, afin de vérifier d'abord celles de cette bibliothèque.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal va copier vos raccourcis vers
+{0}
+
+et utiliser ce dossier désormais. Votre copie actuelle reste sur place en tant que sauvegarde.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Impossible de copier vos raccourcis</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal continue d'utiliser votre bibliothèque actuelle.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Nécessite {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Ajouté</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Ajouter…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Bientôt disponible : {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>« {0} » a été ajouté à vos raccourcis.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>« {0} » a été ajouté à vos raccourcis. Vous en aviez déjà un appelé « {1} », celui-ci a donc reçu un nouveau nom.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (non disponible sur ce PC)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Attention : ce raccourci inclut {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>Ce raccourci n'a pas encore d'étapes.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>Quelques questions rapides pour que ce raccourci soit adapté à vos besoins.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Raccourci Automation Portal (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Impossible d'ouvrir ce fichier</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Configurer {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Ajouter sans planifier</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>Il fonctionne sur les images que vous choisissez ou lui envoyez. Choisissez « Voir ce qu'il ferait » pour en sélectionner et voir les nouveaux fichiers créés. Rien n'est modifié.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Ajouter et activer</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Choisir…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Choisir le dossier</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>choisir un dossier</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>À quelle heure</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>à</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Saisissez l'heure au format 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Aperçu immédiat :</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Impossible de l'ajouter</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Ajouté, mais impossible d'activer la planification</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 fichier de raccourci a été laissé intact car Automation Portal n'a pas pu le lire. Les détails figurent dans le journal.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} fichiers de raccourci ont été laissés intacts car Automation Portal n'a pas pu les lire. Les détails figurent dans le journal.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Impossible d'exécuter ce raccourci</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Impossible de trouver ce raccourci</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal ne contient aucun raccourci nommé « {0} ». Il a peut-être été renommé ou supprimé.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>Un lien a demandé l'exécution de « {0} ». Les liens sont désactivés dans Paramètres › Liens, il n'a donc pas été exécuté.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>Un lien ou une autre application souhaite exécuter votre raccourci « {0} ». Windows n'indique pas à Automation Portal quelle application ou page web l'a envoyé ; ne continuez que si vous avez confiance en sa provenance.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>Un lien ou une autre application souhaite exécuter votre raccourci « {0} »{1} Windows n'indique pas à Automation Portal quelle application ou page web l'a envoyé ; ne continuez que si vous avez confiance en sa provenance.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} C'est pourquoi votre confirmation est demandée cette fois.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>Le texte ressemble à un fichier ou un dossier sur ce PC. Les étapes qui traitent des fichiers l'utiliseraient.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>Ce raccourci clique et saisit du texte dans d'autres applications.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>avec ce texte :</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…et {0} de plus</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>avec ce fichier :</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>avec ces fichiers :</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>et avec ce fichier :</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>et avec ces fichiers :</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>« {0} » ne s'est pas exécuté</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} Vous avez choisi de ne pas l'exécuter à nouveau.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>« {0} » n'a pas démarré : {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Impossible d'ajouter le raccourci</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>Un lien ou une autre application souhaite ajouter un raccourci depuis ce fichier :
+
+{0}
+
+Automation Portal va l'ouvrir et vous montrer ce qu'il fait avant de rien ajouter. Ne continuez que si vous avez confiance en sa provenance.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>L'ouvrir</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Impossible d'ouvrir le fichier</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal n'a pas pu lire « {0} ». Vérifiez que le fichier existe toujours.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>« {0} » contient 1 étape. L'ajouter à vos raccourcis ?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>« {0} » contient {1} étapes. L'ajouter à vos raccourcis ?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Attention : il inclut {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>« {0} » est maintenant dans vos raccourcis.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>« {0} » est maintenant dans vos raccourcis. Vous en aviez déjà un appelé « {1} », celui-ci a donc reçu un nouveau nom.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>« {0} » inclut {1}. Ne le conservez que si vous avez confiance en sa provenance.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>le raccourci clavier {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>le nom Quick Run « {0} »</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>une entrée dans les menus Envoyer vers et contextuel</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Activer les options supplémentaires ?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>« {0} » est fourni avec {1}. Ces options sont désactivées pour l'instant. Les activer ?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Laisser désactivé</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Le nom Quick Run « {0} » est déjà utilisé par un autre raccourci.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Certaines options sont restées désactivées</value></data>
 </root>

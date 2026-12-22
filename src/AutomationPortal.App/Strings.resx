@@ -1577,4 +1577,176 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="RunHistory_Deleted" xml:space="preserve"><value>deleted</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>replaced in {0}</value><comment>Run History file row. {0} = folder</comment></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>changed in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="Common_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>Search results</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>Add {0}</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" didn't finish</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>Before it stopped, it {0}.</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>Pin</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>Unpin</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>Hotkey…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>Export…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>Couldn't save</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} copy</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} copy {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>Couldn't duplicate</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>Name</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>A shortcut named "{0}" already exists. Choose a different name.</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>Hotkey</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>Couldn't add it to the desktop</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal shortcut (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>Couldn't export</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal couldn't save the file. {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>Move "{0}" to Recently deleted? It's kept on this PC for {1} days, so you can restore it until then.</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>An automation uses it. It stays in your list but won't run while the shortcut is deleted. Restoring the shortcut makes it work again.</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} automations use it. They stay in your list but won't run while the shortcut is deleted. Restoring the shortcut makes them work again.</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>Couldn't delete the shortcut</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>Deleted "{0}".</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>It stays in Recently deleted for {0} days.</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Something went wrong while undoing: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Something went wrong while undoing: {0} See details for what was put back.</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, expands to {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, expands to {1}, turned off</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(no short code yet)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>All snippets</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Delete the snippet "{0}"?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>Type the short code you want to use, like ;sig.</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>A short code can't contain spaces.</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>You already have a snippet with the short code {0}. Pick a different one.</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(whatever you copied last)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>Insert</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>What should Automation Portal ask you? (for example: Name)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>Control off</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Turn on "Allow Automation Portal and other apps to control Desk Pal" in Desk Pal Settings.</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Turn on "Allow links from other apps" in Power Plan Manager.</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>Starts at 08:00, change it after</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>When I join Wi-Fi</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>Any network, or one you pick</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>Every day at {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>Every weekday at {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>Every weekend day at {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>Every {0} at {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" changes files on this PC. Steps that do: {1}.</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" clicks and types in other apps on this PC. Steps that do: {1}.</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" changes files and clicks and types in other apps on this PC. Steps that do: {1}.</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>Type a name first.</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>It would get this item:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>It would get these {0} items:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>It would get this text:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>What it would do:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>Don't run</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>Don't run ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>All files (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>Type a number</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>Couldn't find your location just now. Try again, or type the numbers here.</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>When another app asks to run one of your shortcuts, Automation Portal asks you first. When you tick "Don't ask again", that app runs that shortcut without asking.</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>Remove {0} from the apps allowed to run shortcuts</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>a deleted shortcut</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} runs "{1}"</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>Ask again when {0} runs {1}</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>Fast: quick answers at the lowest cost.</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>Best: the most capable answers, but slower and more costly.</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>Smart: a good balance of quality and speed. Recommended.</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>Couldn't change that</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>Your library was saved to:
+{0}
+
+To bring shortcuts back later, use "Restore from a backup" in Settings.</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>Couldn't back up your library</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive wasn't found</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>Not allowed in a test run</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>This run uses a test data root, so the library can only be moved to a folder inside it.</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+already has files in it. Choose an empty folder, or a folder that already holds an Automation Portal library.</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal will use the shortcuts already in
+{0}
+
+Your current shortcuts stay where they are. Automations are paused until you turn them back on in Automations, so you can check that library's automations first.</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal will copy your shortcuts to
+{0}
+
+and use that folder from now on. Your current copy stays where it is as a backup.</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>Couldn't copy your shortcuts</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal keeps using your current library.</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>Needs {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>Added</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Add…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>Coming soon: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>Added "{0}" to your shortcuts.</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>Added "{0}" to your shortcuts. You already had one called "{1}", so this one got a new name.</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (not available on this PC)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>Heads up: this shortcut includes {0}.</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>This shortcut has no steps yet.</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>A few quick questions so this shortcut works for you.</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal shortcut (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>Couldn't open that file</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>Set up {0}</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>Add, don't schedule yet</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>It works on the pictures you pick or send to it. Choose "Show what it would do" to pick some and see the new files it would make. Nothing is changed.</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>Add and turn on</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>Choose…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>Choose the folder</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>choose a folder</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>At what time</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>at</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>Type the time like 08:00.</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>Preview, right now:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>Couldn't add it</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>Added, but couldn't turn on the schedule</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 shortcut file was left untouched because Automation Portal couldn't read it. Details are in the log.</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} shortcut files were left untouched because Automation Portal couldn't read them. Details are in the log.</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Couldn't run that shortcut</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Couldn't find that shortcut</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal doesn't have a shortcut called "{0}". It may have been renamed or deleted.</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>A link asked to run "{0}". Links are turned off in Settings › Links, so it didn't run.</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>A link or another app wants to run your shortcut "{0}". Windows doesn't tell Automation Portal which app or web page sent this, so only continue if you trust where it came from.</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>A link or another app wants to run your shortcut "{0}"{1} Windows doesn't tell Automation Portal which app or web page sent this, so only continue if you trust where it came from.</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} So this time you're asked first.</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>The text looks like a file or folder on this PC. Steps that work on files would use it.</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>This shortcut clicks and types in other apps.</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>with this text:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…and {0} more</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>with this file:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>with these files:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>and with this file:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>and with these files:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" didn't run</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} You chose not to run it again.</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" didn't start: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>Couldn't add the shortcut</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>A link or another app wants to add a shortcut from this file:
+
+{0}
+
+Automation Portal will open it and show you what the shortcut does before anything is added. Only continue if you trust where it came from.</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>Open it</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>Couldn't open the file</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal couldn't read "{0}". Check the file still exists.</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" has 1 step. Add it to your shortcuts?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" has {1} steps. Add it to your shortcuts?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>Heads up: it includes {0}.</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" is now in your shortcuts.</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" is now in your shortcuts. You already had one called "{1}", so this one got a new name.</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" includes {1}. Only keep it if you trust where it came from.</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>the hotkey {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>the Quick Run name "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>an entry in the Send to and right-click menus</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>Turn on the extras?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" came with {1}. These are off for now. Turn them on?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>Leave off</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>The Quick Run name "{0}" is already used by another shortcut.</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>Some extras stayed off</value></data>
 </root>

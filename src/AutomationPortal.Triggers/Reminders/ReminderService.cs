@@ -1,3 +1,4 @@
+using System.Globalization;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.Triggers;
@@ -64,7 +65,7 @@ public sealed class ReminderService : IReminderService, IDisposable
         var late = _clock() - due;
         var missed = late > MissedAfter;
         var tooLate = late > RunWithin;
-        var title = string.IsNullOrWhiteSpace(reminder.Title) ? "Reminder" : reminder.Title;
+        var title = string.IsNullOrWhiteSpace(reminder.Title) ? Strings.Get("ReminderService_DefaultTitle") : reminder.Title;
         var body = reminder.Body ?? "";
         if (!tooLate && Waits(reminder, due) is { } reason)
         {
@@ -76,8 +77,8 @@ public sealed class ReminderService : IReminderService, IDisposable
         }
         if (missed)
         {
-            title += " (missed)";
-            body = (body.Length > 0 ? body + "\n" : "") + $"This was due {due.LocalDateTime:f}.";
+            title = Strings.Format("ReminderService_MissedTitle", title);
+            body = (body.Length > 0 ? body + "\n" : "") + Strings.Format("ReminderService_WasDue", due.LocalDateTime.ToString("f", CultureInfo.CurrentCulture));
         }
 
         Guid? shortcutId = reminder.ShortcutIdToRun;
@@ -88,7 +89,7 @@ public sealed class ReminderService : IReminderService, IDisposable
             var why = reminder.SchemaVersion > Reminder.CurrentSchemaVersion ? Strings.Get("ReminderService_NewerNotRun")
                 : tooLate ? Strings.Get("ReminderService_TooLate")
                 // While the library folder is missing nothing can be said about the shortcut itself.
-                : shortcut is null ? _services.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "The shortcut for this reminder was deleted, so it didn't run." : null;
+                : shortcut is null ? _services.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? Strings.Get("ReminderService_ShortcutDeleted") : null;
             if (why is not null)
             {
                 body = (body.Length > 0 ? body + "\n" : "") + why;

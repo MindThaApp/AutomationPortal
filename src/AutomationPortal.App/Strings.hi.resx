@@ -570,12 +570,8 @@
   <data name="RunHistory_MovedPartly" xml:space="preserve">
     <value>आंशिक रूप से {0} में ले जाया गया, वहीं रह गए: {1}</value>
   </data>
-  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
-    <value>एक फ़ोल्डर को आंशिक रूप से ले जाया</value>
-  </data>
-  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
-    <value>{0} फ़ोल्डरों को आंशिक रूप से ले जाया</value>
-  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve"><value>एक फ़ोल्डर आंशिक रूप से स्थानांतरित किया</value></data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>{0} फ़ोल्डर आंशिक रूप से स्थानांतरित किए</value></data>
   <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
     <value>1 फ़ाइल की रीसायकल बिन में पुष्टि नहीं कर सका</value>
   </data>
@@ -3800,9 +3796,9 @@
   <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>बदलाव पूर्ववत किया गया।</value></data>
   <data name="RunResultText_AllPutBack" xml:space="preserve"><value>सभी {0} बदलाव पूर्ववत किए गए।</value></data>
   <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>कुछ भी पूर्ववत नहीं हुआ</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{1} में से {0} बदलाव पूर्ववत किए गए</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>पूर्ववत किए गए बदलाव: {1} में से {0}</value></data>
   <data name="RunResultText_NotPutBack" xml:space="preserve"><value>पूर्ववत नहीं हुआ:</value></data>
-  <data name="RunResultText_AndMore" xml:space="preserve"><value>…और {0} और। पूरी सूची के लिए विवरण देखें।</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…और {0} अन्य। पूरी सूची के लिए विवरण देखें।</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>आज</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>कल</value></data>
   <data name="RunHistory_MovedTo" xml:space="preserve"><value>{0} में ले जाया गया</value></data>
@@ -3813,4 +3809,176 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>हटाया गया</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} में नए से बदला गया</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} में बदलाव किया गया</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>जोड़ें</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>हटाएं</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>जारी रखें</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>खोज परिणाम</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>{0} जोड़ें</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>"{0}" पूरा नहीं हुआ</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>रुकने से पहले, इसने {0}।</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>डुप्लिकेट बनाएं</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>नाम बदलें</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>पिन करें</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>पिन हटाएं</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>कीबोर्ड शॉर्टकट…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>निर्यात करें…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>सहेजा नहीं जा सका</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} कॉपी</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} कॉपी {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>डुप्लिकेट नहीं बनाया जा सका</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>नाम</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>"{0}" नाम का शॉर्टकट पहले से मौजूद है। कोई दूसरा नाम चुनें।</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>कीबोर्ड शॉर्टकट</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>हटाएं</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>इसे डेस्कटॉप पर नहीं जोड़ा जा सका</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal शॉर्टकट (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>निर्यात नहीं किया जा सका</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal फ़ाइल सहेज नहीं सका। {0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>क्या "{0}" को हाल ही में हटाए गए में ले जाएं? इसे इस पीसी पर {1} दिनों तक रखा जाता है, ताकि आप तब तक इसे पुनर्स्थापित कर सकें।</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>एक स्वचालन इसका उपयोग करता है। यह आपकी सूची में रहता है लेकिन शॉर्टकट हटे रहने तक नहीं चलेगा। शॉर्टकट पुनर्स्थापित करने पर यह फिर से काम करने लगेगा।</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>{0} स्वचालन इसका उपयोग करते हैं। वे आपकी सूची में रहते हैं लेकिन शॉर्टकट हटे रहने तक नहीं चलेंगे। शॉर्टकट पुनर्स्थापित करने पर वे फिर से काम करने लगेंगे।</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>शॉर्टकट हटाया नहीं जा सका</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>"{0}" हटा दिया गया।</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>यह {0} दिनों तक हाल ही में हटाए गए में रहेगा।</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>पूर्ववत करते समय कुछ गलत हो गया: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>पूर्ववत करते समय कुछ गलत हो गया: {0} क्या वापस रखा गया, इसके लिए विवरण देखें।</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}, {1} में विस्तृत होता है</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}, {1} में विस्तृत होता है, बंद है</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>(अभी कोई शॉर्ट कोड नहीं)</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>(खाली)</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>सभी स्निपेट</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>क्या स्निपेट "{0}" हटाएं?</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>वह शॉर्ट कोड लिखें जिसका आप उपयोग करना चाहते हैं, जैसे ;sig।</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>शॉर्ट कोड में रिक्त स्थान नहीं हो सकते।</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>आपके पास पहले से {0} शॉर्ट कोड वाला स्निपेट है। कोई दूसरा चुनें।</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>(जो आपने पिछली बार कॉपी किया था)</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>सम्मिलित करें</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal को आपसे क्या पूछना चाहिए? (उदाहरण के लिए: नाम)</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>इंस्टॉल नहीं है</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>इंस्टॉल है</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>चल रहा है</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>नियंत्रण बंद है</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>Desk Pal सेटिंग्स में "Automation Portal और अन्य ऐप्स को Desk Pal नियंत्रित करने दें" चालू करें।</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>Power Plan Manager में "अन्य ऐप्स से लिंक की अनुमति दें" चालू करें।</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>08:00 बजे शुरू होता है, बाद में बदलें</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>जब मैं Wi-Fi से जुड़ूं</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>कोई भी नेटवर्क, या आपकी पसंद का एक</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>हर दिन {0} बजे</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>हर कार्यदिवस पर {0} बजे</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>हर सप्ताहांत पर {0} बजे</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>प्रत्येक {0} को {1} बजे</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>"{0}" इस पीसी पर फ़ाइलें बदलता है। ऐसा करने वाले चरण: {1}।</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>"{0}" इस पीसी पर अन्य ऐप्स में क्लिक और टाइप करता है। ऐसा करने वाले चरण: {1}।</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>"{0}" इस पीसी पर फ़ाइलें बदलता है और अन्य ऐप्स में क्लिक और टाइप करता है। ऐसा करने वाले चरण: {1}।</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>पहले एक नाम लिखें।</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>इसे यह आइटम मिलेगा:</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>इसे ये {0} आइटम मिलेंगे:</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>इसे यह टेक्स्ट मिलेगा:</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>यह क्या करेगा:</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>न चलाएं</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>न चलाएं ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>सभी फ़ाइलें (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>एक संख्या लिखें</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>अभी आपका स्थान नहीं मिल सका। फिर से प्रयास करें, या यहां संख्याएं लिखें।</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>जब कोई अन्य ऐप आपका कोई शॉर्टकट चलाने के लिए कहता है, तो Automation Portal पहले आपसे पूछता है। जब आप "दोबारा न पूछें" चुनते हैं, तो वह ऐप बिना पूछे उस शॉर्टकट को चलाता है।</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>शॉर्टकट चलाने की अनुमति वाले ऐप्स से {0} हटाएं</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>हटाया गया शॉर्टकट</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} "{1}" चलाता है</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>जब {0} {1} चलाए तो फिर से पूछें</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>तेज़: सबसे कम लागत पर त्वरित उत्तर।</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>सर्वश्रेष्ठ: सबसे सक्षम उत्तर, लेकिन धीमा और अधिक खर्चीला।</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>स्मार्ट: गुणवत्ता और गति का अच्छा संतुलन। अनुशंसित।</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>इसे बदला नहीं जा सका</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>आपकी लाइब्रेरी यहां सहेजी गई:
+{0}
+
+बाद में शॉर्टकट वापस लाने के लिए, सेटिंग्स में "बैकअप से पुनर्स्थापित करें" का उपयोग करें।</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>आपकी लाइब्रेरी का बैकअप नहीं लिया जा सका</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive नहीं मिला</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>परीक्षण चलाते समय इसकी अनुमति नहीं है</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>यह रन एक परीक्षण डेटा रूट का उपयोग करता है, इसलिए लाइब्रेरी को केवल इसके अंदर के किसी फ़ोल्डर में ले जाया जा सकता है।</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+में पहले से फ़ाइलें हैं। एक खाली फ़ोल्डर चुनें, या ऐसा फ़ोल्डर चुनें जिसमें पहले से Automation Portal लाइब्रेरी हो।</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal पहले से मौजूद शॉर्टकट का उपयोग करेगा:
+{0}
+
+आपके वर्तमान शॉर्टकट वहीं रहेंगे। जब तक आप उन्हें स्वचालन में फिर से चालू नहीं करते, स्वचालन रुके रहेंगे ताकि आप पहले उस लाइब्रेरी के स्वचालन जांच सकें।</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal आपके शॉर्टकट यहां कॉपी करेगा:
+{0}
+
+और अब से उस फ़ोल्डर का उपयोग करेगा। आपकी वर्तमान कॉपी बैकअप के रूप में वहीं रहेगी।</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>आपके शॉर्टकट कॉपी नहीं किए जा सके</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal आपकी वर्तमान लाइब्रेरी का उपयोग जारी रखता है।</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>{0} आवश्यक</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>जोड़ा गया</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>जोड़ें…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>जल्द आ रहा है: {0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>"{0}" आपके शॉर्टकट में जोड़ा गया।</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>"{0}" आपके शॉर्टकट में जोड़ा गया। आपके पास पहले से "{1}" नाम का एक शॉर्टकट था, इसलिए इसे नया नाम मिला।</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0} (इस पीसी पर उपलब्ध नहीं)</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>ध्यान दें: इस शॉर्टकट में {0} शामिल है।</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>इस शॉर्टकट में अभी कोई चरण नहीं है।</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>कुछ त्वरित प्रश्न ताकि यह शॉर्टकट आपके लिए काम करे।</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal शॉर्टकट (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>वह फ़ाइल नहीं खोली जा सकी</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>{0} सेट अप करें</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>जोड़ें, अभी शेड्यूल न करें</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>यह उन तस्वीरों पर काम करता है जिन्हें आप चुनते या भेजते हैं। कुछ तस्वीरें चुनने और बनने वाली नई फ़ाइलें देखने के लिए "दिखाएं कि यह क्या करेगा" चुनें। कुछ भी बदला नहीं जाता।</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>जोड़ें और चालू करें</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>चुनें…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>फ़ोल्डर चुनें</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>फ़ोल्डर चुनें</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>किस समय</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>बजे</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>समय इस तरह लिखें: 08:00।</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>अभी का पूर्वावलोकन:</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>इसे जोड़ा नहीं जा सका</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>जोड़ा गया, लेकिन शेड्यूल चालू नहीं किया जा सका</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>1 शॉर्टकट फ़ाइल को छुआ नहीं गया क्योंकि Automation Portal इसे पढ़ नहीं सका। विवरण लॉग में हैं।</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>{0} शॉर्टकट फ़ाइलों को छुआ नहीं गया क्योंकि Automation Portal उन्हें पढ़ नहीं सका। विवरण लॉग में हैं।</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>वह शॉर्टकट चलाया नहीं जा सका</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>वह शॉर्टकट नहीं मिला</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal में "{0}" नाम का कोई शॉर्टकट नहीं है। हो सकता है इसका नाम बदल दिया गया हो या इसे हटा दिया गया हो।</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>एक लिंक ने "{0}" चलाने का अनुरोध किया। सेटिंग्स › लिंक में लिंक बंद हैं, इसलिए यह नहीं चला।</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>कोई लिंक या अन्य ऐप आपका शॉर्टकट "{0}" चलाना चाहता है। Windows Automation Portal को नहीं बताता कि इसे किस ऐप या वेब पेज ने भेजा है, इसलिए तभी आगे बढ़ें जब आपको इसके स्रोत पर भरोसा हो।</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>कोई लिंक या अन्य ऐप आपका शॉर्टकट "{0}"{1} चलाना चाहता है। Windows Automation Portal को नहीं बताता कि इसे किस ऐप या वेब पेज ने भेजा है, इसलिए तभी आगे बढ़ें जब आपको इसके स्रोत पर भरोसा हो।</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} इसलिए इस बार पहले आपसे पूछा जा रहा है।</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>यह टेक्स्ट इस पीसी पर किसी फ़ाइल या फ़ोल्डर जैसा दिखता है। फ़ाइलों पर काम करने वाले चरण इसका उपयोग करेंगे।</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>यह शॉर्टकट अन्य ऐप्स में क्लिक और टाइप करता है।</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>इस टेक्स्ट के साथ:</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…और {0} अन्य</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>इस फ़ाइल के साथ:</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>इन फ़ाइलों के साथ:</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>और इस फ़ाइल के साथ:</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>और इन फ़ाइलों के साथ:</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>"{0}" नहीं चला</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} आपने इसे दोबारा न चलाने का विकल्प चुना।</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>"{0}" शुरू नहीं हुआ: {1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>शॉर्टकट जोड़ा नहीं जा सका</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>कोई लिंक या अन्य ऐप इस फ़ाइल से एक शॉर्टकट जोड़ना चाहता है:
+
+{0}
+
+Automation Portal इसे खोलेगा और कुछ भी जोड़ने से पहले आपको दिखाएगा कि शॉर्टकट क्या करता है। तभी आगे बढ़ें जब आपको इसके स्रोत पर भरोसा हो।</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>खोलें</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>फ़ाइल नहीं खोली जा सकी</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal "{0}" को पढ़ नहीं सका। जांचें कि फ़ाइल अभी भी मौजूद है।</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>"{0}" में 1 चरण है। क्या इसे अपने शॉर्टकट में जोड़ें?</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>"{0}" में {1} चरण हैं। क्या इसे अपने शॉर्टकट में जोड़ें?</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>ध्यान दें: इसमें {0} शामिल है।</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>"{0}" अब आपके शॉर्टकट में है।</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>"{0}" अब आपके शॉर्टकट में है। आपके पास पहले से "{1}" नाम का एक शॉर्टकट था, इसलिए इसे नया नाम मिला।</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>"{0}" में {1} शामिल है। इसे तभी रखें जब आपको इसके स्रोत पर भरोसा हो।</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>कीबोर्ड शॉर्टकट {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>Quick Run नाम "{0}"</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>भेजें और राइट-क्लिक मेनू में एक प्रविष्टि</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>क्या अतिरिक्त सुविधाएं चालू करें?</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>"{0}" के साथ {1} आया है। ये अभी बंद हैं। क्या इन्हें चालू करें?</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>बंद रखें</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Quick Run नाम "{0}" पहले से किसी अन्य शॉर्टकट द्वारा उपयोग किया जा रहा है।</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>कुछ अतिरिक्त सुविधाएं बंद रहीं</value></data>
 </root>

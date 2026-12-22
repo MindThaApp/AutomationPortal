@@ -3796,12 +3796,12 @@
   <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>替换了 {0} 个文件</value></data>
   <data name="RunResultText_Changed_One" xml:space="preserve"><value>更改了 1 个文件</value></data>
   <data name="RunResultText_Changed_Many" xml:space="preserve"><value>更改了 {0} 个文件</value></data>
-  <data name="RunResultText_Undone" xml:space="preserve"><value>已撤消</value></data>
-  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>已撤消该更改。</value></data>
-  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>已撤消全部 {0} 项更改。</value></data>
-  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>没有撤消任何内容</value></data>
-  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>已撤消 {0} 项更改（共 {1} 项）</value></data>
-  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>未撤消：</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>已撤销</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>已撤销该更改。</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>已撤销全部 {0} 项更改。</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>没有撤销任何内容</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>已撤销 {0} 项更改（共 {1} 项）</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>未撤销：</value></data>
   <data name="RunResultText_AndMore" xml:space="preserve"><value>…还有 {0} 项。完整列表请查看详细信息。</value></data>
   <data name="RunHistory_Today" xml:space="preserve"><value>今天</value></data>
   <data name="RunHistory_Yesterday" xml:space="preserve"><value>昨天</value></data>
@@ -3813,4 +3813,176 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已删除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被替换</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被更改</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>继续</value></data>
+  <data name="LibraryPage_SearchResults" xml:space="preserve"><value>搜索结果</value></data>
+  <data name="LibraryPage_AddShortcutName" xml:space="preserve"><value>添加“{0}”</value></data>
+  <data name="LibraryPage_ShortcutDidntFinish" xml:space="preserve"><value>“{0}”未能完成</value></data>
+  <data name="LibraryPage_BeforeItStoppedIt" xml:space="preserve"><value>在停止前，它{0}。</value></data>
+  <data name="LibraryPage_Duplicate" xml:space="preserve"><value>复制</value></data>
+  <data name="LibraryPage_Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="LibraryPage_Pin" xml:space="preserve"><value>固定</value></data>
+  <data name="LibraryPage_Unpin" xml:space="preserve"><value>取消固定</value></data>
+  <data name="LibraryPage_HotkeyEllipsis" xml:space="preserve"><value>快捷键…</value></data>
+  <data name="LibraryPage_ExportEllipsis" xml:space="preserve"><value>导出…</value></data>
+  <data name="LibraryPage_CouldntSave" xml:space="preserve"><value>无法保存</value></data>
+  <data name="LibraryPage_CopyName" xml:space="preserve"><value>{0} 副本</value></data>
+  <data name="LibraryPage_CopyNameNumbered" xml:space="preserve"><value>{0} 副本 {1}</value></data>
+  <data name="LibraryPage_CouldntDuplicate" xml:space="preserve"><value>无法复制</value></data>
+  <data name="LibraryPage_NameLabel" xml:space="preserve"><value>名称</value></data>
+  <data name="LibraryPage_ShortcutNameExists" xml:space="preserve"><value>已存在名为“{0}”的快捷指令。请选择其他名称。</value></data>
+  <data name="LibraryPage_Hotkey" xml:space="preserve"><value>快捷键</value></data>
+  <data name="LibraryPage_Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="LibraryPage_CouldntAddToDesktop" xml:space="preserve"><value>无法添加到桌面</value></data>
+  <data name="LibraryPage_ExportFilter" xml:space="preserve"><value>Automation Portal 快捷指令 (*.autoportal)|*.autoportal</value></data>
+  <data name="LibraryPage_CouldntExport" xml:space="preserve"><value>无法导出</value></data>
+  <data name="LibraryPage_CouldntSaveFile" xml:space="preserve"><value>Automation Portal 无法保存文件。{0}</value></data>
+  <data name="LibraryPage_MoveToRecentlyDeleted" xml:space="preserve"><value>要将“{0}”移至“最近删除”吗？它将在本电脑上保留 {1} 天，在此之前您随时可以恢复。</value></data>
+  <data name="LibraryPage_OneAutomationUsesIt" xml:space="preserve"><value>有 1 个自动化正在使用它。它会保留在您的列表中，但在快捷指令被删除期间不会运行。恢复快捷指令后即可重新工作。</value></data>
+  <data name="LibraryPage_ManyAutomationsUseIt" xml:space="preserve"><value>有 {0} 个自动化正在使用它。它们会保留在您的列表中，但在快捷指令被删除期间不会运行。恢复快捷指令后即可重新工作。</value></data>
+  <data name="LibraryPage_CouldntDeleteShortcut" xml:space="preserve"><value>无法删除快捷指令</value></data>
+  <data name="LibraryPage_DeletedShortcutBarTitle" xml:space="preserve"><value>已删除“{0}”。</value></data>
+  <data name="LibraryPage_StaysInRecentlyDeleted" xml:space="preserve"><value>它将在“最近删除”中保留 {0} 天。</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>撤销时出错：{0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>撤销时出错：{0} 请查看详细信息了解已还原的内容。</value></data>
+  <data name="SnippetsPage_RowAccessibleEnabled" xml:space="preserve"><value>{0}，展开为 {1}</value></data>
+  <data name="SnippetsPage_RowAccessibleDisabled" xml:space="preserve"><value>{0}，展开为 {1}，已关闭</value></data>
+  <data name="SnippetsPage_NoShortCodeYet" xml:space="preserve"><value>（暂无简码）</value></data>
+  <data name="SnippetsPage_Empty" xml:space="preserve"><value>（空）</value></data>
+  <data name="SnippetsPage_AllSnippets" xml:space="preserve"><value>所有文本片段</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>要删除文本片段“{0}”吗？</value></data>
+  <data name="SnippetsPage_TypeShortCode" xml:space="preserve"><value>请输入要使用的简码，例如 ;sig。</value></data>
+  <data name="SnippetsPage_ShortCodeNoSpaces" xml:space="preserve"><value>简码不能包含空格。</value></data>
+  <data name="SnippetsPage_ShortCodeExists" xml:space="preserve"><value>您已有使用简码 {0} 的文本片段。请更换其他简码。</value></data>
+  <data name="SnippetsPage_WhateverCopiedLast" xml:space="preserve"><value>（您上次复制的内容）</value></data>
+  <data name="SnippetsPage_Insert" xml:space="preserve"><value>插入</value></data>
+  <data name="SnippetsPage_AskMePrompt" xml:space="preserve"><value>Automation Portal 应向您询问什么？（例如：姓名）</value></data>
+  <data name="FirstRun_NotInstalled" xml:space="preserve"><value>未安装</value></data>
+  <data name="FirstRun_Installed" xml:space="preserve"><value>已安装</value></data>
+  <data name="FirstRun_Running" xml:space="preserve"><value>正在运行</value></data>
+  <data name="FirstRun_ControlOff" xml:space="preserve"><value>控制已关闭</value></data>
+  <data name="FirstRun_FixDeskPal" xml:space="preserve"><value>请在 Desk Pal 设置中开启“允许 Automation Portal 和其他应用控制 Desk Pal”。</value></data>
+  <data name="FirstRun_FixPowerPlanManager" xml:space="preserve"><value>请在 Power Plan Manager 中开启“允许来自其他应用的链接”。</value></data>
+  <data name="WhenSummary_StartsAt0800" xml:space="preserve"><value>从 08:00 开始，之后可更改</value></data>
+  <data name="WhenSummary_WhenIJoinWiFi" xml:space="preserve"><value>当我连接 Wi-Fi 时</value></data>
+  <data name="WhenSummary_AnyNetworkOrOne" xml:space="preserve"><value>任意网络或您选择的网络</value></data>
+  <data name="WhenSummary_EveryDayAt" xml:space="preserve"><value>每天 {0}</value></data>
+  <data name="WhenSummary_EveryWeekdayAt" xml:space="preserve"><value>每个工作日 {0}</value></data>
+  <data name="WhenSummary_EveryWeekendAt" xml:space="preserve"><value>每周末 {0}</value></data>
+  <data name="WhenSummary_EveryDaysAt" xml:space="preserve"><value>每{0} {1}</value></data>
+  <data name="FileChangeCheck_ChangesFiles" xml:space="preserve"><value>“{0}”会更改此电脑上的文件。执行此操作的步骤：{1}。</value></data>
+  <data name="FileChangeCheck_ControlsApps" xml:space="preserve"><value>“{0}”会在此电脑上的其他应用中点击和输入。执行此操作的步骤：{1}。</value></data>
+  <data name="FileChangeCheck_ChangesFilesAndControlsApps" xml:space="preserve"><value>“{0}”会更改此电脑上的文件并在其他应用中点击和输入。执行此操作的步骤：{1}。</value></data>
+  <data name="Prompts_TypeANameFirst" xml:space="preserve"><value>请先输入名称。</value></data>
+  <data name="Prompts_ItWouldGetThisItem" xml:space="preserve"><value>它将收到此项目：</value></data>
+  <data name="Prompts_ItWouldGetTheseItems" xml:space="preserve"><value>它将收到这 {0} 个项目：</value></data>
+  <data name="Prompts_ItWouldGetThisText" xml:space="preserve"><value>它将收到此文本：</value></data>
+  <data name="Prompts_WhatItWouldDo" xml:space="preserve"><value>将执行的操作：</value></data>
+  <data name="Prompts_DontRun" xml:space="preserve"><value>不运行</value></data>
+  <data name="Prompts_DontRunSeconds" xml:space="preserve"><value>不运行 ({0})</value></data>
+  <data name="UserInteraction_AllFilesFilter" xml:space="preserve"><value>所有文件 (*.*)|*.*</value></data>
+  <data name="UserInteraction_TypeANumber" xml:space="preserve"><value>输入数字</value></data>
+  <data name="SettingsPage_CouldntFindLocation" xml:space="preserve"><value>暂时无法获取您的位置。请重试，或在此输入经纬度。</value></data>
+  <data name="SettingsPage_AllowedCallersIntro" xml:space="preserve"><value>当其他应用请求运行您的快捷指令时，Automation Portal 会先询问您。勾选“不再询问”后，该应用即可直接运行该快捷指令而不再询问。</value></data>
+  <data name="SettingsPage_RemoveAllowedAppName" xml:space="preserve"><value>将 {0} 从允许运行快捷指令的应用中移除</value></data>
+  <data name="SettingsPage_ADeletedShortcut" xml:space="preserve"><value>已删除的快捷指令</value></data>
+  <data name="SettingsPage_AppRunsShortcut" xml:space="preserve"><value>{0} 运行“{1}”</value></data>
+  <data name="SettingsPage_AskAgainWhenAppRuns" xml:space="preserve"><value>当 {0} 运行 {1} 时再次询问</value></data>
+  <data name="SettingsPage_ModelFast" xml:space="preserve"><value>快速：以最低成本快速回答。</value></data>
+  <data name="SettingsPage_ModelBest" xml:space="preserve"><value>最佳：能力最强的回答，但速度较慢且成本更高。</value></data>
+  <data name="SettingsPage_ModelSmart" xml:space="preserve"><value>智能：质量与速度的良好平衡。推荐。</value></data>
+  <data name="SettingsPage_CouldntChangeThat" xml:space="preserve"><value>无法更改</value></data>
+  <data name="SettingsPage_LibraryBackedUpBody" xml:space="preserve"><value>您的库已保存至：
+{0}
+
+要稍后恢复快捷指令，请在设置中使用“从备份恢复”。</value></data>
+  <data name="SettingsPage_CouldntBackUpLibrary" xml:space="preserve"><value>无法备份您的库</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>未找到 OneDrive</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunTitle" xml:space="preserve"><value>测试运行中不允许</value></data>
+  <data name="SettingsPage_NotAllowedInTestRunBody" xml:space="preserve"><value>此运行使用测试数据根目录，因此只能将库移动到其内部的文件夹中。</value></data>
+  <data name="SettingsPage_FolderNotEmptyBody" xml:space="preserve"><value>{0}
+
+中已有文件。请选择一个空文件夹，或已包含 Automation Portal 库的文件夹。</value></data>
+  <data name="SettingsPage_AdoptLibraryConfirm" xml:space="preserve"><value>Automation Portal 将使用以下文件夹中已有的快捷指令：
+{0}
+
+您当前的快捷指令将保留在原位。在您在“自动化”中重新开启之前，自动化将保持暂停，以便您先检查该库中的自动化。</value></data>
+  <data name="SettingsPage_MoveLibraryConfirm" xml:space="preserve"><value>Automation Portal 将把您的快捷指令复制到
+{0}
+
+并从现在起使用该文件夹。您当前的副本将留在原位作为备份。</value></data>
+  <data name="SettingsPage_CouldntCopyShortcuts" xml:space="preserve"><value>无法复制您的快捷指令</value></data>
+  <data name="SettingsPage_CouldntCopyShortcutsBody" xml:space="preserve"><value>{0}
+
+Automation Portal 将继续使用您当前的库。</value></data>
+  <data name="GalleryPage_NeedsApp" xml:space="preserve"><value>需要 {0}</value></data>
+  <data name="GalleryPage_AddedBadge" xml:space="preserve"><value>已添加</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>添加…</value></data>
+  <data name="GalleryPage_ComingSoonTitle" xml:space="preserve"><value>即将推出：{0}</value></data>
+  <data name="GalleryPage_AddedToShortcuts" xml:space="preserve"><value>已将“{0}”添加到您的快捷指令。</value></data>
+  <data name="GalleryPage_AddedRenamedToShortcuts" xml:space="preserve"><value>已将“{0}”添加到您的快捷指令。您已有“{1}”，因此该快捷指令使用了新名称。</value></data>
+  <data name="GalleryPage_NotAvailableOnThisPc" xml:space="preserve"><value>{0}（在此电脑上不可用）</value></data>
+  <data name="GalleryPage_HeadsUpIncludes" xml:space="preserve"><value>提示：此快捷指令包含 {0}。</value></data>
+  <data name="GalleryPage_NoStepsYet" xml:space="preserve"><value>此快捷指令尚无步骤。</value></data>
+  <data name="GalleryPage_QuickQuestionsIntro" xml:space="preserve"><value>回答几个简单问题，以便此快捷指令适合您使用。</value></data>
+  <data name="GalleryPage_OpenFileFilter" xml:space="preserve"><value>Automation Portal 快捷指令 (*.autoportal;*.flowmate)|*.autoportal;*.flowmate</value></data>
+  <data name="GalleryPage_CouldntOpenThatFile" xml:space="preserve"><value>无法打开该文件</value></data>
+  <data name="TemplateSheet_SetUpTitle" xml:space="preserve"><value>设置“{0}”</value></data>
+  <data name="TemplateSheet_AddDontScheduleYet" xml:space="preserve"><value>添加，暂不定时</value></data>
+  <data name="TemplateSheet_PicturesHint" xml:space="preserve"><value>它会处理您选择或发送的图片。选择“显示将会执行的操作”来挑选图片并查看将生成的新文件。不会更改任何内容。</value></data>
+  <data name="TemplateSheet_AddAndTurnOn" xml:space="preserve"><value>添加并开启</value></data>
+  <data name="TemplateSheet_ChooseEllipsis" xml:space="preserve"><value>选择…</value></data>
+  <data name="TemplateSheet_ChooseTheFolder" xml:space="preserve"><value>选择文件夹</value></data>
+  <data name="TemplateSheet_ChooseAFolderLower" xml:space="preserve"><value>选择文件夹</value></data>
+  <data name="TemplateSheet_AtWhatTime" xml:space="preserve"><value>时间</value></data>
+  <data name="TemplateSheet_AtWord" xml:space="preserve"><value>于</value></data>
+  <data name="TemplateSheet_TypeTimeLike" xml:space="preserve"><value>请按 08:00 的格式输入时间。</value></data>
+  <data name="TemplateSheet_PreviewRightNow" xml:space="preserve"><value>当前预览：</value></data>
+  <data name="TemplateSheet_CouldntAddIt" xml:space="preserve"><value>无法添加</value></data>
+  <data name="TemplateSheet_AddedCouldntTurnOnSchedule" xml:space="preserve"><value>已添加，但无法开启定时</value></data>
+  <data name="AppHost_UnreadFileOne" xml:space="preserve"><value>有 1 个快捷指令文件因 Automation Portal 无法读取而未作改动。详情请见日志。</value></data>
+  <data name="AppHost_UnreadFilesMany" xml:space="preserve"><value>有 {0} 个快捷指令文件因 Automation Portal 无法读取而未作改动。详情请见日志。</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>无法运行该快捷指令</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>找不到该快捷指令</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal 中没有名为“{0}”的快捷指令。它可能已被重命名或删除。</value></data>
+  <data name="AppHost_LinksOffRanBody" xml:space="preserve"><value>有链接请求运行“{0}”。由于在设置 › 链接中关闭了链接，因此未运行。</value></data>
+  <data name="AppHost_LinkWantsToRun" xml:space="preserve"><value>有链接或其他应用想要运行您的快捷指令“{0}”。Windows 不会告诉 Automation Portal 是哪个应用或网页发送了此请求，因此仅在信任来源时才继续。</value></data>
+  <data name="AppHost_LinkWantsToRunWithInput" xml:space="preserve"><value>有链接或其他应用想要运行您的快捷指令“{0}”{1} Windows 不会告诉 Automation Portal 是哪个应用或网页发送了此请求，因此仅在信任来源时才继续。</value></data>
+  <data name="AppHost_LinkRateLimitedAsk" xml:space="preserve"><value>{0} 因此这次会先询问您。</value></data>
+  <data name="AppHost_LinkPathInputNote" xml:space="preserve"><value>该文本看起来像此电脑上的文件或文件夹。处理文件的步骤将会使用它。</value></data>
+  <data name="AppHost_LinkControlsAppsNote" xml:space="preserve"><value>此快捷指令会在其他应用中点击和输入。</value></data>
+  <data name="AppHost_LinkWithText" xml:space="preserve"><value>附带此文本：</value></data>
+  <data name="AppHost_LinkAndMore" xml:space="preserve"><value>…还有 {0} 项</value></data>
+  <data name="AppHost_LinkWithOneFile" xml:space="preserve"><value>附带此文件：</value></data>
+  <data name="AppHost_LinkWithManyFiles" xml:space="preserve"><value>附带这些文件：</value></data>
+  <data name="AppHost_LinkAndWithOneFile" xml:space="preserve"><value>以及此文件：</value></data>
+  <data name="AppHost_LinkAndWithManyFiles" xml:space="preserve"><value>以及这些文件：</value></data>
+  <data name="AppHost_ShortcutDidntRunTitle" xml:space="preserve"><value>“{0}”未运行</value></data>
+  <data name="AppHost_LinkRateLimitedDeclined" xml:space="preserve"><value>{0} 您选择了不再运行。</value></data>
+  <data name="AppHost_ShortcutDidntStart" xml:space="preserve"><value>“{0}”未能启动：{1}</value></data>
+  <data name="AppHost_CouldntAddShortcut" xml:space="preserve"><value>无法添加快捷指令</value></data>
+  <data name="AppHost_OpenShortcutFileBody" xml:space="preserve"><value>有链接或其他应用想要从此文件添加快捷指令：
+
+{0}
+
+Automation Portal 会先打开它并向您展示其功能，然后再添加。仅在信任来源时才继续。</value></data>
+  <data name="AppHost_OpenIt" xml:space="preserve"><value>打开</value></data>
+  <data name="AppHost_CouldntOpenFileTitle" xml:space="preserve"><value>无法打开文件</value></data>
+  <data name="AppHost_CouldntOpenFileBody" xml:space="preserve"><value>Automation Portal 无法读取“{0}”。请检查该文件是否仍然存在。</value></data>
+  <data name="AppHost_ShortcutHasOneStep" xml:space="preserve"><value>“{0}”有 1 个步骤。要将其添加到您的快捷指令吗？</value></data>
+  <data name="AppHost_ShortcutHasManySteps" xml:space="preserve"><value>“{0}”有 {1} 个步骤。要将其添加到您的快捷指令吗？</value></data>
+  <data name="AppHost_HeadsUpIncludes" xml:space="preserve"><value>提示：它包含 {0}。</value></data>
+  <data name="AppHost_ShortcutNowInLibrary" xml:space="preserve"><value>“{0}”现已加入您的快捷指令。</value></data>
+  <data name="AppHost_ShortcutNowInLibraryRenamed" xml:space="preserve"><value>“{0}”现已加入您的快捷指令。您已有“{1}”，因此该快捷指令使用了新名称。</value></data>
+  <data name="AppHost_KeepThisShortcutBody" xml:space="preserve"><value>“{0}”包含 {1}。仅在信任来源时才保留。</value></data>
+  <data name="AppHost_ExtraHotkey" xml:space="preserve"><value>快捷键 {0}</value></data>
+  <data name="AppHost_ExtraQuickRunName" xml:space="preserve"><value>Quick Run 名称“{0}”</value></data>
+  <data name="AppHost_ExtraSendTo" xml:space="preserve"><value>“发送到”和右键菜单中的条目</value></data>
+  <data name="AppHost_TurnOnExtrasTitle" xml:space="preserve"><value>要开启附加设置吗？</value></data>
+  <data name="AppHost_TurnOnExtrasBody" xml:space="preserve"><value>“{0}”附带了 {1}。这些功能目前处于关闭状态。要开启吗？</value></data>
+  <data name="AppHost_LeaveOff" xml:space="preserve"><value>保持关闭</value></data>
+  <data name="AppHost_QuickRunAliasTaken" xml:space="preserve"><value>Quick Run 名称“{0}”已被另一个快捷指令使用。</value></data>
+  <data name="AppHost_SomeExtrasStayedOff" xml:space="preserve"><value>部分附加设置保持关闭</value></data>
 </root>

@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Chưa lưu được trạng thái tạm dừng. Tự động hóa vẫn tạm dừng cho đến khi Automation Portal đóng, và Automation Portal sẽ thử lưu lại vào lần tới tự động hóa cần chạy.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Phím tắt của lời nhắc này chờ thư viện của bạn tối đa một giờ.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Phím tắt của lời nhắc không chạy, vì đã qua hơn một giờ.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Lời nhắc</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (đã bỏ lỡ)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Thời hạn là {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>Phím tắt cho lời nhắc này đã bị xóa nên không chạy.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>Khi tôi đăng nhập</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>Khi tôi đăng nhập hoặc Automation Portal khởi động</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Chạy một lần mỗi khi Automation Portal khởi động, thường là khi bạn đăng nhập Windows (bật "Khởi động cùng Windows" trong Cài đặt).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>Ngày và giờ Automation Portal khởi động</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>Bạn đã đăng nhập</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>Khi máy tính thức dậy</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>Khi máy tính thức dậy</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Chạy vài giây sau khi máy tính thức dậy từ chế độ ngủ hoặc ngủ đông, để Wi-Fi có thời gian kết nối lại.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>Ngày và giờ máy thức dậy</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>Máy tính đã thức dậy</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>Khi máy tính bị khóa</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>Khi máy tính bị khóa</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Chạy khi bạn khóa Windows (Win + L) hoặc máy tự động khóa.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>Ngày và giờ bị khóa</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>Máy tính đã bị khóa</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>Khi máy tính được mở khóa</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>Khi máy tính được mở khóa</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Chạy khi bạn đăng nhập lại sau khi máy tính bị khóa.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>Ngày và giờ được mở khóa</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>Máy tính đã được mở khóa</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>Khi tôi vắng mặt</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>Khi tôi không dùng máy tính trong {minutes} phút</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Chạy khi bạn không chạm vào bàn phím hoặc chuột trong số phút đã chọn. Chạy một lần mỗi lần nghỉ.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Số phút bạn đã vắng mặt</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Số phút vắng mặt</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>Bạn đã vắng mặt 1 phút</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>Bạn đã vắng mặt {0} phút</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>Khi tôi quay lại</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>Khi tôi quay lại sau {minutes} phút vắng mặt</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Chạy khi bạn bắt đầu dùng lại bàn phím hoặc chuột sau khi vắng mặt ít nhất số phút đã chọn.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Số phút bạn đã vắng mặt</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Chào mừng trở lại, bạn đã vắng mặt 1 phút</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Chào mừng trở lại, bạn đã vắng mặt {0} phút</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Chọn một ứng dụng cho trình kích hoạt này.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} đã mở</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} đã đóng</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>Khi một ứng dụng mở</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>Khi {app} mở</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Chạy khi ứng dụng bạn chọn khởi động. Nếu ứng dụng đã mở sẵn khi Automation Portal khởi động, sẽ không có gì xảy ra cho đến khi bạn đóng rồi mở lại.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>Ứng dụng đã mở</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>Khi một ứng dụng đóng</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>Khi {app} đóng</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Chạy khi cửa sổ cuối cùng của ứng dụng bạn chọn đóng lại và ứng dụng ngừng chạy.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>Ứng dụng đã đóng</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>Khi một ứng dụng hiện lên phía trước</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>Khi {app} hiện lên phía trước</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Chạy mỗi khi bạn chuyển sang ứng dụng đã chọn. Không chạy lại khi bạn vẫn đang ở trong ứng dụng đó.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>Ứng dụng đã hiện lên phía trước</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} đã hiện lên phía trước</value></data>
 </root>

@@ -133,7 +133,7 @@ public partial class GalleryPage : UserControl, IAppPage
         footer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         if (GalleryCardInfo.NeededApp(s) is { } needed)
         {
-            var badge = Ui.Text("Needs " + needed, secondary: true, size: 13, weight: FontWeights.SemiBold, wrap: false);
+            var badge = Ui.Text(Strings.Format("GalleryPage_NeedsApp", needed), secondary: true, size: 13, weight: FontWeights.SemiBold, wrap: false);
             badge.VerticalAlignment = VerticalAlignment.Center;
             footer.Children.Add(badge);
         }
@@ -143,7 +143,7 @@ public partial class GalleryPage : UserControl, IAppPage
             var tick = Ui.Icon("Checkmark24", 14);
             tick.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, "DsTextPrimaryBrush");
             added.Children.Add(tick);
-            var addedText = Ui.Text("Added", size: 13, weight: FontWeights.SemiBold);
+            var addedText = Ui.Text(Strings.Get("GalleryPage_AddedBadge"), size: 13, weight: FontWeights.SemiBold);
             addedText.Margin = new Thickness(4, 0, 0, 0);
             added.Children.Add(addedText);
             Grid.SetColumn(added, 1);
@@ -153,8 +153,8 @@ public partial class GalleryPage : UserControl, IAppPage
         {
             var risky = ShortcutPackage.Inspect(s, _host.Actions).Count > 0;
             var canAdd = _stateModel?.CanAddFromGallery ?? true;
-            var quick = new Wpf.Ui.Controls.Button { Content = risky ? "Add…" : "Add", Appearance = ControlAppearance.Secondary, Padding = new Thickness(12, 3, 12, 3), Opacity = 0, IsEnabled = canAdd };
-            AutomationProperties.SetName(quick, "Add " + s.Name);
+            var quick = new Wpf.Ui.Controls.Button { Content = Strings.Get(risky ? "GalleryPage_AddEllipsis" : "Common_Add"), Appearance = ControlAppearance.Secondary, Padding = new Thickness(12, 3, 12, 3), Opacity = 0, IsEnabled = canAdd };
+            AutomationProperties.SetName(quick, Strings.Format("LibraryPage_AddShortcutName", s.Name));
             if (!canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
             {
                 quick.ToolTip = _stateModel.AddDisabledTooltip;
@@ -203,7 +203,7 @@ public partial class GalleryPage : UserControl, IAppPage
         Grid.SetColumn(name, 1);
         head.Children.Add(name);
         var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 2, 8, 2), VerticalAlignment = VerticalAlignment.Center, Child = Ui.Text(t.Badge, size: 13) };
-        badge.SetResourceReference(Border.BackgroundProperty, t.ChangesFiles && t.Badge == "Changes files" ? "DsCautionBackgroundBrush" : "DsHoverBrush");
+        badge.SetResourceReference(Border.BackgroundProperty, t.IsCaution ? "DsCautionBackgroundBrush" : "DsHoverBrush");
         Grid.SetColumn(badge, 2);
         head.Children.Add(badge);
         stack.Children.Add(head);
@@ -231,7 +231,7 @@ public partial class GalleryPage : UserControl, IAppPage
             Content = t.ComingSoon ? Strings.Get("Templates_ComingSoon") : Strings.Get("GalleryPage_SetUp"), Appearance = isEnabled ? ControlAppearance.Primary : ControlAppearance.Secondary,
             IsEnabled = isEnabled, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0),
         };
-        AutomationProperties.SetName(button, (t.ComingSoon ? "Coming soon: " : "Set up ") + t.Title);
+        AutomationProperties.SetName(button, Strings.Format(t.ComingSoon ? "GalleryPage_ComingSoonTitle" : "TemplateSheet_SetUpTitle", t.Title));
         if (t.ComingSoon && !string.IsNullOrEmpty(_stateModel?.ComingSoonTooltip))
         {
             button.ToolTip = _stateModel.ComingSoonTooltip;
@@ -253,7 +253,7 @@ public partial class GalleryPage : UserControl, IAppPage
         var name = await TemplateSheet.ShowAsync(_host, Owner, item, t);
         if (name is null) return;
         _lastAddedName = name;
-        AddedText.Text = $"Added \"{name}\" to your shortcuts.";
+        AddedText.Text = Strings.Format("GalleryPage_AddedToShortcuts", name);
         AddedBar.Visibility = Visibility.Visible;
         Load();
     }
@@ -279,8 +279,8 @@ public partial class GalleryPage : UserControl, IAppPage
         var warnings = ShortcutPackage.Inspect(s, _host.Actions);
         if (warnings.Count > 0)
         {
-            var kinds = warnings.Select(w => w.Kind == ImportWarningKind.Unknown ? $"{w.ActionId} (not available on this PC)" : w.Describe()).Distinct();
-            var warn = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(12, 10, 12, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text("Heads up: this shortcut includes " + string.Join(", ", kinds) + ".", size: 13) };
+            var kinds = warnings.Select(w => w.Kind == ImportWarningKind.Unknown ? Strings.Format("GalleryPage_NotAvailableOnThisPc", w.ActionId) : w.Describe()).Distinct();
+            var warn = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(12, 10, 12, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(Strings.Format("GalleryPage_HeadsUpIncludes", string.Join(", ", kinds)), size: 13) };
             warn.SetResourceReference(Border.BackgroundProperty, "DsCautionBackgroundBrush");
             body.Children.Add(warn);
         }
@@ -290,7 +290,7 @@ public partial class GalleryPage : UserControl, IAppPage
         stepsHeading.Margin = new Thickness(0, 20, 0, 8);
         body.Children.Add(stepsHeading);
         var steps = s.Actions.Where(a => a.Flow is null or { Role: FlowRole.Start }).ToList();
-        if (steps.Count == 0) body.Children.Add(Ui.Text("This shortcut has no steps yet.", secondary: true));
+        if (steps.Count == 0) body.Children.Add(Ui.Text(Strings.Get("GalleryPage_NoStepsYet"), secondary: true));
         var n = 0;
         foreach (var a in steps)
         {
@@ -311,7 +311,7 @@ public partial class GalleryPage : UserControl, IAppPage
             body.Children.Add(row);
         }
 
-        var dlg = new FlowDialog(s.Name, body, Strings.Get("GalleryPage_AddShortcut"), "Close", width: 560);
+        var dlg = new FlowDialog(s.Name, body, Strings.Get("GalleryPage_AddShortcut"), Strings.Get("Plan_Close"), width: 560);
         dlg.AddLeftButton(Strings.Get("GalleryPage_AddAndSchedule"), () => { dlg.Close(); _ = AddAsync(item, withAutomation: true); });
         if (await dlg.ShowTopmostAsync(default, Owner)) await AddAsync(item, withAutomation: false);
     }
@@ -325,13 +325,13 @@ public partial class GalleryPage : UserControl, IAppPage
         if (copy.ImportQuestions.Count > 0 && !await AskImportQuestionsAsync(copy)) return;
         ImportResult result;
         try { result = _host.Library.Import(copy); }
-        catch (LibraryException ex) { await Prompts.MessageAsync(Owner, "Couldn't add it", ex.Message); return; }
+        catch (LibraryException ex) { await Prompts.MessageAsync(Owner, Strings.Get("TemplateSheet_CouldntAddIt"), ex.Message); return; }
 
         await _host.FinishImportAsync(result, Owner, warningsShown: true);   // the details sheet already listed any heads-up
         _lastAddedName = result.Shortcut.Name;
         AddedText.Text = result.RenamedFrom is null
-            ? $"Added \"{result.Shortcut.Name}\" to your shortcuts."
-            : $"Added \"{result.Shortcut.Name}\" to your shortcuts. You already had one called \"{result.RenamedFrom}\", so this one got a new name.";
+            ? Strings.Format("GalleryPage_AddedToShortcuts", result.Shortcut.Name)
+            : Strings.Format("GalleryPage_AddedRenamedToShortcuts", result.Shortcut.Name, result.RenamedFrom);
         AddedBar.Visibility = Visibility.Visible;
         Load();   // the card now says Added
 
@@ -362,10 +362,10 @@ public partial class GalleryPage : UserControl, IAppPage
 
         var form = _host.ParameterForms.Create(parameters, values, _host.Services);
         var body = new StackPanel();
-        body.Children.Add(Ui.Text("A few quick questions so this shortcut works for you.", secondary: true, size: 13));
+        body.Children.Add(Ui.Text(Strings.Get("GalleryPage_QuickQuestionsIntro"), secondary: true, size: 13));
         form.Element.Margin = new Thickness(0, 14, 0, 0);
         body.Children.Add(form.Element);
-        var dlg = new FlowDialog("Set up " + copy.Name, body, Strings.Get("GalleryPage_AddShortcut"), "Cancel", width: 520);
+        var dlg = new FlowDialog(Strings.Format("TemplateSheet_SetUpTitle", copy.Name), body, Strings.Get("GalleryPage_AddShortcut"), Strings.Get("DropRun_Cancel"), width: 520);
         if (!await dlg.ShowTopmostAsync(default, Owner)) return false;
 
         var answers = new List<ParamValue?>();
@@ -403,7 +403,7 @@ public partial class GalleryPage : UserControl, IAppPage
 
     private async void OnOpenFile(object sender, RoutedEventArgs e)
     {
-        if (PickerHost.Current.PickPath(new PickRequest(PickKind.OpenFile, Strings.Get("GalleryPage_OpenAShortcutFile"), "Automation Portal shortcut (*.autoportal;*.flowmate)|*.autoportal;*.flowmate", Owner: Owner)) is not { } file) return;
+        if (PickerHost.Current.PickPath(new PickRequest(PickKind.OpenFile, Strings.Get("GalleryPage_OpenAShortcutFile"), Strings.Get("GalleryPage_OpenFileFilter"), Owner: Owner)) is not { } file) return;
         try
         {
             var shortcut = ShortcutPackage.Parse(File.ReadAllText(file));
@@ -411,7 +411,7 @@ public partial class GalleryPage : UserControl, IAppPage
         }
         catch (Exception ex) when (ex is LibraryException or IOException)
         {
-            await Prompts.MessageAsync(Owner, "Couldn't open that file", ex.Message);
+            await Prompts.MessageAsync(Owner, Strings.Get("GalleryPage_CouldntOpenThatFile"), ex.Message);
         }
     }
 }

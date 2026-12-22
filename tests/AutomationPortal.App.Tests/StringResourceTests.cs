@@ -32,4 +32,6 @@ public class StringResourceTests
     [Fact] public void App_strings_are_embedded_and_resolve() => EveryKeyResolves("AutomationPortal.App", typeof(AutomationPortal.App.Logic.TileAppearance).Assembly);
 
     [Fact] public void Editor_strings_are_embedded_and_resolve() => EveryKeyResolves("AutomationPortal.Editor", typeof(AutomationPortal.Editor.Palette).Assembly);
+
+    [Fact] public void Triggers_strings_are_embedded_and_resolve() => EveryKeyResolves("AutomationPortal.Triggers", typeof(AutomationPortal.Triggers.ReminderService).Assembly);
 }

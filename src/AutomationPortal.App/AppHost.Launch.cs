@@ -114,7 +114,7 @@ public sealed partial class AppHost
         // Files from a newer version and damaged lists have their own message (the library reports them); this one is only for files that couldn't be read.
         var unread = LibraryStore.LoadErrors.Count - LibraryStore.ExplainedLoadErrors;
         if (unread > 0 && _shownDiagnostics.Add("library-load"))
-            ShowDiagnostic($"{unread} shortcut file{(unread == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(unread == 1 ? "it" : "them")}. Details are in the log.");
+            ShowDiagnostic(unread == 1 ? Strings.Get("AppHost_UnreadFileOne") : Strings.Format("AppHost_UnreadFilesMany", unread));
     }
 
     private void BuildIntegration(AutomationPortalPaths basePaths, bool noShellRegistration, string[] args)
@@ -306,7 +306,7 @@ public sealed partial class AppHost
         catch (Exception ex)
         {
             AppLog.Write("Pick from link failed: " + ex);
-            Notifications.Show("Couldn't run that shortcut", ex.Message);
+            Notifications.Show(Strings.Get("AppHost_CouldntRunShortcut"), ex.Message);
         }
     }
 
@@ -340,7 +340,7 @@ public sealed partial class AppHost
             var shortcut = Commands.Find(target);
             if (shortcut is null)
             {
-                Notifications.Show("Couldn't find that shortcut", $"Automation Portal doesn't have a shortcut called \"{target}\". It may have been renamed or deleted.");
+                Notifications.Show(Strings.Get("AppHost_CouldntFindShortcutTitle"), Strings.Format("AppHost_CouldntFindShortcutBody", target));
                 return;
             }
             // Text that names a file or folder would be used as that file or folder by steps that take files, so a link carrying
@@ -365,21 +365,25 @@ public sealed partial class AppHost
                 {
                     case LinkDecision.Block:
                         LogLink("blocked");
-                        Notifications.Show(Strings.Get("AppHost_LinksCantRunShortcuts"), $"A link asked to run \"{shortcut.Name}\". Links are turned off in Settings › Links, so it didn't run.");
+                        Notifications.Show(Strings.Get("AppHost_LinksCantRunShortcuts"), Strings.Format("AppHost_LinksOffRanBody", shortcut.Name));
                         return;
                     case LinkDecision.Ask:
                         var preview = Commands.DryRun(shortcut, launch.Input, launch.Files).Describe();
+                        var inputDesc = DescribeLinkInput(launch);
+                        var askBody = string.IsNullOrEmpty(inputDesc)
+                            ? Strings.Format("AppHost_LinkWantsToRun", shortcut.Name)
+                            : Strings.Format("AppHost_LinkWantsToRunWithInput", shortcut.Name, inputDesc);
+                        if (tooOften is not null) askBody += "\n\n" + Strings.Format("AppHost_LinkRateLimitedAsk", tooOften);
+                        if (pathInput) askBody += "\n\n" + Strings.Get("AppHost_LinkPathInputNote");
+                        if (controlsApps) askBody += "\n\n" + Strings.Get("AppHost_LinkControlsAppsNote");
+                        askBody += $"\n\n{ShortcutEffects.Badge(effect)}. {preview}";
                         var (run, remember) = await Prompts.AskLinkAsync(
-                            $"A link or another app wants to run your shortcut \"{shortcut.Name}\"{DescribeLinkInput(launch)}. Windows doesn't tell Automation Portal which app or web page sent this, so only continue if you trust where it came from." +
-                            (tooOften is not null ? $"\n\n{tooOften} So this time you're asked first." : "") +
-                            (pathInput ? "\n\nThe text looks like a file or folder on this PC. Steps that work on files would use it." : "") +
-                            (controlsApps ? "\n\nThis shortcut clicks and types in other apps." : "") +
-                            $"\n\n{ShortcutEffects.Badge(effect)}. {preview}",
+                            askBody,
                             effect == ShortcutEffect.None && LinkPolicy.CanRemember(Settings.Current, carriesPaths, controlsApps, shortcut.Id));
                         LogLink(run ? "allowed" : "declined");
                         if (!run)
                         {
-                            if (tooOften is not null) Notifications.Show($"\"{shortcut.Name}\" didn't run", $"{tooOften} You chose not to run it again.");
+                            if (tooOften is not null) Notifications.Show(Strings.Format("AppHost_ShortcutDidntRunTitle", shortcut.Name), Strings.Format("AppHost_LinkRateLimitedDeclined", tooOften));
                             return;
                         }
                         if (remember) LinkPolicy.SetTrusted(Settings, shortcut.Id, true, stepsHash);
@@ -407,7 +411,7 @@ public sealed partial class AppHost
         catch (Exception ex)
         {
             AppLog.Write("Run from launch failed: " + ex);
-            Notifications.Show("Couldn't run that shortcut", $"\"{target}\" didn't start: {ex.Message}");
+            Notifications.Show(Strings.Get("AppHost_CouldntRunShortcut"), Strings.Format("AppHost_ShortcutDidntStart", target, ex.Message));
         }
     }
 
@@ -418,13 +422,16 @@ public sealed partial class AppHost
         if (!string.IsNullOrEmpty(launch.Input))
         {
             var text = launch.Input.Length > 400 ? launch.Input[..400] + "…" : launch.Input;
-            parts.Add($" with this text:\n\n{text}\n");
+            parts.Add(" " + Strings.Get("AppHost_LinkWithText") + $"\n\n{text}\n");
         }
         if (launch.Files.Count > 0)
         {
             var shown = string.Join("\n", launch.Files.Take(8));
-            if (launch.Files.Count > 8) shown += $"\n…and {launch.Files.Count - 8} more";
-            parts.Add($"{(parts.Count > 0 ? "\nand" : "")} with {(launch.Files.Count == 1 ? "this file" : "these files")}:\n\n{shown}\n");
+            if (launch.Files.Count > 8) shown += "\n" + Strings.Format("AppHost_LinkAndMore", launch.Files.Count - 8);
+            var prefix = parts.Count > 0
+                ? "\n" + Strings.Get(launch.Files.Count == 1 ? "AppHost_LinkAndWithOneFile" : "AppHost_LinkAndWithManyFiles")
+                : " " + Strings.Get(launch.Files.Count == 1 ? "AppHost_LinkWithOneFile" : "AppHost_LinkWithManyFiles");
+            parts.Add($"{prefix}\n\n{shown}\n");
         }
         return string.Concat(parts);
     }
@@ -470,11 +477,11 @@ public sealed partial class AppHost
                 // Nothing is opened before the user agrees: even looking at a file can reach out to another computer.
                 if (LaunchArguments.LinkImportProblem(path) is { } problem)
                 {
-                    await Prompts.MessageAsync(null, "Couldn't add the shortcut", problem);
+                    await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), problem);
                     return;
                 }
                 var open = await Prompts.ConfirmAsync(null, Strings.Get("AppHost_OpenThisShortcutFile"),
-                    $"A link or another app wants to add a shortcut from this file:\n\n{path}\n\nAutomation Portal will open it and show you what the shortcut does before anything is added. Only continue if you trust where it came from.", "Open it");
+                    Strings.Format("AppHost_OpenShortcutFileBody", path), Strings.Get("AppHost_OpenIt"));
                 if (!open) return;
             }
 
@@ -482,7 +489,7 @@ public sealed partial class AppHost
             try { text = await Task.Run(() => File.ReadAllText(path)); }   // a slow or network drive must not freeze the window
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                await Prompts.MessageAsync(null, "Couldn't open the file", $"Automation Portal couldn't read \"{path}\". Check the file still exists.");
+                await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntOpenFileTitle"), Strings.Format("AppHost_CouldntOpenFileBody", path));
                 return;
             }
 
@@ -491,7 +498,7 @@ public sealed partial class AppHost
             await FinishImportAsync(result, null, warningsShown: true);
             ShowImported(result);
         }
-        catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); }
+        catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); }
         catch (Exception ex) { AppLog.Write("Import from file failed: " + ex); }
     }
 
@@ -507,7 +514,7 @@ public sealed partial class AppHost
                 : Strings.Get("AppHost_AnotherProgramOnThis");
             ImportResult? result;
             try { result = await ReviewImportAsync(text, origin); }
-            catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); throw; }
+            catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); throw; }
             if (result is null) return null;
             _ = FinishAndShowAsync(result);
             return result;
@@ -545,15 +552,17 @@ public sealed partial class AppHost
     {
         Shortcut preview;
         try { preview = await Task.Run(() => ShortcutPackage.Parse(text)); }
-        catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); return null; }
+        catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); return null; }
         if (!AllowNewShortcut(null)) return null;   // at the plan's limit: nothing is added, the upgrade window says why
 
         var warnings = await Task.Run(() => ShortcutPackage.Inspect(preview, Actions).Select(w => w.Describe()).Distinct().ToList());
         var steps = preview.Actions.Count(a => a.Flow is null or { Role: FlowRole.Start });
-        var message = $"\"{preview.Name}\" has {steps} step{(steps == 1 ? "" : "s")}. Add it to your shortcuts?";
-        if (warnings.Count > 0) message += $"\n\nHeads up: it includes {string.Join(", ", warnings)}.";
+        var message = steps == 1
+            ? Strings.Format("AppHost_ShortcutHasOneStep", preview.Name)
+            : Strings.Format("AppHost_ShortcutHasManySteps", preview.Name, steps);
+        if (warnings.Count > 0) message += "\n\n" + Strings.Format("AppHost_HeadsUpIncludes", string.Join(", ", warnings));
         if (originNote is not null) message += "\n\n" + originNote;
-        if (!await Prompts.ConfirmAsync(null, Strings.Get("AppHost_AddThisShortcut"), message, "Add")) return null;
+        if (!await Prompts.ConfirmAsync(null, Strings.Get("AppHost_AddThisShortcut"), message, Strings.Get("Common_Add"))) return null;
 
         return Library.ImportJson(text);   // exactly what was shown, even if the file changed since; never replaces a shortcut
     }
@@ -561,8 +570,8 @@ public sealed partial class AppHost
     private void ShowImported(ImportResult result)
     {
         Notifications.Show(Strings.Get("AppHost_ShortcutAdded"), result.RenamedFrom is null
-            ? $"\"{result.Shortcut.Name}\" is now in your shortcuts."
-            : $"\"{result.Shortcut.Name}\" is now in your shortcuts. You already had one called \"{result.RenamedFrom}\", so this one got a new name.");
+            ? Strings.Format("AppHost_ShortcutNowInLibrary", result.Shortcut.Name)
+            : Strings.Format("AppHost_ShortcutNowInLibraryRenamed", result.Shortcut.Name, result.RenamedFrom));
         ShowMainWindow(new NavTarget(AppPage.Library, Query: result.Shortcut.Name));
     }
 
@@ -575,17 +584,17 @@ public sealed partial class AppHost
         if (!warningsShown && result.NeedsConfirmation)
         {
             var what = string.Join(", ", result.Warnings.Select(w => w.Describe()).Distinct());
-            var keep = await Prompts.ConfirmAsync(owner, Strings.Get("AppHost_KeepThisShortcut"), $"\"{result.Shortcut.Name}\" includes {what}. Only keep it if you trust where it came from.", Strings.Get("AppHost_KeepIt"), cancelText: Strings.Get("AppHost_RemoveIt"));
+            var keep = await Prompts.ConfirmAsync(owner, Strings.Get("AppHost_KeepThisShortcut"), Strings.Format("AppHost_KeepThisShortcutBody", result.Shortcut.Name, what), Strings.Get("AppHost_KeepIt"), cancelText: Strings.Get("AppHost_RemoveIt"));
             if (!keep) { Library.Delete(result.Shortcut.Id); return; }
         }
 
         var extras = new List<string>();
-        if (result.PendingHotkey is { Length: > 0 } hk) extras.Add($"the hotkey {hk}");
-        if (result.PendingAlias is { Length: > 0 } al) extras.Add($"the Quick Run name \"{al}\"");
-        if (result.PendingShowInSendTo && PackageCapabilities.UnvirtualizedWritesAllowed) extras.Add("an entry in the Send to and right-click menus");
+        if (result.PendingHotkey is { Length: > 0 } hk) extras.Add(Strings.Format("AppHost_ExtraHotkey", hk));
+        if (result.PendingAlias is { Length: > 0 } al) extras.Add(Strings.Format("AppHost_ExtraQuickRunName", al));
+        if (result.PendingShowInSendTo && PackageCapabilities.UnvirtualizedWritesAllowed) extras.Add(Strings.Get("AppHost_ExtraSendTo"));
         if (extras.Count == 0) return;
 
-        var on = await Prompts.ConfirmAsync(owner, "Turn on the extras?", $"\"{result.Shortcut.Name}\" came with {string.Join(", ", extras)}. These are off for now. Turn them on?", "Turn on", cancelText: "Leave off");
+        var on = await Prompts.ConfirmAsync(owner, Strings.Get("AppHost_TurnOnExtrasTitle"), Strings.Format("AppHost_TurnOnExtrasBody", result.Shortcut.Name, string.Join(", ", extras)), Strings.Get("AutomationWizardWindow_TurnOn"), cancelText: Strings.Get("AppHost_LeaveOff"));
         if (!on || Library.GetById(result.Shortcut.Id)?.Clone() is not { } s) return;
 
         var notes = new List<string>();
@@ -595,13 +604,13 @@ public sealed partial class AppHost
         }
         if (result.PendingAlias is { Length: > 0 } alias)
         {
-            if (Library.All.Any(x => x.Id != s.Id && string.Equals(x.Alias, alias, StringComparison.OrdinalIgnoreCase))) notes.Add($"The Quick Run name \"{alias}\" is already used by another shortcut.");
+            if (Library.All.Any(x => x.Id != s.Id && string.Equals(x.Alias, alias, StringComparison.OrdinalIgnoreCase))) notes.Add(Strings.Format("AppHost_QuickRunAliasTaken", alias));
             else s.Alias = alias;
         }
         if (result.PendingShowInSendTo && PackageCapabilities.UnvirtualizedWritesAllowed) s.ShowInSendTo = true;
         try { Library.Save(s); }
         catch (LibraryException ex) { notes.Add(ex.Message); }
-        if (notes.Count > 0) await Prompts.MessageAsync(owner, "Some extras stayed off", string.Join("\n", notes));
+        if (notes.Count > 0) await Prompts.MessageAsync(owner, Strings.Get("AppHost_SomeExtrasStayedOff"), string.Join("\n", notes));
     }
 
     /// <summary>Starts a fresh copy of the app once this one has closed (used after the library location changes).</summary>

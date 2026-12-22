@@ -77,18 +77,18 @@ public static class ConnectedApps
 
     public static string StatusText(SiblingStatus s) => s switch
     {
-        SiblingStatus.NotInstalled => "Not installed",
-        SiblingStatus.Installed => "Installed",
-        SiblingStatus.Running => "Running",
-        SiblingStatus.ControlOff => "Control off",
-        _ => "Coming soon",
+        SiblingStatus.NotInstalled => Strings.Get("FirstRun_NotInstalled"),
+        SiblingStatus.Installed => Strings.Get("FirstRun_Installed"),
+        SiblingStatus.Running => Strings.Get("FirstRun_Running"),
+        SiblingStatus.ControlOff => Strings.Get("FirstRun_ControlOff"),
+        _ => Strings.Get("Templates_ComingSoon"),
     };
 
-    public static string? FixText(SiblingStatus s, string app = "Power Plan Manager") => s != SiblingStatus.ControlOff ? null : app switch
-    {
-        "Desk Pal" => "Turn on \"Allow Automation Portal and other apps to control Desk Pal\" in Desk Pal Settings.",
-        _ => "Turn on \"Allow links from other apps\" in Power Plan Manager.",
-    };
+    public static string? FixText(SiblingStatus s, string? app = null) => s != SiblingStatus.ControlOff ? null :
+        string.Equals(app, Strings.Get("FirstRun_DeskPal"), StringComparison.Ordinal)
+        || string.Equals(app, Strings.English("FirstRun_DeskPal"), StringComparison.Ordinal)
+            ? Strings.Get("FirstRun_FixDeskPal")
+            : Strings.Get("FirstRun_FixPowerPlanManager");
 
     /// <summary>The Store page link, or null when the product id isn't known yet.</summary>
     public static string? StoreUri(string? productId) =>

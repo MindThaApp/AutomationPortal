@@ -29,7 +29,7 @@ public sealed class UserInteraction : IUserInteraction
         {
             var body = new StackPanel();
             body.Children.Add(Ui.Text(message, size: 14));
-            var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? Strings.Get("App_AutomationPortal") : title, body, "OK", showCancel ? "Cancel" : null);
+            var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? Strings.Get("App_AutomationPortal") : title, body, Strings.Get("Trial_Ok"), showCancel ? Strings.Get("DropRun_Cancel") : null);
             var ok = await dlg.ShowTopmostAsync(ct);
             if (showCancel && !ok) return false;
             return true;
@@ -52,7 +52,7 @@ public sealed class UserInteraction : IUserInteraction
             body.Children.Add(field.Element);
             body.Children.Add(error);
 
-            var dlg = new FlowDialog("Automation Portal", body, "OK", "Cancel", width: kind == InputKind.Multiline ? 560 : 460);
+            var dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), body, Strings.Get("Trial_Ok"), Strings.Get("DropRun_Cancel"), width: kind == InputKind.Multiline ? 560 : 460);
             dlg.Validate = () =>
             {
                 var msg = field.Validate();
@@ -83,7 +83,7 @@ public sealed class UserInteraction : IUserInteraction
             error.Visibility = Visibility.Collapsed;
             body.Children.Add(error);
 
-            var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? Strings.Get("UserInteraction_PleaseFillIn") : title, body, "OK", "Cancel", width: 520);
+            var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? Strings.Get("UserInteraction_PleaseFillIn") : title, body, Strings.Get("Trial_Ok"), Strings.Get("DropRun_Cancel"), width: 520);
             dlg.Validate = () =>
             {
                 foreach (var (f, input) in inputs)
@@ -117,7 +117,7 @@ public sealed class UserInteraction : IUserInteraction
             if (!multiSelect && items.Count > 0) list.SelectedIndex = 0;
             body.Children.Add(list);
             if (multiSelect) body.Children.Add(Ui.Text(Strings.Get("UserInteraction_HoldCtrlOrShift"), secondary: true, size: 12));
-            var dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), body, "OK", "Cancel", width: 480);
+            var dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), body, Strings.Get("Trial_Ok"), Strings.Get("DropRun_Cancel"), width: 480);
             list.MouseDoubleClick += (_, e) => { if (!multiSelect && list.SelectedItem is not null && e.OriginalSource is DependencyObject d && Ui.FindAncestor<ListBoxItem>(d) is not null) dlg.Accept(); };
             dlg.Validate = () => list.SelectedItems.Count > 0;
             dlg.FocusWhenShown(list);
@@ -150,7 +150,7 @@ public sealed class UserInteraction : IUserInteraction
                 body.Children.Add(b);
                 first ??= b;
             }
-            dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), body, null, "Cancel", width: 440);
+            dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), body, null, Strings.Get("DropRun_Cancel"), width: 440);
             if (first is not null) dlg.FocusWhenShown(first);
             if (!await dlg.ShowTopmostAsync(ct) || chosen < 0) throw new UserCancelledException();
             return chosen;
@@ -161,8 +161,8 @@ public sealed class UserInteraction : IUserInteraction
     public Task ShowResultAsync(string title, ContentValue value, CancellationToken ct = default) =>
         OnUi(async () =>
         {
-            var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? "Result" : title, ResultView.Build(value), "Done", null, width: 560);
-            dlg.AddLeftButton("Copy", () => { try { System.Windows.Clipboard.SetText(value.AsText()); } catch (System.Runtime.InteropServices.COMException) { } });
+            var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? Strings.Get("Welcome2_TryResultName") : title, ResultView.Build(value), Strings.Get("Welcome2_TryDone"), null, width: 560);
+            dlg.AddLeftButton(Strings.Get("QuickRunAnswer_Copy"), () => { try { System.Windows.Clipboard.SetText(value.AsText()); } catch (System.Runtime.InteropServices.COMException) { } });
             await dlg.ShowTopmostAsync(ct);
             return true;
         });
@@ -170,7 +170,7 @@ public sealed class UserInteraction : IUserInteraction
     public Task PreviewAsync(ContentValue value, CancellationToken ct = default) =>
         OnUi(async () =>
         {
-            var dlg = new FlowDialog("Preview", ResultView.Build(value), "Close", null, width: 600);
+            var dlg = new FlowDialog(Strings.Get("SnippetsPage_Preview"), ResultView.Build(value), Strings.Get("Plan_Close"), null, width: 600);
             await dlg.ShowTopmostAsync(ct);
             return true;
         });
@@ -179,8 +179,9 @@ public sealed class UserInteraction : IUserInteraction
 
     private static string BuildFilter(IReadOnlyList<FileFilter>? filters)
     {
-        if (filters is null || filters.Count == 0) return "All files (*.*)|*.*";
-        return string.Join("|", filters.Select(f => $"{f.Name} ({f.Pattern})|{f.Pattern}")) + "|All files (*.*)|*.*";
+        var allFiles = Strings.Get("UserInteraction_AllFilesFilter");
+        if (filters is null || filters.Count == 0) return allFiles;
+        return string.Join("|", filters.Select(f => $"{f.Name} ({f.Pattern})|{f.Pattern}")) + "|" + allFiles;
     }
 
     /// <summary>Invisible topmost window that owns native dialogs so they appear in front, on the active monitor.</summary>
@@ -315,7 +316,7 @@ public sealed class UserInteraction : IUserInteraction
                     {
                         tb.SetValue(Wpf.Ui.Controls.TextBox.PlaceholderTextProperty, kind switch
                         {
-                            InputKind.Number => "Type a number", InputKind.Url => "https://", _ => "",
+                            InputKind.Number => Strings.Get("UserInteraction_TypeANumber"), InputKind.Url => "https://", _ => "",
                         });
                     }
                     Element = _text; FocusTarget = _text;

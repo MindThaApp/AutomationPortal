@@ -18,4 +18,57 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>La pausa aún no se pudo guardar. La automatización sigue en pausa hasta que se cierre Automation Portal, que intentará guardar la pausa de nuevo la próxima vez que la automatización deba ejecutarse.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>El acceso directo de este recordatorio espera a tu biblioteca hasta una hora.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Su acceso directo no se ejecutó porque fue hace más de una hora.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Recordatorio</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (perdido)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Estaba programado para el {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>Se eliminó el acceso directo de este recordatorio, por lo que no se ejecutó.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>Al iniciar sesión</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>Al iniciar sesión o cuando se inicia Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Se ejecuta una vez cada vez que se inicia Automation Portal, normalmente al iniciar sesión en Windows (active "Iniciar con Windows" en Configuración).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>La fecha y hora en que se inició Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>Ha iniciado sesión</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>Cuando el PC se despierta</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>Cuando el PC se despierta</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Se ejecuta unos segundos después de que el PC salga de suspensión o hibernación, para dar tiempo a que el Wi-Fi se vuelva a conectar.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>La fecha y hora en que se despertó</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>El PC se despertó</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>Cuando se bloquea el PC</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>Cuando se bloquea el PC</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Se ejecuta cuando bloquea Windows (Win + L) o se bloquea solo.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>La fecha y hora en que se bloqueó</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>El PC se bloqueó</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>Cuando se desbloquea el PC</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>Cuando se desbloquea el PC</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Se ejecuta cuando vuelve a iniciar sesión después de que el PC se haya bloqueado.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>La fecha y hora en que se desbloqueó</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>El PC se desbloqueó</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>Cuando llevo un tiempo ausente</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>Cuando no he usado el PC durante {minutes} minutos</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Se ejecuta cuando no toca el teclado ni el ratón durante el número de minutos que elija. Se ejecuta una vez por descanso.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Cuántos minutos ha estado ausente</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Minutos ausente</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>Ha estado ausente 1 minuto</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>Ha estado ausente {0} minutos</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>Cuando regreso</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>Cuando regreso tras estar {minutes} minutos ausente</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Se ejecuta cuando vuelve a usar el teclado o el ratón tras estar ausente al menos el número de minutos que elija.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Cuántos minutos estuvo ausente</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Bienvenido de nuevo, estuvo ausente 1 minuto</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Bienvenido de nuevo, estuvo ausente {0} minutos</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Elija una aplicación para este desencadenador.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>Se abrió {0}</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>Se cerró {0}</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>Cuando se abre una aplicación</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>Cuando se abre {app}</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Se ejecuta cuando se inicia la aplicación que elija. Si ya está abierta cuando se inicia Automation Portal, no ocurre nada hasta que la cierre y la vuelva a abrir.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>La aplicación que se abrió</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>Cuando se cierra una aplicación</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>Cuando se cierra {app}</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Se ejecuta cuando se cierra la última ventana de la aplicación que elija y la aplicación deja de ejecutarse.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>La aplicación que se cerró</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>Cuando una aplicación pasa al frente</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>Cuando {app} pasa al frente</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Se ejecuta cada vez que cambia a la aplicación que elija. No vuelve a ejecutarse mientras permanezca en ella.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>La aplicación que pasó al frente</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} pasó al frente</value></data>
 </root>

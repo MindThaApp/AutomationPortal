@@ -5,17 +5,70 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Hotkey_ShuttingDown" xml:space="preserve"><value>Automation Portal wird beendet.</value></data>
-  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} wird bereits von {1} verwendet. Wähle eine andere Tastenkombination.</value></data>
+  <data name="Hotkey_UsedByFeature" xml:space="preserve"><value>{0} wird bereits von {1} verwendet. Wählen Sie eine andere Tastenkombination.</value></data>
   <data name="Hotkey_AnotherFeature" xml:space="preserve"><value>einer anderen Funktion von Automation Portal</value></data>
-  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Eine andere App verwendet {0} bereits. Wähle eine andere Tastenkombination.</value></data>
-  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows erlaubt Automation Portal die Nutzung von {0} nicht (Fehler {1}). Wähle eine andere Tastenkombination.</value></data>
-  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Tastenkombinationen sind gerade nicht verfügbar. Starte Automation Portal neu und versuche es erneut.</value></data>
+  <data name="Hotkey_UsedByApp" xml:space="preserve"><value>Eine andere App verwendet {0} bereits. Wählen Sie eine andere Tastenkombination.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows erlaubt Automation Portal die Nutzung von {0} nicht (Fehler {1}). Wählen Sie eine andere Tastenkombination.</value></data>
+  <data name="Hotkey_Unavailable" xml:space="preserve"><value>Tastenkombinationen sind gerade nicht verfügbar. Starten Sie Automation Portal neu und versuchen Sie es erneut.</value></data>
   <data name="Hotkey_CantUse" xml:space="preserve"><value>Diese Tastenkombination kann nicht verwendet werden.</value></data>
   <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} wurde nicht abgeschlossen</value></data>
-  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Etwas ist schiefgelaufen. Öffne den Ausführungsverlauf für Details.</value></data>
+  <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Etwas ist schiefgelaufen. Öffnen Sie den Ausführungsverlauf für Details.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Fertig.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Die Verknüpfung zu dieser Erinnerung wurde nicht ausgeführt, weil eine neuere Version von Automation Portal die Erinnerung gespeichert hat. Aktualisieren Sie Automation Portal, um sie auszuführen.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Die Pause konnte noch nicht gespeichert werden. Die Automatisierung bleibt pausiert, bis Automation Portal beendet wird. Automation Portal versucht erneut, die Pause zu speichern, wenn die Automatisierung das nächste Mal laufen soll.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Die Verknüpfung dieser Erinnerung wartet bis zu einer Stunde auf Ihre Bibliothek.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Die zugehörige Verknüpfung wurde nicht ausgeführt, weil das mehr als eine Stunde her ist.</value></data>
+  <data name="ReminderService_DefaultTitle" xml:space="preserve"><value>Erinnerung</value></data>
+  <data name="ReminderService_MissedTitle" xml:space="preserve"><value>{0} (verpasst)</value></data>
+  <data name="ReminderService_WasDue" xml:space="preserve"><value>Dies war fällig am {0}.</value></data>
+  <data name="ReminderService_ShortcutDeleted" xml:space="preserve"><value>Die Verknüpfung für diese Erinnerung wurde gelöscht und daher nicht ausgeführt.</value></data>
+  <data name="SystemTrigger_SignIn_Title" xml:space="preserve"><value>Wenn ich mich anmelde</value></data>
+  <data name="SystemTrigger_SignIn_Summary" xml:space="preserve"><value>Wenn ich mich anmelde oder Automation Portal startet</value></data>
+  <data name="SystemTrigger_SignIn_Description" xml:space="preserve"><value>Wird einmal bei jedem Start von Automation Portal ausgeführt, normalerweise wenn Sie sich bei Windows anmelden (aktivieren Sie „Mit Windows starten“ in den Einstellungen).</value></data>
+  <data name="SystemTrigger_SignIn_Output" xml:space="preserve"><value>Datum und Uhrzeit des Starts von Automation Portal</value></data>
+  <data name="SystemTrigger_SignIn_Fired" xml:space="preserve"><value>Sie haben sich angemeldet</value></data>
+  <data name="SystemTrigger_Wake_Title" xml:space="preserve"><value>Wenn der PC aufwacht</value></data>
+  <data name="SystemTrigger_Wake_Summary" xml:space="preserve"><value>Wenn der PC aufwacht</value></data>
+  <data name="SystemTrigger_Wake_Description" xml:space="preserve"><value>Wird wenige Sekunden nach dem Aufwachen aus dem Energiespar- oder Ruhezustand ausgeführt, damit sich das WLAN kurz wieder verbinden kann.</value></data>
+  <data name="SystemTrigger_Wake_Output" xml:space="preserve"><value>Datum und Uhrzeit des Aufwachens</value></data>
+  <data name="SystemTrigger_Wake_Fired" xml:space="preserve"><value>Der PC ist aufgewacht</value></data>
+  <data name="SystemTrigger_Lock_Title" xml:space="preserve"><value>Wenn der PC gesperrt wird</value></data>
+  <data name="SystemTrigger_Lock_Summary" xml:space="preserve"><value>Wenn der PC gesperrt wird</value></data>
+  <data name="SystemTrigger_Lock_Description" xml:space="preserve"><value>Wird ausgeführt, wenn Sie Windows sperren (Win + L) oder es sich selbst sperrt.</value></data>
+  <data name="SystemTrigger_Lock_Output" xml:space="preserve"><value>Datum und Uhrzeit der Sperrung</value></data>
+  <data name="SystemTrigger_Lock_Fired" xml:space="preserve"><value>Der PC wurde gesperrt</value></data>
+  <data name="SystemTrigger_Unlock_Title" xml:space="preserve"><value>Wenn der PC entsperrt wird</value></data>
+  <data name="SystemTrigger_Unlock_Summary" xml:space="preserve"><value>Wenn der PC entsperrt wird</value></data>
+  <data name="SystemTrigger_Unlock_Description" xml:space="preserve"><value>Wird ausgeführt, wenn Sie sich nach einer Sperrung wieder anmelden.</value></data>
+  <data name="SystemTrigger_Unlock_Output" xml:space="preserve"><value>Datum und Uhrzeit der Entsperrung</value></data>
+  <data name="SystemTrigger_Unlock_Fired" xml:space="preserve"><value>Der PC wurde entsperrt</value></data>
+  <data name="SystemTrigger_Idle_Title" xml:space="preserve"><value>Wenn ich abwesend war</value></data>
+  <data name="SystemTrigger_Idle_Summary" xml:space="preserve"><value>Wenn ich den PC {minutes} Minuten lang nicht benutzt habe</value></data>
+  <data name="SystemTrigger_Idle_Description" xml:space="preserve"><value>Wird ausgeführt, wenn Sie Tastatur und Maus die gewählte Anzahl von Minuten nicht berührt haben. Läuft einmal pro Pause.</value></data>
+  <data name="SystemTrigger_Idle_Output" xml:space="preserve"><value>Wie viele Minuten Sie abwesend waren</value></data>
+  <data name="SystemTrigger_MinutesAway_Label" xml:space="preserve"><value>Abwesende Minuten</value></data>
+  <data name="SystemTrigger_Idle_FiredOne" xml:space="preserve"><value>Sie waren 1 Minute lang abwesend</value></data>
+  <data name="SystemTrigger_Idle_FiredMany" xml:space="preserve"><value>Sie waren {0} Minuten lang abwesend</value></data>
+  <data name="SystemTrigger_Back_Title" xml:space="preserve"><value>Wenn ich zurückkomme</value></data>
+  <data name="SystemTrigger_Back_Summary" xml:space="preserve"><value>Wenn ich nach {minutes} Minuten Abwesenheit zurück bin</value></data>
+  <data name="SystemTrigger_Back_Description" xml:space="preserve"><value>Wird ausgeführt, wenn Sie Tastatur oder Maus wieder verwenden, nachdem Sie mindestens die gewählte Anzahl von Minuten abwesend waren.</value></data>
+  <data name="SystemTrigger_Back_Output" xml:space="preserve"><value>Wie viele Minuten Sie abwesend waren</value></data>
+  <data name="SystemTrigger_Back_FiredOne" xml:space="preserve"><value>Willkommen zurück, Sie waren 1 Minute lang abwesend</value></data>
+  <data name="SystemTrigger_Back_FiredMany" xml:space="preserve"><value>Willkommen zurück, Sie waren {0} Minuten lang abwesend</value></data>
+  <data name="SystemTrigger_ChooseAppProblem" xml:space="preserve"><value>Wählen Sie eine App für diesen Auslöser.</value></data>
+  <data name="SystemTrigger_AppOpened_Fired" xml:space="preserve"><value>{0} wurde geöffnet</value></data>
+  <data name="SystemTrigger_AppClosed_Fired" xml:space="preserve"><value>{0} wurde geschlossen</value></data>
+  <data name="SystemTrigger_AppOpened_Title" xml:space="preserve"><value>Wenn eine App geöffnet wird</value></data>
+  <data name="SystemTrigger_AppOpened_Summary" xml:space="preserve"><value>Wenn {app} geöffnet wird</value></data>
+  <data name="SystemTrigger_AppOpened_Description" xml:space="preserve"><value>Wird ausgeführt, wenn die gewählte App startet. Wenn sie beim Start von Automation Portal bereits geöffnet ist, passiert nichts, bis Sie sie schließen und erneut öffnen.</value></data>
+  <data name="SystemTrigger_AppOpened_Output" xml:space="preserve"><value>Die geöffnete App</value></data>
+  <data name="SystemTrigger_AppClosed_Title" xml:space="preserve"><value>Wenn eine App geschlossen wird</value></data>
+  <data name="SystemTrigger_AppClosed_Summary" xml:space="preserve"><value>Wenn {app} geschlossen wird</value></data>
+  <data name="SystemTrigger_AppClosed_Description" xml:space="preserve"><value>Wird ausgeführt, wenn das letzte Fenster der gewählten App geschlossen wird und die App beendet wird.</value></data>
+  <data name="SystemTrigger_AppClosed_Output" xml:space="preserve"><value>Die geschlossene App</value></data>
+  <data name="SystemTrigger_AppFocused_Title" xml:space="preserve"><value>Wenn eine App in den Vordergrund kommt</value></data>
+  <data name="SystemTrigger_AppFocused_Summary" xml:space="preserve"><value>Wenn {app} in den Vordergrund kommt</value></data>
+  <data name="SystemTrigger_AppFocused_Description" xml:space="preserve"><value>Wird jedes Mal ausgeführt, wenn Sie zur gewählten App wechseln. Läuft nicht erneut, solange Sie in dieser App bleiben.</value></data>
+  <data name="SystemTrigger_AppFocused_Output" xml:space="preserve"><value>Die App, die in den Vordergrund kam</value></data>
+  <data name="SystemTrigger_AppFocused_Fired" xml:space="preserve"><value>{0} kam in den Vordergrund</value></data>
 </root>

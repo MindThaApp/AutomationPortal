@@ -28,6 +28,7 @@ public class LocalizationParityTests
         yield return new object[] { "AutomationPortal.Actions.Windows", "AutomationPortal.Actions.Windows.Strings" };
         yield return new object[] { "AutomationPortal.Ai.Windows", "AutomationPortal.Ai.Windows.Strings" };
         yield return new object[] { "AutomationPortal.Actions.Documents", "AutomationPortal.Actions.Documents.Strings" };
+        yield return new object[] { "AutomationPortal.Triggers", "AutomationPortal.Triggers.Strings" };
     }
 
     private static readonly Regex Placeholder = new(@"\{\d+(:[^}]*)?\}", RegexOptions.CultureInvariant);
