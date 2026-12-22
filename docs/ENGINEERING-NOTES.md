@@ -17,11 +17,14 @@ Things to know:
 
 ## Store files: one guard, and how to change a format
 
-Every JSON file the app keeps goes through `StoreGuard` (Core/Storage). Do not read or write one with `File.*` directly.
+The library, settings, saved keys, saved values, reminders and purge states go through `StoreGuard` (Core/Storage); smaller settings files (`ai-providers.json`, `app-ui.json`) through `GuardedJsonFile<T>`, which uses it. Do not read or write one with `File.*` directly. Run history, `appearance-before.json` and the trial and add-on markers are not covered.
 
-- Missing means empty. Locked, unreadable or newer means the file is never written and the person gets one message. Damaged means the bytes are copied to `<file>.corrupt-<time>` before anything replaces it, and the damaged file never becomes the `.bak`.
-- `secrets.dat` is stricter: a file that can't be unlocked may be whole for another Windows account, so it is never replaced or copied, and no message holds a key.
-- `CheckBeforeWrite` looks at the file again right before a save, because a synced folder or a second copy of the app may have changed it since it was loaded.
+- Missing means empty. Locked, unreadable or newer means the file is never written and the person gets one message. Damaged means the bytes are copied to `<file>.corrupt-<time>` before anything replaces it, and the `.bak` from before is kept as `<file>.before-damage-<time>`, because the second save after the damage would write over it.
+- `secrets.dat` is stricter: a file that can't be unlocked may be whole for another Windows account, so it is never replaced or copied, and no message holds a key. The only way on is `StartAgain`, which renames it after the person agreed.
+- Each store remembers a hash of the bytes it last read or wrote. When the file is different at the next save, something else wrote it: the store reads it again and makes the change to that. If the very item being changed was changed elsewhere too, the save is refused once and the new version is shown.
+- A file that was there and is now missing keeps what is in memory (a sync client may be replacing it). When the whole library folder is gone, nothing is saved until it is back, and the watcher is made again.
+- "Couldn't read it" is an error, never "nothing there": `ISecretStore.Get` and `IKeyValueStore.Get` throw. A caller that used a default instead would reset a counter or replace a key.
+- `IShortcutLibrary.WhyReadOnly` and `ISecretStore.LoadError` give the sentence for turning off a control that couldn't save.
 - A purge that can't read its `purge-state.dat` removes nothing.
 
 To change a format:
