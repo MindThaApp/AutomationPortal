@@ -119,7 +119,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
         UiThread = new DispatcherUiThread(Dispatcher);
         var ranBefore = File.Exists(basePaths.SettingsFile);
-        Settings = new JsonSettingsStore(basePaths);
+        Settings = _settingsStore = new JsonSettingsStore(basePaths);
+        _basePaths = basePaths;
         AppearanceRevert = new AppearanceRevert(basePaths);
         // A library that isn't where it was is looked for and asked about, never made again without a word. A throwaway root may hold only settings.
         Paths = basePaths.ForSettings(Settings.Current, ranBefore && !_customDataRoot);
@@ -146,6 +147,9 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         UiSettings.MigrateHotkeys(Settings);
 
         LibraryStore = new JsonShortcutLibrary(Paths, Actions);
+        // Locked by a backup or virus scan at sign-in, say: use the library as soon as the settings can say where it is.
+        if (Paths.SettingsProblem == SettingsLoadProblem.CantRead)
+            _settingsTimer = new Timer(_ => { try { LookForLibraryAgain(); } catch (Exception ex) { AppLog.Write("Settings: " + ex.Message); } }, null, 5000, 5000);
         foreach (var problem in LibraryStore.LoadErrors) AppLog.Write("Library: " + problem);
         History = new JsonlRunHistory(Paths);
         Reminders = new ReminderStore(Paths);
@@ -208,6 +212,9 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     }
 
     private bool _customDataRoot, _noGlobalInput;
+    private JsonSettingsStore _settingsStore = null!;
+    private AutomationPortalPaths _basePaths = null!;
+    private Timer? _settingsTimer;
     internal bool IsCustomDataRoot => _customDataRoot;
     /// <summary>True when the marker file sits beside the exe: data in <c>Data</c> next to it. A real session, not a developer mode.</summary>
     internal bool IsPortable { get; private set; }
@@ -500,6 +507,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     {
         try { _trialTimer?.Stop(); } catch { }
         try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
+        try { _settingsTimer?.Dispose(); _settingsTimer = null; } catch { }
         try { Runs.CancelAll(); } catch { }
         try { _portalTools?.Dispose(); } catch { }
         try { TriggerHost.Dispose(); } catch { }
@@ -538,6 +546,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         try { _trialTimer?.Stop(); } catch { }
         try { Tray?.Dispose(); } catch { }
         try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
+        try { _settingsTimer?.Dispose(); _settingsTimer = null; } catch { }
         try { Runs.CancelAll(); } catch { }
         try { Notifications.Dispose(); } catch { }
         try { _portalTools?.Dispose(); } catch { }

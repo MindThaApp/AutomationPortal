@@ -3738,4 +3738,8 @@ Die van jou opslaan? De andere versie blijft als kopie bewaard.</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>De laatste goede sleutels zijn terug. Het andere bestand is bewaard als "{0}". Heb je als laatste een sleutel gewijzigd, voeg die dan opnieuw toe.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Maak op een werk-pc eerst verbinding met het bedrijfsnetwerk en probeer het opnieuw: misschien gaan de sleutels nog open. Als je het oude bestand zijn naam teruggeeft, werkt het weer als voorheen.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Deze snelkoppeling is intussen verwijderd, dus er is niets gewijzigd.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Je bibliotheek kan nog niet worden geopend</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Deze bibliotheek gebruiken</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Opent de bibliotheek in de map hierboven</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Probeert je instellingen opnieuw te lezen</value></data>
 </root>

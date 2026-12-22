@@ -3738,4 +3738,8 @@ Spara din? Den andra versionen sparas som en kopia.</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>De senaste fungerande nycklarna är tillbaka. Den andra filen sparades som "{0}". Om du nyss ändrade en nyckel, lägg till den igen.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>På en jobbdator: anslut först till jobbnätverket och försök igen, nycklarna kanske går att öppna ändå. Om du ger den gamla filen sitt namn tillbaka fungerar den som förut.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Den här genvägen togs bort under tiden, så ingenting ändrades.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Ditt bibliotek kan inte öppnas än</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Använd det här biblioteket</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Öppnar biblioteket i mappen som visas ovan</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Försöker läsa dina inställningar igen</value></data>
 </root>

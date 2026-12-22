@@ -9,13 +9,13 @@ namespace AutomationPortal.App.Services;
 public static class LibraryRecovery
 {
     /// <summary>True when the folder holds a library. Anything else is not taken for one: it would look like an empty library.</summary>
-    internal static bool HoldsLibrary(string folder) => Directory.Exists(Path.Combine(folder, "shortcuts"));
+    internal static bool HoldsLibrary(string folder) => AutomationPortalPaths.HoldsLibrary(folder);
 
     /// <summary>
-    /// Where a new library goes: the place where it should be when that is the app's own default folder; otherwise a folder in the app's own
-    /// data that holds nothing yet. Never the missing place itself then: a drive that comes back would hide it, or the two would mix.
+    /// Where a new library goes: a folder in the app's own data that holds nothing yet, which is the default one when that is gone or empty.
+    /// Never a missing place the person chose: a drive that comes back would hide it, or the two would mix.
     /// </summary>
-    internal static string NewFolder(AutomationPortalPaths paths, bool chosen) => chosen ? paths.NewLibraryFolder() : paths.LibraryFolder;
+    internal static string NewFolder(AutomationPortalPaths paths) => paths.NewLibraryFolder();
 
     public static async Task UseFolderAsync(AppHost host, Window? owner, string folder)
     {
@@ -29,23 +29,24 @@ public static class LibraryRecovery
         if (await CantSaveSettingsAsync(host, owner)) return;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_Choose_Message", folder), Strings.Get("LibraryPage_Missing_Choose_Ok"))) return;
         // As in Settings: automations of a library that is taken over never start on their own.
-        host.Settings.Update(s => { s.LibraryFolder = folder; s.AutomationsPaused = true; });
+        host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; });
         host.Restart();
     }
 
     public static async Task StartNewAsync(AppHost host, Window? owner)
     {
-        var chosen = !string.IsNullOrWhiteSpace(host.Settings.Current.LibraryFolder);
-        var folder = NewFolder(host.Paths, chosen);
-        if (chosen && await CantSaveSettingsAsync(host, owner)) return;
+        var folder = NewFolder(host.Paths);
+        // The place this app looks in already: then nothing has to be remembered.
+        var here = host.Paths.SettingsProblem == SettingsLoadProblem.None && string.Equals(Path.GetFullPath(folder), Path.GetFullPath(host.Paths.LibraryFolder), StringComparison.OrdinalIgnoreCase);
+        if (!here && await CantSaveSettingsAsync(host, owner)) return;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_New_Title"), Strings.Format("LibraryPage_Missing_New_Message", folder), Strings.Get("LibraryPage_Missing_New_Ok"), cancelIsDefault: true)) return;
         // The old folder may have come back while the question was open.
-        if (Directory.Exists(host.Paths.LibraryFolder)) { host.LibraryStore.Reload(); return; }
+        if (host.Paths.SettingsProblem == SettingsLoadProblem.None && HoldsLibrary(host.Paths.LibraryFolder)) { host.LibraryStore.Reload(); return; }
         try
         {
-            if (!chosen) { host.LibraryStore.CreateLibraryFolder(); return; }
+            if (here) { host.LibraryStore.CreateLibraryFolder(); return; }
             Directory.CreateDirectory(Path.Combine(folder, "shortcuts"));
-            host.Settings.Update(s => s.LibraryFolder = folder);
+            host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; });
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
         {
@@ -59,7 +60,7 @@ public static class LibraryRecovery
     private static async Task<bool> CantSaveSettingsAsync(AppHost host, Window? owner)
     {
         if (host.Settings.LoadProblem is not (SettingsLoadProblem.CantRead or SettingsLoadProblem.NewerVersion)) return false;
-        await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_Title"), host.Settings.LoadError ?? "");
+        await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_NotReady_Title"), host.Settings.LoadError ?? "");
         return true;
     }
 }

@@ -201,7 +201,11 @@ public partial class LibraryPage : UserControl, IAppPage
             RecentlyDeletedCount: recentlyDeletedCount,
             HideStartHere: _host.Settings.Current.HideStartHere,
             LibraryMissing: _host.LibraryStore.IsLibraryMissing,
-            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Shortcuts)));
+            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Shortcuts),
+            FolderState: _host.LibraryStore.FolderState,
+            SettingsProblem: _host.Paths.SettingsProblem,
+            LibraryFolder: _host.Paths.LibraryFolder,
+            FolderHoldsLibrary: _host.LibraryStore.IsLibraryMissing && AutomationPortalPaths.HoldsLibrary(_host.Paths.LibraryFolder)));
 
         // Keep existing view models so a running spinner survives a reload.
         var keep = new HashSet<Guid>(list.Select(s => s.Id));
@@ -336,8 +340,11 @@ public partial class LibraryPage : UserControl, IAppPage
         EmptyButtons.Visibility = Visibility.Visible;
         EmptyClearSearchButton.Visibility = Visibility.Collapsed;
         EmptyShowAllButton.Visibility = Visibility.Collapsed;
-        var missing = model.State == LibraryPageState.LibraryMissing;
-        foreach (var b in new FrameworkElement[] { MissingRetryButton, MissingChooseButton, MissingNewButton, MissingText }) b.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
+        var missing = model.Missing is not null;
+        foreach (var (b, show) in new (FrameworkElement, bool?)[]
+                 { (MissingText, missing), (MissingRetryButton, model.Missing?.ShowRetry), (MissingUseButton, model.Missing?.ShowUseThis), (MissingChooseButton, model.Missing?.ShowChoose), (MissingNewButton, model.Missing?.ShowNew) })
+            b.Visibility = show == true ? Visibility.Visible : Visibility.Collapsed;
+        MissingChooseButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.ChooseFolder ? ControlAppearance.Primary : ControlAppearance.Secondary;
         EmptyText.Visibility = missing ? Visibility.Collapsed : Visibility.Visible;
         EmptyGalleryButton.Visibility = Visibility.Visible;
         EmptyGalleryButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.BrowseGallery ? ControlAppearance.Primary : ControlAppearance.Secondary;
@@ -356,8 +363,10 @@ public partial class LibraryPage : UserControl, IAppPage
         {
             case LibraryPageState.LibraryMissing:
                 EmptyIcon.Symbol = SymbolRegular.FolderProhibited24;
-                EmptyTitle.Text = Strings.Get("LibraryPage_Missing_Title");
-                MissingText.Text = Strings.Format("LibraryPage_Missing_Text", _host.Paths.LibraryFolder);
+                EmptyTitle.Text = model.Missing!.Title;
+                MissingText.Text = model.Missing.Text;
+                MissingRetryButton.ToolTip = model.Missing.RetryTooltip;
+                System.Windows.Automation.AutomationProperties.SetHelpText(MissingRetryButton, model.Missing.RetryTooltip);
                 EmptyGalleryButton.Visibility = Visibility.Collapsed;
                 EmptyCreateButton.Visibility = Visibility.Collapsed;
                 EmptyDescribeButton.Visibility = Visibility.Collapsed;
@@ -394,9 +403,11 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async void OnMissingRetry(object sender, RoutedEventArgs e)
     {
-        await Task.Run(() => _host.LibraryStore.Reload());
-        if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, Strings.Get("LibraryPage_Missing_Title"), _host.Paths.LibraryFolder, null, null);
+        await Task.Run(() => _host.LookForLibraryAgain());
+        if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "", null, null);
     }
+
+    private async void OnMissingUse(object sender, RoutedEventArgs e) => await LibraryRecovery.UseFolderAsync(_host, Main, _host.Paths.LibraryFolder);
 
     private async void OnMissingChoose(object sender, RoutedEventArgs e)
     {

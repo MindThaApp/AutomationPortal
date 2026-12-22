@@ -3738,4 +3738,8 @@ Ihre speichern? Die andere Fassung wird als Kopie aufbewahrt.</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Die letzten guten Schlüssel sind wieder da. Die andere Datei wurde als „{0}“ aufbewahrt. Falls Sie zuletzt einen Schlüssel geändert haben, fügen Sie ihn erneut hinzu.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Auf einem Firmen-PC: Verbinden Sie sich zuerst mit dem Firmennetzwerk und versuchen Sie es erneut, vielleicht lassen sich die Schlüssel doch öffnen. Wenn Sie die alte Datei zurückbenennen, funktioniert sie wie zuvor.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Diese Verknüpfung wurde inzwischen gelöscht, daher wurde nichts geändert.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Ihre Bibliothek kann noch nicht geöffnet werden</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Diese Bibliothek verwenden</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Öffnet die Bibliothek im oben gezeigten Ordner</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Versucht erneut, Ihre Einstellungen zu lesen</value></data>
 </root>

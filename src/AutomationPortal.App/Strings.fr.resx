@@ -3738,4 +3738,8 @@ Enregistrer la vôtre ? L'autre version est gardée en copie.</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Les dernières bonnes clés sont rétablies. L'autre fichier a été gardé sous « {0} ». Si vous veniez de changer une clé, ajoutez-la de nouveau.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Sur un PC professionnel, connectez-vous d'abord au réseau de l'entreprise et réessayez : les clés peuvent encore s'ouvrir. Si vous redonnez son nom à l'ancien fichier, il fonctionne comme avant.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Ce raccourci a été supprimé entre-temps ; rien n'a été modifié.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Votre bibliothèque ne peut pas encore être ouverte</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Utiliser cette bibliothèque</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Ouvre la bibliothèque du dossier indiqué ci-dessus</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Essaie de relire vos paramètres</value></data>
 </root>

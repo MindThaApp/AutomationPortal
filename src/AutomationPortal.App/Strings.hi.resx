@@ -3738,4 +3738,8 @@
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>आख़िरी सही कुंजियाँ वापस आ गई हैं। दूसरी फ़ाइल "{0}" नाम से रखी गई है। अगर आपने हाल में कोई कुंजी बदली थी, तो उसे फिर से जोड़ें।</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>काम वाले PC पर पहले काम के नेटवर्क से जुड़कर फिर कोशिश करें: कुंजियाँ शायद अब भी खुल जाएँ। पुरानी फ़ाइल का नाम वापस पहले जैसा कर दें, तो वह पहले की तरह काम करेगी।</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>इस बीच यह शॉर्टकट हटा दिया गया, इसलिए कुछ भी नहीं बदला गया।</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>आपकी लाइब्रेरी अभी नहीं खोली जा सकती</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>यह लाइब्रेरी इस्तेमाल करें</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>ऊपर दिखाए गए फ़ोल्डर की लाइब्रेरी खोलता है</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>आपकी सेटिंग फिर से पढ़ने की कोशिश करता है</value></data>
 </root>

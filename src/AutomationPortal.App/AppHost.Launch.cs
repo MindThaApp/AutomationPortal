@@ -67,6 +67,28 @@ public sealed partial class AppHost
         };
     }
 
+    private readonly object _lookGate = new();
+
+    /// <summary>Looks for the library folder again and, when it was the settings that couldn't be read, reads those first. Not on the UI thread: a locked file takes a moment.</summary>
+    internal void LookForLibraryAgain()
+    {
+        lock (_lookGate)
+        {
+            if (IsExiting) return;
+            if (Paths.SettingsProblem == SettingsLoadProblem.None) { LibraryStore.Reload(); return; }
+            var readable = _settingsStore.TryAgain();
+            switch (Logic.LibraryStart.After(readable, Paths, _basePaths.ForSettings(_settingsStore.Current, ranBefore: true)))
+            {
+                case Logic.LibraryStart.Next.UseLibrary: LibraryStore.SettingsWereRead(); break;
+                // Everything was built around the wrong folder. Nothing was opened, so there is nothing to lose.
+                case Logic.LibraryStart.Next.Restart: Dispatcher.BeginInvoke(() => { if (!IsExiting) Restart(); }); break;
+                default: return;
+            }
+            _settingsTimer?.Dispose();
+            _settingsTimer = null;
+        }
+    }
+
     private void ShowDiagnostic(string message) =>
         Dispatcher.BeginInvoke(() => Notifications.Show(Strings.Get("AppHost_AutomationPortalHadA"), message));
 

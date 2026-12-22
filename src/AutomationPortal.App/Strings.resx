@@ -1520,4 +1520,8 @@ Save yours? The other version is kept as a copy.</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>The last good keys are back. The other file was kept as "{0}". If you changed a key last, add it again.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>On a work PC, connect to the work network and try again first: the keys may still open. If you rename the old file back, it works as before.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>This shortcut was deleted meanwhile, so nothing was changed.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Your library can't be opened yet</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Use this library</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Opens the library in the folder shown above</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Tries to read your settings again</value></data>
 </root>

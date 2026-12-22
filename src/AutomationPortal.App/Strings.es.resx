@@ -3738,4 +3738,8 @@ La tuya es:
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Las últimas claves válidas han vuelto. El otro archivo se guardó como "{0}". Si lo último que hiciste fue cambiar una clave, añádela otra vez.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>En un PC del trabajo, conéctate primero a la red del trabajo e inténtalo de nuevo: puede que las claves aún se abran. Si devuelves su nombre al archivo antiguo, funciona como antes.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Este acceso directo se eliminó mientras tanto, así que no se cambió nada.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Tu biblioteca aún no se puede abrir</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Usar esta biblioteca</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Abre la biblioteca de la carpeta indicada arriba</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Intenta leer tu configuración de nuevo</value></data>
 </root>
