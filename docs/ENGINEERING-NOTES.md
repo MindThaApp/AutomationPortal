@@ -40,3 +40,15 @@ To change a format:
 - A new optional field needs nothing: older versions keep fields they don't know (`ExtraFields`). Do this whenever an older version can safely ignore the field.
 - If an older version must not run or edit the item (a new limit, a new kind of step value), raise `CurrentSchemaVersion` on that type. Older versions then show it read-only. Lists carry the version on their items; `secrets.dat`, `saved-values.json` and the purge states carry a number called `schemaVersion` on the root object.
 - Versions released before this guard do not check, so they can still write over a newer file.
+
+## High contrast: never change WindowBackdropType on a window that has a handle
+
+- In Windows high contrast, setting `FluentWindow.WindowBackdropType` after the window has a handle rebuilds the window
+  chrome (Wpf.Ui `SetWindowChrome`) and throws "The provided DependencyObject is not a context for this Freezable". From a
+  Loaded handler that aborts the Loaded pass and leaves the main window blank. `HighContrast.ApplyBackdrop` removes the
+  material with `WindowBackdrop.RemoveBackdrop` and binds `Background` to `ApplicationBackgroundBrush` instead; the type
+  only changes outside high contrast.
+- `WindowBackgroundManager.UpdateBackground` leaves a fixed light or dark brush as a local value. In high contrast call
+  `HighContrast.ApplyBackdrop` after it, or the window stays light under black cards.
+- `HighContrast.Override` lets tests treat high contrast as on or off; it does not change Windows' system colours, so the
+  real look (and the chrome failure itself) can only be checked in a real high contrast session.
