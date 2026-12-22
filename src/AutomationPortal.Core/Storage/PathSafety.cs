@@ -42,7 +42,7 @@ public static class PathSafety
 
     /// <summary>True for anything inside a folder named like the one <see cref="BackupKeeper"/> keeps backups in. Folder triggers ignore it.</summary>
     public static bool IsInOwnBackupFolder(string path) =>
-        path.Split('\\', '/').SkipLast(1).Any(seg => seg.Equals(BackupKeeper.FolderName, StringComparison.OrdinalIgnoreCase));
+        path.Split('\\', '/').Any(seg => seg.Equals(BackupKeeper.FolderName, StringComparison.OrdinalIgnoreCase));
 
     internal static bool IsProtected(string? path, IReadOnlyCollection<string> protectedFolders)
     {
@@ -240,7 +240,18 @@ public static class PathSafety
         {
             writeTemp(temp);
             written = true;
-            if (File.Exists(full)) File.Replace(temp, full, backupPath, ignoreMetadataErrors: true);
+            // The new version is on disk before it takes the original's place.
+            using (var flush = new FileStream(temp, FileMode.Open, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete)) flush.Flush(flushToDisk: true);
+            if (File.Exists(full))
+            {
+                try { File.Replace(temp, full, backupPath, ignoreMetadataErrors: true); }
+                // Replace can fail after the original was already moved out of the way (the new version still under its temp name):
+                // put the new version in the original's place rather than leave nothing there.
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && !File.Exists(full) && File.Exists(temp))
+                {
+                    File.Move(temp, full, overwrite: false);
+                }
+            }
             else File.Move(temp, full);
         }
         catch

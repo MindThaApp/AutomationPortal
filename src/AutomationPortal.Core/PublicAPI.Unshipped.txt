@@ -470,3 +470,13 @@ AutomationPortal.Core.AppearanceSnapshot.AccentPreset.init -> void
 AutomationPortal.Core.AppearanceSnapshot.AppearanceSnapshot(AutomationPortal.Core.ThemeSetting Theme, AutomationPortal.Core.AccentMode AccentMode, string AccentPreset, AutomationPortal.Core.MaterialSetting Material, AutomationPortal.Core.CornerStyle CornerStyle, AutomationPortal.Core.Density Density, int TextScale, AutomationPortal.Core.MotionSetting MotionMode, AutomationPortal.Core.TileLook TileLook, AutomationPortal.Core.TileSize TileSize, AutomationPortal.Core.TileColouring TileColouring) -> void
 AutomationPortal.Core.AppearanceSnapshot.ApplyTo(AutomationPortal.Core.AppSettings s) -> void
 static AutomationPortal.Core.AppearanceSnapshot.Of(AutomationPortal.Core.AppSettings s) -> AutomationPortal.Core.AppearanceSnapshot
+AutomationPortal.Core.BackupKeeper
+AutomationPortal.Core.BackupKeeper.BackupKeeper(System.Func<string, bool> recycle, System.TimeProvider clock = null) -> void
+AutomationPortal.Core.BackupKeeper.Begin(string path) -> AutomationPortal.Core.BackupKeeper.Ticket
+AutomationPortal.Core.BackupKeeper.Ticket
+AutomationPortal.Core.BackupKeeper.Ticket.Commit() -> void
+AutomationPortal.Core.BackupKeeper.Ticket.Created.get -> System.Collections.Generic.IReadOnlyList<string>
+AutomationPortal.Core.BackupKeeper.Ticket.Rollback() -> void
+const AutomationPortal.Core.BackupKeeper.DailyToKeep = 14 -> int
+const AutomationPortal.Core.BackupKeeper.FolderName = "Automation Portal backups" -> string
+static AutomationPortal.Core.PathSafety.IsInOwnBackupFolder(string path) -> bool
