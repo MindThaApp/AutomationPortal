@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Ett objekt som inte kan hamna i papperskorgen lämnas som det är.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>flyttades delvis till {0}, stannade kvar: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>flyttade en mapp delvis</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>flyttade {0} mappar delvis</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>kunde inte bekräfta 1 fil i papperskorgen</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>kunde inte bekräfta {0} filer i papperskorgen</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>slutade vänta på att 1 fil skulle nå papperskorgen</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>slutade vänta på att {0} filer skulle nå papperskorgen</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>borta, inte bekräftad i papperskorgen</value>
   </data>

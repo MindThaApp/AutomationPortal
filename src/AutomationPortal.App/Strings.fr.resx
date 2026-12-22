@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Un élément qui ne peut pas aller dans la Corbeille est laissé tel quel.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>déplacé en partie vers {0}, restés sur place : {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>a déplacé un dossier en partie</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>a déplacé {0} dossiers en partie</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>n'a pas pu confirmer 1 fichier dans la Corbeille</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>n'a pas pu confirmer {0} fichiers dans la Corbeille</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>a cessé d'attendre l'arrivée de 1 fichier dans la Corbeille</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>a cessé d'attendre l'arrivée de {0} fichiers dans la Corbeille</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>disparu, non confirmé dans la Corbeille</value>
   </data>

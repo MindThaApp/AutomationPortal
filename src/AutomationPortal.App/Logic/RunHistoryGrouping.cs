@@ -41,6 +41,7 @@ public static class RunHistoryGrouping
             var what = c.Kind switch
             {
                 FileChangeKind.Moved => "moved to " + folder,
+                FileChangeKind.MovedPartly => Strings.Format("RunHistory_MovedPartly", folder, c.Stayed ?? 0),
                 FileChangeKind.Renamed => "renamed from " + (c.From is { Length: > 0 } f ? System.IO.Path.GetFileName(f) : "its old name"),
                 FileChangeKind.Created => "created in " + folder,
                 FileChangeKind.Recycled => "sent to the Recycle Bin",

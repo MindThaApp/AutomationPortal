@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Geri Dönüşüm Kutusu'na gidemeyen bir öğe olduğu gibi bırakılır.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>kısmen {0} konumuna taşındı, kalan: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>bir klasörü kısmen taşıdı</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>{0} klasörü kısmen taşıdı</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>1 dosyayı Geri Dönüşüm Kutusu'nda doğrulayamadı</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>{0} dosyayı Geri Dönüşüm Kutusu'nda doğrulayamadı</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>1 dosyanın Geri Dönüşüm Kutusu'na ulaşmasını beklemeyi bıraktı</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>{0} dosyanın Geri Dönüşüm Kutusu'na ulaşmasını beklemeyi bıraktı</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>artık yok, Geri Dönüşüm Kutusu'nda doğrulanmadı</value>
   </data>

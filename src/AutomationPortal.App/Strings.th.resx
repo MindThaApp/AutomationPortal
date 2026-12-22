@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>รายการที่ไปที่ถังขยะไม่ได้จะถูกปล่อยไว้ตามเดิม</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>ย้ายไปที่ {0} บางส่วน ยังอยู่ที่เดิม: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>ย้ายโฟลเดอร์บางส่วน</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>ย้าย {0} โฟลเดอร์บางส่วน</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>ยืนยันไม่ได้ว่า 1 ไฟล์อยู่ในถังขยะ</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>ยืนยันไม่ได้ว่า {0} ไฟล์อยู่ในถังขยะ</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>หยุดรอให้ 1 ไฟล์ไปถึงถังขยะ</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>หยุดรอให้ {0} ไฟล์ไปถึงถังขยะ</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>หายไปแล้ว ยังไม่ยืนยันว่าอยู่ในถังขยะ</value>
   </data>

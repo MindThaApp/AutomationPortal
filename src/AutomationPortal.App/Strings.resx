@@ -193,6 +193,13 @@
   <data name="RunHistoryActions_ThisShortcutNeedsSomething" xml:space="preserve"><value>This shortcut needs something to work on, and Run History doesn't keep that. Run it from your library or Quick Run instead.</value></data>
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve"><value>Run this shortcut again.</value></data>
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve"><value>An item that can't go to the Recycle Bin is left as it is.</value></data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve"><value>moved to {0} in part, stayed behind: {1}</value></data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve"><value>moved a folder in part</value></data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>moved {0} folders in part</value></data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve"><value>couldn't confirm 1 file in the Recycle Bin</value></data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve"><value>couldn't confirm {0} files in the Recycle Bin</value></data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve"><value>stopped waiting for 1 file to reach the Recycle Bin</value></data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve"><value>stopped waiting for {0} files to reach the Recycle Bin</value></data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve"><value>gone, not confirmed in the Recycle Bin</value></data>
   <data name="RunHistory_RecycleUnfinished" xml:space="preserve"><value>may be in the Recycle Bin</value></data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve"><value>These changes were already undone.</value></data>
