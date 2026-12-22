@@ -128,10 +128,18 @@
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>อ่านคีย์ที่บันทึกไว้ได้ จึงไม่ต้องเริ่มใหม่</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": รายการนี้ถูกลบบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่นในระหว่างนั้น การเปลี่ยนแปลงของคุณจึงไม่ถูกบันทึก</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>ไม่พบโฟลเดอร์คลังของคุณ จึงแสดงทางลัดไม่ได้และไม่มีการบันทึกสิ่งใด เชื่อมต่อไดรฟ์อีกครั้งหรือนำโฟลเดอร์กลับมาที่เดิม หรือเลือกสิ่งที่จะทำในทางลัดทั้งหมด</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>โฟลเดอร์คลังของคุณกลับมาแล้ว แต่เนื้อหาต่างออกไป สิ่งที่เคยอยู่ที่นี่ถูกเก็บไว้: ทางลัดที่เปลี่ยนอยู่ในประวัติเวอร์ชัน ส่วนที่หายไปอยู่ในรายการที่ลบล่าสุด</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>โฟลเดอร์คลังของคุณกลับมาแล้ว แต่เนื้อหาต่างออกไป สิ่งที่เคยอยู่ที่นี่ถูกเก็บไว้ ทางลัดที่เปลี่ยนอยู่ในประวัติเวอร์ชัน</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>รายการอื่น ๆ ถูกเก็บไว้ในชื่อ {0}</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>มีบางอย่างใน "{0}" ถูกเปลี่ยนที่นี่และที่อื่นพร้อมกัน การเปลี่ยนแปลงของคุณถูกบันทึกแล้ว อีกเวอร์ชันหนึ่งถูกเก็บไว้ในชื่อ "{1}"</value></data>
   <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" ถูกเปลี่ยนที่นี่และที่อื่นพร้อมกัน การเปลี่ยนแปลงของคุณถูกบันทึกแล้ว อีกเวอร์ชันหนึ่งอยู่ในประวัติเวอร์ชัน</value></data>
   <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" ถูกเปลี่ยนที่อื่นในระหว่างนั้น และเก็บเวอร์ชันนั้นไว้ไม่ได้ การเปลี่ยนแปลงของคุณจึงยังไม่ถูกบันทึก ลองอีกครั้งในอีกสักครู่</value></data>
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows ปลดล็อกคีย์ที่บันทึกไว้ไม่ได้ในขณะนี้ Automation Portal จึงจะไม่เปลี่ยนคีย์ ลงชื่อเข้าใช้อีกครั้งหรือเชื่อมต่อเครือข่ายที่ทำงานแล้วลองใหม่</value></data>
+  <data name="StoreGuard_LibraryNotInFolder" xml:space="preserve"><value>โฟลเดอร์คลังของคุณยังอยู่ แต่คลังของคุณไม่อยู่ในนั้น อาจยังซิงค์อยู่ จะบันทึกอะไรไม่ได้จนกว่าคลังจะกลับมา</value></data>
+  <data name="StoreGuard_LibraryComingBack" xml:space="preserve"><value>โฟลเดอร์คลังของคุณกลับมาแล้ว Automation Portal จะใช้โฟลเดอร์นี้อีกครั้งเมื่อไม่มีอะไรเข้ามาเพิ่ม จนกว่าจะถึงตอนนั้นจะบันทึกอะไรไม่ได้</value></data>
+  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>โฟลเดอร์คลังของคุณกลับมาแล้ว แต่ Automation Portal เก็บสำเนาของสิ่งที่เคยอยู่ที่นี่ไม่ได้ จึงยังไม่ใช้โฟลเดอร์นี้ ตรวจสอบว่าไดรฟ์ไม่เต็มและไม่ได้เป็นแบบอ่านอย่างเดียว</value></data>
+  <data name="StoreGuard_LibraryUnknownCantRead" xml:space="preserve"><value>ขณะนี้อ่านการตั้งค่าของคุณไม่ได้ Automation Portal จึงไม่รู้ว่าคลังของคุณอยู่ที่ไหน จนกว่าจะอ่านได้ จะไม่มีการทำงานอัตโนมัติและไม่มีการบันทึกสิ่งใด ปิดโปรแกรมที่เปิด settings.json อยู่</value></data>
+  <data name="StoreGuard_LibraryUnknownNewer" xml:space="preserve"><value>การตั้งค่าของคุณถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า เวอร์ชันนี้จึงไม่รู้ว่าคลังของคุณอยู่ที่ไหน ไม่มีการทำงานอัตโนมัติและไม่มีการบันทึกสิ่งใด อัปเดต Automation Portal เพื่อใช้คลังของคุณที่นี่</value></data>
+  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>ไฟล์การตั้งค่าของคุณเสียหาย Automation Portal จึงไม่แน่ใจว่าคลังของคุณอยู่ที่ไหน จะไม่มีการทำงานอัตโนมัติและไม่มีการบันทึกสิ่งใดจนกว่าคุณจะเลือกคลังในทางลัดทั้งหมด</value></data>
+  <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>ดูเหมือนว่าคลังของคุณถูกเปลี่ยนบนพีซีสองเครื่องพร้อมกัน และแอปซิงค์สร้างสำเนาไว้: {0} Automation Portal จะไม่แตะต้องสำเนานี้ หากสิ่งที่คุณบันทึกไว้หายไป อาจอยู่ในสำเนานั้น</value></data>
+  <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>ทางลัดเหล่านี้ไม่ได้กลับมาพร้อมโฟลเดอร์คลังของคุณ ตอนนี้จึงอยู่ในรายการที่ลบล่าสุด: {0}</value></data>
 </root>

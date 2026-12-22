@@ -241,4 +241,18 @@ public sealed class StoreEditBaseTests : IDisposable
         fail = false;
         Assert.Equal("placeholder", store.Get("a"));   // it came back by itself
     }
+
+    [Fact]
+    public void Keys_file_that_stays_locked_for_long_costs_one_full_wait_and_then_short_ones_again()
+    {
+        PutKeys("", "{\"a\":\"placeholder\"}");
+        var store = new DpapiSecretStore(Paths);
+        using var held = new FileStream(Paths.SecretsFile, FileMode.Open, FileAccess.Read, FileShare.None);
+        _ = store.LoadProblem;
+        Thread.Sleep(5200);
+        _ = store.LoadProblem;   // a full round again
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        for (var i = 0; i < 3; i++) Assert.Equal(SettingsLoadProblem.CantRead, store.LoadProblem);
+        Assert.True(watch.ElapsedMilliseconds < 500, $"{watch.ElapsedMilliseconds} ms");
+    }
 }

@@ -56,7 +56,8 @@ public class StorageSafetyTests : IDisposable
         lib.Save(Make("X"));
         Directory.Delete(Paths.ShortcutsFolder, true);
         lib.Reload();
-        Assert.Empty(lib.All);
+        Assert.Single(lib.All);   // without that folder it isn't a library, so it says nothing about what was deleted
+        Assert.True(lib.IsLibraryMissing);
     }
 
     [Fact]

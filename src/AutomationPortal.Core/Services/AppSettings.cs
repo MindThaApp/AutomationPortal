@@ -99,6 +99,9 @@ public sealed class AppSettings
     public string? HomeCity { get; set; }
     // Library (null = default %APPDATA%\Automation Portal\Library)
     public string? LibraryFolder { get; set; }
+    /// <summary>Set when settings.json couldn't be used, so it isn't known where the library is: nothing is opened or run until it is. <see cref="LibraryFolder"/> is only a guess then.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public SettingsLoadProblem LibraryUnknown { get; set; }
     // Actions
     public bool ShowAdvancedActions { get; set; }
     public AiModelTier AiModel { get; set; } = AiModelTier.Best;

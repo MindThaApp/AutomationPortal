@@ -128,10 +128,18 @@
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>保存したキーは読み取れるため、やり直す必要はありません。</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>「{0}」: この項目は別の PC またはプログラムで削除されたため、変更は保存されませんでした。</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>ライブラリのフォルダーが見つからないため、ショートカットを表示できず、何も保存されません。ドライブを接続し直すかフォルダーを元に戻すか、「すべてのショートカット」で操作を選んでください。</value></data>
-  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>ライブラリのフォルダーが戻りましたが、内容が異なります。以前の内容は残しています。変更されたショートカットはバージョン履歴に、見つからないものは「最近削除した項目」にあります。</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>ライブラリのフォルダーが戻りましたが、内容が異なります。以前の内容は残しています。変更されたショートカットはバージョン履歴にあります。</value></data>
   <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>その他の一覧は {0} として残しました。</value></data>
   <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>「{0}」の内容がここと別の場所で同時に変更されました。あなたの変更は保存されました。もう一方の版は「{1}」として残しました。</value></data>
   <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>「{0}」がここと別の場所で同時に変更されました。あなたの変更は保存されました。もう一方の版はバージョン履歴にあります。</value></data>
   <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>「{0}」は別の場所で変更されましたが、その版を残せませんでした。そのため、あなたの変更はまだ保存されていません。少し待ってからもう一度お試しください。</value></data>
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows が今は保存したキーを開けないため、Automation Portal は変更しません。サインインし直すか、職場のネットワークに接続して、もう一度お試しください。</value></data>
+  <data name="StoreGuard_LibraryNotInFolder" xml:space="preserve"><value>ライブラリのフォルダーはありますが、中にライブラリがありません。まだ同期中の可能性があります。戻るまで何も保存できません。</value></data>
+  <data name="StoreGuard_LibraryComingBack" xml:space="preserve"><value>ライブラリのフォルダーが戻りました。新しいファイルが届かなくなり次第、Automation Portal は再びこのフォルダーを使います。それまでは何も保存できません。</value></data>
+  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>ライブラリのフォルダーが戻りましたが、以前の内容のコピーを保存できないため、Automation Portal はまだこのフォルダーを使っていません。ドライブの空き容量不足や読み取り専用でないか確認してください。</value></data>
+  <data name="StoreGuard_LibraryUnknownCantRead" xml:space="preserve"><value>現在、設定を読み取れないため、Automation Portal はライブラリの場所がわかりません。読み取れるまで、オートメーションは実行されず、何も保存されません。settings.json を開いているものを閉じてください。</value></data>
+  <data name="StoreGuard_LibraryUnknownNewer" xml:space="preserve"><value>設定が新しいバージョンの Automation Portal で保存されたため、このバージョンではライブラリの場所がわかりません。オートメーションは実行されず、何も保存されません。ここでライブラリを使うには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>設定ファイルが破損していたため、Automation Portal はライブラリの場所を特定できません。「すべてのショートカット」で選ぶまで、オートメーションは実行されず、何も保存されません。</value></data>
+  <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>ライブラリが 2 台の PC で同時に変更され、同期アプリがコピーを作成したようです: {0}。Automation Portal はこのコピーに手を加えません。保存したものが見当たらない場合は、そのコピーの中にあるかもしれません。</value></data>
+  <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>次のショートカットはライブラリのフォルダーと一緒に戻らなかったため、「最近削除した項目」に移しました: {0}。</value></data>
 </root>
