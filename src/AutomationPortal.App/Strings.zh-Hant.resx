@@ -2997,27 +2997,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 個釘選捷徑正在執行。</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter 執行      Tab 輸入文字      Ctrl+Enter 編輯      Shift+Enter 預覽      Esc 關閉</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter 執行      Tab 輸入其他文字      Ctrl+Enter 編輯      Shift+Enter 預覽      Esc 關閉</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>輸入內容後按 Enter      Backspace 返回      Esc 關閉</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>選取的文字：{0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>正在為 {0} 輸入內容。按 Enter 執行。</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>正在詢問 {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>無法取得回答。請再試一次或清除搜尋。</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>回答已就緒。複製它或按 Esc 關閉。</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>你的資料庫中還沒有捷徑。建立一個即可從這裡執行。</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>沒有符合「{0}」的項目。請嘗試其他搜尋或清除方塊。</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>找不到項目。請嘗試其他搜尋。</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>選取的文字已就緒 — {0} 個相符的捷徑。</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 筆結果已就緒。</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} 筆結果已就緒。</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>新增捷徑</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>開啟編輯器以建立你的第一個捷徑</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>清除搜尋</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>清除搜尋方塊並顯示所有捷徑</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>尚無可複製的回答</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>請等待回答完成後再複製</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>由於要求失敗，因此沒有可複製的回答</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>檢視快速鍵</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>跳至鍵盤區段以選擇其他快速鍵。</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>檢視位置</value></data>
@@ -3036,49 +3036,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>所有設定皆已啟用。</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>正在移除連結與資料…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>正在更新「最近刪除」...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>沒有最近刪除的捷徑。已刪除的捷徑會在這裡保留 {0} 天。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 個已損毀的捷徑無法還原。你可以將它永久刪除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>{0} 個已損毀的捷徑無法還原。你可以將它們永久刪除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>共 {1} 個捷徑，其中 {0} 個可還原；{2} 個已損毀，不會自動移除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>1 個捷徑會在此電腦上保留 {0} 天，之後永久移除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>{0} 個捷徑會在此電腦上保留 {1} 天，之後永久移除。</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>永久刪除「最近刪除」中的所有捷徑。</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>沒有可清空的項目。「最近刪除」已經是空的。</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>清空前請等待目前的操作完成。</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>請等待目前的操作完成。</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>將這個捷徑還原到你的資料庫。</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>已儲存的複本已損毀，無法還原。</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>無法還原這個捷徑。</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>永久移除這個捷徑。此操作無法復原。</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>尚無可用的捷徑或命令。</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">

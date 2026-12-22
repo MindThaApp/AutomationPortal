@@ -2997,27 +2997,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>اختصار مثبت واحد قيد التشغيل.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter تشغيل      Tab إدخال نص      Ctrl+Enter تحرير      Shift+Enter معاينة      Esc إغلاق</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter تشغيل      Tab كتابة نص آخر      Ctrl+Enter تحرير      Shift+Enter معاينة      Esc إغلاق</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>اكتب المدخلات ثم اضغط Enter      Backspace رجوع      Esc إغلاق</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>النص المحدد: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>تتم كتابة المدخلات لـ {0}. اضغط Enter للتشغيل.</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>جارٍ سؤال {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>تعذر الحصول على إجابة. حاول مرة أخرى أو امسح البحث.</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>الإجابة جاهزة. انسخها أو اضغط Esc للإغلاق.</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>لا توجد اختصارات في مكتبتك بعد. أنشئ واحدًا لتشغيله من هنا.</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>لا شيء يطابق "{0}". جرّب بحثًا آخر أو امسح المربع.</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>لم يتم العثور على شيء. جرّب بحثًا آخر.</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>النص المحدد جاهز — {0} من الاختصارات المطابقة.</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>نتيجة واحدة جاهزة.</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} من النتائج جاهزة.</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>اختصار جديد</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>افتح المحرر لإنشاء اختصارك الأول</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>مسح مربع البحث وإظهار كل الاختصارات</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>لا توجد إجابة لنسخها بعد</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>انتظر حتى تكتمل الإجابة قبل النسخ</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>لا توجد إجابة لنسخها لأن الطلب فشل</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>مراجعة الاختصارات</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>انتقل إلى قسم لوحة المفاتيح لاختيار اختصار مختلف.</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>مراجعة الموقع</value></data>
@@ -3036,49 +3036,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>جميع الإعدادات نشطة.</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>جارٍ إزالة الروابط والبيانات…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>جارٍ تحديث المحذوفة مؤخرًا...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>لا توجد اختصارات محذوفة مؤخرًا. تبقى الاختصارات المحذوفة هنا لمدة {0} يومًا.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>لا يمكن استعادة اختصار تالف واحد. يمكنك حذفه نهائيًا.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>لا يمكن استعادة {0} من الاختصارات التالفة. يمكنك حذفها نهائيًا.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>يمكن استعادة {0} من أصل {1} اختصارًا؛ {2} منها تالفة ولن تُزال تلقائيًا.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>يُحتفظ باختصار واحد على هذا الكمبيوتر لمدة {0} يومًا قبل الإزالة النهائية.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>يُحتفظ بـ {0} من الاختصارات على هذا الكمبيوتر لمدة {1} يومًا قبل الإزالة النهائية.</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>حذف جميع الاختصارات في المحذوفة مؤخرًا نهائيًا.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>لا يوجد ما يُفرغ. المحذوفة مؤخرًا فارغة بالفعل.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>انتظر حتى ينتهي الإجراء الحالي قبل الإفراغ.</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>انتظر حتى ينتهي الإجراء الحالي.</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>استعادة هذا الاختصار إلى مكتبتك.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>تعذرت الاستعادة لأن النسخة المحفوظة تالفة.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>لا يمكن استعادة هذا الاختصار.</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>إزالة هذا الاختصار نهائيًا. لا يمكن التراجع عن ذلك.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>لا تتوفر اختصارات أو أوامر بعد.</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">
