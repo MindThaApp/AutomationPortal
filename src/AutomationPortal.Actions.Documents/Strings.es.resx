@@ -865,7 +865,7 @@
     <value>Eliminar {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Envía archivos o carpetas a la Papelera de reciclaje, desde donde todavía puedes recuperarlos. Activa "Eliminar de forma permanente" para saltarte la Papelera de reciclaje.</value>
+    <value>Envía archivos o carpetas a la Papelera de reciclaje, desde donde todavía puedes recuperarlos. Activa "Eliminar de forma permanente" para saltarte la Papelera de reciclaje. Cuando la Papelera de reciclaje está llena, Windows elimina de forma definitiva los elementos más antiguos.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Archivos eliminados</value>
@@ -1258,7 +1258,7 @@
     <value>Enviar el '{0}' nuevo de {1} a la Papelera de reciclaje, si no ha cambiado desde la ejecución. Restaura tú el anterior desde la Papelera de reciclaje.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' de {1} se envió a la Papelera de reciclaje. Restáuralo tú desde allí.</value>
+    <value>'{0}' de {1} se envió a la Papelera de reciclaje. Restáuralo tú desde allí, salvo que Windows lo haya eliminado para hacer sitio.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' en {1} se eliminó de forma permanente y no se puede recuperar.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Se ha dejado como está: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>Se ha copiado '{0}' en '{1}', pero el original de '{2}' se cambió o se volvió a guardar durante el traslado, así que se ha dejado allí. La copia es la versión anterior a ese cambio.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Comprobando la copia de '{0}': {1} %</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Siguen allí: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Siguen allí: {0} y {1} más.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Una ejecución se interrumpió mientras reemplazaba '{0}' en {1}. La versión anterior ha recuperado su nombre.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Una ejecución se interrumpió mientras reemplazaba '{0}' en {1}. La versión anterior está en {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Esta ejecución ha enviado a la Papelera de reciclaje más de lo que cabe, así que Windows puede haber eliminado ya los primeros elementos de forma definitiva. Revisa la Papelera ahora si todavía los necesitas.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>No se han eliminado {0} de {1} elementos:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' de {1} ya no está, pero Windows no ha confirmado que fuera a la Papelera de reciclaje. Búscalo allí.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' de {1} iba camino de la Papelera de reciclaje cuando la ejecución dejó de esperar. Búscalo en los dos sitios.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>En la Papelera de reciclaje se llama '{0}'. Restáuralo y cámbiale el nombre a '{1}'.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>No encontrado.</value>

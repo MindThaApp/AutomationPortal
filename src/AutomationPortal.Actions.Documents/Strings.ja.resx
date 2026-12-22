@@ -865,7 +865,7 @@
     <value>{files} を削除</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>ファイルやフォルダーをごみ箱に移動します。ごみ箱から元に戻せます。「完全に削除する」をオンにすると、ごみ箱を経由しません。</value>
+    <value>ファイルやフォルダーをごみ箱に移動します。ごみ箱から元に戻せます。「完全に削除する」をオンにすると、ごみ箱を経由しません。ごみ箱がいっぱいになると、Windows は最も古い項目を完全に削除します。</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>削除したファイル</value>
@@ -1258,7 +1258,7 @@
     <value>実行後に変更されていなければ、{1} の新しい '{0}' をごみ箱に移動します。以前のものは、ごみ箱からご自身で復元してください。</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>{1} の '{0}' はごみ箱に移動しました。そこからご自身で復元してください。</value>
+    <value>{1} の '{0}' はごみ箱に移動しました。空きを作るために Windows が削除していなければ、そこからご自身で復元してください。</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} の '{0}' は完全に削除されたため、元に戻せません。</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>そのままにしました: {0}。</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>'{0}' を '{1}' にコピーしましたが、移動中に '{2}' の元のファイルが変更または再保存されたため、そのまま残しました。コピーはその前のバージョンです。</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>'{0}' のコピーを確認しています: {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>残っているもの: {0}。</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>残っているもの: {0} ほか {1} 件。</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>{1} の '{0}' を置き換えている途中で実行が中断されました。以前のバージョンは元の名前に戻りました。</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>{1} の '{0}' を置き換えている途中で実行が中断されました。以前のバージョンは {2} にあります。</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>この実行でごみ箱の容量を超える量を移動したため、最初の項目は Windows によって既に完全に削除された可能性があります。まだ必要な場合は、今すぐごみ箱を確認してください。</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{1} 個中 {0} 個の項目が削除されませんでした:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1} の '{0}' はなくなりましたが、ごみ箱に移動したことを Windows が確認できませんでした。ごみ箱の中を探してください。</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>実行が待機をやめたとき、{1} の '{0}' はごみ箱に移動している途中でした。両方の場所を探してください。</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>ごみ箱では '{0}' という名前です。復元してから、名前を '{1}' に変更してください。</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>見つかりません。</value>

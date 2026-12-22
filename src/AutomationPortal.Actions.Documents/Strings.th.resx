@@ -865,7 +865,7 @@
     <value>ลบ {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>ส่งไฟล์หรือโฟลเดอร์ไปที่ถังขยะ ซึ่งคุณยังกู้คืนได้ เปิด "ลบถาวร" เพื่อข้ามถังขยะ</value>
+    <value>ส่งไฟล์หรือโฟลเดอร์ไปที่ถังขยะ ซึ่งคุณยังกู้คืนได้ เปิด "ลบถาวร" เพื่อข้ามถังขยะ เมื่อถังขยะเต็ม Windows จะลบรายการที่เก่าที่สุดถาวร</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>ไฟล์ที่ลบแล้ว</value>
@@ -1258,7 +1258,7 @@
     <value>ส่ง '{0}' ใหม่ใน {1} ไปที่ถังขยะ หากไม่มีการเปลี่ยนแปลงนับจากการทำงานครั้งนั้น ส่วนเวอร์ชันก่อนหน้าโปรดกู้คืนจากถังขยะด้วยตัวเอง</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' จาก {1} ไปอยู่ในถังขยะแล้ว โปรดกู้คืนจากที่นั่นด้วยตัวเอง</value>
+    <value>'{0}' จาก {1} ไปอยู่ในถังขยะแล้ว โปรดกู้คืนจากที่นั่นด้วยตัวเอง เว้นแต่ Windows ลบไปแล้วเพื่อเพิ่มพื้นที่ว่าง</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' ใน {1} ถูกลบถาวรและเอากลับมาไม่ได้</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>ปล่อยไว้ตามเดิม: {0}</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>คัดลอก '{0}' ไปที่ '{1}' แล้ว แต่ต้นฉบับใน '{2}' ถูกแก้ไขหรือบันทึกใหม่ระหว่างการย้าย จึงปล่อยไว้ที่เดิม สำเนานี้คือเวอร์ชันก่อนหน้านั้น</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบสำเนาของ '{0}': {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>ยังอยู่ที่เดิม: {0}</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>ยังอยู่ที่เดิม: {0} และอีก {1} รายการ</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>การทำงานหยุดกลางคันขณะแทนที่ '{0}' ใน {1} เวอร์ชันก่อนหน้าได้ชื่อเดิมคืนแล้ว</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>การทำงานหยุดกลางคันขณะแทนที่ '{0}' ใน {1} เวอร์ชันก่อนหน้าอยู่ที่ {2}</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>การทำงานครั้งนี้ส่งรายการไปที่ถังขยะมากกว่าที่ถังขยะเก็บได้ Windows จึงอาจลบรายการแรกๆ ถาวรไปแล้ว หากยังต้องการ โปรดตรวจสอบถังขยะตอนนี้</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>ไม่ได้ลบ {0} จาก {1} รายการ:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' จาก {1} หายไปแล้ว แต่ Windows ไม่ได้ยืนยันว่าไปที่ถังขยะ โปรดหาที่นั่น</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' จาก {1} กำลังไปที่ถังขยะตอนที่การทำงานหยุดรอ โปรดหาทั้งสองที่</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>ในถังขยะมีชื่อว่า '{0}' โปรดกู้คืน แล้วเปลี่ยนชื่อเป็น '{1}'</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>ไม่พบ</value>
