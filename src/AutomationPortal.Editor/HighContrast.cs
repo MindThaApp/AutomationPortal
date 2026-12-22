@@ -40,9 +40,16 @@ public static class HighContrast
         {
             if (Active)
             {
+                var first = !MadeSolid.TryGetValue(window, out _);
                 MadeSolid.AddOrUpdate(window, true);
-                if (window.WindowBackdropType != WindowBackdropType.None) WindowBackdrop.RemoveBackdrop(window);
-                window.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, WindowBackgroundKey);
+                Solidify(window);
+                if (first)
+                {
+                    // The library turns the background transparent when it applies the material (on SourceInitialized and later in
+                    // the first layout pass); go solid again after those.
+                    window.SourceInitialized += (_, _) => { if (Active) Solidify(window); };
+                    window.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle, () => { if (Active) Solidify(window); });
+                }
             }
             else if (MadeSolid.TryGetValue(window, out _))
             {
@@ -54,6 +61,19 @@ public static class HighContrast
         catch (Exception ex)
         {
             Log?.Invoke("High contrast: the window backdrop could not be changed; the window stays as it is. " + ex);
+        }
+    }
+
+    private static void Solidify(FluentWindow window)
+    {
+        try
+        {
+            if (window.WindowBackdropType != WindowBackdropType.None) WindowBackdrop.RemoveBackdrop(window);
+            window.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, WindowBackgroundKey);
+        }
+        catch (Exception ex)
+        {
+            Log?.Invoke("High contrast: the window could not be made solid; it stays as it is. " + ex);
         }
     }
 
