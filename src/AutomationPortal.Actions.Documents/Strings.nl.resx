@@ -1201,7 +1201,7 @@
     <value>PDF's</value>
   </data>
   <data name="FileKindFilter_Label_Spreadsheets" xml:space="preserve">
-    <value>Spreadsheets</value>
+    <value>Rekenbladen</value>
   </data>
   <data name="FileKindFilter_Label_Presentations" xml:space="preserve">
     <value>Presentaties</value>
