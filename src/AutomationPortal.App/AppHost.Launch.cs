@@ -181,6 +181,16 @@ public sealed partial class AppHost
         Task.Run(() => { try { TempSweeper.Sweep(Paths); } catch (Exception ex) { AppLog.Write("Temp sweep: " + ex.Message); } });
         Task.Run(() =>
         {
+            // A replace that was cut short last time: the old file gets its name back and the user is told where it is.
+            try
+            {
+                var told = AutomationPortal.Actions.Documents.ReplacedItems.Recover(new FileJournal(Paths));
+                if (told.Count > 0) Dispatcher.BeginInvoke(() => Notifications.Show(Strings.Get("App_AutomationPortal"), string.Join("\n", told)));
+            }
+            catch (Exception ex) { AppLog.Write("Interrupted replace: " + ex.Message); }
+        });
+        Task.Run(() =>
+        {
             try { var n = LibraryStore.RecentlyDeleted.Purge(DateTimeOffset.Now); if (n > 0) AppLog.Write($"Recently deleted: removed {n} item(s) older than {RecentlyDeleted.KeepFor.Days} days."); }
             catch (Exception ex) { AppLog.Write("Recently deleted cleanup: " + ex.Message); }
             try { var n = LibraryStore.Versions.Purge(DateTimeOffset.Now); if (n > 0) AppLog.Write($"Version history: removed {n} old version(s)."); }
