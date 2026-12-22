@@ -12,8 +12,8 @@ public static class RunHistoryGrouping
     public static string DayLabel(DateTime day, DateTime today)
     {
         var gap = (today.Date - day.Date).Days;
-        if (gap <= 0) return "Today";
-        if (gap == 1) return "Yesterday";
+        if (gap <= 0) return Strings.Get("RunHistory_Today");
+        if (gap == 1) return Strings.Get("RunHistory_Yesterday");
         if (gap < 7) return day.ToString("dddd", System.Globalization.CultureInfo.CurrentCulture);
         return day.ToString("d MMMM yyyy", System.Globalization.CultureInfo.CurrentCulture);
     }
@@ -40,16 +40,16 @@ public static class RunHistoryGrouping
             var folder = System.IO.Path.GetDirectoryName(c.Path.TrimEnd('\\', '/')) ?? "";
             var what = c.Kind switch
             {
-                FileChangeKind.Moved => "moved to " + folder,
+                FileChangeKind.Moved => Strings.Format("RunHistory_MovedTo", folder),
                 FileChangeKind.MovedPartly => Strings.Format("RunHistory_MovedPartly", folder, c.Stayed ?? 0),
-                FileChangeKind.Renamed => "renamed from " + (c.From is { Length: > 0 } f ? System.IO.Path.GetFileName(f) : "its old name"),
-                FileChangeKind.Created => "created in " + folder,
-                FileChangeKind.Recycled => "sent to the Recycle Bin",
-                FileChangeKind.Deleted => "deleted",
+                FileChangeKind.Renamed => c.From is { Length: > 0 } f ? Strings.Format("RunHistory_RenamedFrom", System.IO.Path.GetFileName(f)) : Strings.Get("RunHistory_RenamedFromOldName"),
+                FileChangeKind.Created => Strings.Format("RunHistory_CreatedIn", folder),
+                FileChangeKind.Recycled => Strings.Get("RunHistory_Recycled"),
+                FileChangeKind.Deleted => Strings.Get("RunHistory_Deleted"),
                 FileChangeKind.GoneUnconfirmed => Strings.Get("RunHistory_GoneUnconfirmed"),
                 FileChangeKind.RecycleUnfinished => Strings.Get("RunHistory_RecycleUnfinished"),
-                FileChangeKind.Replaced => "replaced in " + folder,
-                _ => "changed in " + folder,
+                FileChangeKind.Replaced => Strings.Format("RunHistory_ReplacedIn", folder),
+                _ => Strings.Format("RunHistory_ChangedIn", folder),
             };
             return new FileChangeRow(string.IsNullOrEmpty(name) ? c.Path : name, what, c.Path);
         }).ToList();

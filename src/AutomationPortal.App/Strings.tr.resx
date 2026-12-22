@@ -3778,4 +3778,39 @@ Sizinki kaydedilsin mi? Diğer sürüm kopya olarak saklanır.</value></data>
 {0}
 
 Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimdi kullanabilirsiniz.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>“{0}” {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>hiçbir dosyayı değiştirmedi</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} ve {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>1 dosya oluşturdu</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>{0} dosya oluşturdu</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>1 dosyayı taşıdı</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>{0} dosyayı taşıdı</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>1 dosyayı yeniden adlandırdı</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>{0} dosyayı yeniden adlandırdı</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>1 dosyayı Geri Dönüşüm Kutusu'na gönderdi</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>{0} dosyayı Geri Dönüşüm Kutusu'na gönderdi</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>1 dosyayı kalıcı olarak sildi</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>{0} dosyayı kalıcı olarak sildi</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>1 dosyayı yenisiyle değiştirdi</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>{0} dosyayı yenisiyle değiştirdi</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>1 dosyada değişiklik yaptı</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>{0} dosyada değişiklik yaptı</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Geri alındı</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Değişiklik geri alındı.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>{0} değişikliğin tümü geri alındı.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Hiçbir şey geri alınmadı</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{1} değişiklikten {0} tanesi geri alındı</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Geri alınmayanlar:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…ve {0} tane daha. Tam liste için ayrıntılara bakın.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Bugün</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Dün</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>{0} konumuna taşındı</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>eski adı: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>eski adından yeniden adlandırıldı</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>{0} içinde oluşturuldu</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>Geri Dönüşüm Kutusu'na gönderildi</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>silindi</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} içinde yenisiyle değiştirildi</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde düzenlendi</value></data>
 </root>

@@ -3778,4 +3778,39 @@
 {0}
 
 अगर यह अभी सिंक हो रहा है, तो रद्द करें और पूरा होने तक रुकें। अगर आपके पास कोई शॉर्टकट नहीं था, तो आप इसे अभी इस्तेमाल कर सकते हैं।</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}": {1}।</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>कोई फ़ाइल नहीं बदली</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} और {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>1 फ़ाइल बनाई</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>{0} फ़ाइलें बनाईं</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>1 फ़ाइल स्थानांतरित की</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>{0} फ़ाइलें स्थानांतरित कीं</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>1 फ़ाइल का नाम बदला</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>{0} फ़ाइलों के नाम बदले</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>1 फ़ाइल रीसायकल बिन में भेजी</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>{0} फ़ाइलें रीसायकल बिन में भेजीं</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>1 फ़ाइल हमेशा के लिए हटाई</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>{0} फ़ाइलें हमेशा के लिए हटाईं</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>1 फ़ाइल को नई फ़ाइल से बदला</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>{0} फ़ाइलों को नई फ़ाइलों से बदला</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>1 फ़ाइल में बदलाव किया</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>{0} फ़ाइलों में बदलाव किया</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>पूर्ववत किया गया</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>बदलाव पूर्ववत किया गया।</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>सभी {0} बदलाव पूर्ववत किए गए।</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>कुछ भी पूर्ववत नहीं हुआ</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{1} में से {0} बदलाव पूर्ववत किए गए</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>पूर्ववत नहीं हुआ:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…और {0} और। पूरी सूची के लिए विवरण देखें।</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>आज</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>कल</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>{0} में ले जाया गया</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>पुराना नाम: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>नाम बदला गया</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>{0} में बनाया गया</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>रीसायकल बिन में भेजा गया</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>हटाया गया</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} में नए से बदला गया</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} में बदलाव किया गया</value></data>
 </root>

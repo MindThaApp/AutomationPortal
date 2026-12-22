@@ -3778,4 +3778,39 @@ Die van jou opslaan? De andere versie blijft als kopie bewaard.</value></data>
 {0}
 
 Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had je geen snelkoppelingen, dan kun je de map nu gebruiken.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>‘{0}’ {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>heeft geen bestanden gewijzigd</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} en {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>heeft 1 bestand gemaakt</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>heeft {0} bestanden gemaakt</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>heeft 1 bestand verplaatst</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>heeft {0} bestanden verplaatst</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>heeft 1 bestand hernoemd</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>heeft {0} bestanden hernoemd</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>heeft 1 bestand naar de prullenbak gestuurd</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>heeft {0} bestanden naar de prullenbak gestuurd</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>heeft 1 bestand definitief verwijderd</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>heeft {0} bestanden definitief verwijderd</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>heeft 1 bestand vervangen</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>heeft {0} bestanden vervangen</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>heeft 1 bestand gewijzigd</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>heeft {0} bestanden gewijzigd</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Ongedaan gemaakt</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>De wijziging is ongedaan gemaakt.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Alle {0} wijzigingen zijn ongedaan gemaakt.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Er is niets ongedaan gemaakt</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{0} van {1} wijzigingen ongedaan gemaakt</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Niet ongedaan gemaakt:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…en nog {0}. Zie de details voor de volledige lijst.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Vandaag</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Gisteren</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>verplaatst naar {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>hernoemd van {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>hernoemd van de oude naam</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>gemaakt in {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>naar de prullenbak gestuurd</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>verwijderd</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>vervangen in {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>gewijzigd in {0}</value></data>
 </root>

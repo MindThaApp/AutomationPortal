@@ -3778,4 +3778,39 @@ Salvare la tua? L'altra versione viene conservata come copia.</value></data>
 {0}
 
 Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi scorciatoie, puoi usarla ora.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>«{0}» {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>non ha modificato alcun file</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} e {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>ha creato 1 file</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>ha creato {0} file</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>ha spostato 1 file</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>ha spostato {0} file</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>ha rinominato 1 file</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>ha rinominato {0} file</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>ha inviato 1 file al Cestino</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>ha inviato {0} file al Cestino</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>ha eliminato 1 file definitivamente</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>ha eliminato {0} file definitivamente</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>ha sostituito 1 file</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>ha sostituito {0} file</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>ha modificato 1 file</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>ha modificato {0} file</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Annullato</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>La modifica è stata annullata.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Tutte le {0} modifiche sono state annullate.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Non è stato annullato nulla</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Annullate {0} modifiche su {1}</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Non annullato:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…e altri {0}. L'elenco completo è nei dettagli.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Oggi</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Ieri</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>spostato in {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>rinominato da {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>rinominato dal vecchio nome</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>creato in {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>inviato al Cestino</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminato</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>sostituito in {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificato in {0}</value></data>
 </root>

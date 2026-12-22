@@ -3778,4 +3778,39 @@ Lưu bản của bạn? Phiên bản kia được giữ thành bản sao.</value
 {0}
 
 Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu trước đây bạn không có phím tắt, bạn có thể dùng ngay.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>“{0}” {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>không thay đổi tệp nào</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} và {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>đã tạo 1 tệp</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>đã tạo {0} tệp</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>đã di chuyển 1 tệp</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>đã di chuyển {0} tệp</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>đã đổi tên 1 tệp</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>đã đổi tên {0} tệp</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>đã gửi 1 tệp vào Thùng rác</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>đã gửi {0} tệp vào Thùng rác</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>đã xóa vĩnh viễn 1 tệp</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>đã xóa vĩnh viễn {0} tệp</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>đã thay thế 1 tệp</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>đã thay thế {0} tệp</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>đã thay đổi 1 tệp</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>đã thay đổi {0} tệp</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Đã hoàn tác</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Thay đổi đã được hoàn tác.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Tất cả {0} thay đổi đã được hoàn tác.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Không có gì được hoàn tác</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Đã hoàn tác {0}/{1} thay đổi</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Chưa hoàn tác:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…và {0} mục khác. Xem chi tiết để có danh sách đầy đủ.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Hôm qua</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>đã di chuyển tới {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>tên cũ: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>đã đổi tên</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>đã tạo trong {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>đã gửi vào Thùng rác</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>đã xóa</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>đã thay thế trong {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>đã thay đổi trong {0}</value></data>
 </root>

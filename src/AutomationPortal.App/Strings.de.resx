@@ -3778,4 +3778,39 @@ Ihre speichern? Die andere Fassung wird als Kopie aufbewahrt.</value></data>
 {0}
 
 Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig ist. Wenn Sie keine Verknüpfungen hatten, können Sie ihn jetzt verwenden.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>„{0}“ {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>hat keine Dateien geändert</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} und {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>hat 1 Datei erstellt</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>hat {0} Dateien erstellt</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>hat 1 Datei verschoben</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>hat {0} Dateien verschoben</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>hat 1 Datei umbenannt</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>hat {0} Dateien umbenannt</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>hat 1 Datei in den Papierkorb verschoben</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>hat {0} Dateien in den Papierkorb verschoben</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>hat 1 Datei endgültig gelöscht</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>hat {0} Dateien endgültig gelöscht</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>hat 1 Datei ersetzt</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>hat {0} Dateien ersetzt</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>hat 1 Datei geändert</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>hat {0} Dateien geändert</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Rückgängig gemacht</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Die Änderung wurde rückgängig gemacht.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Alle {0} Änderungen wurden rückgängig gemacht.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Nichts wurde rückgängig gemacht</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{0} von {1} Änderungen rückgängig gemacht</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Nicht rückgängig gemacht:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…und {0} weitere. Die vollständige Liste steht in den Details.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Heute</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Gestern</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>verschoben nach {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>umbenannt von {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>vom alten Namen umbenannt</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>erstellt in {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>in den Papierkorb verschoben</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>gelöscht</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersetzt in {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>geändert in {0}</value></data>
 </root>

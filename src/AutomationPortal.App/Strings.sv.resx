@@ -3778,4 +3778,39 @@ Spara din? Den andra versionen sparas som en kopia.</value></data>
 {0}
 
 Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om du inte hade några genvägar kan du använda den nu.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>”{0}” {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>ändrade inga filer</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} och {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>skapade 1 fil</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>skapade {0} filer</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>flyttade 1 fil</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>flyttade {0} filer</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>bytte namn på 1 fil</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>bytte namn på {0} filer</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>skickade 1 fil till papperskorgen</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>skickade {0} filer till papperskorgen</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>tog bort 1 fil permanent</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>tog bort {0} filer permanent</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>ersatte 1 fil</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>ersatte {0} filer</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>ändrade 1 fil</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>ändrade {0} filer</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Ångrat</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Ändringen har ångrats.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Alla {0} ändringar har ångrats.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Inget ångrades</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{0} av {1} ändringar ångrades</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Inte ångrat:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…och {0} till. Se detaljerna för hela listan.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>I dag</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>I går</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>flyttad till {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>namnbytt från {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>namnbytt från sitt gamla namn</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>skapad i {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>skickad till papperskorgen</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>borttagen</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersatt i {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>ändrad i {0}</value></data>
 </root>

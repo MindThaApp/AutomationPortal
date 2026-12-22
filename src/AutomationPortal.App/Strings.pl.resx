@@ -3778,4 +3778,39 @@ Zapisać Twoją? Druga wersja zostanie zachowana jako kopia.</value></data>
 {0}
 
 Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrótów nie było, możesz użyć go teraz.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>„{0}” {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>nie zmienił żadnych plików</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} i {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>utworzył 1 plik</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>utworzone pliki: {0}</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>przeniósł 1 plik</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>przeniesione pliki: {0}</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>zmienił nazwę 1 pliku</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>pliki ze zmienioną nazwą: {0}</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>przeniósł 1 plik do Kosza</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>pliki przeniesione do Kosza: {0}</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>trwale usunął 1 plik</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>trwale usunięte pliki: {0}</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>zastąpił 1 plik</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>zastąpione pliki: {0}</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>zmienił 1 plik</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>zmienione pliki: {0}</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Cofnięto</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Zmiana została cofnięta.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Wszystkie zmiany zostały cofnięte ({0}).</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Nic nie zostało cofnięte</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Cofnięto zmiany: {0} z {1}</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Nie cofnięto:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…i jeszcze {0}. Pełna lista jest w szczegółach.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Dzisiaj</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Wczoraj</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>przeniesiono do {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>dawniej {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>zmieniono nazwę</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>utworzono w {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>przeniesiono do Kosza</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
 </root>

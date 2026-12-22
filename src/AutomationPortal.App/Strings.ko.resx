@@ -3778,4 +3778,39 @@
 {0}
 
 아직 동기화 중이면 취소하고 끝날 때까지 기다리세요. 원래 바로 가기가 없었다면 지금 사용할 수 있습니다.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>'{0}': {1}</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>파일을 변경하지 않음</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>파일 1개를 만듦</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>파일 {0}개를 만듦</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>파일 1개를 이동함</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>파일 {0}개를 이동함</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>파일 1개의 이름을 바꿈</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>파일 {0}개의 이름을 바꿈</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>파일 1개를 휴지통으로 보냄</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>파일 {0}개를 휴지통으로 보냄</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>파일 1개를 영구 삭제함</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>파일 {0}개를 영구 삭제함</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>파일 1개를 대체함</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>파일 {0}개를 대체함</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>파일 1개를 변경함</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>파일 {0}개를 변경함</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>실행 취소됨</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>변경 내용을 되돌렸습니다.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>변경 내용 {0}개를 모두 되돌렸습니다.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>되돌린 항목 없음</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>변경 내용 {1}개 중 {0}개를 되돌림</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>되돌리지 못함:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…외 {0}개. 전체 목록은 자세히 보기에서 확인하세요.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>오늘</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>어제</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>{0}(으)로 이동됨</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>이전 이름: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>이름이 바뀜</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>{0}에 만들어짐</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>휴지통으로 보내짐</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>삭제됨</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0}에서 대체됨</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0}에서 변경됨</value></data>
 </root>

@@ -3778,4 +3778,39 @@
 {0}
 
 Если она ещё синхронизируется, нажмите «Отмена» и дождитесь окончания. Если ярлыков у вас не было, её можно использовать сейчас.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>«{0}» {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>не изменил ни одного файла</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} и {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>создал 1 файл</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>создал файлы: {0}</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>переместил 1 файл</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>переместил файлы: {0}</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>переименовал 1 файл</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>переименовал файлы: {0}</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>отправил 1 файл в корзину</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>отправил файлы в корзину: {0}</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>удалил 1 файл навсегда</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>удалил файлы навсегда: {0}</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>заменил 1 файл</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>заменил файлы: {0}</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>изменил 1 файл</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>изменил файлы: {0}</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Отменено</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Изменение отменено.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Все изменения отменены ({0}).</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Ничего не отменено</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Отменено изменений: {0} из {1}</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Не отменено:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…и ещё {0}. Полный список — в подробностях.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Сегодня</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Вчера</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>перемещён в {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>прежнее имя: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>переименован</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>создан в {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>отправлен в корзину</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>удалён</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>заменён в {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>изменён в {0}</value></data>
 </root>

@@ -3778,4 +3778,39 @@
 {0}
 
 如果它仍在同步，請取消並等待同步完成。如果您原本沒有捷徑，現在就可以使用。</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>「{0}」{1}。</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>沒有變更任何檔案</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0}和{1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>建立了 1 個檔案</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>建立了 {0} 個檔案</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>移動了 1 個檔案</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>移動了 {0} 個檔案</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>重新命名了 1 個檔案</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>重新命名了 {0} 個檔案</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>將 1 個檔案移到資源回收筒</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>將 {0} 個檔案移到資源回收筒</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>永久刪除了 1 個檔案</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>永久刪除了 {0} 個檔案</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>取代了 1 個檔案</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>取代了 {0} 個檔案</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>變更了 1 個檔案</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>變更了 {0} 個檔案</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>已復原</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>已復原該變更。</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>已復原全部 {0} 項變更。</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>沒有復原任何內容</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>已復原 {0} 項變更（共 {1} 項）</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>未復原：</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…還有 {0} 項。完整清單請查看詳細資料。</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>今天</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>昨天</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>已移到 {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>原名稱：{0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>已重新命名</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>建立於 {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>已移到資源回收筒</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>已刪除</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被取代</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被變更</value></data>
 </root>

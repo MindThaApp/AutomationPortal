@@ -3778,4 +3778,39 @@
 {0}
 
 إذا كان لا يزال قيد المزامنة، فألغِ وانتظر حتى تنتهي. إذا لم تكن لديك اختصارات، فيمكنك استخدامه الآن.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}" {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>لم يغيّر أي ملف</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}، {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} و{1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>أنشأ ملفًا واحدًا</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>أنشأ ملفات: {0}</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>نقل ملفًا واحدًا</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>نقل ملفات: {0}</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>أعاد تسمية ملف واحد</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>أعاد تسمية ملفات: {0}</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>أرسل ملفًا واحدًا إلى سلة المحذوفات</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>أرسل ملفات إلى سلة المحذوفات: {0}</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>حذف ملفًا واحدًا نهائيًا</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>حذف ملفات نهائيًا: {0}</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>استبدل ملفًا واحدًا</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>استبدل ملفات: {0}</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>غيّر ملفًا واحدًا</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>غيّر ملفات: {0}</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>تم التراجع</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>تم التراجع عن التغيير.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>تم التراجع عن كل التغييرات ({0}).</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>لم يتم التراجع عن أي شيء</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>تم التراجع عن {0} من {1} تغييرات</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>لم يتم التراجع عن:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…و{0} أخرى. راجع التفاصيل للاطلاع على القائمة الكاملة.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>أمس</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>نُقل إلى {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>الاسم السابق: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>أُعيدت تسميته</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>أُنشئ في {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>أُرسل إلى سلة المحذوفات</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>حُذف</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>استُبدل في {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>غُيّر في {0}</value></data>
 </root>

@@ -3778,4 +3778,39 @@ Automation Portal は再起動します。オートメーションは、「オ�
 {0}
 
 まだ同期中の場合は、キャンセルして完了するまでお待ちください。ショートカットを使っていなかった場合は、今すぐ使えます。</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>「{0}」: {1}</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>ファイルを変更しませんでした</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>1 個のファイルを作成しました</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>{0} 個のファイルを作成しました</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>1 個のファイルを移動しました</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>{0} 個のファイルを移動しました</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>1 個のファイルの名前を変更しました</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>{0} 個のファイルの名前を変更しました</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>1 個のファイルをごみ箱に送りました</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>{0} 個のファイルをごみ箱に送りました</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>1 個のファイルを完全に削除しました</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>{0} 個のファイルを完全に削除しました</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>1 個のファイルを置き換えました</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>{0} 個のファイルを置き換えました</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>1 個のファイルを変更しました</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>{0} 個のファイルを変更しました</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>元に戻しました</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>変更を元に戻しました。</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>{0} 件の変更をすべて元に戻しました。</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>何も元に戻せませんでした</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{1} 件中 {0} 件の変更を元に戻しました</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>元に戻せなかったもの:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…ほか {0} 件。完全な一覧は詳細をご覧ください。</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>今日</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>昨日</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>{0} に移動</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>元の名前: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>名前を変更</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>{0} に作成</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>ごみ箱に送信</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>削除</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} で置き換え</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} で変更</value></data>
 </root>

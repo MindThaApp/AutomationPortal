@@ -3778,4 +3778,39 @@
 {0}
 
 หากยังซิงค์อยู่ ให้ยกเลิกแล้วรอจนเสร็จ หากคุณไม่เคยมีทางลัด ก็ใช้ได้เลยตอนนี้</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}" {1}</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>ไม่ได้เปลี่ยนไฟล์ใด</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} และ{1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>สร้าง 1 ไฟล์</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>สร้าง {0} ไฟล์</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>ย้าย 1 ไฟล์</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>ย้าย {0} ไฟล์</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>เปลี่ยนชื่อ 1 ไฟล์</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>เปลี่ยนชื่อ {0} ไฟล์</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>ส่ง 1 ไฟล์ไปที่ถังขยะ</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>ส่ง {0} ไฟล์ไปที่ถังขยะ</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>ลบ 1 ไฟล์อย่างถาวร</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>ลบ {0} ไฟล์อย่างถาวร</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>แทนที่ 1 ไฟล์</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>แทนที่ {0} ไฟล์</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>เปลี่ยนแปลง 1 ไฟล์</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>เปลี่ยนแปลง {0} ไฟล์</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>เลิกทำแล้ว</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>เลิกทำการเปลี่ยนแปลงแล้ว</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>เลิกทำการเปลี่ยนแปลงทั้ง {0} รายการแล้ว</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>ไม่ได้เลิกทำสิ่งใด</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>เลิกทำ {0} จาก {1} การเปลี่ยนแปลง</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>ยังไม่ได้เลิกทำ:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…และอีก {0} รายการ ดูรายการทั้งหมดในรายละเอียด</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>วันนี้</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>เมื่อวาน</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>ย้ายไปที่ {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>ชื่อเดิม: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>เปลี่ยนชื่อแล้ว</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>สร้างใน {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>ส่งไปที่ถังขยะ</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
 </root>

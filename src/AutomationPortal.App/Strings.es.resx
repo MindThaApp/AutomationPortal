@@ -3778,4 +3778,39 @@ La tuya es:
 {0}
 
 Si aún se está sincronizando, cancela y espera a que termine. Si no tenías accesos directos, puedes usarla ahora.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>«{0}» {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>no cambió ningún archivo</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} y {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>creó 1 archivo</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>creó {0} archivos</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>movió 1 archivo</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>movió {0} archivos</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>cambió el nombre de 1 archivo</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>cambió el nombre de {0} archivos</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>envió 1 archivo a la Papelera de reciclaje</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>envió {0} archivos a la Papelera de reciclaje</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>eliminó 1 archivo para siempre</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>eliminó {0} archivos para siempre</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>reemplazó 1 archivo</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>reemplazó {0} archivos</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>modificó 1 archivo</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>modificó {0} archivos</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Deshecho</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Se deshizo el cambio.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Se deshicieron los {0} cambios.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>No se deshizo nada</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Se deshicieron {0} de {1} cambios</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>No deshecho:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…y {0} más. Consulta los detalles para ver la lista completa.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Hoy</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Ayer</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>movido a {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>antes se llamaba {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>cambió de nombre</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>creado en {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>enviado a la Papelera de reciclaje</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminado</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>reemplazado en {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificado en {0}</value></data>
 </root>

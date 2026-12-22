@@ -3778,4 +3778,39 @@ Simpan milik Anda? Versi lainnya disimpan sebagai salinan.</value></data>
 {0}
 
 Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya Anda tidak punya pintasan, folder ini dapat dipakai sekarang.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}" {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>tidak mengubah file apa pun</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} dan {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>membuat 1 file</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>membuat {0} file</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>memindahkan 1 file</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>memindahkan {0} file</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>mengganti nama 1 file</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>mengganti nama {0} file</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>mengirim 1 file ke Tong Sampah</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>mengirim {0} file ke Tong Sampah</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>menghapus 1 file secara permanen</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>menghapus {0} file secara permanen</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>menimpa 1 file</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>menimpa {0} file</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>mengubah 1 file</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>mengubah {0} file</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Dibatalkan</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Perubahan telah dibatalkan.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Semua {0} perubahan telah dibatalkan.</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Tidak ada yang dibatalkan</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>{0} dari {1} perubahan dibatalkan</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Tidak dibatalkan:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…dan {0} lainnya. Lihat detail untuk daftar lengkap.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Hari ini</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Kemarin</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>dipindahkan ke {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>nama lama: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>diganti namanya</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>dibuat di {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>dikirim ke Tong Sampah</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>dihapus</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ditimpa di {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>diubah di {0}</value></data>
 </root>

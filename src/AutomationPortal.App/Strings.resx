@@ -1542,4 +1542,39 @@ Save yours? The other version is kept as a copy.</value></data>
 {0}
 
 If it is still syncing, cancel and wait until that is done. If you had no shortcuts, you can use it now.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}" {1}.</value><comment>Result bar title after a run. {0} = shortcut name; {1} = what the run did, a phrase such as 'moved 3 files'</comment></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>didn't change any files</value><comment>What a run did, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value><comment>Joins phrases of a list except the last. {0} = the list so far; {1} = the next phrase</comment></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} and {1}</value><comment>Joins the last phrase of a list. {0} = the list so far; {1} = the last phrase</comment></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>made 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>made {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>moved 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>moved {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>renamed 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>renamed {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>sent 1 file to the Recycle Bin</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>sent {0} files to the Recycle Bin</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>deleted 1 file for good</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>deleted {0} files for good</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>replaced 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>replaced {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>changed 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>changed {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Undone</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>The change was put back.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>All {0} changes were put back.</value><comment>{0} = how many changes</comment></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Nothing was put back</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Put back {0} of {1} changes</value><comment>{0} = how many were put back; {1} = how many changes in all</comment></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Not put back:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…and {0} more. See details for the full list.</value><comment>{0} = how many more items</comment></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>moved to {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>renamed from {0}</value><comment>Run History file row. {0} = the old name</comment></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>renamed from its old name</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>created in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>sent to the Recycle Bin</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>deleted</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>replaced in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>changed in {0}</value><comment>Run History file row. {0} = folder</comment></data>
 </root>

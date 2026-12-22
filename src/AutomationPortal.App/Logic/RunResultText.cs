@@ -10,7 +10,7 @@ namespace AutomationPortal.App.Logic;
 public sealed record RunResultBarModel(string RunId, string ShortcutName, string Summary, string? Message, bool CanUndo)
 {
     /// <summary>"Tidy Downloads" moved 14 files.</summary>
-    public string Title => $"\"{ShortcutName}\" {Summary}.";
+    public string Title => Strings.Format("RunResultText_Title", ShortcutName, Summary);
 }
 
 /// <summary>The sentences for the result bar after a run, and for what an Undo from it did.</summary>
@@ -40,30 +40,27 @@ public static class RunResultText
     public static string Summary(IReadOnlyList<FileChange> changes)
     {
         var parts = changes.GroupBy(c => c.Kind).Select(g => Phrase(g.Key, g.Count())).ToList();
-        return parts.Count switch
-        {
-            0 => "didn't change any files",
-            1 => parts[0],
-            _ => string.Join(", ", parts.Take(parts.Count - 1)) + " and " + parts[^1],
-        };
+        if (parts.Count == 0) return Strings.Get("RunResultText_NoFiles");
+        var list = parts[0];
+        for (var i = 1; i < parts.Count; i++)
+            list = Strings.Format(i == parts.Count - 1 ? "RunResultText_ListLast" : "RunResultText_ListMore", list, parts[i]);
+        return list;
     }
-
-    private static string Files(int n) => n == 1 ? "1 file" : $"{n} files";
 
     private static string Counted(string key, int n) => n == 1 ? Strings.Get(key + "_One") : Strings.Format(key + "_Many", n);
 
     private static string Phrase(FileChangeKind kind, int n) => kind switch
     {
-        FileChangeKind.Created => $"made {Files(n)}",
-        FileChangeKind.Moved => $"moved {Files(n)}",
-        FileChangeKind.Renamed => $"renamed {Files(n)}",
-        FileChangeKind.Recycled => $"sent {Files(n)} to the Recycle Bin",
-        FileChangeKind.Deleted => $"deleted {Files(n)} for good",
+        FileChangeKind.Created => Counted("RunResultText_Made", n),
+        FileChangeKind.Moved => Counted("RunResultText_Moved", n),
+        FileChangeKind.Renamed => Counted("RunResultText_Renamed", n),
+        FileChangeKind.Recycled => Counted("RunResultText_Recycled", n),
+        FileChangeKind.Deleted => Counted("RunResultText_Deleted", n),
         FileChangeKind.MovedPartly => Counted("RunResultText_MovedPartly", n),
         FileChangeKind.GoneUnconfirmed => Counted("RunResultText_GoneUnconfirmed", n),
         FileChangeKind.RecycleUnfinished => Counted("RunResultText_RecycleUnfinished", n),
-        FileChangeKind.Replaced => $"replaced {Files(n)}",
-        _ => $"changed {Files(n)}",
+        FileChangeKind.Replaced => Counted("RunResultText_Replaced", n),
+        _ => Counted("RunResultText_Changed", n),
     };
 
     /// <summary>How many lines of "not put back" the bar lists before pointing to the details.</summary>
@@ -76,14 +73,14 @@ public static class RunResultText
     {
         var done = results.Count(r => r.Done);
         if (results.Count > 0 && done == results.Count)
-            return ("Undone", results.Count == 1 ? "The change was put back." : $"All {results.Count} changes were put back.");
+            return (Strings.Get("RunResultText_Undone"), results.Count == 1 ? Strings.Get("RunResultText_ChangePutBack") : Strings.Format("RunResultText_AllPutBack", results.Count));
 
-        var title = done == 0 ? "Nothing was put back" : $"Put back {done} of {results.Count} changes";
+        var title = done == 0 ? Strings.Get("RunResultText_NothingPutBack") : Strings.Format("RunResultText_PutBackSome", done, results.Count);
         var missed = results.Where(r => !r.Done).ToList();
-        var lines = new List<string> { "Not put back:" };
+        var lines = new List<string> { Strings.Get("RunResultText_NotPutBack") };
         foreach (var r in missed.Take(MaxListed))
             lines.Add("• " + (r.Step.Automatic ? $"{ItemName(r.Step.Change)}: {r.Problem}" : r.Step.Description));
-        if (missed.Count > MaxListed) lines.Add($"…and {missed.Count - MaxListed} more. See details for the full list.");
+        if (missed.Count > MaxListed) lines.Add(Strings.Format("RunResultText_AndMore", missed.Count - MaxListed));
         lines.Add(Strings.Get("RunResultText_NothingWasOverwritten"));
         return (title, string.Join("\n", lines));
     }
