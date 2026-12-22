@@ -15,5 +15,6 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Bir şeyler ters gitti. Ayrıntılar için Çalıştırma Geçmişi'ni açın.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Bitti.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Bu anımsatıcı Automation Portal'ın daha yeni bir sürümüyle kaydedildiği için kısayolu çalışmadı. Çalıştırmak için Automation Portal'ı güncelleyin.</value></data>
-  <data name="Runaway_NotSaved" xml:space="preserve"><value>Duraklatma kaydedilemedi, bu yüzden yalnızca Automation Portal kapanana kadar sürer. Emin olmak için bu otomasyonu Otomasyonlar'da kapatın.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>Duraklatma henüz kaydedilemedi. Otomasyon, Automation Portal kapanana kadar duraklatılmış kalır. Otomasyonun bir sonraki çalışma zamanında Automation Portal duraklatmayı yeniden kaydetmeyi dener.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Bu anımsatıcının kısayolu, kitaplığınız yeniden kullanılabilir olana kadar bekler.</value></data>
 </root>

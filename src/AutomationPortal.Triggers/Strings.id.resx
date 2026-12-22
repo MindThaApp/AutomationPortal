@@ -15,5 +15,6 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Terjadi kesalahan. Buka Riwayat Eksekusi untuk detailnya.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Selesai.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Pintasan untuk pengingat ini tidak dijalankan, karena pengingatnya disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk menjalankannya.</value></data>
-  <data name="Runaway_NotSaved" xml:space="preserve"><value>Jeda tidak dapat disimpan, jadi hanya berlaku sampai Automation Portal ditutup. Agar pasti, matikan otomasi ini di Otomasi.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>Jeda belum dapat disimpan. Otomasi tetap dijeda sampai Automation Portal ditutup, dan Automation Portal mencoba menyimpan jeda lagi saat otomasi berikutnya harus berjalan.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Pintasan untuk pengingat ini menunggu sampai pustaka Anda dapat dipakai lagi.</value></data>
 </root>

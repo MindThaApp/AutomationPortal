@@ -12,6 +12,9 @@ public sealed class ReminderService : IReminderService, IDisposable
     /// <summary>A reminder this much later than planned counts as missed.</summary>
     public static readonly TimeSpan MissedAfter = TimeSpan.FromMinutes(2);
 
+    /// <summary>How soon a reminder that waits for the library is looked at again.</summary>
+    private static readonly TimeSpan LookAgainAfter = TimeSpan.FromMinutes(1);
+
     private readonly AutomationPortalServices _services;
     private readonly IReminderService _store;
     private readonly Func<DateTimeOffset> _clock;
@@ -50,13 +53,22 @@ public sealed class ReminderService : IReminderService, IDisposable
 
     internal void Handle(Reminder reminder)
     {
-        var missed = _clock() - reminder.When > MissedAfter;
+        var due = reminder.FirstDue ?? reminder.When;
+        var missed = _clock() - due > MissedAfter;
         var title = string.IsNullOrWhiteSpace(reminder.Title) ? "Reminder" : reminder.Title;
         var body = reminder.Body ?? "";
+        if (Waits(reminder, due) is { } reason)
+        {
+            if (reminder.FirstDue is not null) return;   // said the first time
+            Show(title, (body.Length > 0 ? body + "\n" : "") + reason, reminder);
+            Fired?.Invoke(this, (reminder, false));
+            Due?.Invoke(this, reminder);
+            return;
+        }
         if (missed)
         {
             title += " (missed)";
-            body = (body.Length > 0 ? body + "\n" : "") + $"This was due {reminder.When.LocalDateTime:f}.";
+            body = (body.Length > 0 ? body + "\n" : "") + $"This was due {due.LocalDateTime:f}.";
         }
 
         Guid? shortcutId = reminder.ShortcutIdToRun;
@@ -75,8 +87,7 @@ public sealed class ReminderService : IReminderService, IDisposable
             }
         }
 
-        try { _services.Notifications.Show(title, body, null, null, silent: !reminder.Sound); }
-        catch (Exception ex) { TriggerLog.Write("Couldn't show a reminder: " + ex.Message); }
+        Show(title, body, reminder);
 
         if (shortcutId is { } run)
         {
@@ -89,6 +100,28 @@ public sealed class ReminderService : IReminderService, IDisposable
 
         Fired?.Invoke(this, (reminder, missed));
         Due?.Invoke(this, reminder);
+    }
+
+    private void Show(string title, string body, Reminder reminder)
+    {
+        try { _services.Notifications.Show(title, body, null, null, silent: !reminder.Sound); }
+        catch (Exception ex) { TriggerLog.Write("Couldn't show a reminder: " + ex.Message); }
+    }
+
+    /// <summary>
+    /// While the library can't be used it isn't known whether the shortcut is still there: the reminder is saved again for later, so it isn't
+    /// used up. Returns what to tell; null when it doesn't have to wait, or can't be saved (then it is reported as not run).
+    /// </summary>
+    private string? Waits(Reminder reminder, DateTimeOffset due)
+    {
+        if (reminder.ShortcutIdToRun is not { } id || reminder.SchemaVersion > Reminder.CurrentSchemaVersion || _services.Library.GetById(id) is not null) return null;
+        if (_services.Library.WhyReadOnly(LibraryChange.Shortcuts) is not { } why) return null;
+        var later = AutomationPortalJson.Clone(reminder);
+        later.FirstDue = due;
+        later.When = _clock() + LookAgainAfter;
+        try { _store.Schedule(later); }
+        catch (Exception ex) { TriggerLog.Write("Couldn't keep a reminder for later: " + ex.Message); return null; }
+        return why + " " + Strings.Get("ReminderService_WaitsForLibrary");
     }
 
     /// <summary>Leaves a line in Run History for a shortcut that a reminder should have run and didn't.</summary>

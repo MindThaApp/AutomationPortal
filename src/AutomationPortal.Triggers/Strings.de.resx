@@ -15,5 +15,6 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Etwas ist schiefgelaufen. Öffne den Ausführungsverlauf für Details.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Fertig.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Die Verknüpfung zu dieser Erinnerung wurde nicht ausgeführt, weil eine neuere Version von Automation Portal die Erinnerung gespeichert hat. Aktualisieren Sie Automation Portal, um sie auszuführen.</value></data>
-  <data name="Runaway_NotSaved" xml:space="preserve"><value>Die Pause konnte nicht gespeichert werden und gilt daher nur, bis Automation Portal beendet wird. Schalten Sie diese Automatisierung zur Sicherheit unter „Automatisierungen“ aus.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>Die Pause konnte noch nicht gespeichert werden. Die Automatisierung bleibt pausiert, bis Automation Portal beendet wird. Automation Portal versucht erneut, die Pause zu speichern, wenn die Automatisierung das nächste Mal laufen soll.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Die Verknüpfung dieser Erinnerung wartet, bis Ihre Bibliothek wieder verwendet werden kann.</value></data>
 </root>

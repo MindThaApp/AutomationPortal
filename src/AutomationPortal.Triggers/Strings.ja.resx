@@ -15,5 +15,6 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>問題が発生しました。詳細は実行履歴を開いて確認してください。</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>完了しました。</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>このリマインダーは新しいバージョンの Automation Portal で保存されたため、ショートカットは実行されませんでした。実行するには Automation Portal を更新してください。</value></data>
-  <data name="Runaway_NotSaved" xml:space="preserve"><value>一時停止を保存できなかったため、Automation Portal を終了するまでしか続きません。念のため、「自動化」でこのオートメーションをオフにしてください。</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>一時停止をまだ保存できていません。Automation Portal を終了するまで、このオートメーションは一時停止のままです。次に実行されるタイミングで、もう一度保存を試みます。</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>このリマインダーのショートカットは、ライブラリが再び使えるようになるまで待機します。</value></data>
 </root>
