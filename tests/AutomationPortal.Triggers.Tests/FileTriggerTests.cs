@@ -16,6 +16,10 @@ public class PartialDownloadFilterTests
     [InlineData("C:\\d\\report.pdf", false)]
     [InlineData("C:\\d\\partial notes.txt", false)]
     [InlineData("C:\\d\\movie.mp4", false)]
+    [InlineData("C:\\d\\Automation Portal backups\\book.first.bak.xlsx", true)]
+    [InlineData("C:\\d\\automation portal backups\\book.2026-12-02.bak.xlsx", true)]
+    [InlineData("C:\\d\\Automation Portal backups", false)]
+    [InlineData("C:\\d\\my Automation Portal backups\\a.txt", false)]
     public void Spots_unfinished_files(string path, bool partial) => Assert.Equal(partial, PartialDownloadFilter.IsPartial(path));
 }
 

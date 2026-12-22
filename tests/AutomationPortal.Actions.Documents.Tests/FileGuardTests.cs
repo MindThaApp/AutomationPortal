@@ -132,6 +132,30 @@ public class FileGuardTests
     }
 
     [Fact]
+    public void MoveByCopyNamesTheFileThatCouldNotBeCheckedAndKeepsTheSource()
+    {
+        using var d = new TempDir();
+        d.File("t/a.txt", "12345");
+        var busy = d.File("t/sub/busy.txt", "abc");
+        var src = Path.Combine(d.Path, "t");
+        var target = Path.Combine(d.Path, "moved");
+
+        ActionException ex;
+        FileStream? hold = null;
+        try
+        {
+            ex = Assert.Throws<ActionException>(() => Transfer.MoveByCopy(src, target,
+                afterCopy: _ => hold = new FileStream(busy, FileMode.Open, FileAccess.ReadWrite, FileShare.None)));   // another app opens it after the copy
+        }
+        finally { hold?.Dispose(); }
+
+        Assert.Contains("busy.txt", ex.Message);
+        Assert.Equal("abc", File.ReadAllText(busy));
+        Assert.Equal("12345", File.ReadAllText(Path.Combine(src, "a.txt")));
+        Assert.False(Directory.Exists(target));
+    }
+
+    [Fact]
     public void CopyNeverRemovesAFileItDidNotMake()
     {
         using var d = new TempDir();

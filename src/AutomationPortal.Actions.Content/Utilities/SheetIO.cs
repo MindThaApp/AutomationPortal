@@ -319,6 +319,9 @@ public static class SheetIO
     public static void AppendRow(string path, ContentValue row, string? sheet = null)
     {
         if (row.IsEmpty) throw new ActionException("There is nothing to add. Choose the values for the new row.");
+        // Binary spreadsheet formats must never get CSV text appended (or be run through the .xlsx writer).
+        if (Path.GetExtension(path).ToLowerInvariant() is { } ext && ext is ".xls" or ".xlsb" or ".ods" or ".numbers")
+            throw new ActionException($"Automation Portal can add rows to .xlsx and .csv files, not '{ext}'.");
         try
         {
             TestRootGuard.Check(path);
@@ -372,10 +375,9 @@ public static class SheetIO
                 var sb = new StringBuilder();
                 foreach (var r in rows) sb.Append(FormatLine(Pad(r, header.Count), delim)).Append(newline);
                 sb.Append(FormatLine(line, delim)).Append(newline);
-                // A new column means rewriting the whole file: keep the original once, then swap the new version in.
+                // A new column means rewriting the whole file: back it up (see BackupKeeper), then swap the new version in.
                 var rewritten = sb.ToString();
-                PathSafety.KeepFirstBackup(path);
-                PathSafety.WriteViaTemp(path, tmp => File.WriteAllText(tmp, rewritten, enc));
+                WriteWithBackup(path, tmp => File.WriteAllText(tmp, rewritten, enc));
                 return;
             }
         }
@@ -405,19 +407,47 @@ public static class SheetIO
         cell.Value = ToCell(value);
     }
 
-    /// <summary>Parts of a workbook that loading and saving it with ClosedXML would silently remove.</summary>
-    private static readonly string[] PartsClosedXmlDrops =
-        { "xl/charts/", "xl/drawings/", "xl/pivotCache/", "xl/pivotTables/", "xl/vbaProject.bin", "xl/embeddings/" };
+    /// <summary>Where backups of rewritten files are kept; tests swap it for one with a fake clock and recycler.</summary>
+    internal static readonly AsyncLocal<BackupKeeper?> TestBackupKeeper = new();
 
-    /// <summary>Looks inside the package (read only) and refuses to go on when it holds charts, pivot tables, macros or embedded objects.</summary>
-    private static void RefuseWorkbookPartsClosedXmlWouldDrop(string path)
+    private static readonly BackupKeeper DefaultBackupKeeper = new(AutomationPortal.Actions.Documents.BackupRecycle.TryRecycleUnattended);
+
+    /// <summary>Backs the file up (first original kept for ever, then one per day for 14 days), then swaps the new version in. A failed swap removes the backup made for it.</summary>
+    private static void WriteWithBackup(string path, Action<string> writeTemp)
+    {
+        var ticket = (TestBackupKeeper.Value ?? DefaultBackupKeeper).Begin(path);
+        try { PathSafety.WriteViaTemp(path, writeTemp); }
+        catch { ticket.Rollback(); throw; }
+        ticket.Commit();
+    }
+
+    /// <summary>
+    /// The only parts of a workbook this step can rewrite without losing anything: loading and saving with ClosedXML keeps these and
+    /// drops the rest (charts, pictures and shapes in xl/drawings and xl/media, pivot tables, macros, external links, queries, custom XML...).
+    /// Names are compared after turning backslashes into slashes and removing a leading slash, ignoring case.
+    /// </summary>
+    private static bool IsPartClosedXmlKeeps(string name) =>
+        name is "[content_types].xml" or "xl/workbook.xml" or "xl/styles.xml" or "xl/sharedStrings.xml" or "xl/calcChain.xml"
+        || name.StartsWith("_rels/", StringComparison.Ordinal) || name.StartsWith("docProps/", StringComparison.Ordinal)
+        || name.StartsWith("package/services/metadata/core-properties/", StringComparison.Ordinal)
+        || name.StartsWith("xl/_rels/", StringComparison.Ordinal) || name.StartsWith("xl/worksheets/", StringComparison.Ordinal)
+        || name.StartsWith("xl/theme/", StringComparison.Ordinal) || name.StartsWith("xl/tables/", StringComparison.Ordinal)
+        || name.StartsWith("xl/printerSettings/", StringComparison.Ordinal)
+        || Regex.IsMatch(name, @"^xl/comments[^/]*\.xml$") || Regex.IsMatch(name, @"^xl/drawings/vmlDrawing[^/]*\.vml$");
+
+    /// <summary>Looks inside the package (read only, on the very bytes that are then loaded) and refuses when it holds anything but what <see cref="IsPartClosedXmlKeeps"/> allows.</summary>
+    private static void RefuseWorkbookPartsClosedXmlWouldDrop(byte[] bytes, string path)
     {
         try
         {
-            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            using var zip = new System.IO.Compression.ZipArchive(fs, System.IO.Compression.ZipArchiveMode.Read);
-            if (zip.Entries.Any(e => PartsClosedXmlDrops.Any(p => e.FullName.StartsWith(p, StringComparison.OrdinalIgnoreCase))))
-                throw new ActionException($"Couldn't add a row to '{Path.GetFileName(path)}': this workbook contains charts/pivot tables/macros that the step would remove. Add the row in your spreadsheet app instead; the file was not changed.");
+            using var zip = new System.IO.Compression.ZipArchive(new MemoryStream(bytes), System.IO.Compression.ZipArchiveMode.Read);
+            foreach (var entry in zip.Entries)
+            {
+                var name = entry.FullName.Replace('\\', '/').TrimStart('/').ToLowerInvariant();
+                if (name.Length == 0 || name.EndsWith('/')) continue;   // folder entries
+                if (!IsPartClosedXmlKeeps(name))
+                    throw new ActionException($"Couldn't add a row to '{Path.GetFileName(path)}': this workbook contains parts the step cannot keep ({entry.FullName.Replace('\\', '/').TrimStart('/')}; charts, pictures, pivot tables, macros, external links or data connections would be removed). Add the row in your spreadsheet app instead; the file was not changed.");
+            }
         }
         catch (InvalidDataException) { /* not a zip package: the normal load reports it */ }
     }
@@ -428,9 +458,11 @@ public static class SheetIO
         XLWorkbook wb;
         if (File.Exists(path) && new FileInfo(path).Length > 0)
         {
-            RefuseWorkbookPartsClosedXmlWouldDrop(path);
+            // Read once: the check and the load see the very same bytes (the file could change in between otherwise).
+            var bytes = ReadAllBytesShared(path);
+            RefuseWorkbookPartsClosedXmlWouldDrop(bytes, path);
             // ClosedXML keeps reading from the stream while it works, so give it a private in-memory copy.
-            wb = new XLWorkbook(new MemoryStream(ReadAllBytesShared(path)));
+            wb = new XLWorkbook(new MemoryStream(bytes));
         }
         else wb = new XLWorkbook();
 
@@ -471,10 +503,9 @@ public static class SheetIO
                 for (var c = 0; c < values.Count; c++) SetCell(ws.Cell(target, c + 1), values[c]);
             }
 
-            // Workbooks holding charts, pivot tables or macros were refused above, so what is rewritten here loses nothing; still keep
-            // the version being replaced under a new name each time ("name.bak.xlsx", "name.bak (2).xlsx", ...), then swap the new one in.
-            PathSafety.KeepUniqueBackup(path);
-            PathSafety.WriteViaTemp(path, tmp => wb.SaveAs(tmp));
+            // Workbooks holding anything ClosedXML would drop were refused above, so what is rewritten here loses nothing; it is still
+            // backed up first (see BackupKeeper), then the new version is swapped in.
+            WriteWithBackup(path, tmp => wb.SaveAs(tmp));
         }
     }
 }

@@ -388,7 +388,7 @@ public static class Transfer
             afterCopy?.Invoke(staging);
             // Size first (cheap), then the same SHA-256 check the single-file move uses, for every copied file, before any original is touched.
             var missing = listed.Count(f => new FileInfo(Path.Combine(staging, f.Key)) is not { Exists: true } c || c.Length != f.Value.Length
-                || !string.Equals(Sha256Hex(c.FullName), Sha256Hex(Path.Combine(src, f.Key)), StringComparison.OrdinalIgnoreCase));
+                || !SameContent(c.FullName, Path.Combine(src, f.Key), f.Key));
             if (missing > 0)
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe2", name, missing, listed.Count));
         });
@@ -408,6 +408,16 @@ public static class Transfer
         if (!Directory.Exists(src)) return null;
         // Every listed file is safe in the new place; something is still in the original (a file that was open, or one added during the move).
         return problem is null ? Strings.Format("Transfer_Message_MovedToButSome", name, target, src) : Strings.Format("Transfer_Message_MovedToButSomeProblem", name, target, src, problem);
+    }
+
+    /// <summary>Same SHA-256 on both. A file that can't be read for the check (open in another app) stops the move, naming that file.</summary>
+    private static bool SameContent(string copy, string original, string relative)
+    {
+        try { return string.Equals(Sha256Hex(copy), Sha256Hex(original), StringComparison.OrdinalIgnoreCase); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe", relative), ex);
+        }
     }
 
     /// <summary>Every file in a folder and its subfolders (not following junctions or links), by relative path, with its size and time.</summary>
