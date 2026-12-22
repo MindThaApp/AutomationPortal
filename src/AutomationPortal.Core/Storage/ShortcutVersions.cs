@@ -77,13 +77,18 @@ public sealed class ShortcutVersions
         public DateTimeOffset SavedAt { get; set; }
         /// <summary>When a purge first saw it was due.</summary>
         public DateTimeOffset SeenDueAt { get; set; }
+        [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+        internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
     }
 
     private sealed class PurgeState
     {
+        public int SchemaVersion { get; set; } = 1;
         public Dictionary<string, PurgeMark> Marks { get; set; } = new();
         /// <summary>Shortcuts removed for good, and when; their versions are removed by the purge.</summary>
         public Dictionary<Guid, DateTimeOffset> Removed { get; set; } = new();
+        [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+        internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
     }
 
     private readonly record struct VersionFile(string Path, string Key, DateTimeOffset SavedAt, int Number, long Length);
@@ -194,7 +199,7 @@ public sealed class ShortcutVersions
         {
             if (Files(shortcutId).Count == 0) return;
             CheckFolder(Folder);
-            var state = ReadState();
+            var state = ReadState() ?? throw new LibraryException("The version history's cleanup notes can't be used right now.");
             if (state.Removed.ContainsKey(shortcutId)) return;
             state.Removed[shortcutId] = now;
             WriteState(state);
@@ -215,7 +220,8 @@ public sealed class ShortcutVersions
         {
             if (!Directory.Exists(Folder)) return 0;
             CheckFolder(Folder);
-            marked = ReadState().Removed.Keys.ToList();
+            if (ReadState() is not { } noted) return 0;   // what was noted before can't be read: nothing is removed and the file stays
+            marked = noted.Removed.Keys.ToList();
         }
         // Asked outside the lock: the library calls Keep while holding its own lock, and InUse takes that lock.
         var back = new HashSet<Guid>();
@@ -230,7 +236,7 @@ public sealed class ShortcutVersions
         {
             if (!Directory.Exists(Folder)) return 0;
             CheckFolder(Folder);
-            var state = ReadState();
+            if (ReadState() is not { } state) return 0;
             var removedNext = new Dictionary<Guid, DateTimeOffset>();
             var due = new List<(string Key, Guid Id, VersionFile File, DueReason Reason)>();
             var kept = new List<(Guid Id, VersionFile File)>();
@@ -271,7 +277,8 @@ public sealed class ShortcutVersions
                 else next[d.Key] = mark ?? new PurgeMark { SavedAt = d.File.SavedAt, SeenDueAt = now };
             }
             if (state.Marks.Count == 0 && state.Removed.Count == 0 && next.Count == 0 && removedNext.Count == 0) return 0;
-            try { WriteState(new PurgeState { Marks = next, Removed = removedNext }); }
+            state.Marks = next; state.Removed = removedNext;
+            try { WriteState(state); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
             {
                 StoreDiagnostics.Report($"Version history: couldn't save the cleanup state, so nothing was removed. {ex.Message}");
@@ -441,21 +448,16 @@ public sealed class ShortcutVersions
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException) { }
     }
 
-    private PurgeState ReadState()
+    /// <summary>Null = there is a state but it can't be read, or a newer version saved it.</summary>
+    private PurgeState? ReadState()
     {
-        var result = new PurgeState { Marks = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase) };
-        var r = StoreFile.ReadText(Path.Combine(Folder, StateFileName));
-        if (r.Status != StoreReadStatus.Ok) return result;
-        try
-        {
-            if (AutomationPortalJson.Deserialize<PurgeState>(r.Text!) is { } state)
-            {
-                if (state.Marks is { } marks) foreach (var (k, v) in marks) if (v is not null) result.Marks[k] = v;
-                if (state.Removed is { } removed) foreach (var (k, v) in removed) if (k != Guid.Empty) result.Removed[k] = v;
-            }
-        }
-        catch (JsonException) { }
-        return result;
+        var state = StoreGuard.ReadPurgeState(Path.Combine(Folder, StateFileName), r => r.Deserialize<PurgeState>(AutomationPortalJson.Options));
+        if (state is null) return null;
+        // A note without a time would count as made long ago.
+        state.Marks = (state.Marks ?? new()).Where(m => m.Value is not null && m.Value.SeenDueAt != default)
+            .GroupBy(m => m.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.OrdinalIgnoreCase);
+        state.Removed = (state.Removed ?? new()).Where(r => r.Key != Guid.Empty).ToDictionary(r => r.Key, r => r.Value);
+        return state;
     }
 
     private void WriteState(PurgeState state)

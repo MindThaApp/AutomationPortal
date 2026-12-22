@@ -82,6 +82,13 @@ public sealed class ShortcutRunner : IShortcutRunner
     public async Task<RunResult> RunAsync(Shortcut shortcut, ContentValue input, RunOptions? options = null)
     {
         options ??= new RunOptions();
+        // It may hold steps or limits this version doesn't know, so running the part it does know isn't safe.
+        if (shortcut.SchemaVersion > Shortcut.CurrentSchemaVersion)
+            return new RunResult
+            {
+                RunId = options.RunId ?? "", ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Source = options.Source,
+                Status = RunStatus.Failed, ErrorMessage = Strings.Format("StoreGuard_ShortcutNewerVersion", shortcut.Name), Started = DateTimeOffset.Now,
+            };
         if (options.Depth == 0 && options.Caller is { IsAi: true } caller
             && await AskForAiCallerAsync(shortcut, input, caller, options.CancellationToken).ConfigureAwait(false) is { } notRun)
             return new RunResult

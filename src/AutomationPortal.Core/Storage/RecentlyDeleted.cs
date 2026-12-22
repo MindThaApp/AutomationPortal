@@ -82,11 +82,16 @@ public sealed class RecentlyDeleted
         public DateTimeOffset DeletedAt { get; set; }
         /// <summary>When a purge first saw it expired.</summary>
         public DateTimeOffset SeenExpiredAt { get; set; }
+        [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+        internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
     }
 
     private sealed class PurgeState
     {
+        public int SchemaVersion { get; set; } = 1;
         public Dictionary<string, PurgeMark> Marks { get; set; } = new();
+        [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+        internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
     }
 
     /// <summary>
@@ -110,6 +115,15 @@ public sealed class RecentlyDeleted
                 : DamagedEntry(dataPath, key));
         }
         return list.OrderBy(d => d.Damaged).ThenByDescending(d => d.DeletedAt).ToList();
+    }
+
+    /// <summary>True when an item for the shortcut is here, or when that can't be told (the folder or an item can't be read).</summary>
+    internal bool MayHold(Guid shortcutId)
+    {
+        if (!Directory.Exists(Folder)) return false;
+        try { using var e = Directory.EnumerateFiles(Folder).GetEnumerator(); e.MoveNext(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+        return List().Any(d => d.ShortcutId == shortcutId || d.ShortcutId == Guid.Empty);
     }
 
     private static Info? ReadInfo(string path)
@@ -267,7 +281,8 @@ public sealed class RecentlyDeleted
     public int Purge(DateTimeOffset now)
     {
         var items = List().Where(d => !d.Damaged).ToList();
-        var state = ReadState();
+        if (ReadState() is not { } stored) return 0;   // what was noted before can't be read: nothing is removed and the file stays
+        var state = stored.Marks;
         var next = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
         var remove = new List<DeletedShortcut>();
         foreach (var d in items)
@@ -278,7 +293,8 @@ public sealed class RecentlyDeleted
             else next[d.Key] = mark ?? new PurgeMark { DeletedAt = d.DeletedAt, SeenExpiredAt = now };
         }
         if (state.Count == 0 && next.Count == 0) return 0;
-        try { WriteState(next); }
+        stored.Marks = next;
+        try { WriteState(stored); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
         {
             StoreDiagnostics.Report($"Recently deleted: couldn't save the cleanup state, so nothing was removed. {ex.Message}");
@@ -287,25 +303,22 @@ public sealed class RecentlyDeleted
         return Empty(remove);
     }
 
-    private Dictionary<string, PurgeMark> ReadState()
+    /// <summary>Null = there is a state but it can't be read, or a newer version saved it.</summary>
+    private PurgeState? ReadState()
     {
-        var result = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
-        if (!Directory.Exists(Folder)) return result;
-        var r = StoreFile.ReadText(OwnPath(StateFileName));
-        if (r.Status != StoreReadStatus.Ok) return result;
-        try
-        {
-            if (AutomationPortalJson.Deserialize<PurgeState>(r.Text!)?.Marks is { } marks)
-                foreach (var (k, v) in marks) if (v is not null) result[k] = v;
-        }
-        catch (System.Text.Json.JsonException) { }
-        return result;
+        if (!Directory.Exists(Folder)) return new();
+        var state = StoreGuard.ReadPurgeState(OwnPath(StateFileName), r => System.Text.Json.JsonSerializer.Deserialize<PurgeState>(r, AutomationPortalJson.Options));
+        if (state is null) return null;
+        // A note without a time would count as made long ago.
+        state.Marks = (state.Marks ?? new()).Where(m => m.Value is not null && m.Value.SeenExpiredAt != default)
+            .GroupBy(m => m.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.OrdinalIgnoreCase);
+        return state;
     }
 
-    private void WriteState(Dictionary<string, PurgeMark> marks)
+    private void WriteState(PurgeState state)
     {
         EnsureFolder();
-        var bytes = new System.Text.UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(new PurgeState { Marks = marks }, indented: true));
+        var bytes = new System.Text.UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(state, indented: true));
         var path = OwnPath(StateFileName);
         var temp = OwnPath($"{StateFileName}.{Guid.NewGuid():N}.tmp");
         using (var fs = CreateNewDurable(temp))

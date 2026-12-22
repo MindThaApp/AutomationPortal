@@ -8,6 +8,7 @@ namespace AutomationPortal.Core;
 /// <summary>
 /// Library stored as files: shortcuts\&lt;id&gt;.json, folders.json, automations.json, snippets.json. Atomic writes; reloads when files change outside the app.
 /// A file that exists but can't be read is never treated as empty: the previous in-memory data is kept and writes to that file are refused until a reload can read it.
+/// A file saved by a newer version is shown as far as it can be read and never written (<see cref="StoreGuard"/>).
 /// </summary>
 public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 {
@@ -17,7 +18,12 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     // Last content we wrote per path (hash), "" = we deleted it. External edits differ, so they are never missed.
     private readonly ConcurrentDictionary<string, string> _selfWrites = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _timerGate = new();
-    private readonly HashSet<string> _unsafe = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Files that must not be written, why, and the name to show for them.</summary>
+    private readonly Dictionary<string, Blocked> _unsafe = new(StringComparer.OrdinalIgnoreCase);
+    private readonly record struct Blocked(SettingsLoadProblem Problem, string Label);
+    /// <summary>True when some shortcut file couldn't be read, so a shortcut that isn't in the library may still exist.</summary>
+    private bool _shortcutsIncomplete;
+    private string? _reportedNewer;
     private readonly Dictionary<Guid, string> _fileOf = new();
     private readonly Dictionary<Guid, List<string>> _dupFiles = new();
     private long _rev;
@@ -31,6 +37,13 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 
     /// <summary>Problems found while loading (corrupt, locked or duplicate files are skipped, never deleted).</summary>
     public List<string> LoadErrors { get; } = new();
+
+    /// <summary>Why the shortcut can't be edited or run here (a newer version saved it), in one plain sentence; null when it can.</summary>
+    public static string? WhyReadOnly(Shortcut shortcut) =>
+        shortcut.SchemaVersion > Shortcut.CurrentSchemaVersion ? Strings.Format("StoreGuard_ShortcutNewerVersion", shortcut.Name) : null;
+
+    /// <summary>How many of the library's files were saved by a newer version. They are shown as far as this version understands them and never written.</summary>
+    public int NewerVersionFiles { get { lock (Gate) return _unsafe.Values.Count(b => b.Problem == SettingsLoadProblem.NewerVersion); } }
 
     /// <summary>Where <see cref="ShortcutLibraryBase.Delete"/> puts shortcuts; see <see cref="Restore"/>.</summary>
     public RecentlyDeleted RecentlyDeleted { get; }
@@ -46,7 +59,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         RecentlyDeleted.RemovedForGood = OnRemovedForGood;
         Directory.CreateDirectory(paths.ShortcutsFolder);
         Load();
-        if (watch) { StartWatching(); bool retry; lock (Gate) retry = _unsafe.Count > 0; if (retry) ScheduleReload(5000); }
+        if (watch) { StartWatching(); bool retry; lock (Gate) retry = CanRetry(_unsafe); if (retry) ScheduleReload(5000); }
     }
 
     private string SnippetsFile => Path.Combine(_paths.LibraryFolder, "snippets.json");
@@ -56,12 +69,16 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         public Dictionary<Guid, Shortcut>? Map;
         public readonly Dictionary<Guid, string> FileOf = new();
         public readonly Dictionary<Guid, List<string>> Dups = new();
-        public readonly HashSet<string> Unsafe = new(StringComparer.OrdinalIgnoreCase);
+        public readonly Dictionary<string, Blocked> Unsafe = new(StringComparer.OrdinalIgnoreCase);
+        public bool Incomplete;
         public readonly List<string> Errors = new();
         public List<ShortcutFolder>? Folders;
         public List<Automation>? Automations;
         public List<Snippet>? Snippets;
     }
+
+    /// <summary>A file from a newer version stays that way; only the others may be readable a moment later.</summary>
+    private static bool CanRetry(Dictionary<string, Blocked> files) => files.Values.Any(b => b.Problem != SettingsLoadProblem.NewerVersion);
 
     private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
@@ -96,17 +113,57 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                 if (snap.Folders is not null) FolderList = snap.Folders;
                 if (snap.Automations is not null) AutomationList = snap.Automations;
                 if (snap.Snippets is not null) SnippetList = snap.Snippets;
-                _unsafe.Clear(); foreach (var u in snap.Unsafe) _unsafe.Add(u);
+                _unsafe.Clear(); foreach (var (k, v) in snap.Unsafe) _unsafe[k] = v;
+                _shortcutsIncomplete = snap.Incomplete;
                 LoadErrors.Clear();
                 LoadErrors.AddRange(snap.Errors);
                 _loadedOnce = true;
-                if (snap.Unsafe.Count == 0) _retries = 0;
+                if (!CanRetry(snap.Unsafe)) _retries = 0;
             }
-            if (snap.Unsafe.Count > 0)
+            ReportNewer(snap.Unsafe.Values.Where(b => b.Problem == SettingsLoadProblem.NewerVersion).Select(b => b.Label).ToList());
+            if (CanRetry(snap.Unsafe))
                 StoreDiagnostics.Report("Some library files can't be read right now, so Automation Portal won't change them: " + string.Join("; ", snap.Errors));
             return true;
         }
         return false;
+    }
+
+    /// <summary>One message however many files it is, and only when it changed since the last load.</summary>
+    private void ReportNewer(List<string> labels)
+    {
+        var message = labels.Count switch
+        {
+            0 => null,
+            1 => StoreGuard.MessageFor(SettingsLoadProblem.NewerVersion, labels[0]),
+            var n => Strings.Format("StoreGuard_NewerVersionMany", n),
+        };
+        if (message is not null && message != _reportedNewer) StoreDiagnostics.Report(message);
+        _reportedNewer = message;
+    }
+
+    /// <summary>
+    /// What can be shown of a shortcut a newer version saved: everything this version can parse, else its name and id. It keeps its version
+    /// number, so it is never saved, exported or run from here.
+    /// </summary>
+    private static Shortcut? ReadNewer(StoreContent<Shortcut> c)
+    {
+        Shortcut? s = null;
+        try { s = c.Root.Deserialize<Shortcut>(AutomationPortalJson.Options); }
+        catch (JsonException)
+        {
+            if (c.Root.ValueKind != JsonValueKind.Object) return null;
+            Guid? id = null;
+            string? name = null;
+            foreach (var p in c.Root.EnumerateObject())
+            {
+                if (p.Value.ValueKind != JsonValueKind.String) continue;
+                if (p.Name.Equals("id", StringComparison.OrdinalIgnoreCase) && p.Value.TryGetGuid(out var g)) id = g;
+                else if (p.Name.Equals("name", StringComparison.OrdinalIgnoreCase)) name = p.Value.GetString();
+            }
+            if (id is { } known) s = new Shortcut { Id = known, Name = string.IsNullOrWhiteSpace(name) ? "?" : name };
+        }
+        if (s is not null) s.SchemaVersion = c.Version;
+        return s;
     }
 
     private Snapshot ReadAll(Dictionary<string, Shortcut> prevByFile, bool first)
@@ -121,6 +178,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             snap.Errors.Add($"The shortcuts folder can't be read: {ex.Message}");
+            snap.Incomplete = true;
         }
 
         if (files is not null)
@@ -128,18 +186,26 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             snap.Map = new();
             foreach (var file in files)
             {
-                var r = StoreFile.ReadText(file);
-                if (r.Status == StoreReadStatus.Missing) continue;
-                Shortcut? s = null;
-                if (r.Status == StoreReadStatus.Ok)
+                var c = StoreGuard.Read(file, Shortcut.CurrentSchemaVersion, r => r.Deserialize<Shortcut>(AutomationPortalJson.Options));
+                if (c.Missing) continue;
+                var s = c.Value;
+                switch (c.Problem)
                 {
-                    try { s = AutomationPortalJson.Deserialize<Shortcut>(r.Text!); }
-                    catch (JsonException ex) { snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}"); }
-                }
-                else
-                {
-                    snap.Errors.Add($"{Path.GetFileName(file)}: {r.Error}");
-                    snap.Unsafe.Add(file);
+                    case SettingsLoadProblem.NewerVersion:
+                        s = ReadNewer(c);
+                        snap.Errors.Add($"{Path.GetFileName(file)}: saved by a newer version (format {c.Version}).");
+                        snap.Unsafe[file] = new(c.Problem, s?.Name ?? Path.GetFileName(file));
+                        break;
+                    case SettingsLoadProblem.CantRead:
+                        snap.Errors.Add($"{Path.GetFileName(file)}: {c.Detail}");
+                        snap.Unsafe[file] = new(c.Problem, Path.GetFileName(file));
+                        snap.Incomplete = true;
+                        break;
+                    case SettingsLoadProblem.Damaged:
+                        // Not blocked: a save copies the damaged file aside first (see Write).
+                        snap.Errors.Add($"{Path.GetFileName(file)}: {c.Detail}");
+                        snap.Incomplete = true;
+                        break;
                 }
                 if (s is null && !prevByFile.TryGetValue(file, out s)) continue;
 
@@ -165,51 +231,67 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             }
         }
 
-        snap.Folders = ReadList<ShortcutFolder>(_paths.FoldersFile, snap, first);
-        snap.Automations = ReadList<Automation>(_paths.AutomationsFile, snap, first);
-        snap.Snippets = ReadList<Snippet>(SnippetsFile, snap, first);
+        snap.Folders = ReadList<ShortcutFolder>(_paths.FoldersFile, ShortcutFolder.CurrentSchemaVersion, snap, first);
+        snap.Automations = ReadList<Automation>(_paths.AutomationsFile, Automation.CurrentSchemaVersion, snap, first);
+        snap.Snippets = ReadList<Snippet>(SnippetsFile, Snippet.CurrentSchemaVersion, snap, first);
+        // An automation may have limits this version doesn't know, so none from a newer version runs here. Only in memory: the file stays as it is.
+        if (snap.Unsafe.TryGetValue(_paths.AutomationsFile, out var b) && b.Problem == SettingsLoadProblem.NewerVersion)
+            foreach (var a in snap.Automations ?? new())
+            {
+                a.Enabled = false;
+                a.PausedReason = Strings.Get("StoreGuard_AutomationNewerVersion");
+                a.SchemaVersion = Math.Max(a.SchemaVersion, Automation.CurrentSchemaVersion + 1);
+            }
         return snap;
     }
 
-    /// <summary>Null = keep what's in memory (unreadable, or damaged while the app was running).</summary>
-    private static List<T>? ReadList<T>(string file, Snapshot snap, bool first)
+    /// <summary>Null = keep what's in memory (unreadable, or damaged while the app was running; a save then copies the damaged file aside first, see Write).</summary>
+    private static List<T>? ReadList<T>(string file, int version, Snapshot snap, bool first)
     {
-        var r = StoreFile.ReadText(file);
-        switch (r.Status)
-        {
-            case StoreReadStatus.Missing: return new();
-            case StoreReadStatus.Unreadable:
-                snap.Errors.Add($"{Path.GetFileName(file)}: {r.Error}");
-                snap.Unsafe.Add(file);
-                return null;
-        }
-        try { return AutomationPortalJson.Deserialize<List<T>>(r.Text!) ?? new(); }
-        catch (JsonException ex)
-        {
-            snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}");
-            if (first) { StoreFile.Quarantine(file); return new(); }
-            snap.Unsafe.Add(file);
-            return null;
-        }
+        var (c, items) = StoreGuard.ReadList<T>(file, version);
+        if (c.Problem == SettingsLoadProblem.None) return items;
+        var name = Path.GetFileName(file);
+        snap.Errors.Add(c.Problem == SettingsLoadProblem.NewerVersion ? $"{name}: saved by a newer version (format {c.Version})." : $"{name}: {c.Detail}");
+        // Damaged when the app starts: start again with an empty list, but only once a copy of the file is safe.
+        if (c.Problem == SettingsLoadProblem.Damaged && (!first || StoreGuard.KeepDamagedCopy(file, c) is not null)) return first ? new() : null;
+        snap.Unsafe[file] = new(c.Problem, name);
+        return c.Problem == SettingsLoadProblem.NewerVersion ? items : null;
     }
 
     private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
 
     private void CheckWritable(string path)
     {
-        if (_unsafe.Contains(path))
-            throw new LibraryException($"Automation Portal couldn't read '{Path.GetFileName(path)}' just now, so it won't change it (that could lose your data). Close anything that has it open and try again in a moment.");
+        if (_unsafe.TryGetValue(path, out var b)) throw new LibraryException(StoreGuard.MessageFor(b.Problem, b.Label));
     }
 
-    private void Write(string path, string text, bool backup, bool createNew = false)
+    /// <summary>Also looks at the file itself: a synced folder may have brought in a newer version's file since the last load. Changes nothing.</summary>
+    private void CheckUnchangedByNewer(string path, int version, string label)
     {
         CheckWritable(path);
+        var c = StoreGuard.Read(path, version, _ => new object());
+        if (c.Problem is SettingsLoadProblem.NewerVersion or SettingsLoadProblem.CantRead) throw new LibraryException(StoreGuard.MessageFor(c.Problem, label));
+    }
+
+    /// <summary>The file a save would write, and the one the shortcut was loaded from when that has another name.</summary>
+    private protected override void CheckCanPersist(Shortcut s)
+    {
+        base.CheckCanPersist(s);
+        var path = _paths.ShortcutFile(s.Id);
+        CheckUnchangedByNewer(path, Shortcut.CurrentSchemaVersion, s.Name);
+        if (_fileOf.TryGetValue(s.Id, out var from) && !Same(from, path)) CheckUnchangedByNewer(from, Shortcut.CurrentSchemaVersion, s.Name);
+    }
+
+    private void Write(string path, string text, int version, bool backup, bool createNew = false)
+    {
+        CheckWritable(path);
+        var healthy = StoreGuard.CheckBeforeWrite(path, version);
         var bytes = new UTF8Encoding(false).GetBytes(text);
         _selfWrites[path] = Hash(bytes);
         try
         {
             if (createNew) WriteNew(path, bytes);
-            else StoreFile.WriteText(path, text, backup);
+            else StoreFile.WriteText(path, text, backup && healthy);
         }
         catch (Exception ex) when (createNew && ex is IOException && File.Exists(path))
         {
@@ -242,10 +324,11 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 
     protected override void PersistShortcut(Shortcut s)
     {
+        CheckCanPersist(s);
         var path = _paths.ShortcutFile(s.Id);
         var text = AutomationPortalJson.Serialize(s, indented: true);
         if (!_createOnly) KeepPreviousVersion(s.Id, path, text);
-        Write(path, text, backup: false, createNew: _createOnly);
+        Write(path, text, Shortcut.CurrentSchemaVersion, backup: false, createNew: _createOnly);
         _fileOf[s.Id] = path;
     }
 
@@ -279,7 +362,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     {
         try
         {
-            if (_unsafe.Contains(source)) return;
+            if (_unsafe.ContainsKey(source)) return;
             var r = StoreFile.ReadBytes(source);
             if (r.Status == StoreReadStatus.Unreadable)
                 StoreDiagnostics.Report($"Couldn't keep the previous version of '{Path.GetFileName(source)}' in its history. {r.Error}");
@@ -292,11 +375,11 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         }
     }
 
-    /// <summary>True when the shortcut is in the library or still in Recently deleted, so its version history must stay.</summary>
+    /// <summary>True when the shortcut is in the library or still in Recently deleted, or when that can't be told for sure, so its version history must stay.</summary>
     private bool IsShortcutInUse(Guid id)
     {
-        lock (Gate) if (ShortcutMap.ContainsKey(id) || _fileOf.ContainsKey(id)) return true;
-        return RecentlyDeleted.List().Any(d => d.ShortcutId == id);
+        lock (Gate) if (ShortcutMap.ContainsKey(id) || _fileOf.ContainsKey(id) || _shortcutsIncomplete) return true;
+        return File.Exists(_paths.ShortcutFile(id)) || RecentlyDeleted.MayHold(id);
     }
 
     /// <summary>A shortcut left Recently deleted for good: its versions go too, through the version history's own two-step purge.</summary>
@@ -382,7 +465,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         if (_dupFiles.TryGetValue(id, out var dups)) paths.AddRange(dups);
         if (!Same(main, canonical)) paths.Add(canonical);
         paths = paths.Where(p => !Same(p, main)).Distinct(StringComparer.OrdinalIgnoreCase).Append(main).ToList();
-        foreach (var p in paths) CheckWritable(p);
+        foreach (var p in paths) CheckUnchangedByNewer(p, Shortcut.CurrentSchemaVersion, Path.GetFileName(p));
         var automations = AutomationList.Count(a => a.ShortcutId == id);
         var now = DateTimeOffset.Now;
         var staged = new List<(string Path, DeletedShortcut Entry)>();
@@ -484,9 +567,24 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             .Order(StringComparer.Ordinal));
     }
 
-    protected override void PersistFolders() => Write(_paths.FoldersFile, AutomationPortalJson.Serialize(FolderList, indented: true), backup: true);
-    protected override void PersistAutomations() => Write(_paths.AutomationsFile, AutomationPortalJson.Serialize(AutomationList, indented: true), backup: true);
-    protected override void PersistSnippets() => Write(SnippetsFile, AutomationPortalJson.Serialize(SnippetList, indented: true), backup: true);
+    protected override void PersistFolders()
+    {
+        StoreGuard.CheckItems(_paths.FoldersFile, ShortcutFolder.CurrentSchemaVersion, FolderList.Select(x => x.SchemaVersion));
+        Write(_paths.FoldersFile, AutomationPortalJson.Serialize(FolderList, indented: true), ShortcutFolder.CurrentSchemaVersion, backup: true);
+    }
+
+    protected override void PersistAutomations()
+    {
+        StoreGuard.CheckItems(_paths.AutomationsFile, Automation.CurrentSchemaVersion, AutomationList.Select(x => x.SchemaVersion));
+        Write(_paths.AutomationsFile, AutomationPortalJson.Serialize(AutomationList, indented: true), Automation.CurrentSchemaVersion, backup: true);
+    }
+
+    protected override void PersistSnippets()
+    {
+        StoreGuard.CheckItems(SnippetsFile, Snippet.CurrentSchemaVersion, SnippetList.Select(x => x.SchemaVersion));
+        Write(SnippetsFile, AutomationPortalJson.Serialize(SnippetList, indented: true), Snippet.CurrentSchemaVersion, backup: true);
+    }
+
 
     private void StartWatching()
     {
@@ -534,7 +632,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         {
             var swapped = Load();
             bool again;
-            lock (Gate) again = !swapped || (_unsafe.Count > 0 && _retries++ < 6);
+            lock (Gate) again = !swapped || (CanRetry(_unsafe) && _retries++ < 6);
             if (again) ScheduleReload(swapped ? 5000 : 200);
             if (swapped) RaiseChanged(All, external: true);
         }
