@@ -85,19 +85,25 @@ internal sealed partial class ActionPanelView : UserControl
         if (Vm is null || pressed is null) return;
         var released = ItemAt((DependencyObject)e.OriginalSource);
         if (!ReferenceEquals(released, pressed)) return;
+        if (_pressedGet || _pressedStar) return;
         switch (pressed)
         {
             case PanelCategory c: Vm.ToggleCategory(c); break;
-            case PanelAction a:
-                if (_pressedGet)
-                {
-                    e.Handled = true;
-                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(PowerPlanManagerCheck.StoreLink) { UseShellExecute = true })?.Dispose(); } catch { }
-                }
-                else if (_pressedStar) { Vm.ToggleFavourite(a); e.Handled = true; }
-                else Vm.RequestAdd(a.Descriptor);
-                break;
+            case PanelAction a: Vm.RequestAdd(a.Descriptor); break;
         }
+    }
+
+    private void OnGetClick(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(PowerPlanManagerCheck.StoreLink) { UseShellExecute = true })?.Dispose(); } catch { }
+    }
+
+    private void OnStarCheckedChanged(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        if (Vm is not null && sender is ToggleButton { DataContext: PanelAction a } star && a.IsFavourite != (star.IsChecked == true))
+            Vm.ToggleFavourite(a);
     }
     private void OnContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
@@ -115,6 +121,19 @@ internal sealed partial class ActionPanelView : UserControl
             e.Handled = true;
             Vm.ToggleFavourite(fav);
             return;
+        }
+        if (e.OriginalSource is DependencyObject d)
+        {
+            if (Find<ToggleButton>(d) is { Tag: "star" } star)
+            {
+                if (e.Key == Key.Enter && star.DataContext is PanelAction starAction)
+                {
+                    e.Handled = true;
+                    Vm.ToggleFavourite(starAction);
+                }
+                return;
+            }
+            if (Find<Button>(d) is { Tag: "get" }) return;
         }
         if (e.Key is Key.Enter or Key.Space && PanelList.SelectedItem is { } sel)
         {

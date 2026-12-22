@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। वापस लें दबाने पर वह रूप लौट आता है जो बदलाव शुरू करने से पहले था।</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। अभी वापस लेने के लिए कुछ नहीं है।</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>वापस लेने के लिए कुछ नहीं: रूप-रंग पहले बदलाव से पहले जैसा ही है</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>जोड़ें</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>जोड़ें…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>{0} जोड़ें</value></data>
 </root>

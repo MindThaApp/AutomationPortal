@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外观更改会立即生效。点击“还原”即可恢复到你开始更改之前的样子。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外观更改会立即生效。目前没有可还原的内容。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>没有可还原的内容：外观与第一次更改之前相同</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>添加…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>添加 {0}</value></data>
 </root>

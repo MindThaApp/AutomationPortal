@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Le modifiche all'aspetto si applicano subito. Ripristina riporta l'aspetto di prima delle tue modifiche.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Le modifiche all'aspetto si applicano subito. Non c'è ancora nulla da ripristinare.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niente da ripristinare: l'aspetto è lo stesso di prima della tua prima modifica</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Aggiungi…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>Aggiungi {0}</value></data>
 </root>

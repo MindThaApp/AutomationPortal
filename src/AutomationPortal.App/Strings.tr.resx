@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Görünüm değişiklikleri hemen uygulanır. Geri al, değiştirmeye başlamadan önceki görünümü geri getirir.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Görünüm değişiklikleri hemen uygulanır. Henüz geri alınacak bir şey yok.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Geri alınacak bir şey yok: görünüm ilk değişikliğinizden önceki gibi</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Ekle</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Ekle…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>{0} ekle</value></data>
 </root>

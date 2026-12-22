@@ -82,7 +82,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         _emptyPanel = new StackPanel { Margin = new Thickness(24, 12, 24, 0), Visibility = Visibility.Collapsed };
         _empty = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap };
         _empty.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
-        _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
+        _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
         _emptyAction.Click += (_, _) =>
         {
             if (_state is { PrimaryAction: CommandPalettePrimaryAction.CreateShortcut, CreateShortcutName: { } name } && _create is not null)
@@ -210,6 +210,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
             case Key.Down: Move(1); e.Handled = true; break;
             case Key.Up: Move(-1); e.Handled = true; break;
             case Key.Enter:
+                if (_emptyAction.IsKeyboardFocused) break;
                 e.Handled = true;
                 var enter = PaletteEnter.Decide(_list.SelectedItem as PaletteEntry, _box.Text);
                 if (enter.NewShortcutName is { } name && _create is not null) { Finish(); _create(name); }

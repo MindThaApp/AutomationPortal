@@ -66,6 +66,7 @@ public sealed class HotkeyRecorder : Border
     {
         EditorResources.Ensure();
         Focusable = true;
+        KeyboardNavigation.SetIsTabStop(this, true);
         MinHeight = 32;
         MinWidth = 180;
         CornerRadius = Radius.Control;
@@ -128,9 +129,10 @@ public sealed class HotkeyRecorder : Border
     private void OnKeyDown(object sender, KeyEventArgs e)
     {
         if (e.OriginalSource is DependencyObject d && Ui.FindAncestor<Wpf.Ui.Controls.Button>(d) is not null) return;
-        e.Handled = true;
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         var mods = Keyboard.Modifiers;
+        if (key == Key.Tab && (mods == ModifierKeys.None || mods == ModifierKeys.Shift)) return;
+        e.Handled = true;
         if (HotkeyText.IsModifier(key)) { Render(true); return; }
         if (mods == ModifierKeys.None && key == Key.Escape) { Keyboard.ClearFocus(); Render(false); return; }
         if (mods == ModifierKeys.None && key is Key.Back or Key.Delete) { Set(null, true); return; }

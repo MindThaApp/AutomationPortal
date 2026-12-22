@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外観の変更はすぐに反映されます。「元に戻す」で、変更を始める前の見た目に戻ります。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外観の変更はすぐに反映されます。まだ元に戻す変更はありません。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>元に戻す変更はありません。外観は最初の変更の前と同じです</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>追加…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>{0} を追加</value></data>
 </root>

@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Utseendeändringar gäller direkt. Ångra återställer utseendet som det var innan du började ändra.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Utseendeändringar gäller direkt. Det finns inget att ångra än.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Inget att ångra: utseendet är detsamma som före din första ändring</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Lägg till…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>Lägg till {0}</value></data>
 </root>

@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Änderungen der Darstellung gelten sofort. Mit Zurücksetzen kommt der Stand vor Ihren Änderungen wieder.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Änderungen der Darstellung gelten sofort. Es gibt noch nichts zurückzusetzen.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nichts zurückzusetzen: Die Darstellung entspricht dem Stand vor Ihrer ersten Änderung</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Hinzufügen…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>{0} hinzufügen</value></data>
 </root>

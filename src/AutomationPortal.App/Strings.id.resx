@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Perubahan tampilan langsung berlaku. Kembalikan memulihkan tampilan seperti sebelum Anda mulai mengubahnya.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Perubahan tampilan langsung berlaku. Belum ada yang bisa dikembalikan.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Tidak ada yang bisa dikembalikan: tampilan sama seperti sebelum perubahan pertama Anda</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Tambahkan</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Tambahkan…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>Tambahkan {0}</value></data>
 </root>

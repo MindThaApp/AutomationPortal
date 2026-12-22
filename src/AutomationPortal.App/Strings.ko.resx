@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>모양 변경은 바로 적용됩니다. 되돌리기를 누르면 변경하기 전 모습으로 돌아갑니다.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>모양 변경은 바로 적용됩니다. 아직 되돌릴 내용이 없습니다.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>되돌릴 내용 없음: 모양이 첫 변경 전과 같습니다</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>추가</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>추가…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>{0} 추가</value></data>
 </root>

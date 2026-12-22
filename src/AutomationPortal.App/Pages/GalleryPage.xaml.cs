@@ -153,26 +153,25 @@ public partial class GalleryPage : UserControl, IAppPage
         {
             var risky = ShortcutPackage.Inspect(s, _host.Actions).Count > 0;
             var canAdd = _stateModel?.CanAddFromGallery ?? true;
-            var quick = new Wpf.Ui.Controls.Button { Content = risky ? "Add…" : "Add", Appearance = ControlAppearance.Secondary, Padding = new Thickness(12, 3, 12, 3), Opacity = 0, IsEnabled = canAdd };
-            AutomationProperties.SetName(quick, "Add " + s.Name);
+            var quick = new Wpf.Ui.Controls.Button
+            {
+                Content = Strings.Get(risky ? "GalleryPage_AddEllipsis" : "GalleryPage_Add"),
+                Icon = new SymbolIcon(SymbolRegular.Add16),
+                Appearance = ControlAppearance.Secondary,
+                Padding = new Thickness(12, 3, 12, 3),
+                FontSize = 12,
+                IsEnabled = canAdd,
+            };
+            AutomationProperties.SetName(quick, Strings.Format("GalleryPage_AddNamed", s.Name));
             if (!canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
             {
                 quick.ToolTip = _stateModel.AddDisabledTooltip;
                 AutomationProperties.SetHelpText(quick, _stateModel.AddDisabledTooltip);
+                ToolTipService.SetShowOnDisabled(quick, true);
             }
             quick.Click += (_, e) => { e.Handled = true; if (risky) _ = ShowDetailsAsync(item); else _ = AddAsync(item, withAutomation: false); };
             Grid.SetColumn(quick, 1);
             footer.Children.Add(quick);
-            // A short fade (zero when Windows animations are off) instead of an instant change.
-            void Sync()
-            {
-                var to = button.IsMouseOver || button.IsKeyboardFocusWithin ? 1 : 0;
-                if (quick.Opacity == to) return;
-                AutomationPortal.Editor.Motion.Animate(quick, OpacityProperty, quick.Opacity, to, AutomationPortal.Editor.MotionRole.Fast);
-            }
-            button.MouseEnter += (_, _) => Sync();
-            button.MouseLeave += (_, _) => Sync();
-            button.IsKeyboardFocusWithinChanged += (_, _) => Sync();
         }
         Grid.SetRow(footer, 2);
         grid.Children.Add(footer);

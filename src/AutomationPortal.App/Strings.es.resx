@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Los cambios de apariencia se aplican al instante. Revertir devuelve el aspecto que tenía antes de tus cambios.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Los cambios de apariencia se aplican al instante. Todavía no hay nada que revertir.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada que revertir: la apariencia es la misma que antes de tu primer cambio</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Agregar</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Agregar…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>Agregar {0}</value></data>
 </root>

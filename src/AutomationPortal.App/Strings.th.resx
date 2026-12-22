@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>การเปลี่ยนรูปลักษณ์มีผลทันที ปุ่มย้อนกลับจะคืนรูปลักษณ์เป็นก่อนที่คุณจะเริ่มเปลี่ยน</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>การเปลี่ยนรูปลักษณ์มีผลทันที ยังไม่มีอะไรให้ย้อนกลับ</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>ไม่มีอะไรให้ย้อนกลับ: รูปลักษณ์เหมือนกับก่อนการเปลี่ยนครั้งแรกของคุณ</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>เพิ่ม…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>เพิ่ม {0}</value></data>
 </root>

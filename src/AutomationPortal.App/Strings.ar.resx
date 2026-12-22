@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>تُطبَّق تغييرات المظهر فورًا. يعيد زر التراجع المظهر كما كان قبل أن تبدأ بتغييره.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>تُطبَّق تغييرات المظهر فورًا. لا يوجد ما يمكن التراجع عنه بعد.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>لا شيء للتراجع عنه: المظهر مطابق لما كان قبل أول تغيير</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>إضافة…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>إضافة {0}</value></data>
 </root>

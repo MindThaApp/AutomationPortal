@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Hoàn nguyên sẽ trả lại giao diện như trước khi bạn thay đổi.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Chưa có gì để hoàn nguyên.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Không có gì để hoàn nguyên: giao diện giống như trước thay đổi đầu tiên của bạn</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Thêm…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>Thêm {0}</value></data>
 </root>

@@ -3676,4 +3676,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Weergavewijzigingen gelden direct. Terugdraaien brengt de weergave terug zoals die was voordat je begon.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Weergavewijzigingen gelden direct. Er is nog niets om terug te draaien.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niets om terug te draaien: de weergave is gelijk aan die voor je eerste wijziging</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Toevoegen…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>{0} toevoegen</value></data>
 </root>

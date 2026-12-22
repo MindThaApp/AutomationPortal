@@ -1458,4 +1458,7 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Appearance changes apply at once. Revert puts back how it looked before you started changing it.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Appearance changes apply at once. There is nothing to revert yet.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nothing to revert: the appearance is the same as before your first change</value></data>
+  <data name="GalleryPage_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="GalleryPage_AddEllipsis" xml:space="preserve"><value>Add…</value></data>
+  <data name="GalleryPage_AddNamed" xml:space="preserve"><value>Add {0}</value></data>
 </root>

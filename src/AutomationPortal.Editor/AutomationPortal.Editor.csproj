@@ -16,5 +16,6 @@
   <ItemGroup>
     <InternalsVisibleTo Include="AutomationPortal.Editor.Tests" />
     <InternalsVisibleTo Include="AutomationPortal.EditorHarness" />
+    <InternalsVisibleTo Include="AutomationPortal.App.Tests" />
   </ItemGroup>
 </Project>
