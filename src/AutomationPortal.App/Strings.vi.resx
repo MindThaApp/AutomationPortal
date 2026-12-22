@@ -2997,27 +2997,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 phím tắt đã ghim đang chạy.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter chạy      Tab nhập văn bản      Ctrl+Enter sửa      Shift+Enter xem trước      Esc đóng</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter chạy      Tab nhập văn bản khác      Ctrl+Enter sửa      Shift+Enter xem trước      Esc đóng</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Nhập dữ liệu, rồi nhấn Enter      Backspace quay lại      Esc đóng</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Văn bản đã chọn: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Đang nhập dữ liệu cho {0}. Nhấn Enter để chạy.</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Đang hỏi {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Không thể nhận câu trả lời. Hãy thử lại hoặc xóa tìm kiếm.</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Đã có câu trả lời. Hãy sao chép hoặc nhấn Esc để đóng.</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>Chưa có phím tắt nào trong thư viện của bạn. Hãy tạo một phím tắt để chạy từ đây.</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Không có gì khớp với "{0}". Hãy thử tìm kiếm khác hoặc xóa ô tìm kiếm.</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Không tìm thấy gì. Hãy thử tìm kiếm khác.</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Văn bản đã chọn sẵn sàng — {0} phím tắt khớp.</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 kết quả sẵn sàng.</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} kết quả sẵn sàng.</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>Phím tắt mới</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Mở trình chỉnh sửa để tạo phím tắt đầu tiên của bạn</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Xóa tìm kiếm</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Xóa ô tìm kiếm và hiển thị tất cả phím tắt</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>Chưa có câu trả lời để sao chép</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Đợi câu trả lời hoàn tất trước khi sao chép</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>Không có câu trả lời để sao chép vì yêu cầu đã thất bại</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Xem lại phím tắt</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Đi tới phần Bàn phím để chọn phím tắt khác.</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Xem lại vị trí</value></data>
@@ -3036,49 +3036,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Tất cả cài đặt đang hoạt động.</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Đang xóa liên kết và dữ liệu…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>Đang cập nhật Đã xóa gần đây...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>Không có phím tắt nào đã xóa gần đây. Phím tắt đã xóa được giữ ở đây trong {0} ngày.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 phím tắt bị hỏng không thể khôi phục. Bạn có thể xóa vĩnh viễn.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>{0} phím tắt bị hỏng không thể khôi phục. Bạn có thể xóa vĩnh viễn.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>Có thể khôi phục {0} trong số {1} phím tắt; {2} phím tắt bị hỏng và sẽ không bị xóa tự động.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>1 phím tắt được giữ trên PC này trong {0} ngày trước khi bị xóa vĩnh viễn.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>{0} phím tắt được giữ trên PC này trong {1} ngày trước khi bị xóa vĩnh viễn.</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>Xóa vĩnh viễn tất cả phím tắt trong Đã xóa gần đây.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>Không có gì để dọn. Đã xóa gần đây hiện đã trống.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>Đợi hành động hiện tại hoàn tất trước khi dọn.</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>Đợi hành động hiện tại hoàn tất.</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>Khôi phục phím tắt này vào thư viện của bạn.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>Không thể khôi phục vì bản sao đã lưu bị hỏng.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>Không thể khôi phục phím tắt này.</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>Xóa vĩnh viễn phím tắt này. Không thể hoàn tác.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Chưa có phím tắt hoặc lệnh nào khả dụng.</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">
