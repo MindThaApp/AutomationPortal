@@ -80,8 +80,8 @@ public sealed partial class AppHost
             _pendingDiagnostics.Clear();
         }
         foreach (var m in toShow) ShowDiagnostic(m);
-        // Files from a newer version have their own message (the library reports them); this one is only for files that couldn't be read.
-        var unread = LibraryStore.LoadErrors.Count - LibraryStore.NewerVersionFiles;
+        // Files from a newer version and damaged lists have their own message (the library reports them); this one is only for files that couldn't be read.
+        var unread = LibraryStore.LoadErrors.Count - LibraryStore.ExplainedLoadErrors;
         if (unread > 0 && _shownDiagnostics.Add("library-load"))
             ShowDiagnostic($"{unread} shortcut file{(unread == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(unread == 1 ? "it" : "them")}. Details are in the log.");
     }

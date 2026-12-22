@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Изменения внешнего вида применяются сразу. «Отменить» вернёт вид, который был до ваших изменений.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Изменения внешнего вида применяются сразу. Пока нечего отменять.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Нечего отменять: внешний вид такой же, как до первого изменения</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Начать заново…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Начать заново</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Откладывает старый файл ключей, чтобы вы могли добавить ключи снова</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Начать заново с новыми ключами?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Ключи ИИ и разрешение Portal AI Host, сохранённые на этом компьютере, перестанут здесь работать, и их нужно будет добавить снова. Ярлыки на рабочем столе, в меню «Отправить» и в контекстном меню могут спрашивать перед запуском.
+
+Старый файл переименовывается и сохраняется. Ничего не удаляется.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Теперь можно снова добавить ключи. Старый файл сохранён как «{0}».</value></data>
 </root>

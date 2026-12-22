@@ -177,7 +177,7 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
         return ScheduleDropStateModel.Evaluate(new ScheduleDropInput(
             shortcut?.Name, _day, _time.Text, _repeat.IsChecked == true, now, paused,
             paused ? TrayMenuLogic.PauseStatus(true, s.AutomationsPausedUntil, DateTimeOffset.Now) : null,
-            PlanFull: !_host.CanAddAutomation, already));
+            PlanFull: !_host.CanAddAutomation, already, _host.Library.WhyReadOnly(LibraryChange.Automations)));
     }
 
     private void Evaluate()

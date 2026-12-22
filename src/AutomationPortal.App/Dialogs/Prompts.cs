@@ -36,11 +36,12 @@ public static class Prompts
         return await dlg.ShowTopmostAsync(default, owner) ? box.Text.Trim() : null;
     }
 
-    public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string okText = "OK", bool danger = false, string cancelText = "Cancel")
+    public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string okText = "OK", bool danger = false, string cancelText = "Cancel", bool cancelIsDefault = false)
     {
         var body = new StackPanel();
         body.Children.Add(Ui.Text(message));
         var dlg = new FlowDialog(title, body, okText, cancelText, width: 440, danger: danger);
+        if (cancelIsDefault) dlg.MakeSecondaryDefault();
         return dlg.ShowTopmostAsync(default, owner);
     }
 

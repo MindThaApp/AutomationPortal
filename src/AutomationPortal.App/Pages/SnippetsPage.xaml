@@ -82,8 +82,8 @@
                                         <TextBlock Text="{Binding Preview}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Text="{Binding Folder}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextTertiaryBrush}" Visibility="{Binding FolderVisibility}" />
                                     </StackPanel>
-                                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Enabled, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="{local:Str SnippetsPage_TurnThisSnippetOn_Tip}"
-                                                     AutomationProperties.Name="{local:Str SnippetsPage_Enabled_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_TurnThisSnippetOn_Tip}" />
+                                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Enabled, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="{Binding ToggleTip}" IsEnabled="{Binding CanChange}" ToolTipService.ShowOnDisabled="True"
+                                                     AutomationProperties.Name="{local:Str SnippetsPage_Enabled_Name}" AutomationProperties.HelpText="{Binding ToggleTip}" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -93,7 +93,7 @@
                         <TextBlock Text="{local:Str SnippetsPage_NoSnippetsMatch_Desc}" Style="{StaticResource SecondaryText}" TextAlignment="Center" Margin="0,4,0,12" />
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <ui:Button x:Name="ClearFilterButton" Content="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.Name="{local:Str SnippetsPage_ClearFilter}" AutomationProperties.HelpText="{local:Str SnippetsPage_ClearFilter_Tip}" ToolTip="{local:Str SnippetsPage_ClearFilter_Tip}" Appearance="Primary" Click="OnClearFilter" Margin="4,0,4,6" />
-                            <ui:Button Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Click="OnNewSnippet" Margin="4,0,4,6" />
+                            <ui:Button x:Name="FilteredNewButton" Content="{local:Str SnippetsPage_NewSnippet}" AutomationProperties.Name="{local:Str SnippetsPage_NewSnippet_Name}" AutomationProperties.HelpText="{local:Str SnippetsPage_NewSnippet_Tip}" ToolTip="{local:Str SnippetsPage_NewSnippet_Tip}" Click="OnNewSnippet" Margin="4,0,4,6" />
                         </WrapPanel>
                     </StackPanel>
                 </Grid>

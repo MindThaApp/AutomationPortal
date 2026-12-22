@@ -162,6 +162,7 @@ public partial class LaunchpadPage : UserControl, IAppPage
         System.Windows.Automation.AutomationProperties.SetHelpText(add, nav.NewFolderTip);
         System.Windows.Automation.AutomationProperties.SetAutomationId(add, "NewFolderChip");
         add.Click += async (_, _) => { if (Main is { } main) await main.CreateFolderAsync(); };
+        Infrastructure.ReadOnlyUi.Disable(add, _host.Library.WhyReadOnly(LibraryChange.Folders));
         FolderChips.Children.Add(add);
     }
 

@@ -133,11 +133,19 @@ public sealed class AutomationWizardWindow : FluentWindow
         else section?.MoveFocus(first);
     }
 
+    private static async Task<bool> SayWhyAsync(Window? owner, string why)
+    {
+        await Prompts.MessageAsync(owner, Strings.Get("AutomationsPage_NewAutomation"), why);
+        return false;
+    }
+
     /// <summary>Opens the sheet. Completes with true when an automation was saved.</summary>
     /// <param name="presetTriggerId">Start with this trigger chosen and its options filled in.</param>
     public static Task<bool> ShowAsync(AppHost host, Window? owner, Guid? presetShortcutId = null, Automation? editing = null,
         string? presetTriggerId = null, IReadOnlyDictionary<string, ParamValue>? presetValues = null, WizardFocus focus = WizardFocus.None)
     {
+        // Nothing made here could be saved: say why now, not after the last step.
+        if (host.Library.WhyReadOnly(LibraryChange.Automations) is { } why) return SayWhyAsync(owner, why);
         // Every new automation starts here (Automations page, palette, editor, gallery, suggestions). Editing one that exists is
         // always allowed, on every plan.
         if (editing is null && !host.AllowNewAutomation(owner)) return Task.FromResult(false);
@@ -555,14 +563,7 @@ public sealed class AutomationWizardWindow : FluentWindow
             }
             else shortcutId = _state.ExistingShortcutId ?? throw new LibraryException("Choose a shortcut to run.");
 
-            var automation = _state.Build(shortcutId);
-            if (_editing is not null)
-            {
-                automation.Id = _editing.Id;
-                automation.Enabled = _editing.Enabled;
-                automation.LastRun = _editing.LastRun;
-                automation.CreatedAt = _editing.CreatedAt;
-            }
+            var automation = _state.Build(shortcutId, _editing);
             _host.Library.SaveAutomation(automation);
             _saved = true;
             Close();

@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Perubahan tampilan langsung berlaku. Kembalikan memulihkan tampilan seperti sebelum Anda mulai mengubahnya.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Perubahan tampilan langsung berlaku. Belum ada yang bisa dikembalikan.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Tidak ada yang bisa dikembalikan: tampilan sama seperti sebelum perubahan pertama Anda</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Mulai lagi…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Mulai lagi</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Menyisihkan berkas kunci yang lama agar Anda dapat menambahkan kunci lagi</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Mulai lagi dengan kunci baru?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Kunci AI dan izin Portal AI Host yang tersimpan di PC ini tidak berfungsi lagi di sini, dan Anda perlu menambahkannya lagi. Pintasan di desktop, di Kirim ke, dan di menu klik kanan mungkin bertanya sebelum berjalan.
+
+Berkas lama diganti namanya dan disimpan. Tidak ada yang dihapus.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sekarang Anda dapat menambahkan kunci lagi. Berkas lama disimpan sebagai "{0}".</value></data>
 </root>

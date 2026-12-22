@@ -23,6 +23,9 @@ public sealed class LocalUiSettingsData
     public bool PlayRunSounds { get; set; }
     /// <summary>Store ids of the add-ons last seen as owned (Plus, Pro, the upgrade). Null until the Store has been read once.</summary>
     public List<string>? OwnedAddOns { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+    internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
 }
 
 public sealed class SavedWindow
@@ -40,15 +43,14 @@ public sealed class SavedWindow
 /// </summary>
 public sealed class LocalUiSettings
 {
-    private readonly string _file;
+    private readonly GuardedJsonFile<LocalUiSettingsData> _file;
     private readonly object _gate = new();
     private LocalUiSettingsData _data = new();
 
     public LocalUiSettings(AutomationPortalPaths paths)
     {
-        _file = Path.Combine(paths.RoamingRoot, "app-ui.json");
-        try { if (File.Exists(_file)) _data = AutomationPortalJson.Deserialize<LocalUiSettingsData>(File.ReadAllText(_file)) ?? new(); }
-        catch (Exception ex) when (ex is System.Text.Json.JsonException or IOException) { }
+        _file = new GuardedJsonFile<LocalUiSettingsData>(Path.Combine(paths.RoamingRoot, "app-ui.json"));
+        _data = _file.Read();
     }
 
     /// <summary>One-time move of the hotkeys D1 kept here into Core's AppSettings.</summary>
@@ -73,9 +75,9 @@ public sealed class LocalUiSettings
     {
         lock (_gate)
         {
-            change(_data);
-            try { AtomicFile.WriteAllText(_file, AutomationPortalJson.Serialize(_data, indented: true)); }
-            catch (IOException) { }
+            // What is in the file now is changed and taken over. When it can't be read or saved, the change lasts for this session only (the store says why).
+            try { _file.Update(d => { change(d); _data = d; }); }
+            catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException) { if (_file.LoadError is not null) change(_data); }
         }
         Changed?.Invoke(this, EventArgs.Empty);
     }

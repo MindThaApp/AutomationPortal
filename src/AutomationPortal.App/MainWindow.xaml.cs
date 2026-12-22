@@ -278,6 +278,7 @@ public partial class MainWindow : FluentWindow
         icon.Click += async (_, _) => await ChangeFolderIconAsync(f.Id);
         var delete = new Wpf.Ui.Controls.MenuItem { Header = Strings.Get("MainWindow_DeleteFolder"), Icon = new SymbolIcon(SymbolRegular.Delete24) };
         delete.Click += async (_, _) => await DeleteFolderAsync(f.Id);
+        foreach (var item in new[] { rename, icon, delete }) Infrastructure.ReadOnlyUi.Disable(item, _host.Library.WhyReadOnly(LibraryChange.Folders));
         menu.Items.Add(rename);
         menu.Items.Add(icon);
         menu.Items.Add(new Separator());
@@ -287,6 +288,8 @@ public partial class MainWindow : FluentWindow
 
     public async Task CreateFolderAsync()
     {
+        // The palette can still ask for it while folders can't be saved: say why before asking for a name.
+        if (_host.Library.WhyReadOnly(LibraryChange.Folders) is { } why) { await Prompts.MessageAsync(this, Strings.Get("MainWindow_NewFolder2"), why); return; }
         var name = await Prompts.AskTextAsync(this, Strings.Get("MainWindow_NewFolder2"), Strings.Get("MainWindow_FolderName"), "", "Create", n =>
             _host.Library.Folders.Any(f => f.Name.Equals(n, StringComparison.CurrentCultureIgnoreCase)) ? "You already have a folder with that name." : null, "For example: Work");
         if (name is null) return;

@@ -26,6 +26,11 @@ public sealed partial class SnippetRow : ObservableObject
 
     public Visibility FolderVisibility => string.IsNullOrWhiteSpace(Folder) ? Visibility.Collapsed : Visibility.Visible;
 
+    /// <summary>Why it can't be switched right now, or null.</summary>
+    public string? ReadOnlyReason { get; init; }
+    public bool CanChange => ReadOnlyReason is null;
+    public string ToggleTip => ReadOnlyReason ?? Strings.Get("SnippetsPage_TurnThisSnippetOn_Tip");
+
     public Action<SnippetRow>? EnabledChangedByUser { get; set; }
     private bool _refreshing;
 
@@ -172,9 +177,10 @@ public partial class SnippetsPage : UserControl, IAppPage
         var keep = _selectAfterReload ?? (SnippetList.SelectedItem as SnippetRow)?.Id;
         _selectAfterReload = null;
         _rows.Clear();
+        var why = _host.Library.WhyReadOnly(LibraryChange.Snippets);
         foreach (var s in ordered)
         {
-            var row = new SnippetRow(s) { EnabledChangedByUser = OnRowEnabledChanged };
+            var row = new SnippetRow(s) { ReadOnlyReason = why, EnabledChangedByUser = OnRowEnabledChanged };
             _rows.Add(row);
         }
         _loading = false;
@@ -192,7 +198,8 @@ public partial class SnippetsPage : UserControl, IAppPage
             EnabledCount: enabledCount,
             VisibleCount: _rows.Count,
             HasFolders: hasFolders,
-            HasSelection: SnippetList.SelectedItem is not null));
+            HasSelection: SnippetList.SelectedItem is not null,
+            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Snippets)));
         _stateModel = model;
 
         SubtitleText.Text = model.StatusLine;
@@ -205,6 +212,12 @@ public partial class SnippetsPage : UserControl, IAppPage
         NewSnippetButton.Appearance = model.NewSnippetIsPrimary
             ? Wpf.Ui.Controls.ControlAppearance.Primary
             : Wpf.Ui.Controls.ControlAppearance.Secondary;
+        var why = model.CanChange ? null : model.StatusLine;
+        AutomationPortal.App.Infrastructure.ReadOnlyUi.Set(NewSnippetButton, why, Strings.Get("SnippetsPage_NewSnippet_Tip"));
+        AutomationPortal.App.Infrastructure.ReadOnlyUi.Set(FilteredNewButton, why, Strings.Get("SnippetsPage_NewSnippet_Tip"));
+        // The banner has the reason then; the line under the title stays the page's own.
+        if (!model.CanChange) SubtitleText.Text = Strings.Get("SnippetsPage_TypeAShortCode");
+        StatusBannerActionButton.Visibility = model.PrimaryAction == SnippetsPrimaryAction.None ? Visibility.Collapsed : Visibility.Visible;
 
         StatusBanner.Visibility = model.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
         if (model.ShowStatusBanner)

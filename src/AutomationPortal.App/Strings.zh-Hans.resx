@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外观更改会立即生效。点击“还原”即可恢复到你开始更改之前的样子。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外观更改会立即生效。目前没有可还原的内容。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>没有可还原的内容：外观与第一次更改之前相同</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>重新开始…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>重新开始</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>将旧的密钥文件放到一边，以便你再次添加密钥</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>用新密钥重新开始？</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此电脑上保存的 AI 密钥和 Portal AI Host 权限将在此失效，你需要再次添加。桌面、“发送到”和右键菜单中的快捷方式在运行前可能会询问。
+
+旧文件会重命名并保留。不会删除任何内容。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>现在可以再次添加密钥。旧文件已保留为“{0}”。</value></data>
 </root>

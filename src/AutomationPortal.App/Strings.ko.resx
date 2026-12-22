@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>모양 변경은 바로 적용됩니다. 되돌리기를 누르면 변경하기 전 모습으로 돌아갑니다.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>모양 변경은 바로 적용됩니다. 아직 되돌릴 내용이 없습니다.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>되돌릴 내용 없음: 모양이 첫 변경 전과 같습니다</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>다시 시작…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>다시 시작</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>이전 키 파일을 따로 보관하여 키를 다시 추가할 수 있게 합니다</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>새 키로 다시 시작할까요?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>이 PC에 저장된 AI 키와 Portal AI Host 권한은 여기서 더 이상 작동하지 않으며 다시 추가해야 합니다. 바탕 화면, 보내기, 마우스 오른쪽 메뉴의 바로 가기는 실행 전에 물어볼 수 있습니다.
+
+이전 파일은 이름을 바꿔 보관합니다. 아무것도 삭제되지 않습니다.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>이제 키를 다시 추가할 수 있습니다. 이전 파일은 "{0}"(으)로 보관했습니다.</value></data>
 </root>

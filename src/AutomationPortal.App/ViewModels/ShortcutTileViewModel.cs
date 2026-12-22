@@ -36,6 +36,12 @@ public sealed partial class ShortcutTileViewModel : ObservableObject
     public Shortcut Shortcut { get; private set; } = null!;
     public Guid Id => Shortcut.Id;
 
+    /// <summary>Why it can't be run or edited here (a newer version saved it); null when it can.</summary>
+    public string? ReadOnlyReason => JsonShortcutLibrary.WhyReadOnly(Shortcut);
+    public bool CanUse => ReadOnlyReason is null;
+    public string RunTip => ReadOnlyReason ?? Strings.Get("ShortcutTile_RunEnter_Tip");
+    public string EditTip => ReadOnlyReason ?? Strings.Get("ShortcutTile_EditCtrlE_Tip");
+
     /// <summary>What a screen reader announces for the tile's list entry (otherwise it would say the class name).</summary>
     public override string ToString() => AutomationName;
 
@@ -96,6 +102,9 @@ public sealed partial class ShortcutTileViewModel : ObservableObject
         OnPropertyChanged(nameof(FamilyTip));
         OnPropertyChanged(nameof(HotkeyText));
         OnPropertyChanged(nameof(AutomationName));
+        OnPropertyChanged(nameof(CanUse));
+        OnPropertyChanged(nameof(RunTip));
+        OnPropertyChanged(nameof(EditTip));
         Tooltip = BuildTooltip(s);
         OnPropertyChanged(nameof(Id));
     }
@@ -106,7 +115,7 @@ public sealed partial class ShortcutTileViewModel : ObservableObject
         var parts = new List<string> { s.Name, EffectText };
         if (!string.IsNullOrEmpty(FamilyName)) parts.Add(FamilyName);
         if (!string.IsNullOrWhiteSpace(s.Description)) parts.Add(s.Description!);
-        parts.Add(Strings.Get(ExplicitActions ? "ShortcutTileViewModel_RunHint" : "ShortcutTileViewModel_ClickToRun"));
+        parts.Add(ReadOnlyReason ?? Strings.Get(ExplicitActions ? "ShortcutTileViewModel_RunHint" : "ShortcutTileViewModel_ClickToRun"));
         if (!string.IsNullOrWhiteSpace(s.Hotkey)) parts.Add("Hotkey: " + s.Hotkey);
         return string.Join("\n", parts);
     }

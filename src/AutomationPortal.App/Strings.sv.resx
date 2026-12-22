@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Utseendeändringar gäller direkt. Ångra återställer utseendet som det var innan du började ändra.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Utseendeändringar gäller direkt. Det finns inget att ångra än.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Inget att ångra: utseendet är detsamma som före din första ändring</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Börja om…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Börja om</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Lägger undan den gamla nyckelfilen så att du kan lägga till dina nycklar igen</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Börja om med nya nycklar?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>AI-nycklarna och tillståndet för Portal AI Host som sparats på den här datorn slutar fungera här, och du måste lägga till dem igen. Genvägar på skrivbordet, i Skicka till och i högerklicksmenyn kan fråga innan de körs.
+
+Den gamla filen får ett nytt namn och behålls. Ingenting tas bort.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Du kan lägga till dina nycklar igen nu. Den gamla filen sparades som "{0}".</value></data>
 </root>

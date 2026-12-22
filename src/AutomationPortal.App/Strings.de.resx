@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Änderungen der Darstellung gelten sofort. Mit Zurücksetzen kommt der Stand vor Ihren Änderungen wieder.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Änderungen der Darstellung gelten sofort. Es gibt noch nichts zurückzusetzen.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nichts zurückzusetzen: Die Darstellung entspricht dem Stand vor Ihrer ersten Änderung</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Neu beginnen…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Neu beginnen</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Legt die alte Datei mit den Schlüsseln beiseite, damit Sie Ihre Schlüssel erneut hinzufügen können</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Mit neuen Schlüsseln neu beginnen?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Die auf diesem PC gespeicherten KI-Schlüssel und die Erlaubnis für Portal AI Host gelten hier nicht mehr, und Sie müssen sie erneut hinzufügen. Verknüpfungen auf dem Desktop, unter „Senden an“ und im Rechtsklickmenü fragen eventuell, bevor sie laufen.
+
+Die alte Datei wird umbenannt und aufbewahrt. Nichts wird gelöscht.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sie können Ihre Schlüssel jetzt erneut hinzufügen. Die alte Datei wurde als „{0}“ aufbewahrt.</value></data>
 </root>
