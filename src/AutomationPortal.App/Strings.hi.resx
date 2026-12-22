@@ -3684,4 +3684,58 @@
 
 पुरानी फ़ाइल का नाम बदलकर उसे रखा जाता है। कुछ भी हटाया नहीं जाता।</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>अब आप अपनी कुंजियाँ फिर से जोड़ सकते हैं। पुरानी फ़ाइल "{0}" नाम से रखी गई है।</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर नहीं मिला</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal ने यहाँ देखा:
+{0}
+
+ड्राइव फिर से जोड़ें या फ़ोल्डर को वापस रखें, फिर दोबारा कोशिश करें। कुछ भी बदला या हटाया नहीं गया।</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>फिर कोशिश करें</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>फ़ोल्डर को फिर से ढूँढता है</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>दूसरा फ़ोल्डर चुनें…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>वह फ़ोल्डर चुनें जिसमें आपकी लाइब्रेरी है</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>यह फ़ोल्डर इस्तेमाल करें</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal इस जगह की लाइब्रेरी इस्तेमाल करेगा और फिर से शुरू होगा:
+{0}
+
+ऑटोमेशन तब तक रुके रहेंगे जब तक आप उन्हें "ऑटोमेशन" में चालू नहीं करते।</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>यहाँ Automation Portal की कोई लाइब्रेरी नहीं है:
+{0}
+
+वह फ़ोल्डर चुनें जिसमें आपके शॉर्टकट हैं, या नई लाइब्रेरी शुरू करें।</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>नई लाइब्रेरी शुरू करें…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>खाली लाइब्रेरी से शुरू करता है। पुरानी अपनी जगह पर रहती है</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>नई लाइब्रेरी शुरू करें?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>आप इस जगह खाली लाइब्रेरी से शुरू करेंगे:
+{0}
+
+पुरानी लाइब्रेरी के शॉर्टकट, ऑटोमेशन, फ़ोल्डर और स्निपेट नहीं दिखेंगे। पुरानी लाइब्रेरी न बदली जाती है, न हटाई जाती है। आप सेटिंग्स में उस पर वापस जा सकते हैं।</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>नई लाइब्रेरी शुरू करें</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>यह स्निपेट किसी दूसरे PC पर या किसी दूसरे प्रोग्राम से भी बदला गया। आपका टेक्स्ट सहेजा गया है। दूसरा संस्करण नीचे है और उसे "{0}" में रखा गया है।</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>ठीक है</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>यह स्निपेट किसी दूसरे PC पर या किसी दूसरे प्रोग्राम से हटा दिया गया। आपका टेक्स्ट अब भी यहाँ है, पर सहेजा नहीं गया है।</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>फिर से जोड़ें</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} आपका टेक्स्ट अब भी यहाँ है, पर सहेजा नहीं गया है।</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>फिर से सहेजें</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>मेरा टेक्स्ट छोड़ें</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>जो आपने लिखा उसे छोड़कर सहेजे गए स्निपेट दिखाता है</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>दूसरा संस्करण</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>इस बीच यह ऑटोमेशन बदल दिया गया</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>किसी दूसरे PC पर या किसी दूसरे प्रोग्राम से अब यह ऐसा है:
+
+{0}
+
+आपका यह है:
+
+{1}
+
+अपना सहेजें? दूसरा संस्करण प्रति के रूप में रखा जाता है।</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>मेरा सहेजें</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>इस बीच यह ऑटोमेशन हटा दिया गया</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>इसे किसी दूसरे PC पर या किसी दूसरे प्रोग्राम से हटाया गया। अपने वाले को नए ऑटोमेशन के रूप में जोड़ें?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>नए के रूप में जोड़ें</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>आख़िरी सही कुंजियाँ इस्तेमाल करें</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>आख़िरी बदलाव से पहले की कुंजियाँ वापस लाता है। जो फ़ाइल नहीं खुलती उसे रखा जाता है</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>आख़िरी सही कुंजियाँ वापस आ गई हैं। दूसरी फ़ाइल "{0}" नाम से रखी गई है। अगर आपने हाल में कोई कुंजी बदली थी, तो उसे फिर से जोड़ें।</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>काम वाले PC पर पहले काम के नेटवर्क से जुड़कर फिर कोशिश करें: कुंजियाँ शायद अब भी खुल जाएँ। पुरानी फ़ाइल का नाम वापस पहले जैसा कर दें, तो वह पहले की तरह काम करेगी।</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>इस बीच यह शॉर्टकट हटा दिया गया, इसलिए कुछ भी नहीं बदला गया।</value></data>
 </root>

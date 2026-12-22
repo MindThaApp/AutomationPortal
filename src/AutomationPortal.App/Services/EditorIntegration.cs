@@ -50,6 +50,12 @@ public sealed class EditorLauncher : IShortcutEditorLauncher
     /// </summary>
     public Window? OpenNewWindow(Guid? folderId, EditorOpenOptions? options = null, string? wantedName = null)
     {
+        // Nothing made there could be saved: say why before the person starts.
+        if (_host.Library.WhyReadOnly(LibraryChange.Shortcuts) is { } why)
+        {
+            _ = Prompts.MessageAsync(ActiveWindow(), Strings.Get("EditorIntegration_NewShortcut"), why);
+            return null;
+        }
         if (!_host.AllowNewShortcut(ActiveWindow())) return null;
         var library = _host.Library;
         var name = NameClash.Unique(string.IsNullOrWhiteSpace(wantedName) ? Strings.Get("EditorIntegration_NewShortcut") : wantedName, n => library.IsNameTaken(n));

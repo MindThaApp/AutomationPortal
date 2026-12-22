@@ -3684,4 +3684,58 @@
 
 Il vecchio file viene rinominato e conservato. Non viene eliminato nulla.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Ora puoi aggiungere di nuovo le chiavi. Il vecchio file è stato conservato come "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>La cartella della libreria non è stata trovata</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal ha cercato in
+{0}
+
+Ricollega l'unità o rimetti la cartella al suo posto, poi riprova. Non è stato modificato né eliminato nulla.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Riprova</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Cerca di nuovo la cartella</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Scegli un'altra cartella…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Scegli la cartella che contiene la tua libreria</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Usa questa cartella</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal userà la libreria in
+{0}
+
+e si riavvierà. Le automazioni restano in pausa finché non le riattivi in Automazioni.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Non c'è una libreria di Automation Portal in
+{0}
+
+Scegli la cartella che contiene le tue scorciatoie o inizia una nuova libreria.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Inizia una nuova libreria…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Inizia con una libreria vuota. Quella vecchia resta dov'è</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Iniziare una nuova libreria?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Inizi con una libreria vuota in
+{0}
+
+Le scorciatoie, le automazioni, le cartelle e i frammenti della vecchia libreria non saranno mostrati. La vecchia libreria non viene modificata né eliminata. Puoi tornarci in Impostazioni.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Inizia una nuova libreria</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Questo frammento è stato modificato anche su un altro PC o da un altro programma. Il tuo testo è salvato. L'altra versione è qui sotto ed è stata conservata in "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Ho capito</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Questo frammento è stato eliminato su un altro PC o da un altro programma. Il tuo testo è ancora qui, ma non è salvato.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Aggiungilo di nuovo</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Il tuo testo è ancora qui, ma non è salvato.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Salva di nuovo</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Scarta il mio testo</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Scarta ciò che hai scritto e mostra i frammenti salvati</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>L'altra versione</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Questa automazione è stata modificata nel frattempo</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Su un altro PC o da un altro programma ora è:
+
+{0}
+
+La tua è:
+
+{1}
+
+Salvare la tua? L'altra versione viene conservata come copia.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Salva la mia</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Questa automazione è stata eliminata nel frattempo</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>È stata eliminata su un altro PC o da un altro programma. Aggiungere la tua come nuova automazione?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Aggiungi come nuova</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Usa le ultime chiavi valide</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Ripristina le chiavi di prima dell'ultima modifica. Il file che non si apre viene conservato</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Le ultime chiavi valide sono tornate. L'altro file è stato conservato come "{0}". Se avevi appena cambiato una chiave, aggiungila di nuovo.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Su un PC aziendale collegati prima alla rete aziendale e riprova: le chiavi potrebbero ancora aprirsi. Se ridai al vecchio file il suo nome, funziona come prima.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Questa scorciatoia è stata eliminata nel frattempo, quindi non è stato modificato nulla.</value></data>
 </root>

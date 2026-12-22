@@ -102,6 +102,18 @@
                 <Border x:Name="EditorCard" Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="0">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="EditorPanel" Margin="22,18,22,22">
+                            <!-- What happened to the text being edited; everything in it can be selected and copied -->
+                            <Border x:Name="EditNotice" Visibility="Collapsed" Margin="0,0,0,16" Padding="14,10" CornerRadius="{DynamicResource DsRadiusCard}"
+                                    Background="{DynamicResource DsCautionBackgroundBrush}" BorderThickness="1" BorderBrush="{DynamicResource DsStrokeBrush}">
+                                <StackPanel>
+                                    <TextBox x:Name="EditNoticeText" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" TextWrapping="Wrap" Foreground="{DynamicResource DsTextPrimaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
+                                    <ui:TextBox x:Name="EditNoticeOther" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="160" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0" AutomationProperties.Name="{local:Str SnippetsPage_OtherVersion_Name}" />
+                                    <WrapPanel Margin="0,10,0,0">
+                                        <ui:Button x:Name="EditNoticePrimary" Appearance="Primary" Margin="0,0,8,0" Click="OnEditNoticePrimary" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" />
+                                        <ui:Button x:Name="EditNoticeDiscard" Content="{local:Str SnippetsPage_Discard}" ToolTip="{local:Str SnippetsPage_Discard_Tip}" Click="OnEditNoticeDiscard" AutomationProperties.Name="{local:Str SnippetsPage_Discard}" AutomationProperties.HelpText="{local:Str SnippetsPage_Discard_Tip}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
                             <Grid x:Name="AbbrFolderGrid">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />

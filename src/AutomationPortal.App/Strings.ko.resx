@@ -3684,4 +3684,58 @@
 
 이전 파일은 이름을 바꿔 보관합니다. 아무것도 삭제되지 않습니다.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>이제 키를 다시 추가할 수 있습니다. 이전 파일은 "{0}"(으)로 보관했습니다.</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>라이브러리 폴더를 찾을 수 없습니다</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal이 찾아본 위치:
+{0}
+
+드라이브를 다시 연결하거나 폴더를 원래 위치로 옮긴 후 다시 시도하세요. 변경되거나 삭제된 것은 없습니다.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>폴더를 다시 찾습니다</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>다른 폴더 선택…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>라이브러리가 들어 있는 폴더를 선택하세요</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>이 폴더 사용</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal이 다음 위치의 라이브러리를 사용하고 다시 시작합니다.
+{0}
+
+자동화는 자동화 화면에서 다시 켤 때까지 일시 중지됩니다.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>여기에는 Automation Portal 라이브러리가 없습니다.
+{0}
+
+바로 가기가 들어 있는 폴더를 선택하거나 새 라이브러리를 시작하세요.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>새 라이브러리 시작…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>빈 라이브러리로 시작합니다. 이전 라이브러리는 그대로 둡니다</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>새 라이브러리를 시작할까요?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>다음 위치에서 빈 라이브러리로 시작합니다.
+{0}
+
+이전 라이브러리의 바로 가기, 자동화, 폴더, 스니펫는 표시되지 않습니다. 이전 라이브러리는 변경되거나 삭제되지 않습니다. 설정에서 다시 돌아갈 수 있습니다.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>새 라이브러리 시작</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>이 스니펫는 다른 PC나 프로그램에서도 변경되었습니다. 내 텍스트는 저장되었습니다. 다른 버전은 아래에 있으며 "{0}"에 보관했습니다.</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>확인</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>이 스니펫는 다른 PC나 프로그램에서 삭제되었습니다. 텍스트는 여기에 남아 있지만 저장되지 않았습니다.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>다시 추가</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} 텍스트는 여기에 남아 있지만 저장되지 않았습니다.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>다시 저장</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>내 텍스트 버리기</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>입력한 내용을 버리고 저장된 스니펫를 표시합니다</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>다른 버전</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>그사이 이 자동화가 변경되었습니다</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>다른 PC나 프로그램에서 변경되어 지금은 다음과 같습니다.
+
+{0}
+
+내 버전:
+
+{1}
+
+내 버전을 저장할까요? 다른 버전은 사본으로 보관합니다.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>내 버전 저장</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>그사이 이 자동화가 삭제되었습니다</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>다른 PC나 프로그램에서 삭제되었습니다. 내 버전을 새 자동화로 추가할까요?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>새로 추가</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>마지막 정상 키 사용</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>마지막 변경 이전의 키를 되돌립니다. 열 수 없는 파일은 보관합니다</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>마지막 정상 키를 되돌렸습니다. 다른 파일은 "{0}"(으)로 보관했습니다. 방금 키를 변경했다면 다시 추가하세요.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>회사 PC에서는 먼저 회사 네트워크에 연결한 후 다시 시도하세요. 키가 아직 열릴 수 있습니다. 이전 파일의 이름을 되돌리면 예전처럼 작동합니다.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>그사이 이 바로 가기가 삭제되어 아무것도 변경하지 않았습니다.</value></data>
 </root>

@@ -3684,4 +3684,58 @@
 
 يُعاد تسمية الملف القديم ويُحتفظ به. لا يُحذف أي شيء.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>يمكنك الآن إضافة مفاتيحك مرة أخرى. احتُفظ بالملف القديم باسم "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>لم يُعثر على مجلد مكتبتك</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>بحث Automation Portal في:
+{0}
+
+أعد توصيل محرك الأقراص أو أعد المجلد إلى مكانه ثم حاول مرة أخرى. لم يُغيَّر أو يُحذف أي شيء.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>حاول مرة أخرى</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>يبحث عن المجلد من جديد</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>اختيار مجلد آخر…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>اختر المجلد الذي يحتوي على مكتبتك</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>استخدام هذا المجلد</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>سيستخدم Automation Portal المكتبة الموجودة في
+{0}
+
+ثم يعيد التشغيل. تبقى عمليات الأتمتة متوقفة مؤقتًا حتى تعيد تشغيلها في «الأتمتة».</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>لا توجد مكتبة Automation Portal في
+{0}
+
+اختر المجلد الذي يحتوي على اختصاراتك، أو ابدأ مكتبة جديدة.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>بدء مكتبة جديدة…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>يبدأ بمكتبة فارغة. تبقى القديمة في مكانها</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>بدء مكتبة جديدة؟</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>ستبدأ بمكتبة فارغة في
+{0}
+
+لن تظهر الاختصارات وعمليات الأتمتة والمجلدات والمقتطفات من المكتبة القديمة. لا تُغيَّر المكتبة القديمة ولا تُحذف. يمكنك العودة إليها من الإعدادات.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>بدء مكتبة جديدة</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>تغيّر هذا المقتطف أيضًا على كمبيوتر آخر أو بواسطة برنامج آخر. حُفظ نصك. النسخة الأخرى أدناه، واحتُفظ بها في "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>حسنًا</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>حُذف هذا المقتطف على كمبيوتر آخر أو بواسطة برنامج آخر. لا يزال نصك هنا، لكنه غير محفوظ.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>إضافته مرة أخرى</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} لا يزال نصك هنا، لكنه غير محفوظ.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>الحفظ مرة أخرى</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>تجاهل نصي</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>يتجاهل ما كتبته ويعرض المقتطفات المحفوظة</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>النسخة الأخرى</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>تغيّرت هذه الأتمتة في هذه الأثناء</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>على كمبيوتر آخر أو بواسطة برنامج آخر أصبحت الآن:
+
+{0}
+
+نسختك:
+
+{1}
+
+هل تريد حفظ نسختك؟ يُحتفظ بالنسخة الأخرى كنسخة احتياطية.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>حفظ نسختي</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>حُذفت هذه الأتمتة في هذه الأثناء</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>حُذفت على كمبيوتر آخر أو بواسطة برنامج آخر. هل تريد إضافة نسختك كأتمتة جديدة؟</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>إضافة كجديدة</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>استخدام آخر مفاتيح سليمة</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>يعيد المفاتيح كما كانت قبل آخر تغيير. يُحتفظ بالملف الذي لا يمكن فتحه</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>عادت آخر المفاتيح السليمة. احتُفظ بالملف الآخر باسم "{0}". إذا كنت قد غيّرت مفتاحًا للتو، فأضفه مرة أخرى.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>على كمبيوتر العمل، اتصل بشبكة العمل أولًا ثم حاول مرة أخرى: قد تظل المفاتيح قابلة للفتح. إذا أعدت إلى الملف القديم اسمه، فسيعمل كما كان.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>حُذف هذا الاختصار في هذه الأثناء، لذلك لم يتغيّر شيء.</value></data>
 </root>

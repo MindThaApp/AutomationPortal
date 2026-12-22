@@ -3684,4 +3684,58 @@
 
 Berkas lama diganti namanya dan disimpan. Tidak ada yang dihapus.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sekarang Anda dapat menambahkan kunci lagi. Berkas lama disimpan sebagai "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal mencari di
+{0}
+
+Sambungkan lagi drive atau kembalikan foldernya, lalu coba lagi. Tidak ada yang diubah atau dihapus.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Mencari folder itu lagi</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Pilih folder lain…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Pilih folder yang berisi pustaka Anda</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Gunakan folder ini</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal akan memakai pustaka di
+{0}
+
+lalu memulai ulang. Otomasi tetap dijeda sampai Anda mengaktifkannya lagi di Otomasi.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Tidak ada pustaka Automation Portal di
+{0}
+
+Pilih folder yang berisi pintasan Anda, atau mulai pustaka baru.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Mulai pustaka baru…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Mulai dengan pustaka kosong. Yang lama tetap di tempatnya</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Mulai pustaka baru?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Anda mulai dengan pustaka kosong di
+{0}
+
+Pintasan, otomasi, folder, dan cuplikan dari pustaka lama tidak akan ditampilkan. Pustaka lama tidak diubah atau dihapus. Anda dapat kembali ke sana di Pengaturan.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Mulai pustaka baru</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Cuplikan ini juga diubah di PC lain atau oleh program lain. Teks Anda sudah disimpan. Versi lainnya ada di bawah dan disimpan di "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Mengerti</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Cuplikan ini dihapus di PC lain atau oleh program lain. Teks Anda masih di sini, tetapi belum disimpan.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Tambahkan lagi</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Teks Anda masih di sini, tetapi belum disimpan.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Simpan lagi</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Buang teks saya</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Membuang yang Anda ketik dan menampilkan cuplikan tersimpan</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Versi lainnya</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Otomasi ini sementara itu diubah</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Di PC lain atau oleh program lain, sekarang menjadi:
+
+{0}
+
+Milik Anda:
+
+{1}
+
+Simpan milik Anda? Versi lainnya disimpan sebagai salinan.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Simpan milik saya</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Otomasi ini sementara itu dihapus</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Otomasi ini dihapus di PC lain atau oleh program lain. Tambahkan milik Anda sebagai otomasi baru?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Tambahkan sebagai baru</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Gunakan kunci baik terakhir</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Mengembalikan kunci dari sebelum perubahan terakhir. Berkas yang tidak dapat dibuka tetap disimpan</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Kunci baik terakhir sudah kembali. Berkas lainnya disimpan sebagai "{0}". Jika Anda baru saja mengubah sebuah kunci, tambahkan lagi.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Di PC kantor, sambungkan dulu ke jaringan kantor lalu coba lagi: kunci mungkin masih bisa dibuka. Jika nama berkas lama dikembalikan, berkas itu berfungsi seperti semula.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Pintasan ini sementara itu dihapus, jadi tidak ada yang diubah.</value></data>
 </root>

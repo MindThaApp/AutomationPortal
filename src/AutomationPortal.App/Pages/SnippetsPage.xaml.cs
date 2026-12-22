@@ -62,7 +62,8 @@ public partial class SnippetsPage : UserControl, IAppPage
     private readonly ObservableCollection<SnippetRow> _rows = new();
     private readonly DispatcherTimer _saveTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private readonly EventHandler<LibraryChangedEventArgs> _onLibraryChanged;
-    private Snippet? _editing;
+    private SnippetEditSession? _session;
+    private bool _reloadPending;
     private SnippetsPageModel? _stateModel;
     private bool _loading;
     private bool _reloadQueued;
@@ -80,7 +81,7 @@ public partial class SnippetsPage : UserControl, IAppPage
         {
             if (_selfSaving || !e.What.HasFlag(LibraryChange.Snippets) || _reloadQueued) return;
             _reloadQueued = true;
-            Dispatcher.BeginInvoke(() => { _reloadQueued = false; if (!_saveTimer.IsEnabled) Reload(); });
+            Dispatcher.BeginInvoke(() => { _reloadQueued = false; OnLibraryMoved(); });
         };
         Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
         SizeChanged += (_, _) => UpdateResponsiveLayout();
@@ -185,8 +186,10 @@ public partial class SnippetsPage : UserControl, IAppPage
         }
         _loading = false;
 
-        SnippetList.SelectedItem = _rows.FirstOrDefault(r => r.Id == keep) ?? _rows.FirstOrDefault();
-        if (SnippetList.SelectedItem is null) ShowEditor(null);
+        // Text that isn't saved keeps its place in the editor, even when its snippet is no longer in the list.
+        var unsaved = _session is { Unsaved: true } u ? u.Id : (Guid?)null;
+        SnippetList.SelectedItem = unsaved is { } id ? _rows.FirstOrDefault(r => r.Id == id) : _rows.FirstOrDefault(r => r.Id == keep) ?? _rows.FirstOrDefault();
+        if (SnippetList.SelectedItem is null && unsaved is null) ShowEditor(null);
         ApplyStateModel(all, folders.Count > 0);
     }
 
@@ -199,7 +202,8 @@ public partial class SnippetsPage : UserControl, IAppPage
             VisibleCount: _rows.Count,
             HasFolders: hasFolders,
             HasSelection: SnippetList.SelectedItem is not null,
-            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Snippets)));
+            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Snippets),
+            HasUnsavedText: _session?.Unsaved == true));
         _stateModel = model;
 
         SubtitleText.Text = model.StatusLine;
@@ -287,11 +291,27 @@ public partial class SnippetsPage : UserControl, IAppPage
 
     private void OnRowEnabledChanged(SnippetRow row)
     {
-        var copy = row.Snippet.Clone();
+        FlushSave();
+        // The row may be older than the library (a reload waits while someone types): switch the snippet as it is now, not as the row has it.
+        if (_host.Library.Snippets.FirstOrDefault(s => s.Id == row.Id) is not { } latest) { Reload(); return; }
+        var copy = latest.Clone();
         copy.Enabled = row.Enabled;
         _selfSaving = true;
-        try { _host.Library.SaveSnippet(copy); } finally { _selfSaving = false; }
-        if (_editing?.Id == copy.Id) _editing = copy;
+        try
+        {
+            _host.Library.SaveSnippet(copy, latest, keepOther: false);
+            if (_session?.Id == copy.Id) _session.Switched(copy.Enabled);
+        }
+        catch (LibraryException ex)
+        {
+            _ = Prompts.MessageAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_Snippets"), ex.Message);
+            _selfSaving = false;
+            Reload();
+            return;
+        }
+        finally { _selfSaving = false; }
+        if (!_rows.Contains(row)) { Reload(); return; }   // saving the text above brought in a newer list
+        row.Refresh(copy);
         var all = _host.Library.Snippets;
         ApplyStateModel(all, all.Any(s => !string.IsNullOrWhiteSpace(s.Folder)));
     }
@@ -300,7 +320,17 @@ public partial class SnippetsPage : UserControl, IAppPage
     {
         if (_loading) return;
         FlushSave();
-        ShowEditor((SnippetList.SelectedItem as SnippetRow)?.Snippet);
+        var row = SnippetList.SelectedItem as SnippetRow;
+        if (_session is { Unsaved: true } unsaved && row?.Id != unsaved.Id)
+        {
+            // Leaving would drop what was typed: stay, and let the note say what can be done.
+            _loading = true;
+            SnippetList.SelectedItem = _rows.FirstOrDefault(r => r.Id == unsaved.Id);
+            _loading = false;
+            EditNotice.BringIntoView();
+        }
+        // The same snippet, not changed by anyone else: leave the editor (and the caret) alone.
+        else if (row is null || _session is null || row.Id != _session.Id || !(_session.Unsaved || _session.IsBasedOn(row.Snippet))) ShowEditor(row?.Snippet);
         var all = _host.Library.Snippets;
         ApplyStateModel(all, all.Any(s => !string.IsNullOrWhiteSpace(s.Folder)));
     }
@@ -310,6 +340,7 @@ public partial class SnippetsPage : UserControl, IAppPage
     private void OnAddStarters(object sender, RoutedEventArgs e)
     {
         FlushSave();
+        if (KeepsUnsaved()) return;
         var added = StarterSnippets.Missing(_host.Library.Snippets);
         if (added.Count == 0) { OnNewSnippet(sender, e); return; }
         _selectAfterReload = added[0].Id;
@@ -320,6 +351,7 @@ public partial class SnippetsPage : UserControl, IAppPage
     private void OnNewSnippet(object sender, RoutedEventArgs e)
     {
         FlushSave();
+        if (KeepsUnsaved()) return;
         var n = 1;
         var abbr = ";snip";
         while (_host.Library.Snippets.Any(s => s.Abbreviation.Equals(abbr, StringComparison.CurrentCultureIgnoreCase))) abbr = ";snip" + ++n;
@@ -334,11 +366,11 @@ public partial class SnippetsPage : UserControl, IAppPage
 
     private async void OnDelete(object sender, RoutedEventArgs e)
     {
-        if (_editing is not { } s) return;
+        if (_session is null || _host.Library.Snippets.FirstOrDefault(x => x.Id == _session.Id) is not { } s) return;
         if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("SnippetsPage_DeleteSnippet"), $"Delete the snippet \"{s.Abbreviation}\"?", "Delete", danger: true)) return;
         _saveTimer.Stop();
-        _editing = null;
         _host.Library.DeleteSnippet(s.Id);
+        _session = null;
         Reload();
     }
 
@@ -347,7 +379,8 @@ public partial class SnippetsPage : UserControl, IAppPage
     private void ShowEditor(Snippet? s)
     {
         _loading = true;
-        _editing = s?.Clone();
+        _session = s is null ? null : new SnippetEditSession(s);
+        ShowNotice();
         EditorPanel.IsEnabled = s is not null;
         EditorPanel.Opacity = s is null ? 0.4 : 1;
         AbbrBox.Text = s?.Abbreviation ?? "";
@@ -365,13 +398,13 @@ public partial class SnippetsPage : UserControl, IAppPage
 
     private void EditorEdited()
     {
-        if (_loading || _editing is null) return;
+        if (_loading || _session is null) return;
         UpdatePreview();
         var abbr = AbbrBox.Text.Trim();
         string? problem = null;
         if (abbr.Length == 0) problem = "Type the short code you want to use, like ;sig.";
         else if (abbr.Any(char.IsWhiteSpace)) problem = "A short code can't contain spaces.";
-        else if (_host.Library.Snippets.Any(x => x.Id != _editing.Id && x.Abbreviation.Equals(abbr, StringComparison.CurrentCultureIgnoreCase)))
+        else if (_host.Library.Snippets.Any(x => x.Id != _session.Id && x.Abbreviation.Equals(abbr, StringComparison.CurrentCultureIgnoreCase)))
             problem = $"You already have a snippet with the short code {abbr}. Pick a different one.";
         AbbrError.Text = problem ?? "";
         AbbrError.Visibility = problem is null ? Visibility.Collapsed : Visibility.Visible;
@@ -387,15 +420,81 @@ public partial class SnippetsPage : UserControl, IAppPage
 
     private void SaveEditing()
     {
-        if (_editing is not { } s || AbbrError.Visibility == Visibility.Visible) return;
-        s.Abbreviation = AbbrBox.Text.Trim();
-        s.Text = BodyBox.Text;
-        s.MatchCase = MatchCaseToggle.IsChecked == true;
-        s.Folder = string.IsNullOrWhiteSpace(FolderBox.Text) ? null : FolderBox.Text.Trim();
+        if (_session is not { } session || AbbrError.Visibility == Visibility.Visible) return;
+        var typed = Typed(session);
         _selfSaving = true;
-        try { _host.Library.SaveSnippet(s); } finally { _selfSaving = false; }
-        var row = _rows.FirstOrDefault(r => r.Id == s.Id);
-        row?.Refresh(s.Clone());
+        try { if (session.Save(_host.Library, typed)) _rows.FirstOrDefault(r => r.Id == typed.Id)?.Refresh(typed.Clone()); }
+        finally { _selfSaving = false; }
+        AfterSave();
+    }
+
+    private Snippet Typed(SnippetEditSession session) =>
+        session.With(AbbrBox.Text.Trim(), BodyBox.Text, MatchCaseToggle.IsChecked == true, string.IsNullOrWhiteSpace(FolderBox.Text) ? null : FolderBox.Text.Trim());
+
+    private void AfterSave()
+    {
+        ShowNotice();
+        if (_reloadPending && !_saveTimer.IsEnabled) { _reloadPending = false; Reload(); return; }
+        var all = _host.Library.Snippets;
+        ApplyStateModel(all, all.Any(s => !string.IsNullOrWhiteSpace(s.Folder)));
+    }
+
+    /// <summary>Something else changed the snippets, or they can be saved again.</summary>
+    private void OnLibraryMoved()
+    {
+        if (_saveTimer.IsEnabled) { _reloadPending = true; return; }   // after the text being typed is saved
+        if (_session is { Unsaved: true, Notice.Kind: SnippetNoticeKind.NotSaved } && _host.Library.WhyReadOnly(LibraryChange.Snippets) is null)
+        {
+            _reloadPending = true;
+            SaveEditing();
+            return;
+        }
+        Reload();
+    }
+
+    /// <summary>True when the editor holds text that couldn't be saved: starting something else there would drop it.</summary>
+    private bool KeepsUnsaved()
+    {
+        if (_session is not { Unsaved: true }) return false;
+        EditNotice.BringIntoView();
+        EditNoticePrimary.Focus();
+        return true;
+    }
+
+    private void ShowNotice()
+    {
+        var notice = _session?.Notice;
+        EditNotice.Visibility = notice is null ? Visibility.Collapsed : Visibility.Visible;
+        if (notice is null) return;
+        EditNoticeText.Text = notice.Text;
+        EditNoticeOther.Text = notice.OtherText ?? "";
+        EditNoticeOther.Visibility = notice.OtherText is null ? Visibility.Collapsed : Visibility.Visible;
+        EditNoticePrimary.Content = notice.PrimaryLabel;
+        EditNoticeDiscard.Visibility = notice.ShowDiscard ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnEditNoticePrimary(object sender, RoutedEventArgs e)
+    {
+        if (_session is not { Notice: { } notice } session) return;
+        switch (notice.Kind)
+        {
+            case SnippetNoticeKind.OtherKept: session.CloseNotice(); ShowNotice(); break;
+            case SnippetNoticeKind.NotSaved: SaveEditing(); break;
+            case SnippetNoticeKind.Deleted:
+                _selfSaving = true;
+                try { if (session.AddAgain(_host.Library, Typed(session))) { _selectAfterReload = session.Id; _reloadPending = true; } }
+                finally { _selfSaving = false; }
+                AfterSave();
+                break;
+        }
+    }
+
+    private void OnEditNoticeDiscard(object sender, RoutedEventArgs e)
+    {
+        _saveTimer.Stop();
+        _session = null;
+        Reload();
+        ShowEditor((SnippetList.SelectedItem as SnippetRow)?.Snippet);
     }
 
     private void UpdatePreview()

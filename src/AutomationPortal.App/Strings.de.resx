@@ -3684,4 +3684,58 @@
 
 Die alte Datei wird umbenannt und aufbewahrt. Nichts wird gelöscht.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Sie können Ihre Schlüssel jetzt erneut hinzufügen. Die alte Datei wurde als „{0}“ aufbewahrt.</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Ihr Bibliotheksordner wurde nicht gefunden</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal hat hier gesucht:
+{0}
+
+Schließen Sie das Laufwerk wieder an oder legen Sie den Ordner zurück und versuchen Sie es erneut. Es wurde nichts geändert oder gelöscht.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Erneut versuchen</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Sucht den Ordner noch einmal</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Anderen Ordner wählen…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Wählen Sie den Ordner mit Ihrer Bibliothek</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Diesen Ordner verwenden</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal verwendet die Bibliothek in
+{0}
+
+und startet neu. Automatisierungen bleiben pausiert, bis Sie sie unter „Automatisierungen“ wieder einschalten.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Hier liegt keine Automation Portal-Bibliothek:
+{0}
+
+Wählen Sie den Ordner mit Ihren Verknüpfungen oder beginnen Sie eine neue Bibliothek.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Neue Bibliothek beginnen…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Beginnt mit einer leeren Bibliothek. Die alte bleibt, wo sie ist</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Neue Bibliothek beginnen?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Sie beginnen mit einer leeren Bibliothek in
+{0}
+
+Verknüpfungen, Automatisierungen, Ordner und Snippets der alten Bibliothek werden nicht angezeigt. Die alte Bibliothek wird weder geändert noch gelöscht. In den Einstellungen können Sie zu ihr zurückkehren.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Neue Bibliothek beginnen</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Dieses Snippet wurde auch auf einem anderen PC oder von einem anderen Programm geändert. Ihr Text ist gespeichert. Die andere Fassung steht unten und wurde in „{0}“ aufbewahrt.</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Verstanden</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Dieses Snippet wurde auf einem anderen PC oder von einem anderen Programm gelöscht. Ihr Text ist noch hier, aber nicht gespeichert.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Wieder hinzufügen</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Ihr Text ist noch hier, aber nicht gespeichert.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Erneut speichern</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Meinen Text verwerfen</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Verwirft, was Sie getippt haben, und zeigt die gespeicherten Snippets</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Die andere Fassung</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Diese Automatisierung wurde inzwischen geändert</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Auf einem anderen PC oder durch ein anderes Programm lautet sie jetzt:
+
+{0}
+
+Ihre lautet:
+
+{1}
+
+Ihre speichern? Die andere Fassung wird als Kopie aufbewahrt.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Meine speichern</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Diese Automatisierung wurde inzwischen gelöscht</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Sie wurde auf einem anderen PC oder von einem anderen Programm gelöscht. Ihre als neue Automatisierung hinzufügen?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Als neue hinzufügen</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Letzte gute Schlüssel verwenden</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Holt die Schlüssel von vor der letzten Änderung zurück. Die Datei, die sich nicht öffnen lässt, wird aufbewahrt</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Die letzten guten Schlüssel sind wieder da. Die andere Datei wurde als „{0}“ aufbewahrt. Falls Sie zuletzt einen Schlüssel geändert haben, fügen Sie ihn erneut hinzu.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Auf einem Firmen-PC: Verbinden Sie sich zuerst mit dem Firmennetzwerk und versuchen Sie es erneut, vielleicht lassen sich die Schlüssel doch öffnen. Wenn Sie die alte Datei zurückbenennen, funktioniert sie wie zuvor.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Diese Verknüpfung wurde inzwischen gelöscht, daher wurde nichts geändert.</value></data>
 </root>

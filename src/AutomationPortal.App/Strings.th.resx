@@ -3684,4 +3684,58 @@
 
 ไฟล์เก่าจะถูกเปลี่ยนชื่อและเก็บไว้ ไม่มีการลบสิ่งใด</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>ตอนนี้คุณเพิ่มคีย์ได้อีกครั้งแล้ว ไฟล์เก่าถูกเก็บไว้ในชื่อ "{0}"</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>ไม่พบโฟลเดอร์คลังของคุณ</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal ค้นหาใน
+{0}
+
+เชื่อมต่อไดรฟ์อีกครั้งหรือนำโฟลเดอร์กลับมาที่เดิม แล้วลองใหม่ ไม่มีสิ่งใดถูกเปลี่ยนหรือลบ</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>ค้นหาโฟลเดอร์อีกครั้ง</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>เลือกโฟลเดอร์อื่น…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>เลือกโฟลเดอร์ที่มีคลังของคุณ</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>ใช้โฟลเดอร์นี้</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal จะใช้คลังใน
+{0}
+
+และเริ่มใหม่ การทำงานอัตโนมัติจะหยุดชั่วคราวจนกว่าคุณจะเปิดอีกครั้งในหน้าการทำงานอัตโนมัติ</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>ไม่มีคลังของ Automation Portal ใน
+{0}
+
+เลือกโฟลเดอร์ที่มีทางลัดของคุณ หรือเริ่มคลังใหม่</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>เริ่มคลังใหม่…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>เริ่มด้วยคลังว่าง คลังเก่ายังอยู่ที่เดิม</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>เริ่มคลังใหม่หรือไม่</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>คุณจะเริ่มด้วยคลังว่างใน
+{0}
+
+ทางลัด การทำงานอัตโนมัติ โฟลเดอร์ และข้อความลัดของคลังเก่าจะไม่แสดง คลังเก่าไม่ถูกเปลี่ยนหรือลบ คุณกลับไปใช้ได้ในการตั้งค่า</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>เริ่มคลังใหม่</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>ข้อความลัดนี้ถูกเปลี่ยนบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่นด้วย ข้อความของคุณถูกบันทึกแล้ว อีกเวอร์ชันหนึ่งอยู่ด้านล่าง และถูกเก็บไว้ใน "{0}"</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>เข้าใจแล้ว</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>ข้อความลัดนี้ถูกลบบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่น ข้อความของคุณยังอยู่ที่นี่ แต่ยังไม่ได้บันทึก</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>เพิ่มอีกครั้ง</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} ข้อความของคุณยังอยู่ที่นี่ แต่ยังไม่ได้บันทึก</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>บันทึกอีกครั้ง</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>ทิ้งข้อความของฉัน</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>ทิ้งสิ่งที่คุณพิมพ์และแสดงข้อความลัดที่บันทึกไว้</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>อีกเวอร์ชันหนึ่ง</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>การทำงานอัตโนมัตินี้ถูกเปลี่ยนในระหว่างนั้น</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>บนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่น ตอนนี้เป็น:
+
+{0}
+
+ของคุณคือ:
+
+{1}
+
+บันทึกของคุณหรือไม่ อีกเวอร์ชันหนึ่งจะถูกเก็บเป็นสำเนา</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>บันทึกของฉัน</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>การทำงานอัตโนมัตินี้ถูกลบในระหว่างนั้น</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>ถูกลบบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่น เพิ่มของคุณเป็นการทำงานอัตโนมัติใหม่หรือไม่</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>เพิ่มเป็นรายการใหม่</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>ใช้คีย์ล่าสุดที่ใช้ได้</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>นำคีย์จากก่อนการเปลี่ยนแปลงครั้งล่าสุดกลับมา ไฟล์ที่เปิดไม่ได้จะถูกเก็บไว้</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>คีย์ล่าสุดที่ใช้ได้กลับมาแล้ว อีกไฟล์หนึ่งถูกเก็บไว้ในชื่อ "{0}" หากคุณเพิ่งเปลี่ยนคีย์ใด ให้เพิ่มคีย์นั้นอีกครั้ง</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>บนพีซีที่ทำงาน ให้เชื่อมต่อเครือข่ายที่ทำงานก่อนแล้วลองอีกครั้ง: คีย์อาจยังเปิดได้ หากเปลี่ยนชื่อไฟล์เก่ากลับ ไฟล์จะใช้ได้เหมือนเดิม</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>ทางลัดนี้ถูกลบในระหว่างนั้น จึงไม่มีการเปลี่ยนแปลงใด ๆ</value></data>
 </root>

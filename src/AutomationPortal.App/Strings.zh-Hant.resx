@@ -3684,4 +3684,58 @@
 
 舊檔案會重新命名並保留。不會刪除任何內容。</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>現在可以再次新增金鑰。舊檔案已保留為「{0}」。</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>找不到您的資料庫資料夾</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal 尋找的位置：
+{0}
+
+請重新連接磁碟機或將資料夾放回原處，然後再試一次。沒有變更或刪除任何內容。</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>再試一次</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>再次尋找該資料夾</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>選擇其他資料夾…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>選擇包含您的資料庫的資料夾</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>使用此資料夾</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal 將使用以下位置的資料庫：
+{0}
+
+並重新啟動。自動化會保持暫停，直到您在「自動化」中重新開啟。</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>此處沒有 Automation Portal 資料庫：
+{0}
+
+請選擇包含捷徑的資料夾，或建立新資料庫。</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>建立新資料庫…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>從空白資料庫開始。舊資料庫保留在原處</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>要建立新資料庫嗎？</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>您將從以下位置的空白資料庫開始：
+{0}
+
+舊資料庫的捷徑、自動化、資料夾和文字片段不會顯示。舊資料庫不會被變更或刪除。您可以在設定中切換回去。</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>建立新資料庫</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>此文字片段也在另一部電腦上或被其他程式變更。您的文字已儲存。另一個版本顯示在下方，並已保留在「{0}」中。</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>知道了</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>此文字片段已在另一部電腦上或被其他程式刪除。您的文字仍在此處，但尚未儲存。</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>重新新增</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} 您的文字仍在此處，但尚未儲存。</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>再次儲存</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>捨棄我的文字</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>捨棄您輸入的內容並顯示已儲存的文字片段</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>另一個版本</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>此自動化同時被變更</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>在另一部電腦上或被其他程式變更後，現在是：
+
+{0}
+
+您的是：
+
+{1}
+
+要儲存您的版本嗎？另一個版本會保留為複本。</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>儲存我的</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>此自動化同時被刪除</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>它已在另一部電腦上或被其他程式刪除。要將您的版本新增為新的自動化嗎？</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>新增為新的</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>使用最後可用的金鑰</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>還原上次變更之前的金鑰。無法開啟的檔案會保留</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最後可用的金鑰已還原。另一個檔案已保留為「{0}」。如果您剛變更過某個金鑰，請重新新增。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在公司電腦上，請先連線到公司網路再試一次：金鑰可能仍能開啟。如果將舊檔案改回原名，它會像以前一樣運作。</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>此捷徑同時被刪除，因此未做任何變更。</value></data>
 </root>

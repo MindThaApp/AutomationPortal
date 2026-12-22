@@ -45,7 +45,8 @@ public sealed class AiSettingsPanel : UserControl
 
         _root.Children.Add(Text(Strings.Get("AiSettingsPanel_ChooseWhichAIThe"), wrap: true));
         ((TextBlock)_root.Children[0]).Margin = new Thickness(0, 0, 0, 10);
-        if (AiSettingsState.EvaluateKeys(store.KeysReadOnlyReason, (_host.Secrets as DpapiSecretStore)?.CanStartAgain == true) is { } keys) _root.Children.Add(KeysNotice(keys));
+        var secrets = _host.Secrets as DpapiSecretStore;
+        if (AiSettingsState.EvaluateKeys(store.KeysReadOnlyReason, secrets?.CanStartAgain == true, secrets?.HasLastGoodKeys == true) is { } keys) _root.Children.Add(KeysNotice(keys));
         else if (_keysNote is { } note) _root.Children.Add(Note(note));
 
         var local = AiProviderRegistry.All.Where(p => p.IsLocal && p.Id != AiProviderIds.WindowsAi && p.Id != AiProviderIds.PortalAiHost).ToList();
@@ -88,17 +89,36 @@ public sealed class AiSettingsPanel : UserControl
         var body = new StackPanel();
         var text = Note(model.StatusLine);
         body.Children.Add(text);
+        var actions = new WrapPanel();
+        if (model.ShowLastGood)
+        {
+            var good = new Button { Content = Strings.Get("AiSettingsPanel_LastGood"), Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 0, 8, 4), ToolTip = Strings.Get("AiSettingsPanel_LastGood_Tip") };
+            System.Windows.Automation.AutomationProperties.SetName(good, Strings.Get("AiSettingsPanel_LastGood"));
+            System.Windows.Automation.AutomationProperties.SetHelpText(good, Strings.Get("AiSettingsPanel_LastGood_Tip"));
+            good.Click += (_, _) => _ = UseLastGoodAsync();
+            actions.Children.Add(good);
+        }
         if (model.ShowStartAgain)
         {
             var again = new Button { Content = Strings.Get("AiSettingsPanel_StartAgain"), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = Strings.Get("AiSettingsPanel_StartAgain_Tip") };
             System.Windows.Automation.AutomationProperties.SetName(again, Strings.Get("AiSettingsPanel_StartAgain"));
             System.Windows.Automation.AutomationProperties.SetHelpText(again, Strings.Get("AiSettingsPanel_StartAgain_Tip"));
             again.Click += (_, _) => _ = StartAgainAsync();
-            body.Children.Add(again);
+            actions.Children.Add(again);
+            body.Children.Add(actions);
         }
         else text.Margin = new Thickness(0);
         card.Child = body;
         return card;
+    }
+
+    /// <summary>Loses at most the last change, and keeps the file that can't be opened, so it needs no question.</summary>
+    private async Task UseLastGoodAsync()
+    {
+        if (_host.Secrets is not DpapiSecretStore secrets) return;
+        try { _keysNote = Strings.Format("AiSettingsPanel_LastGood_Done", secrets.UseLastGoodKeys()); }
+        catch (LibraryException ex) { await Dialogs.Prompts.MessageAsync(Window.GetWindow(this), Strings.Get("AiSettingsPanel_LastGood"), ex.Message); }
+        await RefreshHostAsync();
     }
 
     /// <summary>Only after the person read what is lost and chose it; Cancel is the default button.</summary>
@@ -106,7 +126,7 @@ public sealed class AiSettingsPanel : UserControl
     {
         if (_host.Secrets is not DpapiSecretStore secrets) return;
         var owner = Window.GetWindow(this);
-        if (!await Dialogs.Prompts.ConfirmAsync(owner, Strings.Get("AiSettingsPanel_StartAgain_Title"), Strings.Get("AiSettingsPanel_StartAgain_Message"),
+        if (!await Dialogs.Prompts.ConfirmAsync(owner, Strings.Get("AiSettingsPanel_StartAgain_Title"), Strings.Get("AiSettingsPanel_StartAgain_Message") + "\n\n" + Strings.Get("AiSettingsPanel_StartAgain_Work"),
                 Strings.Get("AiSettingsPanel_StartAgain_Ok"), danger: true, cancelIsDefault: true)) return;
         try { _keysNote = Strings.Format("AiSettingsPanel_StartAgain_Done", secrets.StartAgain()); }
         catch (LibraryException ex) { await Dialogs.Prompts.MessageAsync(owner, Strings.Get("AiSettingsPanel_StartAgain_Title"), ex.Message); }

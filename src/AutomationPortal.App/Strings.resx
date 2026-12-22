@@ -1466,4 +1466,58 @@
 
 The old file is renamed and kept. Nothing is deleted.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>You can add your keys again now. The old file was kept as "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Your library folder wasn't found</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal looked in
+{0}
+
+Reconnect the drive or put the folder back, then try again. Nothing was changed or deleted.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Looks for the folder again</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Choose another folder…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Choose the folder that holds your library</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Use this folder</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal will use the library in
+{0}
+
+and restart. Automations stay paused until you turn them back on in Automations.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>There is no Automation Portal library in
+{0}
+
+Choose the folder that holds your shortcuts, or start a new library.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Start a new library…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Starts with an empty library. The old one stays where it is</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Start a new library?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>You start with an empty library in
+{0}
+
+Shortcuts, automations, folders and snippets of the old library won't be shown. The old library isn't changed or deleted. You can go back to it in Settings.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Start a new library</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>This snippet was also changed on another PC or by another program. Your text is saved. The other version is below, and it was kept in "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Got it</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>This snippet was deleted on another PC or by another program. Your text is still here, but it isn't saved.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Add it again</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Your text is still here, but it isn't saved.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Discard my text</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Drops what you typed and shows the saved snippets</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>The other version</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>This automation was changed meanwhile</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>On another PC or by another program it is now:
+
+{0}
+
+Yours is:
+
+{1}
+
+Save yours? The other version is kept as a copy.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Save mine</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>This automation was deleted meanwhile</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>It was deleted on another PC or by another program. Add yours as a new automation?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Add as new</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Use the last good keys</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Brings back the keys from before the last change. The file that can't be opened is kept</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>The last good keys are back. The other file was kept as "{0}". If you changed a key last, add it again.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>On a work PC, connect to the work network and try again first: the keys may still open. If you rename the old file back, it works as before.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>This shortcut was deleted meanwhile, so nothing was changed.</value></data>
 </root>
