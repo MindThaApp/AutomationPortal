@@ -3817,4 +3817,10 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Uygulama başlatılırken ayar dosyası bozuk olduğu için bu oturum boyunca kilitlenme raporları kapalı kalır. Seçiminizi kullanmak için uygulamayı yeniden başlatın.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Bu ayarlar Automation Portal’ın daha yeni bir sürümü tarafından kaydedildiği için bu oturum boyunca kilitlenme raporları kapalı kalır.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Uygulama başlatılırken ayarlarınız okunamadığı için bu oturum boyunca kilitlenme raporları kapalı kalır. Kayıtlı seçiminizi kullanmak için uygulamayı yeniden başlatın.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Bir dahaki sefere kapalı tut</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Automation Portal bir sonraki başlatıldığında kilitlenme raporlarının kapalı kalmasını kaydet.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Kilitlenme raporları bir sonraki başlangıçta kapalı kalacak şekilde ayarlandı.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Kilitlenme raporu ayarı kaydedilemedi</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Ayar dosyanız kaydedilemedi ({0}). Automation Portal bir sonraki ayar kaydedildiğinde yeniden deneyecek.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Kilitlenme raporları şu anda kapalı ve bir sonraki başlangıçta da kapalı kalacak, ancak ayar dosyanız güncellenemedi ({0}).</value></data>
 </root>

@@ -3817,4 +3817,10 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da die Einstellungsdatei beim Start beschädigt war. Starten Sie die App neu, um Ihre Wahl zu verwenden.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da diese Einstellungen von einer neueren Version von Automation Portal gespeichert wurden.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da Ihre Einstellungen beim Start nicht gelesen werden konnten. Starten Sie die App neu, um Ihre gespeicherte Wahl zu verwenden.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Beim nächsten Start aus lassen</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Vormerken, dass Absturzberichte beim nächsten Start von Automation Portal ausgeschaltet bleiben.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Absturzberichte bleiben beim nächsten Start ausgeschaltet.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Einstellung für Absturzberichte konnte nicht gespeichert werden</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Ihre Einstellungsdatei konnte nicht gespeichert werden ({0}). Automation Portal versucht es beim nächsten Speichern einer Einstellung erneut.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Absturzberichte sind jetzt aus und bleiben auch beim nächsten Start aus, auch wenn Ihre Einstellungsdatei nicht aktualisiert werden konnte ({0}).</value></data>
 </root>

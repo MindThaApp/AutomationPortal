@@ -3817,4 +3817,10 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car le fichier de paramètres était endommagé au démarrage. Redémarrez l’app pour appliquer votre choix.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car ces paramètres ont été enregistrés par une version plus récente d’Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car vos paramètres n’ont pas pu être lus au démarrage. Redémarrez l’app pour utiliser votre choix enregistré.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Laisser désactivé la prochaine fois</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Enregistrer que les rapports de plantage resteront désactivés au prochain démarrage d&apos;Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Les rapports de plantage sont configurés pour rester désactivés au prochain démarrage.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Impossible d&apos;enregistrer le paramètre des rapports de plantage</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Votre fichier de paramètres n&apos;a pas pu être enregistré ({0}). Automation Portal réessaiera lors du prochain enregistrement d&apos;un paramètre.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Les rapports de plantage sont désactivés dès maintenant et le resteront au prochain démarrage, bien que votre fichier de paramètres n&apos;ait pas pu être mis à jour ({0}).</value></data>
 </root>

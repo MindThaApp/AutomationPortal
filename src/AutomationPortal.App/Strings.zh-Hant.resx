@@ -3817,4 +3817,10 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>由於啟動時設定檔已損毀，當機報告在本次工作階段中將保持關閉。請重新啟動應用程式以使用您的選擇。</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>由於這些設定是由較新版本的 Automation Portal 所儲存，當機報告在本次工作階段中將保持關閉。</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>由於啟動時無法讀取您的設定，當機報告在本次工作階段中將保持關閉。請重新啟動應用程式以使用您儲存的選擇。</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>下次保持關閉</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>記錄在下次啟動 Automation Portal 時保持關閉當機報告。</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>已設為在下次啟動時保持關閉當機報告。</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>無法儲存當機報告設定</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>無法儲存你的設定檔 ({0})。Automation Portal 將在下次儲存設定時重試。</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>當機報告現已關閉，並在下次啟動時保持關閉，但無法更新你的設定檔 ({0})。</value></data>
 </root>

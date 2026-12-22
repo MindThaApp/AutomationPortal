@@ -124,7 +124,7 @@ public sealed class CrashSentryTests : IDisposable
             type: "info",
             data: new Dictionary<string, string> { ["store_id"] = "Anna Smith id" },
             category: "store"));
-        scope.AddAttachment(Encoding.UTF8.GetBytes("2026-12-22 log Anna Smith opened C:\\Users\\annas\\x.pdf\n"), CrashSentryScrubber.LogTailName, AttachmentType.Default, "text/plain");
+        scope.AddAttachment(Encoding.UTF8.GetBytes("2026-12-22 log Anna Smith opened C:\\Users\\annas\\x.pdf\n"), "log-tail.txt", AttachmentType.Default, "text/plain");
         scope.AddAttachment(Encoding.UTF8.GetBytes("Shortcut content Anna Smith"), "Anna Smith.autoportal", AttachmentType.Default, "application/json");
 
         var evt = new SentryEvent(outer)
@@ -144,12 +144,10 @@ public sealed class CrashSentryTests : IDisposable
         client.Flush(TimeSpan.FromSeconds(5));
 
         var envelope = Assert.Single(transport.Envelopes);
-        foreach (var leak in new[] { "Anna", "Smith", userFolder, machine, "contoso.com", "192.168.1.42", "secret.pdf", "doc.docx", "autoportal", "Shortcut content" })
+        foreach (var leak in new[] { "Anna", "Smith", userFolder, machine, "contoso.com", "192.168.1.42", "secret.pdf", "doc.docx", "autoportal", "Shortcut content", "log-tail.txt", "2026-12-22 log" })
         {
             Assert.DoesNotContain(leak, envelope, StringComparison.OrdinalIgnoreCase);
         }
-        // Only the scrubbed log-tail.txt attachment survived; the shortcut attachment was dropped.
-        Assert.Contains(CrashSentryScrubber.LogTailName, envelope);
     }
 
     [Fact]
@@ -242,26 +240,15 @@ public sealed class CrashSentryTests : IDisposable
             "automation-portal@1.0.13",
             "dev",
             cacheDirectoryPath: null,
-            (evt, hint) => CrashSentryScrubber.FilterBeforeSend(evt, hint, wanted: true, redactor),
+            (evt, hint) => CrashSentryScrubber.FilterBeforeSend(evt, hint, wanted: true, redactor, () => throw error),
             crumb => CrashSentryScrubber.ScrubBreadcrumb(crumb, redactor));
         options.Transport = transport;
 
         using var client = new SentryClient(options);
-        var scope = new Scope(options);
-        scope.AddAttachment(new SentryAttachment(AttachmentType.Default, new ThrowingAttachmentContent(error), CrashSentryScrubber.LogTailName, "text/plain"));
-        client.CaptureEvent(new SentryEvent(new InvalidOperationException("Anna Smith")), scope);
+        client.CaptureEvent(new SentryEvent(new InvalidOperationException("Anna Smith")));
         client.Flush(TimeSpan.FromSeconds(5));
 
         Assert.Empty(transport.Envelopes);
-
-        // Also when an internal callback throws after scrubbing:
-        var direct = CrashSentryScrubber.FilterBeforeSend(
-            new SentryEvent { Message = new SentryMessage { Message = "Anna Smith" } },
-            new SentryHint(),
-            wanted: true,
-            redactor,
-            () => throw error);
-        Assert.Null(direct);
 
         // FailingRedactor never lets raw text out even if CleanLine throws:
         Assert.Equal(CrashReportRedactor.RemovedToken, new FailingRedactor(error).Redact("Anna Smith"));
@@ -507,5 +494,115 @@ public sealed class CrashSentryTests : IDisposable
         var reloaded = new JsonSettingsStore(Paths);
         Assert.False(reloaded.Current.SendCrashReports);
         Assert.False(CrashReporting.CanSendAtStart(reloaded, Paths));
+    }
+
+    [Fact]
+    public void Whole_event_has_no_personal_text()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        var evt = new SentryEvent
+        {
+            ServerName = Environment.MachineName,
+            Message = new SentryMessage { Message = @"Failed 'Rename invoices' on C:\Users\" + Environment.UserName + @"\Report.docx" },
+            User = { Username = Environment.UserName, Email = "bob@example.com", IpAddress = "203.0.113.9", Id = "user-1" },
+        };
+        evt.SentryExceptions =
+        [
+            new SentryException
+            {
+                Type = "IOException",
+                Value = @"Could not find file '\\nas\home\Bob\Quarterly Report.docx' (shortcut 'Archive Q3').",
+                Stacktrace = new SentryStackTrace
+                {
+                    Frames = [new SentryStackFrame { FileName = @"C:\Users\" + Environment.UserName + @"\src\Step.cs", ContextLine = "var f = \"Report.docx\";" }],
+                },
+            },
+        ];
+        evt.SetExtra("clipboard", "password hunter2 for bob@example.com");
+        evt.SetTag("shortcut", "Archive Q3");
+        reporter.Redact(evt);
+
+        var all = string.Join("\n",
+            evt.ServerName, evt.Message!.Message, evt.User.Username, evt.User.Email, evt.User.IpAddress, evt.User.Id,
+            evt.SentryExceptions!.Single().Value, evt.SentryExceptions!.Single().Stacktrace!.Frames[0].FileName,
+            evt.SentryExceptions!.Single().Stacktrace!.Frames[0].ContextLine, evt.Extra["clipboard"], evt.Tags["shortcut"]);
+        foreach (var leak in new[] { "Report", "Rename", "invoices", "Archive", "Quarterly", "nas", "hunter2", "example.com", "203.0", Environment.UserName, Environment.MachineName })
+            Assert.DoesNotContain(leak, all, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData("AutomationPortal.Core.ActionException")]
+    [InlineData("ActionException")]
+    [InlineData("AutomationPortal.App.LibraryException")]
+    public void App_exceptions_keep_redacted_message_without_pii(string type)
+    {
+        var evt = new SentryEvent();
+        evt.SentryExceptions =
+        [
+            new SentryException
+            {
+                Type = type,
+                Value = @"Could not open C:\Users\Bob\Documents\Report.docx for 'Backup holiday photos' (password hunter2)",
+            },
+        ];
+        CrashReporting.Create(null, sandbox: true).Redact(evt);
+        var e = evt.SentryExceptions!.Single();
+        Assert.Equal(type, e.Type);
+        Assert.NotNull(e.Value);
+        Assert.Contains("Could not open", e.Value);
+        Assert.DoesNotContain("Report", e.Value);
+        Assert.DoesNotContain("Backup holiday photos", e.Value);
+        Assert.DoesNotContain("hunter2", e.Value);
+    }
+
+    [Fact]
+    public void Contexts_and_extra_detail_are_stripped()
+    {
+        var evt = new SentryEvent();
+        evt.Contexts["os"] = new Sentry.Protocol.OperatingSystem { Name = "Windows" };
+        evt.Contexts["runtime"] = new Sentry.Protocol.Runtime { Name = ".NET" };
+        evt.Contexts["device"] = new Sentry.Protocol.Device { Name = "BOBS-PC" };
+        evt.Contexts["app"] = new Sentry.Protocol.App { Identifier = "x" };
+        evt.Contexts["custom"] = new Dictionary<string, string> { ["shortcut"] = "Backup holiday photos" };
+        evt.SetFingerprint(["Backup holiday photos"]);
+        evt.Modules["Secret.Module"] = "1.0";
+        var frame = new SentryStackFrame { Module = "Backup", ContextLine = "x" };
+        frame.PreContext.Add("var name = \"Backup holiday photos\";");
+        frame.PostContext.Add("after");
+        frame.Vars["name"] = "Backup holiday photos";
+        evt.SentryExceptions =
+        [
+            new SentryException
+            {
+                Type = "System.InvalidOperationException", Value = "x", Module = "MyShortcuts",
+                Mechanism = new Mechanism { Type = "AppDomain.UnhandledException", Description = "Backup holiday photos", Data = { ["name"] = "Backup holiday photos" } },
+                Stacktrace = new SentryStackTrace { Frames = [frame] },
+            },
+        ];
+        evt.SentryThreads = [new SentryThread { Name = "Backup holiday photos" }];
+        CrashReporting.Create(null, sandbox: true).Redact(evt);
+
+        Assert.Equal(new[] { "os", "runtime" }, evt.Contexts.Keys.OrderBy(k => k));
+        Assert.Empty(evt.Fingerprint ?? []);
+        Assert.Empty(evt.Modules);
+        var e = evt.SentryExceptions!.Single();
+        Assert.Null(e.Module);
+        Assert.Null(e.Mechanism!.Description);
+        Assert.Empty(e.Mechanism.Data);
+        Assert.Equal("AppDomain.UnhandledException", e.Mechanism.Type);
+        var f = e.Stacktrace!.Frames.Single();
+        Assert.Empty(f.PreContext);
+        Assert.Empty(f.PostContext);
+        Assert.Empty(f.Vars);
+        Assert.Null(evt.SentryThreads!.Single().Name);
+    }
+
+    [Fact]
+    public void Turning_it_off_takes_effect_before_the_sdk_is_touched()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        reporter.SetWanted(false);
+        reporter.CaptureCrash(new InvalidOperationException("Backup holiday photos"), "test", handled: true);
+        Assert.False(reporter.IsRunning);
     }
 }

@@ -3817,4 +3817,10 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena berkas pengaturan rusak saat app dimulai. Mulai ulang app untuk memakai pilihan Anda.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena pengaturan ini disimpan oleh versi Automation Portal yang lebih baru.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena pengaturan Anda tidak bisa dibaca saat app dimulai. Mulai ulang app untuk memakai pilihan tersimpan Anda.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Tetap matikan lain kali</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Catat agar laporan kerusakan tetap mati saat Automation Portal dimulai berikutnya.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Laporan kerusakan diatur agar tetap mati pada awal berikutnya.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Tidak dapat menyimpan pengaturan laporan kerusakan</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>File pengaturan Anda tidak dapat disimpan ({0}). Automation Portal akan mencoba lagi saat pengaturan berikutnya disimpan.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Laporan kerusakan sudah mati sekarang dan akan tetap mati pada awal berikutnya, meskipun file pengaturan Anda tidak dapat diperbarui ({0}).</value></data>
 </root>

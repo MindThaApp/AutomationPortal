@@ -204,4 +204,54 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
         nextRun.Update(s => s.SendCrashReports = true);
         Assert.True(new JsonSettingsStore(Paths).Current.SendCrashReports);
     }
+
+    [Fact]
+    public void Unknown_crash_reports_choice_after_damaged_settings_file_counts_as_off()
+    {
+        Directory.CreateDirectory(Paths.RoamingRoot);
+        File.WriteAllText(Paths.SettingsFile, "{ not json");
+
+        var afterDamage = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.Damaged, afterDamage.LoadProblem);
+        Assert.False(afterDamage.Current.SendCrashReports);
+        Assert.Equal(false, afterDamage.Current.CrashReportsChoice);
+
+        afterDamage.Update(s => s.Theme = ThemeSetting.Dark);
+
+        var afterSave = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.None, afterSave.LoadProblem);
+        Assert.False(afterSave.Current.SendCrashReports);
+        Assert.Equal(false, afterSave.Current.CrashReportsChoice);
+
+        // Missing settings.json with a .bak that had no explicit choice also counts as OFF.
+        File.Delete(Paths.SettingsFile);
+        File.WriteAllText(Paths.SettingsFile + ".bak", AutomationPortalJson.Serialize(new AppSettings { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = null }));
+        CrashReportCache.SetOptedOut(Paths.LocalRoot, false);
+
+        var fromBak = new JsonSettingsStore(Paths);
+        Assert.False(fromBak.Current.SendCrashReports);
+        Assert.Equal(false, fromBak.Current.CrashReportsChoice);
+    }
+
+    [Fact]
+    public void Turning_reports_on_under_lock_then_later_successful_save_removes_opt_out_marker()
+    {
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.SendCrashReports = false);
+        Assert.True(CrashReportCache.IsOptedOut(Paths.LocalRoot));
+
+        using (new FileStream(Paths.SettingsFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            Assert.Throws<IOException>(() => store.Update(s => s.SendCrashReports = true));
+            Assert.True(CrashReportCache.IsOptedOut(Paths.LocalRoot));
+        }
+
+        // A later successful save writes the in-memory ON choice and clears the opt-out marker.
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        Assert.False(CrashReportCache.IsOptedOut(Paths.LocalRoot));
+
+        var nextRun = new JsonSettingsStore(Paths);
+        Assert.True(nextRun.Current.SendCrashReports);
+        Assert.Equal(true, nextRun.Current.CrashReportsChoice);
+    }
 }

@@ -3817,4 +3817,10 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ plik ustawień był uszkodzony przy uruchomieniu. Uruchom aplikację ponownie, aby użyć swojego wyboru.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ te ustawienia zostały zapisane przez nowszą wersję Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ nie udało się odczytać ustawień przy uruchomieniu. Uruchom aplikację ponownie, aby użyć zapisanego wyboru.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Zostaw wyłączone następnym razem</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Zapisz, aby raporty o awariach pozostały wyłączone przy następnym uruchomieniu Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone przy następnym uruchomieniu.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Nie udało się zapisać ustawienia raportów o awariach</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Nie można zapisać pliku ustawień ({0}). Automation Portal spróbuje ponownie przy następnym zapisie ustawienia.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Raporty o awariach są teraz wyłączone i pozostaną wyłączone przy następnym uruchomieniu, mimo że nie udało się zaktualizować pliku ustawień ({0}).</value></data>
 </root>

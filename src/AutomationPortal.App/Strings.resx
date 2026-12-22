@@ -1581,4 +1581,10 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Crash reports stay off for this session because the settings file was damaged when the app started. Restart the app to use your choice.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Crash reports stay off for this session because these settings were saved by a newer version of Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Crash reports stay off for this session because your settings couldn't be read when the app started. Restart the app to use your saved choice.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Keep off next time</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Record that crash reports stay off the next time Automation Portal starts.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Crash reports are set to stay off on the next start.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Couldn&apos;t save crash report setting</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Your settings file couldn&apos;t be saved ({0}). Automation Portal will try again the next time a setting is saved.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Crash reports are off right now and will stay off on the next start, though your settings file couldn&apos;t be updated ({0}).</value></data>
 </root>

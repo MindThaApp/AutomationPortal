@@ -68,6 +68,8 @@ public class CrashReportRedactor
         "dwg dxf dgn rvt ifc skp 3dm stl step stp blend " +
         "zip rar 7z tar gz vhd vhdx img iso bak eml msg pst ost kdbx sqlite db json xml ini log tmp ics vcf url lnk htm html").Split(' '));
 
+    public static IReadOnlySet<string> SharedDocumentExtensions => DocumentExtensions;
+
     // A kept Windows or Program Files path ends at one of these. A document in such a folder is not kept.
     private static readonly HashSet<string> ProgramExtensions = Set("dll exe sys mui winmd pri ocx cpl drv com nls ttf ttc xbf manifest".Split(' '));
 
@@ -246,10 +248,13 @@ public class CrashReportRedactor
 
     // ---- the first private place on a line ----
 
+    /// <summary>Returns whether a bare extension counts as a user document or script file.</summary>
+    protected virtual bool IsDocumentExtension(string extension) => DocumentExtensions.Contains(extension);
+
     // One pass from left to right. Returns where the private part starts (-1: nowhere) and the tag that replaces it and all that follows.
     // segment: the start of the text since the last character no name can hold, or since the last thing that is known to be harmless.
     // token: the start of the current word.
-    private static int FindPrivate(string s, bool identifier, out string tag)
+    private int FindPrivate(string s, bool identifier, out string tag)
     {
         tag = PathToken;
         int segment = 0, token = 0;
@@ -420,14 +425,14 @@ public class CrashReportRedactor
 
     // A document extension at this full stop. extension is null when the word is a type or assembly name such as Newtonsoft.Json; end
     // is then the end of that word.
-    private static bool TryDocumentName(string s, int token, int dot, out int end, out string? extension)
+    private bool TryDocumentName(string s, int token, int dot, out int end, out string? extension)
     {
         extension = null;
         end = dot + 1;
-        while (end < s.Length && end - dot <= 8 && char.IsAsciiLetterOrDigit(s[end])) end++;
+        while (end < s.Length && end - dot <= 12 && char.IsAsciiLetterOrDigit(s[end])) end++;
         if (end == dot + 1 || end < s.Length && IsWordChar(s[end])) return false;
         var found = s[(dot + 1)..end];
-        if (!DocumentExtensions.Contains(found)) return false;
+        if (!IsDocumentExtension(found)) return false;
         for (var skipped = 0; skipped < 4 && s[token] is '\'' or '(' or '[' or '{'; skipped++) token++;
         if (char.IsAsciiLetterUpper(found[0]) && Array.Exists(CodeRoots, r => string.CompareOrdinal(s, token, r, 0, r.Length) == 0))
         {

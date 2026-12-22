@@ -260,4 +260,36 @@ public class SettingsPageStateModelTests
         });
         Assert.Equal(blockedStates.Length, blockedStates.Select(s => s.CrashReportsDisabledReason).Distinct().Count());
     }
+
+    [Fact]
+    public void Unreadable_start_allows_recording_off_for_next_start_until_recorded()
+    {
+        var canRecordFromNull = SettingsPageStateModel.Evaluate(ReadyInput() with
+        {
+            LoadProblem = AutomationPortal.Core.SettingsLoadProblem.CantRead,
+            CrashReportsBlockedAtStart = true,
+            CrashReportsChoice = null,
+        });
+        Assert.False(canRecordFromNull.CrashReportsEnabled);
+        Assert.True(canRecordFromNull.ShowKeepCrashReportsOffButton);
+        Assert.Equal(canRecordFromNull.CrashReportsDisabledReason, canRecordFromNull.CrashReportsReasonText);
+
+        var canRecordFromTrue = SettingsPageStateModel.Evaluate(ReadyInput() with
+        {
+            LoadProblem = AutomationPortal.Core.SettingsLoadProblem.None,
+            CrashReportsBlockedAtStart = true,
+            CrashReportsChoice = true,
+        });
+        Assert.True(canRecordFromTrue.ShowKeepCrashReportsOffButton);
+
+        var alreadyOff = SettingsPageStateModel.Evaluate(ReadyInput() with
+        {
+            LoadProblem = AutomationPortal.Core.SettingsLoadProblem.CantRead,
+            CrashReportsBlockedAtStart = true,
+            CrashReportsChoice = false,
+        });
+        Assert.False(alreadyOff.CrashReportsEnabled);
+        Assert.False(alreadyOff.ShowKeepCrashReportsOffButton);
+        Assert.Contains(Strings.Get("SettingsPage_CrashReports_KeptOffNextStart"), alreadyOff.CrashReportsReasonText);
+    }
 }

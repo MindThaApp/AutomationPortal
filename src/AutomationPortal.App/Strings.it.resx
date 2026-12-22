@@ -3817,4 +3817,10 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché il file delle impostazioni era danneggiato all’avvio. Riavvia l’app per usare la tua scelta.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché queste impostazioni sono state salvate da una versione più recente di Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché non è stato possibile leggere le impostazioni all’avvio. Riavvia l’app per usare la tua scelta salvata.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Tieni disattivato al prossimo avvio</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Registra che i rapporti sugli arresti anomali restino disattivati al prossimo avvio di Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>I rapporti sugli arresti anomali resteranno disattivati al prossimo avvio.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Impossibile salvare l&apos;impostazione dei rapporti sugli arresti anomali</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Impossibile salvare il file delle impostazioni ({0}). Automation Portal riproverà al prossimo salvataggio di un&apos;impostazione.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>I rapporti sugli arresti anomali sono disattivati ora e resteranno disattivati al prossimo avvio, anche se non è stato possibile aggiornare il file delle impostazioni ({0}).</value></data>
 </root>

@@ -10,8 +10,6 @@ namespace AutomationPortal.App.Startup;
 /// </summary>
 internal static class CrashSentryScrubber
 {
-    public const string LogTailName = "log-tail.txt";
-
     // Stands for the name of a tag, an extra or a breadcrumb value when the name itself held something personal.
     private const string RemovedKey = "removed";
     internal const string RemovedValue = "<removed>";
@@ -22,19 +20,6 @@ internal static class CrashSentryScrubber
     internal static string? RedactText(CrashReportRedactor redactor, string? text)
     {
         var cleaned = redactor.Redact(text);
-        if (redactor is AutomationPortalCrashRedactor
-            || string.IsNullOrEmpty(cleaned)
-            || cleaned is CrashReportRedactor.RemovedToken or CrashReportRedactor.CutToken)
-        {
-            return cleaned;
-        }
-        return AutomationPortalCrashRedactor.ScrubExtras(cleaned);
-    }
-
-    [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(text))]
-    private static string? RedactLogText(CrashReportRedactor redactor, string? text)
-    {
-        var cleaned = redactor.RedactLog(text);
         if (redactor is AutomationPortalCrashRedactor
             || string.IsNullOrEmpty(cleaned)
             || cleaned is CrashReportRedactor.RemovedToken or CrashReportRedactor.CutToken)
@@ -99,13 +84,8 @@ internal static class CrashSentryScrubber
 
         try
         {
-            // No screenshots, no arbitrary files, no shortcut files: only a scrubbed log tail if one is present.
-            var keep = hint.Attachments
-                .Where(static a => a.FileName == LogTailName)
-                .Select(a => ScrubAttachment(a, redactor))
-                .ToList();
+            // No attachments ever leave the device.
             hint.Attachments.Clear();
-            foreach (var attachment in keep) hint.Attachments.Add(attachment);
 
             Scrub(evt, redactor);
             return beforeAccept?.Invoke() == false ? null : evt;
@@ -299,17 +279,5 @@ internal static class CrashSentryScrubber
                 frame.Vars.Clear();
             }
         }
-    }
-
-    private static SentryAttachment ScrubAttachment(SentryAttachment attachment, CrashReportRedactor redactor)
-    {
-        using var stream = attachment.Content.GetStream();
-        using var reader = new StreamReader(stream, System.Text.Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
-        var scrubbed = RedactLogText(redactor, reader.ReadToEnd());
-        return new SentryAttachment(
-            attachment.Type,
-            new ByteAttachmentContent(System.Text.Encoding.UTF8.GetBytes(scrubbed)),
-            attachment.FileName,
-            attachment.ContentType);
     }
 }

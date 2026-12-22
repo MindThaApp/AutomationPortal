@@ -383,7 +383,8 @@ public partial class SettingsPage : UserControl, IAppPage
             IsSearchActive: _searchActive,
             MatchingSectionCount: _matchingSectionCount,
             LoadProblem: _host.Settings.LoadProblem,
-            CrashReportsBlockedAtStart: Startup.CrashReporting.Current?.SettingsUnreadable == true || _host.Settings.Current.LibraryUnknown != SettingsLoadProblem.None));
+            CrashReportsBlockedAtStart: Startup.CrashReporting.Current?.SettingsUnreadable == true || _host.Settings.Current.LibraryUnknown != SettingsLoadProblem.None,
+            CrashReportsChoice: _host.Settings.Current.CrashReportsChoice));
         _pageState = state;
 
         SettingsStatusBanner.Visibility = state.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
@@ -415,8 +416,9 @@ public partial class SettingsPage : UserControl, IAppPage
         ApplyControlState(RestoreBackupButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_AddsTheShortcutsIn_Tip"));
         ApplyControlState(ChangeLibraryButton, state.ChangeLibraryEnabled, state.ChangeLibraryDisabledReason, null);
         ApplyControlState(CrashReportsToggle, state.CrashReportsEnabled, state.CrashReportsDisabledReason, null);
-        CrashReportsReasonText.Text = state.CrashReportsDisabledReason ?? "";
-        CrashReportsReasonText.Visibility = string.IsNullOrEmpty(state.CrashReportsDisabledReason) ? Visibility.Collapsed : Visibility.Visible;
+        CrashReportsKeepOffButton.Visibility = state.ShowKeepCrashReportsOffButton ? Visibility.Visible : Visibility.Collapsed;
+        CrashReportsReasonText.Text = state.CrashReportsReasonText ?? "";
+        CrashReportsReasonText.Visibility = string.IsNullOrEmpty(state.CrashReportsReasonText) ? Visibility.Collapsed : Visibility.Visible;
         var wasLoading = _loading;
         _loading = true;
         try { CrashReportsToggle.IsChecked = state.IsCrashReportsChecked(_host.Settings.Current.SendCrashReports); }
@@ -877,7 +879,34 @@ public partial class SettingsPage : UserControl, IAppPage
             on,
             v => _host.Settings.Update(s => s.SendCrashReports = v),
             v => Startup.CrashReporting.Current?.Update(v),
-            ex => AppLog.Write("Save crash choice: " + ex.Message));
+            ex =>
+            {
+                AppLog.Write("Save crash choice: " + ex.Message);
+                var message = on
+                    ? Strings.Format("SettingsPage_CrashReports_SaveOnFailed", ex.Message)
+                    : Strings.Format("SettingsPage_CrashReports_SaveOffFailed", ex.Message);
+                _ = Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"), message);
+            });
+        ApplyState();
+    }
+
+    private void OnKeepCrashReportsOff(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+        WelcomeFlow.TrySaveCrashChoice(
+            false,
+            v => _host.Settings.Update(s => s.SendCrashReports = v),
+            v => Startup.CrashReporting.Current?.Update(v),
+            ex =>
+            {
+                AppLog.Write("Save crash choice: " + ex.Message);
+                _ = Prompts.MessageAsync(
+                    Owner,
+                    Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"),
+                    Strings.Format("SettingsPage_CrashReports_SaveOffFailed", ex.Message));
+            });
+        ApplyState();
     }
 
     private void OnNotifyToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.NotifyOnHotkeyRuns = NotifyToggle.IsChecked == true); }

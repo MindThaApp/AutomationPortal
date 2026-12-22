@@ -3817,4 +3817,10 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque o arquivo de configurações estava danificado ao iniciar o app. Reinicie o app para usar sua escolha.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque estas configurações foram salvas por uma versão mais recente do Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque suas configurações não puderam ser lidas ao iniciar o app. Reinicie o app para usar sua escolha salva.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Manter desativado da próxima vez</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Registrar que os relatórios de falha permaneçam desativados na próxima vez em que o Automation Portal iniciar.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Os relatórios de falha estão definidos para permanecer desativados na próxima inicialização.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Não foi possível salvar a configuração de relatórios de falha</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Não foi possível salvar seu arquivo de configurações ({0}). O Automation Portal tentará novamente na próxima vez que uma configuração for salva.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Os relatórios de falha estão desativados agora e permanecerão desativados na próxima inicialização, embora seu arquivo de configurações não tenha podido ser atualizado ({0}).</value></data>
 </root>

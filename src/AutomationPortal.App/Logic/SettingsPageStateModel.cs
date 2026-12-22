@@ -40,7 +40,8 @@ public sealed record SettingsPageStateInput(
     bool IsSearchActive,
     int MatchingSectionCount,
     SettingsLoadProblem LoadProblem = SettingsLoadProblem.None,
-    bool CrashReportsBlockedAtStart = false);
+    bool CrashReportsBlockedAtStart = false,
+    bool? CrashReportsChoice = null);
 
 public sealed record SettingsPageState(
     SettingsPageStatusKind Kind,
@@ -72,7 +73,9 @@ public sealed record SettingsPageState(
     bool ChangeLibraryEnabled,
     string? ChangeLibraryDisabledReason,
     bool CrashReportsEnabled = true,
-    string? CrashReportsDisabledReason = null)
+    string? CrashReportsDisabledReason = null,
+    bool ShowKeepCrashReportsOffButton = false,
+    string? CrashReportsReasonText = null)
 {
     public bool IsCrashReportsChecked(bool savedChoice) => CrashReportsEnabled && savedChoice;
 }
@@ -207,6 +210,12 @@ public static class SettingsPageStateModel
                 SettingsLoadProblem.CantRead => "SettingsPage_CrashReports_Reason_CantRead",
                 _ => "SettingsPage_CrashReports_Reason_BlockedAtStart",
             });
+        var showKeepCrashReportsOffButton = crashReportsBlocked && input.CrashReportsChoice != false;
+        var crashReportsReasonText = !crashReportsBlocked
+            ? null
+            : input.CrashReportsChoice == false
+                ? crashReportsDisabledReason + " " + Strings.Get("SettingsPage_CrashReports_KeptOffNextStart")
+                : crashReportsDisabledReason;
 
         return new SettingsPageState(
             Kind: kind,
@@ -238,6 +247,8 @@ public static class SettingsPageStateModel
             ChangeLibraryEnabled: !input.IsRemovingData,
             ChangeLibraryDisabledReason: removingReason,
             CrashReportsEnabled: !crashReportsBlocked,
-            CrashReportsDisabledReason: crashReportsDisabledReason);
+            CrashReportsDisabledReason: crashReportsDisabledReason,
+            ShowKeepCrashReportsOffButton: showKeepCrashReportsOffButton,
+            CrashReportsReasonText: crashReportsReasonText);
     }
 }

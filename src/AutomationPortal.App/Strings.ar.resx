@@ -3817,4 +3817,10 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لأن ملف الإعدادات كان تالفاً عند بدء التطبيق. أعد تشغيل التطبيق لاستخدام اختيارك.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لأن هذه الإعدادات حُفظت بإصدار أحدث من Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لتعذّر قراءة إعداداتك عند بدء التطبيق. أعد تشغيل التطبيق لاستخدام اختيارك المحفوظ.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>إبقاء الإيقاف في المرة القادمة</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>تسجيل بقاء تقارير الأعطال متوقفة في المرة القادمة التي يبدأ فيها Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>تم ضبط تقارير الأعطال لتبقى متوقفة عند بدء التشغيل التالي.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>تعذّر حفظ إعداد تقارير الأعطال</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>تعذّر حفظ ملف الإعدادات ({0}). سيحاول Automation Portal مرة أخرى في المرة القادمة التي يتم فيها حفظ إعداد.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>تقارير الأعطال متوقفة الآن وستبقى متوقفة عند بدء التشغيل التالي، رغم تعذّر تحديث ملف الإعدادات ({0}).</value></data>
 </root>

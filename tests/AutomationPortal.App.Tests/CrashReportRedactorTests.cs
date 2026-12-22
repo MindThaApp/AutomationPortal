@@ -92,11 +92,73 @@ public sealed class CrashReportRedactorTests
         Assert.Equal(text, Redactor().Redact(text));
     }
 
+    [Theory]
+    [InlineData("Couldn't understand 'Dinner with Anna https://maps.google.com/x' as a date.", "Dinner|with|Anna|maps|google")]
+    [InlineData(@"The shortcut ""Copy Anna's invoices to D:\Archive"" failed", "Copy|Anna|invoices|Archive")]
+    [InlineData("Couldn't understand 'Dinner with Anna https://maps.google.com/x", "Dinner|with|Anna|maps|google")]
+    [InlineData(@"The shortcut ""Copy Anna's invoices to D:\Archive", "Copy|Anna|invoices|Archive")]
+    [InlineData("Error in 'Anna's secret' today", "Anna|secret")]
+    [InlineData("Shortcut \u201CMorning routine", "Morning|routine")]
+    public void Quoted_urls_and_paths_never_eat_closing_quote_or_leak_inside_words(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.NameToken, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("Could not run payroll-anna.ps1", "payroll|anna")]
+    [InlineData("Could not run backup-anna.bat", "backup|anna")]
+    [InlineData("Could not run deploy-anna.cmd", "deploy|anna")]
+    [InlineData("Could not import Anna-Taxes.autoportal", "Anna|Taxes")]
+    [InlineData("Could not run My Secret.ps1", "Secret")]
+    public void Bare_app_and_script_filenames_are_redacted(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("<file>.", text);
+        Assert.Equal(text, Redactor().Redact(text));
+
+        // Also verify ScrubExtras directly handles the app's extra bare file names.
+        var extras = AutomationPortalCrashRedactor.ScrubExtras("Could not run payroll-anna.ps1");
+        Assert.DoesNotContain("payroll", extras, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("<file>.ps1", extras);
+    }
+
+    [Fact]
+    public void Shared_plus_app_extensions_cover_every_extension_from_main()
+    {
+        string[] mainExtensions =
+        [
+            "doc", "docx", "xls", "xlsx", "ppt", "pptx", "pdf", "txt", "csv", "rtf", "odt", "ods", "md",
+            "png", "jpg", "jpeg", "gif", "bmp", "webp", "heic", "tif", "tiff", "svg",
+            "zip", "7z", "rar", "mp3", "mp4", "m4a", "wav", "mkv", "avi", "mov",
+            "json", "xml", "htm", "html", "log", "ini", "lnk",
+            "ps1", "bat", "cmd", "autoportal",
+        ];
+
+        var missingFromShared = mainExtensions
+            .Where(ext => !CrashPrivacy.CrashReportRedactor.SharedDocumentExtensions.Contains(ext))
+            .ToArray();
+
+        Assert.Equal(["ps1", "bat", "cmd", "autoportal"], missingFromShared);
+        Assert.All(missingFromShared, ext => Assert.Contains(ext, AutomationPortalCrashRedactor.ExtraFileExtensions));
+
+        var covered = new HashSet<string>(CrashPrivacy.CrashReportRedactor.SharedDocumentExtensions, StringComparer.OrdinalIgnoreCase);
+        covered.UnionWith(AutomationPortalCrashRedactor.ExtraFileExtensions);
+        Assert.All(mainExtensions, ext => Assert.Contains(ext, covered));
+    }
+
     [Fact]
     public void Plain_error_text_survives_apostrophes()
     {
         var r = Redactor();
         const string message = "It couldn't finish and doesn't know why: step timed out after 30 seconds.";
         Assert.Equal(message, r.Redact(message));
+        const string plural = "Users' files couldn't be read.";
+        Assert.Equal(plural, r.Redact(plural));
     }
 }

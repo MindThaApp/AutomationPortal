@@ -3817,4 +3817,10 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom inställningsfilen var skadad vid start. Starta om appen för att använda ditt val.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom de här inställningarna sparades av en nyare version av Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom dina inställningar inte kunde läsas vid start. Starta om appen för att använda ditt sparade val.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Håll av nästa gång</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Spara att kraschrapporter ska förbli avstängda nästa gång Automation Portal startar.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Kraschrapporter är inställda på att förbli avstängda vid nästa start.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Det gick inte att spara inställningen för kraschrapporter</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Inställningsfilen kunde inte sparas ({0}). Automation Portal försöker igen nästa gång en inställning sparas.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Kraschrapporter är avstängda nu och förblir avstängda vid nästa start, även om inställningsfilen inte kunde uppdateras ({0}).</value></data>
 </root>

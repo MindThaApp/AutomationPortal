@@ -3817,4 +3817,10 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>由于启动时设置文件已损坏，崩溃报告在本次会话中将保持关闭。请重启应用以使用你的选择。</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>由于这些设置是由更新版本的 Automation Portal 保存的，崩溃报告在本次会话中将保持关闭。</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>由于启动时无法读取你的设置，崩溃报告在本次会话中将保持关闭。请重启应用以使用你保存的选择。</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>下次保持关闭</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>记录在下次启动 Automation Portal 时保持关闭崩溃报告。</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>已设为在下次启动时保持关闭崩溃报告。</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>无法保存崩溃报告设置</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>无法保存你的设置文件 ({0})。Automation Portal 将在下次保存设置时重试。</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>崩溃报告现已关闭，并在下次启动时保持关闭，但未能更新你的设置文件 ({0})。</value></data>
 </root>

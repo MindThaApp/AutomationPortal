@@ -3817,4 +3817,10 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>起動時に設定ファイルが破損していたため、このセッションではクラッシュ レポートはオフのままになります。設定を反映するにはアプリを再起動してください。</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>この設定は新しいバージョンの Automation Portal で保存されたため、このセッションではクラッシュ レポートはオフのままになります。</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>起動時に設定を読み取れなかったため、このセッションではクラッシュ レポートはオフのままになります。保存した選択を使うにはアプリを再起動してください。</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>次回もオフのままにする</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>次回 Automation Portal を起動するときもクラッシュレポートをオフのままにするよう記録します。</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>次回の起動時もクラッシュレポートはオフのままになります。</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>クラッシュレポートの設定を保存できませんでした</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>設定ファイルを保存できませんでした ({0})。次に設定を保存するときに Automation Portal が再試行します。</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>クラッシュレポートは現在オフになっており、次回の起動時もオフのままになりますが、設定ファイルを更新できませんでした ({0})。</value></data>
 </root>

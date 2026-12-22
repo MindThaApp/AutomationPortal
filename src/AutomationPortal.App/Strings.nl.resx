@@ -3817,4 +3817,10 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat het instellingenbestand bij het starten beschadigd was. Start de app opnieuw om je keuze te gebruiken.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat deze instellingen zijn opgeslagen door een nieuwere versie van Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat je instellingen bij het starten niet konden worden gelezen. Start de app opnieuw om je opgeslagen keuze te gebruiken.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Volgende keer uit houden</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Leg vast dat crashrapporten uit blijven de volgende keer dat Automation Portal start.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Crashrapporten blijven uit bij de volgende start.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Kan instelling voor crashrapporten niet opslaan</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Uw instellingenbestand kon niet worden opgeslagen ({0}). Automation Portal probeert het opnieuw wanneer er weer een instelling wordt opgeslagen.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Crashrapporten staan nu uit en blijven uit bij de volgende start, al kon uw instellingenbestand niet worden bijgewerkt ({0}).</value></data>
 </root>

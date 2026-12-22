@@ -33,7 +33,7 @@ public static class CrashReportCache
         }
     }
 
-    internal static void SetOptedOut(string dataRoot, bool optedOut)
+    public static void SetOptedOut(string dataRoot, bool optedOut)
     {
         if (string.IsNullOrWhiteSpace(dataRoot)) return;
         try

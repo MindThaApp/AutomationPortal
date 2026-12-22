@@ -75,17 +75,23 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             var backup = c.Problem == SettingsLoadProblem.Damaged ? LastBackup() : null;
             var optedOut = CrashReportCache.IsOptedOut(_paths.LocalRoot) || backup?.CrashReportsChoice == false;
-            if (optedOut) CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
+            // After a damaged settings file, an unknown crash-report choice counts as OFF.
+            bool? crashChoice = optedOut ? false : c.Problem == SettingsLoadProblem.Damaged ? backup?.CrashReportsChoice ?? false : null;
+            if (crashChoice == false) CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
             return new AppSettings
             {
                 SettingsVersion = AppSettings.CurrentVersion,
                 LibraryUnknown = c.Problem,
                 LibraryFolder = backup?.LibraryFolder,
-                CrashReportsChoice = optedOut ? false : null,
+                CrashReportsChoice = crashChoice,
             };
         }
         // "Can't be read" and "newer" were true for a moment, not for this file; only the person's choice ends the question.
-        if (loaded.LibraryUnknown != SettingsLoadProblem.None) loaded.LibraryUnknown = SettingsLoadProblem.Damaged;
+        if (loaded.LibraryUnknown != SettingsLoadProblem.None)
+        {
+            loaded.LibraryUnknown = SettingsLoadProblem.Damaged;
+            loaded.CrashReportsChoice ??= false;
+        }
         SyncCrashOptOut(loaded);
         if (Migrate(loaded)) { try { Write(loaded, backup: true); } catch (IOException) { } }
         return loaded;
@@ -112,6 +118,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         var s = bak.Value ?? new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
         Migrate(s);
         s.LibraryUnknown = SettingsLoadProblem.Damaged;
+        s.CrashReportsChoice ??= false;
         return s;
     }
 
@@ -193,13 +200,15 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             // The real file may hold the library location and more; only write once we have actually read it.
             TakeOver();
-            var before = _current.CrashReportsChoice;
             change(_current);
             if (_current.CrashReportsChoice == false)
                 CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
-            if (!_unreadable) Save();
-            if (!_unreadable && _current.CrashReportsChoice == true && before != true)
-                CrashReportCache.SetOptedOut(_paths.LocalRoot, false);
+            if (!_unreadable)
+            {
+                Save();
+                if (!_unreadable && _current.CrashReportsChoice == true)
+                    CrashReportCache.SetOptedOut(_paths.LocalRoot, false);
+            }
             snapshot = _current;
         }
         Changed?.Invoke(this, snapshot);

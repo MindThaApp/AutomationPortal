@@ -467,9 +467,17 @@
                         <ui:HyperlinkButton Content="{local:Str SettingsPage_CrashReportsWhatsSent}" AutomationProperties.Name="{local:Str SettingsPage_CrashReportsWhatsSent}" NavigateUri="https://mindthaapp.github.io/automation-portal/privacy.html#crash-reports" Padding="0" Margin="0,4,0,0" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ui:ToggleSwitch x:Name="CrashReportsToggle" Click="OnCrashReportsToggle" AutomationProperties.Name="{local:Str SettingsPage_CrashReportsToggle_Name}" AutomationProperties.AccessKey="C">
-                    <AccessText Text="{local:Str SettingsPage_CrashReportsToggle}" />
-                </ui:ToggleSwitch>
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:Button x:Name="CrashReportsKeepOffButton" Visibility="Collapsed" Margin="0,2,12,2"
+                               Click="OnKeepCrashReportsOff"
+                               Content="{local:Str SettingsPage_CrashReports_KeepOffNextStart}"
+                               AutomationProperties.Name="{local:Str SettingsPage_CrashReports_KeepOffNextStart}"
+                               ToolTip="{local:Str SettingsPage_CrashReports_KeepOffNextStart_Tip}"
+                               AutomationProperties.HelpText="{local:Str SettingsPage_CrashReports_KeepOffNextStart_Tip}" />
+                    <ui:ToggleSwitch x:Name="CrashReportsToggle" Click="OnCrashReportsToggle" VerticalAlignment="Center" AutomationProperties.Name="{local:Str SettingsPage_CrashReportsToggle_Name}" AutomationProperties.AccessKey="C">
+                        <AccessText Text="{local:Str SettingsPage_CrashReportsToggle}" />
+                    </ui:ToggleSwitch>
+                </WrapPanel>
             </ui:CardControl>
 
             <ui:CardControl x:Name="PortalToolsCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon PlugConnected24}">

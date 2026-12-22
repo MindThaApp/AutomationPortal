@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using System.Text.RegularExpressions;
 using CrashPrivacy;
@@ -16,6 +17,13 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
     public const string NameToken = "<name>";
     public new const string SecretToken = "<secret>";
 
+    private static readonly SearchValues<char> QuoteOpeners = SearchValues.Create("'\"\u2018\u201C");
+
+    // Bare extensions the app deals with that the shared document list does not include.
+    private static readonly HashSet<string> ExtraExtensions = new(["ps1", "bat", "cmd", "autoportal"], StringComparer.OrdinalIgnoreCase);
+
+    public static IReadOnlySet<string> ExtraFileExtensions => ExtraExtensions;
+
     public AutomationPortalCrashRedactor(
         string? userName,
         string? machineName,
@@ -33,10 +41,16 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
             ReadEnv(static () => Environment.UserDomainName),
             ReadEnv(static () => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)));
 
+    protected override bool IsDocumentExtension(string extension) =>
+        base.IsDocumentExtension(extension) || ExtraExtensions.Contains(extension);
+
     protected override void CleanLine(string line, bool identifier, StringBuilder result)
     {
-        var sb = new StringBuilder(line.Length);
-        base.CleanLine(line, identifier, sb);
+        // Quoted values (shortcut names, user text, URLs or paths inside quotes) must be removed on the raw line first,
+        // before the shared cleaner cuts at an embedded URL or drive path and eats the closing quote.
+        var input = identifier ? line : MaskQuoted(line);
+        var sb = new StringBuilder(input.Length);
+        base.CleanLine(input, identifier, sb);
         var cleaned = sb.ToString();
         if (!identifier)
         {
@@ -48,13 +62,75 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
     internal static string ScrubExtras(string text)
     {
         if (string.IsNullOrEmpty(text)) return text;
-        var result = UrlPattern().Replace(text, UrlToken);
-        result = Quoted().Replace(result, NameToken);
+        var result = MaskQuoted(text);
+        result = UrlPattern().Replace(result, UrlToken);
+        result = ExtraBareFileName().Replace(result, static m => FileToken + m.Groups["ext"].Value);
         result = BearerSecret().Replace(result, "Bearer " + SecretToken);
         result = KeyedSecret().Replace(result, "${key}${sep}" + SecretToken);
         result = KnownKey().Replace(result, SecretToken);
         result = LongToken().Replace(result, SecretToken);
         return result;
+    }
+
+    /// <summary>
+    /// Removes quoted text (shortcut names, values, script output). An apostrophe inside a word never opens a quote,
+    /// and an opening quote without a closing one runs to the end of the line.
+    /// </summary>
+    internal static string MaskQuoted(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        if (text.AsSpan().IndexOfAny(QuoteOpeners) < 0) return text;
+
+        var sb = new StringBuilder(text.Length);
+        var copied = 0;
+        for (var i = 0; i < text.Length; i++)
+        {
+            var c = text[i];
+            char close;
+            if (c == '\'')
+            {
+                if (i > 0 && IsQuoteBarrier(text[i - 1], includeSingleQuote: true)) continue;
+                close = '\'';
+            }
+            else if (c == '"')
+            {
+                if (i > 0 && IsQuoteBarrier(text[i - 1], includeSingleQuote: false)) continue;
+                close = '"';
+            }
+            else if (c == '\u2018')
+            {
+                close = '\u2019';
+            }
+            else if (c == '\u201C')
+            {
+                close = '\u201D';
+            }
+            else
+            {
+                continue;
+            }
+
+            var end = text.Length;
+            for (var j = i + 1; j < text.Length; j++)
+            {
+                if (text[j] != close) continue;
+                if (j + 1 < text.Length && (IsWordChar(text[j + 1]) || text[j + 1] == close)) continue;
+                end = j + 1;
+                break;
+            }
+
+            sb.Append(text, copied, i - copied).Append(NameToken);
+            copied = end;
+            i = end - 1;
+        }
+
+        if (copied == 0) return text;
+        sb.Append(text, copied, text.Length - copied);
+        return sb.ToString();
+
+        static bool IsWordChar(char ch) => char.IsLetterOrDigit(ch) || ch == '_';
+        static bool IsQuoteBarrier(char prev, bool includeSingleQuote) =>
+            IsWordChar(prev) || prev == '"' || (includeSingleQuote && prev == '\'');
     }
 
     private static string? ReadEnv(Func<string> reader)
@@ -66,9 +142,8 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
     [GeneratedRegex(@"\b(?:https?|ftp|wss?|file|mailto)://(?:[^\s""'<>]|<path>)+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex UrlPattern();
 
-    // Text a person typed or named (shortcut names, values, script output) is quoted in messages. An apostrophe inside a word never opens a quote.
-    [GeneratedRegex(@"(?<![\w'""])'[^'\r\n]{1,2000}'(?![\w'])|(?<![\w""])""[^""\r\n]{1,2000}""(?![\w""])|[‘“][^’”\r\n]{1,2000}[’”]", RegexOptions.CultureInvariant)]
-    private static partial Regex Quoted();
+    [GeneratedRegex(@"(?<![\w.<>\\/\-])[\w\-()]+(?<ext>\.(?:ps1|bat|cmd|autoportal))(?![\w])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex ExtraBareFileName();
 
     [GeneratedRegex(@"\bBearer\s+(?!<secret>)(?:<token>|[A-Za-z0-9._~+/\-]+=*)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex BearerSecret();

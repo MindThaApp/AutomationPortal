@@ -3817,4 +3817,10 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque el archivo de ajustes estaba dañado al iniciar la app. Reinicia la app para usar tu elección.</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque estos ajustes los guardó una versión más reciente de Automation Portal.</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque tus ajustes no pudieron leerse al iniciar la app. Reinicia la app para usar tu elección guardada.</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>Mantener desactivado la próxima vez</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>Guardar que los informes de errores sigan desactivados la próxima vez que se inicie Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>Los informes de errores quedarán desactivados en el próximo inicio.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>No se pudo guardar el ajuste de informes de errores</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>No se pudo guardar tu archivo de configuración ({0}). Automation Portal lo intentará de nuevo la próxima vez que se guarde un ajuste.</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Los informes de errores están desactivados ahora y seguirán desactivados en el próximo inicio, aunque no se pudo actualizar tu archivo de configuración ({0}).</value></data>
 </root>

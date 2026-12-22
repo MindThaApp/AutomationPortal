@@ -3817,4 +3817,10 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि ऐप शुरू होते समय सेटिंग्स फ़ाइल क्षतिग्रस्त थी। अपनी पसंद लागू करने के लिए ऐप को फिर से शुरू करें।</value></data>
   <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि ये सेटिंग्स Automation Portal के नए संस्करण द्वारा सहेजी गई थीं।</value></data>
   <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि ऐप शुरू होते समय आपकी सेटिंग्स पढ़ी नहीं जा सकीं। अपनी सहेजी गई पसंद के लिए ऐप को फिर से शुरू करें।</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart" xml:space="preserve"><value>अगली बार भी बंद रखें</value></data>
+  <data name="SettingsPage_CrashReports_KeepOffNextStart_Tip" xml:space="preserve"><value>सहेजें कि अगली बार Automation Portal शुरू होने पर क्रैश रिपोर्ट बंद रहें।</value></data>
+  <data name="SettingsPage_CrashReports_KeptOffNextStart" xml:space="preserve"><value>अगली शुरुआत में क्रैश रिपोर्ट बंद रहने के लिए सेट हैं।</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>क्रैश रिपोर्ट सेटिंग सहेजी नहीं जा सकी</value></data>
+  <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>आपकी सेटिंग फ़ाइल सहेजी नहीं जा सकी ({0})। अगली बार कोई सेटिंग सहेजते समय Automation Portal फिर प्रयास करेगा।</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>क्रैश रिपोर्ट अभी बंद हैं और अगली शुरुआत में भी बंद रहेंगी, हालाँकि आपकी सेटिंग फ़ाइल अपडेट नहीं की जा सकी ({0})।</value></data>
 </root>
