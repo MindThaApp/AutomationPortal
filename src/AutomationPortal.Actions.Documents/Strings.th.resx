@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>ปล่อยไว้ตามเดิม: {0}</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' ใน {1} มีสิ่งที่ถูกย้ายไปที่นั่น จึงปล่อยไว้ตามเดิม</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>ไม่พบ</value>
   </data>

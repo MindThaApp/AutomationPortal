@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Dibiarkan apa adanya: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' di {1} berisi yang dipindahkan ke sana, jadi dibiarkan apa adanya.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Tidak ditemukan.</value>
   </data>

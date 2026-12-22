@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>È rimasto com'è: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' in {1} contiene ciò che vi è stato spostato, quindi resta com'è.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Non trovato.</value>
   </data>

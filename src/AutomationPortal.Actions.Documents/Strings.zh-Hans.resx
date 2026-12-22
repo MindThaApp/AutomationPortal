@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>它保持原样：{0}。</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} 中的“{0}”包含移动到那里的内容，因此保持原样。</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>未找到。</value>
   </data>

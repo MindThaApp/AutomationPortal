@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Olduğu gibi bırakıldı: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} içindeki '{0}' oraya taşınanları içeriyor, bu yüzden olduğu gibi bırakılır.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Bulunamadı.</value>
   </data>

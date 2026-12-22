@@ -1588,6 +1588,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>उसे जैसी है वैसी छोड़ दिया गया: {0}।</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} में '{0}' में वह है जो वहाँ ले जाया गया था, इसलिए उसे जैसा है वैसा छोड़ दिया गया।</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>नहीं मिला।</value>
   </data>
