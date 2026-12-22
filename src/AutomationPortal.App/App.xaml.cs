@@ -22,6 +22,7 @@ public partial class App : Application
         WindowIcons.Register();
         AutomationPortal.Editor.AccessibleNames.Register();
         AutomationPortal.Editor.DesignTokens.Attach(this);
+        AutomationPortal.Editor.HighContrast.Log = AppLog.Write;
         AutomationPortal.Editor.HighContrast.Attach(this);
         DispatcherUnhandledException += OnUnhandled;
         AppDomain.CurrentDomain.UnhandledException += (_, ex) =>

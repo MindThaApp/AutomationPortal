@@ -100,6 +100,8 @@ internal static class FlyoutWindowTeardown
                 s_backdrops.TryGetValue(window, out var state);
                 var wanted = targetBackdrop ?? state?.SavedBackdrop ?? fw.WindowBackdropType;
                 var effective = HighContrast.Backdrop(wanted);
+                // In high contrast the backdrop type is left alone (changing it rebuilds the chrome, which can fail there); the window goes solid instead.
+                if (HighContrast.Active) { HighContrast.ApplyBackdrop(fw); return; }
                 try
                 {
                     fw.WindowBackdropType = effective;
@@ -144,7 +146,7 @@ internal static class FlyoutWindowTeardown
             {
                 try { WindowBackdrop.RemoveBackdrop(fw); } catch { }
                 try { WindowBackdrop.RemoveBackground(fw); } catch { }
-                try { fw.WindowBackdropType = WindowBackdropType.None; } catch { }
+                if (!HighContrast.Active) try { fw.WindowBackdropType = WindowBackdropType.None; } catch { }
             }
             if (hwnd != IntPtr.Zero)
             {
