@@ -124,6 +124,24 @@ public class CsvParsingTests
 public class SheetFileTests : IDisposable
 {
     private readonly TestHost _host = new();
+    private readonly FakeClock _clock = new();
+    private readonly List<string> _recycled = new();
+    public SheetFileTests()
+    {
+        // Backups use a fake clock and a fake Recycle Bin: nothing here touches the real one.
+        SheetIO.TestBackupKeeper.Value = new BackupKeeper(p => { _recycled.Add(p); File.Delete(p); return true; }, _clock);
+    }
+
+    private sealed class FakeClock : TimeProvider
+    {
+        private DateTimeOffset _now = new(2026, 12, 1, 9, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => _now;
+        public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
+        public void AddDays(int d) => _now = _now.AddDays(d);
+    }
+
+    private string Backups => Path.Combine(Dir, BackupKeeper.FolderName);
+    private string[] Entries(string folder) => Directory.GetFileSystemEntries(folder, "*", SearchOption.AllDirectories).Select(p => Path.GetRelativePath(folder, p)).Order().ToArray();
     private string Dir { get { Directory.CreateDirectory(_host.Root); return _host.Root; } }
     private string P(string name) => Path.Combine(Dir, name);
     public void Dispose() => _host.Dispose();
@@ -272,9 +290,10 @@ public class SheetFileTests : IDisposable
     }
 
     [Fact]
-    public async Task Add_row_keeps_one_backup_of_the_original_workbook_and_is_flagged_destructive()
+    public async Task Add_row_keeps_the_original_and_one_backup_per_day_and_is_flagged_destructive()
     {
         Assert.True(new AddRowToSpreadsheetAction().Descriptor.IsDestructive);
+        Assert.Contains("keeps your original and a daily backup for 14 days", new AddRowToSpreadsheetAction().Descriptor.Description);
         var path = P("budget.xlsx");
         using (var wb = new XLWorkbook())
         {
@@ -285,23 +304,172 @@ public class SheetFileTests : IDisposable
         var original = await File.ReadAllBytesAsync(path);
 
         await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path)));
-        await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Fuel")), ("file", ParamValue.File(path)));
+        var afterFirst = await File.ReadAllBytesAsync(path);
+        await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Fuel")), ("file", ParamValue.File(path)));    // same day: no new backup
+        Assert.Equal(new[] { "budget.2026-12-01.bak.xlsx", "budget.first.bak.xlsx" }, Entries(Backups));
+        Assert.Equal(original, await File.ReadAllBytesAsync(Path.Combine(Backups, "budget.first.bak.xlsx")));
 
-        var backup = P("budget.bak.xlsx");
-        Assert.Equal(original, await File.ReadAllBytesAsync(backup));      // the untouched original, not the first rewrite
-        Assert.Equal(3, (await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path))).Count);
-        Assert.Equal(new[] { "budget.bak.xlsx", "budget.xlsx" }, Directory.GetFiles(Dir, "*budget*").Select(Path.GetFileName).Order().ToArray());
+        var beforeDayTwo = await File.ReadAllBytesAsync(path);
+        _clock.AddDays(1);
+        await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Gas")), ("file", ParamValue.File(path)));
+        Assert.Equal(new[] { "budget.2026-12-01.bak.xlsx", "budget.2026-12-02.bak.xlsx", "budget.first.bak.xlsx" }, Entries(Backups));
+        Assert.Equal(beforeDayTwo, await File.ReadAllBytesAsync(Path.Combine(Backups, "budget.2026-12-02.bak.xlsx")));
+        Assert.Equal(original, await File.ReadAllBytesAsync(Path.Combine(Backups, "budget.first.bak.xlsx")));
+        Assert.Equal(new[] { "Automation Portal backups", "budget.xlsx" }, Directory.GetFileSystemEntries(Dir).Select(Path.GetFileName).Order().ToArray());   // nothing next to the workbook
+        Assert.Equal(4, (await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path))).Count);
+        Assert.Empty(_recycled);
     }
 
     [Fact]
-    public async Task Csv_rewrite_for_a_new_column_keeps_the_original_once()
+    public async Task Add_row_refuses_when_the_backup_folder_cannot_be_made_and_leaves_the_workbook_byte_identical()
+    {
+        var path = P("book.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        File.WriteAllText(Backups, "a file squatting on the folder name");
+        var before = await File.ReadAllBytesAsync(path);
+
+        var ex = await Assert.ThrowsAsync<ActionException>(() =>
+            Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path))));
+
+        Assert.Contains("backup folder", ex.Message);
+        Assert.Contains("the file was not changed", ex.Message);
+        Assert.Equal(before, await File.ReadAllBytesAsync(path));
+        Assert.Equal(new[] { "Automation Portal backups", "book.xlsx" }, Directory.GetFileSystemEntries(Dir).Select(Path.GetFileName).Order().ToArray());
+    }
+
+    private static void AddZipPart(string path, string entry)
+    {
+        using var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Update);
+        using var w = new StreamWriter(zip.CreateEntry(entry).Open());
+        w.Write("<x/>");
+    }
+
+    [Theory]
+    [InlineData("xl/charts/chart1.xml", "xl/charts/chart1.xml")]
+    [InlineData("xl/drawings/drawing1.xml", "xl/drawings/drawing1.xml")]
+    [InlineData("xl/pivotCache/pivotCacheDefinition1.xml", "xl/pivotCache/")]
+    [InlineData("xl/pivotTables/pivotTable1.xml", "xl/pivotTables/")]
+    [InlineData("xl/vbaProject.bin", "xl/vbaProject.bin")]
+    [InlineData("xl/embeddings/oleObject1.bin", "xl/embeddings/")]
+    [InlineData("xl/media/image1.png", "xl/media/image1.png")]
+    [InlineData("xl/externalLinks/externalLink1.xml", "xl/externalLinks/")]
+    [InlineData("xl/connections.xml", "xl/connections.xml")]
+    [InlineData("customXml/item1.xml", "customXml/item1.xml")]
+    [InlineData("xl/queryTables/queryTable1.xml", "xl/queryTables/")]
+    [InlineData("xl/threadedComments/threadedComment1.xml", "xl/threadedComments/")]
+    [InlineData("xl/persons/person.xml", "xl/persons/")]
+    [InlineData("xl/metadata.xml", "xl/metadata.xml")]
+    [InlineData("xl/slicers/slicer1.xml", "xl/slicers/")]
+    [InlineData("xl/drawings/shape1.xml", "xl/drawings/shape1.xml")]
+    [InlineData("xl\\charts\\chart1.xml", "xl/charts/chart1.xml")]      // backslashes in the entry name
+    [InlineData("/xl/vbaProject.bin", "xl/vbaProject.bin")]               // leading slash
+    [InlineData("XL/CHARTS/Chart1.xml", "XL/CHARTS/Chart1.xml")]          // other casing
+    public async Task Add_row_refuses_a_workbook_with_parts_it_cannot_keep_and_leaves_it_untouched(string part, string named)
+    {
+        var path = P("report.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        AddZipPart(path, part);
+        var before = await File.ReadAllBytesAsync(path);
+
+        var ex = await Assert.ThrowsAsync<ActionException>(() =>
+            Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path))));
+
+        Assert.Contains("parts the step cannot keep", ex.Message);
+        Assert.Contains(named, ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("the file was not changed", ex.Message);
+        Assert.Equal(before, await File.ReadAllBytesAsync(path));
+        Assert.Equal(new[] { "report.xlsx" }, Directory.GetFileSystemEntries(Dir).Select(Path.GetFileName).ToArray());   // no backup, no folder, no temp leftovers
+    }
+
+    [Fact]
+    public async Task Add_row_still_works_on_a_workbook_that_only_has_legacy_notes_and_keeps_them()
+    {
+        var path = P("notes.xlsx");
+        using (var wb = new XLWorkbook())
+        {
+            var ws = wb.Worksheets.Add("Sheet1");
+            ws.Cell(1, 1).Value = "Item";
+            ws.Cell(2, 1).Value = "Rent";
+            ws.Cell(2, 1).CreateComment().AddText("paid late");
+            wb.SaveAs(path);
+        }
+        using (var zip = System.IO.Compression.ZipFile.OpenRead(path))
+            Assert.Contains(zip.Entries, e => e.FullName.StartsWith("xl/drawings/vmlDrawing", StringComparison.OrdinalIgnoreCase));   // the fixture really has legacy notes
+
+        await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path)));
+
+        using var after = new XLWorkbook(path);
+        Assert.Equal("paid late", after.Worksheet(1).Cell(2, 1).GetComment().Text.Trim());
+        Assert.Equal("Food", after.Worksheet(1).Cell(3, 1).GetString());
+        Assert.True(File.Exists(Path.Combine(Backups, "notes.first.bak.xlsx")));
+    }
+
+    [Fact]
+    public async Task Add_row_to_a_read_only_workbook_fails_and_leaves_no_new_backup_behind()
+    {
+        var path = P("ro.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        var before = await File.ReadAllBytesAsync(path);
+        var names = Entries(Dir);
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        try
+        {
+            await Assert.ThrowsAsync<ActionException>(() =>
+                Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path))));
+            _clock.AddDays(1);
+            await Assert.ThrowsAsync<ActionException>(() =>
+                Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Fuel")), ("file", ParamValue.File(path))));   // a retry must not pile up backups either
+            Assert.Equal(names, Entries(Dir));
+            Assert.Equal(before, await File.ReadAllBytesAsync(path));
+        }
+        finally { File.SetAttributes(path, FileAttributes.Normal); }
+    }
+
+    [Theory]
+    [InlineData("data.xlsb")]
+    [InlineData("data.xls")]
+    [InlineData("data.ods")]
+    public void AppendRow_itself_refuses_binary_spreadsheet_formats(string name)
+    {
+        var path = P(name);
+        File.WriteAllBytes(path, new byte[] { 1, 2, 3, 4 });
+        var ex = Assert.Throws<ActionException>(() => SheetIO.AppendRow(path, ContentValue.Dict(("Item", "Food"))));
+        Assert.Contains("can add rows to .xlsx and .csv files", ex.Message);
+        Assert.Equal(new byte[] { 1, 2, 3, 4 }, File.ReadAllBytes(path));
+        Assert.Single(Directory.GetFileSystemEntries(Dir));
+    }
+
+    [Fact]
+    public async Task Csv_rewrites_for_new_columns_keep_the_first_original_and_a_backup_per_day()
     {
         var path = P("people.csv");
         await File.WriteAllTextAsync(path, "Name\r\n\"Sam\"\r\n");
         await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Name", "Al"), ("City", "Rome")), ("file", ParamValue.File(path)));
-        Assert.Equal("Name\r\n\"Sam\"\r\n", await File.ReadAllTextAsync(P("people.bak.csv")));
-        Assert.Equal("Name,City\r\nSam,\r\nAl,Rome\r\n", await File.ReadAllTextAsync(path));
-        Assert.Equal(new[] { "people.bak.csv", "people.csv" }, Directory.GetFiles(Dir, "*people*").Select(Path.GetFileName).Order().ToArray());
+        var afterFirst = await File.ReadAllTextAsync(path);
+        _clock.AddDays(1);
+        await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Name", "Bo"), ("Zip", "00100")), ("file", ParamValue.File(path)));
+
+        Assert.Equal("Name\r\n\"Sam\"\r\n", await File.ReadAllTextAsync(Path.Combine(Backups, "people.first.bak.csv")));
+        Assert.Equal(afterFirst, await File.ReadAllTextAsync(Path.Combine(Backups, "people.2026-12-02.bak.csv")));
+        Assert.Equal(new[] { "Automation Portal backups", "people.csv" }, Directory.GetFileSystemEntries(Dir).Select(Path.GetFileName).Order().ToArray());
+    }
+
+    [Fact]
+    public async Task Add_row_to_a_workbook_locked_by_another_app_fails_cleanly_and_leaves_no_leftovers()
+    {
+        var path = P("locked.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        var before = await File.ReadAllBytesAsync(path);
+        var names = Entries(Dir);
+
+        using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            await Assert.ThrowsAsync<ActionException>(() =>
+                Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path))));
+        }
+
+        Assert.Equal(before, await File.ReadAllBytesAsync(path));
+        Assert.Equal(names, Entries(Dir));   // nothing created, nothing deleted
     }
 
     [Fact]

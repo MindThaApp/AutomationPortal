@@ -61,7 +61,7 @@ public sealed class AddRowToSpreadsheetAction : ShortcutAction
         Id = "sheet.addRow", Title = "Add Row to Spreadsheet", Category = ActionCategories.Spreadsheets, Icon = "TableAdd24",
         Keywords = new[] { "append", "log", "excel", "xlsx", "csv", "record", "new row", "table" },
         Summary = "Add {row} to the spreadsheet {file}",
-        Description = "Adds a new row at the bottom of an Excel (.xlsx) or CSV file. Give it a dictionary and its keys are matched to the column headings (new keys become new columns), or give it a list of values to add in order. The file is created if it doesn't exist yet.",
+        Description = "Adds a new row at the bottom of an Excel (.xlsx) or CSV file. Give it a dictionary and its keys are matched to the column headings (new keys become new columns), or give it a list of values to add in order. The file is created if it doesn't exist yet. It keeps your original and a daily backup for 14 days.",
         InputKinds = new[] { ContentKind.Dictionary, ContentKind.Any }, OutputKind = ContentKind.File, OutputName = "Spreadsheet",
         IsDestructive = true,
         Parameters = new[]
