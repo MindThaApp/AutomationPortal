@@ -32,6 +32,18 @@ public static class FileUndo
     private static IReadOnlyList<UndoStep> PlanWith(JournaledRun run, Func<string, RecycleBin.BinCheck> check) =>
         run.Changes.Reverse().Select(c => StepFor(c, run, check)).ToList();
 
+    /// <summary>Undoing it would send what is at its path to the Recycle Bin.</summary>
+    private static bool SendsAway(FileChange c) => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced;
+
+    /// <summary>True when one of the items is at <paramref name="path"/> or, at any depth, inside it. "Sorted" doesn't hold "Sorted2\a.txt".</summary>
+    private static bool HoldsAny(string path, IEnumerable<string> items)
+    {
+        var self = path.TrimEnd('\\', '/');
+        return items.Any(i => string.Equals(i.TrimEnd('\\', '/'), self, StringComparison.OrdinalIgnoreCase) || i.StartsWith(self + "\\", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static string HoldsWhatWasMoved(FileChange c) => Strings.Format("FileUndo_Message_HoldsWhatWasMoved", Name(c.Path), Dir(c.Path));
+
     private static UndoStep StepFor(FileChange c, JournaledRun run, Func<string, RecycleBin.BinCheck> check)
     {
         if (!WellFormed(c)) return new UndoStep(c, DamagedEntry, false);
@@ -90,14 +102,23 @@ public static class FileUndo
         {
             var expected = new Dictionary<string, FileFingerprint>(run.Final ?? new Dictionary<string, FileFingerprint>(), StringComparer.OrdinalIgnoreCase);
             var results = new List<UndoOutcome>();
+            var stuck = new List<string>();
+            var movedBack = new List<string>();
             foreach (var step in canRecycle is null ? Plan(run) : Plan(run, canRecycle))
             {
                 ct.ThrowIfCancellationRequested();
                 string? problem;
-                try { problem = step.Automatic ? Reverse(step.Change, run, store, expected, send) : Strings.Get("FileUndo_Message_NotDoneAutomatically"); }
+                var change = step.Change;
+                try { problem = step.Automatic && SendsAway(change) && HoldsAny(change.Path, stuck) ? HoldsWhatWasMoved(change) : step.Automatic ? Reverse(step.Change, run, store, expected, send, movedBack) : Strings.Get("FileUndo_Message_NotDoneAutomatically"); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ActionException)
                 {
                     problem = ex.Message;
+                }
+                // Something moved here and not moved back may be the only one there is: neither it nor a folder around it is sent away after that.
+                if (change.Kind is FileChangeKind.Moved or FileChangeKind.Renamed)
+                {
+                    if (problem is null) movedBack.Add(change.Path);
+                    else if (Exists(change.Path)) stuck.Add(change.Path);
                 }
                 results.Add(new UndoOutcome(step, problem is null, problem));
             }
@@ -108,7 +129,8 @@ public static class FileUndo
     }
 
     /// <summary>Undoes one change; returns null when done, else why it was skipped.</summary>
-    private static string? Reverse(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, RecycleBin.Result> recycle)
+    /// <param name="movedBack">Where the items were that this undo has moved back so far.</param>
+    private static string? Reverse(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, RecycleBin.Result> recycle, IReadOnlyList<string> movedBack)
     {
         var finished = run.Final is not null;
         switch (c.Kind)
@@ -118,7 +140,9 @@ public static class FileUndo
             {
                 ProtectedPaths.Ensure(c.Path, FileVerb.Delete);
                 if (!Exists(c.Path)) return Strings.Get("FileUndo_Message_ItIsnTThere");
-                var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle, out _);
+                // A folder the run made looks different once what was moved into it is back. With nothing left in it, it can go too.
+                var emptied = finished && HoldsAny(c.Path, movedBack) && HasNoFiles(c.Path);
+                var problem = (emptied ? null : Unchanged(c.Path, expected, finished)) ?? Recycle(c.Path, recycle, out _);
                 if (problem is null) expected.Remove(c.Path);
                 return problem;
             }
@@ -290,6 +314,19 @@ public static class FileUndo
             ShellRecycle.Outcome.Failed => Strings.Get("FileUndo_Message_ItCouldnTGo"),
             _ => RecycleBin.Problem(path, outcome, CancellationToken.None),
         };
+    }
+
+    /// <summary>True for a folder with nothing in it but empty folders; a file or a link anywhere in it, or a part that can't be read, makes it false.</summary>
+    private static bool HasNoFiles(string folder)
+    {
+        try
+        {
+            var dir = new DirectoryInfo(folder);
+            if (!dir.Exists || dir.Attributes.HasFlag(FileAttributes.ReparsePoint)) return false;
+            var all = new EnumerationOptions { AttributesToSkip = 0, IgnoreInaccessible = false };
+            return dir.EnumerateFileSystemInfos("*", all).All(e => e is DirectoryInfo d && HasNoFiles(d.FullName));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 
     private static bool Exists(string path) => File.Exists(path) || Directory.Exists(path);

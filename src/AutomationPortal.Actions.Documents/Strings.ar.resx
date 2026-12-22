@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>تُرك كما هو: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' في {1} يحتوي على ما نُقل إليه، لذلك تُرك كما هو.</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>نُسخ '{0}' إلى '{1}'، لكن الأصل في '{2}' تغيّر أو حُفظ من جديد أثناء النقل، لذلك تُرك هناك. النسخة هي الإصدار الذي سبق ذلك.</value>
   </data>

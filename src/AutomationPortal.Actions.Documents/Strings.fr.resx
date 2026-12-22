@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Il a été laissé tel quel : {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>« {0} » dans {1} contient ce qui y a été déplacé : il est donc laissé tel quel.</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>« {0} » a été copié vers « {1} », mais l'original dans « {2} » a été modifié ou enregistré à nouveau pendant le déplacement : il y a donc été laissé. La copie est la version d'avant.</value>
   </data>

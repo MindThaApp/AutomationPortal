@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Nó được giữ nguyên: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' trong {1} chứa những gì đã được di chuyển tới đó, nên được giữ nguyên.</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>Đã sao chép '{0}' tới '{1}', nhưng bản gốc ở '{2}' đã bị thay đổi hoặc được lưu lại trong lúc di chuyển, nên được giữ lại ở đó. Bản sao là phiên bản trước đó.</value>
   </data>

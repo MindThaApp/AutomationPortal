@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>そのままにしました: {0}。</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} の '{0}' には移動されたものが入っているため、そのままにします。</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>'{0}' を '{1}' にコピーしましたが、移動中に '{2}' の元のファイルが変更または再保存されたため、そのまま残しました。コピーはその前のバージョンです。</value>
   </data>

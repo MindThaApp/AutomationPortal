@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Dibiarkan apa adanya: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' di {1} berisi yang dipindahkan ke sana, jadi dibiarkan apa adanya.</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>'{0}' disalin ke '{1}', tetapi file asli di '{2}' diubah atau disimpan lagi selama pemindahan, jadi dibiarkan di sana. Salinannya adalah versi sebelum itu.</value>
   </data>

@@ -1596,6 +1596,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Olduğu gibi bırakıldı: {0}.</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} içindeki '{0}' oraya taşınanları içeriyor, bu yüzden olduğu gibi bırakılır.</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>'{0}', '{1}' konumuna kopyalandı, ancak '{2}' içindeki asıl dosya taşıma sırasında değiştirildi ya da yeniden kaydedildi, bu yüzden orada bırakıldı. Kopya, bundan önceki sürümdür.</value>
   </data>

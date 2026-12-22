@@ -1588,6 +1588,9 @@
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>उसे जैसी है वैसी छोड़ दिया गया: {0}।</value>
   </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} में '{0}' में वह है जो वहाँ ले जाया गया था, इसलिए उसे जैसा है वैसा छोड़ दिया गया।</value>
+  </data>
   <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
     <value>'{0}' को '{1}' में कॉपी किया गया, लेकिन '{2}' में मूल फ़ाइल ले जाने के दौरान बदली या फिर से सेव की गई, इसलिए उसे वहीं छोड़ दिया गया। कॉपी उससे पहले वाला संस्करण है।</value>
   </data>
