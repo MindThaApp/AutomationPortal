@@ -212,7 +212,7 @@ public sealed class WelcomeWindow : FluentWindow
     private System.Windows.Controls.TextBlock T(string text, bool secondary = false, double size = TypeRamp.Body, FontWeight? weight = null)
     {
         var t = Ui.Text(text, secondary, Fs(size), weight);
-        if (secondary && !HighContrast.Active) t.Foreground = SecondaryBrush(IsDarkTheme);
+        if (secondary && SecondaryBrushFor(IsDarkTheme, HighContrast.Active) is { } brush) t.Foreground = brush;
         return t;
     }
 
@@ -225,8 +225,26 @@ public sealed class WelcomeWindow : FluentWindow
     public static System.Windows.Controls.TextBlock SecondaryText(string text, double size, bool dark)
     {
         var t = Ui.Text(text, true, size);
-        t.Foreground = SecondaryBrush(dark);
+        ApplySecondary(t, dark);
+        // Follows high contrast switched on or off while the window is open.
+        var weak = new WeakReference<System.Windows.Controls.TextBlock>(t);
+        Action? follow = null;
+        follow = () =>
+        {
+            if (weak.TryGetTarget(out var tb)) ApplySecondary(tb, dark);
+            else HighContrast.Changed -= follow;
+        };
+        HighContrast.Changed += follow;
         return t;
+    }
+
+    /// <summary>The fixed secondary colour for the theme, or null in high contrast, where the text must use the system colours.</summary>
+    public static Brush? SecondaryBrushFor(bool dark, bool highContrast) => highContrast ? null : SecondaryBrush(dark);
+
+    private static void ApplySecondary(System.Windows.Controls.TextBlock t, bool dark)
+    {
+        if (SecondaryBrushFor(dark, HighContrast.Active) is { } brush) t.Foreground = brush;
+        else t.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
     }
 
     private static Brush Frozen(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
