@@ -3738,4 +3738,8 @@
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最后可用的密钥已恢复。另一个文件已保留为“{0}”。如果你刚更改过某个密钥，请重新添加。</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在工作电脑上，请先连接工作网络再试一次：密钥可能仍能打开。如果将旧文件改回原名，它会像以前一样工作。</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>此快捷方式同时被删除，因此未做任何更改。</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>暂时无法打开你的库</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>使用此库</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>打开上方所示文件夹中的库</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>再次尝试读取你的设置</value></data>
 </root>

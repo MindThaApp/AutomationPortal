@@ -3738,4 +3738,8 @@
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Последние рабочие ключи возвращены. Другой файл сохранён как «{0}». Если вы только что меняли ключ, добавьте его снова.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>На рабочем компьютере сначала подключитесь к рабочей сети и попробуйте ещё раз: ключи, возможно, откроются. Если вернуть старому файлу прежнее имя, он будет работать как раньше.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Этот ярлык тем временем удалён, поэтому ничего не изменено.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Библиотеку пока нельзя открыть</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Использовать эту библиотеку</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Открывает библиотеку в папке, указанной выше</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Пытается снова прочитать настройки</value></data>
 </root>

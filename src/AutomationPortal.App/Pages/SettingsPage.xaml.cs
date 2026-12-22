@@ -635,7 +635,8 @@ public partial class SettingsPage : UserControl, IAppPage
     private async void OnOpenLibrary(object sender, RoutedEventArgs e)
     {
         // Opening it must not make an empty library where the real one should be.
-        if (_host.LibraryStore.IsLibraryMissing) await Prompts.MessageAsync(Owner, Strings.Get("LibraryPage_Missing_Title"), _host.Library.WhyReadOnly(LibraryChange.Shortcuts) + "\n\n" + _host.Paths.LibraryFolder);
+        if (_host.LibraryStore.IsLibraryMissing) await Prompts.MessageAsync(Owner, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts)
+            + (_host.LibraryStore.FolderState == LibraryFolderState.SettingsUnreadable ? "" : "\n\n" + _host.Paths.LibraryFolder));
         else OpenFolder(_host.Paths.LibraryFolder);
     }
 

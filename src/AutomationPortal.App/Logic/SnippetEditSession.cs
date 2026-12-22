@@ -51,6 +51,7 @@ public sealed class SnippetEditSession
         {
             var replaced = library.SaveSnippet(typed, _basedOn, keepOther: true);
             Saved(typed);
+            if (replaced is not null) _basedOn.Enabled = replaced.Other.Enabled;   // the switch in the list isn't part of the edit
             // Stays until the person closes it: the next pause in typing saves again.
             if (replaced is not null)
                 Notice = new(SnippetNoticeKind.OtherKept, Strings.Format("SnippetsPage_OtherKept", replaced.CopyName), Strings.Get("SnippetsPage_GotIt"), ShowDiscard: false, replaced.Other.Text);

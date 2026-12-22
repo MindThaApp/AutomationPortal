@@ -38,7 +38,7 @@ internal sealed class CliHost : IDisposable
 
         _library = new JsonShortcutLibrary(paths, engine.Actions, watch: false);
         // Otherwise every command would only say that it doesn't know the shortcut.
-        if (_library.IsLibraryMissing) Console.Error.WriteLine($"{_library.WhyReadOnly(LibraryChange.Shortcuts)} ({paths.LibraryFolder})");
+        if (_library.IsLibraryMissing) Console.Error.WriteLine(_library.WhyReadOnly(LibraryChange.Shortcuts) + (_library.FolderState == LibraryFolderState.SettingsUnreadable ? "" : $" ({paths.LibraryFolder})"));
         var services = engine.Services;
         services.Library = _library;
         services.History = new JsonlRunHistory(paths);

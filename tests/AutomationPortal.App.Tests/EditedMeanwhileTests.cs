@@ -154,6 +154,42 @@ public sealed class EditedMeanwhileTests : IDisposable
         Assert.Empty(Directory.GetFiles(Paths.LibraryFolder, "automations.json.replaced-*"));
     }
 
+    [Fact]
+    public void Save_mine_does_not_switch_an_automation_back_on_that_was_just_switched_off()
+    {
+        using var lib = Library();
+        var target = Guid.NewGuid();
+        lib.SaveAutomation(Daily(target));
+        var opened = lib.Automations[0].Clone();
+        var state = AutomationWizardState.FromAutomation(opened);
+        state.NotifyWhenRun = true;
+        void There(Action<Automation> change) { using var there = Library(); var c = there.Automations[0].Clone(); change(c); there.SaveAutomation(c); }
+        There(c => c.CooldownSeconds = 600);
+        Assert.Equal(AutomationEditOutcome.ChangedElsewhere, AutomationEdit.Save(lib, state, target, opened, overOther: false).Outcome);
+        There(c => { c.Enabled = false; c.PausedReason = "ran too often"; });   // while the person looks at both versions
+        var saved = AutomationEdit.Save(lib, state, target, opened, overOther: true);
+        Assert.Equal(AutomationEditOutcome.Saved, saved.Outcome);
+        Assert.NotNull(saved.CopyName);
+        var now = Assert.Single(lib.Automations);
+        Assert.False(now.Enabled);
+        Assert.Equal("ran too often", now.PausedReason);
+        Assert.True(now.NotifyWhenRun);
+    }
+
+    [Fact]
+    public void Typing_in_a_snippet_does_not_switch_it_back_on()
+    {
+        using var lib = Library();
+        lib.SaveSnippet(new Snippet { Abbreviation = ";a", Text = "first" });
+        var session = new SnippetEditSession(lib.Snippets[0]);
+        using (var there = Library()) { var c = there.Snippets[0].Clone(); c.Enabled = false; there.SaveSnippet(c); }
+        Assert.True(session.Save(lib, session.With(";a", "typed", false, null)));
+        Assert.True(session.Save(lib, session.With(";a", "typed more", false, null)));
+        Assert.False(lib.Snippets[0].Enabled);
+        Assert.Equal("typed more", lib.Snippets[0].Text);
+        Assert.Single(Directory.GetFiles(Paths.LibraryFolder, "snippets.json.replaced-*"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -188,6 +224,35 @@ public sealed class EditedMeanwhileTests : IDisposable
         Assert.False(string.IsNullOrWhiteSpace(m.StatusLine));
     }
 
+    [Theory]
+    [InlineData(LibraryFolderState.NotFound, SettingsLoadProblem.None, true, true, false, true, true)]
+    [InlineData(LibraryFolderState.NotInFolder, SettingsLoadProblem.None, false, true, false, true, true)]
+    [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.CantRead, true, true, false, false, false)]
+    [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.NewerVersion, true, true, false, false, false)]
+    [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.Damaged, true, false, true, true, true)]
+    [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.Damaged, false, false, false, true, true)]
+    public void Each_missing_state_names_its_cause_and_offers_only_what_can_help(LibraryFolderState state, SettingsLoadProblem settings, bool holds, bool retry, bool use, bool choose, bool start)
+    {
+        var m = LibraryPageStateModel.Evaluate(Page(0, 0, missing: true, "the reason") with { FolderState = state, SettingsProblem = settings, LibraryFolder = "X:\\Lib", FolderHoldsLibrary = holds });
+        Assert.Equal((retry, use, choose, start), (m.Missing!.ShowRetry, m.Missing.ShowUseThis, m.Missing.ShowChoose, m.Missing.ShowNew));
+        Assert.Equal(retry ? LibraryPrimaryAction.LookAgain : use ? LibraryPrimaryAction.UseThisLibrary : LibraryPrimaryAction.ChooseFolder, m.PrimaryAction);
+        Assert.Equal(state != LibraryFolderState.NotFound, m.Missing.Text.Contains("the reason"));
+        // A folder that is only a guess is shown when it is offered, and never as the place that was looked in.
+        Assert.Equal(use || state != LibraryFolderState.SettingsUnreadable, m.Missing.Text.Contains("X:\\Lib"));
+        Assert.Equal(m.Missing.Title, m.StatusLine);
+        Assert.False(m.CanCreateShortcut);
+    }
+
+    [Fact]
+    public void Settings_that_can_be_read_again_open_the_library_they_name()
+    {
+        var here = Paths;
+        Assert.Equal(LibraryStart.Next.Wait, LibraryStart.After(false, here, here));
+        Assert.Equal(LibraryStart.Next.UseLibrary, LibraryStart.After(true, here, here.WithLibrary(here.LibraryFolder + "\\")));
+        Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(true, here, here.WithLibrary(Path.Combine(_root, "elsewhere"))));
+        Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(true, here, here.ForSettings(new AppSettings { LibraryUnknown = SettingsLoadProblem.Damaged }, true)));
+    }
+
     [Fact]
     public void Library_that_went_away_while_running_keeps_showing_its_shortcuts()
     {
@@ -207,8 +272,8 @@ public sealed class EditedMeanwhileTests : IDisposable
         Assert.False(LibraryRecovery.HoldsLibrary(_root));
         using (var old = Library()) old.Save(new Shortcut { Name = "Old" });
         Assert.True(LibraryRecovery.HoldsLibrary(Paths.LibraryFolder));
-        Assert.Equal(Paths.LibraryFolder, LibraryRecovery.NewFolder(Paths, chosen: false));
-        Assert.EndsWith("Library (2)", LibraryRecovery.NewFolder(Paths.WithLibrary(Path.Combine(_root, "gone")), chosen: true));
+        Assert.Equal(AutomationPortalPaths.ForRoot(Path.Combine(_root, "fresh")).LibraryFolder, LibraryRecovery.NewFolder(AutomationPortalPaths.ForRoot(Path.Combine(_root, "fresh"))));
+        Assert.EndsWith("Library (2)", LibraryRecovery.NewFolder(Paths.WithLibrary(Path.Combine(_root, "gone"))));
     }
 
     [Fact]

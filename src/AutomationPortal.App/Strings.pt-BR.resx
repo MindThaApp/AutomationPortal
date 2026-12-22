@@ -3738,4 +3738,8 @@ Salvar a sua? A outra versão é guardada como cópia.</value></data>
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>As últimas chaves boas voltaram. O outro arquivo foi guardado como "{0}". Se você tinha acabado de mudar uma chave, adicione-a de novo.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Em um PC do trabalho, conecte-se primeiro à rede do trabalho e tente de novo: as chaves ainda podem abrir. Se você devolver o nome ao arquivo antigo, ele funciona como antes.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Este atalho foi excluído nesse meio-tempo, então nada foi alterado.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Sua biblioteca ainda não pode ser aberta</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Usar esta biblioteca</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Abre a biblioteca na pasta mostrada acima</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Tenta ler suas configurações de novo</value></data>
 </root>

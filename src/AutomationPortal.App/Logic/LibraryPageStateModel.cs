@@ -1,4 +1,5 @@
 using AutomationPortal.App.Pages;
+using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Logic;
 
@@ -25,6 +26,8 @@ public enum LibraryPrimaryAction
     UpgradePlan,
     NewShortcut,
     LookAgain,
+    UseThisLibrary,
+    ChooseFolder,
     None
 }
 
@@ -40,7 +43,14 @@ public sealed record LibraryPageInput(
     int RecentlyDeletedCount,
     bool HideStartHere,
     bool LibraryMissing = false,
-    string? ReadOnlyReason = null);
+    string? ReadOnlyReason = null,
+    LibraryFolderState FolderState = LibraryFolderState.NotFound,
+    SettingsLoadProblem SettingsProblem = SettingsLoadProblem.None,
+    string LibraryFolder = "",
+    bool FolderHoldsLibrary = false);
+
+/// <summary>What the page says and offers while there is no library to show: only what can help in that state.</summary>
+public sealed record LibraryMissingModel(string Title, string Text, bool ShowRetry, string RetryTooltip, bool ShowUseThis, bool ShowChoose, bool ShowNew);
 
 public sealed record LibraryPageModel(
     LibraryPageState State,
@@ -57,7 +67,10 @@ public sealed record LibraryPageModel(
     bool ShowTileList,
     bool ShowNewShortcutTile,
     bool ShowStartHere,
-    bool ShowEmptyState);
+    bool ShowEmptyState)
+{
+    public LibraryMissingModel? Missing { get; init; }
+}
 
 /// <summary>
 /// Explicit state model for <see cref="Pages.LibraryPage"/>: one honest status line,
@@ -68,20 +81,38 @@ public static class LibraryPageStateModel
     public static LibraryPageModel Evaluate(LibraryPageInput input)
     {
         var model = EvaluateWritable(input);
-        var why = input.ReadOnlyReason ?? Strings.Get("LibraryPage_Missing_Title");
+        var why = input.ReadOnlyReason ?? MissingTitle(input.FolderState);
         if (input.LibraryMissing && input.TotalLibraryCount <= 0)
+        {
+            var missing = EvaluateMissing(input, why);
             return model with
             {
-                State = LibraryPageState.LibraryMissing, StatusLine = Strings.Get("LibraryPage_Missing_Title"), PrimaryAction = LibraryPrimaryAction.LookAgain,
+                State = LibraryPageState.LibraryMissing, StatusLine = missing.Title, Missing = missing,
+                PrimaryAction = missing.ShowRetry ? LibraryPrimaryAction.LookAgain : missing.ShowUseThis ? LibraryPrimaryAction.UseThisLibrary : LibraryPrimaryAction.ChooseFolder,
                 ShowClearSearch = false, ShowRecentlyDeleted = false, ShowUpgradeButton = false, CanCreateShortcut = false, CreateDisabledTooltip = why,
                 ShowTileList = false, ShowNewShortcutTile = false, ShowStartHere = false, ShowEmptyState = true,
             };
+        }
         if (input.ReadOnlyReason is null) return model;
         return model with
         {
             State = model.ShowEmptyState ? model.State : LibraryPageState.CantSave, StatusLine = why, CanCreateShortcut = false, CreateDisabledTooltip = why,
             PrimaryAction = model.PrimaryAction == LibraryPrimaryAction.NewShortcut ? LibraryPrimaryAction.None : model.PrimaryAction, ShowNewShortcutTile = false, ShowStartHere = false,
         };
+    }
+
+    public static string MissingTitle(LibraryFolderState state) => Strings.Get(state == LibraryFolderState.NotFound ? "LibraryPage_Missing_Title" : "LibraryPage_NotReady_Title");
+
+    private static LibraryMissingModel EvaluateMissing(LibraryPageInput input, string why)
+    {
+        var settings = input.FolderState == LibraryFolderState.SettingsUnreadable;
+        // A damaged settings file was replaced, so a choice can be saved, and looking again can't help. In the other cases it is the other way round.
+        var damaged = settings && input.SettingsProblem == SettingsLoadProblem.Damaged;
+        var useThis = damaged && input.FolderHoldsLibrary;
+        var text = input.FolderState == LibraryFolderState.NotFound ? Strings.Format("LibraryPage_Missing_Text", input.LibraryFolder)
+            : useThis || !settings ? why + "\n\n" + input.LibraryFolder : why;
+        return new(MissingTitle(input.FolderState), text, ShowRetry: !damaged, Strings.Get(settings ? "LibraryPage_NotReady_RetrySettings_Tip" : "LibraryPage_Missing_Retry_Tip"),
+            ShowUseThis: useThis, ShowChoose: !settings || damaged, ShowNew: !settings || damaged);
     }
 
     private static LibraryPageModel EvaluateWritable(LibraryPageInput input)

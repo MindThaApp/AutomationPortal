@@ -3738,4 +3738,8 @@ Lưu bản của bạn? Phiên bản kia được giữ thành bản sao.</value
   <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Các khóa tốt gần nhất đã trở lại. Tệp kia được giữ với tên "{0}". Nếu bạn vừa đổi một khóa, hãy thêm lại khóa đó.</value></data>
   <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Trên máy tính cơ quan, hãy kết nối mạng cơ quan trước rồi thử lại: các khóa có thể vẫn mở được. Nếu bạn đổi tên tệp cũ về như trước, tệp sẽ hoạt động như cũ.</value></data>
   <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Phím tắt này vừa bị xóa, nên không có gì được thay đổi.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Chưa thể mở thư viện của bạn</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Dùng thư viện này</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Mở thư viện trong thư mục hiển thị ở trên</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Thử đọc lại cài đặt của bạn</value></data>
 </root>
