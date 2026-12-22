@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Bu kısayolu yeniden çalıştırın.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Windows bir öğenin Geri Dönüşüm Kutusu için çok büyük olduğunu ve kalıcı olarak silinmesini isterse, tutmak için Hayır'ı seçin.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu'na gidemeyen bir öğe olduğu gibi bırakılır.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>artık yok, Geri Dönüşüm Kutusu'nda doğrulanmadı</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu'nda olabilir</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Bu değişiklikler zaten geri alındı.</value>

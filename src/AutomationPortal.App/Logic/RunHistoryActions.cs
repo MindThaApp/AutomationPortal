@@ -80,7 +80,7 @@ public static class RunHistoryActions
         }
         sb.AppendLine();
         sb.AppendLine("Nothing is overwritten. Items are only sent to the Recycle Bin, and only on drives that have one; anything on other drives is left for you. Anything that changed since the run is left as it is.");
-        sb.Append(Strings.Get("RunHistoryActions_IfWindowsSaysAn"));
+        sb.Append(Strings.Get("RunHistoryActions_ItemsThatCantGo"));
         return sb.ToString();
     }
 
