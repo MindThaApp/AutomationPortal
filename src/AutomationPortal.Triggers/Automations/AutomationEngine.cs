@@ -573,10 +573,7 @@ public sealed class AutomationEngine : IDisposable
         TriggerLog.Write($"Automation {a.Id} ran too often; paused.");
         try
         {
-            var copy = (_services.Library.Automations.FirstOrDefault(x => x.Id == a.Id) ?? a).Clone();
-            copy.Enabled = false;
-            copy.PausedReason = RanTooOften;
-            _services.Library.SaveAutomation(copy);
+            SaveChange(a, copy => { copy.Enabled = false; copy.PausedReason = RanTooOften; });
         }
         catch (Exception ex) { TriggerLog.Write("Couldn't pause a runaway automation: " + ex.Message); }
         try
@@ -663,20 +660,28 @@ public sealed class AutomationEngine : IDisposable
         lock (_gate) _lastRun[a.Id] = now;
         try
         {
-            var copy = (_services.Library.Automations.FirstOrDefault(x => x.Id == a.Id) ?? a).Clone();
-            copy.LastRun = now;
-            _services.Library.SaveAutomation(copy);
+            SaveChange(a, copy => copy.LastRun = now);
         }
         catch (Exception ex) { TriggerLog.Write("Couldn't save the last run time: " + ex.Message); }
+    }
+
+    /// <summary>Changes the automation as it is in the library now. Tried twice: when another PC changed it meanwhile, the first try only brings that in.</summary>
+    private void SaveChange(Automation a, Action<Automation> change)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            var copy = (_services.Library.Automations.FirstOrDefault(x => x.Id == a.Id) ?? a).Clone();
+            change(copy);
+            try { _services.Library.SaveAutomation(copy); return; }
+            catch (LibraryException) when (attempt == 1) { }
+        }
     }
 
     private void DisableAfterOneShot(Automation a)
     {
         try
         {
-            var copy = a.Clone();
-            copy.Enabled = false;
-            _services.Library.SaveAutomation(copy);
+            SaveChange(a, copy => copy.Enabled = false);
         }
         catch (Exception ex) { TriggerLog.Write("Couldn't switch off a one-time automation: " + ex.Message); }
     }
