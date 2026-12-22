@@ -71,7 +71,7 @@ All flyouts and transient overlays subscribe via `WindowLifecycleSubclass` to:
    - Second tray click hides when open and suppresses accidental immediate reopen within `TrayToggleGraceMs`, while allowing reopen after `Esc` or `ProgrammaticHide` or after the grace window expires.
    - `FlyoutInstanceRegistry` enforces a single active flyout at a time.
    - Rapid open/close, `MarkClosed` idempotency, and all system lifecycle events (`SessionLock`, `SessionUnlock`, `PowerSuspend`, `PowerResume`, `DisplayChanged`, `DpiChanged` with layout suppression, `ExplorerRestarted`) dismiss cleanly.
-2. **Automated UIA / Win32 top-level window audit test (`tests/AutomationPortal.Flyout.Tests/FlyoutAuditTests.cs`, every test is `[RealScreenFact]`: skipped unless the environment variable `AP_REAL_SCREEN_TESTS=1` is set for that run (never a file on disk), and serialized with `Global\PortalMarathonUiSmokeLock`):**
+2. **Automated UIA / Win32 top-level window audit test (`tests/AutomationPortal.Flyout.Tests/FlyoutAuditTests.cs`, every test is `[RealScreenFact]`: skipped via `WindowTestSessionGuard` unless running in the isolated test session as `SpTest` or when `owner-away.flag` is present—never bypassed by an environment variable—and serialized with `Global\PortalMarathonUiSmokeLock`):**
    - Launch `AutomationPortal.exe` against an isolated temp `--data-root` with `--background --no-global-input --show panel` (and `--show quickrun` / `--show palette`).
    - Wait for the flyout HWND to appear via Win32 `EnumWindows` + UIA.
    - Verify interacting with an inside control keeps the flyout open.

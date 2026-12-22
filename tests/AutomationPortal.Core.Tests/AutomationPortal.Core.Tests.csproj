@@ -11,5 +11,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\AutomationPortal.Core\AutomationPortal.Core.csproj" />
+    <Compile Include="..\AutomationPortal.Flyout.Tests\WindowTestSessionGuard.cs" Link="WindowTestSessionGuard.cs" />
   </ItemGroup>
 </Project>

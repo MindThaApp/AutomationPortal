@@ -9,12 +9,13 @@ using System.Windows.Media.Imaging;
 
 namespace AutomationPortal.Flyout.Tests;
 
-/// <summary>A test that opens real windows on the person's own screen (some also take the foreground and send key presses). It is skipped unless AP_REAL_SCREEN_TESTS=1 is set, so a normal test run never takes the owner's input or focus.</summary>
+/// <summary>A test that opens real windows (some also take the foreground and send key presses). It skips unless running in the isolated test session as the test account, or when <c>owner-away.flag</c> is present.</summary>
 public sealed class RealScreenFactAttribute : FactAttribute
 {
     public RealScreenFactAttribute()
     {
-        if (Environment.GetEnvironmentVariable("AP_REAL_SCREEN_TESTS") != "1") Skip = "Uses the real screen (windows, foreground, key presses). Set AP_REAL_SCREEN_TESTS=1 when the PC is free.";
+        if (WindowTestSessionGuard.GetSkipReason() is { } reason)
+            Skip = reason;
     }
 }
 
@@ -480,6 +481,7 @@ public class FlyoutAuditTests
 
     private static Window CreateOutsideActivator(string title)
     {
+        WindowTestSessionGuard.EnsureAllowed();
         var w = new Window
         {
             Title = title,
@@ -499,6 +501,7 @@ public class FlyoutAuditTests
 
     private static void RunSerialised(Action action)
     {
+        WindowTestSessionGuard.EnsureAllowed();
         Exception? threadEx = null;
         var watchdogTripped = false;
         var waitSeconds = int.TryParse(Environment.GetEnvironmentVariable("AP_UI_LOCK_WAIT_SECONDS"), out var s) && s > 0
@@ -583,6 +586,7 @@ public class FlyoutAuditTests
 
     private static Process LaunchApp(string exe, string args, string dataDir)
     {
+        WindowTestSessionGuard.EnsureAllowed();
         var psi = new ProcessStartInfo(exe, $"--data-root \"{dataDir}\" {args}")
         {
             UseShellExecute = false,
@@ -918,12 +922,8 @@ public class FlyoutAuditTests
         return list;
     }
 
-    /// <summary>Throws unless the owner set AP_REAL_SCREEN_TESTS=1 for this run: the helpers below take the foreground or send keys, so they can never run in a normal test run.</summary>
-    private static void RequireRealScreen()
-    {
-        if (Environment.GetEnvironmentVariable("AP_REAL_SCREEN_TESTS") != "1")
-            throw new InvalidOperationException("This helper takes the foreground or sends input and only runs when AP_REAL_SCREEN_TESTS=1 is set.");
-    }
+    /// <summary>Throws unless running in the isolated test session as the test account (or <c>owner-away.flag</c> is present): the helpers below take the foreground or send keys, so they can never run in a normal test run.</summary>
+    private static void RequireRealScreen() => WindowTestSessionGuard.EnsureAllowed();
 
     private static void ForceActivate(IntPtr hwnd)
     {
