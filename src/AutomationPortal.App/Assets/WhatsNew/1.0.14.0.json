@@ -1,0 +1,12 @@
+{
+  "thanks": "Thank you for your feedback and reports. They make every release better.",
+  "fixes": [
+    "Deleting files from a shortcut no longer says \"moved to the Recycle Bin\" when Windows did not actually put the file there. A file that cannot go to the Recycle Bin is now left where it is, and the run history says why.",
+    "Undo now puts back only what it can confirm, never removes a folder that still holds moved items, and tells you plainly what could not be put back.",
+    "Moving files to another drive now removes the original only after the copy has been checked, never puts the rest of a folder over a full drive, and names any copy that was not finished.",
+    "Adding a row to an Excel workbook or a CSV file now keeps a backup of the original first, never replaces an existing backup, and refuses files that are not spreadsheets.",
+    "Old backups are now moved to the Recycle Bin instead of being deleted, and are left alone when the Recycle Bin cannot take them.",
+    "An automation that you deleted or turned off no longer runs or comes back, even after a change on another PC."
+  ],
+  "cards": []
+}
