@@ -80,7 +80,7 @@ public class SettingsLayoutTests
         Assert.Equal(("Medium", "Family"), Pages.SettingsPage.TileTags(new AutomationPortal.Core.AppSettings()));
         Assert.Equal(("Large", "MyColours"), Pages.SettingsPage.TileTags(new AutomationPortal.Core.AppSettings { TileSize = AutomationPortal.Core.TileSize.Large, TileColouring = AutomationPortal.Core.TileColouring.MyColours }));
 
-        // Selecting by tag lands on the matching item, and an unknown tag falls back to the first.
+        // Selecting by tag lands on the matching item, and an unknown tag leaves nothing selected instead of snapping.
         SharedSta.Run(() =>
         {
             var box = new System.Windows.Controls.ComboBox();
@@ -89,7 +89,7 @@ public class SettingsLayoutTests
             Assert.Equal(accent.IndexOf("Teal"), box.SelectedIndex);
             Assert.Equal("Teal", (box.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag);
             Pages.SettingsPage.Select(box, "nonsense");
-            Assert.Equal(0, box.SelectedIndex);
+            Assert.Equal(-1, box.SelectedIndex);
         });
 
         var s = new AutomationPortal.Core.AppSettings { AccentMode = AutomationPortal.Core.AccentMode.Preset, AccentPreset = "yellow", Material = AutomationPortal.Core.MaterialSetting.Acrylic, TextScale = 125 };

@@ -560,24 +560,38 @@ public partial class SettingsPage : UserControl, IAppPage
 
     // ---- appearance ------------------------------------------------------------------------
 
-    /// <summary>Selects the choice with this tag by index (the first choice when none matches), so the box shows it.</summary>
+    /// <summary>Selects the choice with this tag by index, leaving nothing selected when none matches so unknown values are never snapped.</summary>
     internal static void Select(ComboBox box, string tag)
     {
         var index = box.Items.OfType<ComboBoxItem>().ToList().FindIndex(i => (string?)i.Tag == tag);
-        box.SelectedIndex = index < 0 ? 0 : index;
+        box.SelectedIndex = index;
+    }
+
+    /// <summary>Shows the saved text scale in <paramref name="box"/>, adding a custom item when it is not one of the preset steps.</summary>
+    internal static void SelectTextSize(ComboBox box, string textSizeTag)
+    {
+        var standardTags = new HashSet<string>(AppearanceMath.TextScaleSteps.Select(s => s.ToString(System.Globalization.CultureInfo.InvariantCulture)), StringComparer.Ordinal);
+        for (var i = box.Items.Count - 1; i >= 0; i--)
+        {
+            if (box.Items[i] is ComboBoxItem item && item.Tag is string t && !standardTags.Contains(t) && t != textSizeTag)
+                box.Items.RemoveAt(i);
+        }
+        if (!box.Items.OfType<ComboBoxItem>().Any(i => (string?)i.Tag == textSizeTag))
+            box.Items.Add(new ComboBoxItem { Content = textSizeTag + "%", Tag = textSizeTag });
+        Select(box, textSizeTag);
     }
 
     /// <summary>The tag each Appearance box must show for these settings.</summary>
     internal static (string Accent, string Material, string Corners, string Density, string TextSize, string Motion, string Tiles) AppearanceTags(AppSettings s) =>
-        (s.AccentMode == AccentMode.Preset ? (AutomationPortal.Editor.Palette.CategoryNameOrNull(s.AccentPreset) ?? "Windows") : "Windows",
+        (AppearanceSelection.DisplayedAccentTag(s),
          s.Material.ToString(), s.CornerStyle.ToString(), s.Density.ToString(),
-         NearestTextStep(s.TextScale).ToString(System.Globalization.CultureInfo.InvariantCulture), s.MotionMode.ToString(), s.TileLook.ToString());
+         AppearanceSelection.DisplayedTextSizeTag(s), s.MotionMode.ToString(), s.TileLook.ToString());
 
     private void ShowAppearance(AppSettings s)
     {
         var tags = AppearanceTags(s);
         Select(AccentBox, tags.Accent); Select(MaterialBox, tags.Material); Select(CornerBox, tags.Corners); Select(DensityBox, tags.Density);
-        Select(TextSizeBox, tags.TextSize); Select(MotionBox, tags.Motion); Select(TileLookBox, tags.Tiles);
+        SelectTextSize(TextSizeBox, tags.TextSize); Select(MotionBox, tags.Motion); Select(TileLookBox, tags.Tiles);
         var tile = TileTags(s);
         Select(TileSizeBox, tile.Size); Select(TileColourBox, tile.Colouring);
     }
@@ -587,30 +601,27 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private static string? TagOf(ComboBox box) => (box.SelectedItem as ComboBoxItem)?.Tag as string;
 
-    private static int NearestTextStep(int percent) => AppearanceMath.TextScaleSteps.OrderBy(x => Math.Abs(x - percent)).First();
-
-    private static T Pick<T>(ComboBox box, T fallback) where T : struct, Enum => Enum.TryParse<T>(TagOf(box), out var v) ? v : fallback;
+    private AppearanceControl? AppearanceControlFor(object sender) => sender switch
+    {
+        _ when ReferenceEquals(sender, AccentBox) => AppearanceControl.Accent,
+        _ when ReferenceEquals(sender, MaterialBox) => AppearanceControl.Material,
+        _ when ReferenceEquals(sender, CornerBox) => AppearanceControl.Corners,
+        _ when ReferenceEquals(sender, DensityBox) => AppearanceControl.Density,
+        _ when ReferenceEquals(sender, TextSizeBox) => AppearanceControl.TextSize,
+        _ when ReferenceEquals(sender, MotionBox) => AppearanceControl.Motion,
+        _ when ReferenceEquals(sender, TileLookBox) => AppearanceControl.TileLook,
+        _ when ReferenceEquals(sender, TileSizeBox) => AppearanceControl.TileSize,
+        _ when ReferenceEquals(sender, TileColourBox) => AppearanceControl.TileColouring,
+        _ => null,
+    };
 
     private void OnAppearanceChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_loading || e.OriginalSource != sender) return;
-        var accent = TagOf(AccentBox);
-        var preset = accent is not null && accent != "Windows";
-        var material = Pick(MaterialBox, MaterialSetting.Mica);
-        var corners = Pick(CornerBox, CornerStyle.Rounded);
-        var density = Pick(DensityBox, Density.Standard);
-        var motion = Pick(MotionBox, MotionSetting.FollowWindows);
-        var tiles = Pick(TileLookBox, TileLook.Cards);
-        var tileSize = Pick(TileSizeBox, TileSize.Medium);
-        var tileColouring = Pick(TileColourBox, TileColouring.Family);
-        var text = int.TryParse(TagOf(TextSizeBox), out var pct) ? AppearanceMath.ClampTextScale(pct) : AppearanceMath.DefaultTextScale;
-        _host.Settings.Update(s =>
-        {
-            _host.AppearanceRevert.BeforeChange(s);
-            s.AccentMode = preset ? AccentMode.Preset : AccentMode.Windows;
-            if (preset) s.AccentPreset = accent!;
-            s.Material = material; s.CornerStyle = corners; s.Density = density; s.TextScale = text; s.MotionMode = motion; s.TileLook = tiles; s.TileSize = tileSize; s.TileColouring = tileColouring;
-        });   // Settings.Changed applies it live
+        if (sender is not ComboBox box || box.SelectedIndex < 0 || TagOf(box) is not { } tag) return;
+        if (AppearanceControlFor(sender) is not { } control) return;
+        if (!AppearanceSelection.TryApply(control, tag, _host.Settings.Current, apply: false)) return;
+        _host.Settings.Update(s => AppearanceSelection.TryApply(control, tag, s, apply: true, () => _host.AppearanceRevert.BeforeChange(s)));   // Settings.Changed applies it live
     }
 
     private void OnResetAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => { _host.AppearanceRevert.BeforeChange(s); s.ResetAppearance(); });
