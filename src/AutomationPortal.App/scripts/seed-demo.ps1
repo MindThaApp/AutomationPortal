@@ -38,7 +38,7 @@ $null = Shortcut 'Quick Note' 'Notepad24' 'green' @(@{ uid = 'h1'; actionId = 'c
 ) | ConvertTo-Json -Depth 12 -AsArray | Set-Content (Join-Path $lib 'automations.json')
 
 @(
-    @{ id = [guid]::NewGuid().ToString(); abbreviation = ';sig'; text = "Best regards,`nRamin"; enabled = $true },
+    @{ id = [guid]::NewGuid().ToString(); abbreviation = ';sig'; text = "Best regards,`nAlex"; enabled = $true },
     @{ id = [guid]::NewGuid().ToString(); abbreviation = ';today'; text = 'Today is {date} and it is {time}. {cursor}'; enabled = $true; folder = 'Writing' },
     @{ id = [guid]::NewGuid().ToString(); abbreviation = ';hi'; text = 'Hi {input:Name}, thanks for {clipboard}'; enabled = $false }
 ) | ConvertTo-Json -Depth 5 -AsArray | Set-Content (Join-Path $lib 'snippets.json')
