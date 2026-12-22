@@ -425,7 +425,10 @@ internal sealed class ContentValueJsonConverter : JsonConverter<ContentValue>
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         var items = new List<ContentItem>();
-        foreach (var e in doc.RootElement.EnumerateArray()) items.Add(ReadItem(e, options));
+        // A missing or mistyped field is a damaged file to every caller, not some other exception that slips past them. The message never holds the value.
+        try { foreach (var e in doc.RootElement.EnumerateArray()) items.Add(ReadItem(e, options)); }
+        catch (Exception ex) when (ex is KeyNotFoundException or FormatException or InvalidOperationException or ArgumentException or OverflowException)
+        { throw new JsonException("A stored value isn't in the expected form."); }
         return new ContentValue(items);
     }
 

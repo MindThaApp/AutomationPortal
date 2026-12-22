@@ -109,4 +109,14 @@
     <value>Koşullar yalnızca bir karşılaştırma beklenen yerlerde kullanılabilir.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Panodaki görüntü</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" Automation Portal'ın daha yeni bir sürümüyle kaydedilmiş, bu yüzden bu sürüm onu değiştirmez. Değişiklik yapmak için Automation Portal'ı güncelleyin.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} kitaplık dosyası Automation Portal'ın daha yeni bir sürümüyle kaydedilmiş, bu yüzden bu sürüm onları değiştirmez. Değişiklik yapmak için Automation Portal'ı güncelleyin.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" şu anda okunamıyor, bu yüzden Automation Portal onu değiştirmez. Dosyayı açık tutan programları kapatıp yeniden deneyin.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" hasarlı. Bir kopyası "{1}" adıyla saklandı.</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" hasarlı ve kopyası oluşturulamadı, bu yüzden Automation Portal onu değiştirmez.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Kayıtlı anahtarlarınızın kilidi bu Windows hesabıyla açılamıyor, bu yüzden Automation Portal onları değiştirmez. Yeniden başlamak için "{0}" dosyasını yeniden adlandırıp anahtarlarınızı tekrar ekleyin.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Kayıtlı anahtarlarınız hasarlı, bu yüzden Automation Portal onları değiştirmez. Yeniden başlamak için "{0}" dosyasını yeniden adlandırıp anahtarlarınızı tekrar ekleyin.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" Automation Portal'ın daha yeni bir sürümüyle oluşturulmuş. Çalıştırmak veya değiştirmek için Automation Portal'ı güncelleyin.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>Automation Portal'ın daha yeni bir sürümüyle kaydedilmiş. Burada kullanmak için Automation Portal'ı güncelleyin.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" dosyasında bu sürümün okuyamadığı bir kayıtlı değer var. Olduğu gibi saklanıyor.</value></data>
 </root>

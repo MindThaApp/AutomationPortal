@@ -109,4 +109,14 @@
     <value>เงื่อนไขใช้ได้เฉพาะในตำแหน่งที่ต้องใช้การเปรียบเทียบเท่านั้น</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>รูปภาพในคลิปบอร์ด</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" ถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า เวอร์ชันนี้จึงจะไม่เปลี่ยนไฟล์ อัปเดต Automation Portal เพื่อแก้ไข</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>ไฟล์ในคลัง {0} ไฟล์ถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า เวอร์ชันนี้จึงจะไม่เปลี่ยนไฟล์เหล่านั้น อัปเดต Automation Portal เพื่อแก้ไข</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>อ่าน "{0}" ไม่ได้ในขณะนี้ Automation Portal จึงจะไม่เปลี่ยนไฟล์ ปิดโปรแกรมที่เปิดไฟล์อยู่แล้วลองอีกครั้ง</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" เสียหาย เก็บสำเนาไว้ในชื่อ "{1}" แล้ว</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" เสียหายและทำสำเนาไม่ได้ Automation Portal จึงจะไม่เปลี่ยนไฟล์</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>ปลดล็อกคีย์ที่บันทึกไว้ด้วยบัญชี Windows นี้ไม่ได้ Automation Portal จึงจะไม่เปลี่ยนคีย์ หากต้องการเริ่มใหม่ ให้เปลี่ยนชื่อ "{0}" แล้วเพิ่มคีย์อีกครั้ง</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>คีย์ที่บันทึกไว้เสียหาย Automation Portal จึงจะไม่เปลี่ยนคีย์ หากต้องการเริ่มใหม่ ให้เปลี่ยนชื่อ "{0}" แล้วเพิ่มคีย์อีกครั้ง</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" สร้างด้วย Automation Portal เวอร์ชันที่ใหม่กว่า อัปเดต Automation Portal เพื่อเรียกใช้หรือแก้ไข</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>บันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า อัปเดต Automation Portal เพื่อใช้ที่นี่</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" มีค่าที่บันทึกไว้ซึ่งเวอร์ชันนี้อ่านไม่ได้ ค่านั้นถูกเก็บไว้ตามเดิม</value></data>
 </root>

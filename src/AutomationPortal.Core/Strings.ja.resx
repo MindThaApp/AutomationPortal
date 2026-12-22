@@ -109,4 +109,14 @@
     <value>条件は、比較が必要な場所でのみ使用できます。</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>クリップボードの画像</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>「{0}」は新しいバージョンの Automation Portal で保存されたため、このバージョンでは変更しません。変更するには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>ライブラリの {0} 個のファイルは新しいバージョンの Automation Portal で保存されたため、このバージョンでは変更しません。変更するには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>「{0}」を今は読み取れないため、Automation Portal は変更しません。このファイルを開いているものを閉じて、もう一度お試しください。</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>「{0}」は破損しています。コピーを「{1}」として保存しました。</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>「{0}」は破損しており、コピーも作成できなかったため、Automation Portal は変更しません。</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>保存したキーをこの Windows アカウントでは開けないため、Automation Portal は変更しません。やり直すには「{0}」の名前を変えて、キーをもう一度追加してください。</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>保存したキーが破損しているため、Automation Portal は変更しません。やり直すには「{0}」の名前を変えて、キーをもう一度追加してください。</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>「{0}」は新しいバージョンの Automation Portal で作成されました。実行または変更するには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>新しいバージョンの Automation Portal で保存されました。ここで使うには Automation Portal を更新してください。</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>「{0}」に、このバージョンでは読み取れない保存値があります。そのまま残しています。</value></data>
 </root>

@@ -19,6 +19,9 @@ public sealed record VarRef(
     ContentKind? CoerceTo = null,
     VarPick Pick = VarPick.All)
 {
+    /// <summary>Fields of the stored reference this version doesn't know, written back as they were.</summary>
+    internal ExtraFields? Extra { get; init; }
+
     /// <summary>Magic variable: the output of the action with this uid (must be above the user).</summary>
     public static VarRef Output(string uid) => new(VarKind.Output, Uid: uid);
     /// <summary>Named variable (Set Variable / Add to Variable).</summary>
@@ -62,7 +65,10 @@ internal sealed class VarRefConverter : JsonConverter<VarRef>
         if (Str("as") is { } asText && Enum.TryParse<ContentKind>(asText, true, out var ck)) coerce = ck;
         var pick = VarPick.All;
         if (Str("pick") is { } pickText && Enum.TryParse<VarPick>(pickText, true, out var pk)) pick = pk;
-        return new VarRef((VarKind)idx, Str("uid"), Str("name"), Str("prop"), coerce, pick);
+        return new VarRef((VarKind)idx, Str("uid"), Str("name"), Str("prop"), coerce, pick)
+        {
+            Extra = ExtraFields.Of(e, "kind", "uid", "name", "prop", "as", "pick"),
+        };
     }
 
     public override void Write(Utf8JsonWriter writer, VarRef value, JsonSerializerOptions options)
@@ -74,6 +80,7 @@ internal sealed class VarRefConverter : JsonConverter<VarRef>
         if (value.Property is not null) writer.WriteString("prop", value.Property);
         if (value.CoerceTo is { } k) writer.WriteString("as", k.ToString());
         if (value.Pick != VarPick.All) writer.WriteString("pick", value.Pick.ToString().ToLowerInvariant());
+        value.Extra?.WriteTo(writer);
         writer.WriteEndObject();
     }
 }

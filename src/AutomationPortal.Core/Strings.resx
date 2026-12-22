@@ -37,4 +37,14 @@
   <data name="ActionContext_CouldnTDownloadCheck" xml:space="preserve"><value>Couldn't download {0}. Check your internet connection and the link. ({1})</value></data>
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve"><value>Conditions can only be used where a comparison is expected.</value></data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value></value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" was saved by a newer version of Automation Portal, so this version won't change it. Update Automation Portal to make changes.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} library files were saved by a newer version of Automation Portal, so this version won't change them. Update Automation Portal to make changes.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" can't be read right now, so Automation Portal won't change it. Close anything that has it open and try again.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" is damaged. A copy was kept as "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" is damaged and a copy couldn't be made, so Automation Portal won't change it.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Your saved keys can't be unlocked with this Windows account, so Automation Portal won't change them. To start again, rename "{0}" and add your keys again.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Your saved keys are damaged, so Automation Portal won't change them. To start again, rename "{0}" and add your keys again.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" was made with a newer version of Automation Portal. Update Automation Portal to run or change it.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>saved by a newer version of Automation Portal. Update Automation Portal to use it here.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" has a saved value this version can't read. It is kept as it is.</value></data>
 </root>
