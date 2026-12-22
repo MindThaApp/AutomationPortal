@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>यह शॉर्टकट फिर से चलाएँ।</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>अगर Windows कहे कि कोई आइटम रीसायकल बिन के लिए बहुत बड़ा है और उसे स्थायी रूप से हटाने को पूछे, तो उसे रखने के लिए नहीं चुनें।</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>जो आइटम रीसायकल बिन में नहीं जा सकता, उसे जैसा है वैसा छोड़ दिया जाता है।</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>अब नहीं है, रीसायकल बिन में पुष्टि नहीं हुई</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>रीसायकल बिन में हो सकती है</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>ये बदलाव पहले ही पूर्ववत किए जा चुके हैं।</value>

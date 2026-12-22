@@ -192,7 +192,9 @@
   <data name="RunHistoryActions_ChooseTheFilesTo" xml:space="preserve"><value>Choose the files to run this shortcut on.</value></data>
   <data name="RunHistoryActions_ThisShortcutNeedsSomething" xml:space="preserve"><value>This shortcut needs something to work on, and Run History doesn't keep that. Run it from your library or Quick Run instead.</value></data>
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve"><value>Run this shortcut again.</value></data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve"><value>If Windows says an item is too big for the Recycle Bin and asks to delete it for good, choose No to keep it.</value></data>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve"><value>An item that can't go to the Recycle Bin is left as it is.</value></data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve"><value>gone, not confirmed in the Recycle Bin</value></data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve"><value>may be in the Recycle Bin</value></data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve"><value>These changes were already undone.</value></data>
   <data name="RunResultText_TheseChangesCantBe" xml:space="preserve"><value>These changes can't be undone from here. See details for what changed.</value></data>
   <data name="RunResultText_UndoPutsBackWhat" xml:space="preserve"><value>Undo puts back what it safely can. See details for the rest.</value></data>

@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Exécuter à nouveau ce raccourci.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Si Windows indique qu'un élément est trop volumineux pour la Corbeille et demande de le supprimer définitivement, choisissez Non pour le conserver.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Un élément qui ne peut pas aller dans la Corbeille est laissé tel quel.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>disparu, non confirmé dans la Corbeille</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>peut-être dans la Corbeille</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Ces modifications ont déjà été annulées.</value>

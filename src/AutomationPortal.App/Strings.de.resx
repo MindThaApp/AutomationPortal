@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Diese Verknüpfung erneut ausführen.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Wenn Windows sagt, dass ein Element zu groß für den Papierkorb ist, und fragt, ob es endgültig gelöscht werden soll, wählen Sie Nein, um es zu behalten.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Ein Element, das nicht in den Papierkorb kann, bleibt, wie es ist.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>weg, nicht im Papierkorb bestätigt</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>vielleicht im Papierkorb</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Diese Änderungen wurden bereits rückgängig gemacht.</value>

@@ -45,6 +45,8 @@ public static class RunHistoryGrouping
                 FileChangeKind.Created => "created in " + folder,
                 FileChangeKind.Recycled => "sent to the Recycle Bin",
                 FileChangeKind.Deleted => "deleted",
+                FileChangeKind.GoneUnconfirmed => Strings.Get("RunHistory_GoneUnconfirmed"),
+                FileChangeKind.RecycleUnfinished => Strings.Get("RunHistory_RecycleUnfinished"),
                 FileChangeKind.Replaced => "replaced in " + folder,
                 _ => "changed in " + folder,
             };
