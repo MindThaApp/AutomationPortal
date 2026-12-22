@@ -202,6 +202,31 @@ public class BackupKeeperTests : IDisposable
     }
 
     [Fact]
+    public void A_zero_length_first_backup_is_set_aside_not_deleted_and_a_fresh_one_is_made()
+    {
+        File.WriteAllText(Book, "original");
+        Directory.CreateDirectory(Folder);
+        var bad = Path.Combine(Folder, "book.first.bak.xlsx");
+        File.WriteAllBytes(bad, Array.Empty<byte>());              // a copy that died before writing anything
+        Change("x");
+        Assert.Equal("original", File.ReadAllText(bad));
+        var aside = Assert.Single(Directory.GetFiles(Folder, "book.first.bak.xlsx.unusable-*"));
+        Assert.Equal(0, new FileInfo(aside).Length);               // kept, not deleted
+    }
+
+    [Fact]
+    public void A_shorter_first_backup_that_cannot_be_told_from_an_old_original_is_never_overwritten_or_deleted_and_a_daily_backup_covers_the_current_file()
+    {
+        File.WriteAllText(Book, "original, current");
+        Directory.CreateDirectory(Folder);
+        var first = Path.Combine(Folder, "book.first.bak.xlsx");
+        File.WriteAllText(first, "orig");                          // maybe truncated, maybe a genuinely older original: we can't know
+        Change("x");
+        Assert.Equal("orig", File.ReadAllText(first));
+        Assert.Equal("original, current", File.ReadAllText(Path.Combine(Folder, "book.2026-01-01.bak.xlsx")));
+    }
+
+    [Fact]
     public void A_missing_file_needs_no_backup_and_no_folder()
     {
         var t = _keeper.Begin(Book);

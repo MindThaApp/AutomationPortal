@@ -192,6 +192,49 @@ public class PathSafetyTests : IDisposable
         Assert.Equal("v1", File.ReadAllText(backup!));
     }
 
+    [Fact]
+    public void WriteViaTemp_puts_the_new_version_in_place_when_the_swap_fails_after_the_original_is_already_gone()
+    {
+        var path = Path.Combine(_root, "book.xlsx");
+        File.WriteAllText(path, "original");
+        var backups = new BackupKeeper(_ => true).Begin(path);
+        PathSafety.TestReplace.Value = (temp, full, backup) => { File.Delete(full); throw new IOException("error 1176 after the original was moved away"); };
+        try { PathSafety.WriteViaTemp(path, tmp => File.WriteAllText(tmp, "new")); }
+        finally { PathSafety.TestReplace.Value = null; }
+        backups.Commit();
+        Assert.Equal("new", File.ReadAllText(path));
+        Assert.Equal(new[] { "book.xlsx" }, Directory.GetFiles(_root).Select(Path.GetFileName).ToArray());   // the temp file was moved in, not left
+        Assert.Equal("original", File.ReadAllText(Path.Combine(_root, BackupKeeper.FolderName, "book.first.bak.xlsx")));   // backups kept
+    }
+
+    [Fact]
+    public void WriteViaTemp_leaves_the_original_alone_and_cleans_its_temp_when_the_swap_fails_with_the_original_in_place()
+    {
+        var path = Path.Combine(_root, "book.xlsx");
+        File.WriteAllText(path, "original");
+        var ticket = new BackupKeeper(_ => true).Begin(path);
+        PathSafety.TestReplace.Value = (temp, full, backup) => throw new IOException("locked");
+        try { Assert.Throws<IOException>(() => PathSafety.WriteViaTemp(path, tmp => File.WriteAllText(tmp, "new"))); }
+        finally { PathSafety.TestReplace.Value = null; }
+        Assert.Equal("original", File.ReadAllText(path));
+        Assert.Equal(new[] { "book.xlsx" }, Directory.GetFiles(_root).Select(Path.GetFileName).ToArray());
+        ticket.Rollback();                                          // the original is byte-identical, so the backups made for this call go
+        Assert.False(Directory.Exists(Path.Combine(_root, BackupKeeper.FolderName)));
+    }
+
+    [Fact]
+    public void A_failed_swap_that_also_cannot_put_the_temp_in_place_keeps_every_backup()
+    {
+        var path = Path.Combine(_root, "book.xlsx");
+        File.WriteAllText(path, "original");
+        var ticket = new BackupKeeper(_ => true).Begin(path);
+        PathSafety.TestReplace.Value = (temp, full, backup) => { File.Delete(full); File.Delete(temp); throw new IOException("everything went wrong"); };
+        try { Assert.Throws<IOException>(() => PathSafety.WriteViaTemp(path, tmp => File.WriteAllText(tmp, "new"))); }
+        finally { PathSafety.TestReplace.Value = null; }
+        ticket.Rollback();
+        Assert.Equal("original", File.ReadAllText(Path.Combine(_root, BackupKeeper.FolderName, "book.first.bak.xlsx")));
+    }
+
     private sealed class FolderAction : ShortcutAction
     {
         public override ActionDescriptor Descriptor { get; } = new()
