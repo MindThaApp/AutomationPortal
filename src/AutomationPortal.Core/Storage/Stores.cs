@@ -15,6 +15,8 @@ public sealed class JsonSettingsStore : ISettingsStore
     private AppSettings _current;
     private bool _unreadable;
 
+    private const string VersionProperty = "settingsVersion";
+
     /// <summary>Set when settings.json exists but couldn't be read, is damaged, or was saved by a newer version: defaults are used in memory and the file is left untouched.</summary>
     public string? LoadError { get; private set; }
 
@@ -37,60 +39,43 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     private AppSettings Load()
     {
-        var r = StoreFile.ReadText(_paths.SettingsFile);
-        _unreadable = false; LoadError = null; LoadProblem = SettingsLoadProblem.None;
-        switch (r.Status)
+        var c = StoreGuard.Read(_paths.SettingsFile, AppSettings.CurrentVersion, r => r.Deserialize<AppSettings>(AutomationPortalJson.Options), VersionProperty);
+        _unreadable = false; LoadError = null; LoadProblem = c.Problem;
+        switch (c.Problem)
         {
-            case StoreReadStatus.Unreadable:
+            case SettingsLoadProblem.CantRead:
                 _unreadable = true;
-                LoadProblem = SettingsLoadProblem.CantRead;
-                LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
-                StoreDiagnostics.Report(LoadError);
-                return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
-            case StoreReadStatus.Ok:
-                try
-                {
-                    var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? new AppSettings();
-                    if (loaded.SettingsVersion > AppSettings.CurrentVersion)
-                    {
-                        // Saved by a newer build: this class would drop the fields it doesn't know on the next save. Keep one copy, use defaults,
-                        // and never write the file (the unreadable path does the same: Update changes memory only).
-                        _unreadable = true;
-                        LoadProblem = SettingsLoadProblem.NewerVersion;
-                        if (!_newerBackupTried) { _newerBackupTried = true; NewerVersionBackup = CopyAside(_paths.SettingsFile, loaded.SettingsVersion); }
-                        LoadError = $"settings.json was saved by a newer version of Automation Portal (settings version {loaded.SettingsVersion}; this version reads up to {AppSettings.CurrentVersion}). "
-                            + "The file is left untouched" + (NewerVersionBackup is null ? " (a copy could not be made)" : $" and a copy was kept as {Path.GetFileName(NewerVersionBackup)}")
-                            + ". Default settings are used for this session and changes are not saved.";
-                        StoreDiagnostics.Report(LoadError);
-                        return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
-                    }
-                    if (Migrate(loaded)) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
-                    return loaded;
-                }
-                catch (JsonException ex)
-                {
-                    StoreFile.Quarantine(_paths.SettingsFile);
-                    LoadProblem = SettingsLoadProblem.Damaged;
-                    LoadError = $"settings.json is damaged ({ex.Message}). A copy was kept next to it and defaults are used.";
-                    StoreDiagnostics.Report(LoadError, ex);
-                    break;
-                }
+                LoadError = $"settings.json can't be read right now ({c.Detail}). Automation Portal is using default settings and won't overwrite your file.";
+                break;
+            case SettingsLoadProblem.NewerVersion:
+                // Saved by a newer build: this class would drop the fields it doesn't know on the next save. Keep one copy, use defaults,
+                // and never write the file (the unreadable path does the same: Update changes memory only).
+                _unreadable = true;
+                if (!_newerBackupTried) { _newerBackupTried = true; NewerVersionBackup = StoreFile.KeepCopy(_paths.SettingsFile, c.Bytes!, "newer-v" + c.Version, reuse: false); }
+                LoadError = $"settings.json was saved by a newer version of Automation Portal (settings version {c.Version}; this version reads up to {AppSettings.CurrentVersion}). "
+                    + "The file is left untouched" + (NewerVersionBackup is null ? " (a copy could not be made)" : $" and a copy was kept as {Path.GetFileName(NewerVersionBackup)}")
+                    + ". Default settings are used for this session and changes are not saved.";
+                break;
+            case SettingsLoadProblem.Damaged:
+                _unreadable = StoreGuard.KeepDamagedCopy(_paths.SettingsFile, c) is null;
+                LoadError = $"settings.json is damaged ({c.Detail}). "
+                    + (_unreadable ? "A copy could not be made, so the file is left untouched and defaults are used." : "A copy was kept next to it and defaults are used.");
+                break;
         }
-        return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+        if (LoadError is not null) StoreDiagnostics.Report(LoadError);
+        if (c.Value is not { } loaded) return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+        if (Migrate(loaded)) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
+        return loaded;
     }
-    /// <summary>Copies the file next to itself as <c>settings.json.newer-v{version}-{time}</c> (then <c> (2)</c>, <c> (3)</c> ...), never over an existing file. Null when the copy fails.</summary>
-    private static string? CopyAside(string path, int version)
+
+    /// <summary>Writes <see cref="_current"/>, unless the file on disk has meanwhile been saved by a newer version (then changes stay in memory from here on).</summary>
+    private void Save()
     {
-        var stem = path + ".newer-v" + version + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
-        for (var n = 1; n < 100; n++)
-        {
-            var target = n == 1 ? stem : stem + " (" + n + ")";
-            if (File.Exists(target)) continue;
-            try { File.Copy(path, target, overwrite: false); return target; }
-            catch (IOException) when (File.Exists(target)) { /* lost a race for the name: try the next one */ }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
-        }
-        return null;
+        var c = StoreGuard.Read(_paths.SettingsFile, AppSettings.CurrentVersion, _ => new object(), VersionProperty);
+        if (c.Problem == SettingsLoadProblem.NewerVersion) { Load(); return; }
+        if (c.Problem == SettingsLoadProblem.CantRead || (c.Problem == SettingsLoadProblem.Damaged && StoreGuard.KeepDamagedCopy(_paths.SettingsFile, c) is null))
+            throw new IOException(StoreGuard.MessageFor(c.Problem, Path.GetFileName(_paths.SettingsFile)));
+        StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(_current, indented: true), backup: c.Problem == SettingsLoadProblem.None);
     }
 
     /// <summary>Moves defaults forward, but only for people still on the old default. Returns true when something changed.</summary>
@@ -115,7 +100,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                 if (!_unreadable) _current = again;
             }
             change(_current);
-            if (!_unreadable) StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(_current, indented: true));
+            if (!_unreadable) Save();
             snapshot = _current;
         }
         Changed?.Invoke(this, snapshot);
@@ -133,93 +118,166 @@ public sealed class DpapiSecretStore : ISecretStore
 
     public DpapiSecretStore(AutomationPortalPaths paths) { _file = paths.SecretsFile; }
 
-    /// <summary>Null = the file exists but couldn't be read (never write over it).</summary>
-    private Dictionary<string, string>? Read()
+    /// <summary>Why the saved keys can't be read or changed (None when they can). Set by the last read; "can't be unlocked" counts as <see cref="SettingsLoadProblem.CantRead"/>, never as empty.</summary>
+    public SettingsLoadProblem LoadProblem { get; private set; }
+    /// <summary>The same in one plain sentence for the person; null when there is no problem.</summary>
+    public string? LoadError { get; private set; }
+
+    /// <summary>
+    /// What this version can read of the file. With a <see cref="LoadProblem"/> the file must not be written: a file that can't be unlocked
+    /// may be whole for another Windows account, so it is never replaced, moved or copied over. Messages never hold a key or its value.
+    /// </summary>
+    private Dictionary<string, JsonElement> Read()
     {
+        var name = Path.GetFileName(_file);
         var r = StoreFile.ReadBytes(_file);
-        if (r.Status == StoreReadStatus.Missing) return new();
-        if (r.Status == StoreReadStatus.Unreadable) { StoreDiagnostics.Report($"secrets.dat can't be read right now ({r.Error})."); return null; }
-        try
+        if (r.Status == StoreReadStatus.Missing) return Found(new(), SettingsLoadProblem.None, null);
+        if (r.Status == StoreReadStatus.Unreadable) return Found(new(), SettingsLoadProblem.CantRead, StoreGuard.MessageFor(SettingsLoadProblem.CantRead, name));
+        byte[] plain;
+        try { plain = ProtectedData.Unprotect(r.Bytes!, Entropy, DataProtectionScope.CurrentUser); }
+        catch (CryptographicException) { return Found(new(), SettingsLoadProblem.CantRead, Strings.Format("StoreGuard_SecretsLocked", name)); }
+        var c = StoreGuard.Parse(plain, 1, Entries);
+        return c.Problem switch
         {
-            var plain = ProtectedData.Unprotect(r.Bytes!, Entropy, DataProtectionScope.CurrentUser);
-            return JsonSerializer.Deserialize<Dictionary<string, string>>(plain) ?? new();
-        }
-        catch (Exception ex) when (ex is CryptographicException or JsonException)
-        {
-            StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("secrets.dat couldn't be decrypted (a different Windows account?). A copy was kept next to it.", ex);
-            return new();
-        }
+            SettingsLoadProblem.None => Found(c.Value!, c.Problem, null),
+            SettingsLoadProblem.NewerVersion => Found(c.Root.ValueKind == JsonValueKind.Object ? Entries(c.Root) : new(), c.Problem, StoreGuard.MessageFor(c.Problem, name)),
+            _ => Found(new(), c.Problem, Strings.Format("StoreGuard_SecretsDamaged", name)),
+        };
     }
 
-    private Dictionary<string, string> ReadForWrite() =>
-        Read() ?? throw new LibraryException("Automation Portal couldn't read your saved keys just now, so nothing was changed (that could erase them). Try again in a moment.");
+    private static Dictionary<string, JsonElement> Entries(JsonElement root)
+    {
+        if (root.ValueKind != JsonValueKind.Object) throw new JsonException("Not a list of saved keys.");
+        var d = new Dictionary<string, JsonElement>();
+        foreach (var p in root.EnumerateObject()) d[p.Name] = p.Value.Clone();
+        return d;
+    }
 
-    private void Write(Dictionary<string, string> data)
+    private Dictionary<string, JsonElement> Found(Dictionary<string, JsonElement> data, SettingsLoadProblem problem, string? message)
+    {
+        // Keys are read often: say it once, not on every read.
+        if (message is not null && message != LoadError) StoreDiagnostics.Report(message);
+        LoadProblem = problem;
+        LoadError = message;
+        return data;
+    }
+
+    private Dictionary<string, JsonElement> ReadForWrite()
+    {
+        var d = Read();
+        return LoadError is { } why ? throw new LibraryException(why) : d;
+    }
+
+    private void Write(Dictionary<string, JsonElement> data)
     {
         var plain = JsonSerializer.SerializeToUtf8Bytes(data);
         StoreFile.WriteBytes(_file, ProtectedData.Protect(plain, Entropy, DataProtectionScope.CurrentUser));
     }
-    public string? Get(string name) { lock (_gate) return Read() is { } d && d.TryGetValue(name, out var v) ? v : null; }
+    public string? Get(string name) { lock (_gate) return Read().TryGetValue(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null; }
 
-    public void Set(string name, string value) { lock (_gate) { var d = ReadForWrite(); d[name] = value; Write(d); } }
+    public void Set(string name, string value) { lock (_gate) { var d = ReadForWrite(); d[name] = JsonSerializer.SerializeToElement(value); Write(d); } }
 
     public void Remove(string name) { lock (_gate) { var d = ReadForWrite(); if (d.Remove(name)) Write(d); } }
 }
 
 public sealed class JsonKeyValueStore : IKeyValueStore
 {
+    /// <summary>A value, and how it was stored when it hasn't been set since (so fields this version doesn't know are written back).</summary>
+    private readonly record struct Entry(ContentValue Value, JsonElement? Stored);
+
     private readonly string _file;
     private readonly object _gate = new();
-    private readonly Dictionary<string, ContentValue> _data;
-
-    private bool _unreadable;
+    private Dictionary<string, Entry> _data = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Entries this version can't read; written back as they were.</summary>
+    private List<KeyValuePair<string, JsonElement>> _other = new();
+    /// <summary>Why the file must not be written; null when it may be.</summary>
+    private string? _blocked;
+    private StoreContent<List<KeyValuePair<string, JsonElement>>> _read = new();
+    private bool _saidUnreadable;
 
     public JsonKeyValueStore(AutomationPortalPaths paths)
     {
         _file = paths.SavedValuesFile;
-        _data = new(StringComparer.OrdinalIgnoreCase);
         LoadFromDisk();
     }
 
     private void LoadFromDisk()
     {
-        var r = StoreFile.ReadText(_file);
-        _unreadable = r.Status == StoreReadStatus.Unreadable;
-        if (_unreadable) { StoreDiagnostics.Report($"saved-values.json can't be read right now ({r.Error})."); return; }
-        if (r.Status != StoreReadStatus.Ok) return;
-        try
+        var name = Path.GetFileName(_file);
+        var c = _read = StoreGuard.Read(_file, 1, Entries);
+        var entries = c.Problem == SettingsLoadProblem.NewerVersion && c.Root.ValueKind == JsonValueKind.Object ? Entries(c.Root) : c.Value;
+        if (entries is not null || c.Missing)
         {
-            foreach (var (k, v) in AutomationPortalJson.Deserialize<Dictionary<string, ContentValue>>(r.Text!) ?? new())
-                _data.TryAdd(k, v);
+            _data = new(StringComparer.OrdinalIgnoreCase);
+            _other = new();
+            var unreadable = false;
+            foreach (var e in entries ?? new())
+            {
+                ContentValue? value = null;
+                if (e.Value.ValueKind == JsonValueKind.Array)
+                {
+                    try { value = e.Value.Deserialize<ContentValue>(AutomationPortalJson.Options); }
+                    catch (JsonException) { unreadable = true; }
+                }
+                if (value is null || !_data.TryAdd(e.Key, new(value, e.Value))) _other.Add(e);
+            }
+            if (unreadable && !_saidUnreadable && c.Problem == SettingsLoadProblem.None) { _saidUnreadable = true; StoreDiagnostics.Report(Strings.Format("StoreGuard_ValueUnreadable", name)); }
         }
-        catch (JsonException ex)
-        {
-            StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("saved-values.json is damaged. A copy was kept next to it.", ex);
-        }
+        // Otherwise (locked or damaged) what is in memory stays.
+        var copy = c.Problem == SettingsLoadProblem.Damaged ? StoreGuard.KeepDamagedCopy(_file, c) : null;
+        var message = c.Problem == SettingsLoadProblem.None ? null : StoreGuard.MessageFor(c.Problem, name, copy);
+        if (message is not null && message != _blocked) StoreDiagnostics.Report(message);
+        _blocked = copy is null ? message : null;
     }
-    public ContentValue? Get(string key) { lock (_gate) return _data.TryGetValue(key, out var v) ? v : null; }
+
+    private static List<KeyValuePair<string, JsonElement>> Entries(JsonElement root) =>
+        root.ValueKind == JsonValueKind.Object
+            ? root.EnumerateObject().Select(p => new KeyValuePair<string, JsonElement>(p.Name, p.Value.Clone())).ToList()
+            : throw new JsonException("Not a list of saved values.");
+
+    public ContentValue? Get(string key) { lock (_gate) return _data.TryGetValue(key, out var v) ? v.Value : null; }
     public IReadOnlyList<string> Keys { get { lock (_gate) return _data.Keys.ToList(); } }
 
     public void Set(string key, ContentValue value)
     {
-        lock (_gate) { _data[key] = value; Save(); }
+        lock (_gate)
+        {
+            ReadForWrite();
+            // Takes the place of one this version couldn't read: keep that first.
+            if (_other.Any(o => o.Key == key) && StoreGuard.KeepDamagedCopy(_file, _read) is null)
+                throw new LibraryException(StoreGuard.MessageFor(SettingsLoadProblem.Damaged, Path.GetFileName(_file)));
+            Save(d => d[key] = new(value, null));
+        }
     }
 
     public bool Remove(string key)
     {
-        lock (_gate) { var r = _data.Remove(key); if (r) Save(); return r; }
+        lock (_gate)
+        {
+            ReadForWrite();
+            if (!_data.ContainsKey(key)) return false;
+            Save(d => d.Remove(key));
+            return true;
+        }
     }
 
-    private void Save()
+    /// <summary>Another copy of the app (the command line, say) may have saved values since: always change what is in the file now.</summary>
+    private void ReadForWrite()
     {
-        if (_unreadable)
-        {
-            LoadFromDisk();
-            if (_unreadable) throw new LibraryException("Automation Portal couldn't read your saved values just now, so it won't change them (that could erase them). Try again in a moment.");
-        }
-        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(_data, indented: true));
+        LoadFromDisk();
+        if (_blocked is { } why) throw new LibraryException(why);
+    }
+
+    /// <summary>Writes the changed values first and keeps them in memory only once that worked.</summary>
+    private void Save(Action<Dictionary<string, Entry>> change)
+    {
+        var next = new Dictionary<string, Entry>(_data, _data.Comparer);
+        change(next);
+        var file = new Dictionary<string, object>();
+        foreach (var (k, e) in next) file[k] = e.Stored is { } stored ? stored : e.Value;
+        foreach (var (k, e) in _other) file.TryAdd(k, e);
+        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(file, indented: true), backup: _read.Problem == SettingsLoadProblem.None);
+        _data = next;
     }
 }
 
@@ -315,20 +373,22 @@ public sealed class ReminderStore : IReminderService, IDisposable
         LoadFromDisk();
     }
 
-    private bool _unreadable;
+    /// <summary>Why the file must not be written; null when it may be.</summary>
+    private string? _blocked;
+    private bool _newer;
 
     private void LoadFromDisk()
     {
-        var r = StoreFile.ReadText(_file);
-        _unreadable = r.Status == StoreReadStatus.Unreadable;
-        if (_unreadable) { StoreDiagnostics.Report($"reminders.json can't be read right now ({r.Error})."); return; }
-        if (r.Status != StoreReadStatus.Ok) return;
-        try { _items = AutomationPortalJson.Deserialize<List<Reminder>>(r.Text!) ?? new(); }
-        catch (JsonException ex)
-        {
-            StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("reminders.json is damaged. A copy was kept next to it.", ex);
-        }
+        var (c, items) = StoreGuard.ReadList<Reminder>(_file, Reminder.CurrentSchemaVersion);
+        _newer = c.Problem == SettingsLoadProblem.NewerVersion;
+        var copy = c.Problem == SettingsLoadProblem.Damaged ? StoreGuard.KeepDamagedCopy(_file, c) : null;
+        var message = c.Problem == SettingsLoadProblem.None ? null : StoreGuard.MessageFor(c.Problem, Path.GetFileName(_file), copy);
+        if (message is not null && message != _blocked) StoreDiagnostics.Report(message);
+        _blocked = copy is null ? message : null;
+        if (c.Problem is SettingsLoadProblem.CantRead or SettingsLoadProblem.Damaged) return;
+        // A newer version's file can't be updated, so one that is already overdue would fire again at every start.
+        var now = DateTimeOffset.Now;
+        _items = _newer ? items.Where(r => r.When > now).ToList() : items;
     }
 
     public event EventHandler<Reminder>? Due;
@@ -338,9 +398,10 @@ public sealed class ReminderStore : IReminderService, IDisposable
         if (reminder.Id == Guid.Empty) reminder.Id = Guid.NewGuid();
         lock (_gate)
         {
+            var before = _items.ToList();
             _items.RemoveAll(r => r.Id == reminder.Id);
             _items.Add(reminder);
-            Save();
+            try { Save(); } catch { _items = before; throw; }
             Arm();
         }
         return reminder;
@@ -350,8 +411,9 @@ public sealed class ReminderStore : IReminderService, IDisposable
     {
         lock (_gate)
         {
+            var before = _items.ToList();
             var removed = _items.RemoveAll(r => r.Id == id) > 0;
-            if (removed) { Save(); Arm(); }
+            if (removed) { try { Save(); } catch { _items = before; throw; } Arm(); }
             return removed;
         }
     }
@@ -363,15 +425,16 @@ public sealed class ReminderStore : IReminderService, IDisposable
 
     private void Save()
     {
-        if (_unreadable)
+        if (_blocked is not null)
         {
             var mine = _items;
-            _items = new();
             LoadFromDisk();
-            if (_unreadable) { _items = mine; throw new LibraryException("Automation Portal couldn't read your reminders just now, so it won't change them. Try again in a moment."); }
+            if (_blocked is { } why) { _items = mine; throw new LibraryException(why); }
             foreach (var r in mine) if (_items.All(x => x.Id != r.Id)) _items.Add(r);
         }
-        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(_items, indented: true));
+        StoreGuard.CheckItems(_file, Reminder.CurrentSchemaVersion, _items.Select(r => r.SchemaVersion));
+        var healthy = StoreGuard.CheckBeforeWrite(_file, Reminder.CurrentSchemaVersion);
+        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(_items, indented: true), backup: healthy);
     }
 
     private void Arm()
@@ -401,7 +464,7 @@ public sealed class ReminderStore : IReminderService, IDisposable
                     if (due.Count > 0)
                     {
                         _items.RemoveAll(r => due.Contains(r));
-                        try { Save(); }
+                        try { if (!_newer) Save(); }
                         catch (Exception ex) { StoreDiagnostics.Report("Couldn't save reminders after one came due.", ex); }
                     }
                 }

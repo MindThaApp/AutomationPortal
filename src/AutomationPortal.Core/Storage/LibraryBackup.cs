@@ -73,7 +73,7 @@ public static class LibraryBackup
                     Shortcut? s = null;
                     try { s = AutomationPortalJson.Deserialize<Shortcut>(new System.Text.UTF8Encoding(false).GetString(r.Bytes!).TrimStart('﻿')); }
                     catch (JsonException) { }
-                    if (s is null) continue;
+                    if (s is null || s.SchemaVersion > Shortcut.CurrentSchemaVersion) continue;   // the file itself is in the backup; a copy to import would lack what this version doesn't know
                     var name = SafeName(s.Name);
                     var unique = name;
                     for (var n = 2; !importNames.Add(unique); n++) unique = $"{name} ({n})";

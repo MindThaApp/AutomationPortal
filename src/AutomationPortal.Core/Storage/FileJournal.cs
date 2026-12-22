@@ -202,6 +202,15 @@ public sealed class FileJournal
     {
         public DateTime? JournalWritten { get; set; }
         public DateTimeOffset SeenExpiredAt { get; set; }
+        [JsonInclude, JsonExtensionData]
+        internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
+    }
+
+    /// <summary>The state file is one object: a run id per note, plus whatever else is in it (written back as it was).</summary>
+    private sealed class PurgeState
+    {
+        public Dictionary<string, PurgeMark> Marks { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, JsonElement> Other { get; } = new();
     }
 
     private string FileFor(string runId) => Path.Combine(Folder, Id(runId) + ".jsonl");
@@ -463,7 +472,8 @@ public sealed class FileJournal
             var backups = dir.EnumerateDirectories("*.backup").Where(b => IdRx.IsMatch(b.Name[..^".backup".Length]))
                 .ToDictionary(b => b.Name[..^".backup".Length], StringComparer.OrdinalIgnoreCase);
 
-            var state = ReadState();
+            if (ReadState() is not { } stored) return 0;   // what was noted before can't be read: nothing is removed and the file stays
+            var state = stored.Marks;
             var next = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
             var remove = new List<string>();
             foreach (var id in rank.Keys.Union(backups.Keys, StringComparer.OrdinalIgnoreCase))
@@ -481,7 +491,8 @@ public sealed class FileJournal
                 else next[id] = mark ?? new PurgeMark { JournalWritten = written, SeenExpiredAt = now };
             }
             if (state.Count == 0 && next.Count == 0 && remove.Count == 0) return 0;
-            try { WriteState(next); }
+            stored.Marks = next;
+            try { WriteState(stored); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 StoreDiagnostics.Report("Couldn't save the file change record cleanup state, so nothing was removed. " + ex.Message, ex);
@@ -508,27 +519,30 @@ public sealed class FileJournal
         bool Recent(DateTime writtenUtc) => writtenUtc > now.UtcDateTime || now.UtcDateTime - writtenUtc < PurgeConfirmAfter;
     }
 
-    private Dictionary<string, PurgeMark> ReadState()
+    /// <summary>Null = there is a state but it can't be read, or a newer version saved it.</summary>
+    private PurgeState? ReadState() => StoreGuard.ReadPurgeState(Path.Combine(Folder, StateFileName), root =>
     {
-        var result = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
-        try
+        if (root.ValueKind != JsonValueKind.Object) throw new JsonException("Not a list of notes.");
+        var state = new PurgeState();
+        foreach (var p in root.EnumerateObject())
         {
-            var path = Path.Combine(Folder, StateFileName);
-            if (!File.Exists(path)) return result;
-            if (JsonSerializer.Deserialize<Dictionary<string, PurgeMark>>(File.ReadAllText(path), Json) is { } marks)
-                foreach (var (k, v) in marks) if (v is not null) result[k] = v;
+            if (p.Value.ValueKind != JsonValueKind.Object) { state.Other[p.Name] = p.Value.Clone(); continue; }
+            // A note without a time would count as made long ago.
+            if (p.Value.Deserialize<PurgeMark>(Json) is { } mark && mark.SeenExpiredAt != default) state.Marks[p.Name] = mark;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException) { }
-        return result;
-    }
+        return state;
+    });
 
-    private void WriteState(Dictionary<string, PurgeMark> marks)
+    private void WriteState(PurgeState state)
     {
         var path = Path.Combine(Folder, StateFileName);
         var temp = Path.Combine(Folder, $"{StateFileName}.{Guid.NewGuid():N}.tmp");
         using (var fs = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
         {
-            fs.Write(new UTF8Encoding(false).GetBytes(JsonSerializer.Serialize(marks, Json)));
+            var file = new Dictionary<string, object>();
+            foreach (var (k, v) in state.Marks) file[k] = v;
+            foreach (var (k, v) in state.Other) file.TryAdd(k, v);
+            fs.Write(new UTF8Encoding(false).GetBytes(JsonSerializer.Serialize(file, Json)));
             fs.Flush(flushToDisk: true);
         }
         // Replaces only this class's own state file (a fixed name that is never a journal or backup).

@@ -33,7 +33,10 @@ public static class ShortcutPackage
                 throw new LibraryException("This file isn't an Automation Portal shortcut.");
             if (root.TryGetProperty("version", out var v) && v.TryGetInt32(out var ver) && ver > Version)
                 throw new LibraryException("This shortcut was made with a newer version of Automation Portal. Update Automation Portal to open it.");
-            return root.GetProperty("shortcut").Deserialize<Shortcut>(AutomationPortalJson.Options)
+            var stored = root.GetProperty("shortcut");
+            if (stored.ValueKind == JsonValueKind.Object && stored.EnumerateObject().Any(p => StoreGuard.IsVersion(p) && p.Value.GetDouble() > Shortcut.CurrentSchemaVersion))
+                throw new LibraryException("This shortcut was made with a newer version of Automation Portal. Update Automation Portal to open it.");
+            return stored.Deserialize<Shortcut>(AutomationPortalJson.Options)
                    ?? throw new LibraryException("This shortcut file is empty.");
         }
         catch (JsonException ex) { throw new LibraryException("This file is damaged and can't be opened as an Automation Portal shortcut.", ex); }
@@ -71,7 +74,7 @@ public static class ShortcutPackage
     public static void Save(Shortcut shortcut, string path)
     {
         var full = Path.GetFullPath(path);
-        var temp = full + ".tmp";
+        var temp = $"{full}.{Guid.NewGuid().ToString("N")[..8]}.tmp";
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(full)!);
@@ -152,6 +155,14 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     protected virtual void PersistAutomations() { }
     protected virtual void PersistSnippets() { }
 
+    /// <summary>Throws when the shortcut's file must not be changed. Called before anything is, so a change to several shortcuts never stops half-way. The caller holds <see cref="Gate"/>.</summary>
+    private protected virtual void CheckCanPersist(Shortcut s) => CheckVersion(s);
+
+    private protected static void CheckVersion(Shortcut s)
+    {
+        if (s.SchemaVersion > Shortcut.CurrentSchemaVersion) throw new LibraryException(Strings.Format("StoreGuard_ShortcutNewerVersion", s.Name));
+    }
+
     public IReadOnlyList<Shortcut> All { get { lock (Gate) return ShortcutMap.Values.OrderBy(s => s.SortOrder).ThenBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToList(); } }
     public IReadOnlyList<ShortcutFolder> Folders { get { lock (Gate) return FolderList.OrderBy(f => f.SortOrder).ThenBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase).ToList(); } }
     public IReadOnlyList<Automation> Automations { get { lock (Gate) return AutomationList.ToList(); } }
@@ -178,14 +189,22 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     public void SaveMany(IEnumerable<Shortcut> shortcuts)
     {
         var any = false;
+        LibraryException? refused = null;
         lock (Gate)
-            foreach (var s in shortcuts) { SaveLocked(s); any = true; }
+            foreach (var s in shortcuts)
+            {
+                // One shortcut that can't be written (locked, or from a newer version) doesn't cost the others their change.
+                try { SaveLocked(s); any = true; }
+                catch (LibraryException ex) { refused ??= ex; }
+            }
         if (any) RaiseChanged(LibraryChange.Shortcuts);
+        if (refused is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(refused);
     }
 
     /// <summary>Validates and persists; the caller holds <see cref="Gate"/>.</summary>
     private protected void SaveLocked(Shortcut shortcut)
     {
+        CheckVersion(shortcut);
         if (string.IsNullOrWhiteSpace(shortcut.Name)) throw new LibraryException("Give the shortcut a name first.");
         if (IsNameTaken(shortcut.Name, shortcut.Id))
             throw new LibraryException($"A shortcut named \"{shortcut.Name.Trim()}\" already exists. Choose a different name.");
@@ -231,8 +250,10 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
         var moved = new List<Shortcut>();
         lock (Gate)
         {
+            if (!FolderList.Any(f => f.Id == id)) return;
+            foreach (var s in ShortcutMap.Values.Where(s => s.FolderId == id)) CheckCanPersist(s);
             var before = FolderList.ToList();
-            if (FolderList.RemoveAll(f => f.Id == id) == 0) return;
+            FolderList.RemoveAll(f => f.Id == id);
             try { PersistFolders(); } catch { FolderList = before; throw; }
             foreach (var s in ShortcutMap.Values.Where(s => s.FolderId == id)) { s.FolderId = null; moved.Add(s); }
             foreach (var s in moved) PersistShortcut(s);
@@ -315,6 +336,7 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     public string Export(Guid id)
     {
         var s = GetById(id) ?? throw new LibraryException("That shortcut doesn't exist any more.");
+        CheckVersion(s);   // the export would lack whatever this version doesn't know
         return ShortcutPackage.Serialize(s);
     }
 }
