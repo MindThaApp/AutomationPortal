@@ -524,3 +524,17 @@ AutomationPortal.Core.AutomationPortalPaths.ForSettings(AutomationPortal.Core.Ap
 AutomationPortal.Core.AutomationPortalPaths.NewLibraryFolder() -> string
 AutomationPortal.Core.DpapiSecretStore.HasLastGoodKeys.get -> bool
 AutomationPortal.Core.DpapiSecretStore.UseLastGoodKeys() -> string
+AutomationPortal.Core.AppSettings.LibraryUnknown.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.AppSettings.LibraryUnknown.set -> void
+AutomationPortal.Core.AutomationPortalPaths.SettingsProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonSettingsStore.TryAgain() -> bool
+AutomationPortal.Core.JsonShortcutLibrary.FolderState.get -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.JsonShortcutLibrary.SettingsWereRead() -> void
+AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.Ready = 0 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.NotFound = 1 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.NotInFolder = 2 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.ComingBack = 3 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.CantKeep = 4 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.SettingsUnreadable = 5 -> AutomationPortal.Core.LibraryFolderState
+static AutomationPortal.Core.AutomationPortalPaths.HoldsLibrary(string folder) -> bool

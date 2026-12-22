@@ -13,6 +13,32 @@ public sealed class AutomationPortalPaths
     /// <summary>True when the library folder was chosen by the person, or was there before: when it is missing, it isn't made again without asking.</summary>
     public bool LibraryMustExist { get; private init; }
 
+    /// <summary>Why the settings couldn't say where the library is; None when they could. <see cref="LibraryFolder"/> is only a guess then, so nothing in it is used.</summary>
+    public SettingsLoadProblem SettingsProblem { get; internal set; }
+
+    /// <summary>True when the folder holds a library: the app always makes "shortcuts" in one. Anything else would look like an empty library.</summary>
+    public static bool HoldsLibrary(string folder) => Directory.Exists(Path.Combine(folder, "shortcuts"));
+
+    internal LibraryFolderState LookAtLibrary() =>
+        SettingsProblem != SettingsLoadProblem.None ? LibraryFolderState.SettingsUnreadable
+        : HoldsLibrary(LibraryFolder) ? LibraryFolderState.Ready
+        : Directory.Exists(LibraryFolder) ? LibraryFolderState.NotInFolder : LibraryFolderState.NotFound;
+
+    /// <summary>One plain sentence for the person: why the library can't be used, and what to do.</summary>
+    internal string LibraryMessage(LibraryFolderState state, bool loaded) => Strings.Get(state switch
+    {
+        LibraryFolderState.SettingsUnreadable => SettingsProblem switch
+        {
+            SettingsLoadProblem.NewerVersion => "StoreGuard_LibraryUnknownNewer",
+            SettingsLoadProblem.Damaged => "StoreGuard_LibraryUnknownDamaged",
+            _ => "StoreGuard_LibraryUnknownCantRead",
+        },
+        LibraryFolderState.NotInFolder => "StoreGuard_LibraryNotInFolder",
+        LibraryFolderState.ComingBack => "StoreGuard_LibraryComingBack",
+        LibraryFolderState.CantKeep => "StoreGuard_LibraryCantKeep",
+        _ => loaded ? "StoreGuard_LibraryGone" : "StoreGuard_LibraryMissing",
+    });
+
     /// <summary>With no roots given the real folders are used, and data from the folders used before the rename is copied over once.</summary>
     public AutomationPortalPaths(string? roamingRoot = null, string? localRoot = null, string? libraryFolder = null)
         : this(roamingRoot, localRoot, libraryFolder, LegacyRoots(roamingRoot, localRoot, UsesPackageFolders).Roaming, LegacyRoots(roamingRoot, localRoot, UsesPackageFolders).Local)
@@ -88,10 +114,11 @@ public sealed class AutomationPortalPaths
 
     /// <summary>
     /// The paths a host uses: the library folder from the settings, or the default one. The default one must exist when the app has saved
-    /// settings before (<paramref name="ranBefore"/>); on a first run it is made.
+    /// settings before (<paramref name="ranBefore"/>); on a first run it is made. Settings that couldn't be read name no folder, only a guess.
     /// </summary>
     public AutomationPortalPaths ForSettings(AppSettings settings, bool ranBefore) =>
-        !string.IsNullOrWhiteSpace(settings.LibraryFolder) ? WithLibrary(settings.LibraryFolder) : ranBefore ? new(RoamingRoot, LocalRoot, null) { LibraryMustExist = true } : this;
+        settings.LibraryUnknown != SettingsLoadProblem.None ? new(RoamingRoot, LocalRoot, settings.LibraryFolder) { LibraryMustExist = true, SettingsProblem = settings.LibraryUnknown }
+        : !string.IsNullOrWhiteSpace(settings.LibraryFolder) ? WithLibrary(settings.LibraryFolder) : ranBefore ? new(RoamingRoot, LocalRoot, null) { LibraryMustExist = true } : this;
 
     /// <summary>A folder for a new library in the app's own data folder that holds nothing yet: "Library", then "Library (2)" ... An older library there is never taken for the new one.</summary>
     public string NewLibraryFolder()
@@ -165,6 +192,21 @@ public static class StoreDiagnostics
     {
         try { Error?.Invoke(message, ex); } catch { }
     }
+}
+
+/// <summary>Whether the library can be used, and if not, why.</summary>
+public enum LibraryFolderState
+{
+    Ready,
+    NotFound,
+    /// <summary>The folder is there without a library in it: a sync client may still have to bring it, or it is an old, emptied place.</summary>
+    NotInFolder,
+    /// <summary>It is back, and is used once it has stopped filling.</summary>
+    ComingBack,
+    /// <summary>It is back, but what it would replace here can't be kept, so it isn't used.</summary>
+    CantKeep,
+    /// <summary>The settings couldn't be read, so it isn't known where the library is.</summary>
+    SettingsUnreadable,
 }
 
 public enum StoreReadStatus { Missing, Ok, Unreadable }

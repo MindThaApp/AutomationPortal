@@ -28,7 +28,7 @@ public sealed class LibraryReturnTests : IDisposable
     [InlineData(false)]
     public void Folder_that_returns_with_older_content_replaces_nothing_without_a_copy(bool reload)
     {
-        using var lib = new JsonShortcutLibrary(Paths, null, watch: false);
+        using var lib = new JsonShortcutLibrary(Paths, null, watch: false) { ArrivalWaitMs = 0 };   // nothing more is coming
         var kept = Make("Kept"); var changed = Make("Old name");
         lib.Save(kept); lib.Save(changed);
         var oldSnippet = new Snippet { Abbreviation = ";old", Text = "old" };

@@ -66,9 +66,29 @@ public sealed class JsonSettingsStore : ISettingsStore
                 break;
         }
         if (LoadError is not null) StoreDiagnostics.Report(LoadError);
-        if (c.Value is not { } loaded) return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+        if (c.Value is not { } loaded) return new AppSettings { SettingsVersion = AppSettings.CurrentVersion, LibraryUnknown = c.Problem, LibraryFolder = c.Problem == SettingsLoadProblem.Damaged ? LastKnownLibrary() : null };
         if (Migrate(loaded)) { try { Write(loaded, backup: true); } catch (IOException) { } }
         return loaded;
+    }
+
+    /// <summary>Where the library was before the last change of the settings: worth proposing, not worth relying on.</summary>
+    private string? LastKnownLibrary() =>
+        StoreGuard.Read(_paths.SettingsFile + ".bak", AppSettings.CurrentVersion, r => r.Deserialize<AppSettings>(AutomationPortalJson.Options), VersionProperty).Value?.LibraryFolder;
+
+    /// <summary>Reads settings.json again after it couldn't be read. True when it is in use now.</summary>
+    public bool TryAgain()
+    {
+        AppSettings snapshot;
+        lock (_gate)
+        {
+            if (!_unreadable) return LoadProblem == SettingsLoadProblem.None;
+            if (!File.Exists(_paths.SettingsFile)) return false;
+            var again = Load();
+            if (LoadProblem != SettingsLoadProblem.None) return false;
+            snapshot = _current = again;
+        }
+        Changed?.Invoke(this, snapshot);
+        return true;
     }
 
     /// <summary>Writes <see cref="_current"/>, unless the file on disk has meanwhile been saved by a newer version (then changes stay in memory from here on).</summary>
@@ -156,8 +176,9 @@ public sealed class DpapiSecretStore : ISecretStore
     {
         var name = Path.GetFileName(_file);
         // One screen asks many times: after the first full wait, a file that stays locked is only tried once per question for a while.
-        var r = StoreFile.ReadBytes(_file, _lockedAt is { } at && Environment.TickCount64 - at < 5000 ? 1 : 5);
-        _lockedAt = r.Status == StoreReadStatus.Unreadable ? _lockedAt ?? Environment.TickCount64 : null;
+        var full = _lockedAt is not { } at || Environment.TickCount64 - at >= 5000;
+        var r = StoreFile.ReadBytes(_file, full ? 5 : 1);
+        _lockedAt = r.Status != StoreReadStatus.Unreadable ? null : full ? Environment.TickCount64 : _lockedAt;
         if (r.Status == StoreReadStatus.Missing) return Found(new(), SettingsLoadProblem.None, null);
         if (r.Status == StoreReadStatus.Unreadable) return Found(new(), SettingsLoadProblem.CantRead, StoreGuard.MessageFor(SettingsLoadProblem.CantRead, name));
         if (!LooksProtected(r.Bytes!)) return Found(new(), SettingsLoadProblem.Damaged, Strings.Format("StoreGuard_SecretsDamaged", name), canStartAgain: true);

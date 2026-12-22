@@ -164,11 +164,13 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     /// </summary>
     private protected virtual void PrepareListChange(LibraryChange list, Guid id) { }
 
-    /// <summary>Keeps the file that holds somebody else's version of an item under a name of its own, before an edit replaces it. Throws when it can't. Returns the name.</summary>
-    private protected virtual string KeepReplaced(LibraryChange list) => "";
+    /// <summary>Keeps the file that holds somebody else's version of an item under a name of its own, before an edit replaces it. Throws when it can't. Returns the name, and what to tell the person once the edit is saved.</summary>
+    private protected virtual (string Name, string? Message) KeepReplaced(LibraryChange list) => ("", null);
 
     /// <summary>Puts somebody else's version of a shortcut in its version history, before an edit replaces it. Throws when it can't.</summary>
-    private protected virtual string KeepReplaced(Shortcut other) => "";
+    private protected virtual (string Name, string? Message) KeepReplaced(Shortcut other) => ("", null);
+
+    private static void Tell(string? message) { if (message is not null) StoreDiagnostics.Report(message); }
 
     private protected static LibraryException DeletedElsewhere(string label) => new(Strings.Format("StoreGuard_DeletedElsewhere", label)) { ChangedMeanwhile = true, ItemDeleted = true };
     private protected static LibraryException ChangedElsewhere(string label) => new(Strings.Format("StoreGuard_ChangedElsewhere", label)) { ChangedMeanwhile = true };
@@ -177,13 +179,16 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     /// The first half of saving an edit that was open for a while: brings the list up to date and compares the item with what the edit began
     /// from. Null when nobody else changed it.
     /// </summary>
-    private ReplacedItem<T>? Compare<T>(LibraryChange list, Guid id, string label, T basedOn, bool keepOther, Func<T?> inLibrary) where T : class
+    private ReplacedItem<T>? Compare<T>(LibraryChange list, Guid id, string label, T basedOn, bool keepOther, Func<T?> inLibrary, out string? message) where T : class
     {
+        message = null;
         try { PrepareListChange(list, id); }
         catch (LibraryException ex) when (ex.ChangedMeanwhile) { /* the library has the other version now: compared below */ }
         var other = inLibrary() ?? throw DeletedElsewhere(label);
         if (AutomationPortalJson.Serialize(other) == AutomationPortalJson.Serialize(basedOn)) return null;
-        return keepOther ? new(KeepReplaced(list), other) : throw ChangedElsewhere(label);
+        if (!keepOther) throw ChangedElsewhere(label);
+        (var name, message) = KeepReplaced(list);
+        return new(name, other);
     }
 
     /// <summary>Runs an action under the lock, then raises <see cref="Changed"/> for anything that was read again meanwhile, also when the action failed.</summary>
@@ -235,20 +240,26 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     public ReplacedItem<Shortcut>? Save(Shortcut shortcut, Shortcut basedOn)
     {
         ReplacedItem<Shortcut>? replaced = null;
+        string? message = null;
         Locked(() =>
         {
             CheckVersion(shortcut);
             try { CheckCanPersist(shortcut); }
             catch (LibraryException ex) when (ex.ChangedMeanwhile) { /* the library has the other version now: compared below */ }
-            if (ShortcutMap.TryGetValue(shortcut.Id, out var other) && !SameContent(other, basedOn)) replaced = new(KeepReplaced(other), other);
+            if (ShortcutMap.TryGetValue(shortcut.Id, out var other) && !SameContent(other, basedOn))
+            {
+                (var name, message) = KeepReplaced(other);
+                replaced = new(name, other);
+            }
             SaveLocked(shortcut);
         });
+        Tell(message);
         RaiseChanged(LibraryChange.Shortcuts);
         return replaced;
     }
 
     /// <summary>The place in the library and the save time don't count: they change without anyone editing the shortcut.</summary>
-    private static bool SameContent(Shortcut a, Shortcut b) => ContentHash(a) == ContentHash(b);
+    private protected static bool SameContent(Shortcut a, Shortcut b) => ContentHash(a) == ContentHash(b);
     private static string ContentHash(Shortcut s) => ShortcutVersions.ContentHash(System.Text.Encoding.UTF8.GetBytes(AutomationPortalJson.Serialize(s)));
 
     public void SaveMany(IEnumerable<Shortcut> shortcuts)
@@ -321,11 +332,13 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     {
         var copy = AutomationPortalJson.Clone(folder);
         ReplacedItem<ShortcutFolder>? replaced = null;
+        string? message = null;
         Locked(() =>
         {
-            replaced = Compare(LibraryChange.Folders, copy.Id, copy.Name, basedOn, keepOther, () => FolderList.Find(f => f.Id == copy.Id));
+            replaced = Compare(LibraryChange.Folders, copy.Id, copy.Name, basedOn, keepOther, () => FolderList.Find(f => f.Id == copy.Id), out message);
             Put(copy);
         });
+        Tell(message);
         RaiseChanged(LibraryChange.Folders);
         return replaced;
     }
@@ -371,11 +384,15 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     {
         var copy = automation.Clone();
         ReplacedItem<Automation>? replaced = null;
+        string? message = null;
         Locked(() =>
         {
-            replaced = Compare(LibraryChange.Automations, copy.Id, "automations.json", basedOn, keepOther, () => AutomationList.Find(a => a.Id == copy.Id));
+            replaced = Compare(LibraryChange.Automations, copy.Id, "automations.json", basedOn, keepOther, () => AutomationList.Find(a => a.Id == copy.Id), out message);
+            // Whether it is on isn't part of the edit: one that was switched off meanwhile stays off.
+            if (replaced is { } r) { copy.Enabled = r.Other.Enabled; copy.PausedReason = r.Other.PausedReason; }
             Put(copy);
         });
+        Tell(message);
         RaiseChanged(LibraryChange.Automations);
         return replaced;
     }
@@ -417,11 +434,14 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     {
         var copy = snippet.Clone();
         ReplacedItem<Snippet>? replaced = null;
+        string? message = null;
         Locked(() =>
         {
-            replaced = Compare(LibraryChange.Snippets, copy.Id, copy.Abbreviation, basedOn, keepOther, () => SnippetList.Find(s => s.Id == copy.Id));
+            replaced = Compare(LibraryChange.Snippets, copy.Id, copy.Abbreviation, basedOn, keepOther, () => SnippetList.Find(s => s.Id == copy.Id), out message);
+            if (replaced is { } r) copy.Enabled = r.Other.Enabled;   // as with automations
             Put(copy);
         });
+        Tell(message);
         RaiseChanged(LibraryChange.Snippets);
         return replaced;
     }
