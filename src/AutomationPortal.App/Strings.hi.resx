@@ -2970,27 +2970,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 पिन किया गया शॉर्टकट चल रहा है।</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter चलाएँ      Tab टेक्स्ट दें      Ctrl+Enter संपादित करें      Shift+Enter झलक      Esc बंद करें</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter चलाएँ      Tab दूसरा टेक्स्ट लिखें      Ctrl+Enter संपादित करें      Shift+Enter झलक      Esc बंद करें</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>इनपुट लिखें, फिर Enter दबाएँ      Backspace वापस जाएँ      Esc बंद करें</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>चुना गया टेक्स्ट: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>{0} के लिए इनपुट लिख रहे हैं। चलाने के लिए Enter दबाएँ।</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>{0} से पूछा जा रहा है...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>उत्तर नहीं मिल सका। फिर से कोशिश करें या खोज साफ़ करें।</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>उत्तर तैयार है। इसे कॉपी करें या बंद करने के लिए Esc दबाएँ।</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>आपकी लाइब्रेरी में अभी कोई शॉर्टकट नहीं है। यहाँ से चलाने के लिए एक बनाएँ।</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>"{0}" से कुछ मेल नहीं खाया। कोई दूसरी खोज आज़माएँ या बॉक्स साफ़ करें।</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>कुछ नहीं मिला। कोई दूसरी खोज आज़माएँ।</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>चुना गया टेक्स्ट तैयार है — {0} मेल खाते शॉर्टकट।</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 परिणाम तैयार है।</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} परिणाम तैयार हैं।</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>नया शॉर्टकट</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>अपना पहला शॉर्टकट बनाने के लिए संपादक खोलें</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>खोज साफ़ करें</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>खोज बॉक्स साफ़ करें और सभी शॉर्टकट दिखाएँ</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>कॉपी करने के लिए अभी कोई उत्तर नहीं है</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>कॉपी करने से पहले उत्तर पूरा होने की प्रतीक्षा करें</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>अनुरोध विफल होने के कारण कॉपी करने के लिए कोई उत्तर नहीं है</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>शॉर्टकट देखें</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>दूसरा शॉर्टकट चुनने के लिए कीबोर्ड अनुभाग पर जाएं।</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>स्थान देखें</value></data>
@@ -3009,49 +3009,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>सभी सेटिंग्स सक्रिय हैं।</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>लिंक और डेटा हटाया जा रहा है…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>हाल में हटाए गए अपडेट हो रहे हैं...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>हाल में हटाया गया कोई शॉर्टकट नहीं है। हटाए गए शॉर्टकट यहाँ {0} दिनों तक रहते हैं।</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 क्षतिग्रस्त शॉर्टकट पुनर्स्थापित नहीं किया जा सकता। आप इसे स्थायी रूप से हटा सकते हैं।</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>{0} क्षतिग्रस्त शॉर्टकट पुनर्स्थापित नहीं किए जा सकते। आप उन्हें स्थायी रूप से हटा सकते हैं।</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>{1} में से {0} शॉर्टकट पुनर्स्थापित किए जा सकते हैं; {2} क्षतिग्रस्त हैं और अपने-आप नहीं हटाए जाएँगे।</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>स्थायी रूप से हटाने से पहले 1 शॉर्टकट इस PC पर {0} दिनों तक रखा जाता है।</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>स्थायी रूप से हटाने से पहले {0} शॉर्टकट इस PC पर {1} दिनों तक रखे जाते हैं।</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>हाल में हटाए गए के सभी शॉर्टकट स्थायी रूप से हटाएँ।</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>खाली करने के लिए कुछ नहीं है। हाल में हटाए गए पहले से खाली है।</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>खाली करने से पहले वर्तमान कार्रवाई पूरी होने की प्रतीक्षा करें।</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>वर्तमान कार्रवाई पूरी होने की प्रतीक्षा करें।</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>इस शॉर्टकट को अपनी लाइब्रेरी में पुनर्स्थापित करें।</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>पुनर्स्थापित नहीं किया जा सकता क्योंकि सहेजी गई प्रति क्षतिग्रस्त है।</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>यह शॉर्टकट पुनर्स्थापित नहीं किया जा सकता।</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>इस शॉर्टकट को स्थायी रूप से हटाएँ। इसे पूर्ववत नहीं किया जा सकता।</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>अभी कोई शॉर्टकट या कमांड उपलब्ध नहीं है।</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">

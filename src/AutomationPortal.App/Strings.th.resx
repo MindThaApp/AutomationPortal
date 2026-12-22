@@ -2970,27 +2970,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>กำลังเรียกใช้ทางลัดที่ปักหมุดไว้ 1 รายการ</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter เรียกใช้      Tab ใส่ข้อความ      Ctrl+Enter แก้ไข      Shift+Enter ดูตัวอย่าง      Esc ปิด</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter เรียกใช้      Tab พิมพ์ข้อความอื่น      Ctrl+Enter แก้ไข      Shift+Enter ดูตัวอย่าง      Esc ปิด</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>พิมพ์ข้อมูล แล้วกด Enter      Backspace ย้อนกลับ      Esc ปิด</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>ข้อความที่เลือก: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>กำลังพิมพ์ข้อมูลสำหรับ {0} กด Enter เพื่อเรียกใช้</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>กำลังถาม {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>ไม่สามารถรับคำตอบได้ ลองอีกครั้งหรือล้างการค้นหา</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>คำตอบพร้อมแล้ว คัดลอกหรือกด Esc เพื่อปิด</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>ยังไม่มีทางลัดในคลังของคุณ สร้างสักรายการเพื่อเรียกใช้จากที่นี่</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>ไม่พบรายการที่ตรงกับ "{0}" ลองค้นหาคำอื่นหรือล้างช่อง</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>ไม่พบอะไร ลองค้นหาคำอื่น</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>ข้อความที่เลือกพร้อมแล้ว — ทางลัดที่ตรงกัน {0} รายการ</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>พร้อม 1 ผลลัพธ์</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>พร้อม {0} ผลลัพธ์</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>ทางลัดใหม่</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>เปิดตัวแก้ไขเพื่อสร้างทางลัดแรกของคุณ</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>ล้างการค้นหา</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>ล้างช่องค้นหาและแสดงทางลัดทั้งหมด</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>ยังไม่มีคำตอบให้คัดลอก</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>รอให้คำตอบเสร็จก่อนคัดลอก</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>ไม่มีคำตอบให้คัดลอกเนื่องจากคำขอล้มเหลว</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>ตรวจสอบแป้นลัด</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>ข้ามไปยังส่วนแป้นพิมพ์เพื่อเลือกแป้นลัดอื่น</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>ตรวจสอบตำแหน่ง</value></data>
@@ -3009,49 +3009,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>การตั้งค่าทั้งหมดใช้งานอยู่</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>กำลังลบลิงก์และข้อมูล…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>กำลังอัปเดตที่ลบล่าสุด...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>ไม่มีทางลัดที่ลบล่าสุด ทางลัดที่ลบจะอยู่ที่นี่เป็นเวลา {0} วัน</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>ทางลัดที่เสียหาย 1 รายการไม่สามารถกู้คืนได้ คุณสามารถลบถาวรได้</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>ทางลัดที่เสียหาย {0} รายการไม่สามารถกู้คืนได้ คุณสามารถลบถาวรได้</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>กู้คืนทางลัดได้ {0} จาก {1} รายการ; เสียหาย {2} รายการและจะไม่ถูกลบโดยอัตโนมัติ</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>เก็บทางลัด 1 รายการไว้บนพีซีเครื่องนี้เป็นเวลา {0} วันก่อนลบถาวร</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>เก็บทางลัด {0} รายการไว้บนพีซีเครื่องนี้เป็นเวลา {1} วันก่อนลบถาวร</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>ลบทางลัดทั้งหมดในที่ลบล่าสุดอย่างถาวร</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>ไม่มีอะไรให้ล้าง ที่ลบล่าสุดว่างอยู่แล้ว</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>รอให้การทำงานปัจจุบันเสร็จก่อนล้าง</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>รอให้การทำงานปัจจุบันเสร็จสิ้น</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>กู้คืนทางลัดนี้ไปยังคลังของคุณ</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>ไม่สามารถกู้คืนได้เนื่องจากสำเนาที่บันทึกไว้เสียหาย</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>ไม่สามารถกู้คืนทางลัดนี้ได้</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>ลบทางลัดนี้ออกถาวร การดำเนินการนี้ไม่สามารถย้อนกลับได้</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>ยังไม่มีทางลัดหรือคำสั่งที่พร้อมใช้งาน</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">
