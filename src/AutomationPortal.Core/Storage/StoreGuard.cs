@@ -101,10 +101,13 @@ internal static class StoreGuard
     /// <see cref="LibraryException"/> when it can't be read or is from a newer version. A damaged file is copied aside first.
     /// Returns false for a damaged file, so it doesn't become the "last good" .bak either.
     /// </summary>
-    public static bool CheckBeforeWrite(string path, int currentVersion, string? label = null, string versionProperty = VersionProperty)
+    /// <param name="expected">The hash the file had when the caller last looked: a file that is another one by now is not written over.</param>
+    public static bool CheckBeforeWrite(string path, int currentVersion, string? label = null, string versionProperty = VersionProperty, string? expected = null)
     {
         var c = Read(path, currentVersion, _ => new object(), versionProperty);
-        if (c.Problem == SettingsLoadProblem.None) return true;
+        if (c.Problem == SettingsLoadProblem.None)
+            return expected is null || c.Missing || c.Hash == expected ? true
+                : throw new LibraryException(Strings.Format("StoreGuard_ChangedElsewhere", label ?? Path.GetFileName(path))) { ChangedMeanwhile = true };
         if (c.Problem == SettingsLoadProblem.Damaged && KeepDamagedCopy(path, c) is { } kept)
         {
             StoreDiagnostics.Report(MessageFor(c.Problem, label ?? Path.GetFileName(path), kept));

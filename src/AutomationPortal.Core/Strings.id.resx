@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Otomasi Anda dijeda di PC ini, karena "{0}" disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Pengingat yang terlewat dalam berkas yang disimpan versi lebih baru: {0}. Perbarui Automation Portal untuk melihatnya.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Kunci tersimpan Anda dapat dibaca, jadi tidak perlu memulai lagi.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": item ini sementara itu dihapus di PC lain atau oleh program lain, jadi perubahan Anda tidak disimpan.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan, jadi pintasan tidak dapat ditampilkan dan tidak ada yang disimpan. Sambungkan lagi drive atau kembalikan foldernya, atau pilih tindakan di Semua Pintasan.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Folder pustaka Anda sudah kembali, tetapi isinya berbeda. Isi sebelumnya disimpan: pintasan yang berubah di riwayat versi, yang hilang di Baru saja dihapus.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Daftar lainnya disimpan sebagai {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Sesuatu di "{0}" diubah di sini dan di tempat lain pada saat yang sama. Perubahan Anda disimpan. Versi lainnya disimpan sebagai "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" diubah di sini dan di tempat lain pada saat yang sama. Perubahan Anda disimpan. Versi lainnya ada di riwayat versinya.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" sementara itu diubah di tempat lain, dan versi itu tidak dapat disimpan. Karena itu perubahan Anda belum disimpan. Coba lagi sebentar lagi.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows tidak dapat membuka kunci tersimpan Anda saat ini, jadi Automation Portal tidak akan mengubahnya. Masuk lagi atau sambungkan ke jaringan kantor, lalu coba lagi.</value></data>
 </root>

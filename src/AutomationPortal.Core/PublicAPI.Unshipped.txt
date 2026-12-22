@@ -498,3 +498,29 @@ const AutomationPortal.Core.GuardedJsonFile<T>.CurrentSchemaVersion = 1 -> int
 AutomationPortal.Core.ISecretStore.LoadError.get -> string
 AutomationPortal.Core.IShortcutLibrary.WhyReadOnly(AutomationPortal.Core.LibraryChange what) -> string
 AutomationPortal.Core.JsonShortcutLibrary.WhyReadOnly(AutomationPortal.Core.LibraryChange what) -> string
+AutomationPortal.Core.LibraryException.ChangedMeanwhile.get -> bool
+AutomationPortal.Core.LibraryException.ChangedMeanwhile.init -> void
+AutomationPortal.Core.LibraryException.ItemDeleted.get -> bool
+AutomationPortal.Core.LibraryException.ItemDeleted.init -> void
+AutomationPortal.Core.ReplacedItem<T>
+AutomationPortal.Core.ReplacedItem<T>.ReplacedItem(string CopyName, T Other) -> void
+AutomationPortal.Core.ReplacedItem<T>.CopyName.get -> string
+AutomationPortal.Core.ReplacedItem<T>.CopyName.init -> void
+AutomationPortal.Core.ReplacedItem<T>.Other.get -> T
+AutomationPortal.Core.ReplacedItem<T>.Other.init -> void
+AutomationPortal.Core.ReplacedItem<T>.Deconstruct(out string CopyName, out T Other) -> void
+AutomationPortal.Core.IShortcutLibrary.SaveSnippet(AutomationPortal.Core.Snippet snippet, AutomationPortal.Core.Snippet basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Snippet>
+AutomationPortal.Core.IShortcutLibrary.SaveAutomation(AutomationPortal.Core.Automation automation, AutomationPortal.Core.Automation basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Automation>
+AutomationPortal.Core.IShortcutLibrary.SaveFolder(AutomationPortal.Core.ShortcutFolder folder, AutomationPortal.Core.ShortcutFolder basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.ShortcutFolder>
+AutomationPortal.Core.ShortcutLibraryBase.SaveSnippet(AutomationPortal.Core.Snippet snippet, AutomationPortal.Core.Snippet basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Snippet>
+AutomationPortal.Core.ShortcutLibraryBase.SaveAutomation(AutomationPortal.Core.Automation automation, AutomationPortal.Core.Automation basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Automation>
+AutomationPortal.Core.ShortcutLibraryBase.SaveFolder(AutomationPortal.Core.ShortcutFolder folder, AutomationPortal.Core.ShortcutFolder basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.ShortcutFolder>
+AutomationPortal.Core.IShortcutLibrary.Save(AutomationPortal.Core.Shortcut shortcut, AutomationPortal.Core.Shortcut basedOn) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Shortcut>
+AutomationPortal.Core.ShortcutLibraryBase.Save(AutomationPortal.Core.Shortcut shortcut, AutomationPortal.Core.Shortcut basedOn) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Shortcut>
+AutomationPortal.Core.JsonShortcutLibrary.IsLibraryMissing.get -> bool
+AutomationPortal.Core.JsonShortcutLibrary.CreateLibraryFolder() -> void
+AutomationPortal.Core.AutomationPortalPaths.LibraryMustExist.get -> bool
+AutomationPortal.Core.AutomationPortalPaths.ForSettings(AutomationPortal.Core.AppSettings settings, bool ranBefore) -> AutomationPortal.Core.AutomationPortalPaths
+AutomationPortal.Core.AutomationPortalPaths.NewLibraryFolder() -> string
+AutomationPortal.Core.DpapiSecretStore.HasLastGoodKeys.get -> bool
+AutomationPortal.Core.DpapiSecretStore.UseLastGoodKeys() -> string

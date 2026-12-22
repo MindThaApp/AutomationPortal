@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Je automatiseringen zijn op deze pc gepauzeerd, omdat "{0}" is opgeslagen door een nieuwere versie van Automation Portal. Werk Automation Portal bij om ze hier te gebruiken.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Verlopen herinneringen in een bestand dat een nieuwere versie heeft opgeslagen: {0}. Werk Automation Portal bij om ze te zien.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Je opgeslagen sleutels zijn leesbaar, dus opnieuw beginnen is niet nodig.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": dit item is intussen verwijderd op een andere pc of door een ander programma, dus je wijziging is niet opgeslagen.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>De map van je bibliotheek is niet gevonden, dus je snelkoppelingen kunnen niet worden getoond en er wordt niets opgeslagen. Sluit het station weer aan of zet de map terug, of kies in Alle snelkoppelingen wat je wilt doen.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>De map van je bibliotheek is terug, maar de inhoud is anders. Wat hier eerst was, is bewaard: gewijzigde snelkoppelingen in de versiegeschiedenis, ontbrekende in Onlangs verwijderd.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>De andere lijsten zijn bewaard als {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Iets in "{0}" is hier en elders tegelijk gewijzigd. Je wijziging is opgeslagen. De andere versie is bewaard als "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" is hier en elders tegelijk gewijzigd. Je wijziging is opgeslagen. De andere versie staat in de versiegeschiedenis.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" is intussen elders gewijzigd en die versie kon niet worden bewaard. Je wijziging is daarom nog niet opgeslagen. Probeer het zo opnieuw.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows kan je opgeslagen sleutels nu niet ontgrendelen, dus Automation Portal wijzigt ze niet. Meld je opnieuw aan of maak verbinding met het bedrijfsnetwerk en probeer het opnieuw.</value></data>
 </root>

@@ -25,6 +25,8 @@ public static class LibraryBackup
         if (IsInside(target, library) || IsInside(RealPath(target), RealPath(library)))
             throw new LibraryException("Choose a folder outside your library for the backup.");
 
+        // Not an empty backup that looks like a good one.
+        if (paths.LibraryMustExist && !Directory.Exists(library)) throw new LibraryException(Strings.Get("StoreGuard_LibraryMissing"));
         var files = new List<(string Path, string Entry)>();
         try
         {

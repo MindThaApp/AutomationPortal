@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Le automazioni sono in pausa su questo PC, perché "{0}" è stato salvato da una versione più recente di Automation Portal. Aggiorna Automation Portal per usarle qui.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Promemoria scaduti in un file salvato da una versione più recente: {0}. Aggiorna Automation Portal per vederli.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Le chiavi salvate sono leggibili, quindi non serve ricominciare.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": questo elemento è stato eliminato nel frattempo su un altro PC o da un altro programma, quindi la tua modifica non è stata salvata.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>La cartella della libreria non è stata trovata, quindi le scorciatoie non possono essere mostrate e non viene salvato nulla. Ricollega l'unità o rimetti la cartella al suo posto, oppure scegli cosa fare in Tutte le scorciatoie.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>La cartella della libreria è tornata, ma il contenuto è diverso. Ciò che c'era prima è conservato: le scorciatoie modificate nella cronologia versioni, quelle mancanti in Eliminati di recente.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Gli altri elenchi sono conservati come {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Qualcosa in "{0}" è stato modificato qui e altrove nello stesso momento. La tua modifica è salvata. L'altra versione è stata conservata come "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" è stato modificato qui e altrove nello stesso momento. La tua modifica è salvata. L'altra versione è nella cronologia versioni.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" è stato modificato altrove nel frattempo e non è stato possibile conservare quella versione. La tua modifica non è quindi ancora salvata. Riprova tra un attimo.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows non può sbloccare le chiavi salvate in questo momento, quindi Automation Portal non le modificherà. Accedi di nuovo o collegati alla rete aziendale e riprova.</value></data>
 </root>

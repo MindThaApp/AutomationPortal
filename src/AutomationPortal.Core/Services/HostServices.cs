@@ -129,7 +129,14 @@ public sealed class LibraryException : Exception
 {
     public LibraryException(string message) : base(message) { }
     public LibraryException(string message, Exception inner) : base(message, inner) { }
+    /// <summary>Nothing was saved because something else changed the same item since; the library has that version now.</summary>
+    public bool ChangedMeanwhile { get; init; }
+    /// <summary>With <see cref="ChangedMeanwhile"/>: the item was deleted. Saving it as a new one is up to the person.</summary>
+    public bool ItemDeleted { get; init; }
 }
+
+/// <summary>What a save replaced: somebody else's version of the item, and the name under which the file that holds it was kept.</summary>
+public sealed record ReplacedItem<T>(string CopyName, T Other);
 
 /// <summary>
 /// The shortcut library. Returned <see cref="Shortcut"/> objects are shared: treat them as read-only,
@@ -165,6 +172,19 @@ public interface IShortcutLibrary
     /// <summary>Returns <c>.autoportal</c> file text for the shortcut.</summary>
     string Export(Guid id);
     event EventHandler<LibraryChangedEventArgs>? Changed;
+    /// <summary>
+    /// Saves an edit of an item that was open for a while. <paramref name="basedOn"/> is the item as it was when the edit began. When the
+    /// library has another version by now, the edit is refused (<see cref="LibraryException.ChangedMeanwhile"/>), or, with
+    /// <paramref name="keepOther"/>, saved after the other version was kept under a name of its own; that is what comes back. An item that
+    /// was deleted meanwhile is always refused.
+    /// </summary>
+    ReplacedItem<Snippet>? SaveSnippet(Snippet snippet, Snippet basedOn, bool keepOther) { SaveSnippet(snippet); return null; }
+    /// <inheritdoc cref="SaveSnippet(Snippet, Snippet, bool)"/>
+    ReplacedItem<Automation>? SaveAutomation(Automation automation, Automation basedOn, bool keepOther) { SaveAutomation(automation); return null; }
+    /// <inheritdoc cref="SaveSnippet(Snippet, Snippet, bool)"/>
+    ReplacedItem<ShortcutFolder>? SaveFolder(ShortcutFolder folder, ShortcutFolder basedOn, bool keepOther) { SaveFolder(folder); return null; }
+    /// <summary>Saves an edit of a shortcut that was open for a while. Another version saved meanwhile is put in its version history first, and comes back.</summary>
+    ReplacedItem<Shortcut>? Save(Shortcut shortcut, Shortcut basedOn) { Save(shortcut); return null; }
     /// <summary>Why that part of the library can't be changed right now, in one plain sentence; null when it can. For turning off what couldn't be saved.</summary>
     string? WhyReadOnly(LibraryChange what) => null;
 }

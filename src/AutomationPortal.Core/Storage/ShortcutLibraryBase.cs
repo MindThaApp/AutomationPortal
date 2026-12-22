@@ -164,6 +164,28 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
     /// </summary>
     private protected virtual void PrepareListChange(LibraryChange list, Guid id) { }
 
+    /// <summary>Keeps the file that holds somebody else's version of an item under a name of its own, before an edit replaces it. Throws when it can't. Returns the name.</summary>
+    private protected virtual string KeepReplaced(LibraryChange list) => "";
+
+    /// <summary>Puts somebody else's version of a shortcut in its version history, before an edit replaces it. Throws when it can't.</summary>
+    private protected virtual string KeepReplaced(Shortcut other) => "";
+
+    private protected static LibraryException DeletedElsewhere(string label) => new(Strings.Format("StoreGuard_DeletedElsewhere", label)) { ChangedMeanwhile = true, ItemDeleted = true };
+    private protected static LibraryException ChangedElsewhere(string label) => new(Strings.Format("StoreGuard_ChangedElsewhere", label)) { ChangedMeanwhile = true };
+
+    /// <summary>
+    /// The first half of saving an edit that was open for a while: brings the list up to date and compares the item with what the edit began
+    /// from. Null when nobody else changed it.
+    /// </summary>
+    private ReplacedItem<T>? Compare<T>(LibraryChange list, Guid id, string label, T basedOn, bool keepOther, Func<T?> inLibrary) where T : class
+    {
+        try { PrepareListChange(list, id); }
+        catch (LibraryException ex) when (ex.ChangedMeanwhile) { /* the library has the other version now: compared below */ }
+        var other = inLibrary() ?? throw DeletedElsewhere(label);
+        if (AutomationPortalJson.Serialize(other) == AutomationPortalJson.Serialize(basedOn)) return null;
+        return keepOther ? new(KeepReplaced(list), other) : throw ChangedElsewhere(label);
+    }
+
     /// <summary>Runs an action under the lock, then raises <see cref="Changed"/> for anything that was read again meanwhile, also when the action failed.</summary>
     private protected void Locked(Action action)
     {
@@ -209,6 +231,25 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
         Locked(() => SaveLocked(shortcut));
         RaiseChanged(LibraryChange.Shortcuts);
     }
+
+    public ReplacedItem<Shortcut>? Save(Shortcut shortcut, Shortcut basedOn)
+    {
+        ReplacedItem<Shortcut>? replaced = null;
+        Locked(() =>
+        {
+            CheckVersion(shortcut);
+            try { CheckCanPersist(shortcut); }
+            catch (LibraryException ex) when (ex.ChangedMeanwhile) { /* the library has the other version now: compared below */ }
+            if (ShortcutMap.TryGetValue(shortcut.Id, out var other) && !SameContent(other, basedOn)) replaced = new(KeepReplaced(other), other);
+            SaveLocked(shortcut);
+        });
+        RaiseChanged(LibraryChange.Shortcuts);
+        return replaced;
+    }
+
+    /// <summary>The place in the library and the save time don't count: they change without anyone editing the shortcut.</summary>
+    private static bool SameContent(Shortcut a, Shortcut b) => ContentHash(a) == ContentHash(b);
+    private static string ContentHash(Shortcut s) => ShortcutVersions.ContentHash(System.Text.Encoding.UTF8.GetBytes(AutomationPortalJson.Serialize(s)));
 
     public void SaveMany(IEnumerable<Shortcut> shortcuts)
     {
@@ -271,11 +312,29 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
         Locked(() =>
         {
             PrepareListChange(LibraryChange.Folders, copy.Id);
-            var before = FolderList;
-            FolderList = With(before, copy, f => f.Id == copy.Id);
-            try { PersistFolders(); } catch { FolderList = before; throw; }
+            Put(copy);
         });
         RaiseChanged(LibraryChange.Folders);
+    }
+
+    public ReplacedItem<ShortcutFolder>? SaveFolder(ShortcutFolder folder, ShortcutFolder basedOn, bool keepOther)
+    {
+        var copy = AutomationPortalJson.Clone(folder);
+        ReplacedItem<ShortcutFolder>? replaced = null;
+        Locked(() =>
+        {
+            replaced = Compare(LibraryChange.Folders, copy.Id, copy.Name, basedOn, keepOther, () => FolderList.Find(f => f.Id == copy.Id));
+            Put(copy);
+        });
+        RaiseChanged(LibraryChange.Folders);
+        return replaced;
+    }
+
+    private void Put(ShortcutFolder copy)
+    {
+        var before = FolderList;
+        FolderList = With(before, copy, f => f.Id == copy.Id);
+        try { PersistFolders(); } catch { FolderList = before; throw; }
     }
 
     public void DeleteFolder(Guid id)
@@ -303,11 +362,29 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
         Locked(() =>
         {
             PrepareListChange(LibraryChange.Automations, copy.Id);
-            var before = AutomationList;
-            AutomationList = With(before, copy, a => a.Id == copy.Id);
-            try { PersistAutomations(); } catch { AutomationList = before; throw; }
+            Put(copy);
         });
         RaiseChanged(LibraryChange.Automations);
+    }
+
+    public ReplacedItem<Automation>? SaveAutomation(Automation automation, Automation basedOn, bool keepOther)
+    {
+        var copy = automation.Clone();
+        ReplacedItem<Automation>? replaced = null;
+        Locked(() =>
+        {
+            replaced = Compare(LibraryChange.Automations, copy.Id, "automations.json", basedOn, keepOther, () => AutomationList.Find(a => a.Id == copy.Id));
+            Put(copy);
+        });
+        RaiseChanged(LibraryChange.Automations);
+        return replaced;
+    }
+
+    private void Put(Automation copy)
+    {
+        var before = AutomationList;
+        AutomationList = With(before, copy, a => a.Id == copy.Id);
+        try { PersistAutomations(); } catch { AutomationList = before; throw; }
     }
 
     public void DeleteAutomation(Guid id)
@@ -331,11 +408,29 @@ public abstract class ShortcutLibraryBase : IShortcutLibrary
         Locked(() =>
         {
             PrepareListChange(LibraryChange.Snippets, copy.Id);
-            var before = SnippetList;
-            SnippetList = With(before, copy, s => s.Id == copy.Id);
-            try { PersistSnippets(); } catch { SnippetList = before; throw; }
+            Put(copy);
         });
         RaiseChanged(LibraryChange.Snippets);
+    }
+
+    public ReplacedItem<Snippet>? SaveSnippet(Snippet snippet, Snippet basedOn, bool keepOther)
+    {
+        var copy = snippet.Clone();
+        ReplacedItem<Snippet>? replaced = null;
+        Locked(() =>
+        {
+            replaced = Compare(LibraryChange.Snippets, copy.Id, copy.Abbreviation, basedOn, keepOther, () => SnippetList.Find(s => s.Id == copy.Id));
+            Put(copy);
+        });
+        RaiseChanged(LibraryChange.Snippets);
+        return replaced;
+    }
+
+    private void Put(Snippet copy)
+    {
+        var before = SnippetList;
+        SnippetList = With(before, copy, s => s.Id == copy.Id);
+        try { PersistSnippets(); } catch { SnippetList = before; throw; }
     }
 
     public void DeleteSnippet(Guid id)

@@ -31,6 +31,7 @@ public static class DataRemoval
             ("app-ui.json", Path.Combine(p.RoamingRoot, "app-ui.json"), false),
             ("reminders.json", p.RemindersFile, false),
             ("saved-values.json", p.SavedValuesFile, false),
+            ("ai-providers.json", Path.Combine(p.RoamingRoot, "ai-providers.json"), false),
             ("Deleted", p.DeletedFolder, true),
             ("Versions", p.VersionsFolder, true),
             ("history", p.HistoryFolder, true),
@@ -137,6 +138,22 @@ public static class DataRemoval
         return p.Length > r.Length && p.StartsWith(r, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>What the app puts after a file's name when it keeps a copy of it: the reason, the time, and a number when that was taken.</summary>
+    private static readonly System.Text.RegularExpressions.Regex CopySuffix =
+        new(@"^\.(corrupt|before-damage|before-return|replaced|newer-v[0-9]{1,9})-[0-9]{8}-[0-9]{6}( \([0-9]{1,3}\))?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+    private static readonly System.Text.RegularExpressions.Regex KeysSuffix =
+        new(@"^(\.bak)?(\.unreadable-[0-9]{8}-[0-9]{6}( \([0-9]{1,3}\))?)?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>Files right beside <paramref name="path"/> whose whole name is its name plus a suffix the app itself makes. Anything else that only looks similar isn't one.</summary>
+    private static List<string> Beside(string path, System.Text.RegularExpressions.Regex suffix)
+    {
+        var folder = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var name = Path.GetFileName(path);
+        if (!Directory.Exists(folder)) return new();
+        return Directory.EnumerateFiles(folder).Where(f => Path.GetFileName(f) is var n && n.StartsWith(name, StringComparison.OrdinalIgnoreCase) && suffix.IsMatch(n[name.Length..]))
+            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
     /// <summary>A folder name that doesn't exist yet: "Automation Portal backup 2026-12-05", then "... (2)", "... (3)".</summary>
     internal static string UniqueBackupFolder(string parent, DateTime now)
     {
@@ -212,7 +229,12 @@ public static class DataRemoval
         var legacy = LegacyFolders(paths, roamingParent ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), localParent ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         var targets = Targets(paths, legacy, kept);
         if (Directory.Exists(paths.LogsFolder)) kept.Add($"The log files in {paths.LogsFolder} were left in place because the app is writing to them. Delete that folder by hand if you want them gone.");
-        if (File.Exists(paths.SecretsFile)) kept.Add("Saved keys (secrets.dat) were not copied or removed. They are encrypted for this PC only; delete the file by hand if you want them gone.");
+        try
+        {
+            foreach (var keys in Beside(paths.SecretsFile, KeysSuffix))
+                kept.Add($"Saved keys ({Path.GetFileName(keys)}) were not copied or removed. They are encrypted for this PC only; delete the file by hand if you want them gone.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { kept.Add($"Saved keys were not copied or removed, and the files in {paths.RoamingRoot} couldn't be listed ({ex.Message})."); }
 
         // 1. List what exists. Links and junctions are never followed or copied.
         var plan = new List<(string Source, string RelName)>();
@@ -257,7 +279,10 @@ public static class DataRemoval
             }
             else
             {
-                foreach (var (file, rel) in new[] { (path, name), (path + ".bak", name + ".bak") })
+                var files = new List<(string, string)> { (path, name), (path + ".bak", name + ".bak") };
+                try { foreach (var copy in Beside(path, CopySuffix)) files.Add((copy, name + Path.GetFileName(copy)[Path.GetFileName(path).Length..])); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problems.Add($"Couldn't list the copies beside {path}: {ex.Message}"); }
+                foreach (var (file, rel) in files)
                 {
                     if (!File.Exists(file)) continue;
                     if (ChainHasLink(file, paths, legacy)) { kept.Add($"{file} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }

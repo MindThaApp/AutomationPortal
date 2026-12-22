@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>您的自動化已在此電腦上暫停，因為「{0}」是由較新版本的 Automation Portal 儲存的。若要在此使用，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>較新版本儲存的檔案中有 {0} 個逾期提醒。若要查看，請更新 Automation Portal。</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>您儲存的金鑰可以讀取，無需重新開始。</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>「{0}」：此項目同時在另一部電腦上或被其他程式刪除，因此您的變更未儲存。</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>找不到您的資料庫資料夾，因此無法顯示捷徑，也不會儲存任何內容。請重新連接磁碟機或將資料夾放回原處，或在「所有捷徑」中選擇如何處理。</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>資料庫資料夾已恢復，但內容不同。先前的內容已保留：有變更的捷徑在版本歷程記錄中，缺少的在「最近刪除」中。</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>其他清單已保留為 {0}。</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>「{0}」中的內容在此處和別處同時被變更。您的變更已儲存。另一個版本已保留為「{1}」。</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>「{0}」在此處和別處同時被變更。您的變更已儲存。另一個版本在其版本歷程記錄中。</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>「{0}」同時在別處被變更，且無法保留該版本，因此您的變更尚未儲存。請稍後再試。</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows 目前無法解鎖您儲存的金鑰，因此 Automation Portal 不會變更它們。請重新登入或連線到公司網路，然後再試一次。</value></data>
 </root>
