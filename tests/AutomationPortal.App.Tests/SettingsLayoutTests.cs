@@ -64,7 +64,7 @@ public class SettingsLayoutTests
     public void Each_appearance_box_has_a_choice_for_every_setting_value_and_shows_it_after_load()
     {
         var xaml = Xaml();
-        if (xaml is null) return;
+        Assert.NotNull(xaml);
         var accent = Tags(xaml, "AccentBox"); var material = Tags(xaml, "MaterialBox"); var corners = Tags(xaml, "CornerBox"); var density = Tags(xaml, "DensityBox");
         var motion = Tags(xaml, "MotionBox"); var tiles = Tags(xaml, "TileLookBox");
         Assert.Contains("Windows", accent);
@@ -106,7 +106,7 @@ public class SettingsLayoutTests
     public void The_page_shows_each_setting_exactly_once_inside_its_section()
     {
         var xaml = Xaml();
-        if (xaml is null) return;   // the page source isn't beside the test run
+        Assert.NotNull(xaml);   // the page source must be beside the test run
 
         // Every card on the page is in the list, and every listed card is on the page.
         var cards = Regex.Matches(xaml, @"Text=""([^""]+)"" Style=""\{StaticResource CardTitle\}""").Select(m => m.Groups[1].Value).ToList();
