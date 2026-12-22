@@ -1609,16 +1609,16 @@
     <value>Nadal tam są: {0} i jeszcze {1}.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Uruchomienie zostało przerwane podczas zastępowania „{0}” w {1}. Wcześniejsza wersja odzyskała swoją nazwę.</value>
+    <value>Zastępowanie nie zakończyło się prawidłowo. Wcześniejsza wersja „{0}” w {1} odzyskała swoją nazwę.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Uruchomienie zostało przerwane podczas zastępowania „{0}” w {1}. Wcześniejsza wersja jest tutaj: {2}.</value>
+    <value>Zastępowanie nie zakończyło się prawidłowo. Wcześniejsza wersja „{0}” w {1} jest teraz tutaj: {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>To uruchomienie wysłało do Kosza więcej, niż się w nim mieści, więc system Windows mógł już trwale usunąć pierwsze elementy. Sprawdź teraz Kosz, jeśli nadal ich potrzebujesz.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>Nie usunięto {0} z {1} elementów:</value>
+    <value>Nie potwierdzono, że w Koszu jest {0} z {1} elementów:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>„{0}” z {1} zniknął, ale system Windows nie potwierdził, że trafił do Kosza. Poszukaj go tam.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>W Koszu nazywa się „{0}”. Przywróć go, a potem zmień nazwę na „{1}”.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>Skopiowano „{0}” do „{1}”. Oryginał zmienił nazwę albo został przeniesiony lub usunięty podczas przenoszenia, więc nie ma go już w „{2}”.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>Przeniesiono „{0}” do „{1}”. Łącza nie są przenoszone, więc zostały w „{2}”.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>Przeniesiono „{0}” do „{1}”. W „{2}” zostały tylko puste foldery; jeden z nich może być otwarty w innym programie.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>To uruchomienie już przeniosło „{0}” do „{1}”. To, co musiało zostać, pozostawiono na miejscu.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>„{0}” to tylko pozostałość po wcześniejszym przeniesieniu, więc nie zastępuje pełnego folderu. Trafia obok niego jako „{1}”.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>Wcześniejsza wersja „{0}” w {1} nadal ma nazwę tymczasową, ponieważ jest otwarta w innym programie. Jest tutaj: {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Kopia nie została ukończona i może być niepełna. Jest tutaj: {0}. Usuń ją samodzielnie, jeśli jej nie potrzebujesz.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>Uruchomienie anulowano, zanim doszło do kolejnych elementów: {0}.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>„{0}” przeniesiono z {1} tylko częściowo. Elementy, które tam zostały: {2}. Jeśli chcesz, przenieś resztę z powrotem samodzielnie.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>„{0}” w {1} zawiera to, co tam przeniesiono, więc pozostaje bez zmian.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Nie znaleziono.</value>

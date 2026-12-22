@@ -1609,16 +1609,16 @@
     <value>ما زال هناك: {0} و{1} غيرها.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>توقف تشغيل أثناء استبدال '{0}' في {1}. استعاد الإصدار السابق اسمه.</value>
+    <value>لم تنته عملية استبدال كما يجب. استعاد الإصدار السابق من '{0}' في {1} اسمه.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>توقف تشغيل أثناء استبدال '{0}' في {1}. الإصدار السابق موجود في {2}.</value>
+    <value>لم تنته عملية استبدال كما يجب. الإصدار السابق من '{0}' في {1} موجود الآن في {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>أرسل هذا التشغيل إلى سلة المحذوفات أكثر مما تتسع له، لذلك ربما أزال Windows العناصر الأولى نهائيًا. تحقق من سلة المحذوفات الآن إذا كنت لا تزال بحاجة إليها.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>لم يُحذف {0} من {1} من العناصر:</value>
+    <value>لم يتأكد وجود {0} من {1} من العناصر في سلة المحذوفات:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' من {1} لم يعد موجودًا، لكن Windows لم يؤكد أنه ذهب إلى سلة المحذوفات. ابحث عنه هناك.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>اسمه في سلة المحذوفات '{0}'. استعده، ثم أعد تسميته إلى '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>نُسخ '{0}' إلى '{1}'. أُعيدت تسمية الأصل أو نُقل أو حُذف أثناء النقل، لذلك لم يعد في '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>نُقل '{0}' إلى '{1}'. لا تُنقل الروابط، لذلك بقيت في '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>نُقل '{0}' إلى '{1}'. لم يبق في '{2}' سوى مجلدات فارغة، وقد يكون أحدها مفتوحًا في برنامج آخر.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>نقل هذا التشغيل '{0}' إلى '{1}' من قبل. وما كان لا بد أن يبقى تُرك في مكانه.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' هو فقط ما تبقى من عملية نقل سابقة، لذلك لا يحل محل المجلد الكامل. يوضع بجانبه باسم '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>ما زال للإصدار السابق من '{0}' في {1} اسم مؤقت لأن برنامجًا آخر يفتحه. موجود في {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>لم تكتمل عملية نسخ وقد تكون النسخة ناقصة. موجودة في {0}. احذفها بنفسك إذا لم تكن بحاجة إليها.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>أُلغي التشغيل قبل الوصول إلى {0} أخرى.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>نُقل '{0}' من {1} جزئيًا فقط. العناصر التي بقيت هناك: {2}. أعد الباقي بنفسك إذا أردت.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' في {1} يحتوي على ما نُقل إليه، لذلك تُرك كما هو.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>غير موجود.</value>

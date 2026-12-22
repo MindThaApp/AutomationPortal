@@ -1609,16 +1609,16 @@
     <value>Hâlâ orada: {0} ve {1} tane daha.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>{1} içindeki '{0}' değiştirilirken bir çalıştırma yarıda kesildi. Önceki sürüm adını geri aldı.</value>
+    <value>Bir değiştirme düzgün sonlanmadı. {1} içindeki '{0}' dosyasının önceki sürümü adını geri aldı.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>{1} içindeki '{0}' değiştirilirken bir çalıştırma yarıda kesildi. Önceki sürüm şurada: {2}.</value>
+    <value>Bir değiştirme düzgün sonlanmadı. {1} içindeki '{0}' dosyasının önceki sürümü artık şurada: {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Bu çalıştırma Geri Dönüşüm Kutusu'na sığabileceğinden fazlasını gönderdi, bu yüzden Windows ilk öğeleri kalıcı olarak silmiş olabilir. Onlara hâlâ ihtiyacınız varsa Geri Dönüşüm Kutusu'na şimdi bakın.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{1} öğeden {0} tanesi silinmedi:</value>
+    <value>{1} öğeden {0} tanesinin Geri Dönüşüm Kutusu'nda olduğu doğrulanmadı:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>{1} içindeki '{0}' artık yok, ancak Windows Geri Dönüşüm Kutusu'na gittiğini doğrulamadı. Orada arayın.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>Geri Dönüşüm Kutusu'ndaki adı '{0}'. Geri yükleyin, sonra adını '{1}' yapın.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>'{0}', '{1}' konumuna kopyalandı. Asıl dosya taşıma sırasında yeniden adlandırıldı, taşındı ya da silindi, bu yüzden artık '{2}' içinde değil.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>'{0}', '{1}' konumuna taşındı. Bağlantılar taşınmaz, bu yüzden '{2}' içinde kaldı.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>'{0}', '{1}' konumuna taşındı. '{2}' içinde yalnızca boş klasörler kaldı; biri başka bir programda açık olabilir.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Bu çalıştırma '{0}' klasörünü zaten '{1}' konumuna taşıdı. Kalması gerekenler olduğu yerde bırakıldı.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' yalnızca önceki bir taşımadan kalanlar, bu yüzden tam klasörün yerini almaz. Yanına '{1}' olarak konur.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>{1} içindeki '{0}' dosyasının önceki sürümü başka bir programda açık olduğu için hâlâ geçici bir ada sahip. Şurada: {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Bir kopya tamamlanmadı ve eksik olabilir. Şurada: {0}. Gerekmiyorsa kendiniz silin.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>Çalıştırma, {0} öğeye daha geçmeden iptal edildi.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}', {1} konumundan yalnızca kısmen taşındı. Orada kalan öğe sayısı: {2}. İsterseniz gerisini kendiniz geri taşıyın.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} içindeki '{0}' oraya taşınanları içeriyor, bu yüzden olduğu gibi bırakılır.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Bulunamadı.</value>

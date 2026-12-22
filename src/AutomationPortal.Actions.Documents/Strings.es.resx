@@ -1609,16 +1609,16 @@
     <value>Siguen allí: {0} y {1} más.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Una ejecución se interrumpió mientras reemplazaba '{0}' en {1}. La versión anterior ha recuperado su nombre.</value>
+    <value>Un reemplazo no terminó bien. La versión anterior de '{0}' en {1} ha recuperado su nombre.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Una ejecución se interrumpió mientras reemplazaba '{0}' en {1}. La versión anterior está en {2}.</value>
+    <value>Un reemplazo no terminó bien. La versión anterior de '{0}' en {1} está ahora en {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Esta ejecución ha enviado a la Papelera de reciclaje más de lo que cabe, así que Windows puede haber eliminado ya los primeros elementos de forma definitiva. Revisa la Papelera ahora si todavía los necesitas.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>No se han eliminado {0} de {1} elementos:</value>
+    <value>No se ha confirmado que {0} de {1} elementos estén en la Papelera de reciclaje:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' de {1} ya no está, pero Windows no ha confirmado que fuera a la Papelera de reciclaje. Búscalo allí.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>En la Papelera de reciclaje se llama '{0}'. Restáuralo y cámbiale el nombre a '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>Se ha copiado '{0}' en '{1}'. El original se cambió de nombre, se movió o se eliminó durante el traslado, así que ya no está en '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>Se ha movido '{0}' a '{1}'. Los enlaces no se mueven, así que siguen en '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>Se ha movido '{0}' a '{1}'. En '{2}' solo quedan carpetas vacías; puede que una esté abierta en otro programa.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Esta ejecución ya movió '{0}' a '{1}'. Lo que tuvo que quedarse se ha dejado donde está.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' es solo lo que quedó de un traslado anterior, así que no reemplaza la carpeta completa. Va a su lado como '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>La versión anterior de '{0}' en {1} sigue con un nombre temporal porque otro programa la tiene abierta. Está en {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Una copia no se terminó y puede estar incompleta. Está en {0}. Elimínala tú si no la necesitas.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>La ejecución se canceló antes de llegar a {0} más.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' se movió desde {1} solo en parte. Elementos que se quedaron allí: {2}. Devuelve tú el resto si quieres.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' en {1} contiene lo que se movió allí, así que se deja como está.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>No encontrado.</value>

@@ -1609,16 +1609,16 @@
     <value>아직 남아 있음: {0} 외 {1}개.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>{1}의 '{0}'을(를) 바꾸는 중에 실행이 중단되었습니다. 이전 버전이 원래 이름을 되찾았습니다.</value>
+    <value>바꾸기가 제대로 끝나지 않았습니다. {1}의 '{0}' 이전 버전이 원래 이름을 되찾았습니다.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>{1}의 '{0}'을(를) 바꾸는 중에 실행이 중단되었습니다. 이전 버전은 {2}에 있습니다.</value>
+    <value>바꾸기가 제대로 끝나지 않았습니다. {1}의 '{0}' 이전 버전은 이제 {2}에 있습니다.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>이번 실행에서 휴지통 용량보다 많은 항목을 보냈으므로 Windows가 처음 항목을 이미 영구 삭제했을 수 있습니다. 아직 필요하면 지금 휴지통을 확인하세요.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{1}개 중 {0}개 항목이 삭제되지 않았습니다:</value>
+    <value>{1}개 중 {0}개 항목이 휴지통에 있는지 확인되지 않았습니다:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>{1}의 '{0}'이(가) 사라졌지만 휴지통으로 이동했는지 Windows에서 확인하지 못했습니다. 휴지통에서 찾아보세요.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>휴지통에서의 이름은 '{0}'입니다. 복원한 다음 이름을 '{1}'(으)로 바꾸세요.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>'{0}'을(를) '{1}'(으)로 복사했습니다. 이동 중에 원본의 이름이 바뀌거나 이동 또는 삭제되어 더 이상 '{2}'에 없습니다.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>'{0}'을(를) '{1}'(으)로 이동했습니다. 링크는 이동하지 않으므로 '{2}'에 남았습니다.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>'{0}'을(를) '{1}'(으)로 이동했습니다. '{2}'에는 빈 폴더만 남아 있으며, 그중 하나가 다른 프로그램에서 열려 있을 수 있습니다.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>이번 실행에서 '{0}'을(를) 이미 '{1}'(으)로 이동했습니다. 남아야 했던 항목은 그대로 두었습니다.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}'은(는) 이전 이동에서 남은 부분일 뿐이므로 전체 폴더를 바꾸지 않습니다. 그 옆에 '{1}'(으)로 놓입니다.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>{1}의 '{0}' 이전 버전은 다른 프로그램에서 열려 있어 아직 임시 이름입니다. 위치: {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>복사가 완료되지 않아 불완전할 수 있습니다. 위치: {0}. 필요하지 않으면 직접 삭제하세요.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>나머지 {0}개를 처리하기 전에 실행이 취소되었습니다.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}'은(는) {1}에서 일부만 이동되었습니다. 그곳에 남은 항목: {2}. 원하면 나머지를 직접 되돌려 놓으세요.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1}의 '{0}'에는 그곳으로 이동한 항목이 들어 있어 그대로 둡니다.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>찾을 수 없습니다.</value>
