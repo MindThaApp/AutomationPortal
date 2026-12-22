@@ -48,6 +48,28 @@ public sealed class LibraryArrivalTests : IDisposable
     }
 
     [Fact]
+    public void Folder_with_only_lists_opens_once_the_person_says_it_is_all_there()
+    {
+        using (var before = Library()) before.SaveSnippet(new Snippet { Abbreviation = ";a", Text = "a" });
+        Directory.Delete(Paths.ShortcutsFolder);
+        Assert.True(AutomationPortalPaths.HoldsOnlyLists(Paths.LibraryFolder));
+        using var lib = Library(Paths.WithLibrary(Paths.LibraryFolder));
+        Assert.Equal(LibraryFolderState.NotInFolder, lib.FolderState);
+        Assert.Empty(lib.Snippets);
+        lib.CreateLibraryFolder();
+        Assert.Equal(";a", Assert.Single(lib.Snippets).Abbreviation);
+        Assert.False(AutomationPortalPaths.HoldsOnlyLists(Paths.LibraryFolder));
+
+        var empty = Path.Combine(_root, "empty");
+        Directory.CreateDirectory(empty);
+        Assert.False(AutomationPortalPaths.HoldsOnlyLists(empty));
+        File.WriteAllText(Path.Combine(empty, "snippets.json"), "[]");
+        Assert.False(AutomationPortalPaths.HoldsOnlyLists(empty));
+        File.WriteAllText(Path.Combine(empty, "automations.json"), "[ours]");
+        Assert.False(AutomationPortalPaths.HoldsOnlyLists(empty));
+    }
+
+    [Fact]
     public void Losing_only_the_shortcuts_folder_while_running_keeps_everything_and_makes_no_new_one()
     {
         using var lib = Library();
@@ -129,16 +151,17 @@ public sealed class LibraryArrivalTests : IDisposable
     {
         var (lib, away, older, one, two) = Pulled();
         using var _ = lib;
-        lib.ArrivalWaitMs = 300;
+        Assert.Equal(5 * 60_000, lib.ArrivalWaitMs);
+        lib.ArrivalWaitMs = 500;
         Arrive(away, one);
         if (listsThere) File.WriteAllText(File_("snippets.json"), older);
         lib.Reload();
         Assert.NotNull(lib.GetById(two));
-        Thread.Sleep(400);
+        Thread.Sleep(600);
         lib.Reload();
-        // While a list is still missing too, it is given ten times as long.
+        // While a list is still missing too, it is given twice as long.
         Assert.Equal(listsThere, lib.GetById(two) is null);
-        if (!listsThere) { Thread.Sleep(3000); lib.Reload(); }
+        if (!listsThere) { Thread.Sleep(500); lib.Reload(); }
         Assert.Null(lib.GetById(two));
         var entry = Assert.Single(lib.RecentlyDeleted.List());
         Assert.True(Heard("\"Two\""));
@@ -299,6 +322,80 @@ public sealed class LibraryArrivalTests : IDisposable
         Assert.Equal(SettingsLoadProblem.None, Paths.ForSettings(new JsonSettingsStore(Paths).Current, true).SettingsProblem);
     }
 
+    /// <summary>settings.json (with a .bak that has a moved library), and an old library with an automation in the default folder.</summary>
+    private string MovedLibrary()
+    {
+        using (var old = Library()) old.SaveAutomation(new Automation { ShortcutId = Guid.NewGuid(), Trigger = new TriggerInstance { TriggerId = "time.daily" } });
+        var moved = Path.Combine(_root, "moved");
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.LibraryFolder = moved);
+        store.Update(s => s.NtfyTopic = "mine");
+        return moved;
+    }
+
+    private void AssertAsked(string proposed)
+    {
+        var store = new JsonSettingsStore(Paths);
+        var paths = Paths.ForSettings(store.Current, ranBefore: File.Exists(Paths.SettingsFile));
+        Assert.Equal(SettingsLoadProblem.Damaged, paths.SettingsProblem);   // the one the person can end by choosing
+        Assert.Equal(proposed, paths.LibraryFolder);
+        using var lib = Library(paths);
+        Assert.Empty(lib.Automations);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Settings_that_were_locked_and_turn_out_damaged_ask_for_the_library_at_the_next_start(bool lookedAgain)
+    {
+        var moved = MovedLibrary();
+        File.WriteAllText(Paths.SettingsFile, "{ \"libraryFolder\": ");
+        JsonSettingsStore store;
+        using (new FileStream(Paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None)) store = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.CantRead, store.Current.LibraryUnknown);
+        if (lookedAgain) store.TryAgain();
+        store.Update(s => s.HideStartHere = true);   // something the app saves by itself
+        Assert.Equal(SettingsLoadProblem.Damaged, store.Current.LibraryUnknown);
+        AssertAsked(moved);
+    }
+
+    [Theory]
+    [InlineData("CantRead")]
+    [InlineData("NewerVersion")]
+    public void Mark_that_only_describes_a_moment_is_never_believed_from_the_file(string mark)
+    {
+        Directory.CreateDirectory(Paths.RoamingRoot);
+        var folder = Path.Combine(_root, "moved");
+        File.WriteAllText(Paths.SettingsFile, "{ \"settingsVersion\": 1, \"libraryUnknown\": \"" + mark + "\", \"libraryFolder\": \"" + folder.Replace("\\", "\\\\") + "\" }");
+        AssertAsked(folder);
+    }
+
+    [Theory]
+    [InlineData("good")]
+    [InlineData("damaged")]
+    public void Settings_file_that_is_gone_does_not_open_an_old_default_library_while_there_is_a_bak(string bak)
+    {
+        var moved = MovedLibrary();
+        File.Delete(Paths.SettingsFile);
+        if (bak == "damaged") File.WriteAllText(Paths.SettingsFile + ".bak", "{ oops");
+        AssertAsked(bak == "good" ? moved : Paths.LibraryFolder);
+        // What was in the .bak outlives the next saves.
+        var store = new JsonSettingsStore(Paths);
+        for (var i = 0; i < 3; i++) store.Update(s => s.HideStartHere = !s.HideStartHere);
+        if (bak == "good") Assert.Equal(moved, new JsonSettingsStore(Paths).Current.LibraryFolder);
+        else Assert.Contains(Directory.GetFiles(Paths.RoamingRoot), f => File.ReadAllText(f) == "{ oops");
+        AssertAsked(bak == "good" ? moved : Paths.LibraryFolder);
+    }
+
+    [Fact]
+    public void First_run_without_settings_and_bak_makes_the_library()
+    {
+        var store = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.None, store.Current.LibraryUnknown);
+        using var lib = Library(Paths.ForSettings(store.Current, ranBefore: false));
+        Assert.False(lib.IsLibraryMissing);
+    }
+
     [Fact]
     public void Locked_settings_are_used_once_they_can_be_read()
     {
@@ -320,6 +417,19 @@ public sealed class LibraryArrivalTests : IDisposable
         Assert.Equal(LibraryFolderState.Ready, lib.FolderState);
         Assert.Equal("Mine", Assert.Single(lib.All).Name);
         lib.Save(Make("More"));
+    }
+
+    [Fact]
+    public void Reason_is_also_given_to_whoever_only_knows_the_library_by_its_interface()
+    {
+        var chosen = Path.Combine(_root, "gone");
+        using var lib = Library(Paths.WithLibrary(chosen));
+        IShortcutLibrary asked = lib;   // as every screen, the runner and the reminders do
+        foreach (var what in new[] { LibraryChange.Shortcuts, LibraryChange.Folders, LibraryChange.Automations, LibraryChange.Snippets })
+        {
+            Assert.NotNull(asked.WhyReadOnly(what));
+            Assert.Equal(lib.WhyReadOnly(what), asked.WhyReadOnly(what));
+        }
     }
 
     // ---- messages that say what is so ----------------------------------------------------------------------

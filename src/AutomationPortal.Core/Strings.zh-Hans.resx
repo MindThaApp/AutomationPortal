@@ -136,10 +136,10 @@
   <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows 现在无法解锁你保存的密钥，因此 Automation Portal 不会更改它们。请重新登录或连接到工作网络，然后重试。</value></data>
   <data name="StoreGuard_LibraryNotInFolder" xml:space="preserve"><value>库文件夹存在，但里面没有你的库。它可能仍在同步。在它恢复之前，无法保存任何内容。</value></data>
   <data name="StoreGuard_LibraryComingBack" xml:space="preserve"><value>库文件夹已恢复。等不再有新内容进入后，Automation Portal 会重新使用它。在此之前无法保存任何内容。</value></data>
-  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>库文件夹已恢复，但 Automation Portal 无法保留之前内容的副本，因此暂不使用该文件夹。请检查驱动器是否已满或为只读。</value></data>
+  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>库文件夹已恢复，但 Automation Portal 无法保留之前内容的副本，因此暂不使用该文件夹。请检查该驱动器和此电脑自身的驱动器是否已满或为只读。</value></data>
   <data name="StoreGuard_LibraryUnknownCantRead" xml:space="preserve"><value>目前无法读取你的设置，因此 Automation Portal 不知道你的库在哪里。在能够读取之前，不会运行自动化，也不会保存任何内容。请关闭正在使用 settings.json 的程序。</value></data>
   <data name="StoreGuard_LibraryUnknownNewer" xml:space="preserve"><value>你的设置由较新版本的 Automation Portal 保存，因此此版本不知道你的库在哪里。不会运行自动化，也不会保存任何内容。要在此处使用你的库，请更新 Automation Portal。</value></data>
-  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>你的设置文件已损坏，因此 Automation Portal 无法确定你的库在哪里。在“所有快捷方式”中选择它之前，不会运行自动化，也不会保存任何内容。</value></data>
+  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>你的设置文件缺失或已损坏，因此 Automation Portal 无法确定你的库在哪里。在“所有快捷方式”中选择它之前，不会运行自动化，也不会保存任何内容。</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>你的库似乎在两台电脑上同时被更改，同步应用创建了一个副本：{0}。Automation Portal 不会动它。如果缺少你保存过的内容，可能就在该副本中。</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>以下快捷方式没有随库文件夹一起恢复，现在位于“最近删除”中：{0}。</value></data>
 </root>

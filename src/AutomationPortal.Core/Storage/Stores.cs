@@ -66,9 +66,38 @@ public sealed class JsonSettingsStore : ISettingsStore
                 break;
         }
         if (LoadError is not null) StoreDiagnostics.Report(LoadError);
+        if (c.Missing && FromBackup() is { } last) return last;
         if (c.Value is not { } loaded) return new AppSettings { SettingsVersion = AppSettings.CurrentVersion, LibraryUnknown = c.Problem, LibraryFolder = c.Problem == SettingsLoadProblem.Damaged ? LastKnownLibrary() : null };
+        // "Can't be read" and "newer" were true for a moment, not for this file; only the person's choice ends the question.
+        if (loaded.LibraryUnknown != SettingsLoadProblem.None) loaded.LibraryUnknown = SettingsLoadProblem.Damaged;
         if (Migrate(loaded)) { try { Write(loaded, backup: true); } catch (IOException) { } }
         return loaded;
+    }
+
+    /// <summary>
+    /// settings.json is gone, but its .bak says this isn't a first run: go on from the settings before the last change, and ask where the
+    /// library is. Null when there is no .bak.
+    /// </summary>
+    private AppSettings? FromBackup()
+    {
+        var bak = StoreGuard.Read(_paths.SettingsFile + ".bak", AppSettings.CurrentVersion, r => r.Deserialize<AppSettings>(AutomationPortalJson.Options), VersionProperty);
+        if (bak.Missing) return null;
+        // One that can't be used here is kept: the second save from now on writes over it.
+        if (bak.Value is null && bak.Bytes is { } bytes) StoreFile.KeepCopy(_paths.SettingsFile, bytes, "before-damage");
+        var s = bak.Value ?? new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+        Migrate(s);
+        s.LibraryUnknown = SettingsLoadProblem.Damaged;
+        return s;
+    }
+
+    /// <summary>
+    /// Takes over what was read again. When the file couldn't be read at start there are only defaults in memory, so then also what it
+    /// turned out to be: going on with "can't be read" would save that as the truth.
+    /// </summary>
+    private void Adopt(AppSettings again)
+    {
+        if (LoadProblem == SettingsLoadProblem.None
+            || (_current.LibraryUnknown is SettingsLoadProblem.CantRead or SettingsLoadProblem.NewerVersion && again.LibraryUnknown != _current.LibraryUnknown)) _current = again;
     }
 
     /// <summary>Where the library was before the last change of the settings: worth proposing, not worth relying on.</summary>
@@ -83,12 +112,13 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             if (!_unreadable) return LoadProblem == SettingsLoadProblem.None;
             if (!File.Exists(_paths.SettingsFile)) return false;
-            var again = Load();
-            if (LoadProblem != SettingsLoadProblem.None) return false;
-            snapshot = _current = again;
+            var before = _current;
+            Adopt(Load());
+            if (ReferenceEquals(_current, before)) return false;
+            snapshot = _current;
         }
         Changed?.Invoke(this, snapshot);
-        return true;
+        return LoadProblem == SettingsLoadProblem.None;
     }
 
     /// <summary>Writes <see cref="_current"/>, unless the file on disk has meanwhile been saved by a newer version (then changes stay in memory from here on).</summary>
@@ -118,8 +148,7 @@ public sealed class JsonSettingsStore : ISettingsStore
             var c = StoreGuard.Read(_paths.SettingsFile, AppSettings.CurrentVersion, _ => new object(), VersionProperty);
             if (c.Missing || c.Problem is SettingsLoadProblem.CantRead or SettingsLoadProblem.Damaged || c.Hash == _known) return;
         }
-        var again = Load();
-        if (LoadProblem == SettingsLoadProblem.None) _current = again;
+        Adopt(Load());
     }
 
     /// <summary>Moves defaults forward, but only for people still on the old default. Returns true when something changed.</summary>

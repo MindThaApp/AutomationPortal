@@ -538,3 +538,6 @@ AutomationPortal.Core.LibraryFolderState.ComingBack = 3 -> AutomationPortal.Core
 AutomationPortal.Core.LibraryFolderState.CantKeep = 4 -> AutomationPortal.Core.LibraryFolderState
 AutomationPortal.Core.LibraryFolderState.SettingsUnreadable = 5 -> AutomationPortal.Core.LibraryFolderState
 static AutomationPortal.Core.AutomationPortalPaths.HoldsLibrary(string folder) -> bool
+AutomationPortal.Core.Reminder.FirstDue.get -> System.DateTimeOffset?
+AutomationPortal.Core.Reminder.FirstDue.set -> void
+static AutomationPortal.Core.AutomationPortalPaths.HoldsOnlyLists(string folder) -> bool
