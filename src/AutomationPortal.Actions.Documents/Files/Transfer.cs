@@ -378,13 +378,17 @@ public static class Transfer
     /// and afterwards only those files are removed from the original, each only if it is unchanged since it was listed. Files added
     /// or changed meanwhile, and folders that aren't empty then, stay where they are. Returns a note for the user, or null.
     /// </summary>
-    internal static string? MoveByCopy(string src, string target, Action? beforeRemovingOriginals = null)
+    /// <param name="afterCopy">Tests only: called with the staging folder before the copy is checked.</param>
+    internal static string? MoveByCopy(string src, string target, Action? beforeRemovingOriginals = null, Action<string>? afterCopy = null)
     {
         var name = Path.GetFileName(src.TrimEnd('\\', '/'));
         var listed = ListFiles(src);
         CopyDirectoryFresh(src, target, staging =>
         {
-            var missing = listed.Count(f => new FileInfo(Path.Combine(staging, f.Key)) is not { Exists: true } c || c.Length != f.Value.Length);
+            afterCopy?.Invoke(staging);
+            // Size first (cheap), then the same SHA-256 check the single-file move uses, for every copied file, before any original is touched.
+            var missing = listed.Count(f => new FileInfo(Path.Combine(staging, f.Key)) is not { Exists: true } c || c.Length != f.Value.Length
+                || !string.Equals(Sha256Hex(c.FullName), Sha256Hex(Path.Combine(src, f.Key)), StringComparison.OrdinalIgnoreCase));
             if (missing > 0)
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe2", name, missing, listed.Count));
         });
