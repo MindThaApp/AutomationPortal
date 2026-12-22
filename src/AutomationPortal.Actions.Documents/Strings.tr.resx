@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal, {1} konumunu kendi başına {0} edemez (korumalı bir klasör). Yolun ve içindeki değişkenlerin hâlâ istediğiniz yeri gösterdiğini kontrol edin.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' silinmedi: {1}. Olduğu gibi bırakıldı. Kalıcı olarak silmek için bu adımda "{2}" seçeneğini açın.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>yolu Geri Dönüşüm Kutusu için çok uzun</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>yalnızca çevrimiçi depolanıyor veya böyle dosyalar içeriyor, bu yüzden bu bilgisayardaki Geri Dönüşüm Kutusu'na gidemez</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (oradaki mevcut olan Geri Dönüşüm Kutusu'na gidemez, bu yüzden {3} olarak saklanır)</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Önceki '{0}' Geri Dönüşüm Kutusu'na gönderilemedi, bu yüzden '{1}' olarak saklandı.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>{1} içindeki '{0}' güvenle geri alınamaz: {2}. İsterseniz kendiniz silin.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Önceki sürüm şurada: {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Önceki sürüm geri geldi, ancak Windows daha yeni olanın Geri Dönüşüm Kutusu'na gittiğini doğrulamadı.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Olduğu gibi bırakıldı: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Bulunamadı.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' silinmedi. Başka bir programda açık olabilir ya da Geri Dönüşüm Kutusu'na gönderilemedi. Hiçbir şey kalıcı olarak silinmedi.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' silinmedi. Başka bir programda açık olabilir ya da bu sürücüde Geri Dönüşüm Kutusu'na gönderilemez ve siz onu tutmayı seçtiniz.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>bunu yapmaz</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' silinmedi: {1}. Kendiliğinden çalışan kısayollar bunu {2}; seçmek için kısayolu kendiniz çalıştırın.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>sürücüsünde Geri Dönüşüm Kutusu yok, bu yüzden kalıcı olarak silinir</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal'ın Geri Dönüşüm Kutusu'na sığıp sığmadığını denetleyemedi, bu yüzden kalıcı olarak silinebilir</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>bunu asla riske atmaz</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>bu sürücüde Geri Dönüşüm Kutusu yok</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>'{0}' bulunamadı. Dosyanın hâlâ var olduğunu kontrol edin.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (oradaki mevcut olan Geri Dönüşüm Kutusu'na gider)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (oradaki mevcut olan kalıcı olarak silinir: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>yenisiyle değiştirilir</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>'{0}', '{1}' konumuna taşındı, ancak bazı dosyalar '{2}' içinde kaldı ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>yenisiyle değiştirilir; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>'{1}' içindeki {0} bağlantılı klasör atlandı. Başka bir yere bağlantı ya da birleşim olduğu için içeriği kopyalanmadı.</value>

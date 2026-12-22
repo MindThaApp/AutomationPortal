@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal tidak akan {0} {1} itu sendiri (folder yang dilindungi). Pastikan jalur, dan variabel di dalamnya, masih mengarah ke yang Anda maksud.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' tidak dihapus: {1}. File dibiarkan apa adanya. Untuk menghapusnya secara permanen, aktifkan "{2}" di langkah ini.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>jalurnya terlalu panjang untuk Tong Sampah</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>hanya tersimpan online atau berisi file seperti itu, sehingga tidak dapat masuk ke Tong Sampah di PC ini</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (yang ada di sana sekarang tidak dapat masuk ke Tong Sampah, jadi disimpan sebagai {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>'{0}' yang lama tidak dapat dikirim ke Tong Sampah, jadi disimpan sebagai '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>'{0}' di {1} tidak dapat dibatalkan dengan aman: {2}. Hapus sendiri jika Anda mau.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Versi sebelumnya ada di {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Versi sebelumnya sudah kembali, tetapi Windows tidak memastikan bahwa versi yang lebih baru masuk ke Tong Sampah.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Dibiarkan apa adanya: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Tidak ditemukan.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' tidak dihapus. Mungkin sedang dibuka di program lain, atau tidak dapat dikirim ke Tong Sampah. Tidak ada yang dihapus permanen.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' tidak dihapus. Mungkin sedang dibuka di program lain, atau tidak dapat dikirim ke Tong Sampah di drive ini dan Anda memilih untuk menyimpannya.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>jangan pernah lakukan itu</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' tidak dihapus: {1}. Pintasan yang berjalan sendiri {2}. Jalankan pintasan sendiri untuk memilih.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>drive-nya tidak memiliki Tong Sampah, sehingga akan dihapus permanen</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal tidak dapat memastikan file itu muat di Tong Sampah, sehingga mungkin dihapus permanen</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>jangan pernah mengambil risiko itu</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>drive ini tidak memiliki Tong Sampah</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Tidak dapat menemukan '{0}'. Pastikan file itu masih ada.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (yang ada di sana sekarang dikirim ke Tong Sampah)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (yang ada di sana sekarang dihapus permanen: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>diganti dengan yang baru</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Memindahkan '{0}' ke '{1}', tetapi beberapa file tetap di '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>diganti dengan yang baru; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Melewati folder tertaut {0} di '{1}'. Itu adalah junction atau tautan ke tempat lain, jadi isinya tidak disalin.</value>

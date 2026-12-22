@@ -82,11 +82,11 @@ public class PreviewWebItemTests
     }
 }
 
-/// <summary>Drives without a Recycle Bin: the preview says the delete is permanent, and runs with nobody watching refuse it.</summary>
+/// <summary>Drives without a Recycle Bin: nothing is deleted there, and the preview says what is kept and why.</summary>
 public class NoRecycleBinTests
 {
     [Fact]
-    public void ReplacePlanSaysDeletePermanentlyOnADriveWithoutABin()
+    public void ReplacePlanSaysTheOldOneIsKeptOnADriveWithoutABin()
     {
         using var d = new TempDir();
         var src = d.File("in/a.txt", "new");
@@ -96,14 +96,14 @@ public class NoRecycleBinTests
         {
             var plan = new FileChangePlan();
             Transfer.Run(new[] { src }, Path.Combine(d.Path, "out"), "", ConflictMode.Replace, move: false, plan: plan, step: "Copy Files");
-            var replaced = Assert.Single(plan.Changes, c => c.Kind is PlannedChangeKind.Delete or PlannedChangeKind.Recycle);
-            Assert.Equal(PlannedChangeKind.Delete, replaced.Kind);
-            Assert.EndsWith("permanently (replaced by the new one; this drive has no Recycle Bin)", replaced.Describe());
-            Assert.DoesNotContain(plan.Changes, c => c.Describe().Contains("Recycle Bin", StringComparison.Ordinal) && c.Kind == PlannedChangeKind.Recycle);
+            Assert.Equal(new[] { PlannedChangeKind.Rename, PlannedChangeKind.Copy }, plan.Changes.Select(c => c.Kind));
+            Assert.Equal(Path.Combine(d.Path, "out", "a.txt (replaced)"), plan.Changes[0].Target);
+            Assert.Contains("its drive has no Recycle Bin", plan.Changes[0].Describe());
+            Assert.Equal(Path.Combine(d.Path, "out", "a.txt"), plan.Changes[1].Target);
 
             var preview = new List<string>();
             Transfer.Run(new[] { src }, Path.Combine(d.Path, "out"), "", ConflictMode.Replace, move: false, preview: preview);
-            Assert.Contains("deleted permanently", Assert.Single(preview));
+            Assert.Contains("it is kept as a.txt (replaced)", Assert.Single(preview));
         }
         finally { RecycleBin.TestDriveHasBin.Value = null; }
         Assert.Equal("old", File.ReadAllText(Path.Combine(d.Path, "out", "a.txt")));
@@ -116,29 +116,30 @@ public class NoRecycleBinTests
         var src = d.File("in/a.txt", "new");
         d.File("out/a.txt", "old");
         RecycleBin.TestDriveHasBin.Value = _ => true;
+        RecycleBin.TestBinSettings.Value = _ => new RecycleBin.BinSettings(false, 1024 * 1024);
         try
         {
             var plan = new FileChangePlan();
             Transfer.Run(new[] { src }, Path.Combine(d.Path, "out"), "", ConflictMode.Replace, move: false, plan: plan, step: "Copy Files");
             Assert.Contains(plan.Changes, c => c.Kind == PlannedChangeKind.Recycle);
         }
-        finally { RecycleBin.TestDriveHasBin.Value = null; }
+        finally { RecycleBin.TestDriveHasBin.Value = null; RecycleBin.TestBinSettings.Value = null; }
     }
 
     [Fact]
-    public void UnattendedDeleteOnADriveWithoutABinIsRefusedAndTouchesNothing()
+    public void DeleteOnADriveWithoutABinIsRefusedAndTouchesNothing()
     {
         using var d = new TempDir();
         var f = d.File("keep.txt", "keep");
         RecycleBin.TestDriveHasBin.Value = _ => false;
         try
         {
-            var ex = Assert.Throws<ActionException>(() => RecycleBin.Send(f, unattended: true));
+            var ex = Assert.Throws<ActionException>(() => RecycleBin.Send(f));
             Assert.Contains("no Recycle Bin", ex.Message);
-            Assert.False(RecycleBin.TrySendUnattended(f));
+            Assert.False(RecycleBin.TryRecycle(f));
             // a replaced file is kept next to the new one instead
             var aside = Transfer.MoveAside(f);
-            Transfer.DiscardAside(aside, d.Path, RecycleBin.TrySendUnattended);
+            Transfer.DiscardAside(aside, d.Path);
             Assert.Equal("keep", File.ReadAllText(Path.Combine(d.Path, "keep.txt (replaced)")));
         }
         finally { RecycleBin.TestDriveHasBin.Value = null; }
@@ -146,10 +147,10 @@ public class NoRecycleBinTests
 }
 
 /// <summary>
-/// Runs with nobody watching delete only what certainly goes to the Recycle Bin: an item too big for the bin, a bin set to
+/// Files are deleted only when they certainly go to the Recycle Bin: an item too big for the bin, a bin set to
 /// delete right away, or settings that can't be read leave the item untouched, with no prompt and nothing deleted for good.
 /// </summary>
-public class UnattendedRecycleBinCheckTests
+public class RecycleBinCheckTests
 {
     private const long MB = 1024 * 1024;
 
@@ -211,15 +212,15 @@ public class UnattendedRecycleBinCheckTests
         var shellCalls = 0;
         var ex = WithBin(new RecycleBin.BinSettings(rightAway, capacity), _ => { shellCalls++; return ShellRecycle.Outcome.Recycled; }, () =>
         {
-            var e = Assert.Throws<ActionException>(() => RecycleBin.Send(f, unattended: true));
-            Assert.False(RecycleBin.TrySendUnattended(f));
+            var e = Assert.Throws<ActionException>(() => RecycleBin.Send(f));
+            Assert.False(RecycleBin.TryRecycle(f));
             // a replaced item is kept next to the new one instead
             var aside = Transfer.MoveAside(f);
-            Transfer.DiscardAside(aside, d.Path, RecycleBin.TrySendUnattended);
+            Transfer.DiscardAside(aside, d.Path);
             return e;
         });
         Assert.Contains(expected, ex.Message);
-        Assert.Contains("Run the shortcut yourself to choose", ex.Message);
+        Assert.Contains("It was left as it is. To delete it for good, turn on \"Delete permanently", ex.Message);
         Assert.Equal(0, shellCalls);
         Assert.Equal(20_000, File.ReadAllText(Path.Combine(d.Path, "big.bin (replaced)")).Length);
     }
@@ -232,7 +233,7 @@ public class UnattendedRecycleBinCheckTests
         d.File("photos/2024/b.jpg", new string('x', 6_000));
         var folder = Path.Combine(d.Path, "photos");
         var ex = WithBin(new RecycleBin.BinSettings(false, 8192), _ => throw new InvalidOperationException("the shell must not be asked"),
-            () => Assert.Throws<ActionException>(() => RecycleBin.Send(folder, unattended: true)));
+            () => Assert.Throws<ActionException>(() => RecycleBin.Send(folder)));
         Assert.Contains("too big for the Recycle Bin", ex.Message);
         Assert.Equal(2, Directory.GetFiles(folder, "*", SearchOption.AllDirectories).Length);
     }
@@ -244,8 +245,8 @@ public class UnattendedRecycleBinCheckTests
         var f = d.File("keep.txt", "keep");
         var ex = WithBin(new RecycleBin.BinSettings(false, 100 * MB), _ => ShellRecycle.Outcome.WouldBePermanent, () =>
         {
-            Assert.False(RecycleBin.TrySendUnattended(f));
-            return Assert.Throws<ActionException>(() => RecycleBin.Send(f, unattended: true));
+            Assert.False(RecycleBin.TryRecycle(f));
+            return Assert.Throws<ActionException>(() => RecycleBin.Send(f));
         });
         Assert.Contains("can't go to the Recycle Bin, so it would be deleted for good", ex.Message);
         Assert.Equal("keep", File.ReadAllText(f));
@@ -259,8 +260,8 @@ public class UnattendedRecycleBinCheckTests
         var asked = new List<string>();
         WithBin(new RecycleBin.BinSettings(false, 100 * MB), p => { asked.Add(p); return ShellRecycle.Outcome.Recycled; }, () =>
         {
-            RecycleBin.Send(f, unattended: true);
-            Assert.True(RecycleBin.TrySendUnattended(f));
+            RecycleBin.Send(f);
+            Assert.True(RecycleBin.TryRecycle(f));
             return 0;
         });
         Assert.Equal(new[] { Path.GetFullPath(f), Path.GetFullPath(f) }, asked);
@@ -272,7 +273,7 @@ public class UnattendedRecycleBinCheckTests
         using var d = new TempDir();
         var f = d.File("open.txt", "x");
         var ex = WithBin(new RecycleBin.BinSettings(false, 100 * MB), _ => ShellRecycle.Outcome.Failed,
-            () => Assert.Throws<ActionException>(() => RecycleBin.Send(f, unattended: true)));
+            () => Assert.Throws<ActionException>(() => RecycleBin.Send(f)));
         Assert.Contains("Nothing was deleted for good", ex.Message);
         Assert.DoesNotContain("you chose", ex.Message);
     }
@@ -284,8 +285,8 @@ public class UnattendedRecycleBinCheckTests
         var f = d.File("gone.txt", "x");
         var ex = WithBin(new RecycleBin.BinSettings(false, 100 * MB), _ => ShellRecycle.Outcome.GoneUnconfirmed, () =>
         {
-            Assert.False(RecycleBin.TrySendUnattended(f));
-            return Assert.Throws<ActionException>(() => RecycleBin.Send(f, unattended: true));
+            Assert.False(RecycleBin.TryRecycle(f));
+            return Assert.Throws<ActionException>(() => RecycleBin.Send(f));
         });
         Assert.Contains("didn't confirm that it went to the Recycle Bin", ex.Message);
         Assert.DoesNotContain("Nothing was deleted for good", ex.Message);
@@ -302,8 +303,8 @@ public class UnattendedRecycleBinCheckTests
         if (cancelled) cts.Cancel();
         var ex = WithBin(new RecycleBin.BinSettings(false, 100 * MB), _ => ShellRecycle.Outcome.Unfinished, () =>
         {
-            Assert.False(RecycleBin.TrySendUnattended(f, cts.Token));
-            return Assert.Throws<ActionException>(() => RecycleBin.Send(f, unattended: true, cts.Token));
+            Assert.False(RecycleBin.TryRecycle(f, cts.Token));
+            return Assert.Throws<ActionException>(() => RecycleBin.Send(f, cts.Token));
         });
         Assert.Contains(expected, ex.Message);
         Assert.Contains("may still be moving to the Recycle Bin", ex.Message);
@@ -333,8 +334,8 @@ public class RealShellRecycleTests
             Assert.Equal(ShellRecycle.Outcome.WouldBePermanent, ShellRecycle.Send(RecycleBin.ShellPath(unc)));
             Assert.Equal("keep", File.ReadAllText(local));
 
-            Assert.False(RecycleBin.TrySendUnattended(unc));
-            var ex = Assert.Throws<ActionException>(() => RecycleBin.Send(unc, unattended: true));
+            Assert.False(RecycleBin.TryRecycle(unc));
+            var ex = Assert.Throws<ActionException>(() => RecycleBin.Send(unc));
             Assert.Contains("it can't go to the Recycle Bin, so it would be deleted for good", ex.Message);
             Assert.Equal("keep", File.ReadAllText(local));
         }
@@ -357,7 +358,10 @@ public class RealShellRecycleTests
         Assert.Equal(ShellRecycle.Outcome.Unfinished, ShellRecycle.Send(unc, CancellationToken.None, TimeSpan.Zero));
         // the shell threads still finish on their own; the delete for good stays refused
         Assert.Equal(ShellRecycle.Outcome.WouldBePermanent, ShellRecycle.Send(unc));
-        Assert.Equal("keep", File.ReadAllText(local));
+        // one of them may still have the file open for a moment
+        string? text = null;
+        SpinWait.SpinUntil(() => { try { text = File.ReadAllText(local); return true; } catch (IOException) when (File.Exists(local)) { return false; } }, TimeSpan.FromSeconds(10));
+        Assert.Equal("keep", text);
     }
 }
 

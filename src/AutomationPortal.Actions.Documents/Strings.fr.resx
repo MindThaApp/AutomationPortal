@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal ne peut pas {0} {1} lui-même (dossier protégé). Vérifiez que le chemin, ainsi que les variables qu'il contient, pointent bien vers ce que vous vouliez.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>« {0} » n'a pas été supprimé : {1}. Il a été laissé tel quel. Pour le supprimer définitivement, activez « {2} » dans cette étape.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>son chemin est trop long pour la Corbeille</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>il est stocké uniquement en ligne, ou contient des fichiers qui le sont, il ne peut donc pas aller dans la Corbeille de ce PC</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (celui qui s'y trouve ne peut pas aller dans la Corbeille, il est donc conservé sous le nom {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>L'ancien « {0} » n'a pas pu être envoyé à la Corbeille : il a été conservé sous le nom « {1} ».</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>« {0} » dans {1} ne peut pas être annulé en toute sécurité : {2}. Supprimez-le vous-même si vous le souhaitez.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>La version précédente se trouve ici : {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>La version précédente est de retour, mais Windows n'a pas confirmé que la plus récente est dans la Corbeille.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Il a été laissé tel quel : {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Introuvable.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>« {0} » n'a pas été supprimé. Il est peut-être ouvert dans un autre programme, ou il n'a pas pu être envoyé à la Corbeille. Rien n'a été supprimé définitivement.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>« {0} » n'a pas été supprimé. Il est peut-être ouvert dans un autre programme, ou il ne peut pas aller à la Corbeille sur ce lecteur et vous avez choisi de le conserver.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>ne jamais faire cela</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>« {0} » n'a pas été supprimé : {1}. Les raccourcis qui s'exécutent seuls {2}. Lancez le raccourci vous-même pour choisir.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>son lecteur n'a pas de Corbeille, il serait donc supprimé définitivement</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal n'a pas pu vérifier qu'il tient dans la Corbeille, il pourrait donc être supprimé définitivement</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>ne jamais prendre ce risque</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>ce lecteur n'a pas de Corbeille</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Impossible de trouver « {0} ». Vérifiez que le fichier existe toujours.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (celui qui s'y trouve désormais est envoyé à la Corbeille)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (celui qui s'y trouve désormais est supprimé définitivement : {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>remplacé par le nouveau</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>« {0} » déplacé vers « {1} », mais certains fichiers sont restés dans « {2} » ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>remplacé par le nouveau ; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Dossier lié {0} ignoré dans « {1} ». Il s'agit d'une jonction ou d'un lien vers un autre emplacement : son contenu n'a donc pas été copié.</value>

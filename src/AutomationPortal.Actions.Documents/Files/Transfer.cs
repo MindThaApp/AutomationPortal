@@ -13,9 +13,6 @@ public sealed record TransferResult(IReadOnlyList<string> Paths, int Skipped)
 /// <summary>Move / copy files and folders into a destination, optionally sorted into subfolders by {kind} {year} {month} {day} {ext}.</summary>
 public static class Transfer
 {
-    /// <summary>Added to a planned permanent delete that happens only because the drive has no Recycle Bin.</summary>
-    public static string NoRecycleBinNote => Strings.Get("Transfer_Note_ThisDriveHasNo");
-
     public static ConflictMode ParseMode(string id) => id.ToLowerInvariant() switch
     {
         "replace" => ConflictMode.Replace,
@@ -133,14 +130,24 @@ public static class Transfer
                 }
                 planned.Add(target);
                 var replacing = taken && mode == ConflictMode.Replace;
-                var bin = !replacing || RecycleBin.DriveHasBin(target);
+                // An old one that can't go to the Recycle Bin is kept under another name; see DiscardAside.
+                var why = replacing ? RecycleBin.Reason(RecycleBin.CheckItem(target)) : null;
+                var kept = "";
+                if (why is not null)
+                {
+                    var keptName = Path.GetFileName(target) + KeptSuffix;
+                    kept = Path.Combine(destDir, keptName);
+                    for (var n = 2; Taken(kept); n++)
+                        kept = Path.Combine(destDir, $"{Path.GetFileNameWithoutExtension(keptName)} ({n}){Path.GetExtension(keptName)}");
+                    planned.Add(kept);
+                }
                 preview?.Add(replacing
-                    ? bin ? Strings.Format("Transfer_Message_TheOneThereNow", verb, src, target)
-                          : Strings.Format("Transfer_Message_TheOneThereNow2", verb, src, target, NoRecycleBinNote)
+                    ? why is null ? Strings.Format("Transfer_Message_TheOneThereNow", verb, src, target)
+                          : Strings.Format("Transfer_Message_TheOneThereNowIsKept", verb, src, target, Path.GetFileName(kept))
                     : Strings.Format("Transfer_Message_VerbSourceTarget", verb, src, target));
                 if (replacing)
-                    plan?.Add(bin ? new PlannedChange(PlannedChangeKind.Recycle, step, target, Note: Strings.Get("Transfer_Note_ReplacedByTheNew"))
-                                  : new PlannedChange(PlannedChangeKind.Delete, step, target, Note: Strings.Format("Transfer_Note_ReplacedByTheNewOneNoBin", NoRecycleBinNote)));
+                    plan?.Add(why is null ? new PlannedChange(PlannedChangeKind.Recycle, step, target, Note: Strings.Get("Transfer_Note_ReplacedByTheNew"))
+                                  : new PlannedChange(PlannedChangeKind.Rename, step, target, kept, Note: why));
                 plan?.Add(new PlannedChange(move ? PlannedChangeKind.Move : PlannedChangeKind.Copy, step, src, target));
                 results.Add(target);
                 continue;
@@ -193,10 +200,14 @@ public static class Transfer
                 if (aside is not null) RestoreAside(aside, target, destDir);
                 throw;
             }
-            if (aside is not null) DiscardAside(aside, destDir, recycle);
+            if (aside is not null)
+            {
+                var old = DiscardAside(aside, destDir, recycle ?? (p => RecycleBin.TryRecycle(p, ct)));
+                if (OldItemNote(target, old) is { } oldNote) notes.Add(oldNote);
+                if (!RecordOld(journal, target, backup, old)) aside = null;
+            }
             if (journal is not null)
             {
-                if (aside is not null) journal.Replaced(target, backup);
                 // A move whose original stayed behind (it changed meanwhile, or couldn't be removed) left a copy, not a move.
                 if (move && !isDir && File.Exists(src))
                 {
@@ -245,18 +256,43 @@ public static class Transfer
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
+    /// <summary>What became of a replaced item: in the Recycle Bin, or still there at <see cref="KeptAt"/>; neither when it is gone without Windows confirming it.</summary>
+    internal readonly record struct OldItem(bool Recycled, string? KeptAt);
+
     /// <summary>The new item is in place; the old one goes to the Recycle Bin, or stays next to it when that isn't possible.</summary>
-    internal static void DiscardAside(string aside, string destDir, Func<string, bool>? recycle = null)
+    internal static OldItem DiscardAside(string aside, string destDir, Func<string, bool>? recycle = null)
     {
-        try { if ((recycle ?? RecycleBin.TrySend)(aside)) return; } catch (ActionException) { }
-        try { KeepAside(aside, destDir); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        try { if ((recycle ?? (p => RecycleBin.TryRecycle(p)))(aside)) return new(true, null); } catch (ActionException) { }
+        try { return new(false, KeepAside(aside, destDir)); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return new(false, File.Exists(aside) || Directory.Exists(aside) ? aside : null);
+        }
+    }
+
+    /// <summary>What the user should know about the replaced item, or null when it is in the Recycle Bin.</summary>
+    internal static string? OldItemNote(string target, OldItem old) =>
+        old.Recycled ? null
+        : old.KeptAt is { } kept ? Strings.Format("Transfer_Message_TheOldOneWasKept", Path.GetFileName(target), Path.GetFileName(kept))
+        : RecycleBin.Problem(target, ShellRecycle.Outcome.GoneUnconfirmed, CancellationToken.None);
+
+    /// <summary>
+    /// Records what really became of the replaced item, so undo offers only what it can do. True when it was recorded as replaced;
+    /// false when the old one was recorded by itself and the new one still has to be.
+    /// </summary>
+    internal static bool RecordOld(RunFileJournal? journal, string target, string? backup, OldItem old)
+    {
+        if (old.KeptAt is { } kept) { journal?.Renamed(target, kept); return false; }
+        if (!old.Recycled && backup is null) { journal?.Deleted(target); return false; }
+        journal?.Replaced(target, backup);
+        return true;
     }
 
     /// <summary>
     /// Replaces the file <paramref name="target"/> with a copy of <paramref name="src"/>. The copy is made first, then the
     /// old file is moved aside and sent to the Recycle Bin (or kept as "name (replaced)" when it can't go there).
     /// </summary>
-    internal static void ReplaceWithCopy(string src, string target, Func<string, bool>? recycle = null)
+    internal static OldItem ReplaceWithCopy(string src, string target, Func<string, bool>? recycle = null)
     {
         var destDir = Path.GetDirectoryName(Path.GetFullPath(target))!;
         var temp = target + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8];
@@ -272,7 +308,7 @@ public static class Transfer
             TryDeleteFile(temp);
             throw;
         }
-        DiscardAside(aside, destDir, recycle);
+        return DiscardAside(aside, destDir, recycle);
     }
 
     /// <summary>
@@ -297,12 +333,16 @@ public static class Transfer
         }
     }
 
-    private static void KeepAside(string aside, string destDir)
+    private const string KeptSuffix = " (replaced)";
+
+    /// <summary>Gives the item its old name with "(replaced)" and returns where it is.</summary>
+    private static string KeepAside(string aside, string destDir)
     {
         var original = Path.GetFileName(aside.TrimEnd('\\', '/'));
         var name = original[..original.LastIndexOf(".autoportal-old-", StringComparison.Ordinal)];
-        var keep = OutputTarget.UniquePath(destDir, name + " (replaced)");
+        var keep = OutputTarget.UniquePath(destDir, name + KeptSuffix);
         if (Directory.Exists(aside)) Directory.Move(aside, keep); else File.Move(aside, keep);
+        return keep;
     }
 
     private static void TryDeleteFile(string path) { try { File.Delete(path); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { } }

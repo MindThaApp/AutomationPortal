@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal no puede {0} {1} en sí (es una carpeta protegida). Comprueba que la ruta, y cualquier variable que contenga, sigan apuntando a lo que querías.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>No se ha eliminado '{0}': {1}. Se ha dejado como está. Para eliminarlo de forma definitiva, activa "{2}" en este paso.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>su ruta es demasiado larga para la Papelera de reciclaje</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>está guardado solo en línea o contiene archivos que lo están, así que no puede ir a la Papelera de reciclaje de este PC</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (el que hay ahora no puede ir a la Papelera de reciclaje, así que se conserva como {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>El '{0}' anterior no se ha podido enviar a la Papelera de reciclaje, así que se ha conservado como '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>'{0}' en {1} no se puede deshacer con seguridad: {2}. Elimínalo tú si quieres.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>La versión anterior está en {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>La versión anterior ha vuelto, pero Windows no ha confirmado que la más nueva esté en la Papelera de reciclaje.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Se ha dejado como está: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>No encontrado.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>No se ha eliminado '{0}'. Puede que esté abierto en otro programa, o que no se pueda enviar a la Papelera de reciclaje. No se ha eliminado nada de forma definitiva.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>No se ha eliminado '{0}'. Puede que esté abierto en otro programa, o que no se pueda enviar a la Papelera de reciclaje en esta unidad y hayas elegido conservarlo.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>no hacer eso nunca</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>No se ha eliminado '{0}': {1}. Los accesos directos que se ejecutan solos {2}. Ejecuta tú el acceso directo para elegir.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>su unidad no tiene Papelera de reciclaje, así que se eliminaría de forma definitiva</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal no ha podido comprobar que cabe en la Papelera de reciclaje, así que podría eliminarse de forma definitiva</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>no arriesgarse nunca</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>esta unidad no tiene Papelera de reciclaje</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>No se encuentra '{0}'. Comprueba que el archivo todavía existe.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (el que hay ahora se envía a la Papelera de reciclaje)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (el que hay ahora se elimina de forma definitiva: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>reemplazado por el nuevo</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Se ha movido '{0}' a '{1}', pero algunos archivos siguen en '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>reemplazado por el nuevo; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Se ha omitido la carpeta vinculada {0} en '{1}'. Es una unión o un vínculo a otro lugar, así que su contenido no se copió.</value>

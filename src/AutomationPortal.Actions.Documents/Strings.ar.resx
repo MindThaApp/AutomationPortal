@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>لن يقوم Automation Portal بـ{0} {1} بنفسه (مجلد محمي). تأكد من أن المسار، وأي متغيرات فيه، لا يزال يشير إلى ما قصدته.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>لم يُحذف '{0}': {1}. تُرك كما هو. لحذفه نهائيًا، شغّل "{2}" في هذه الخطوة.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>مساره أطول من أن تقبله سلة المحذوفات</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>مخزَّن على الإنترنت فقط أو يحتوي على ملفات كذلك، لذلك لا يمكن إرساله إلى سلة المحذوفات على هذا الكمبيوتر</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} ← {2} (الموجود الآن هناك لا يمكن إرساله إلى سلة المحذوفات، لذلك يُحتفظ به باسم {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>تعذّر إرسال '{0}' السابق إلى سلة المحذوفات، لذلك احتُفظ به باسم '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>لا يمكن التراجع بأمان عن '{0}' في {1}: {2}. أزله بنفسك إذا أردت.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>الإصدار السابق موجود في {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>عاد الإصدار السابق، لكن Windows لم يؤكد أن الأحدث ذهب إلى سلة المحذوفات.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>تُرك كما هو: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>غير موجود.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>لم يُحذف '{0}'. قد يكون مفتوحًا في برنامج آخر، أو تعذّر إرساله إلى سلة المحذوفات. لم يُحذف شيء نهائيًا.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>لم يُحذف '{0}'. قد يكون مفتوحًا في برنامج آخر، أو لا يمكن إرساله إلى سلة المحذوفات على هذا المحرك وقد اخترت الاحتفاظ به.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>لا تفعل ذلك أبدًا</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>لم يُحذف '{0}': {1}. الاختصارات التي تعمل من تلقاء نفسها {2}. شغّل الاختصار بنفسك لتختار.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>محركه بلا سلة محذوفات، لذلك سيُحذف نهائيًا</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>تعذّر على Automation Portal التحقق من أنه يتسع في سلة المحذوفات، لذلك قد يُحذف نهائيًا</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>لا تخاطر بذلك أبدًا</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>هذا المحرك بلا سلة محذوفات</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>تعذّر العثور على '{0}'. تأكد من أن الملف لا يزال موجودًا.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} ← {2} (الموجود الآن هناك يذهب إلى سلة المحذوفات)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} ← {2} (الموجود الآن هناك يُحذف نهائيًا: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>يُستبدل بالجديد</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>تم نقل '{0}' إلى '{1}'، لكن بقيت بعض الملفات في '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>يُستبدل بالجديد؛ {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>تم تخطي المجلد المرتبط {0} في '{1}'. إنه وصلة أو رابط إلى مكان آخر، لذلك لم يُنسخ محتواه.</value>

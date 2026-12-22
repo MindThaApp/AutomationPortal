@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal sẽ không {0} {1} (một thư mục được bảo vệ). Hãy kiểm tra đường dẫn, và các biến trong đó, vẫn trỏ đúng đến nơi bạn muốn.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' chưa được xóa: {1}. Tệp được giữ nguyên. Để xóa vĩnh viễn, hãy bật "{2}" trong bước này.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>đường dẫn của nó quá dài đối với Thùng rác</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>nó chỉ được lưu trực tuyến hoặc chứa các tệp như vậy, nên không thể vào Thùng rác trên PC này</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (tệp đang có ở đó không thể vào Thùng rác, nên được giữ lại với tên {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Không thể gửi '{0}' trước đó vào Thùng rác, nên nó được giữ lại với tên '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>Không thể hoàn tác an toàn '{0}' trong {1}: {2}. Nếu muốn, hãy tự xóa nó.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Phiên bản trước nằm tại {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Phiên bản trước đã trở lại, nhưng Windows không xác nhận rằng phiên bản mới đã vào Thùng rác.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Nó được giữ nguyên: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Không tìm thấy.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' chưa được xóa. Có thể nó đang mở trong chương trình khác, hoặc không thể vào Thùng rác. Không có gì bị xóa vĩnh viễn.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' chưa được xóa. Có thể nó đang mở trong chương trình khác, hoặc nó không thể vào Thùng rác trên ổ đĩa này và bạn đã chọn giữ lại.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>đừng bao giờ làm điều đó</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' chưa được xóa: {1}. Các phím tắt tự chạy {2}. Hãy tự chạy phím tắt để chọn.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>ổ đĩa của nó không có Thùng rác, nên sẽ bị xóa vĩnh viễn</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal không thể kiểm tra xem nó có vừa Thùng rác không, nên có thể bị xóa vĩnh viễn</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>đừng bao giờ mạo hiểm như vậy</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>ổ đĩa này không có Thùng rác</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Không tìm thấy '{0}'. Hãy kiểm tra tệp còn tồn tại không.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (tệp đang có ở đó sẽ vào Thùng rác)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (tệp đang có ở đó sẽ bị xóa vĩnh viễn: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>được thay bằng tệp mới</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Đã di chuyển '{0}' tới '{1}', nhưng một số tệp vẫn còn ở '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>được thay bằng tệp mới; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Đã bỏ qua thư mục liên kết {0} trong '{1}'. Đây là junction hoặc liên kết tới nơi khác, nên nội dung của nó không được sao chép.</value>

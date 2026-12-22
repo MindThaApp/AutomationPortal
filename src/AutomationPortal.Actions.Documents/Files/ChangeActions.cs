@@ -178,8 +178,8 @@ internal static class TransferParams
             return ContentValue.Texts(planned);
         }
         TransferResult result;
-        // With nobody watching, a replaced file on a drive without a Recycle Bin is kept as "name (replaced)" instead of the shell asking.
-        try { result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, ctx.Journal, recycle: ctx.Unattended ? p => RecycleBin.TrySendUnattended(p, ctx.CancellationToken) : null, isRetry: ctx.IsRetry); }
+        // A replaced file that can't go to the Recycle Bin is kept as "name (replaced)".
+        try { result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, ctx.Journal, isRetry: ctx.IsRetry); }
         catch (IOException ex) { throw new ActionException(Strings.Format("TransferParams_Error_CouldnTUseThe", dest, ex.Message), ex); }
         if (result.Skipped > 0) ctx.ReportProgress(Strings.Format("TransferParams_Progress_SkippedThatAlreadyExisted", result.Skipped));
         foreach (var note in result.Notes)
@@ -280,12 +280,12 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
                 if (f is FolderItem)
                 {
                     if (permanently) Directory.Delete(f.Path, true);
-                    else RecycleBin.Send(f.Path, ctx.Unattended, ctx.CancellationToken);
+                    else RecycleBin.Send(f.Path, ctx.CancellationToken);
                 }
                 else
                 {
                     if (permanently) File.Delete(f.Path);
-                    else RecycleBin.Send(f.Path, ctx.Unattended, ctx.CancellationToken);
+                    else RecycleBin.Send(f.Path, ctx.CancellationToken);
                 }
                 if (permanently) ctx.Journal.Deleted(f.Path); else ctx.Journal.Recycled(f.Path);
             }
@@ -306,8 +306,8 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
         foreach (var f in files) ProtectedPaths.Ensure(f.Path, FileVerb.Delete);
         foreach (var f in files)
             plan.Add(permanently ? new PlannedChange(PlannedChangeKind.Delete, D.Title, f.Path)
-                : RecycleBin.DriveHasBin(f.Path) ? new PlannedChange(PlannedChangeKind.Recycle, D.Title, f.Path)
-                : new PlannedChange(PlannedChangeKind.Delete, D.Title, f.Path, Note: Transfer.NoRecycleBinNote));
+                : RecycleBin.Reason(RecycleBin.CheckItem(f.Path)) is { } why ? new PlannedChange(PlannedChangeKind.Skip, D.Title, f.Path, Note: why)
+                : new PlannedChange(PlannedChangeKind.Recycle, D.Title, f.Path));
         return ContentValue.Empty;
     }
 }
@@ -407,7 +407,7 @@ public sealed class SaveFileAction : ShortcutAction
             {
                 var suggested = nameWanted.Length > 0 ? WithExtension(nameWanted, files[0].Path) : files[0].FullName;
                 var target = await ui.PickSaveFileAsync(Strings.Get("SaveFileAction_Prompt_SaveAs"), suggested, null, ctx.CancellationToken);
-                CopyTo(files[0].Path, target, true, ctx.Journal);
+                Report(ctx, CopyTo(files[0].Path, target, true, ctx.Journal, ctx.CancellationToken));
                 saved.Add(target);
                 return ContentValue.Files(saved);
             }
@@ -423,7 +423,7 @@ public sealed class SaveFileAction : ShortcutAction
                 : WithExtension(files.Count == 1 ? nameWanted : $"{nameWanted} {i + 1}", src.Path);
             fileName = ActionContext.SanitizeFileName(fileName);
             var target = replace ? Path.Combine(folder, fileName) : OutputTarget.UniquePath(folder, fileName);
-            CopyTo(src.Path, target, replace, ctx.Journal, ctx.Unattended, ctx.CancellationToken);
+            Report(ctx, CopyTo(src.Path, target, replace, ctx.Journal, ctx.CancellationToken));
             saved.Add(target);
         }
         return ContentValue.Files(saved);
@@ -432,28 +432,37 @@ public sealed class SaveFileAction : ShortcutAction
     private static string WithExtension(string name, string sourcePath) =>
         Path.HasExtension(name) ? name : name + Path.GetExtension(sourcePath);
 
-    /// <summary>Copies src to target. With <paramref name="replace"/> an existing file there goes to the Recycle Bin first; a folder is never replaced.</summary>
-    internal static void CopyTo(string src, string target, bool replace, RunFileJournal? journal = null, bool unattended = false, CancellationToken ct = default)
+    private static void Report(ActionContext ctx, string? note)
+    {
+        if (note is null) return;
+        ctx.Log(note);
+        ctx.ReportProgress(note);
+    }
+
+    /// <summary>
+    /// Copies src to target. With <paramref name="replace"/> an existing file there goes to the Recycle Bin, or is kept as
+    /// "name (replaced)" when it can't; a folder is never replaced. Returns a note for the user, or null.
+    /// </summary>
+    internal static string? CopyTo(string src, string target, bool replace, RunFileJournal? journal = null, CancellationToken ct = default)
     {
         try
         {
             TestRootGuard.Check(target);
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            if (string.Equals(Path.GetFullPath(src), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) return;
+            if (string.Equals(Path.GetFullPath(src), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) return null;
             if (Directory.Exists(target))
                 throw new ActionException(Strings.Format("SaveFileAction_Error_ThereIsAFolder", Path.GetFileName(target)));
             if (replace && File.Exists(target))
             {
                 ProtectedPaths.Ensure(target, FileVerb.Replace);
                 var backup = journal?.BackUp(target);
-                Transfer.ReplaceWithCopy(src, target, unattended ? p => RecycleBin.TrySendUnattended(p, ct) : null);
-                journal?.Replaced(target, backup);
+                var old = Transfer.ReplaceWithCopy(src, target, p => RecycleBin.TryRecycle(p, ct));
+                if (!Transfer.RecordOld(journal, target, backup, old)) journal?.Copied(src, target);
+                return Transfer.OldItemNote(target, old);
             }
-            else
-            {
-                File.Copy(src, target);
-                journal?.Copied(src, target);
-            }
+            File.Copy(src, target);
+            journal?.Copied(src, target);
+            return null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

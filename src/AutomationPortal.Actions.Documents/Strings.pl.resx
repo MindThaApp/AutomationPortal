@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal nie {0} {1} samodzielnie (to chroniony folder). Sprawdź, czy ścieżka i zmienne w niej nadal wskazują to, co miałeś na myśli.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>„{0}” nie został usunięty: {1}. Pozostawiono go bez zmian. Aby usunąć go trwale, włącz „{2}” w tym kroku.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>jego ścieżka jest za długa dla Kosza</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>jest zapisany tylko online lub zawiera takie pliki, więc nie może trafić do Kosza na tym komputerze</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (ten, który tam jest, nie może trafić do Kosza, więc zostanie zachowany jako {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Wcześniejszy „{0}” nie mógł trafić do Kosza, więc zachowano go jako „{1}”.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>Nie można bezpiecznie cofnąć „{0}” w {1}: {2}. Jeśli chcesz, usuń to samodzielnie.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Wcześniejsza wersja jest tutaj: {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Wcześniejsza wersja wróciła, ale system Windows nie potwierdził, że nowsza trafiła do Kosza.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Pozostawiono go bez zmian: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Nie znaleziono.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>„{0}” nie został usunięty. Może być otwarty w innym programie albo nie mógł trafić do Kosza. Nic nie zostało usunięte trwale.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>„{0}” nie został usunięty. Może być otwarty w innym programie albo na tym dysku nie można go przenieść do Kosza, a Ty wybrałeś jego zachowanie.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>nigdy tego nie rób</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>„{0}” nie został usunięty: {1}. Skróty działające same {2}. Uruchom skrót samodzielnie, aby wybrać.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>jego dysk nie ma Kosza, więc zostanie usunięty trwale</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal nie mógł sprawdzić, czy zmieści się w Koszu, więc może zostać usunięty trwale</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>nigdy nie ryzykuj tego</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>ten dysk nie ma Kosza</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Nie można znaleźć „{0}”. Sprawdź, czy plik nadal istnieje.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (ten, który tam jest, trafi do Kosza)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (ten, który tam jest, zostanie usunięty trwale: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>zastąpiony nowym</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Przeniesiono „{0}” do „{1}”, ale niektóre pliki zostały w „{2}” ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>zastąpiony nowym; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Pominięto połączony folder {0} w „{1}”. To połączenie (junction) lub link do innego miejsca, więc jego zawartość nie została skopiowana.</value>

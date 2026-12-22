@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal non può {0} {1} da sé (è una cartella protetta). Controlla che il percorso, e le variabili che contiene, puntino ancora a ciò che intendevi.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' non è stato eliminato: {1}. È rimasto com'è. Per eliminarlo definitivamente, attiva "{2}" in questo passaggio.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>il percorso è troppo lungo per il Cestino</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>è archiviato solo online o contiene file che lo sono, quindi non può andare nel Cestino di questo PC</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (quello presente ora non può andare nel Cestino, quindi viene conservato come {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Il precedente '{0}' non è stato spostato nel Cestino, quindi è stato conservato come '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>'{0}' in {1} non può essere annullato in sicurezza: {2}. Rimuovilo tu se vuoi.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>La versione precedente si trova in {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>La versione precedente è tornata, ma Windows non ha confermato che quella più recente sia nel Cestino.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>È rimasto com'è: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Non trovato.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' non è stato eliminato. Potrebbe essere aperto in un altro programma, oppure non è potuto finire nel Cestino. Nulla è stato eliminato definitivamente.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' non è stato eliminato. Potrebbe essere aperto in un altro programma, oppure su questo disco non può finire nel Cestino e hai scelto di conservarlo.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>non farlo mai</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' non è stato eliminato: {1}. Le scorciatoie che girano da sole {2}. Esegui tu la scorciatoia per scegliere.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>il suo disco non ha un Cestino, quindi verrebbe eliminato definitivamente</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal non è riuscito a verificare che entri nel Cestino, quindi potrebbe essere eliminato definitivamente</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>non rischiare mai</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>questo disco non ha un Cestino</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Impossibile trovare '{0}'. Verifica che il file esista ancora.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (quello presente ora va nel Cestino)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (quello presente ora viene eliminato definitivamente: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>sostituito dal nuovo</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Spostato '{0}' in '{1}', ma alcuni file sono rimasti in '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>sostituito dal nuovo; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Saltata la cartella collegata {0} in '{1}'. È un punto di giunzione o un collegamento a un altro percorso, quindi il suo contenuto non è stato copiato.</value>
