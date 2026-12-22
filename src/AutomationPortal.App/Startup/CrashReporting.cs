@@ -105,13 +105,17 @@ internal sealed class CrashReporting : IDisposable
         options.AttachStacktrace = true;
         options.AddInAppInclude("AutomationPortal");
         options.SendClientReports = false;
+        options.ReportAssembliesMode = ReportAssembliesMode.None;
         options.MaxBreadcrumbs = 20;
         options.TracesSampleRate = 0;
+        options.ProfilesSampleRate = 0;
+        options.CacheDirectoryPath = null;
+        options.DisableFileWrite = true;
         options.ShutdownTimeout = TimeSpan.FromSeconds(2);
         // Unobserved task exceptions are captured by our own handler, as handled errors.
         options.DisableUnobservedTaskExceptionCapture();
         options.SetBeforeSend(BeforeSend);
-        options.SetBeforeBreadcrumb(ScrubBreadcrumb);
+        options.SetBeforeBreadcrumb(BeforeBreadcrumb);
         options.SetBeforeSendTransaction(static _ => null);
         options.SetBeforeSendFeedback(static _ => null);
     }
@@ -172,9 +176,9 @@ internal sealed class CrashReporting : IDisposable
         }
     }
 
-    private SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint)
+    internal SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint)
     {
-        if (!_wanted) return null;
+        if (!_wanted || _blocked) return null;
         try
         {
             hint.Attachments.Clear();
@@ -188,6 +192,9 @@ internal sealed class CrashReporting : IDisposable
         }
     }
 
+    internal Breadcrumb? BeforeBreadcrumb(Breadcrumb? breadcrumb) =>
+        !_wanted || _blocked ? null : ScrubBreadcrumb(breadcrumb);
+
     internal Breadcrumb? ScrubBreadcrumb(Breadcrumb? breadcrumb)
     {
         if (breadcrumb is null || !string.Equals(breadcrumb.Category, "store", StringComparison.Ordinal))
@@ -198,12 +205,12 @@ internal sealed class CrashReporting : IDisposable
         {
             data = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (var (key, value) in breadcrumb.Data)
-                data[key] = _redactor.Redact(value) ?? string.Empty;
+                data[_redactor.Redact(key) ?? string.Empty] = _redactor.Redact(value) ?? string.Empty;
         }
 
         return new Breadcrumb(
             message: _redactor.Redact(breadcrumb.Message) ?? string.Empty,
-            type: breadcrumb.Type,
+            type: string.IsNullOrWhiteSpace(breadcrumb.Type) ? null : _redactor.Redact(breadcrumb.Type),
             data: data,
             category: "store",
             level: breadcrumb.Level);
@@ -215,15 +222,29 @@ internal sealed class CrashReporting : IDisposable
     internal void Redact(SentryEvent evt)
     {
         evt.ServerName = null;
-        evt.User.Username = null;
-        evt.User.Email = null;
-        evt.User.IpAddress = null;
-        evt.User.Id = null;
+        evt.User = new SentryUser();
+        if (evt.Contexts.ContainsKey(Sentry.Protocol.Device.Type))
+        {
+            evt.Contexts.Device.Name = null;
+            evt.Contexts.Device.Timezone = null;
+            evt.Contexts.Device.BootTime = null;
+            evt.Contexts.Device.DeviceUniqueIdentifier = null;
+        }
+        if (evt.Contexts.ContainsKey(Sentry.Protocol.App.Type))
+        {
+            evt.Contexts.App.Identifier = null;
+            evt.Contexts.App.StartTime = null;
+            evt.Contexts.App.Hash = null;
+            evt.Contexts.App.BuildType = null;
+        }
+        if (evt.Contexts.ContainsKey(Sentry.Protocol.OperatingSystem.Type))
+            evt.Contexts.OperatingSystem.RawDescription = _redactor.Redact(evt.Contexts.OperatingSystem.RawDescription);
         foreach (var key in evt.Contexts.Keys.ToList())
             if (!KeptContexts.Contains(key)) evt.Contexts.Remove(key);
         evt.Request = new SentryRequest();
         evt.Fingerprint = [];
         evt.Modules.Clear();
+        evt.DebugImages?.Clear();
         if (evt.Breadcrumbs is ICollection<Breadcrumb> crumbs)
         {
             var kept = crumbs.Select(ScrubBreadcrumb).Where(static b => b is not null).Cast<Breadcrumb>().ToList();
@@ -256,12 +277,6 @@ internal sealed class CrashReporting : IDisposable
         {
             thread.Name = null;
             RedactFrames(thread.Stacktrace);
-        }
-
-        foreach (var image in evt.DebugImages ?? [])
-        {
-            image.CodeFile = _redactor.Redact(image.CodeFile);
-            image.DebugFile = _redactor.Redact(image.DebugFile);
         }
 
         // Extra data and tags can hold free text (names, values), so only the tag we set ourselves keeps its value.

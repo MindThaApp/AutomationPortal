@@ -292,4 +292,165 @@ public class CrashReportRedactorTests
     [InlineData(false, false, "beta")]
     public void Environment_names(bool packaged, bool debug, string expected) =>
         Assert.Equal(expected, CrashReporting.EnvironmentName(packaged, debug));
+
+    [Fact]
+    public void Sentry_options_disable_client_reports_assemblies_disk_cache_and_pii()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        var options = new SentryOptions();
+        reporter.Configure(options);
+
+        Assert.False(options.SendDefaultPii);
+        Assert.False(options.IsEnvironmentUser);
+        Assert.False(options.AutoSessionTracking);
+        Assert.False(options.SendClientReports);
+        Assert.Equal(ReportAssembliesMode.None, options.ReportAssembliesMode);
+        Assert.Equal(string.Empty, options.ServerName);
+        Assert.Null(options.CacheDirectoryPath);
+        Assert.True(options.DisableFileWrite);
+        Assert.Equal(0, options.TracesSampleRate);
+        Assert.Equal(0, options.ProfilesSampleRate);
+    }
+
+    [Fact]
+    public void Redact_clears_debug_images_device_unique_id_user_and_contexts()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        var evt = new SentryEvent
+        {
+            ServerName = Environment.MachineName,
+            DebugImages =
+            [
+                new DebugImage { CodeFile = @"C:\Users\Bob\App.dll", DebugFile = @"C:\Users\Bob\App.pdb" },
+            ],
+            User = new SentryUser
+            {
+                Id = "user-1",
+                Username = "Bob",
+                Email = "bob@example.com",
+                IpAddress = "203.0.113.9",
+                Other = new Dictionary<string, string> { ["tenant"] = "Contoso" },
+            },
+        };
+        evt.Modules["AutomationPortal.App"] = "1.0.0";
+        evt.Contexts.OperatingSystem.Name = "Windows";
+        evt.Contexts.OperatingSystem.RawDescription = @"Windows custom C:\Users\Bob\secret";
+        evt.Contexts.Runtime.Name = ".NET";
+        evt.Contexts.Device.Name = "BOBS-PC";
+        evt.Contexts.Device.Timezone = TimeZoneInfo.Local;
+        evt.Contexts.Device.BootTime = DateTimeOffset.UtcNow;
+        evt.Contexts.Device.DeviceUniqueIdentifier = "HWID-SECRET-123";
+        evt.Contexts.App.Identifier = "App.Secret.Id";
+        evt.Contexts.App.StartTime = DateTimeOffset.UtcNow;
+        evt.Contexts["custom"] = "Bob";
+
+        reporter.Redact(evt);
+
+        Assert.Null(evt.ServerName);
+        Assert.Empty(evt.Modules);
+        Assert.True(evt.DebugImages is null or { Count: 0 });
+        Assert.Null(evt.User.Id);
+        Assert.Null(evt.User.Username);
+        Assert.Null(evt.User.Email);
+        Assert.Null(evt.User.IpAddress);
+        Assert.Empty(evt.User.Other);
+        Assert.Equal(new[] { "os", "runtime" }, evt.Contexts.Keys.OrderBy(k => k));
+        Assert.Null(evt.Contexts.Device.DeviceUniqueIdentifier);
+        Assert.DoesNotContain("Bob", evt.Contexts.OperatingSystem.RawDescription);
+    }
+
+    [Fact]
+    public void BeforeSend_and_BeforeBreadcrumb_honour_wanted_and_blocked_flags_and_scrub()
+    {
+        var prev = Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS");
+        Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS", null);
+        try
+        {
+            var reporter = CrashReporting.Create(null, sandbox: false);
+            reporter.SetWanted(false);
+
+            var evt = new SentryEvent { Message = new SentryMessage { Message = @"Failed on C:\Users\Bob\budget_2026.qbw" } };
+            var hint = new SentryHint();
+            hint.AddAttachment([1, 2, 3], "secret.txt");
+            var crumb = new Breadcrumb(
+                @"Store check failed for secret.docx and Tax (2).qbw",
+                type: "info",
+                data: new Dictionary<string, string> { ["C:\\Users\\Bob\\k.txt"] = "bob@example.com" },
+                category: "store");
+
+            Assert.Null(reporter.BeforeSend(evt, hint));
+            Assert.Null(reporter.BeforeBreadcrumb(crumb));
+
+            reporter.SetWanted(true);
+            var sent = reporter.BeforeSend(evt, hint);
+            Assert.NotNull(sent);
+            Assert.Empty(hint.Attachments);
+            Assert.DoesNotContain("Bob", sent!.Message!.Message);
+            Assert.DoesNotContain("budget_2026", sent.Message.Message);
+
+            var scrubbedCrumb = reporter.BeforeBreadcrumb(crumb);
+            Assert.NotNull(scrubbedCrumb);
+            Assert.DoesNotContain("secret", scrubbedCrumb!.Message);
+            Assert.DoesNotContain("Tax", scrubbedCrumb.Message);
+            Assert.All(scrubbedCrumb.Data!, kv =>
+            {
+                Assert.DoesNotContain("Bob", kv.Key);
+                Assert.DoesNotContain("example.com", kv.Value);
+            });
+
+            var blockedReporter = CrashReporting.Create(null, sandbox: true);
+            blockedReporter.SetWanted(true);
+            Assert.Null(blockedReporter.BeforeSend(new SentryEvent(), new SentryHint()));
+            Assert.Null(blockedReporter.BeforeBreadcrumb(crumb));
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS", prev);
+        }
+    }
+
+    [Theory]
+    [InlineData("Could not find file budget_2026.qbw", "budget_2026", "<file>.qbw")]
+    [InlineData("Access to secret-notes.custom is denied", "secret-notes", "<file>.custom")]
+    [InlineData("Failed reading WALLET.DAT", "WALLET", "<file>.DAT")]
+    [InlineData("Cannot open Holiday (1).heif", "Holiday", "<file>.heif")]
+    [InlineData("Could not open Tax (2).pdf", "Tax", "<file>.pdf")]
+    [InlineData(@"Missing Documents\Taxes\Return.pdf", "Taxes", "<file>.pdf")]
+    [InlineData(@"Missing Private\budget_2026.qbw", "Private", "<file>.qbw")]
+    [InlineData("Failed reading /Users/bob/Documents/secret.qbw", "secret", "<path>")]
+    [InlineData("Failed reading /home/alice/notes.dat", "alice", "<path>")]
+    [InlineData(@"C:\\Users\\Bob\\Documents\\secret.docx", "secret", "<path>.docx")]
+    [InlineData(@"\\\\nas01\\private\\plans.pdf", "nas01", "<file>.pdf")]
+    [InlineData("Connection from 192.168.1.42 and 2001:db8::1 failed", "192.168.1.42", "<ip>")]
+    public void Extended_redaction_strips_unlisted_extensions_relative_unix_escaped_paths_and_ips(string input, string secret, string expectedToken)
+    {
+        var r = Redactor();
+        var result = r.Redact(input);
+        Assert.DoesNotContain(secret, result, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Bob", result, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(expectedToken, result);
+        Assert.Equal(result, r.Redact(result));
+    }
+
+    [Theory]
+    [InlineData("System.IO.FileNotFoundException")]
+    [InlineData("AutomationPortal.Core.ActionException")]
+    [InlineData("Version 1.2.3.4 failed")]
+    [InlineData("Version=1.0.0.0")]
+    [InlineData("Unable to load kernel32.dll")]
+    [InlineData("at /_/src/AutomationPortal.App/App.xaml.cs:line 42")]
+    public void Extended_redaction_preserves_framework_types_versions_system_dlls_and_deterministic_paths(string input)
+    {
+        var r = Redactor();
+        Assert.Equal(input, r.Redact(input));
+    }
+
+    [Fact]
+    public void Crash_reports_default_is_opt_out_and_honours_user_choice()
+    {
+        var settings = new AutomationPortal.Core.AppSettings();
+        Assert.True(settings.SendCrashReports);
+        settings.SendCrashReports = false;
+        Assert.False(settings.SendCrashReports);
+    }
 }
