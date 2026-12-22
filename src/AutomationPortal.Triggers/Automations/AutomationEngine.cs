@@ -120,6 +120,8 @@ public sealed class AutomationEngine : IDisposable
     /// <summary>How a file looks right now: null when there is no file at the path. Replaced in tests.</summary>
     internal Func<string, FileStamp?> FileStamps { get; set; } = FileStamp.Of;
     private readonly Dictionary<Guid, Queue<DateTimeOffset>> _recentRuns = new();
+    /// <summary>Automations the runaway breaker paused although that couldn't be saved yet, with what they were then: they don't run until the person changes them.</summary>
+    private readonly Dictionary<Guid, string> _pausedUnsaved = new();
     private readonly CancellationTokenSource _cts = new();
     private Timer? _reload;
     private bool _started, _disposed, _firstLoad = true;
@@ -273,6 +275,13 @@ public sealed class AutomationEngine : IDisposable
         {
             if (_disposed) return;
             var paused = IsPaused;
+            foreach (var (id, then) in _pausedUnsaved.ToList())
+            {
+                // Turned off, deleted or changed since: the pause is over (or saved after all), and so is its message.
+                if (_services.Library.Automations.FirstOrDefault(a => a.Id == id) is { Enabled: true } a && Setup(a) == then) continue;
+                _pausedUnsaved.Remove(id);
+                if (_errors.Remove(id)) changed.Add(id);
+            }
             if (_wasPaused && !paused) _pauseEndedAt = _clock();
             _wasPaused = paused;
             var wanted = paused ? new List<Automation>() : _services.Library.Automations.Where(a => a.Enabled).ToList();
@@ -407,6 +416,11 @@ public sealed class AutomationEngine : IDisposable
                     ? $"Automations are paused until {until.LocalDateTime:t}." : "Automations are paused.");
             var automation = _services.Library.Automations.FirstOrDefault(a => a.Id == automationId);
             if (automation is null || !automation.Enabled) return Skip(null, "This automation is off.");
+            if (IsPausedUnsaved(automation))
+            {
+                if (TrySavePause(automation)) lock (_gate) _pausedUnsaved.Remove(automationId);
+                return Skip("It ran too often, which looks like a loop, so Automation Portal paused it.");
+            }
 
             var shortcut = _services.Library.GetById(automation.ShortcutId);
             if (shortcut is null)
@@ -433,7 +447,6 @@ public sealed class AutomationEngine : IDisposable
                     var yes = await _services.Notifications.AskToRunAsync(shortcut.Name, description ?? "something you set up happened");
                     if (!yes) return Skip("You chose to skip it.");
                     // The question may have been open for a long time: go by how things are now, not when it was asked.
-                    if (IsPaused) return Skip(null, "Automations are paused.");
                     if (Current(automationId) is not { } asked) return Skip(null, "This automation was turned off or deleted before you answered.");
                     automation = asked;
                     shortcut = _services.Library.GetById(automation.ShortcutId);
@@ -445,6 +458,8 @@ public sealed class AutomationEngine : IDisposable
                     return Skip("It ran too often, which looks like a loop, so Automation Portal paused it.");
                 }
 
+                // "Pause all" may have been pressed while the conditions were checked or the question was open.
+                if (IsPaused) return Skip(null, "Automations are paused.");
                 SetSkip(automationId, null);
                 // Saving also brings in what another PC changed: it may have been deleted or turned off there.
                 if (!RecordRun(automation, now)) return Skip(null, "This automation was turned off or deleted.");
@@ -578,19 +593,42 @@ public sealed class AutomationEngine : IDisposable
     private void SwitchOffRunaway(Automation a, string shortcutName)
     {
         TriggerLog.Write($"Automation {a.Id} ran too often; paused.");
-        try
+        var saved = TrySavePause(a);
+        if (!saved)
         {
-            SaveChange(a, copy => { copy.Enabled = false; copy.PausedReason = RanTooOften; });
+            lock (_gate) _pausedUnsaved[a.Id] = Setup(a);
+            ReportProblem(a.Id, Strings.Get("Runaway_NotSaved"));
         }
-        catch (Exception ex) { TriggerLog.Write("Couldn't pause a runaway automation: " + ex.Message); }
         try
         {
             _services.Notifications.Show($"Automation Portal paused an automation that runs \"{shortcutName}\"",
                 "It ran too often, which looks like a loop (for example two automations setting each other off, or a command that keeps "
                 + "adding files to the watched folder or changing the clipboard). Check what it changes, then press Resume in Automations. "
-                + "If it is meant to run that often, turn on \"Don't pause this automation when it runs often\" in its settings.");
+                + "If it is meant to run that often, turn on \"Don't pause this automation when it runs often\" in its settings." + (saved ? "" : " " + Strings.Get("Runaway_NotSaved")));
         }
         catch (Exception ex) { TriggerLog.Write("Notification failed: " + ex.Message); }
+    }
+
+    /// <summary>Saves the pause. True also when there is nothing to pause any more: it was deleted or turned off meanwhile.</summary>
+    private bool TrySavePause(Automation a)
+    {
+        try { SaveChange(a, copy => { copy.Enabled = false; copy.PausedReason = RanTooOften; }); return true; }
+        catch (Exception ex) { TriggerLog.Write("Couldn't save the pause of a runaway automation: " + ex.Message); return false; }
+    }
+
+    /// <summary>Everything the person can set, so a change to it counts as "try again".</summary>
+    private static string Setup(Automation a) { var c = a.Clone(); c.LastRun = null; return AutomationPortalJson.Serialize(c); }
+
+    /// <summary>True while a pause that couldn't be saved still holds. Turning the automation off and on again, or changing it, ends it.</summary>
+    private bool IsPausedUnsaved(Automation a)
+    {
+        lock (_gate)
+        {
+            if (!_pausedUnsaved.TryGetValue(a.Id, out var then)) return false;
+            if (then == Setup(a)) return true;
+            _pausedUnsaved.Remove(a.Id);
+            return false;
+        }
     }
 
     private static string NormalizePath(string path) => path.Trim().TrimEnd('\\', '/');

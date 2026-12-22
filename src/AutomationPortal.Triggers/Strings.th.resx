@@ -15,4 +15,5 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>เกิดข้อผิดพลาดบางอย่าง เปิดประวัติการเรียกใช้เพื่อดูรายละเอียด</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>เสร็จแล้ว</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>ทางลัดของการเตือนนี้ไม่ได้ทำงาน เพราะการเตือนถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า อัปเดต Automation Portal เพื่อเรียกใช้</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>บันทึกการหยุดชั่วคราวไม่ได้ จึงมีผลจนกว่า Automation Portal จะปิดเท่านั้น เพื่อความแน่ใจ ให้ปิดการทำงานอัตโนมัตินี้ในหน้าการทำงานอัตโนมัติ</value></data>
 </root>
