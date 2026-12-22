@@ -616,7 +616,7 @@ public sealed class AutomationEngine : IDisposable
             {
                 switch (kind)
                 {
-                    case FileChangeKind.Created or FileChangeKind.Replaced or FileChangeKind.Changed:
+                    case FileChangeKind.Created or FileChangeKind.Replaced or FileChangeKind.Changed or FileChangeKind.MovedPartly:
                         _recorded[NormalizePath(path)] = true; break;
                     case FileChangeKind.Moved or FileChangeKind.Renamed:
                         if (from is not null) _recorded[NormalizePath(from)] = false;
