@@ -1516,7 +1516,7 @@
     <value>naam</value>
   </data>
   <data name="GetNetworkDetailsAction_Param_Info_Choice_Online" xml:space="preserve">
-    <value>online (true/false)</value>
+    <value>online (waar/onwaar)</value>
   </data>
   <data name="GetNetworkDetailsAction_Param_Info_Choice_Type" xml:space="preserve">
     <value>type (Wi-Fi, Ethernet…)</value>
@@ -1750,7 +1750,7 @@
     <value>Eenheid</value>
   </data>
   <data name="GetDistanceAction_Param_Unit_Choice_Km" xml:space="preserve">
-    <value>kilometers</value>
+    <value>kilometer</value>
   </data>
   <data name="GetDistanceAction_Param_Unit_Choice_Miles" xml:space="preserve">
     <value>mijl</value>
@@ -2263,7 +2263,7 @@
     <value>Geïnstalleerde apps</value>
   </data>
   <data name="SettingsPages_Choice_Autoplay" xml:space="preserve">
-    <value>AutoPlay</value>
+    <value>Automatisch afspelen</value>
   </data>
   <data name="SettingsPages_Choice_Background" xml:space="preserve">
     <value>Achtergrond (achtergrondafbeelding)</value>

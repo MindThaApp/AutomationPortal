@@ -2263,7 +2263,7 @@
     <value>Installerade appar</value>
   </data>
   <data name="SettingsPages_Choice_Autoplay" xml:space="preserve">
-    <value>AutoPlay</value>
+    <value>Spela upp automatiskt</value>
   </data>
   <data name="SettingsPages_Choice_Background" xml:space="preserve">
     <value>Bakgrund (bakgrundsbild)</value>
