@@ -15,5 +15,6 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>कुछ गड़बड़ हो गई। विवरण के लिए रन इतिहास खोलें।</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>हो गया।</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>इस रिमाइंडर का शॉर्टकट नहीं चला, क्योंकि रिमाइंडर को Automation Portal के नए संस्करण ने सहेजा है। उसे चलाने के लिए Automation Portal को अपडेट करें।</value></data>
-  <data name="Runaway_NotSaved" xml:space="preserve"><value>यह रोक सहेजी नहीं जा सकी, इसलिए वह केवल Automation Portal बंद होने तक रहेगी। पक्का करने के लिए, "ऑटोमेशन" में इस ऑटोमेशन को बंद करें।</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>यह रोक अभी सहेजी नहीं जा सकी। Automation Portal बंद होने तक ऑटोमेशन रुका रहता है, और अगली बार जब ऑटोमेशन को चलना होगा, Automation Portal रोक को फिर से सहेजने की कोशिश करेगा।</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>इस रिमाइंडर का शॉर्टकट तब तक इंतज़ार करता है जब तक आपकी लाइब्रेरी फिर से इस्तेमाल न हो सके।</value></data>
 </root>
