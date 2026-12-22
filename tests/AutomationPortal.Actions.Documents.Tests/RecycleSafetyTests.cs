@@ -84,7 +84,7 @@ public class RecycleSafetyTests
             var ctx = ActionTestHarness.CreateContext(host, action, ContentValue.Files(new[] { file }));
             var ex = await Assert.ThrowsAsync<ActionException>(() => action.RunAsync(ctx));
             Assert.Contains(expected, ex.Message);
-            Assert.Empty(Changes(ctx));
+            Assert.DoesNotContain(Changes(ctx), c => c.Kind == FileChangeKind.Recycled);
         });
         Assert.Equal(!gone, File.Exists(file));
     }
