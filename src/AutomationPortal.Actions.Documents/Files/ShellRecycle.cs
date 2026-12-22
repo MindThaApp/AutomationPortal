@@ -3,14 +3,15 @@ using System.Runtime.InteropServices;
 namespace AutomationPortal.Actions.Documents;
 
 /// <summary>
-/// Sends one item to the Recycle Bin through the shell's IFileOperation for runs with nobody watching. It never shows any
+/// Sends one item to the Recycle Bin through the shell's IFileOperation. It never shows any
 /// window, and it never lets the shell delete for good: the shell announces every delete to the progress sink first, saying
 /// whether the item goes to the Recycle Bin, and any delete that wouldn't is refused before it happens.
 /// </summary>
 internal static class ShellRecycle
 {
     /// <summary>
-    /// What happened to the item. <see cref="GoneUnconfirmed"/>: it is gone, but the shell never said it went to the Recycle Bin.
+    /// What happened to the item. <see cref="Recycled"/>: the shell named the new item in the Recycle Bin.
+    /// <see cref="GoneUnconfirmed"/>: it is gone, but the shell never said it went to the Recycle Bin.
     /// <see cref="Unfinished"/>: the shell didn't finish in time or the run was cancelled; the item may still be moving to the bin.
     /// </summary>
     internal enum Outcome { Recycled, WouldBePermanent, Failed, GoneUnconfirmed, Unfinished }
@@ -71,8 +72,8 @@ internal static class ShellRecycle
             catch (COMException) { /* a refused or failed delete; what happened is read below */ }
             if (sink.Refused) return Outcome.WouldBePermanent;
             if (File.Exists(path) || Directory.Exists(path)) return Outcome.Failed;
-            // Gone without the shell ever announcing the delete: nothing says it went to the Recycle Bin, so don't claim it did.
-            return sink.Allowed ? Outcome.Recycled : Outcome.GoneUnconfirmed;
+            // Gone without the shell showing the item it made in the Recycle Bin: nothing says it is there, so don't claim it is.
+            return sink.Allowed && sink.InBin ? Outcome.Recycled : Outcome.GoneUnconfirmed;
         }
         finally
         {
@@ -86,10 +87,13 @@ internal static class ShellRecycle
     [ComVisible(true)]
     private sealed class Sink : IFileOperationProgressSink
     {
-        private volatile bool _refused, _allowed, _stopped;
+        private volatile bool _refused, _allowed, _stopped, _inBin, _notInBin;
 
         public bool Refused => _refused;
         public bool Allowed => _allowed;
+
+        /// <summary>Every item that was deleted came with the item it became in the Recycle Bin.</summary>
+        public bool InBin => _inBin && !_notInBin;
 
         /// <summary>Nobody waits for the result any more: refuse any delete the shell hasn't started yet.</summary>
         public void Stop() => _stopped = true;
@@ -102,7 +106,12 @@ internal static class ShellRecycle
             return HRESULT_ERROR_CANCELLED;
         }
 
-        public int PostDeleteItem(uint dwFlags, IntPtr psiItem, int hrDelete, IntPtr psiNewlyCreated) => S_OK;
+        public int PostDeleteItem(uint dwFlags, IntPtr psiItem, int hrDelete, IntPtr psiNewlyCreated)
+        {
+            if (hrDelete >= 0 && psiNewlyCreated != IntPtr.Zero) _inBin = true;
+            else _notInBin = true;
+            return S_OK;
+        }
 
         public int StartOperations() => S_OK;
         public int FinishOperations(int hrResult) => S_OK;
