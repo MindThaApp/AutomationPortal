@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
@@ -43,7 +45,7 @@ public class PackagingHardeningTests
         Assert.True(proc.Start(), $"Failed to start {fileName}");
         proc.BeginOutputReadLine();
         proc.BeginErrorReadLine();
-        if (!proc.WaitForExit(120_000))
+        if (!proc.WaitForExit(300_000))
         {
             try { proc.Kill(entireProcessTree: true); } catch { }
             Assert.Fail($"{fileName} {arguments} timed out.");
@@ -67,10 +69,16 @@ public class PackagingHardeningTests
         }
 
         AddPath("DevRoot", @"C:\Dev\");
+        AddPath("ProjectsRoot", @"C:\Dev\Projects");
         AddPath("RepoRoot", repoRoot);
         AddPath("UserProfile", Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
         AddPath("LocalAppData", Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         AddPath("NuGetPackages", Environment.GetEnvironmentVariable("NUGET_PACKAGES"));
+
+        const string devMarker = @"\Dev\";
+        var devIdx = repoRoot.IndexOf(devMarker, StringComparison.OrdinalIgnoreCase);
+        if (devIdx == 2 && repoRoot.Length > devIdx + devMarker.Length)
+            AddPath("RepoTail", repoRoot[(devIdx + devMarker.Length)..]);
 
         var userNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (!string.IsNullOrWhiteSpace(Environment.UserName)) userNames.Add(Environment.UserName);
@@ -126,9 +134,87 @@ public class PackagingHardeningTests
                         leaks.Add($"[HiddenToolPath] {rel} ({encName})");
                 }
             }
+
+            if (file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
+                file.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (var docPath in ReadEmbeddedPdbDocuments(bytes))
+                    CheckPdbDocumentPath(docPath, rel, "EmbeddedPdb", literals, leaks);
+            }
+            else if (file.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (var docPath in ReadPortablePdbDocuments(bytes))
+                    CheckPdbDocumentPath(docPath, rel, "PortablePdb", literals, leaks);
+            }
         }
 
         return leaks;
+    }
+
+    private static void CheckPdbDocumentPath(
+        string docPath,
+        string rel,
+        string sourceTag,
+        List<(string Name, string Needle, bool WholeWord)> literals,
+        List<string> leaks)
+    {
+        foreach (var (ruleName, needle, wholeWord) in literals)
+        {
+            if (wholeWord) continue;
+            if (docPath.Contains(needle, StringComparison.OrdinalIgnoreCase))
+            {
+                leaks.Add($"[{ruleName}/{sourceTag}] {rel} :: {docPath}");
+                return;
+            }
+        }
+
+        if (HiddenToolPathRegex.IsMatch(docPath))
+            leaks.Add($"[HiddenToolPath/{sourceTag}] {rel} :: {docPath}");
+    }
+
+    private static List<string> ReadEmbeddedPdbDocuments(byte[] peBytes)
+    {
+        var docs = new List<string>();
+        try
+        {
+            using var stream = new MemoryStream(peBytes, writable: false);
+            using var pe = new PEReader(stream);
+            if (!pe.HasMetadata)
+                return docs;
+
+            foreach (var entry in pe.ReadDebugDirectory())
+            {
+                if (entry.Type != DebugDirectoryEntryType.EmbeddedPortablePdb)
+                    continue;
+
+                using var provider = pe.ReadEmbeddedPortablePdbDebugDirectoryData(entry);
+                var reader = provider.GetMetadataReader();
+                foreach (var handle in reader.Documents)
+                    docs.Add(reader.GetString(reader.GetDocument(handle).Name));
+            }
+        }
+        catch (BadImageFormatException)
+        {
+            // Native apphost executables do not carry managed PE metadata.
+        }
+        return docs;
+    }
+
+    private static List<string> ReadPortablePdbDocuments(byte[] pdbBytes)
+    {
+        var docs = new List<string>();
+        try
+        {
+            using var stream = new MemoryStream(pdbBytes, writable: false);
+            using var provider = MetadataReaderProvider.FromPortablePdbStream(stream);
+            var reader = provider.GetMetadataReader();
+            foreach (var handle in reader.Documents)
+                docs.Add(reader.GetString(reader.GetDocument(handle).Name));
+        }
+        catch (BadImageFormatException)
+        {
+        }
+        return docs;
     }
 
     [Fact]
@@ -149,12 +235,17 @@ public class PackagingHardeningTests
         Assert.Contains("<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>", xml);
 
         var pathMapText = string.Join(",", doc.Descendants("PathMap").Select(e => e.Value));
-        Assert.Contains("$(MSBuildThisFileDirectory)=/_/", pathMapText);
-        Assert.Contains(@"C:\Dev\=/_/dev/", pathMapText);
-        Assert.Contains(@"$(USERPROFILE)\.nuget\packages\=/_/nuget/", pathMapText);
-        Assert.Contains(@"$(USERPROFILE)\=/_/user/", pathMapText);
+        Assert.Contains("$(_PathMapRepo)", pathMapText);
+        Assert.Contains("$(_PathMapDev)", pathMapText);
+        Assert.Contains("$(MSBuildThisFileDirectory)", xml);
+        Assert.Contains(@"C:\Dev\=/_/dev/", xml);
+        Assert.Contains(@".nuget\packages\", xml);
+        Assert.Contains("$(USERPROFILE)", xml);
         Assert.Contains("$(NUGET_PACKAGES)", xml);
         Assert.Contains("$(LOCALAPPDATA)", xml);
+        Assert.Contains("/_/nuget/", xml);
+        Assert.Contains("/_/localappdata/", xml);
+        Assert.Contains("/_/user/", xml);
 
         var packagingProps = File.ReadAllText(Path.Combine(root, "Directory.Packaging.props"));
         Assert.Contains("'$(NoPdb)' != 'true'", packagingProps);
@@ -241,26 +332,94 @@ public class PackagingHardeningTests
     }
 
     [Fact]
+    public void DirectoryBuildProps_maps_repo_root_and_dev_prefix_under_all_casings()
+    {
+        var root = Root();
+        var proj = Path.Combine(root, "src", "AutomationPortal.App", "AutomationPortal.App.csproj");
+        var (code, output) = RunProcess(
+            "dotnet",
+            $"msbuild \"{proj}\" -getProperty:PathMap -nologo",
+            root);
+        Assert.True(code == 0, $"dotnet msbuild -getProperty:PathMap failed: {output}");
+
+        var evaluated = output.Trim();
+        foreach (var prefix in new[] { @"C:\Dev\", @"C:\dev\", @"c:\dev\", @"C:\DEV\", @"c:\Dev\" })
+            Assert.Contains($"{prefix}=/_/dev/", evaluated, StringComparison.Ordinal);
+
+        foreach (var variant in new[] { "C:\\Dev\\", "C:\\dev\\", "c:\\dev\\", "C:\\DEV\\", "all-lowercase" })
+        {
+            var spelled = RespellRoot(root, variant).TrimEnd('\\') + "\\";
+            Assert.Contains($"{spelled}=/_/", evaluated, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
     public void Scratch_Release_publish_to_temp_has_zero_pdbs_and_zero_path_leaks()
     {
         var root = Root();
+        var leaks = RunScratchReleasePublishLeakScan(root, rebuild: false);
+        Assert.True(leaks.Count == 0, "Leaks found in Release publish:" + Environment.NewLine + string.Join(Environment.NewLine, leaks));
+    }
+
+    // Intermediate XAML/generated outputs under obj\ retain the path casing of the build that generated them.
+    // Publish with one root casing (full rebuild), then publish across alternate root casings on top of that output:
+    // no casing may leave a local repo or dev-root path in the published .dll/.exe/.pdb files.
+    [Fact]
+    public void Scratch_Release_publish_has_zero_leaks_when_the_repo_path_casing_changes_between_builds()
+    {
+        var root = Root();
+        var problems = new List<string>();
+        var first = true;
+        foreach (var variant in new[] { "C:\\DEV\\", "C:\\dev\\", "all-lowercase", "C:\\Dev\\" })
+        {
+            var spelled = RespellRoot(root, variant);
+            Assert.True(Directory.Exists(spelled), $"Respelled root does not exist: {spelled}");
+            var leaks = RunScratchReleasePublishLeakScan(spelled, rebuild: first);
+            first = false;
+            if (leaks.Count > 0)
+                problems.Add($"[{variant}] {string.Join(" | ", leaks.Take(5))}");
+        }
+        Assert.True(problems.Count == 0, "Release publish leak(s) across casing changes:" + Environment.NewLine + string.Join(Environment.NewLine, problems));
+    }
+
+    private static string RespellRoot(string root, string variant)
+    {
+        const string devMarker = "\\Dev\\";
+        var idx = root.IndexOf(devMarker, StringComparison.OrdinalIgnoreCase);
+        Assert.True(idx == 2, $"Repo root is not under <drive>:\\Dev\\: {root}");
+        var driveUpper = char.ToUpperInvariant(root[0]);
+        var driveLower = char.ToLowerInvariant(root[0]);
+        var rest = root[(idx + devMarker.Length)..];
+        return variant switch
+        {
+            "C:\\Dev\\" => $"{driveUpper}:\\Dev\\{rest}",
+            "C:\\dev\\" => $"{driveUpper}:\\dev\\{rest}",
+            "c:\\dev\\" => $"{driveLower}:\\dev\\{rest}",
+            "C:\\DEV\\" => $"{driveUpper}:\\DEV\\{rest}",
+            "all-lowercase" => root.ToLowerInvariant(),
+            _ => throw new ArgumentOutOfRangeException(nameof(variant), variant, null),
+        };
+    }
+
+    private static List<string> RunScratchReleasePublishLeakScan(string root, bool rebuild)
+    {
         var scratch = Path.Combine(Path.GetTempPath(), $"ap-pack-rel-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(scratch);
         try
         {
             var proj = Path.Combine(root, "src", "AutomationPortal.App", "AutomationPortal.App.csproj");
-            var (code, output) = RunProcess(
-                "dotnet",
-                $"publish \"{proj}\" -c Release -p:Platform=x64 -o \"{scratch}\" --no-restore --disable-build-servers -p:UseSharedCompilation=false -v q --nologo",
-                root);
-            Assert.True(code == 0, $"Scratch Release publish failed: {output}");
+            var args = !rebuild
+                ? $"publish \"{proj}\" -c Release -p:Platform=x64 -o \"{scratch}\" --no-restore --disable-build-servers -p:UseSharedCompilation=false -m:1 -nr:false -v q --nologo"
+                : $"msbuild \"{proj}\" -restore -t:Rebuild;Publish -p:Configuration=Release -p:Platform=x64 -p:_IsPublishing=true -p:NoPdb=true -p:Deterministic=true -p:PublishDir=\"{scratch}\\\\\" -p:UseSharedCompilation=false -m:1 -nr:false -v:q -nologo";
+            var (code, output) = RunProcess("dotnet", args, root);
+            Assert.True(code == 0, $"Scratch Release publish failed ({root}): {output}");
 
             var pdbs = Directory.GetFiles(scratch, "*.pdb", SearchOption.AllDirectories);
             Assert.Empty(pdbs);
             Assert.True(File.Exists(Path.Combine(scratch, "AutomationPortal.exe")));
             Assert.True(File.Exists(Path.Combine(scratch, "AutomationPortal.dll")));
 
-            var leaks = ScanDirectoryForLeaks(scratch, root);
-            Assert.True(leaks.Count == 0, "Leaks found in Release publish:" + Environment.NewLine + string.Join(Environment.NewLine, leaks));
+            return ScanDirectoryForLeaks(scratch, root);
         }
         finally
         {
