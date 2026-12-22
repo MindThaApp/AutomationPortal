@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Un elemento che non può andare nel Cestino resta com'è.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>spostato in parte in {0}, rimasti: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>ha spostato una cartella in parte</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>ha spostato {0} cartelle in parte</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>non ha potuto confermare 1 file nel Cestino</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>non ha potuto confermare {0} file nel Cestino</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>ha smesso di aspettare che 1 file arrivasse nel Cestino</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>ha smesso di aspettare che {0} file arrivassero nel Cestino</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>non c'è più, non confermato nel Cestino</value>
   </data>

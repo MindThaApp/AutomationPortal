@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Un elemento que no puede ir a la Papelera de reciclaje se deja como está.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>movido en parte a {0}, se quedaron: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>movió una carpeta en parte</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>movió {0} carpetas en parte</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>no pudo confirmar 1 archivo en la Papelera de reciclaje</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>no pudo confirmar {0} archivos en la Papelera de reciclaje</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>dejó de esperar a que 1 archivo llegara a la Papelera de reciclaje</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>dejó de esperar a que {0} archivos llegaran a la Papelera de reciclaje</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>ya no está, sin confirmar en la Papelera de reciclaje</value>
   </data>

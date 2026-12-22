@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>无法移到回收站的项目会保持原样。</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>部分移动到 {0}，留在原处：{1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>部分移动了一个文件夹</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>部分移动了 {0} 个文件夹</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>无法确认 1 个文件在回收站中</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>无法确认 {0} 个文件在回收站中</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>不再等待 1 个文件移到回收站</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>不再等待 {0} 个文件移到回收站</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>已不在原处，未确认在回收站中</value>
   </data>

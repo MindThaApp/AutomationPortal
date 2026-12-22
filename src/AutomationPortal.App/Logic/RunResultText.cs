@@ -50,6 +50,8 @@ public static class RunResultText
 
     private static string Files(int n) => n == 1 ? "1 file" : $"{n} files";
 
+    private static string Counted(string key, int n) => n == 1 ? Strings.Get(key + "_One") : Strings.Format(key + "_Many", n);
+
     private static string Phrase(FileChangeKind kind, int n) => kind switch
     {
         FileChangeKind.Created => $"made {Files(n)}",
@@ -57,8 +59,9 @@ public static class RunResultText
         FileChangeKind.Renamed => $"renamed {Files(n)}",
         FileChangeKind.Recycled => $"sent {Files(n)} to the Recycle Bin",
         FileChangeKind.Deleted => $"deleted {Files(n)} for good",
-        FileChangeKind.GoneUnconfirmed => $"couldn't confirm {Files(n)} in the Recycle Bin",
-        FileChangeKind.RecycleUnfinished => $"stopped waiting for {Files(n)} to reach the Recycle Bin",
+        FileChangeKind.MovedPartly => Counted("RunResultText_MovedPartly", n),
+        FileChangeKind.GoneUnconfirmed => Counted("RunResultText_GoneUnconfirmed", n),
+        FileChangeKind.RecycleUnfinished => Counted("RunResultText_RecycleUnfinished", n),
         FileChangeKind.Replaced => $"replaced {Files(n)}",
         _ => $"changed {Files(n)}",
     };

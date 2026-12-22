@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Element, który nie może trafić do Kosza, pozostaje bez zmian.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>przeniesiono częściowo do {0}, zostało: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>przeniesiono częściowo folder</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>przeniesiono częściowo foldery: {0}</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>nie potwierdzono 1 pliku w Koszu</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>nie potwierdzono plików w Koszu: {0}</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>nie czekano dłużej, aż 1 plik trafi do Kosza</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>nie czekano dłużej, aż pliki trafią do Kosza: {0}</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>zniknął, brak potwierdzenia w Koszu</value>
   </data>

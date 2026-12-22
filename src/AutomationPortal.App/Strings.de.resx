@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Ein Element, das nicht in den Papierkorb kann, bleibt, wie es ist.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>teilweise nach {0} verschoben, dageblieben: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>hat einen Ordner teilweise verschoben</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>hat {0} Ordner teilweise verschoben</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>konnte 1 Datei im Papierkorb nicht bestätigen</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>konnte {0} Dateien im Papierkorb nicht bestätigen</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>hat nicht länger gewartet, bis 1 Datei im Papierkorb war</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>hat nicht länger gewartet, bis {0} Dateien im Papierkorb waren</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>weg, nicht im Papierkorb bestätigt</value>
   </data>

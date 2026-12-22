@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>Mục không thể vào Thùng rác được giữ nguyên.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>đã di chuyển một phần tới {0}, còn ở lại: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>đã di chuyển một phần của một thư mục</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>đã di chuyển một phần của {0} thư mục</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>không xác nhận được 1 tệp trong Thùng rác</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>không xác nhận được {0} tệp trong Thùng rác</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>đã ngừng chờ 1 tệp vào Thùng rác</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>đã ngừng chờ {0} tệp vào Thùng rác</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>không còn nữa, chưa xác nhận trong Thùng rác</value>
   </data>

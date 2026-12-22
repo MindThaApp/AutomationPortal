@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>العنصر الذي لا يمكن إرساله إلى سلة المحذوفات يُترك كما هو.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>نُقل إلى {0} جزئيًا، وبقي في مكانه: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>نقل مجلدًا جزئيًا</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>نقل مجلدات جزئيًا: {0}</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>تعذّر تأكيد وجود ملف واحد في سلة المحذوفات</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>تعذّر تأكيد وجود ملفات في سلة المحذوفات: {0}</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>توقف عن انتظار وصول ملف واحد إلى سلة المحذوفات</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>توقف عن انتظار وصول ملفات إلى سلة المحذوفات: {0}</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>لم يعد موجودًا، ولم يتأكد وصوله إلى سلة المحذوفات</value>
   </data>

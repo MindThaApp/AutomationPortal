@@ -567,6 +567,27 @@
   <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
     <value>휴지통으로 보낼 수 없는 항목은 그대로 둡니다.</value>
   </data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>{0}(으)로 일부만 이동, 남은 항목: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>폴더 하나를 일부만 이동함</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>폴더 {0}개를 일부만 이동함</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>파일 1개가 휴지통에 있는지 확인하지 못함</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>파일 {0}개가 휴지통에 있는지 확인하지 못함</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>파일 1개가 휴지통에 도착하기를 더 기다리지 않음</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>파일 {0}개가 휴지통에 도착하기를 더 기다리지 않음</value>
+  </data>
   <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
     <value>사라짐, 휴지통에서 확인되지 않음</value>
   </data>
