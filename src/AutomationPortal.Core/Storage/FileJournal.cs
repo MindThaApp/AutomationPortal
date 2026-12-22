@@ -29,6 +29,8 @@ public enum FileChangeKind
     GoneUnconfirmed,
     /// <summary>On its way to the Recycle Bin when the run stopped waiting; it may be there or still in its place.</summary>
     RecycleUnfinished,
+    /// <summary>A folder was moved to another drive, but <see cref="FileChange.Stayed"/> of its items had to stay in <see cref="FileChange.From"/>.</summary>
+    MovedPartly,
 }
 
 /// <summary>One change a run made to files. <see cref="Path"/> is where the item is after the change.</summary>
@@ -40,6 +42,8 @@ public sealed record FileChange
     public string? Backup { get; init; }
     /// <summary>SHA-256 (hex) of <see cref="Backup"/> when it was made, so undo can tell a damaged or swapped copy.</summary>
     public string? BackupSha256 { get; init; }
+    /// <summary>How many files and links stayed behind in a <see cref="FileChangeKind.MovedPartly"/>.</summary>
+    public int? Stayed { get; init; }
     public DateTimeOffset At { get; init; }
 }
 
@@ -611,6 +615,7 @@ public sealed class RunFileJournal
     public void Recycled(string path) => Add(FileChangeKind.Recycled, path);
     public void Deleted(string path) => Add(FileChangeKind.Deleted, path);
     public void Changed(string path) => Add(FileChangeKind.Changed, path);
+    public void MovedPartly(string from, string to, int stayed) => Add(FileChangeKind.MovedPartly, to, from, stayed: stayed);
     public void GoneUnconfirmed(string path) => Add(FileChangeKind.GoneUnconfirmed, path);
     public void RecycleUnfinished(string path) => Add(FileChangeKind.RecycleUnfinished, path);
     /// <param name="inBinAs">The path the replaced item had when it went to the Recycle Bin; its name there is the last part.</param>
@@ -645,7 +650,7 @@ public sealed class RunFileJournal
                                      && string.Equals(c.Path, full, StringComparison.OrdinalIgnoreCase));
     }
 
-    /// <summary>Returns the destination path if this run already moved <paramref name="fromPath"/>, or null otherwise.</summary>
+    /// <summary>Returns the destination path if this run already moved <paramref name="fromPath"/>, whole or in part, or null otherwise.</summary>
     public string? FindMovedTarget(string fromPath)
     {
         string fullFrom;
@@ -656,7 +661,7 @@ public sealed class RunFileJournal
             for (int i = _changes.Count - 1; i >= 0; i--)
             {
                 var c = _changes[i];
-                if (c.Kind == FileChangeKind.Moved && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
+                if (c.Kind is FileChangeKind.Moved or FileChangeKind.MovedPartly && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
                     return c.Path;
             }
             return null;
@@ -697,7 +702,7 @@ public sealed class RunFileJournal
 
     private bool Ignored(string full) => _ignoreRoot is not null && full.StartsWith(_ignoreRoot, StringComparison.OrdinalIgnoreCase);
 
-    private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null, string? backupSha256 = null)
+    private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null, string? backupSha256 = null, int? stayed = null)
     {
         string full, fullFrom;
         try
@@ -714,7 +719,7 @@ public sealed class RunFileJournal
             if (hash is null && backup is not null)
                 foreach (var kept in _backups.Values)
                     if (kept is { } k && string.Equals(k.Path, backup, StringComparison.OrdinalIgnoreCase)) { hash = k.Sha256; break; }
-            var change = new FileChange { Kind = kind, Path = full, From = from is null ? null : fullFrom, Backup = backup, BackupSha256 = hash, At = _now() };
+            var change = new FileChange { Kind = kind, Path = full, From = from is null ? null : fullFrom, Backup = backup, BackupSha256 = hash, Stayed = stayed, At = _now() };
             _changes.Add(change);
             recorded = change;
             try { _store.Append(RunId, change); }

@@ -395,7 +395,7 @@ public sealed class ShortcutCommands
             string? kind = c.Kind switch
             {
                 FileChangeKind.Created => string.IsNullOrEmpty(c.From) ? "new" : "copy",
-                FileChangeKind.Replaced or FileChangeKind.Changed or FileChangeKind.Moved or FileChangeKind.Renamed => "changed",
+                FileChangeKind.Replaced or FileChangeKind.Changed or FileChangeKind.Moved or FileChangeKind.MovedPartly or FileChangeKind.Renamed => "changed",
                 _ => null,
             };
             if (kind is null || !seen.Add(c.Path)) continue;
