@@ -265,6 +265,28 @@ public static class PathSafety
         return backup;
     }
 
+    /// <summary>
+    /// Keeps a copy of <paramref name="path"/> next to it before a rewrite, under a name no earlier backup has: "name.bak.ext",
+    /// then "name.bak (2).ext" and so on. Nothing is ever overwritten or deleted, so every rewrite leaves its own way back.
+    /// Returns the backup's path, or null when there was nothing to back up.
+    /// </summary>
+    public static string? KeepUniqueBackup(string path)
+    {
+        TestRootGuard.Check(path);
+        var full = Path.GetFullPath(path);
+        if (!File.Exists(full)) return null;
+        var dir = Path.GetDirectoryName(full)!;
+        var stem = Path.GetFileNameWithoutExtension(full) + ".bak";
+        var ext = Path.GetExtension(full);
+        for (var n = 1; ; n++)
+        {
+            var backup = Path.Combine(dir, n == 1 ? stem + ext : $"{stem} ({n}){ext}");
+            if (File.Exists(backup) || Directory.Exists(backup)) continue;
+            try { File.Copy(full, backup, overwrite: false); return backup; }
+            catch (IOException) when (File.Exists(backup)) { }   // someone took that name meanwhile: try the next
+        }
+    }
+
     private static string Normalize(string full)
     {
         var t = full.TrimEnd('\\', '/');

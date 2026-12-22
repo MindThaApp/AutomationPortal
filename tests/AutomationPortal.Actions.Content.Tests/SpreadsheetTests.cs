@@ -272,7 +272,7 @@ public class SheetFileTests : IDisposable
     }
 
     [Fact]
-    public async Task Add_row_keeps_one_backup_of_the_original_workbook_and_is_flagged_destructive()
+    public async Task Add_row_keeps_a_distinct_backup_for_every_rewrite_and_is_flagged_destructive()
     {
         Assert.True(new AddRowToSpreadsheetAction().Descriptor.IsDestructive);
         var path = P("budget.xlsx");
@@ -285,12 +285,60 @@ public class SheetFileTests : IDisposable
         var original = await File.ReadAllBytesAsync(path);
 
         await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path)));
+        var afterFirst = await File.ReadAllBytesAsync(path);
         await Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Fuel")), ("file", ParamValue.File(path)));
 
-        var backup = P("budget.bak.xlsx");
-        Assert.Equal(original, await File.ReadAllBytesAsync(backup));      // the untouched original, not the first rewrite
+        Assert.Equal(original, await File.ReadAllBytesAsync(P("budget.bak.xlsx")));        // the untouched original, never replaced
+        Assert.Equal(afterFirst, await File.ReadAllBytesAsync(P("budget.bak (2).xlsx")));  // the state just before the second rewrite
         Assert.Equal(3, (await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path))).Count);
-        Assert.Equal(new[] { "budget.bak.xlsx", "budget.xlsx" }, Directory.GetFiles(Dir, "*budget*").Select(Path.GetFileName).Order().ToArray());
+        Assert.Equal(new[] { "budget.bak (2).xlsx", "budget.bak.xlsx", "budget.xlsx" }, Directory.GetFiles(Dir, "*budget*").Select(Path.GetFileName).Order().ToArray());
+    }
+
+    private static void AddZipPart(string path, string entry)
+    {
+        using var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Update);
+        using var w = new StreamWriter(zip.CreateEntry(entry).Open());
+        w.Write("<x/>");
+    }
+
+    [Theory]
+    [InlineData("xl/charts/chart1.xml")]
+    [InlineData("xl/drawings/drawing1.xml")]
+    [InlineData("xl/pivotCache/pivotCacheDefinition1.xml")]
+    [InlineData("xl/pivotTables/pivotTable1.xml")]
+    [InlineData("xl/vbaProject.bin")]
+    [InlineData("xl/embeddings/oleObject1.bin")]
+    public async Task Add_row_refuses_a_workbook_with_charts_pivots_or_macros_and_leaves_it_untouched(string part)
+    {
+        var path = P("report.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        AddZipPart(path, part);
+        var before = await File.ReadAllBytesAsync(path);
+
+        var ex = await Assert.ThrowsAsync<ActionException>(() =>
+            Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path))));
+
+        Assert.Contains("charts/pivot tables/macros", ex.Message);
+        Assert.Equal(before, await File.ReadAllBytesAsync(path));
+        Assert.Equal(new[] { "report.xlsx" }, Directory.GetFiles(Dir).Select(Path.GetFileName).ToArray());   // no backup, no temp leftovers
+    }
+
+    [Fact]
+    public async Task Add_row_to_a_workbook_locked_by_another_app_fails_cleanly_and_leaves_no_leftovers()
+    {
+        var path = P("locked.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        var before = await File.ReadAllBytesAsync(path);
+        var names = Directory.GetFiles(Dir).Select(Path.GetFileName).Order().ToArray();
+
+        using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            await Assert.ThrowsAsync<ActionException>(() =>
+                Run(_host, new AddRowToSpreadsheetAction(), ContentValue.Dict(("Item", "Food")), ("file", ParamValue.File(path))));
+        }
+
+        Assert.Equal(before, await File.ReadAllBytesAsync(path));
+        Assert.Equal(names, Directory.GetFiles(Dir).Select(Path.GetFileName).Order().ToArray());   // nothing created, nothing deleted
     }
 
     [Fact]

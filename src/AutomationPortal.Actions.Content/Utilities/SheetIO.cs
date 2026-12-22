@@ -405,12 +405,30 @@ public static class SheetIO
         cell.Value = ToCell(value);
     }
 
+    /// <summary>Parts of a workbook that loading and saving it with ClosedXML would silently remove.</summary>
+    private static readonly string[] PartsClosedXmlDrops =
+        { "xl/charts/", "xl/drawings/", "xl/pivotCache/", "xl/pivotTables/", "xl/vbaProject.bin", "xl/embeddings/" };
+
+    /// <summary>Looks inside the package (read only) and refuses to go on when it holds charts, pivot tables, macros or embedded objects.</summary>
+    private static void RefuseWorkbookPartsClosedXmlWouldDrop(string path)
+    {
+        try
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var zip = new System.IO.Compression.ZipArchive(fs, System.IO.Compression.ZipArchiveMode.Read);
+            if (zip.Entries.Any(e => PartsClosedXmlDrops.Any(p => e.FullName.StartsWith(p, StringComparison.OrdinalIgnoreCase))))
+                throw new ActionException($"Couldn't add a row to '{Path.GetFileName(path)}': this workbook contains charts/pivot tables/macros that the step would remove. Add the row in your spreadsheet app instead; the file was not changed.");
+        }
+        catch (InvalidDataException) { /* not a zip package: the normal load reports it */ }
+    }
+
     private static void AppendXlsx(string path, ContentValue row, string? sheet)
     {
         var dict = RowDictionary(row);
         XLWorkbook wb;
         if (File.Exists(path) && new FileInfo(path).Length > 0)
         {
+            RefuseWorkbookPartsClosedXmlWouldDrop(path);
             // ClosedXML keeps reading from the stream while it works, so give it a private in-memory copy.
             wb = new XLWorkbook(new MemoryStream(ReadAllBytesShared(path)));
         }
@@ -453,9 +471,9 @@ public static class SheetIO
                 for (var c = 0; c < values.Count; c++) SetCell(ws.Cell(target, c + 1), values[c]);
             }
 
-            // ClosedXML may not keep everything a workbook holds (charts, pivot tables, macros), so keep the original once
-            // as "name.bak.xlsx" before the first rewrite, then swap the new version in.
-            PathSafety.KeepFirstBackup(path);
+            // Workbooks holding charts, pivot tables or macros were refused above, so what is rewritten here loses nothing; still keep
+            // the version being replaced under a new name each time ("name.bak.xlsx", "name.bak (2).xlsx", ...), then swap the new one in.
+            PathSafety.KeepUniqueBackup(path);
             PathSafety.WriteViaTemp(path, tmp => wb.SaveAs(tmp));
         }
     }
