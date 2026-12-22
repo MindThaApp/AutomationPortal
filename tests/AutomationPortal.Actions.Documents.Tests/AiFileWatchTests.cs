@@ -271,6 +271,26 @@ public class AiFileWatchActionTests : IDisposable
     }
 
     [Fact]
+    public async Task A_file_saved_anew_while_it_moves_to_another_drive_is_kept_and_not_recorded_as_moved()
+    {
+        var file = _dir.File("in\\scan.txt", "v1");
+        _fake.Reply = Answer;
+        var input = ContentValue.Files(new[] { file });
+        var action = new AskAiAboutFileAction();
+        var ctx = ActionTestHarness.CreateContext(_host, action, input, ("instruction", ParamValue.Text("name it")),
+            ("notesFolder", ParamValue.File(Path.Combine(_dir.Path, "notes"))), ("applyWithoutAsking", ParamValue.Bool(true)));
+        Transfer.TestOtherDrive.Value = true;
+        Transfer.TestBeforeRemoving.Value = p => { File.Move(p, p + ".bak"); File.WriteAllText(p, "v2"); };
+        try { await action.RunAsync(ctx); }
+        finally { Transfer.TestOtherDrive.Value = null; Transfer.TestBeforeRemoving.Value = null; }
+
+        Assert.Equal("v2", File.ReadAllText(file));
+        Assert.Equal("v1", File.ReadAllText(Path.Combine(_dir.Path, "in", "Bank", "Bank letter.txt")));
+        ctx.Journal.Seal();
+        Assert.DoesNotContain(ctx.Journal.Store.Read(ctx.Journal.RunId)!.Changes, c => c.Kind == FileChangeKind.Moved);
+    }
+
+    [Fact]
     public async Task A_file_that_is_still_being_written_is_skipped()
     {
         var file = _dir.File("in\\big.txt", "partial");
