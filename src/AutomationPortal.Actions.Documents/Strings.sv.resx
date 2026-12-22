@@ -865,7 +865,7 @@
     <value>Ta bort {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Skickar filer eller mappar till papperskorgen, där du fortfarande kan få tillbaka dem. Aktivera "Ta bort permanent" för att hoppa över papperskorgen.</value>
+    <value>Skickar filer eller mappar till papperskorgen, där du fortfarande kan få tillbaka dem. Aktivera "Ta bort permanent" för att hoppa över papperskorgen. När papperskorgen är full tar Windows bort de äldsta objekten permanent.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Borttagna filer</value>
@@ -1258,7 +1258,7 @@
     <value>Skicka den nya '{0}' i {1} till papperskorgen, om den inte har ändrats sedan körningen. Återställ den tidigare från papperskorgen själv.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' från {1} gick till papperskorgen. Återställ den därifrån själv.</value>
+    <value>'{0}' från {1} gick till papperskorgen. Återställ den därifrån själv, om inte Windows har tagit bort den för att ge plats.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' i {1} togs bort permanent och kan inte återställas.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Den lämnades som den är: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>'{0}' kopierades till '{1}', men originalet i '{2}' ändrades eller sparades om under flytten, så det lämnades där. Kopian är versionen från innan dess.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Kontrollerar kopian av '{0}': {1} %</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Fortfarande där: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Fortfarande där: {0} och {1} till.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>En körning avbröts medan den ersatte '{0}' i {1}. Den tidigare versionen har fått tillbaka sitt namn.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>En körning avbröts medan den ersatte '{0}' i {1}. Den tidigare versionen finns i {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Den här körningen har skickat mer till papperskorgen än den rymmer, så Windows kan redan ha tagit bort de första objekten permanent. Titta i papperskorgen nu om du fortfarande behöver dem.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{0} av {1} objekt togs inte bort:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' från {1} är borta, men Windows bekräftade inte att den hamnade i papperskorgen. Leta efter den där.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' från {1} var på väg till papperskorgen när körningen slutade vänta. Leta på båda ställena.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>I papperskorgen heter den '{0}'. Återställ den och byt sedan namn till '{1}'.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Hittades inte.</value>

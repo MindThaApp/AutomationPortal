@@ -865,7 +865,7 @@
     <value>Hapus {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Mengirim file atau folder ke Tong Sampah, tempat Anda masih bisa memulihkannya. Nyalakan "Hapus permanen" untuk melewati Tong Sampah.</value>
+    <value>Mengirim file atau folder ke Tong Sampah, tempat Anda masih bisa memulihkannya. Nyalakan "Hapus permanen" untuk melewati Tong Sampah. Saat Tong Sampah penuh, Windows menghapus item terlama secara permanen.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>File yang Dihapus</value>
@@ -1258,7 +1258,7 @@
     <value>Kirim '{0}' yang baru di {1} ke Tong Sampah, jika belum berubah sejak proses dijalankan. Pulihkan yang lama dari Tong Sampah sendiri.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' dari {1} telah dikirim ke Tong Sampah. Pulihkan dari sana sendiri.</value>
+    <value>'{0}' dari {1} telah dikirim ke Tong Sampah. Pulihkan dari sana sendiri, kecuali Windows sudah menghapusnya untuk memberi ruang.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' di {1} telah dihapus permanen dan tidak dapat dikembalikan.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Dibiarkan apa adanya: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>'{0}' disalin ke '{1}', tetapi file asli di '{2}' diubah atau disimpan lagi selama pemindahan, jadi dibiarkan di sana. Salinannya adalah versi sebelum itu.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Memeriksa salinan '{0}': {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Masih di sana: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Masih di sana: {0} dan {1} lainnya.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Sebuah proses terhenti saat mengganti '{0}' di {1}. Versi sebelumnya sudah mendapatkan kembali namanya.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Sebuah proses terhenti saat mengganti '{0}' di {1}. Versi sebelumnya ada di {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Proses ini mengirim lebih banyak ke Tong Sampah daripada yang muat, jadi Windows mungkin sudah menghapus item pertama secara permanen. Periksa Tong Sampah sekarang jika Anda masih membutuhkannya.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{0} dari {1} item tidak dihapus:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' dari {1} sudah tidak ada, tetapi Windows tidak memastikan bahwa file itu masuk ke Tong Sampah. Cari di sana.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' dari {1} sedang menuju Tong Sampah saat proses berhenti menunggu. Cari di kedua tempat.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>Di Tong Sampah namanya '{0}'. Pulihkan, lalu ganti namanya menjadi '{1}'.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Tidak ditemukan.</value>

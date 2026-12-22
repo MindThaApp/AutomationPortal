@@ -865,7 +865,7 @@
     <value>删除 {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>将文件或文件夹移到回收站，你仍可将其找回。开启“永久删除”可跳过回收站。</value>
+    <value>将文件或文件夹移到回收站，你仍可将其找回。开启“永久删除”可跳过回收站。回收站已满时，Windows 会永久删除最早的项目。</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>已删除的文件</value>
@@ -1258,7 +1258,7 @@
     <value>如果自运行以来未更改，则将 {1} 中新的“{0}”移到回收站。请自行从回收站还原较早的那个。</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>{1} 中的“{0}”已移到回收站。请自行从那里还原。</value>
+    <value>{1} 中的“{0}”已移到回收站。如果 Windows 没有为腾出空间而将其删除，请自行从那里还原。</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} 中的“{0}”已被永久删除，无法找回。</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>它保持原样：{0}。</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>已将“{0}”复制到“{1}”，但“{2}”中的原文件在移动期间被更改或重新保存，因此留在了原处。副本是此前的版本。</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>正在检查“{0}”的副本：{1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>仍在原处：{0}。</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>仍在原处：{0}，另有 {1} 个。</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>替换 {1} 中的“{0}”时运行被中断。较早的版本已恢复原来的名称。</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>替换 {1} 中的“{0}”时运行被中断。较早的版本位于 {2}。</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>此次运行移到回收站的内容超出了其容量，因此 Windows 可能已永久删除最先移入的项目。如果仍需要它们，请立即检查回收站。</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{1} 个项目中有 {0} 个未被删除：</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1} 中的“{0}”已不在原处，但 Windows 未确认它已移到回收站。请在回收站中查找。</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>运行停止等待时，{1} 中的“{0}”正在移到回收站。请在两个位置查找。</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>它在回收站中的名称是“{0}”。请将其还原，然后重命名为“{1}”。</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>未找到。</value>

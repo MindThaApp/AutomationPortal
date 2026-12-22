@@ -28,24 +28,46 @@ internal static class RecycleBin
     /// What became of an item. <see cref="Why"/> is the reason, as a phrase, when it was left alone because it would be deleted for
     /// good (<see cref="ShellRecycle.Outcome.WouldBePermanent"/>).
     /// </summary>
-    internal readonly record struct Result(ShellRecycle.Outcome Outcome, string? Why = null);
+    /// <param name="Note">Something the user should know although it worked: the run has sent more than the bin holds.</param>
+    internal readonly record struct Result(ShellRecycle.Outcome Outcome, string? Why = null, string? Note = null);
 
     /// <summary>
     /// Sends the item to the Recycle Bin when it certainly goes there. Otherwise nothing is touched. Only
     /// <see cref="ShellRecycle.Outcome.Recycled"/> means Windows confirmed it is in the bin.
     /// </summary>
     /// <param name="ct">The run's token: once it is cancelled, or after <see cref="ShellRecycle.WaitLimit"/>, this stops waiting.</param>
-    internal static Result Try(string path, CancellationToken ct = default)
+    /// <param name="journal">The run, so what it sends to each bin can be added up.</param>
+    internal static Result Try(string path, CancellationToken ct = default, RunFileJournal? journal = null)
     {
         try
         {
-            if (Reason(CheckItem(path)) is { } why) return new(ShellRecycle.Outcome.WouldBePermanent, why);
+            var check = Measure(path, lookInside: true, 0, out var size, out var capacity);
+            var volume = check == BinCheck.Fits && journal is not null ? RealVolume(path) : null;
+            if (Reason(check) is { } why) return new(ShellRecycle.Outcome.WouldBePermanent, why);
             var outcome = SendGuarded(path, ct);
-            return new(outcome, outcome == ShellRecycle.Outcome.WouldBePermanent ? Strings.Get("RecycleBin_Message_ItCanTGo") : null);
+            return new(outcome, outcome == ShellRecycle.Outcome.WouldBePermanent ? Strings.Get("RecycleBin_Message_ItCanTGo") : null,
+                outcome == ShellRecycle.Outcome.Recycled && volume is not null ? NoteSent(journal!, volume, size, capacity) : null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
             return new(ShellRecycle.Outcome.Failed);
+        }
+    }
+
+    /// <summary>What each run has sent to the bin of each volume. Windows drops the oldest items of a bin when it is full.</summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<RunFileJournal, Dictionary<string, (long Sent, bool Told)>> SentByRun = new();
+
+    /// <summary>Adds an item to what the run sent. Returns a warning the first time that is more than the bin holds.</summary>
+    private static string? NoteSent(RunFileJournal run, string volume, long size, long capacity)
+    {
+        var bins = SentByRun.GetOrCreateValue(run);
+        lock (bins)
+        {
+            var (sent, told) = bins.GetValueOrDefault(volume);
+            sent += size;
+            var tell = !told && sent > capacity;
+            bins[volume] = (sent, told || tell);
+            return tell ? Strings.Get("RecycleBin_Message_MoreThanItHolds") : null;
         }
     }
 
@@ -59,11 +81,13 @@ internal static class RecycleBin
         ProtectedPaths.Ensure(path, FileVerb.Delete);
         if (!File.Exists(path) && !Directory.Exists(path)) throw new FileNotFoundException(Strings.Get("RecycleBin_Error_NotFound"), path);
         var result = Try(path, ct);
-        if (result.Outcome == ShellRecycle.Outcome.Recycled) return;
-        throw new ActionException(result.Outcome == ShellRecycle.Outcome.WouldBePermanent
-            ? Strings.Format("RecycleBin_Error_LeftAsItIs", Name(path), result.Why, Strings.Get("DeleteFilesAction_Param_permanently_Label"))
-            : Problem(path, result.Outcome, ct));
+        if (result.Outcome != ShellRecycle.Outcome.Recycled) throw new ActionException(Explain(path, result, ct));
     }
+
+    /// <summary>The sentence for an item that was to be deleted and isn't confirmed to be in the bin.</summary>
+    internal static string Explain(string path, Result result, CancellationToken ct) => result.Outcome == ShellRecycle.Outcome.WouldBePermanent
+        ? Strings.Format("RecycleBin_Error_LeftAsItIs", Name(path), result.Why, Strings.Get("DeleteFilesAction_Param_permanently_Label"))
+        : Problem(path, result.Outcome, ct);
 
     /// <summary>The sentence for an item that Windows didn't confirm to be in the bin.</summary>
     internal static string Problem(string path, ShellRecycle.Outcome outcome, CancellationToken ct) => outcome switch
@@ -93,15 +117,21 @@ internal static class RecycleBin
 
     /// <summary>Whether the item certainly fits in the Recycle Bin. An item that isn't there yet is judged by its drive alone.</summary>
     /// <param name="lookInside">False doesn't add up what is in a folder, for a quick answer while planning; sending always looks.</param>
-    internal static BinCheck CheckItem(string path, bool lookInside = true)
+    /// <param name="nameGrowth">How much longer its name will be when it is sent.</param>
+    internal static BinCheck CheckItem(string path, bool lookInside = true, int nameGrowth = 0) => Measure(path, lookInside, nameGrowth, out _, out _);
+
+    private static BinCheck Measure(string path, bool lookInside, int nameGrowth, out long bytes, out long binHolds)
     {
+        bytes = binHolds = 0;
         if (!DriveHasBin(path)) return BinCheck.NoBin;
-        if (ShellPath(path).Length > MaxShellPath) return BinCheck.PathTooLong;
+        if (ShellPath(path).Length + nameGrowth > MaxShellPath) return BinCheck.PathTooLong;
         var settings = (TestBinSettings.Value ?? ReadBinSettings)(path);
         var onlineOnly = false;
         long? size = settings is not { DeletesRightAway: false, CapacityBytes: { } capacity } ? null
             : !File.Exists(path) && (!lookInside || !Directory.Exists(path)) ? 0
             : ItemSize(path, capacity, out onlineOnly);
+        bytes = size ?? 0;
+        binHolds = settings.CapacityBytes ?? 0;
         return onlineOnly ? BinCheck.OnlineOnly : Check(true, settings, size);
     }
 

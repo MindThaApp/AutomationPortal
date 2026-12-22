@@ -865,7 +865,7 @@
     <value>Xóa {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Gửi tệp hoặc thư mục vào Thùng rác, nơi bạn vẫn có thể khôi phục chúng. Bật "Xóa vĩnh viễn" để bỏ qua Thùng rác.</value>
+    <value>Gửi tệp hoặc thư mục vào Thùng rác, nơi bạn vẫn có thể khôi phục chúng. Bật "Xóa vĩnh viễn" để bỏ qua Thùng rác. Khi Thùng rác đầy, Windows xóa vĩnh viễn những mục cũ nhất.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Tệp đã xóa</value>
@@ -1258,7 +1258,7 @@
     <value>Gửi '{0}' mới trong {1} vào Thùng rác, nếu nó không thay đổi kể từ lần chạy. Hãy tự khôi phục phiên bản trước từ Thùng rác.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' từ {1} đã được gửi vào Thùng rác. Hãy tự khôi phục nó từ đó.</value>
+    <value>'{0}' từ {1} đã được gửi vào Thùng rác. Hãy tự khôi phục nó từ đó, trừ khi Windows đã xóa nó để lấy chỗ trống.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' trong {1} đã bị xóa vĩnh viễn và không thể khôi phục.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Nó được giữ nguyên: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>Đã sao chép '{0}' tới '{1}', nhưng bản gốc ở '{2}' đã bị thay đổi hoặc được lưu lại trong lúc di chuyển, nên được giữ lại ở đó. Bản sao là phiên bản trước đó.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Đang kiểm tra bản sao của '{0}': {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Vẫn còn ở đó: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Vẫn còn ở đó: {0} và {1} mục khác.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Một lần chạy bị gián đoạn khi đang thay thế '{0}' trong {1}. Phiên bản trước đã có lại tên của nó.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Một lần chạy bị gián đoạn khi đang thay thế '{0}' trong {1}. Phiên bản trước nằm tại {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Lần chạy này đã gửi vào Thùng rác nhiều hơn sức chứa, nên Windows có thể đã xóa vĩnh viễn những mục đầu tiên. Hãy kiểm tra Thùng rác ngay nếu bạn vẫn cần chúng.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{0} trong số {1} mục chưa được xóa:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' từ {1} không còn nữa, nhưng Windows không xác nhận rằng nó đã vào Thùng rác. Hãy tìm nó ở đó.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' từ {1} đang được chuyển vào Thùng rác khi lần chạy ngừng chờ. Hãy tìm ở cả hai nơi.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>Trong Thùng rác, nó có tên '{0}'. Hãy khôi phục rồi đổi tên thành '{1}'.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Không tìm thấy.</value>

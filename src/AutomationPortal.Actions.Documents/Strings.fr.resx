@@ -865,7 +865,7 @@
     <value>Supprimer {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Envoie des fichiers ou des dossiers dans la Corbeille, où vous pouvez encore les récupérer. Activez « Supprimer définitivement » pour contourner la Corbeille.</value>
+    <value>Envoie des fichiers ou des dossiers dans la Corbeille, où vous pouvez encore les récupérer. Activez « Supprimer définitivement » pour contourner la Corbeille. Quand la Corbeille est pleine, Windows supprime définitivement les éléments les plus anciens.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Fichiers supprimés</value>
@@ -1258,7 +1258,7 @@
     <value>Envoyer le nouveau « {0} » dans {1} à la Corbeille, s'il n'a pas changé depuis l'exécution. Restaurez vous-même la version précédente depuis la Corbeille.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>« {0} » de {1} a été envoyé à la Corbeille. Restaurez-le vous-même depuis là.</value>
+    <value>« {0} » de {1} a été envoyé à la Corbeille. Restaurez-le vous-même depuis là, sauf si Windows l'a supprimé pour faire de la place.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>« {0} » dans {1} a été supprimé définitivement et ne peut pas être récupéré.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Il a été laissé tel quel : {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>« {0} » a été copié vers « {1} », mais l'original dans « {2} » a été modifié ou enregistré à nouveau pendant le déplacement : il y a donc été laissé. La copie est la version d'avant.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Vérification de la copie de « {0} » : {1} %</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Toujours là : {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Toujours là : {0} et {1} de plus.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Une exécution a été interrompue pendant le remplacement de « {0} » dans {1}. La version précédente a retrouvé son nom.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Une exécution a été interrompue pendant le remplacement de « {0} » dans {1}. La version précédente se trouve ici : {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Cette exécution a envoyé dans la Corbeille plus qu'elle ne peut contenir : Windows a peut-être déjà supprimé définitivement les premiers éléments. Vérifiez la Corbeille maintenant si vous en avez encore besoin.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{0} éléments sur {1} n'ont pas été supprimés :</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>« {0} » de {1} a disparu, mais Windows n'a pas confirmé son envoi dans la Corbeille. Cherchez-le là.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>« {0} » de {1} était en route vers la Corbeille quand l'exécution a cessé d'attendre. Cherchez-le aux deux endroits.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>Dans la Corbeille, il s'appelle « {0} ». Restaurez-le, puis renommez-le en « {1} ».</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Introuvable.</value>
