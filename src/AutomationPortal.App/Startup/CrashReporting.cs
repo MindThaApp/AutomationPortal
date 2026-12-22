@@ -242,7 +242,6 @@ internal sealed class CrashReporting : IDisposable
         foreach (var key in evt.Contexts.Keys.ToList())
             if (!KeptContexts.Contains(key)) evt.Contexts.Remove(key);
         evt.Request = new SentryRequest();
-        evt.Fingerprint = [];
         evt.Modules.Clear();
         evt.DebugImages?.Clear();
         if (evt.Breadcrumbs is ICollection<Breadcrumb> crumbs)
@@ -262,8 +261,9 @@ internal sealed class CrashReporting : IDisposable
 
         foreach (var exception in evt.SentryExceptions ?? [])
         {
+            exception.Type = _redactor.RedactPathsAndUserNames(exception.Type);
             exception.Value = _redactor.Redact(exception.Value);
-            exception.Module = null;
+            exception.Module = _redactor.RedactPathsAndUserNames(exception.Module);
             if (exception.Mechanism is { } mechanism)
             {
                 mechanism.Data.Clear();
@@ -298,7 +298,7 @@ internal sealed class CrashReporting : IDisposable
             frame.FileName = _redactor.Redact(frame.FileName);
             frame.AbsolutePath = _redactor.Redact(frame.AbsolutePath);
             frame.ContextLine = _redactor.Redact(frame.ContextLine);
-            frame.Package = _redactor.Redact(frame.Package);
+            frame.Package = _redactor.RedactPathsAndUserNames(frame.Package);
             frame.Vars.Clear();
             frame.PreContext.Clear();
             frame.PostContext.Clear();

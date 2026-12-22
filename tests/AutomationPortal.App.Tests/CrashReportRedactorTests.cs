@@ -262,10 +262,10 @@ public class CrashReportRedactorTests
         CrashReporting.Create(null, sandbox: true).Redact(evt);
 
         Assert.Equal(new[] { "os", "runtime" }, evt.Contexts.Keys.OrderBy(k => k));
-        Assert.Empty(evt.Fingerprint ?? []);
+        Assert.Equal(["Backup holiday photos"], evt.Fingerprint);
         Assert.Empty(evt.Modules);
         var e = evt.SentryExceptions!.Single();
-        Assert.Null(e.Module);
+        Assert.Equal("MyShortcuts", e.Module);
         Assert.Null(e.Mechanism!.Description);
         Assert.Empty(e.Mechanism.Data);
         Assert.Equal("AppDomain.UnhandledException", e.Mechanism.Type);
@@ -452,5 +452,45 @@ public class CrashReportRedactorTests
         Assert.True(settings.SendCrashReports);
         settings.SendCrashReports = false;
         Assert.False(settings.SendCrashReports);
+    }
+
+    [Fact]
+    public void Redact_preserves_type_module_package_fingerprint_and_auto_session_tracking()
+    {
+        var reporter = CrashReporting.Create(null, sandbox: true);
+        var options = new SentryOptions();
+        reporter.Configure(options);
+        Assert.False(options.AutoSessionTracking);
+
+        var evt = new SentryEvent();
+        evt.SetFingerprint(["group-key"]);
+        evt.SentryExceptions =
+        [
+            new SentryException
+            {
+                Type = "System.Text.Json.JsonException",
+                Module = "System.Text.Json",
+                Value = "Bad JSON",
+                Stacktrace = new SentryStackTrace
+                {
+                    Frames = [new SentryStackFrame { Package = "Newtonsoft.Json" }],
+                },
+            },
+        ];
+
+        reporter.Redact(evt);
+
+        var ex = Assert.Single(evt.SentryExceptions);
+        Assert.Equal("System.Text.Json.JsonException", ex.Type);
+        Assert.Equal("System.Text.Json", ex.Module);
+        Assert.Equal("Newtonsoft.Json", ex.Stacktrace!.Frames.Single().Package);
+        Assert.Equal(["group-key"], evt.Fingerprint);
+
+        var r = Redactor();
+        Assert.Equal("System.Text.Json.JsonException", r.RedactPathsAndUserNames("System.Text.Json.JsonException"));
+        Assert.Equal("System.Text.Json", r.RedactPathsAndUserNames("System.Text.Json"));
+        Assert.Equal("Newtonsoft.Json", r.RedactPathsAndUserNames("Newtonsoft.Json"));
+        Assert.DoesNotContain("Bob", r.RedactPathsAndUserNames(@"C:\Users\Bob\Newtonsoft.Json.dll"));
+        Assert.Equal("<user>.CustomException", r.RedactPathsAndUserNames("Bob.CustomException"));
     }
 }

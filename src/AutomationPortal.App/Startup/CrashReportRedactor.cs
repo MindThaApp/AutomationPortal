@@ -80,6 +80,24 @@ public sealed partial class CrashReportRedactor
         return result;
     }
 
+    /// <summary>
+    /// Redacts ONLY full paths and user/machine names, leaving bare file-name-like tokens
+    /// (such as .NET type, module, and package names) untouched.
+    /// </summary>
+    [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(text))]
+    public string? RedactPathsAndUserNames(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        var result = FileUriPattern().Replace(text, UrlToken);
+        result = RedactEscapedUncPaths(result);
+        result = DrivePath().Replace(result, m => RedactPath(m.Value));
+        result = UncPath().Replace(result, m => RedactPath(m.Value));
+        result = UnixPath().Replace(result, PathToken);
+        if (_machine is not null) result = _machine.Replace(result, MachineToken);
+        if (_user is not null) result = _user.Replace(result, UserToken);
+        return result;
+    }
+
     private string RedactPath(string path)
     {
         var flat = NormalizeSlashes(path);
