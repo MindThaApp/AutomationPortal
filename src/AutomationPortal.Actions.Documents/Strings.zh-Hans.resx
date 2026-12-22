@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal 不会自行{0} {1}（受保护的文件夹）。请检查路径及其中的变量是否仍指向你想要的位置。</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>“{0}”未被删除：{1}。它保持原样。如需永久删除，请在此步骤中打开“{2}”。</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>它的路径对回收站来说太长</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>它仅联机存储，或包含此类文件，因此无法移到这台电脑的回收站</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2}（原有的文件无法移到回收站，因此会保留为 {3}）</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>较早的“{0}”无法移到回收站，因此已保留为“{1}”。</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>无法安全地撤销 {1} 中的“{0}”：{2}。如有需要，请自行删除。</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>较早的版本位于 {0}。</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>较早的版本已还原，但 Windows 未确认较新的那个已移到回收站。</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>它保持原样：{0}。</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>未找到。</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>“{0}”未被删除。它可能正被其他程序打开，或无法移到回收站。没有任何内容被永久删除。</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>“{0}”未被删除。它可能正被其他程序打开，或无法在此驱动器上移到回收站，而你选择了保留它。</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>从不这样做</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>“{0}”未被删除：{1}。自动运行的快捷方式会{2}。请自行运行快捷方式以做出选择。</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>其驱动器没有回收站，因此会被永久删除</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal 无法检查回收站是否容得下它，因此它可能会被永久删除</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>从不冒这种风险</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>此驱动器没有回收站</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>找不到“{0}”。请检查文件是否仍然存在。</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2}（原有的文件会移到回收站）</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2}（原有的文件会被永久删除：{3}）</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>已被新文件替换</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>已将“{0}”移动到“{1}”，但有些文件仍留在“{2}”中（{3}）。</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>已被新文件替换；{0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>已跳过“{1}”中的链接文件夹 {0}。它是指向其他位置的联接点或链接，因此未复制其内容。</value>

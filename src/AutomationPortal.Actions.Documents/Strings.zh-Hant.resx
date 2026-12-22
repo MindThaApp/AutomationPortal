@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal 不會自行{0} {1} (受保護的資料夾)。請檢查路徑及其中的任何變數，是否仍指向您要的項目。</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' 未被刪除：{1}。它保持原樣。如要永久刪除，請在此步驟中開啟「{2}」。</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>它的路徑太長，放不進資源回收筒</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>它只儲存在線上，或包含這類檔案，因此無法移到這台電腦的資源回收筒</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (目前在那裡的檔案無法移到資源回收筒，因此會保留為 {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>先前的 '{0}' 無法移到資源回收筒，因此已保留為 '{1}'。</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>無法安全地復原 {1} 中的 '{0}'：{2}。如果需要，請自行移除。</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>先前的版本位於 {0}。</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>先前的版本已放回，但 Windows 未確認較新的檔案已移到資源回收筒。</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>它保持原樣：{0}。</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>找不到。</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' 未被刪除。它可能已在另一個程式中開啟，或無法移到資源回收筒。沒有任何項目被永久刪除。</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' 未被刪除。它可能已在另一個程式中開啟，或在此磁碟機上無法移到資源回收筒，而您選擇了保留它。</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>一律不這麼做</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' 未被刪除：{1}。自動執行的捷徑{2}。請自行執行捷徑來做選擇。</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>它所在的磁碟機沒有資源回收筒，因此會被永久刪除</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal 無法確認它是否放得進資源回收筒，因此可能會被永久刪除</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>一律不冒這個險</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>此磁碟機沒有資源回收筒</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>找不到 '{0}'。請確認檔案仍然存在。</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (目前在那裡的檔案會移到資源回收筒)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (目前在那裡的檔案會被永久刪除：{3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>已被新的檔案取代</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>已將 '{0}' 移到 '{1}'，但有些檔案留在 '{2}' ({3})。</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>已被新的檔案取代；{0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>已略過 '{1}' 中的連結資料夾 {0}。它是通往其他位置的連接點或連結，因此未複製其內容。</value>

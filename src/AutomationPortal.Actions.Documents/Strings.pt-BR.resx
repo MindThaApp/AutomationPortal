@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>O Automation Portal não vai {0} {1} por conta própria (é uma pasta protegida). Verifique se o caminho, e as variáveis nele, ainda apontam para o que você pretendia.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' não foi excluído: {1}. Ele foi deixado como está. Para excluí-lo definitivamente, ative "{2}" nesta etapa.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>o caminho é longo demais para a Lixeira</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>está armazenado somente online ou contém arquivos assim, então não pode ir para a Lixeira deste PC</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (o que está lá agora não pode ir para a Lixeira, então é mantido como {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>O '{0}' anterior não pôde ir para a Lixeira, então foi mantido como '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>'{0}' em {1} não pode ser desfeito com segurança: {2}. Remova-o você mesmo, se quiser.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>A versão anterior está em {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>A versão anterior voltou, mas o Windows não confirmou que a mais nova foi para a Lixeira.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Foi deixado como está: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Não encontrado.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' não foi excluído. Ele pode estar aberto em outro programa, ou não pôde ir para a Lixeira. Nada foi excluído definitivamente.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' não foi excluído. Ele pode estar aberto em outro programa, ou não pode ir para a Lixeira nesta unidade e você escolheu mantê-lo.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>nunca faça isso</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' não foi excluído: {1}. Atalhos que rodam sozinhos {2}. Execute o atalho você mesmo para escolher.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>a unidade dele não tem Lixeira, então seria excluído definitivamente</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>o Automation Portal não conseguiu verificar se ele cabe na Lixeira, então pode ser excluído definitivamente</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>nunca arrisque isso</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>esta unidade não tem Lixeira</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Não foi possível encontrar '{0}'. Verifique se o arquivo ainda existe.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (o que está lá agora vai para a Lixeira)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (o que está lá agora será excluído definitivamente: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>substituído pelo novo</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>Movido '{0}' para '{1}', mas alguns arquivos continuaram em '{2}' ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>substituído pelo novo; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Ignorada a pasta vinculada {0} em '{1}'. Ela é um junction ou link para outro lugar, então o conteúdo dela não foi copiado.</value>

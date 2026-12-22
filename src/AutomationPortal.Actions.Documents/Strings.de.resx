@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal wird {0} {1} nicht selbst ausführen (geschützter Ordner). Prüfen Sie, ob der Pfad und alle darin enthaltenen Variablen noch auf das zeigen, was Sie meinten.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>„{0}“ wurde nicht gelöscht: {1}. Es bleibt, wie es ist. Um es endgültig zu löschen, schalten Sie in diesem Schritt „{2}“ ein.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>der Pfad ist zu lang für den Papierkorb</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>es ist nur online gespeichert oder enthält solche Dateien, daher kann es nicht in den Papierkorb dieses PCs</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (die dort vorhandene kann nicht in den Papierkorb und wird als {3} behalten)</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>Die frühere „{0}“ konnte nicht in den Papierkorb verschoben werden und wurde als „{1}“ behalten.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>„{0}“ in {1} kann nicht sicher rückgängig gemacht werden: {2}. Entfernen Sie es selbst, falls gewünscht.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>Die frühere Version liegt unter {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>Die frühere Version ist wieder da, aber Windows hat nicht bestätigt, dass die neuere im Papierkorb ist.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Es bleibt, wie es ist: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Nicht gefunden.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>„{0}“ wurde nicht gelöscht. Es ist möglicherweise in einem anderen Programm geöffnet oder konnte nicht in den Papierkorb verschoben werden. Nichts wurde endgültig gelöscht.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>„{0}“ wurde nicht gelöscht. Es ist möglicherweise in einem anderen Programm geöffnet, oder es kann auf diesem Laufwerk nicht in den Papierkorb verschoben werden, und Sie haben sich für das Behalten entschieden.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>das niemals tun</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>„{0}“ wurde nicht gelöscht: {1}. Verknüpfungen, die selbstständig laufen, {2}. Führen Sie die Verknüpfung selbst aus, um zu wählen.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>das Laufwerk hat keinen Papierkorb, daher würde es endgültig gelöscht</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal konnte nicht prüfen, ob es in den Papierkorb passt, daher könnte es endgültig gelöscht werden</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>dieses Risiko niemals eingehen</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>dieses Laufwerk hat keinen Papierkorb</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>„{0}“ wurde nicht gefunden. Prüfen Sie, ob die Datei noch vorhanden ist.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (die dort vorhandene wird in den Papierkorb verschoben)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (die dort vorhandene wird endgültig gelöscht: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>durch die neue ersetzt</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>„{0}“ nach „{1}“ verschoben, aber einige Dateien blieben in „{2}“ ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>durch die neue ersetzt; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>Der verknüpfte Ordner {0} in „{1}“ wurde übersprungen. Er ist eine Verbindung (Junction oder Link) zu einem anderen Ort, daher wurde sein Inhalt nicht kopiert.</value>

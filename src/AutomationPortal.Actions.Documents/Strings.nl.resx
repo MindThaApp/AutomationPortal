@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal gaat {1} niet zelf {0} (een beschermde map). Controleer of het pad, en eventuele variabelen erin, nog naar wat je bedoelde verwijzen.</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' is niet verwijderd: {1}. Het is gelaten zoals het is. Zet "{2}" aan in deze stap om het permanent te verwijderen.</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>het pad is te lang voor de prullenbak</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>het staat alleen online of bevat zulke bestanden, dus het kan niet naar de prullenbak op deze pc</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (het bestand dat er nu staat, kan niet naar de prullenbak en wordt bewaard als {3})</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>De vorige '{0}' kon niet naar de prullenbak en is bewaard als '{1}'.</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>'{0}' in {1} kan niet veilig worden teruggedraaid: {2}. Verwijder het zelf als je dat wilt.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>De vorige versie staat in {0}.</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>De vorige versie is terug, maar Windows heeft niet bevestigd dat de nieuwere in de prullenbak staat.</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>Het is gelaten zoals het is: {0}.</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Niet gevonden.</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' is niet verwijderd. Het kan in een ander programma open staan, of het kon niet naar de prullenbak. Er is niets permanent verwijderd.</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' is niet verwijderd. Het kan in een ander programma open staan, of het kan op deze schijf niet naar de prullenbak, en je hebt gekozen het te bewaren.</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>doe dat nooit</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' is niet verwijderd: {1}. Snelkoppelingen die zelfstandig draaien {2}. Voer de snelkoppeling zelf uit om te kiezen.</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>de schijf heeft geen prullenbak, dus het wordt permanent verwijderd</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>Automation Portal kon niet controleren of het in de prullenbak past, dus het kan permanent worden verwijderd</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>loop dat nooit het risico</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>deze schijf heeft geen prullenbak</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>Kan '{0}' niet vinden. Controleer of het bestand nog bestaat.</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (het bestand dat er nu staat, gaat naar de prullenbak)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (het bestand dat er nu staat, wordt permanent verwijderd: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>vervangen door de nieuwe</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>'{0}' verplaatst naar '{1}', maar sommige bestanden zijn in '{2}' blijven staan ({3}).</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>vervangen door de nieuwe; {0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>De gekoppelde map {0} in '{1}' is overgeslagen. Het is een junction of link naar een andere plek, dus de inhoud is niet gekopieerd.</value>

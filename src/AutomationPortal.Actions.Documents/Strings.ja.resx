@@ -1569,6 +1569,33 @@
   <data name="ProtectedPaths_Error_AutomationPortalWonT" xml:space="preserve">
     <value>Automation Portal は、{1} 自体 (保護されたフォルダー) に対して「{0}」を行いません。パスと、パス内の変数が、意図したものを指しているか確認してください。</value>
   </data>
+  <data name="RecycleBin_Error_LeftAsItIs" xml:space="preserve">
+    <value>'{0}' は削除されませんでした: {1}。そのままにしてあります。完全に削除するには、このステップで「{2}」をオンにしてください。</value>
+  </data>
+  <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
+    <value>パスが長すぎてごみ箱に入れられないため</value>
+  </data>
+  <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
+    <value>オンラインにのみ保存されているか、そのようなファイルを含んでおり、この PC のごみ箱に入れられないため</value>
+  </data>
+  <data name="Transfer_Message_TheOneThereNowIsKept" xml:space="preserve">
+    <value>{0} {1} → {2} (現在そこにあるものはごみ箱に移動できないため、{3} として残されます)</value>
+  </data>
+  <data name="Transfer_Message_TheOldOneWasKept" xml:space="preserve">
+    <value>以前の '{0}' はごみ箱に移動できなかったため、'{1}' として残しました。</value>
+  </data>
+  <data name="FileUndo_Message_CantBeUndoneSafely" xml:space="preserve">
+    <value>{1} の '{0}' は安全に元に戻せません: {2}。必要であれば、ご自身で削除してください。</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsAt" xml:space="preserve">
+    <value>以前のバージョンは {0} にあります。</value>
+  </data>
+  <data name="FileUndo_Message_TheEarlierVersionIsBack" xml:space="preserve">
+    <value>以前のバージョンは元に戻りましたが、新しい方がごみ箱に移動したことを Windows が確認できませんでした。</value>
+  </data>
+  <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
+    <value>そのままにしました: {0}。</value>
+  </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>見つかりません。</value>
   </data>
@@ -1587,15 +1614,6 @@
   <data name="RecycleBin_Error_WasnTDeletedIt" xml:space="preserve">
     <value>'{0}' は削除されませんでした。別のプログラムで開かれているか、ごみ箱に移動できなかった可能性があります。完全に削除されたものはありません。</value>
   </data>
-  <data name="RecycleBin_Error_WasnTDeletedIt2" xml:space="preserve">
-    <value>'{0}' は削除されませんでした。別のプログラムで開かれているか、このドライブではごみ箱に移動できず、残すことを選んだ可能性があります。</value>
-  </data>
-  <data name="RecycleBin_Message_NeverDoThat" xml:space="preserve">
-    <value>決してそうしません</value>
-  </data>
-  <data name="RecycleBin_Message_WasnTDeletedShortcuts" xml:space="preserve">
-    <value>'{0}' は削除されませんでした: {1}。自動で実行されるショートカットは{2}。選ぶには、ショートカットをご自身で実行してください。</value>
-  </data>
   <data name="RecycleBin_Message_ItsDriveHasNo" xml:space="preserve">
     <value>そのドライブにはごみ箱がなく、完全に削除されてしまうため</value>
   </data>
@@ -1607,12 +1625,6 @@
   </data>
   <data name="RecycleBin_Message_AutomationPortalCouldnT" xml:space="preserve">
     <value>ごみ箱に収まるかどうかを Automation Portal が確認できず、完全に削除される可能性があるため</value>
-  </data>
-  <data name="RecycleBin_Message_NeverRiskThat" xml:space="preserve">
-    <value>そのリスクを決して冒しません</value>
-  </data>
-  <data name="Transfer_Note_ThisDriveHasNo" xml:space="preserve">
-    <value>このドライブにはごみ箱がありません</value>
   </data>
   <data name="Transfer_Error_CouldnTFindCheck" xml:space="preserve">
     <value>'{0}' が見つかりません。ファイルがまだ存在するか確認してください。</value>
@@ -1640,9 +1652,6 @@
   </data>
   <data name="Transfer_Message_TheOneThereNow" xml:space="preserve">
     <value>{0} {1} → {2} (現在そこにあるものはごみ箱に移動されます)</value>
-  </data>
-  <data name="Transfer_Message_TheOneThereNow2" xml:space="preserve">
-    <value>{0} {1} → {2} (現在そこにあるものは完全に削除されます: {3})</value>
   </data>
   <data name="Transfer_Note_ReplacedByTheNew" xml:space="preserve">
     <value>新しいものに置き換えられました</value>
@@ -1682,9 +1691,6 @@
   </data>
   <data name="Transfer_Message_MovedToButSomeProblem" xml:space="preserve">
     <value>'{0}' を '{1}' に移動しましたが、一部のファイルは '{2}' に残りました ({3})。</value>
-  </data>
-  <data name="Transfer_Note_ReplacedByTheNewOneNoBin" xml:space="preserve">
-    <value>新しいものに置き換えられました。{0}</value>
   </data>
   <data name="Transfer_Message_SkippedTheLinkedFolder" xml:space="preserve">
     <value>'{1}' 内のリンクされたフォルダー {0} をスキップしました。ジャンクションまたは別の場所へのリンクのため、内容はコピーされませんでした。</value>
