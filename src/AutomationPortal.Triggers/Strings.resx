@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>Done.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>The shortcut for this reminder didn't run, because a newer version of Automation Portal saved the reminder. Update Automation Portal to run it.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>The pause couldn't be saved yet. The automation stays paused until Automation Portal closes, and Automation Portal tries to save the pause again the next time the automation is due to run.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>The reminder's shortcut waits until your library can be used again.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>The reminder's shortcut waits up to an hour for your library.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>Its shortcut didn't run, because that is more than an hour ago.</value></data>
 </root>

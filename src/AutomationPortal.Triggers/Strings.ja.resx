@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>完了しました。</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>このリマインダーは新しいバージョンの Automation Portal で保存されたため、ショートカットは実行されませんでした。実行するには Automation Portal を更新してください。</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>一時停止をまだ保存できていません。Automation Portal を終了するまで、このオートメーションは一時停止のままです。次に実行されるタイミングで、もう一度保存を試みます。</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>このリマインダーのショートカットは、ライブラリが再び使えるようになるまで待機します。</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>このリマインダーのショートカットは、ライブラリが使えるようになるまで最長 1 時間待機します。</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>1 時間以上過ぎているため、このリマインダーのショートカットは実行されませんでした。</value></data>
 </root>

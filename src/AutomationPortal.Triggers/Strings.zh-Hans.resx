@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>完成。</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>此提醒由较新版本的 Automation Portal 保存，因此其快捷方式未运行。要运行它，请更新 Automation Portal。</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>暂停状态尚未保存。在 Automation Portal 关闭之前，此自动化会保持暂停；下次该自动化应当运行时，Automation Portal 会再次尝试保存暂停状态。</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>此提醒的快捷方式会等到你的库可以再次使用。</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>此提醒的快捷方式最多等待你的库一小时。</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>由于已超过一小时，其快捷方式未运行。</value></data>
 </root>

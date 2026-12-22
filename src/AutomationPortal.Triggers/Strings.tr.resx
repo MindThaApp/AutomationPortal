@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>Bitti.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Bu anımsatıcı Automation Portal'ın daha yeni bir sürümüyle kaydedildiği için kısayolu çalışmadı. Çalıştırmak için Automation Portal'ı güncelleyin.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Duraklatma henüz kaydedilemedi. Otomasyon, Automation Portal kapanana kadar duraklatılmış kalır. Otomasyonun bir sonraki çalışma zamanında Automation Portal duraklatmayı yeniden kaydetmeyi dener.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Bu anımsatıcının kısayolu, kitaplığınız yeniden kullanılabilir olana kadar bekler.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Bu anımsatıcının kısayolu kitaplığınızı en fazla bir saat bekler.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>Üzerinden bir saatten fazla geçtiği için kısayolu çalışmadı.</value></data>
 </root>

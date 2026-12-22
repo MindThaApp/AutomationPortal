@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>완료되었습니다.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>이 알림은 더 새로운 버전의 Automation Portal에서 저장되어 바로 가기가 실행되지 않았습니다. 실행하려면 Automation Portal을 업데이트하세요.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>일시 중지를 아직 저장하지 못했습니다. 자동화는 Automation Portal을 닫을 때까지 일시 중지된 상태로 유지되며, 다음에 자동화가 실행될 차례가 되면 다시 저장을 시도합니다.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>이 알림의 바로 가기는 라이브러리를 다시 사용할 수 있을 때까지 기다립니다.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>이 알림의 바로 가기는 라이브러리를 최대 한 시간 동안 기다립니다.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>한 시간이 넘게 지나서 이 알림의 바로 가기가 실행되지 않았습니다.</value></data>
 </root>

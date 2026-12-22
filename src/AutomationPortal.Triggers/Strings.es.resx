@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>Listo.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>El acceso directo de este recordatorio no se ejecutó porque una versión más reciente de Automation Portal guardó el recordatorio. Actualiza Automation Portal para ejecutarlo.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>La pausa aún no se pudo guardar. La automatización sigue en pausa hasta que se cierre Automation Portal, que intentará guardar la pausa de nuevo la próxima vez que la automatización deba ejecutarse.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>El acceso directo de este recordatorio espera hasta que tu biblioteca se pueda usar de nuevo.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>El acceso directo de este recordatorio espera a tu biblioteca hasta una hora.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>Su acceso directo no se ejecutó porque fue hace más de una hora.</value></data>
 </root>

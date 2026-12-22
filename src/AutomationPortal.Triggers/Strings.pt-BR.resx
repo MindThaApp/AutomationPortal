@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>Concluído.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>O atalho deste lembrete não foi executado, porque uma versão mais recente do Automation Portal salvou o lembrete. Atualize o Automation Portal para executá-lo.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>A pausa ainda não pôde ser salva. A automação continua pausada até o Automation Portal ser fechado, e ele tenta salvar a pausa de novo na próxima vez que a automação tiver que ser executada.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>O atalho deste lembrete espera até que sua biblioteca possa ser usada de novo.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>O atalho deste lembrete espera sua biblioteca por até uma hora.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>O atalho dele não foi executado, porque isso foi há mais de uma hora.</value></data>
 </root>
