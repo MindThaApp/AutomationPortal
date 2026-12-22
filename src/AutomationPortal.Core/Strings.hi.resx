@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" को Automation Portal के नए संस्करण में बनाया गया है। इसे चलाने या बदलने के लिए Automation Portal को अपडेट करें।</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>Automation Portal के नए संस्करण ने सहेजा है। यहाँ इस्तेमाल करने के लिए Automation Portal को अपडेट करें।</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" में एक सहेजा गया मान है जिसे यह संस्करण नहीं पढ़ सकता। उसे वैसे ही रखा गया है।</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" ख़राब है। उसकी एक प्रति "{1}" नाम से और आख़िरी सही संस्करण "{2}" नाम से रखा गया है।</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>तब तक पुराने आइटम साफ़ नहीं किए जाएँगे।</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर अभी नहीं मिल रहा, इसलिए बदलाव सहेजे नहीं जा सकते। ड्राइव फिर से जोड़ें या फ़ोल्डर को वापस उसकी जगह रखें। Automation Portal पहले से मौजूद चीज़ें दिखाता रहेगा।</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>इस बीच किसी दूसरे PC या प्रोग्राम ने "{0}" को बदल दिया, इसलिए आपका बदलाव सहेजा नहीं गया। अब नया संस्करण दिख रहा है। उसे देखें और फिर कोशिश करें।</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>इस PC पर आपके ऑटोमेशन रुके हुए हैं, क्योंकि "{0}" को Automation Portal के नए संस्करण ने सहेजा है। उन्हें यहाँ इस्तेमाल करने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>नए संस्करण की सहेजी फ़ाइल में समय बीत चुके रिमाइंडर: {0}। उन्हें देखने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>आपकी सहेजी गई कुंजियाँ पढ़ी जा सकती हैं, इसलिए फिर से शुरू करने की ज़रूरत नहीं है।</value></data>
 </root>

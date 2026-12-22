@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" Automation Portal'ın daha yeni bir sürümüyle oluşturulmuş. Çalıştırmak veya değiştirmek için Automation Portal'ı güncelleyin.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>Automation Portal'ın daha yeni bir sürümüyle kaydedilmiş. Burada kullanmak için Automation Portal'ı güncelleyin.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" dosyasında bu sürümün okuyamadığı bir kayıtlı değer var. Olduğu gibi saklanıyor.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" hasarlı. Bir kopyası "{1}" adıyla, son sağlam sürümü "{2}" adıyla saklandı.</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>O zamana kadar eski öğeler temizlenmez.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Kitaplık klasörünüz şu anda bulunamıyor, bu yüzden değişiklikler kaydedilemiyor. Sürücüyü yeniden bağlayın veya klasörü yerine koyun. Automation Portal elindekileri göstermeye devam eder.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" bu sırada başka bir bilgisayar veya program tarafından değiştirildi, bu yüzden değişikliğiniz kaydedilmedi. Şimdi yeni sürüm gösteriliyor. Kontrol edip yeniden deneyin.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>"{0}" Automation Portal'ın daha yeni bir sürümüyle kaydedildiği için otomasyonlarınız bu bilgisayarda duraklatıldı. Burada kullanmak için Automation Portal'ı güncelleyin.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Daha yeni bir sürümün kaydettiği dosyadaki gecikmiş anımsatıcılar: {0}. Görmek için Automation Portal'ı güncelleyin.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Kayıtlı anahtarlarınız okunabiliyor, yeniden başlamaya gerek yok.</value></data>
 </root>

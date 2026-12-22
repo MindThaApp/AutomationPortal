@@ -49,7 +49,7 @@ public sealed class StoreFileStateTests : IDisposable
         var original = PutSecrets("{\"a\":\"placeholder\"}", entropy: "someone else");
         var store = new DpapiSecretStore(Paths);
 
-        Assert.Null(store.Get("a"));
+        Assert.Throws<LibraryException>(() => store.Get("a"));
         Assert.Throws<LibraryException>(() => store.Set("b", "placeholder"));
         Assert.Throws<LibraryException>(() => store.Remove("a"));
         Assert.Throws<LibraryException>(() => new DpapiSecretStore(Paths).Set("b", "placeholder"));
@@ -63,7 +63,7 @@ public sealed class StoreFileStateTests : IDisposable
     {
         var original = PutSecrets("{\"a\":\"placeh");
         var store = new DpapiSecretStore(Paths);
-        Assert.Null(store.Get("a"));
+        Assert.Throws<LibraryException>(() => store.Get("a"));
         Assert.Throws<LibraryException>(() => store.Set("b", "placeholder"));
         Assert.Equal(original, File.ReadAllBytes(Paths.SecretsFile));
     }
@@ -74,7 +74,8 @@ public sealed class StoreFileStateTests : IDisposable
         var original = PutSecrets("{\"schemaVersion\":2,\"a\":\"one\",\"b\":{\"value\":\"two\"}}");
         var store = new DpapiSecretStore(Paths);
         Assert.Equal("one", store.Get("a"));
-        Assert.Null(store.Get("b"));
+        Assert.Throws<LibraryException>(() => store.Get("b"));   // there, but only the newer version can read it
+        Assert.Null(store.Get("not there"));
         Assert.Contains("newer version", Assert.Throws<LibraryException>(() => store.Set("c", "three")).Message);
         Assert.Throws<LibraryException>(() => store.Remove("a"));
         Assert.Equal(original, File.ReadAllBytes(Paths.SecretsFile));
@@ -100,7 +101,7 @@ public sealed class StoreFileStateTests : IDisposable
         var store = new DpapiSecretStore(Paths);
         using (Lock(Paths.SecretsFile))
         {
-            Assert.Null(store.Get("a"));
+            Assert.Throws<LibraryException>(() => store.Get("a"));
             Assert.Throws<LibraryException>(() => store.Set("c", "three"));
             Assert.Throws<LibraryException>(() => store.Remove("a"));
         }
@@ -119,7 +120,8 @@ public sealed class StoreFileStateTests : IDisposable
         {
             PutSecrets("{\"a\":\"canary-value\",\"b\":canary-value}");
             var store = new DpapiSecretStore(Paths);
-            store.Get("a");
+            var unread = Assert.Throws<LibraryException>(() => store.Get("a")).ToString();
+            lock (heard) heard.Add(unread);
             var refused = Assert.Throws<LibraryException>(() => store.Set("c", "canary-value")).ToString();
             lock (heard) heard.Add(refused);
         }

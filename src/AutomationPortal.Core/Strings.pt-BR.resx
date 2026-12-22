@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" foi criado com uma versão mais recente do Automation Portal. Atualize o Automation Portal para executá-lo ou alterá-lo.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>salva por uma versão mais recente do Automation Portal. Atualize o Automation Portal para usá-la aqui.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" tem um valor salvo que esta versão não consegue ler. Ele é mantido como está.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" está danificado. Uma cópia foi guardada como "{1}" e a última versão boa como "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Até lá, os itens antigos não são limpos.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada agora, então as mudanças não podem ser salvas. Reconecte a unidade ou coloque a pasta de volta. O Automation Portal continua mostrando o que tinha.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" foi alterado por outro PC ou programa nesse meio-tempo, então sua mudança não foi salva. A nova versão está sendo mostrada. Confira e tente de novo.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Suas automações estão pausadas neste PC, porque "{0}" foi salvo por uma versão mais recente do Automation Portal. Atualize o Automation Portal para usá-las aqui.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Lembretes atrasados em um arquivo salvo por uma versão mais recente: {0}. Atualize o Automation Portal para vê-los.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Suas chaves salvas podem ser lidas, então não é preciso recomeçar.</value></data>
 </root>

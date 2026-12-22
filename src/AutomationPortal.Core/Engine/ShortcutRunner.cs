@@ -84,11 +84,15 @@ public sealed class ShortcutRunner : IShortcutRunner
         options ??= new RunOptions();
         // It may hold steps or limits this version doesn't know, so running the part it does know isn't safe.
         if (shortcut.SchemaVersion > Shortcut.CurrentSchemaVersion)
-            return new RunResult
+        {
+            var refused = new RunResult
             {
-                RunId = options.RunId ?? "", ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Source = options.Source,
+                RunId = options.RunId ?? Guid.NewGuid().ToString("N"), ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Source = options.Source,
                 Status = RunStatus.Failed, ErrorMessage = Strings.Format("StoreGuard_ShortcutNewerVersion", shortcut.Name), Started = DateTimeOffset.Now,
             };
+            AddToHistory(refused, options);
+            return refused;
+        }
         if (options.Depth == 0 && options.Caller is { IsAi: true } caller
             && await AskForAiCallerAsync(shortcut, input, caller, options.CancellationToken).ConfigureAwait(false) is { } notRun)
             return new RunResult
@@ -174,11 +178,16 @@ public sealed class ShortcutRunner : IShortcutRunner
             IsDryRun = options.DryRun, DryRunPlan = options.DryRun ? scope.ActivePlan : null,
         };
 
+        AddToHistory(result, options);
+        return result;
+    }
+
+    private void AddToHistory(RunResult result, RunOptions options)
+    {
         if (options.RecordHistory && !options.DryRun && options.Preview is null && options.Depth == 0 && options.Source != RunSource.Nested && _services.HistoryOrNull is { } history)
         {
             try { history.Add(result.ToRecord()); } catch { /* history must never break a run */ }
         }
-        return result;
     }
 
     private static string StartUidOf(FlowNode n) => n switch
@@ -336,7 +345,10 @@ public sealed class ShortcutRunner : IShortcutRunner
             {
                 var key = (await ctx.GetTextAsync("key")).Trim();
                 if (ctx.Scope.DryRunSavedValues.TryGetValue(key, out var sim)) return sim;
-                return ctx.Services.KeyValuesOrNull?.Get(key) ?? await ctx.GetContentAsync("fallback").ConfigureAwait(false);
+                ContentValue? saved;
+                try { saved = ctx.Services.KeyValuesOrNull?.Get(key); }
+                catch (LibraryException ex) { throw new ActionException(ex.Message, ex); }
+                return saved ?? await ctx.GetContentAsync("fallback").ConfigureAwait(false);
             }
 
             if (a.ActionId.Equals(FlowIds.RunShortcut, StringComparison.OrdinalIgnoreCase))

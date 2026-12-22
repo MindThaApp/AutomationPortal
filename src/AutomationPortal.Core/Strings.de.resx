@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>„{0}“ wurde mit einer neueren Version von Automation Portal erstellt. Aktualisieren Sie Automation Portal, um es auszuführen oder zu ändern.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>von einer neueren Version von Automation Portal gespeichert. Aktualisieren Sie Automation Portal, um sie hier zu verwenden.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>„{0}“ enthält einen gespeicherten Wert, den diese Version nicht lesen kann. Er bleibt unverändert erhalten.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>„{0}“ ist beschädigt. Eine Kopie wurde als „{1}“ aufbewahrt, die letzte gute Fassung als „{2}“.</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Bis dahin werden alte Einträge nicht aufgeräumt.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Ihr Bibliotheksordner ist gerade nicht zu finden, daher können Änderungen nicht gespeichert werden. Schließen Sie das Laufwerk wieder an oder legen Sie den Ordner zurück. Automation Portal zeigt weiter, was es hatte.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>„{0}“ wurde inzwischen von einem anderen PC oder Programm geändert, daher wurde Ihre Änderung nicht gespeichert. Jetzt wird die neue Fassung angezeigt. Prüfen Sie sie und versuchen Sie es erneut.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Ihre Automatisierungen sind auf diesem PC pausiert, weil „{0}“ von einer neueren Version von Automation Portal gespeichert wurde. Aktualisieren Sie Automation Portal, um sie hier zu verwenden.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Überfällige Erinnerungen in einer Datei, die eine neuere Version gespeichert hat: {0}. Aktualisieren Sie Automation Portal, um sie zu sehen.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Ihre gespeicherten Schlüssel sind lesbar, ein Neubeginn ist nicht nötig.</value></data>
 </root>

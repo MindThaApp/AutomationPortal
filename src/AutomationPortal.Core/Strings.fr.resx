@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>« {0} » a été créé avec une version plus récente d'Automation Portal. Mettez Automation Portal à jour pour l'exécuter ou le modifier.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>enregistrée par une version plus récente d'Automation Portal. Mettez Automation Portal à jour pour l'utiliser ici.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>« {0} » contient une valeur que cette version ne peut pas lire. Elle est conservée telle quelle.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>« {0} » est endommagé. Une copie a été gardée sous le nom « {1} », et la dernière bonne version sous « {2} ».</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>D'ici là, les anciens éléments ne sont pas nettoyés.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Le dossier de votre bibliothèque est introuvable pour le moment ; les changements ne peuvent pas être enregistrés. Rebranchez le lecteur ou remettez le dossier en place. Automation Portal continue d'afficher ce qu'il avait.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>« {0} » a été modifié entre-temps par un autre PC ou programme ; votre changement n'a pas été enregistré. La nouvelle version est affichée. Vérifiez-la et réessayez.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Vos automatisations sont en pause sur ce PC, car « {0} » a été enregistré par une version plus récente d'Automation Portal. Mettez Automation Portal à jour pour les utiliser ici.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Rappels en retard dans un fichier enregistré par une version plus récente : {0}. Mettez Automation Portal à jour pour les voir.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Vos clés enregistrées sont lisibles ; il n'y a rien à recommencer.</value></data>
 </root>

@@ -119,4 +119,11 @@
   <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" se creó con una versión más reciente de Automation Portal. Actualiza Automation Portal para ejecutarlo o cambiarlo.</value></data>
   <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>la guardó una versión más reciente de Automation Portal. Actualiza Automation Portal para usarla aquí.</value></data>
   <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" tiene un valor guardado que esta versión no puede leer. Se conserva tal como está.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" está dañado. Se guardó una copia como "{1}" y la última versión buena como "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Hasta entonces, los elementos antiguos no se limpian.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Ahora mismo no se encuentra la carpeta de tu biblioteca, así que no se pueden guardar cambios. Vuelve a conectar la unidad o pon la carpeta en su sitio. Automation Portal sigue mostrando lo que tenía.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>Otro PC o programa cambió "{0}" mientras tanto, así que tu cambio no se guardó. Ahora se muestra la versión nueva. Revísala y vuelve a intentarlo.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Tus automatizaciones están en pausa en este PC porque "{0}" lo guardó una versión más reciente de Automation Portal. Actualiza Automation Portal para usarlas aquí.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Recordatorios atrasados en un archivo guardado por una versión más reciente: {0}. Actualiza Automation Portal para verlos.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Tus claves guardadas se pueden leer, así que no hay que empezar de nuevo.</value></data>
 </root>

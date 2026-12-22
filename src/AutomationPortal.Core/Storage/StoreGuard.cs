@@ -13,9 +13,14 @@ internal sealed class StoreContent<T>
     /// <summary>The parsed file when it is from a newer version, so a caller can still show what it understands.</summary>
     public JsonElement Root { get; init; }
     public byte[]? Bytes { get; init; }
+    /// <summary>Tells one content from another; "" when there is no file.</summary>
+    public string Hash => Bytes is null ? "" : StoreGuard.HashOf(Bytes);
     /// <summary>The technical reason (for the log and "Copy details").</summary>
     public string? Detail { get; init; }
 }
+
+/// <summary>The copies made when a file was found damaged: the damaged bytes, and the .bak from before (only named when it can be read).</summary>
+internal readonly record struct KeptCopies(string Damaged, string? LastGood);
 
 /// <summary>
 /// The one rule for every JSON store file. Missing means empty. A file that can't be read, is damaged, or was saved by a newer version is
@@ -26,6 +31,9 @@ internal static class StoreGuard
 {
     public const string VersionProperty = "schemaVersion";
     private const string DamagedTag = "corrupt";
+    private const string LastGoodTag = "before-damage";
+
+    public static string HashOf(byte[] bytes) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
     private static readonly JsonDocumentOptions Lenient = new() { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip };
 
     /// <summary>Reads and checks a file. <paramref name="parse"/> only sees files this version can read; a <see cref="JsonException"/> from it means damaged.</summary>
@@ -97,7 +105,11 @@ internal static class StoreGuard
     {
         var c = Read(path, currentVersion, _ => new object(), versionProperty);
         if (c.Problem == SettingsLoadProblem.None) return true;
-        if (c.Problem == SettingsLoadProblem.Damaged && KeepDamagedCopy(path, c) is not null) return false;
+        if (c.Problem == SettingsLoadProblem.Damaged && KeepDamagedCopy(path, c) is { } kept)
+        {
+            StoreDiagnostics.Report(MessageFor(c.Problem, label ?? Path.GetFileName(path), kept));
+            return false;
+        }
         throw new LibraryException(MessageFor(c.Problem, label ?? Path.GetFileName(path)));
     }
 
@@ -107,15 +119,25 @@ internal static class StoreGuard
         if (versions.Any(v => v > currentVersion)) throw new LibraryException(MessageFor(SettingsLoadProblem.NewerVersion, Path.GetFileName(path)));
     }
 
-    /// <summary>Copies a damaged file's bytes next to it under a name not used yet. Null when that failed: then the file must not be written.</summary>
-    public static string? KeepDamagedCopy<T>(string path, StoreContent<T> content) =>
-        content.Bytes is { } bytes ? StoreFile.KeepCopy(path, bytes, DamagedTag) : null;
+    /// <summary>
+    /// Copies a damaged file's bytes next to it under a name not used yet, and its .bak too: that may be the last good version, and
+    /// the second save from now on would write over it. Null when either failed: then the file must not be written.
+    /// </summary>
+    public static KeptCopies? KeepDamagedCopy<T>(string path, StoreContent<T> content)
+    {
+        if (content.Bytes is not { } bytes || StoreFile.KeepCopy(path, bytes, DamagedTag) is not { } copy) return null;
+        var bak = StoreFile.ReadBytes(path + ".bak");
+        if (bak.Status == StoreReadStatus.Missing) return new(copy, null);
+        if (bak.Status != StoreReadStatus.Ok || StoreFile.KeepCopy(path, bak.Bytes!, LastGoodTag) is not { } good) return null;
+        return new(copy, Parse(bak.Bytes!, int.MaxValue, _ => new object()).Problem == SettingsLoadProblem.None ? good : null);
+    }
 
     /// <summary>One plain sentence for the person: what is wrong with the file and what the app does about it.</summary>
-    public static string MessageFor(SettingsLoadProblem problem, string label, string? copy = null) => problem switch
+    public static string MessageFor(SettingsLoadProblem problem, string label, KeptCopies? kept = null) => problem switch
     {
         SettingsLoadProblem.NewerVersion => Strings.Format("StoreGuard_NewerVersion", label),
-        SettingsLoadProblem.Damaged when copy is not null => Strings.Format("StoreGuard_Damaged", label, Path.GetFileName(copy)),
+        SettingsLoadProblem.Damaged when kept is { LastGood: { } good } k => Strings.Format("StoreGuard_DamagedLastGood", label, Path.GetFileName(k.Damaged), Path.GetFileName(good)),
+        SettingsLoadProblem.Damaged when kept is { } k => Strings.Format("StoreGuard_Damaged", label, Path.GetFileName(k.Damaged)),
         SettingsLoadProblem.Damaged => Strings.Format("StoreGuard_DamagedNoCopy", label),
         _ => Strings.Format("StoreGuard_CantRead", label),
     };
@@ -125,9 +147,11 @@ internal static class StoreGuard
     {
         var c = Read(path, 1, parse);
         if (c.Problem == SettingsLoadProblem.None) return c.Value ?? new T();
-        var copy = c.Problem == SettingsLoadProblem.Damaged ? KeepDamagedCopy(path, c) : null;
-        StoreDiagnostics.Report(MessageFor(c.Problem, Path.GetFileName(path), copy));
-        return copy is null ? null : new T();
+        var kept = c.Problem == SettingsLoadProblem.Damaged ? KeepDamagedCopy(path, c) : null;
+        // Three folders have a file of this name, so say which one.
+        var name = Path.GetFileName(Path.GetDirectoryName(path)) + "\\" + Path.GetFileName(path);
+        StoreDiagnostics.Report(kept is null ? MessageFor(c.Problem, name) + " " + Strings.Get("StoreGuard_CleanupPaused") : MessageFor(c.Problem, name, kept));
+        return kept is null ? null : new T();
     }
 }
 
