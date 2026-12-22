@@ -736,6 +736,7 @@ public partial class DayStream : UserControl
             AutomationProperties.SetHelpText(toggle, Strings.Get("DayStream_EventToggle_Tip"));
             toggle.ToolTip = Strings.Get("DayStream_EventToggle_Tip");
             toggle.Click += (_, _) => { if (_host is not null) AutomationToggle.SetEnabled(_host.Library, automation, toggle.IsChecked == true); };
+            if (automation.SchemaVersion > Automation.CurrentSchemaVersion) { toggle.IsEnabled = false; toggle.ToolTip = automation.PausedReason; ToolTipService.SetShowOnDisabled(toggle, true); }
             Grid.SetColumn(toggle, 2);
             g.Children.Add(toggle);
             g.Tag = toggle;
