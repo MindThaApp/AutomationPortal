@@ -14,4 +14,5 @@
   <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} पूरा नहीं हुआ</value></data>
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>कुछ गड़बड़ हो गई। विवरण के लिए रन इतिहास खोलें।</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>हो गया।</value></data>
+  <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>इस रिमाइंडर का शॉर्टकट नहीं चला, क्योंकि रिमाइंडर को Automation Portal के नए संस्करण ने सहेजा है। उसे चलाने के लिए Automation Portal को अपडेट करें।</value></data>
 </root>

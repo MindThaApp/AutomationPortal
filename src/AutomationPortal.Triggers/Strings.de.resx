@@ -14,4 +14,5 @@
   <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} wurde nicht abgeschlossen</value></data>
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Etwas ist schiefgelaufen. Öffne den Ausführungsverlauf für Details.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Fertig.</value></data>
+  <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Die Verknüpfung zu dieser Erinnerung wurde nicht ausgeführt, weil eine neuere Version von Automation Portal die Erinnerung gespeichert hat. Aktualisieren Sie Automation Portal, um sie auszuführen.</value></data>
 </root>

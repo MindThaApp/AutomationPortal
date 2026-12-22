@@ -60,10 +60,18 @@ public sealed class ReminderService : IReminderService, IDisposable
         }
 
         Guid? shortcutId = reminder.ShortcutIdToRun;
-        if (shortcutId is { } id && _services.Library.GetById(id) is null)
+        if (shortcutId is { } id)
         {
-            body = (body.Length > 0 ? body + "\n" : "") + "The shortcut for this reminder was deleted, so it didn't run.";
-            shortcutId = null;
+            var shortcut = _services.Library.GetById(id);
+            // A newer version may have put limits on it that this one doesn't know, as with automations: say so instead of running it.
+            var why = reminder.SchemaVersion > Reminder.CurrentSchemaVersion ? Strings.Get("ReminderService_NewerNotRun")
+                : shortcut is null ? "The shortcut for this reminder was deleted, so it didn't run." : null;
+            if (why is not null)
+            {
+                body = (body.Length > 0 ? body + "\n" : "") + why;
+                shortcutId = null;
+                RecordNotRun(id, shortcut?.Name ?? title, why);
+            }
         }
 
         try { _services.Notifications.Show(title, body, null, null, silent: !reminder.Sound); }
@@ -80,6 +88,20 @@ public sealed class ReminderService : IReminderService, IDisposable
 
         Fired?.Invoke(this, (reminder, missed));
         Due?.Invoke(this, reminder);
+    }
+
+    /// <summary>Leaves a line in Run History for a shortcut that a reminder should have run and didn't.</summary>
+    private void RecordNotRun(Guid shortcutId, string name, string why)
+    {
+        try
+        {
+            _services.HistoryOrNull?.Add(new RunRecord
+            {
+                RunId = Guid.NewGuid().ToString("N"), ShortcutId = shortcutId, ShortcutName = name, Source = RunSource.Reminder,
+                Started = _clock(), Status = RunStatus.Failed, ErrorMessage = why,
+            });
+        }
+        catch (Exception ex) { TriggerLog.Write("Couldn't add a reminder to the history: " + ex.Message); }
     }
 
     public void Dispose()

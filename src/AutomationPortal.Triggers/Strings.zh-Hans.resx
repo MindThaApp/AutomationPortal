@@ -14,4 +14,5 @@
   <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} 未完成</value></data>
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>出了点问题。请打开运行历史记录查看详细信息。</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>完成。</value></data>
+  <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>此提醒由较新版本的 Automation Portal 保存，因此其快捷方式未运行。要运行它，请更新 Automation Portal。</value></data>
 </root>

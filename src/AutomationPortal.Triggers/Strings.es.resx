@@ -14,4 +14,5 @@
   <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} no terminó</value></data>
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Algo salió mal. Abre el historial de ejecuciones para ver los detalles.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Listo.</value></data>
+  <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>El acceso directo de este recordatorio no se ejecutó porque una versión más reciente de Automation Portal guardó el recordatorio. Actualiza Automation Portal para ejecutarlo.</value></data>
 </root>

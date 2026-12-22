@@ -14,4 +14,5 @@
   <data name="Hotkey_DidntFinish" xml:space="preserve"><value>{0} is niet voltooid</value></data>
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Er ging iets mis. Open de uitvoergeschiedenis voor details.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Klaar.</value></data>
+  <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>De snelkoppeling bij deze herinnering is niet uitgevoerd, omdat een nieuwere versie van Automation Portal de herinnering heeft opgeslagen. Werk Automation Portal bij om hem uit te voeren.</value></data>
 </root>
