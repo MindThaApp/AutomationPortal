@@ -74,8 +74,9 @@ public partial class App : Application
         try
         {
             _host = AppHost.Create(args, Dispatcher);
-            var reporter = CrashReporting.Create(dataRoot, AppHost.ArgValue(args, "--shell-sandbox") is not null);
-            reporter.Update(_host.Settings.Current.SendCrashReports);
+            var settingsUnreadable = CrashReporting.IsSettingsUnreadable(_host.Settings, _host.Paths);
+            var reporter = CrashReporting.Create(dataRoot, AppHost.ArgValue(args, "--shell-sandbox") is not null, _host.Paths.LocalRoot, settingsUnreadable);
+            reporter.Update(CrashReporting.CanSendAtStart(_host.Settings, _host.Paths));
             RenderHealth.ApplyRememberedMode(_host.Paths);
             _host.Start();
             _ready.TrySetResult(_host);

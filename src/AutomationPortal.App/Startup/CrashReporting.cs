@@ -1,14 +1,15 @@
-using System.Reflection;
 using AutomationPortal.Core;
+using CrashPrivacy;
 using Sentry;
+using Sentry.Extensibility;
 using Sentry.Protocol;
 
 namespace AutomationPortal.App.Startup;
 
 /// <summary>
-/// Crash reports through Sentry (EU region), on unless the user turned them off (<see cref="AppSettings.SendCrashReports"/>)
-/// and only when <see cref="Dsn"/> is set. Every event is redacted in <see cref="BeforeSend"/>; only explicit PII-free
-/// <c>"store"</c> breadcrumbs are kept, so no step values, file names, clipboard text or typed text can ride along.
+/// Crash reports through Sentry (EU region), on unless the user turned them off (<see cref="AppSettings.SendCrashReports"/>),
+/// settings could not be read at start, or <see cref="Dsn"/> is empty. Every event passes
+/// <see cref="CrashSentryScrubber.FilterBeforeSend"/>; no shortcut name, content, output or log file is ever sent.
 /// Never started in test runs or with a throwaway data root (AUTOMATIONPORTAL_NO_CRASH_REPORTS=1, --data-root, AUTOMATIONPORTAL_DATA_ROOT).
 /// </summary>
 internal sealed class CrashReporting : IDisposable
@@ -17,22 +18,87 @@ internal sealed class CrashReporting : IDisposable
     internal const string Dsn = "https://d2e46e7dda882f96f82f75d8a2983e22@o4512289248706560.ingest.de.sentry.io/4512449904640080";
 
     private readonly object _gate = new();
-    private readonly CrashReportRedactor _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
+    private readonly CrashReportRedactor _redactor;
+    private readonly string? _localRoot;
+    private readonly bool _blockedByEnvironment;
+    private readonly bool _settingsUnreadable;
     private readonly bool _blocked;
+    private readonly ITransport? _transport;
     private IDisposable? _sdk;
     private Task _applyTask = Task.CompletedTask;
     private volatile bool _wanted;
 
-    private CrashReporting(bool blocked) => _blocked = blocked;
+    private CrashReporting(
+        CrashReportRedactor redactor,
+        string? localRoot,
+        bool blockedByEnvironment,
+        bool settingsUnreadable,
+        ITransport? transport = null)
+    {
+        _redactor = redactor;
+        _localRoot = localRoot;
+        _blockedByEnvironment = blockedByEnvironment;
+        _settingsUnreadable = settingsUnreadable;
+        _blocked = blockedByEnvironment || settingsUnreadable;
+        _transport = transport;
+    }
 
     public static CrashReporting? Current { get; private set; }
 
-    public static CrashReporting Create(string? dataRoot, bool sandbox) =>
-        Current = new CrashReporting(IsBlocked(dataRoot, sandbox, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS")));
+    public static CrashReporting Create(
+        string? explicitDataRoot,
+        bool sandbox,
+        string? localRoot = null,
+        bool settingsUnreadable = false) =>
+        Current = new CrashReporting(
+            CrashReportRedactor.ForThisPc(),
+            localRoot,
+            IsBlocked(explicitDataRoot, sandbox, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS")),
+            settingsUnreadable);
+
+    internal static CrashReporting CreateForTesting(
+        CrashReportRedactor redactor,
+        string? localRoot,
+        ITransport transport,
+        bool settingsUnreadable = false)
+    {
+        ArgumentNullException.ThrowIfNull(redactor);
+        ArgumentNullException.ThrowIfNull(transport);
+        return new CrashReporting(redactor, localRoot, blockedByEnvironment: false, settingsUnreadable, transport);
+    }
 
     /// <summary>Only a throwaway root, a shell sandbox or the opt-out variable block reports. A portable run (marker beside the exe) is a normal session and is not blocked.</summary>
     internal static bool IsBlocked(string? explicitDataRoot, bool sandbox, string? noReportsVariable) =>
         !string.IsNullOrWhiteSpace(explicitDataRoot) || sandbox || noReportsVariable == "1";
+
+    /// <summary>True when settings could not be read as written at start; reports stay off for this run.</summary>
+    internal static bool IsSettingsUnreadable(ISettingsStore settings, AutomationPortalPaths paths)
+    {
+        if (settings.LoadProblem != SettingsLoadProblem.None || settings.Current.LibraryUnknown != SettingsLoadProblem.None)
+            return true;
+        if (File.Exists(paths.SettingsFile))
+            return false;
+        return HasSetAsideSettingsCopy(paths);
+    }
+
+    internal static bool CanSendAtStart(ISettingsStore settings, AutomationPortalPaths paths) =>
+        !IsSettingsUnreadable(settings, paths) && settings.Current.SendCrashReports;
+
+    private static bool HasSetAsideSettingsCopy(AutomationPortalPaths paths)
+    {
+        try
+        {
+            if (!Directory.Exists(paths.RoamingRoot)) return false;
+            var name = Path.GetFileName(paths.SettingsFile);
+            return Directory.EnumerateFiles(paths.RoamingRoot, name + ".corrupt-*").Any()
+                || Directory.EnumerateFiles(paths.RoamingRoot, name + ".newer-*").Any()
+                || Directory.EnumerateFiles(paths.RoamingRoot, name + ".before-damage*").Any();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return true;
+        }
+    }
 
     /// <summary>Whether this build can send reports at all (a DSN is set). The first-run choice and the Settings toggle show only then.</summary>
     public static bool IsAvailable => Dsn.Length > 0;
@@ -48,7 +114,7 @@ internal sealed class CrashReporting : IDisposable
 #endif
 
     /// <summary>The user's choice. Takes effect at once: nothing is sent after this returns false, even while the SDK is still shutting down.</summary>
-    public void SetWanted(bool wanted) => _wanted = wanted;
+    public void SetWanted(bool wanted) => _wanted = wanted && !_settingsUnreadable;
 
     /// <summary>Sets the choice, then starts or stops the SDK on the pool (stopping can take a moment).</summary>
     public void Update(bool wanted)
@@ -71,10 +137,19 @@ internal sealed class CrashReporting : IDisposable
             {
                 _sdk?.Dispose();
                 _sdk = null;
+                if (!_blockedByEnvironment && !string.IsNullOrWhiteSpace(_localRoot))
+                {
+                    if (!_wanted && !_settingsUnreadable)
+                        CrashReportCache.RemoveAll(_localRoot);
+                    else
+                        CrashReportCache.RemoveOlder(_localRoot);
+                }
                 return;
             }
 
             if (_sdk is not null) return;
+            if (!_blockedByEnvironment && !string.IsNullOrWhiteSpace(_localRoot))
+                CrashReportCache.RemoveOlder(_localRoot);
             try { _sdk = Start(); }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
@@ -93,33 +168,20 @@ internal sealed class CrashReporting : IDisposable
 
     internal void Configure(SentryOptions options)
     {
-        options.Dsn = Dsn;
-        options.Debug = false;
-        options.SendDefaultPii = false;
-        options.IsEnvironmentUser = false;
-        options.ServerName = string.Empty;
-        options.AutoSessionTracking = false;
-        options.IsGlobalModeEnabled = true;
-        options.Release = "automation-portal@" + (typeof(CrashReporting).Assembly.GetName().Version?.ToString(3) ?? "0");
-        options.Environment = EnvironmentName(PackageIdentity.IsPackaged, DebugBuild);
-        options.AttachStacktrace = true;
-        options.AddInAppInclude("AutomationPortal");
-        options.SendClientReports = false;
-        options.MaxBreadcrumbs = 20;
-        options.TracesSampleRate = 0;
-        options.ShutdownTimeout = TimeSpan.FromSeconds(2);
-        // Unobserved task exceptions are captured by our own handler, as handled errors.
-        options.DisableUnobservedTaskExceptionCapture();
-        options.SetBeforeSend(BeforeSend);
-        options.SetBeforeBreadcrumb(ScrubBreadcrumb);
-        options.SetBeforeSendTransaction(static _ => null);
-        options.SetBeforeSendFeedback(static _ => null);
+        var release = "automation-portal@" + (typeof(CrashReporting).Assembly.GetName().Version?.ToString(3) ?? "0.0.0");
+        var environment = EnvironmentName(PackageIdentity.IsPackaged, DebugBuild);
+        var cacheDir = string.IsNullOrWhiteSpace(_localRoot) ? null : CrashReportCache.Folder(_localRoot);
+        CrashSentryScrubber.ConfigureOptions(options, Dsn, release, environment, cacheDir, BeforeSend, ScrubBreadcrumb);
+        if (_transport is not null)
+        {
+            options.Transport = _transport;
+        }
     }
 
     /// <summary>Records a PII-free breadcrumb in the <c>"store"</c> category when reporting is active.</summary>
     public void AddStoreBreadcrumb(string message, string? storeId = null)
     {
-        if (!_wanted || !IsRunning || string.IsNullOrWhiteSpace(message)) return;
+        if (!_wanted || _blocked || !IsRunning || string.IsNullOrWhiteSpace(message)) return;
         try
         {
             var data = string.IsNullOrWhiteSpace(storeId)
@@ -135,7 +197,7 @@ internal sealed class CrashReporting : IDisposable
     {
         AppLog.Write($"Store: previous {operation} did not finish ({storeId ?? "unknown"}).");
         AddStoreBreadcrumb($"Incomplete Store {operation} detected on launch", storeId);
-        if (!_wanted || !IsRunning) return;
+        if (!_wanted || _blocked || !IsRunning) return;
         try
         {
             throw new InvalidOperationException($"Previous Microsoft Store {operation} call did not complete before exit.");
@@ -148,7 +210,7 @@ internal sealed class CrashReporting : IDisposable
 
     public void CaptureCrash(Exception exception, string source, bool handled)
     {
-        if (!_wanted || !IsRunning || exception is null) return;
+        if (!_wanted || _blocked || !IsRunning || exception is null) return;
         try
         {
             exception.Data[Mechanism.HandledKey] = handled;
@@ -172,121 +234,12 @@ internal sealed class CrashReporting : IDisposable
         }
     }
 
-    private SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint)
-    {
-        if (!_wanted) return null;
-        try
-        {
-            hint.Attachments.Clear();
-            Redact(evt);
-            return evt;
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            // Unsure what is in it: it does not go.
-            return null;
-        }
-    }
+    internal SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint) =>
+        CrashSentryScrubber.FilterBeforeSend(evt, hint, _wanted && !_blocked, _redactor);
 
-    internal Breadcrumb? ScrubBreadcrumb(Breadcrumb? breadcrumb)
-    {
-        if (breadcrumb is null || !string.Equals(breadcrumb.Category, "store", StringComparison.Ordinal))
-            return null;
+    internal Breadcrumb? ScrubBreadcrumb(Breadcrumb? breadcrumb) =>
+        CrashSentryScrubber.ScrubBreadcrumb(breadcrumb, _redactor);
 
-        Dictionary<string, string>? data = null;
-        if (breadcrumb.Data is { Count: > 0 })
-        {
-            data = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var (key, value) in breadcrumb.Data)
-                data[key] = _redactor.Redact(value) ?? string.Empty;
-        }
-
-        return new Breadcrumb(
-            message: _redactor.Redact(breadcrumb.Message) ?? string.Empty,
-            type: breadcrumb.Type,
-            data: data,
-            category: "store",
-            level: breadcrumb.Level);
-    }
-
-    // Contexts that say nothing about the person or their PC.
-    private static readonly string[] KeptContexts = ["os", "runtime"];
-
-    internal void Redact(SentryEvent evt)
-    {
-        evt.ServerName = null;
-        evt.User.Username = null;
-        evt.User.Email = null;
-        evt.User.IpAddress = null;
-        evt.User.Id = null;
-        foreach (var key in evt.Contexts.Keys.ToList())
-            if (!KeptContexts.Contains(key)) evt.Contexts.Remove(key);
-        evt.Request = new SentryRequest();
-        evt.Fingerprint = [];
-        evt.Modules.Clear();
-        if (evt.Breadcrumbs is ICollection<Breadcrumb> crumbs)
-        {
-            var kept = crumbs.Select(ScrubBreadcrumb).Where(static b => b is not null).Cast<Breadcrumb>().ToList();
-            crumbs.Clear();
-            foreach (var b in kept) crumbs.Add(b);
-        }
-        evt.TransactionName = _redactor.Redact(evt.TransactionName);
-        evt.Logger = _redactor.Redact(evt.Logger);
-        if (evt.Message is { } message)
-        {
-            message.Message = _redactor.Redact(message.Message);
-            message.Formatted = _redactor.Redact(message.Formatted);
-            message.Params = null;
-        }
-
-        foreach (var exception in evt.SentryExceptions ?? [])
-        {
-            exception.Value = _redactor.Redact(exception.Value);
-            exception.Module = null;
-            if (exception.Mechanism is { } mechanism)
-            {
-                mechanism.Data.Clear();
-                mechanism.Description = null;
-            }
-
-            RedactFrames(exception.Stacktrace);
-        }
-
-        foreach (var thread in evt.SentryThreads ?? [])
-        {
-            thread.Name = null;
-            RedactFrames(thread.Stacktrace);
-        }
-
-        foreach (var image in evt.DebugImages ?? [])
-        {
-            image.CodeFile = _redactor.Redact(image.CodeFile);
-            image.DebugFile = _redactor.Redact(image.DebugFile);
-        }
-
-        // Extra data and tags can hold free text (names, values), so only the tag we set ourselves keeps its value.
-        foreach (var key in evt.Extra.Keys.ToList())
-            evt.SetExtra(key, "<removed>");
-        foreach (var (key, value) in evt.Tags.ToList())
-            evt.SetTag(key, key == "source" ? _redactor.Redact(value) ?? string.Empty : "<removed>");
-    }
-
-    /// <summary>True for .NET and Windows exception types, whose messages are fixed text (plus paths, which are redacted). Anything else is the app's own.</summary>
-    internal static bool IsFrameworkType(string? type) =>
-        type is not null && (type.StartsWith("System.", StringComparison.Ordinal) || type.StartsWith("Microsoft.", StringComparison.Ordinal)
-            || type.StartsWith("Windows.", StringComparison.Ordinal) || type.StartsWith("WinRT.", StringComparison.Ordinal));
-
-    private void RedactFrames(SentryStackTrace? stack)
-    {
-        foreach (var frame in stack?.Frames ?? [])
-        {
-            frame.FileName = _redactor.Redact(frame.FileName);
-            frame.AbsolutePath = _redactor.Redact(frame.AbsolutePath);
-            frame.ContextLine = _redactor.Redact(frame.ContextLine);
-            frame.Package = _redactor.Redact(frame.Package);
-            frame.Vars.Clear();
-            frame.PreContext.Clear();
-            frame.PostContext.Clear();
-        }
-    }
+    internal void Redact(SentryEvent evt) =>
+        CrashSentryScrubber.Scrub(evt, _redactor);
 }
