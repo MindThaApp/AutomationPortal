@@ -4,13 +4,20 @@ namespace AutomationPortal.Triggers;
 
 /// <summary>
 /// Reminders: stores them with Core's persistence, shows a notification when one is due and optionally runs a shortcut.
-/// A reminder that came due while the PC was off or asleep fires once when Automation Portal starts, marked "(missed)".
+/// A reminder that came due while the PC was off or asleep fires once when Automation Portal starts, marked "(missed)". Its shortcut only
+/// runs up to an hour late.
 /// Give this to <c>AutomationPortalServices.Reminders</c> so the Remind Me actions use it.
 /// </summary>
 public sealed class ReminderService : IReminderService, IDisposable
 {
     /// <summary>A reminder this much later than planned counts as missed.</summary>
     public static readonly TimeSpan MissedAfter = TimeSpan.FromMinutes(2);
+
+    /// <summary>
+    /// A shortcut is never run later than this after its reminder was due, whether the library was away or the app closed: "shut down the PC"
+    /// is a bad surprise a week later. The reminder is still shown.
+    /// </summary>
+    public static readonly TimeSpan RunWithin = TimeSpan.FromHours(1);
 
     /// <summary>How soon a reminder that waits for the library is looked at again.</summary>
     private static readonly TimeSpan LookAgainAfter = TimeSpan.FromMinutes(1);
@@ -54,10 +61,12 @@ public sealed class ReminderService : IReminderService, IDisposable
     internal void Handle(Reminder reminder)
     {
         var due = reminder.FirstDue ?? reminder.When;
-        var missed = _clock() - due > MissedAfter;
+        var late = _clock() - due;
+        var missed = late > MissedAfter;
+        var tooLate = late > RunWithin;
         var title = string.IsNullOrWhiteSpace(reminder.Title) ? "Reminder" : reminder.Title;
         var body = reminder.Body ?? "";
-        if (Waits(reminder, due) is { } reason)
+        if (!tooLate && Waits(reminder, due) is { } reason)
         {
             if (reminder.FirstDue is not null) return;   // said the first time
             Show(title, (body.Length > 0 ? body + "\n" : "") + reason, reminder);
@@ -77,6 +86,7 @@ public sealed class ReminderService : IReminderService, IDisposable
             var shortcut = _services.Library.GetById(id);
             // A newer version may have put limits on it that this one doesn't know, as with automations: say so instead of running it.
             var why = reminder.SchemaVersion > Reminder.CurrentSchemaVersion ? Strings.Get("ReminderService_NewerNotRun")
+                : tooLate ? Strings.Get("ReminderService_TooLate")
                 // While the library folder is missing nothing can be said about the shortcut itself.
                 : shortcut is null ? _services.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "The shortcut for this reminder was deleted, so it didn't run." : null;
             if (why is not null)
@@ -110,7 +120,7 @@ public sealed class ReminderService : IReminderService, IDisposable
 
     /// <summary>
     /// While the library can't be used it isn't known whether the shortcut is still there: the reminder is saved again for later, so it isn't
-    /// used up. Returns what to tell; null when it doesn't have to wait, or can't be saved (then it is reported as not run).
+    /// used up, for at most <see cref="RunWithin"/>. Returns what to tell; null when it doesn't have to wait, or can't be saved (then it is reported as not run).
     /// </summary>
     private string? Waits(Reminder reminder, DateTimeOffset due)
     {
@@ -118,7 +128,8 @@ public sealed class ReminderService : IReminderService, IDisposable
         if (_services.Library.WhyReadOnly(LibraryChange.Shortcuts) is not { } why) return null;
         var later = AutomationPortalJson.Clone(reminder);
         later.FirstDue = due;
-        later.When = _clock() + LookAgainAfter;
+        // Never before it was due, also when the clock was put back meanwhile: it would run early.
+        later.When = (_clock() > due ? _clock() : due) + LookAgainAfter;
         try { _store.Schedule(later); }
         catch (Exception ex) { TriggerLog.Write("Couldn't keep a reminder for later: " + ex.Message); return null; }
         return why + " " + Strings.Get("ReminderService_WaitsForLibrary");

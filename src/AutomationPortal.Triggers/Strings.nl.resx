@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>Klaar.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>De snelkoppeling bij deze herinnering is niet uitgevoerd, omdat een nieuwere versie van Automation Portal de herinnering heeft opgeslagen. Werk Automation Portal bij om hem uit te voeren.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>De pauze kon nog niet worden opgeslagen. De automatisering blijft gepauzeerd tot Automation Portal wordt afgesloten. Automation Portal probeert de pauze opnieuw op te slaan wanneer de automatisering de volgende keer zou moeten starten.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>De snelkoppeling bij deze herinnering wacht tot je bibliotheek weer kan worden gebruikt.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>De snelkoppeling bij deze herinnering wacht maximaal een uur op je bibliotheek.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>De snelkoppeling is niet uitgevoerd, omdat dat meer dan een uur geleden is.</value></data>
 </root>

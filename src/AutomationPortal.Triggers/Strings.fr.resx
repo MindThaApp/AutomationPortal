@@ -16,5 +16,6 @@
   <data name="Hotkey_Done" xml:space="preserve"><value>Terminé.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Le raccourci de ce rappel ne s'est pas exécuté, car une version plus récente d'Automation Portal a enregistré le rappel. Mettez Automation Portal à jour pour l'exécuter.</value></data>
   <data name="Runaway_NotSaved" xml:space="preserve"><value>La pause n'a pas encore pu être enregistrée. L'automatisation reste en pause jusqu'à la fermeture d'Automation Portal, qui réessaiera d'enregistrer la pause la prochaine fois que l'automatisation devra s'exécuter.</value></data>
-  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Le raccourci de ce rappel attend que votre bibliothèque soit de nouveau utilisable.</value></data>
+  <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Le raccourci de ce rappel attend votre bibliothèque pendant une heure au maximum.</value></data>
+  <data name="ReminderService_TooLate" xml:space="preserve"><value>Son raccourci ne s'est pas exécuté, car c'était il y a plus d'une heure.</value></data>
 </root>
