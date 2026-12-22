@@ -15,4 +15,5 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Что-то пошло не так. Подробности смотрите в журнале запусков.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Готово.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Ярлык этого напоминания не запущен, потому что напоминание сохранено более новой версией Automation Portal. Чтобы запустить его, обновите Automation Portal.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>Не удалось сохранить паузу, поэтому она действует только до закрытия Automation Portal. Для надёжности выключите эту автоматизацию в разделе «Автоматизации».</value></data>
 </root>

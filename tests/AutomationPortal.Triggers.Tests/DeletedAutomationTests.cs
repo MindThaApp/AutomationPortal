@@ -87,4 +87,68 @@ public sealed class DeletedAutomationTests
         Assert.NotNull(saved.LastRun);
         Assert.Empty(Directory.GetFiles(paths.LibraryFolder).Where(x => Path.GetFileName(x) is var n && n.StartsWith("automations.json.") && n != "automations.json.bak"));   // no copies for ordinary runs
     }
+
+    [Fact]
+    public async Task Pause_all_that_is_pressed_while_the_conditions_are_checked_stops_the_run()
+    {
+        using var f = new EngineFixture();
+        var a = f.Add(x => x.Conditions.Add(new ConditionInstance { ConditionId = "test.pausing" }));
+        f.Conditions.Register(new PausingCondition(() => f.Host.Settings.Update(s => s.AutomationsPaused = true)));
+        f.Engine.Reload();
+        Assert.False((await f.FireAsync(a)).Ran);
+        Assert.Empty(f.Host.History.Records);
+        Assert.Null(f.Latest(a).LastRun);
+    }
+
+    private sealed class PausingCondition(Action pause) : ConditionProvider
+    {
+        public override ConditionDescriptor Descriptor { get; } = new() { Id = "test.pausing", Title = "Pausing" };
+        public override Task<bool> IsMetAsync(TriggerConfig config, CancellationToken ct) { pause(); return Task.FromResult(true); }
+    }
+
+    private sealed class HeardNotifications : INotificationService
+    {
+        public List<string> Shown { get; } = new();
+        public void Show(string title, string body, string? imagePath = null, Action? openOnClick = null, bool silent = false) { lock (Shown) Shown.Add(title + "\n" + body); }
+        public Task<bool> AskToRunAsync(string shortcutName, string reason, CancellationToken ct = default) => Task.FromResult(true);
+        public Task<NotificationResponse> ShowInteractiveAsync(string title, string body, IReadOnlyList<string> buttons, bool allowReply, string? imagePath = null, TimeSpan? timeout = null, CancellationToken ct = default) =>
+            Task.FromResult(new NotificationResponse(null, null, true));
+    }
+
+    [Fact]
+    public async Task Loop_that_cant_be_saved_as_paused_is_paused_all_the_same_and_the_message_says_so()
+    {
+        using var f = new EngineFixture();
+        var paths = f.Host.Services.Paths;
+        using var lib = new JsonShortcutLibrary(paths, null, watch: false);
+        f.Host.Services.Library = lib;
+        var heard = new HeardNotifications();
+        f.Host.Services.Notifications = heard;
+        lib.Save(f.Shortcut);
+        var a = new Automation { ShortcutId = f.Shortcut.Id, Trigger = new TriggerInstance { TriggerId = "test.fake" } };
+        lib.SaveAutomation(a);
+        f.Engine.Reload();
+        File.SetAttributes(paths.AutomationsFile, FileAttributes.ReadOnly);
+        try
+        {
+            var ran = 0;
+            for (var i = 0; i < AutomationEngine.RunawayRuns + 20; i++) if ((await f.FireAsync(a)).Ran) ran++;
+            Assert.Equal(AutomationEngine.RunawayRuns, ran);
+            Assert.True(Assert.Single(lib.Automations).Enabled);
+            Assert.Contains("couldn't be saved", Assert.Single(heard.Shown));
+            Assert.NotNull(f.Engine.GetStatus(a.Id).Error);
+        }
+        finally { File.SetAttributes(paths.AutomationsFile, FileAttributes.Normal); }
+
+        // As soon as it can be saved, it is.
+        Assert.False((await f.FireAsync(a)).Ran);
+        var saved = Assert.Single(lib.Automations);
+        Assert.False(saved.Enabled);
+        Assert.Equal(AutomationEngine.RanTooOften, saved.PausedReason);
+
+        var on = saved.Clone(); on.Enabled = true; on.PausedReason = null;
+        lib.SaveAutomation(on);
+        f.Engine.Reload();
+        Assert.True((await f.FireAsync(a)).Ran);
+    }
 }

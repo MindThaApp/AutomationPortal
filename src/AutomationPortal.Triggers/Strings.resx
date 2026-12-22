@@ -15,4 +15,5 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Something went wrong. Open Run History for details.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Done.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>The shortcut for this reminder didn't run, because a newer version of Automation Portal saved the reminder. Update Automation Portal to run it.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>The pause couldn't be saved, so it only lasts until Automation Portal closes. To be sure, turn this automation off in Automations.</value></data>
 </root>

@@ -15,4 +15,5 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>Något gick fel. Öppna körhistoriken för mer information.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>Klart.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>Genvägen för den här påminnelsen kördes inte, eftersom en nyare version av Automation Portal sparade påminnelsen. Uppdatera Automation Portal för att köra den.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>Pausen kunde inte sparas, så den gäller bara tills Automation Portal stängs. Stäng för säkerhets skull av den här automatiseringen under Automatiseringar.</value></data>
 </root>

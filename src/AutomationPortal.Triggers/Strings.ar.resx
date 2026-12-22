@@ -15,4 +15,5 @@
   <data name="Hotkey_SomethingWrong" xml:space="preserve"><value>حدث خطأ ما. افتح سجل التشغيل لمعرفة التفاصيل.</value></data>
   <data name="Hotkey_Done" xml:space="preserve"><value>تم.</value></data>
   <data name="ReminderService_NewerNotRun" xml:space="preserve"><value>لم يعمل اختصار هذا التذكير، لأن إصدارًا أحدث من Automation Portal حفظ التذكير. حدّث Automation Portal لتشغيله.</value></data>
+  <data name="Runaway_NotSaved" xml:space="preserve"><value>تعذّر حفظ الإيقاف المؤقت، لذلك يستمر فقط حتى إغلاق Automation Portal. للتأكد، أوقف هذه الأتمتة في «الأتمتة».</value></data>
 </root>
