@@ -93,6 +93,8 @@ public sealed class ThemeService
             }
         }
         catch (Exception) { /* window not shown yet; the backdrop is applied when it is */ }
+        // UpdateBackground gives the window a fixed light or dark background; in high contrast it must follow the system window colour.
+        if (HighContrast.Active && window is FluentWindow solid) HighContrast.ApplyBackdrop(solid);
     }
 
     private static bool SystemUsesLightTheme()
