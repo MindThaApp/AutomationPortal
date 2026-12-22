@@ -3742,4 +3742,13 @@ Lưu bản của bạn? Phiên bản kia được giữ thành bản sao.</value
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Dùng thư viện này</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Mở thư viện trong thư mục hiển thị ở trên</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Thử đọc lại cài đặt của bạn</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Mở thư mục cài đặt</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Mở thư mục chứa settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Nếu tình trạng này không hết: mở thư mục cài đặt, đóng Automation Portal, đổi tên settings.json rồi khởi động lại Automation Portal. Khi đó ứng dụng khởi động mà không có tệp này. Thư viện của bạn không thay đổi.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Vẫn dùng thư mục này</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Mở những gì có trong thư mục, không có phím tắt</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Thư mục này có đoạn mẫu, tự động hóa hoặc thư mục, nhưng không có phím tắt:
+{0}
+
+Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu trước đây bạn không có phím tắt, bạn có thể dùng ngay.</value></data>
 </root>

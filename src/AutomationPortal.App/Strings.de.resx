@@ -3742,4 +3742,13 @@ Ihre speichern? Die andere Fassung wird als Kopie aufbewahrt.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Diese Bibliothek verwenden</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Öffnet die Bibliothek im oben gezeigten Ordner</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Versucht erneut, Ihre Einstellungen zu lesen</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Einstellungsordner öffnen</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Öffnet den Ordner mit settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Wenn das so bleibt: Öffnen Sie den Einstellungsordner, beenden Sie Automation Portal, benennen Sie settings.json um und starten Sie Automation Portal neu. Es startet dann ohne diese Datei. Ihre Bibliothek wird nicht verändert.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Diesen Ordner trotzdem verwenden</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Öffnet, was im Ordner ist, ohne Verknüpfungen</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>In diesem Ordner sind Snippets, Automatisierungen oder Ordner, aber keine Verknüpfungen:
+{0}
+
+Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig ist. Wenn Sie keine Verknüpfungen hatten, können Sie ihn jetzt verwenden.</value></data>
 </root>

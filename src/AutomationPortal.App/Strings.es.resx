@@ -3742,4 +3742,13 @@ La tuya es:
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Usar esta biblioteca</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Abre la biblioteca de la carpeta indicada arriba</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Intenta leer tu configuración de nuevo</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Abrir la carpeta de configuración</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Abre la carpeta que contiene settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Si sigue igual: abre la carpeta de configuración, cierra Automation Portal, cambia el nombre de settings.json y vuelve a iniciar Automation Portal. Entonces se inicia sin ese archivo. Tu biblioteca no cambia.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Usar esta carpeta de todos modos</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Abre lo que hay en la carpeta, sin accesos directos</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Esta carpeta tiene fragmentos, automatizaciones o carpetas, pero ningún acceso directo:
+{0}
+
+Si aún se está sincronizando, cancela y espera a que termine. Si no tenías accesos directos, puedes usarla ahora.</value></data>
 </root>

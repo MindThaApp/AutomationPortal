@@ -3742,4 +3742,13 @@ Simpan milik Anda? Versi lainnya disimpan sebagai salinan.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Gunakan pustaka ini</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Membuka pustaka di folder yang ditampilkan di atas</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Mencoba membaca pengaturan Anda lagi</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Buka folder pengaturan</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Membuka folder yang berisi settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Jika ini terus terjadi: buka folder pengaturan, tutup Automation Portal, ganti nama settings.json, lalu mulai lagi Automation Portal. Aplikasi lalu dimulai tanpa file itu. Pustaka Anda tidak berubah.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Tetap gunakan folder ini</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Membuka isi folder, tanpa pintasan</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Folder ini berisi cuplikan, otomasi, atau folder, tetapi tidak ada pintasan:
+{0}
+
+Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya Anda tidak punya pintasan, folder ini dapat dipakai sekarang.</value></data>
 </root>

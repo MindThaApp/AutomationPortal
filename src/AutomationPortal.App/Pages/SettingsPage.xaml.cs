@@ -640,7 +640,7 @@ public partial class SettingsPage : UserControl, IAppPage
         else OpenFolder(_host.Paths.LibraryFolder);
     }
 
-    private static void OpenFolder(string path)
+    internal static void OpenFolder(string path)
     {
         try
         {

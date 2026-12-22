@@ -3742,4 +3742,13 @@ Die van jou opslaan? De andere versie blijft als kopie bewaard.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Deze bibliotheek gebruiken</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Opent de bibliotheek in de map hierboven</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Probeert je instellingen opnieuw te lezen</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Instellingenmap openen</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Opent de map met settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Als dit zo blijft: open de instellingenmap, sluit Automation Portal, hernoem settings.json en start Automation Portal opnieuw. Het start dan zonder dat bestand. Je bibliotheek verandert niet.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Deze map toch gebruiken</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Opent wat er in de map staat, zonder snelkoppelingen</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>In deze map staan fragmenten, automatiseringen of mappen, maar geen snelkoppelingen:
+{0}
+
+Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had je geen snelkoppelingen, dan kun je de map nu gebruiken.</value></data>
 </root>

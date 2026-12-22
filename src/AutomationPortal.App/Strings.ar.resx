@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>استخدام هذه المكتبة</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>يفتح المكتبة الموجودة في المجلد الظاهر أعلاه</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>يحاول قراءة إعداداتك مرة أخرى</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>فتح مجلد الإعدادات</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>يفتح المجلد الذي يحتوي على settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>إذا استمرت المشكلة: افتح مجلد الإعدادات، وأغلق Automation Portal، وأعد تسمية settings.json، ثم شغّل Automation Portal من جديد. سيبدأ عندئذ من دون هذا الملف. لا تتغيّر مكتبتك.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>استخدام هذا المجلد على أي حال</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>يفتح ما في المجلد من دون اختصارات</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>يحتوي هذا المجلد على مقتطفات أو عمليات أتمتة أو مجلدات، لكن لا توجد فيه اختصارات:
+{0}
+
+إذا كان لا يزال قيد المزامنة، فألغِ وانتظر حتى تنتهي. إذا لم تكن لديك اختصارات، فيمكنك استخدامه الآن.</value></data>
 </root>

@@ -3742,4 +3742,13 @@ Enregistrer la vôtre ? L'autre version est gardée en copie.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Utiliser cette bibliothèque</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Ouvre la bibliothèque du dossier indiqué ci-dessus</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Essaie de relire vos paramètres</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Ouvrir le dossier des paramètres</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Ouvre le dossier qui contient settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Si cela persiste : ouvrez le dossier des paramètres, fermez Automation Portal, renommez settings.json et relancez Automation Portal. Il démarre alors sans ce fichier. Votre bibliothèque n'est pas modifiée.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Utiliser quand même ce dossier</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Ouvre ce que contient le dossier, sans raccourcis</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Ce dossier contient des textes rapides, des automatisations ou des dossiers, mais aucun raccourci :
+{0}
+
+S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous n'aviez pas de raccourcis, vous pouvez l'utiliser maintenant.</value></data>
 </root>

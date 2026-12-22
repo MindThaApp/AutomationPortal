@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>使用此库</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>打开上方所示文件夹中的库</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>再次尝试读取你的设置</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>打开设置文件夹</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>打开包含 settings.json 的文件夹</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>如果问题一直存在：打开设置文件夹，关闭 Automation Portal，重命名 settings.json，然后重新启动 Automation Portal。它将在没有该文件的情况下启动。你的库不会更改。</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>仍然使用此文件夹</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>打开文件夹中的内容，不含快捷方式</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>此文件夹中有文本片段、自动化或文件夹，但没有快捷方式：
+{0}
+
+如果它仍在同步，请取消并等待同步完成。如果你原本没有快捷方式，现在就可以使用。</value></data>
 </root>

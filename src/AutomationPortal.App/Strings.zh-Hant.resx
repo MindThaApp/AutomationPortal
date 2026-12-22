@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>使用此資料庫</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>開啟上方所示資料夾中的資料庫</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>再次嘗試讀取您的設定</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>開啟設定資料夾</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>開啟包含 settings.json 的資料夾</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>如果問題一直存在：開啟設定資料夾，關閉 Automation Portal，重新命名 settings.json，然後重新啟動 Automation Portal。它將在沒有該檔案的情況下啟動。您的資料庫不會變更。</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>仍然使用此資料夾</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>開啟資料夾中的內容，不含捷徑</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>此資料夾中有文字片段、自動化或資料夾，但沒有捷徑：
+{0}
+
+如果它仍在同步，請取消並等待同步完成。如果您原本沒有捷徑，現在就可以使用。</value></data>
 </root>

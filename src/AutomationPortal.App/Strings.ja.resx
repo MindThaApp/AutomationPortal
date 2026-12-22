@@ -3742,4 +3742,13 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>このライブラリを使う</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>上に表示されたフォルダーのライブラリを開きます</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>設定をもう一度読み取ります</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>設定フォルダーを開く</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>settings.json があるフォルダーを開きます</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>解決しない場合: 設定フォルダーを開き、Automation Portal を終了し、settings.json の名前を変更してから、Automation Portal をもう一度起動してください。そのファイルなしで起動します。ライブラリは変更されません。</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>それでもこのフォルダーを使う</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>フォルダーの内容を、ショートカットなしで開きます</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>このフォルダーにはスニペット、オートメーション、またはフォルダーがありますが、ショートカットがありません:
+{0}
+
+まだ同期中の場合は、キャンセルして完了するまでお待ちください。ショートカットを使っていなかった場合は、今すぐ使えます。</value></data>
 </root>

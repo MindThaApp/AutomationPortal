@@ -21,16 +21,38 @@ public static class LibraryRecovery
     {
         folder = Path.GetFullPath(folder);
         if (!UserFolders.IsInsideRoot(folder)) return;   // a test run never leaves its own root
-        if (!HoldsLibrary(folder))
+        var onlyLists = AutomationPortalPaths.HoldsOnlyLists(folder);
+        if (!HoldsLibrary(folder) && !onlyLists)
         {
             await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_NoLibrary", folder));
             return;
         }
         if (await CantSaveSettingsAsync(host, owner)) return;
+        if (onlyLists && !await ConfirmAnywayAsync(owner, folder)) return;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_Choose_Message", folder), Strings.Get("LibraryPage_Missing_Choose_Ok"))) return;
+        if (onlyLists && !await MakeShortcutsAsync(owner, () => Directory.CreateDirectory(Path.Combine(folder, "shortcuts")))) return;
         // As in Settings: automations of a library that is taken over never start on their own.
         host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; });
         host.Restart();
+    }
+
+    /// <summary>The library folder has lists in it but no "shortcuts": the person says it is all there, so the missing folder is made and the library opened.</summary>
+    public static async Task UseAnywayAsync(AppHost host, Window? owner)
+    {
+        if (await ConfirmAnywayAsync(owner, host.Paths.LibraryFolder)) await MakeShortcutsAsync(owner, host.LibraryStore.CreateLibraryFolder);
+    }
+
+    private static Task<bool> ConfirmAnywayAsync(Window? owner, string folder) =>
+        Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_NotReady_UseAnyway"), Strings.Format("LibraryPage_NotReady_UseAnyway_Message", folder), Strings.Get("LibraryPage_NotReady_UseAnyway"), cancelIsDefault: true);
+
+    private static async Task<bool> MakeShortcutsAsync(Window? owner, Action make)
+    {
+        try { make(); return true; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_NotReady_Title"), ex.Message);
+            return false;
+        }
     }
 
     public static async Task StartNewAsync(AppHost host, Window? owner)

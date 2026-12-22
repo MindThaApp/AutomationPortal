@@ -3742,4 +3742,13 @@ Sizinki kaydedilsin mi? Diğer sürüm kopya olarak saklanır.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Bu kitaplığı kullan</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Yukarıda gösterilen klasördeki kitaplığı açar</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Ayarlarınızı yeniden okumayı dener</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Ayarlar klasörünü aç</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>settings.json dosyasının bulunduğu klasörü açar</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Bu durum devam ederse ayarlar klasörünü açın, Automation Portal'ı kapatın, settings.json dosyasını yeniden adlandırın ve Automation Portal'ı yeniden başlatın. Bu dosya olmadan başlar. Kitaplığınız değişmez.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Yine de bu klasörü kullan</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Klasördekileri kısayollar olmadan açar</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Bu klasörde parçacıklar, otomasyonlar veya klasörler var, ancak kısayol yok:
+{0}
+
+Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimdi kullanabilirsiniz.</value></data>
 </root>

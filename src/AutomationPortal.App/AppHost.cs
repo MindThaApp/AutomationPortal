@@ -149,7 +149,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         LibraryStore = new JsonShortcutLibrary(Paths, Actions);
         // Locked by a backup or virus scan at sign-in, say: use the library as soon as the settings can say where it is.
         if (Paths.SettingsProblem == SettingsLoadProblem.CantRead)
-            _settingsTimer = new Timer(_ => { try { LookForLibraryAgain(); } catch (Exception ex) { AppLog.Write("Settings: " + ex.Message); } }, null, 5000, 5000);
+            _settingsTimer = new Timer(_ => { try { LookForLibraryAgain(byPerson: false); } catch (Exception ex) { AppLog.Write("Settings: " + ex.Message); } }, null, 5000, 5000);
         foreach (var problem in LibraryStore.LoadErrors) AppLog.Write("Library: " + problem);
         History = new JsonlRunHistory(Paths);
         Reminders = new ReminderStore(Paths);
