@@ -3684,4 +3684,58 @@
 
 Tệp cũ được đổi tên và giữ lại. Không có gì bị xóa.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Giờ bạn có thể thêm lại các khóa. Tệp cũ được giữ với tên "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Không tìm thấy thư mục thư viện của bạn</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal đã tìm ở
+{0}
+
+Hãy kết nối lại ổ đĩa hoặc đặt thư mục về chỗ cũ rồi thử lại. Không có gì bị thay đổi hay xóa.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Tìm lại thư mục</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Chọn thư mục khác…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Chọn thư mục chứa thư viện của bạn</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Dùng thư mục này</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal sẽ dùng thư viện ở
+{0}
+
+và khởi động lại. Các tự động hóa vẫn tạm dừng cho đến khi bạn bật lại trong Tự động hóa.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Không có thư viện Automation Portal ở
+{0}
+
+Hãy chọn thư mục chứa phím tắt của bạn, hoặc bắt đầu thư viện mới.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Bắt đầu thư viện mới…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Bắt đầu với thư viện trống. Thư viện cũ vẫn ở nguyên chỗ</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Bắt đầu thư viện mới?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Bạn sẽ bắt đầu với thư viện trống ở
+{0}
+
+Phím tắt, tự động hóa, thư mục và đoạn mẫu của thư viện cũ sẽ không hiển thị. Thư viện cũ không bị thay đổi hay xóa. Bạn có thể quay lại nó trong Cài đặt.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Bắt đầu thư viện mới</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Đoạn mẫu này cũng được thay đổi trên máy tính khác hoặc bởi chương trình khác. Văn bản của bạn đã được lưu. Phiên bản kia ở bên dưới và được giữ trong "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Đã hiểu</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Đoạn mẫu này đã bị xóa trên máy tính khác hoặc bởi chương trình khác. Văn bản của bạn vẫn ở đây nhưng chưa được lưu.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Thêm lại</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Văn bản của bạn vẫn ở đây nhưng chưa được lưu.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Lưu lại</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Bỏ văn bản của tôi</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Bỏ nội dung bạn đã gõ và hiển thị các đoạn mẫu đã lưu</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Phiên bản kia</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Tự động hóa này vừa được thay đổi</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Trên máy tính khác hoặc bởi chương trình khác, hiện giờ nó là:
+
+{0}
+
+Của bạn là:
+
+{1}
+
+Lưu bản của bạn? Phiên bản kia được giữ thành bản sao.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Lưu bản của tôi</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Tự động hóa này vừa bị xóa</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Nó đã bị xóa trên máy tính khác hoặc bởi chương trình khác. Thêm bản của bạn thành tự động hóa mới?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Thêm mới</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Dùng các khóa tốt gần nhất</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Khôi phục các khóa trước lần thay đổi cuối. Tệp không mở được vẫn được giữ lại</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Các khóa tốt gần nhất đã trở lại. Tệp kia được giữ với tên "{0}". Nếu bạn vừa đổi một khóa, hãy thêm lại khóa đó.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Trên máy tính cơ quan, hãy kết nối mạng cơ quan trước rồi thử lại: các khóa có thể vẫn mở được. Nếu bạn đổi tên tệp cũ về như trước, tệp sẽ hoạt động như cũ.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Phím tắt này vừa bị xóa, nên không có gì được thay đổi.</value></data>
 </root>

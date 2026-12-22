@@ -1,0 +1,88 @@
+using AutomationPortal.Core;
+
+namespace AutomationPortal.App.Logic;
+
+public enum SnippetNoticeKind
+{
+    /// <summary>The text couldn't be saved; it is still in the editor.</summary>
+    NotSaved,
+    /// <summary>The snippet was deleted elsewhere. It comes back only when the person adds it again.</summary>
+    Deleted,
+    /// <summary>Saved, after another version of it was kept.</summary>
+    OtherKept,
+}
+
+/// <summary>The note above the snippet editor: one sentence, the other version's text when there is one, and what can be done.</summary>
+public sealed record SnippetNotice(SnippetNoticeKind Kind, string Text, string PrimaryLabel, bool ShowDiscard, string? OtherText = null);
+
+/// <summary>
+/// One snippet being edited: what the edit began from, and whether what was typed is saved. What a person typed is never dropped: while it
+/// can't be saved it stays here, with the reason.
+/// </summary>
+public sealed class SnippetEditSession
+{
+    private Snippet _basedOn;
+
+    public SnippetEditSession(Snippet snippet) { _basedOn = snippet.Clone(); }
+
+    public Guid Id => _basedOn.Id;
+    /// <summary>True while the editor holds text that isn't in the library.</summary>
+    public bool Unsaved { get; private set; }
+    public SnippetNotice? Notice { get; private set; }
+
+    /// <summary>True when the library's snippet is the one this edit began from, so showing it again would change nothing.</summary>
+    public bool IsBasedOn(Snippet snippet) => AutomationPortalJson.Serialize(snippet) == AutomationPortalJson.Serialize(_basedOn);
+
+    /// <summary>The snippet to save: the one the edit began from, with what was typed.</summary>
+    public Snippet With(string abbreviation, string text, bool matchCase, string? folder)
+    {
+        var s = _basedOn.Clone();
+        s.Abbreviation = abbreviation; s.Text = text; s.MatchCase = matchCase; s.Folder = folder;
+        return s;
+    }
+
+    /// <summary>The switch in the list changed the same snippet: go on from there.</summary>
+    public void Switched(bool enabled) => _basedOn.Enabled = enabled;
+
+    /// <summary>Saves what was typed. False when it couldn't be saved: then <see cref="Notice"/> says why.</summary>
+    public bool Save(IShortcutLibrary library, Snippet typed)
+    {
+        try
+        {
+            var replaced = library.SaveSnippet(typed, _basedOn, keepOther: true);
+            Saved(typed);
+            // Stays until the person closes it: the next pause in typing saves again.
+            if (replaced is not null)
+                Notice = new(SnippetNoticeKind.OtherKept, Strings.Format("SnippetsPage_OtherKept", replaced.CopyName), Strings.Get("SnippetsPage_GotIt"), ShowDiscard: false, replaced.Other.Text);
+            else if (Notice?.Kind != SnippetNoticeKind.OtherKept) Notice = null;
+            return true;
+        }
+        catch (LibraryException ex)
+        {
+            Unsaved = true;
+            Notice = ex.ItemDeleted
+                ? new(SnippetNoticeKind.Deleted, Strings.Get("SnippetsPage_DeletedElsewhere"), Strings.Get("SnippetsPage_AddAgain"), ShowDiscard: true)
+                : new(SnippetNoticeKind.NotSaved, Strings.Format("SnippetsPage_NotSaved", ex.Message), Strings.Get("SnippetsPage_SaveAgain"), ShowDiscard: true);
+            return false;
+        }
+    }
+
+    /// <summary>The person wants a snippet that was deleted elsewhere after all: it is added as a new one.</summary>
+    public bool AddAgain(IShortcutLibrary library, Snippet typed)
+    {
+        typed.Id = Guid.NewGuid();
+        try { library.SaveSnippet(typed); }
+        catch (LibraryException ex)
+        {
+            Notice = new(SnippetNoticeKind.Deleted, Strings.Format("SnippetsPage_NotSaved", ex.Message), Strings.Get("SnippetsPage_AddAgain"), ShowDiscard: true);
+            return false;
+        }
+        Saved(typed);
+        Notice = null;
+        return true;
+    }
+
+    public void CloseNotice() { if (!Unsaved) Notice = null; }
+
+    private void Saved(Snippet typed) { _basedOn = typed.Clone(); Unsaved = false; }
+}

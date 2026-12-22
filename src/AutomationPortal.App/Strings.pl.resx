@@ -3684,4 +3684,58 @@
 
 Stary plik otrzyma nową nazwę i zostanie zachowany. Nic nie jest usuwane.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Możesz teraz ponownie dodać klucze. Stary plik zachowano jako „{0}”.</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Nie znaleziono folderu biblioteki</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal szukał w:
+{0}
+
+Podłącz ponownie dysk lub przywróć folder na miejsce i spróbuj ponownie. Nic nie zostało zmienione ani usunięte.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Spróbuj ponownie</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Szuka folderu jeszcze raz</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Wybierz inny folder…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Wybierz folder, w którym jest Twoja biblioteka</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Użyj tego folderu</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal użyje biblioteki w
+{0}
+
+i uruchomi się ponownie. Automatyzacje pozostaną wstrzymane, dopóki nie włączysz ich w sekcji Automatyzacje.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Tu nie ma biblioteki Automation Portal:
+{0}
+
+Wybierz folder ze swoimi skrótami albo zacznij nową bibliotekę.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Zacznij nową bibliotekę…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Zaczyna od pustej biblioteki. Stara zostaje na swoim miejscu</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Zacząć nową bibliotekę?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Zaczniesz od pustej biblioteki w
+{0}
+
+Skróty, automatyzacje, foldery i fragmenty ze starej biblioteki nie będą widoczne. Stara biblioteka nie zostanie zmieniona ani usunięta. Możesz do niej wrócić w Ustawieniach.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Zacznij nową bibliotekę</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Ten fragment zmieniono też na innym komputerze lub w innym programie. Twój tekst jest zapisany. Druga wersja jest poniżej i została zachowana w „{0}”.</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Rozumiem</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Ten fragment usunięto na innym komputerze lub w innym programie. Twój tekst nadal tu jest, ale nie jest zapisany.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Dodaj ponownie</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Twój tekst nadal tu jest, ale nie jest zapisany.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Zapisz ponownie</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Odrzuć mój tekst</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Odrzuca wpisany tekst i pokazuje zapisane fragmenty</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Druga wersja</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>W międzyczasie zmieniono tę automatyzację</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Na innym komputerze lub w innym programie wygląda teraz tak:
+
+{0}
+
+Twoja:
+
+{1}
+
+Zapisać Twoją? Druga wersja zostanie zachowana jako kopia.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Zapisz moją</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>W międzyczasie usunięto tę automatyzację</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Usunięto ją na innym komputerze lub w innym programie. Dodać Twoją jako nową automatyzację?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Dodaj jako nową</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Użyj ostatnich dobrych kluczy</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Przywraca klucze sprzed ostatniej zmiany. Plik, którego nie da się otworzyć, zostaje zachowany</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Ostatnie dobre klucze zostały przywrócone. Drugi plik zachowano jako „{0}”. Jeśli ostatnio zmieniano klucz, dodaj go ponownie.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Na komputerze służbowym najpierw połącz się z siecią firmową i spróbuj ponownie: klucze mogą się jeszcze otworzyć. Jeśli przywrócisz staremu plikowi nazwę, będzie działał jak wcześniej.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Ten skrót został w międzyczasie usunięty, więc nic nie zmieniono.</value></data>
 </root>

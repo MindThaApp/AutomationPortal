@@ -3684,4 +3684,58 @@
 
 Eski dosya yeniden adlandırılıp saklanır. Hiçbir şey silinmez.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Artık anahtarlarınızı yeniden ekleyebilirsiniz. Eski dosya "{0}" adıyla saklandı.</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Kitaplık klasörünüz bulunamadı</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal şuraya baktı:
+{0}
+
+Sürücüyü yeniden bağlayın veya klasörü yerine koyup tekrar deneyin. Hiçbir şey değiştirilmedi veya silinmedi.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Klasörü tekrar arar</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Başka klasör seç…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Kitaplığınızın bulunduğu klasörü seçin</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Bu klasörü kullan</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal şu konumdaki kitaplığı kullanıp yeniden başlayacak:
+{0}
+
+Otomasyonlar, siz Otomasyonlar'da açana kadar duraklatılmış kalır.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Burada Automation Portal kitaplığı yok:
+{0}
+
+Kısayollarınızın bulunduğu klasörü seçin veya yeni bir kitaplık başlatın.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Yeni kitaplık başlat…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Boş bir kitaplıkla başlar. Eskisi olduğu yerde kalır</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Yeni kitaplık başlatılsın mı?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Şu konumda boş bir kitaplıkla başlarsınız:
+{0}
+
+Eski kitaplığın kısayolları, otomasyonları, klasörleri ve parçacıkları gösterilmez. Eski kitaplık değiştirilmez veya silinmez. Ayarlar'dan ona dönebilirsiniz.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Yeni kitaplık başlat</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Bu parçacık başka bir bilgisayarda veya programda da değiştirildi. Metniniz kaydedildi. Diğer sürüm aşağıda ve "{0}" içinde saklandı.</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Anladım</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Bu parçacık başka bir bilgisayarda veya programda silindi. Metniniz hâlâ burada, ancak kaydedilmedi.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Yeniden ekle</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Metniniz hâlâ burada, ancak kaydedilmedi.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Yeniden kaydet</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Metnimi at</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Yazdıklarınızı atar ve kayıtlı parçacıkları gösterir</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Diğer sürüm</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Bu otomasyon bu sırada değiştirildi</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Başka bir bilgisayarda veya programda şimdi şöyle:
+
+{0}
+
+Sizinki:
+
+{1}
+
+Sizinki kaydedilsin mi? Diğer sürüm kopya olarak saklanır.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Benimkini kaydet</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Bu otomasyon bu sırada silindi</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Başka bir bilgisayarda veya programda silindi. Sizinki yeni bir otomasyon olarak eklensin mi?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Yeni olarak ekle</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Son sağlam anahtarları kullan</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Son değişiklikten önceki anahtarları geri getirir. Açılamayan dosya saklanır</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Son sağlam anahtarlar geri geldi. Diğer dosya "{0}" adıyla saklandı. En son bir anahtarı değiştirdiyseniz onu yeniden ekleyin.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>İş bilgisayarında önce iş ağına bağlanıp tekrar deneyin: anahtarlar hâlâ açılabilir. Eski dosyanın adını geri verirseniz eskisi gibi çalışır.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Bu kısayol bu sırada silindi, bu yüzden hiçbir şey değiştirilmedi.</value></data>
 </root>

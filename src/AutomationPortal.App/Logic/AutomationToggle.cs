@@ -7,9 +7,11 @@ public static class AutomationToggle
 {
     public static void SetEnabled(IShortcutLibrary library, Automation automation, bool enabled)
     {
-        var copy = (library.Automations.FirstOrDefault(x => x.Id == automation.Id) ?? automation).Clone();
+        // One that was deleted meanwhile must not come back because its switch was still on screen.
+        if (library.Automations.FirstOrDefault(x => x.Id == automation.Id) is not { } latest) return;
+        var copy = latest.Clone();
         copy.Enabled = enabled;
         copy.PausedReason = null;
-        library.SaveAutomation(copy);
+        library.SaveAutomation(copy, basedOn: latest, keepOther: false);
     }
 }

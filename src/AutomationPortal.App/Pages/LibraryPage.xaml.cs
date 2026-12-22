@@ -199,7 +199,9 @@ public partial class LibraryPage : UserControl, IAppPage
             CanAddMoreShortcuts: _host.Plan.CanAddShortcuts(totalLibraryCount, 1),
             ShortcutCap: _host.Plan.ShortcutCap,
             RecentlyDeletedCount: recentlyDeletedCount,
-            HideStartHere: _host.Settings.Current.HideStartHere));
+            HideStartHere: _host.Settings.Current.HideStartHere,
+            LibraryMissing: _host.LibraryStore.IsLibraryMissing,
+            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Shortcuts)));
 
         // Keep existing view models so a running spinner survives a reload.
         var keep = new HashSet<Guid>(list.Select(s => s.Id));
@@ -334,6 +336,9 @@ public partial class LibraryPage : UserControl, IAppPage
         EmptyButtons.Visibility = Visibility.Visible;
         EmptyClearSearchButton.Visibility = Visibility.Collapsed;
         EmptyShowAllButton.Visibility = Visibility.Collapsed;
+        var missing = model.State == LibraryPageState.LibraryMissing;
+        foreach (var b in new FrameworkElement[] { MissingRetryButton, MissingChooseButton, MissingNewButton, MissingText }) b.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
+        EmptyText.Visibility = missing ? Visibility.Collapsed : Visibility.Visible;
         EmptyGalleryButton.Visibility = Visibility.Visible;
         EmptyGalleryButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.BrowseGallery ? ControlAppearance.Primary : ControlAppearance.Secondary;
         EmptyCreateButton.Visibility = Visibility.Visible;
@@ -349,6 +354,14 @@ public partial class LibraryPage : UserControl, IAppPage
 
         switch (model.State)
         {
+            case LibraryPageState.LibraryMissing:
+                EmptyIcon.Symbol = SymbolRegular.FolderProhibited24;
+                EmptyTitle.Text = Strings.Get("LibraryPage_Missing_Title");
+                MissingText.Text = Strings.Format("LibraryPage_Missing_Text", _host.Paths.LibraryFolder);
+                EmptyGalleryButton.Visibility = Visibility.Collapsed;
+                EmptyCreateButton.Visibility = Visibility.Collapsed;
+                EmptyDescribeButton.Visibility = Visibility.Collapsed;
+                break;
             case LibraryPageState.SearchNoMatches:
                 EmptyIcon.Symbol = SymbolRegular.SearchInfo24;
                 EmptyTitle.Text = Strings.Get("LibraryPage_NothingMatchesYourSearch");
@@ -376,6 +389,21 @@ public partial class LibraryPage : UserControl, IAppPage
                 break;
         }
     }
+
+    // ---- the library folder wasn't found ------------------------------------------------------
+
+    private async void OnMissingRetry(object sender, RoutedEventArgs e)
+    {
+        await Task.Run(() => _host.LibraryStore.Reload());
+        if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, Strings.Get("LibraryPage_Missing_Title"), _host.Paths.LibraryFolder, null, null);
+    }
+
+    private async void OnMissingChoose(object sender, RoutedEventArgs e)
+    {
+        if (PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("LibraryPage_Missing_Choose_Tip"), Owner: Main)) is { } folder) await LibraryRecovery.UseFolderAsync(_host, Main, folder);
+    }
+
+    private async void OnMissingNew(object sender, RoutedEventArgs e) => await LibraryRecovery.StartNewAsync(_host, Main);
 
     private void OnShowAllShortcuts(object sender, RoutedEventArgs e) => Main?.NavigateTo(new NavTarget(AppPage.Library));
 
@@ -825,7 +853,9 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private void Mutate(Shortcut s, Action<Shortcut> change)
     {
-        var copy = (_host.Library.GetById(s.Id) ?? s).Clone();
+        // Deleted while a question was open: it doesn't come back because of a new name or icon.
+        if (_host.Library.GetById(s.Id) is not { } latest) { ShowBar(BarLook.Problem, s.Name, Strings.Get("LibraryPage_ShortcutGone"), null, null); return; }
+        var copy = latest.Clone();
         change(copy);
         try { _host.Library.Save(copy); }
         catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, "Couldn't save", ex.Message); }

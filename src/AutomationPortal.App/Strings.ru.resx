@@ -3684,4 +3684,58 @@
 
 Старый файл переименовывается и сохраняется. Ничего не удаляется.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Теперь можно снова добавить ключи. Старый файл сохранён как «{0}».</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Папка библиотеки не найдена</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal искал здесь:
+{0}
+
+Подключите диск снова или верните папку на место и попробуйте ещё раз. Ничего не изменено и не удалено.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Ищет папку ещё раз</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Выбрать другую папку…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Выберите папку, в которой лежит ваша библиотека</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Использовать эту папку</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal будет использовать библиотеку в
+{0}
+
+и перезапустится. Автоматизации останутся приостановленными, пока вы не включите их в разделе «Автоматизации».</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Здесь нет библиотеки Automation Portal:
+{0}
+
+Выберите папку с вашими ярлыками или начните новую библиотеку.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Начать новую библиотеку…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Начинает с пустой библиотеки. Старая остаётся на месте</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Начать новую библиотеку?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Вы начнёте с пустой библиотеки в
+{0}
+
+Ярлыки, автоматизации, папки и фрагменты старой библиотеки не будут показаны. Старая библиотека не изменяется и не удаляется. Вернуться к ней можно в настройках.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Начать новую библиотеку</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Этот фрагмент изменён и на другом компьютере или другой программой. Ваш текст сохранён. Другая версия показана ниже и сохранена в «{0}».</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Понятно</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Этот фрагмент удалён на другом компьютере или другой программой. Ваш текст всё ещё здесь, но не сохранён.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Добавить снова</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Ваш текст всё ещё здесь, но не сохранён.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Сохранить снова</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Отбросить мой текст</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Отбрасывает введённое и показывает сохранённые фрагменты</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Другая версия</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Эту автоматизацию тем временем изменили</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>На другом компьютере или другой программой, теперь она такая:
+
+{0}
+
+Ваша:
+
+{1}
+
+Сохранить вашу? Другая версия останется в копии.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Сохранить мою</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Эту автоматизацию тем временем удалили</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Она удалена на другом компьютере или другой программой. Добавить вашу как новую автоматизацию?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Добавить как новую</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Использовать последние рабочие ключи</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Возвращает ключи, какими они были до последнего изменения. Файл, который не открывается, сохраняется</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Последние рабочие ключи возвращены. Другой файл сохранён как «{0}». Если вы только что меняли ключ, добавьте его снова.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>На рабочем компьютере сначала подключитесь к рабочей сети и попробуйте ещё раз: ключи, возможно, откроются. Если вернуть старому файлу прежнее имя, он будет работать как раньше.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Этот ярлык тем временем удалён, поэтому ничего не изменено.</value></data>
 </root>

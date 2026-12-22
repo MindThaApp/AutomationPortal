@@ -10,7 +10,11 @@ public enum LibraryPageState
     FolderEmpty,
     LibraryEmpty,
     ShortcutCapReached,
-    Ready
+    Ready,
+    /// <summary>The library folder isn't where it should be, and nothing of it was loaded: the person says what to do.</summary>
+    LibraryMissing,
+    /// <summary>Shortcuts are shown but can't be saved right now (the folder went away while the app was running).</summary>
+    CantSave
 }
 
 public enum LibraryPrimaryAction
@@ -19,7 +23,9 @@ public enum LibraryPrimaryAction
     ShowAllShortcuts,
     BrowseGallery,
     UpgradePlan,
-    NewShortcut
+    NewShortcut,
+    LookAgain,
+    None
 }
 
 public sealed record LibraryPageInput(
@@ -32,7 +38,9 @@ public sealed record LibraryPageInput(
     bool CanAddMoreShortcuts,
     int? ShortcutCap,
     int RecentlyDeletedCount,
-    bool HideStartHere);
+    bool HideStartHere,
+    bool LibraryMissing = false,
+    string? ReadOnlyReason = null);
 
 public sealed record LibraryPageModel(
     LibraryPageState State,
@@ -58,6 +66,25 @@ public sealed record LibraryPageModel(
 public static class LibraryPageStateModel
 {
     public static LibraryPageModel Evaluate(LibraryPageInput input)
+    {
+        var model = EvaluateWritable(input);
+        var why = input.ReadOnlyReason ?? Strings.Get("LibraryPage_Missing_Title");
+        if (input.LibraryMissing && input.TotalLibraryCount <= 0)
+            return model with
+            {
+                State = LibraryPageState.LibraryMissing, StatusLine = Strings.Get("LibraryPage_Missing_Title"), PrimaryAction = LibraryPrimaryAction.LookAgain,
+                ShowClearSearch = false, ShowRecentlyDeleted = false, ShowUpgradeButton = false, CanCreateShortcut = false, CreateDisabledTooltip = why,
+                ShowTileList = false, ShowNewShortcutTile = false, ShowStartHere = false, ShowEmptyState = true,
+            };
+        if (input.ReadOnlyReason is null) return model;
+        return model with
+        {
+            State = model.ShowEmptyState ? model.State : LibraryPageState.CantSave, StatusLine = why, CanCreateShortcut = false, CreateDisabledTooltip = why,
+            PrimaryAction = model.PrimaryAction == LibraryPrimaryAction.NewShortcut ? LibraryPrimaryAction.None : model.PrimaryAction, ShowNewShortcutTile = false, ShowStartHere = false,
+        };
+    }
+
+    private static LibraryPageModel EvaluateWritable(LibraryPageInput input)
     {
         var query = input.SearchQuery?.Trim();
         var searching = !string.IsNullOrEmpty(query);

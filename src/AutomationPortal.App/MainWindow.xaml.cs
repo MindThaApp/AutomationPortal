@@ -304,9 +304,7 @@ public partial class MainWindow : FluentWindow
         var name = await Prompts.AskTextAsync(this, Strings.Get("MainWindow_RenameFolder"), Strings.Get("MainWindow_FolderName"), folder.Name, "Rename", n =>
             _host.Library.Folders.Any(f => f.Id != id && f.Name.Equals(n, StringComparison.CurrentCultureIgnoreCase)) ? "You already have a folder with that name." : null);
         if (name is null) return;
-        folder = AutomationPortalJson.Clone(folder);
-        folder.Name = name;
-        _host.Library.SaveFolder(folder);
+        SaveFolderEdit(folder, f => f.Name = name);
     }
 
     private async Task ChangeFolderIconAsync(Guid id)
@@ -314,9 +312,15 @@ public partial class MainWindow : FluentWindow
         if (_host.Library.Folders.FirstOrDefault(f => f.Id == id) is not { } folder) return;
         var pick = await _host.EditorLauncher.PickIconAsync(this, folder.Icon, "blue");
         if (pick is null) return;
-        folder = AutomationPortalJson.Clone(folder);
-        folder.Icon = pick.Icon;
-        _host.Library.SaveFolder(folder);
+        SaveFolderEdit(folder, f => f.Icon = pick.Icon);
+    }
+
+    /// <summary>Changes one thing about the folder as it is now. The question may have been open for a while: another version saved meanwhile is kept first.</summary>
+    private void SaveFolderEdit(ShortcutFolder opened, Action<ShortcutFolder> change)
+    {
+        var copy = AutomationPortalJson.Clone(_host.Library.Folders.FirstOrDefault(f => f.Id == opened.Id) ?? opened);
+        change(copy);
+        _host.Library.SaveFolder(copy, basedOn: opened, keepOther: true);
     }
 
     private async Task DeleteFolderAsync(Guid id)

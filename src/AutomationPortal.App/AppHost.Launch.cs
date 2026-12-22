@@ -108,7 +108,8 @@ public sealed partial class AppHost
         };
 
         var options = ShellOptionsFor(basePaths, noShellRegistration, ArgValue(args, "--shell-sandbox"));
-        try { if (CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
+        // Once the library is there: without it, every app that was allowed would end up allowed for nothing.
+        try { if (!LibraryStore.IsLibraryMissing && CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
         catch (Exception ex) { AppLog.Write("Allowed apps migration: " + ex.Message); }
         _tokens = new LaunchTokens(Secrets);
         var shell = new WindowsShellIntegration(options, () => Library.All)
@@ -189,6 +190,8 @@ public sealed partial class AppHost
         {
             _syncTimer ??= new Timer(_ =>
             {
+                // An empty list then means "couldn't look", not "all deleted": the links in Send To, on the desktop and in the menus stay.
+                if (LibraryStore.IsLibraryMissing) return;
                 try { Shell.Sync(Library.All); }
                 catch (Exception ex) { AppLog.Write("Shell sync: " + ex.Message); }
             });

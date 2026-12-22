@@ -82,7 +82,7 @@ public enum ProviderCardPhase
 }
 
 /// <summary>What the page says above the cards while keys can't be saved, and whether "Start again" can help.</summary>
-public sealed record KeysNoticeModel(string StatusLine, bool ShowStartAgain);
+public sealed record KeysNoticeModel(string StatusLine, bool ShowStartAgain, bool ShowLastGood = false);
 
 public sealed record ProviderCardModel(
     ProviderCardPhase Phase,
@@ -102,8 +102,9 @@ public sealed record ProviderCardModel(
 public static class AiSettingsState
 {
     /// <summary>Null when keys can be read and saved. "Start again" only when neither waiting nor updating would bring the keys back.</summary>
-    public static KeysNoticeModel? EvaluateKeys(string? keysReadOnlyReason, bool canStartAgain) =>
-        keysReadOnlyReason is null ? null : new KeysNoticeModel(keysReadOnlyReason, canStartAgain);
+    /// <param name="hasLastGood">The copy from before the last change still opens: that is offered first, because it loses the least.</param>
+    public static KeysNoticeModel? EvaluateKeys(string? keysReadOnlyReason, bool canStartAgain, bool hasLastGood = false) =>
+        keysReadOnlyReason is null ? null : new KeysNoticeModel(keysReadOnlyReason, canStartAgain, canStartAgain && hasLastGood);
 
     public static HostCardModel EvaluateHost(
         PortalAiHostState? state,

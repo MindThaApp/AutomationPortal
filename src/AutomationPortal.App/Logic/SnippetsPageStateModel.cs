@@ -32,7 +32,8 @@ public sealed record SnippetsPageInput(
     int VisibleCount,
     bool HasFolders,
     bool HasSelection,
-    string? ReadOnlyReason = null);
+    string? ReadOnlyReason = null,
+    bool HasUnsavedText = false);
 
 public sealed record SnippetsPageModel(
     SnippetsPageState State,
@@ -63,7 +64,13 @@ public static class SnippetsPageStateModel
     public static SnippetsPageModel Evaluate(SnippetsPageInput input)
     {
         var model = EvaluateWritable(input);
-        if (input.ReadOnlyReason is not { } why) return model;
+        if (input.ReadOnlyReason is { } reason) model = ReadOnly(model, reason);
+        // Text that isn't saved yet stays in reach (to select, copy or save again), whatever else the page can or can't do.
+        return input.HasUnsavedText ? model with { ShowEmptyState = false, ShowMainGrid = true, EditorEnabled = true, EditorTooltip = null } : model;
+    }
+
+    private static SnippetsPageModel ReadOnly(SnippetsPageModel model, string why)
+    {
         // The reason is the status line, and there is no button for it: nothing on this page can fix it.
         return model with
         {

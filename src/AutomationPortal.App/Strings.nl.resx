@@ -3684,4 +3684,58 @@
 
 Het oude bestand krijgt een andere naam en blijft bewaard. Er wordt niets verwijderd.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Je kunt je sleutels nu opnieuw toevoegen. Het oude bestand is bewaard als "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>De map van je bibliotheek is niet gevonden</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal heeft gezocht in
+{0}
+
+Sluit het station weer aan of zet de map terug en probeer het opnieuw. Er is niets gewijzigd of verwijderd.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Zoekt de map nog een keer</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Andere map kiezen…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Kies de map met je bibliotheek</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Deze map gebruiken</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal gebruikt de bibliotheek in
+{0}
+
+en start opnieuw. Automatiseringen blijven gepauzeerd tot je ze weer aanzet bij Automatiseringen.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Hier staat geen Automation Portal-bibliotheek:
+{0}
+
+Kies de map met je snelkoppelingen of begin een nieuwe bibliotheek.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Nieuwe bibliotheek beginnen…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Begint met een lege bibliotheek. De oude blijft staan</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Een nieuwe bibliotheek beginnen?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Je begint met een lege bibliotheek in
+{0}
+
+Snelkoppelingen, automatiseringen, mappen en fragmenten van de oude bibliotheek worden niet getoond. De oude bibliotheek wordt niet gewijzigd of verwijderd. Je kunt ernaar terug via Instellingen.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Nieuwe bibliotheek beginnen</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Dit fragment is ook op een andere pc of door een ander programma gewijzigd. Je tekst is opgeslagen. De andere versie staat hieronder en is bewaard in "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Begrepen</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Dit fragment is op een andere pc of door een ander programma verwijderd. Je tekst staat hier nog, maar is niet opgeslagen.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Opnieuw toevoegen</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Je tekst staat hier nog, maar is niet opgeslagen.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Opnieuw opslaan</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Mijn tekst weggooien</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Gooit weg wat je hebt getypt en toont de opgeslagen fragmenten</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>De andere versie</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Deze automatisering is intussen gewijzigd</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Op een andere pc of door een ander programma is die nu:
+
+{0}
+
+Die van jou is:
+
+{1}
+
+Die van jou opslaan? De andere versie blijft als kopie bewaard.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>De mijne opslaan</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Deze automatisering is intussen verwijderd</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Die is op een andere pc of door een ander programma verwijderd. Die van jou als nieuwe automatisering toevoegen?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Als nieuwe toevoegen</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Laatste goede sleutels gebruiken</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Haalt de sleutels van vóór de laatste wijziging terug. Het bestand dat niet opengaat, blijft bewaard</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>De laatste goede sleutels zijn terug. Het andere bestand is bewaard als "{0}". Heb je als laatste een sleutel gewijzigd, voeg die dan opnieuw toe.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Maak op een werk-pc eerst verbinding met het bedrijfsnetwerk en probeer het opnieuw: misschien gaan de sleutels nog open. Als je het oude bestand zijn naam teruggeeft, werkt het weer als voorheen.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Deze snelkoppeling is intussen verwijderd, dus er is niets gewijzigd.</value></data>
 </root>

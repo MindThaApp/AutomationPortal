@@ -3684,4 +3684,58 @@
 
 L'ancien fichier est renommé et conservé. Rien n'est supprimé.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Vous pouvez maintenant ajouter de nouveau vos clés. L'ancien fichier a été gardé sous le nom « {0} ».</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Le dossier de votre bibliothèque est introuvable</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal a cherché dans
+{0}
+
+Rebranchez le lecteur ou remettez le dossier en place, puis réessayez. Rien n'a été modifié ni supprimé.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Cherche de nouveau le dossier</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Choisir un autre dossier…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Choisissez le dossier qui contient votre bibliothèque</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Utiliser ce dossier</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal utilisera la bibliothèque dans
+{0}
+
+et redémarrera. Les automatisations restent en pause jusqu'à ce que vous les réactiviez dans Automatisations.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Il n'y a pas de bibliothèque Automation Portal dans
+{0}
+
+Choisissez le dossier qui contient vos raccourcis, ou commencez une nouvelle bibliothèque.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Commencer une nouvelle bibliothèque…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Commence avec une bibliothèque vide. L'ancienne reste où elle est</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Commencer une nouvelle bibliothèque ?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Vous commencez avec une bibliothèque vide dans
+{0}
+
+Les raccourcis, automatisations, dossiers et textes rapides de l'ancienne bibliothèque ne seront pas affichés. L'ancienne bibliothèque n'est ni modifiée ni supprimée. Vous pouvez y revenir dans Paramètres.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Commencer une nouvelle bibliothèque</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Ce texte rapide a aussi été modifié sur un autre PC ou par un autre programme. Votre texte est enregistré. L'autre version est ci-dessous et a été gardée dans « {0} ».</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Compris</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Ce texte rapide a été supprimé sur un autre PC ou par un autre programme. Votre texte est toujours ici, mais il n'est pas enregistré.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>L'ajouter de nouveau</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Votre texte est toujours ici, mais il n'est pas enregistré.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Enregistrer de nouveau</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Abandonner mon texte</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Abandonne ce que vous avez tapé et affiche les textes rapides enregistrés</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>L'autre version</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Cette automatisation a été modifiée entre-temps</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Sur un autre PC ou par un autre programme, elle est maintenant :
+
+{0}
+
+La vôtre est :
+
+{1}
+
+Enregistrer la vôtre ? L'autre version est gardée en copie.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Enregistrer la mienne</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Cette automatisation a été supprimée entre-temps</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Elle a été supprimée sur un autre PC ou par un autre programme. Ajouter la vôtre comme nouvelle automatisation ?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Ajouter comme nouvelle</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Utiliser les dernières bonnes clés</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Rétablit les clés d'avant le dernier changement. Le fichier qui ne s'ouvre pas est conservé</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Les dernières bonnes clés sont rétablies. L'autre fichier a été gardé sous « {0} ». Si vous veniez de changer une clé, ajoutez-la de nouveau.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Sur un PC professionnel, connectez-vous d'abord au réseau de l'entreprise et réessayez : les clés peuvent encore s'ouvrir. Si vous redonnez son nom à l'ancien fichier, il fonctionne comme avant.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Ce raccourci a été supprimé entre-temps ; rien n'a été modifié.</value></data>
 </root>

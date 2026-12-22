@@ -1,0 +1,65 @@
+using System.IO;
+using System.Windows;
+using AutomationPortal.App.Dialogs;
+using AutomationPortal.Core;
+
+namespace AutomationPortal.App.Services;
+
+/// <summary>What a person can do when the library folder isn't where it was: use another folder that holds a library, or start a new one. Nothing old is changed or deleted.</summary>
+public static class LibraryRecovery
+{
+    /// <summary>True when the folder holds a library. Anything else is not taken for one: it would look like an empty library.</summary>
+    internal static bool HoldsLibrary(string folder) => Directory.Exists(Path.Combine(folder, "shortcuts"));
+
+    /// <summary>
+    /// Where a new library goes: the place where it should be when that is the app's own default folder; otherwise a folder in the app's own
+    /// data that holds nothing yet. Never the missing place itself then: a drive that comes back would hide it, or the two would mix.
+    /// </summary>
+    internal static string NewFolder(AutomationPortalPaths paths, bool chosen) => chosen ? paths.NewLibraryFolder() : paths.LibraryFolder;
+
+    public static async Task UseFolderAsync(AppHost host, Window? owner, string folder)
+    {
+        folder = Path.GetFullPath(folder);
+        if (!UserFolders.IsInsideRoot(folder)) return;   // a test run never leaves its own root
+        if (!HoldsLibrary(folder))
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_NoLibrary", folder));
+            return;
+        }
+        if (await CantSaveSettingsAsync(host, owner)) return;
+        if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_Choose_Message", folder), Strings.Get("LibraryPage_Missing_Choose_Ok"))) return;
+        // As in Settings: automations of a library that is taken over never start on their own.
+        host.Settings.Update(s => { s.LibraryFolder = folder; s.AutomationsPaused = true; });
+        host.Restart();
+    }
+
+    public static async Task StartNewAsync(AppHost host, Window? owner)
+    {
+        var chosen = !string.IsNullOrWhiteSpace(host.Settings.Current.LibraryFolder);
+        var folder = NewFolder(host.Paths, chosen);
+        if (chosen && await CantSaveSettingsAsync(host, owner)) return;
+        if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_New_Title"), Strings.Format("LibraryPage_Missing_New_Message", folder), Strings.Get("LibraryPage_Missing_New_Ok"), cancelIsDefault: true)) return;
+        // The old folder may have come back while the question was open.
+        if (Directory.Exists(host.Paths.LibraryFolder)) { host.LibraryStore.Reload(); return; }
+        try
+        {
+            if (!chosen) { host.LibraryStore.CreateLibraryFolder(); return; }
+            Directory.CreateDirectory(Path.Combine(folder, "shortcuts"));
+            host.Settings.Update(s => s.LibraryFolder = folder);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_New_Title"), ex.Message);
+            return;
+        }
+        host.Restart();
+    }
+
+    /// <summary>With settings that can't be saved the choice would be forgotten by the restart: say so instead.</summary>
+    private static async Task<bool> CantSaveSettingsAsync(AppHost host, Window? owner)
+    {
+        if (host.Settings.LoadProblem is not (SettingsLoadProblem.CantRead or SettingsLoadProblem.NewerVersion)) return false;
+        await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_Title"), host.Settings.LoadError ?? "");
+        return true;
+    }
+}

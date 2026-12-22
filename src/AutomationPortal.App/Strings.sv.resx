@@ -3684,4 +3684,58 @@
 
 Den gamla filen får ett nytt namn och behålls. Ingenting tas bort.</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Du kan lägga till dina nycklar igen nu. Den gamla filen sparades som "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Biblioteksmappen hittades inte</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal letade i
+{0}
+
+Anslut enheten igen eller lägg tillbaka mappen och försök igen. Ingenting har ändrats eller tagits bort.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Letar efter mappen igen</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Välj en annan mapp…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Välj mappen som innehåller ditt bibliotek</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Använd den här mappen</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal använder biblioteket i
+{0}
+
+och startar om. Automatiseringar är pausade tills du slår på dem igen under Automatiseringar.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Det finns inget Automation Portal-bibliotek i
+{0}
+
+Välj mappen med dina genvägar eller starta ett nytt bibliotek.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Starta ett nytt bibliotek…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Börjar med ett tomt bibliotek. Det gamla ligger kvar</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Starta ett nytt bibliotek?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Du börjar med ett tomt bibliotek i
+{0}
+
+Genvägar, automatiseringar, mappar och textsnuttar i det gamla biblioteket visas inte. Det gamla biblioteket ändras eller tas inte bort. Du kan gå tillbaka till det i Inställningar.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Starta ett nytt bibliotek</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Den här textsnutten ändrades också på en annan dator eller av ett annat program. Din text är sparad. Den andra versionen finns nedan och sparades i "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Jag förstår</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Den här textsnutten togs bort på en annan dator eller av ett annat program. Din text finns kvar här, men den är inte sparad.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Lägg till igen</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Din text finns kvar här, men den är inte sparad.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Spara igen</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Släng min text</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Slänger det du skrev och visar de sparade textsnuttarna</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Den andra versionen</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>Den här automatiseringen ändrades under tiden</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>På en annan dator eller av ett annat program är den nu:
+
+{0}
+
+Din är:
+
+{1}
+
+Spara din? Den andra versionen sparas som en kopia.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Spara min</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>Den här automatiseringen togs bort under tiden</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Den togs bort på en annan dator eller av ett annat program. Lägga till din som en ny automatisering?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Lägg till som ny</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Använd de senaste fungerande nycklarna</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Tar tillbaka nycklarna från före den senaste ändringen. Filen som inte går att öppna behålls</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>De senaste fungerande nycklarna är tillbaka. Den andra filen sparades som "{0}". Om du nyss ändrade en nyckel, lägg till den igen.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>På en jobbdator: anslut först till jobbnätverket och försök igen, nycklarna kanske går att öppna ändå. Om du ger den gamla filen sitt namn tillbaka fungerar den som förut.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Den här genvägen togs bort under tiden, så ingenting ändrades.</value></data>
 </root>

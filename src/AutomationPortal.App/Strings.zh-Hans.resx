@@ -3684,4 +3684,58 @@
 
 旧文件会重命名并保留。不会删除任何内容。</value></data>
   <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>现在可以再次添加密钥。旧文件已保留为“{0}”。</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>找不到你的库文件夹</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal 查找的位置：
+{0}
+
+请重新连接驱动器或将文件夹放回原处，然后重试。没有更改或删除任何内容。</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>再次查找该文件夹</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>选择其他文件夹…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>选择包含你的库的文件夹</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>使用此文件夹</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal 将使用以下位置的库：
+{0}
+
+并重新启动。自动化会保持暂停，直到你在“自动化”中重新打开。</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>此处没有 Automation Portal 库：
+{0}
+
+请选择包含快捷方式的文件夹，或新建库。</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>新建库…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>从空库开始。旧库保留在原处</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>新建库？</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>你将从以下位置的空库开始：
+{0}
+
+旧库的快捷方式、自动化、文件夹和文本片段不会显示。旧库不会被更改或删除。你可以在设置中切换回去。</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>新建库</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>此文本片段也在另一台电脑上或被其他程序更改。你的文本已保存。另一个版本显示在下方，并已保留在“{0}”中。</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>知道了</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>此文本片段已在另一台电脑上或被其他程序删除。你的文本仍在此处，但尚未保存。</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>重新添加</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} 你的文本仍在此处，但尚未保存。</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>重新保存</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>放弃我的文本</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>放弃你输入的内容并显示已保存的文本片段</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>另一个版本</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>此自动化同时被更改</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>在另一台电脑上或被其他程序更改后，现在是：
+
+{0}
+
+你的是：
+
+{1}
+
+保存你的版本？另一个版本会保留为副本。</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>保存我的</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>此自动化同时被删除</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>它已在另一台电脑上或被其他程序删除。将你的版本添加为新的自动化？</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>添加为新的</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>使用最后可用的密钥</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>恢复上次更改之前的密钥。无法打开的文件会保留</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最后可用的密钥已恢复。另一个文件已保留为“{0}”。如果你刚更改过某个密钥，请重新添加。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在工作电脑上，请先连接工作网络再试一次：密钥可能仍能打开。如果将旧文件改回原名，它会像以前一样工作。</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>此快捷方式同时被删除，因此未做任何更改。</value></data>
 </root>

@@ -118,9 +118,11 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
             AppLog.FilePath = Path.Combine(basePaths.LogsFolder, "app.log");
 
         UiThread = new DispatcherUiThread(Dispatcher);
+        var ranBefore = File.Exists(basePaths.SettingsFile);
         Settings = new JsonSettingsStore(basePaths);
         AppearanceRevert = new AppearanceRevert(basePaths);
-        Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
+        // A library that isn't where it was is looked for and asked about, never made again without a word. A throwaway root may hold only settings.
+        Paths = basePaths.ForSettings(Settings.Current, ranBefore && !_customDataRoot);
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);
 

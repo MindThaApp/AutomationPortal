@@ -632,7 +632,12 @@ public partial class SettingsPage : UserControl, IAppPage
 
     // ---- library ---------------------------------------------------------------------------
 
-    private void OnOpenLibrary(object sender, RoutedEventArgs e) => OpenFolder(_host.Paths.LibraryFolder);
+    private async void OnOpenLibrary(object sender, RoutedEventArgs e)
+    {
+        // Opening it must not make an empty library where the real one should be.
+        if (_host.LibraryStore.IsLibraryMissing) await Prompts.MessageAsync(Owner, Strings.Get("LibraryPage_Missing_Title"), _host.Library.WhyReadOnly(LibraryChange.Shortcuts) + "\n\n" + _host.Paths.LibraryFolder);
+        else OpenFolder(_host.Paths.LibraryFolder);
+    }
 
     private static void OpenFolder(string path)
     {
@@ -685,6 +690,8 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(Owner, "Not allowed in a test run", "This run uses a test data root, so the library can only be moved to a folder inside it.");
             return;
         }
+        // There is nothing to copy from while the library is missing: only a folder that holds one can take its place.
+        if (_host.LibraryStore.IsLibraryMissing) { await Services.LibraryRecovery.UseFolderAsync(_host, Owner, target); return; }
         var current = Path.GetFullPath(_host.Paths.LibraryFolder).TrimEnd('\\');
         var next = Path.GetFullPath(target).TrimEnd('\\');
         var kind = ClassifyLibraryTarget(current, next);
