@@ -99,6 +99,11 @@ public sealed class BackupKeeper
         {
             // The original is kept for ever. The first change of each day also gets its own daily copy (on the very first day that is
             // a second copy of the same original, which keeps the rule simple: one daily per day, the first one never counts against them).
+            // A zero-length first backup (a copy that died before writing) is not a backup: it is kept aside under a unique name, never
+            // deleted, and a fresh one is made. A shorter or different one can't be told from a genuine older original, so it is left exactly
+            // as it is; the daily backup below covers the current file.
+            if (File.Exists(first) && !IsLink(new FileInfo(first)) && new FileInfo(first).Length == 0 && new FileInfo(full).Length > 0)
+                File.Move(first, first + ".unusable-" + Guid.NewGuid().ToString("N")[..8], overwrite: false);
             if (!File.Exists(first) && CopyNew(full, first)) created.Add(first);
             if (!File.Exists(daily) && CopyNew(full, daily)) created.Add(daily);
         }

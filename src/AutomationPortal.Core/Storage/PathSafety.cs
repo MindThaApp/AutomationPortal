@@ -212,6 +212,11 @@ public static class PathSafety
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern uint GetFinalPathNameByHandleW(Microsoft.Win32.SafeHandles.SafeFileHandle handle, [Out] char[] buffer, uint length, uint flags);
 
+    /// <summary>Tests only: stands in for the swap step (temp, original, backup path), so a failure of it can be made to happen.</summary>
+    internal static readonly AsyncLocal<Action<string, string, string?>?> TestReplace = new();
+
+    private static void DefaultReplace(string temp, string full, string? backupPath) => File.Replace(temp, full, backupPath, ignoreMetadataErrors: true);
+
     /// <summary>
     /// Writes a new version of a file without ever leaving it half-written: <paramref name="writeTemp"/> writes the new
     /// contents to a temporary file in the same folder, which then takes the original's place in one step
@@ -244,7 +249,7 @@ public static class PathSafety
             using (var flush = new FileStream(temp, FileMode.Open, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete)) flush.Flush(flushToDisk: true);
             if (File.Exists(full))
             {
-                try { File.Replace(temp, full, backupPath, ignoreMetadataErrors: true); }
+                try { (TestReplace.Value ?? DefaultReplace)(temp, full, backupPath); }
                 // Replace can fail after the original was already moved out of the way (the new version still under its temp name):
                 // put the new version in the original's place rather than leave nothing there.
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && !File.Exists(full) && File.Exists(temp))
