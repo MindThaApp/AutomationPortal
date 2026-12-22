@@ -455,6 +455,57 @@ public class SheetFileTests : IDisposable
     }
 
     [Fact]
+    public async Task Add_row_with_a_trailing_space_in_the_name_still_goes_the_workbook_way()
+    {
+        var path = P("sp.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        SheetIO.AppendRow(path + " ", ContentValue.Dict(("Item", "Food")));     // Windows reads this as sp.xlsx
+        using var after = new XLWorkbook(path);                                   // still a workbook, not CSV text appended to a zip
+        Assert.Equal("Food", after.Worksheet(1).Cell(2, 1).GetString());
+    }
+
+    [Theory]
+    [InlineData("data.xls.")]
+    [InlineData("data.xlsb ")]
+    [InlineData("report.docx")]
+    [InlineData("paper.pdf")]
+    [InlineData("pack.zip")]
+    [InlineData("photo.jpg")]
+    public void AppendRow_refuses_anything_that_is_not_a_spreadsheet_or_csv_text_and_names_the_file(string name)
+    {
+        var path = P(name.TrimEnd('.', ' '));
+        File.WriteAllBytes(path, new byte[] { 1, 2, 3, 4 });
+        var ex = Assert.Throws<ActionException>(() => SheetIO.AppendRow(P(name), ContentValue.Dict(("Item", "Food"))));
+        Assert.Contains(Path.GetFileName(path), ex.Message);
+        Assert.Equal(new byte[] { 1, 2, 3, 4 }, File.ReadAllBytes(path));
+        Assert.Single(Directory.GetFileSystemEntries(Dir));
+    }
+
+    [Fact]
+    public async Task Eight_appends_at_once_all_land_and_the_first_backup_is_the_untouched_original()
+    {
+        var path = P("busy.xlsx");
+        using (var wb = new XLWorkbook()) { wb.Worksheets.Add("Sheet1").Cell(1, 1).Value = "Item"; wb.SaveAs(path); }
+        var original = await File.ReadAllBytesAsync(path);
+
+        await Task.WhenAll(Enumerable.Range(0, 8).Select(i => Task.Run(() => SheetIO.AppendRow(path, ContentValue.Dict(("Item", "row" + i))))));
+
+        var rows = await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path));
+        Assert.Equal(8, rows.Count);
+        Assert.Equal(original, await File.ReadAllBytesAsync(Path.Combine(Backups, "busy.first.bak.xlsx")));
+    }
+
+    [Fact]
+    public async Task Eight_csv_appends_at_once_all_land()
+    {
+        var path = P("busy.csv");
+        await File.WriteAllTextAsync(path, "Item\r\n");
+        await Task.WhenAll(Enumerable.Range(0, 8).Select(i => Task.Run(() => SheetIO.AppendRow(path, ContentValue.Dict(("Item", "row" + i), ("Col" + i, "x"))))));   // each adds a column: a full rewrite
+        var rows = await Run(_host, new ReadSpreadsheetAction(), ContentValue.File(path));
+        Assert.Equal(8, rows.Count);
+    }
+
+    [Fact]
     public async Task Add_row_to_a_workbook_locked_by_another_app_fails_cleanly_and_leaves_no_leftovers()
     {
         var path = P("locked.xlsx");

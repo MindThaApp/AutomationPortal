@@ -319,15 +319,21 @@ public static class SheetIO
     public static void AppendRow(string path, ContentValue row, string? sheet = null)
     {
         if (row.IsEmpty) throw new ActionException("There is nothing to add. Choose the values for the new row.");
-        // Binary spreadsheet formats must never get CSV text appended (or be run through the .xlsx writer).
-        if (Path.GetExtension(path).ToLowerInvariant() is { } ext && ext is ".xls" or ".xlsb" or ".ods" or ".numbers")
-            throw new ActionException($"Automation Portal can add rows to .xlsx and .csv files, not '{ext}'.");
         try
         {
             TestRootGuard.Check(path);
-            var dir = Path.GetDirectoryName(Path.GetFullPath(path));
+            // The full path first: Windows drops a trailing dot or space ("data.xls." is data.xls), so the extension is checked on what is really opened.
+            path = Path.GetFullPath(path);
+            var ext = Path.GetExtension(path).ToLowerInvariant();
+            // Only workbooks and CSV text can be added to; anything else (binary spreadsheets, documents, archives, pictures...) is refused, never appended to.
+            if (!IsExcel(path) && ext is not ("" or ".csv" or ".tsv" or ".txt"))
+                throw new ActionException($"Automation Portal can add rows to .xlsx and .csv files, not '{ext}' ('{Path.GetFileName(path)}').");
+            var dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-            if (IsExcel(path)) AppendXlsx(path, row, sheet); else AppendCsv(path, row);
+            using (LockFile(path))
+            {
+                if (IsExcel(path)) AppendXlsx(path, row, sheet); else AppendCsv(path, row);
+            }
         }
         catch (IOException ex)
         {
@@ -337,6 +343,29 @@ public static class SheetIO
         {
             throw new ActionException($"Automation Portal isn't allowed to change '{Path.GetFileName(path)}'. Check the file isn't read-only.");
         }
+    }
+
+    /// <summary>
+    /// One writer at a time per file across this process and any other Automation Portal process: the read, the backup and the swap
+    /// of one append must not interleave with another's, or an append (or the first backup) is lost. Named after a hash of the full path.
+    /// </summary>
+    private static IDisposable LockFile(string fullPath)
+    {
+        var name = @"Local\AutomationPortal.SheetIO." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(fullPath.ToLowerInvariant())))[..32];
+        var mutex = new Mutex(false, name);
+        try
+        {
+            if (!mutex.WaitOne(TimeSpan.FromSeconds(60)))
+                throw new ActionException($"Another step is still changing '{Path.GetFileName(fullPath)}'. Try again in a moment; the file was not changed.");
+        }
+        catch (AbandonedMutexException) { /* the other run died holding it: we own it now */ }
+        catch { mutex.Dispose(); throw; }
+        return new MutexLease(mutex);
+    }
+
+    private sealed class MutexLease(Mutex mutex) : IDisposable
+    {
+        public void Dispose() { try { mutex.ReleaseMutex(); } finally { mutex.Dispose(); } }
     }
 
     private static DictionaryItem? RowDictionary(ContentValue row) =>
@@ -422,8 +451,10 @@ public static class SheetIO
     }
 
     /// <summary>
-    /// The only parts of a workbook this step can rewrite without losing anything: loading and saving with ClosedXML keeps these and
-    /// drops the rest (charts, pictures and shapes in xl/drawings and xl/media, pivot tables, macros, external links, queries, custom XML...).
+    /// The only parts a workbook may hold for this step to rewrite it without losing anything the user made: ClosedXML keeps or rebuilds
+    /// these (it recreates the theme and document properties, and drops calcChain and printerSettings, which Excel rebuilds or the printer
+    /// settings can do without), and it drops everything else (charts, pictures and shapes in xl/drawings and xl/media, pivot tables, macros,
+    /// external links, queries, custom XML, metadata...), so a workbook holding any of those is refused.
     /// Names are compared after turning backslashes into slashes and removing a leading slash, ignoring case.
     /// </summary>
     private static bool IsPartClosedXmlKeeps(string name) =>
@@ -446,7 +477,7 @@ public static class SheetIO
                 var name = entry.FullName.Replace('\\', '/').TrimStart('/').ToLowerInvariant();
                 if (name.Length == 0 || name.EndsWith('/')) continue;   // folder entries
                 if (!IsPartClosedXmlKeeps(name))
-                    throw new ActionException($"Couldn't add a row to '{Path.GetFileName(path)}': this workbook contains parts the step cannot keep ({entry.FullName.Replace('\\', '/').TrimStart('/')}; charts, pictures, pivot tables, macros, external links or data connections would be removed). Add the row in your spreadsheet app instead; the file was not changed.");
+                    throw new ActionException($"Couldn't add a row to '{Path.GetFileName(path)}': this workbook contains parts the step cannot keep ({entry.FullName.Replace('\\', '/').TrimStart('/')}; charts, pictures, pivot tables, macros, external links or data connections would be removed). Open the workbook in your spreadsheet app to add the row, or use a workbook without these parts (this step does not support them); the file was not changed.");
             }
         }
         catch (InvalidDataException) { /* not a zip package: the normal load reports it */ }
