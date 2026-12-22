@@ -432,6 +432,12 @@ public sealed class AutomationEngine : IDisposable
                 {
                     var yes = await _services.Notifications.AskToRunAsync(shortcut.Name, description ?? "something you set up happened");
                     if (!yes) return Skip("You chose to skip it.");
+                    // The question may have been open for a long time: go by how things are now, not when it was asked.
+                    if (IsPaused) return Skip(null, "Automations are paused.");
+                    if (Current(automationId) is not { } asked) return Skip(null, "This automation was turned off or deleted before you answered.");
+                    automation = asked;
+                    shortcut = _services.Library.GetById(automation.ShortcutId);
+                    if (shortcut is null) return Skip("The shortcut was deleted.");
                 }
                 else if (TripsRunawayBreaker(automation, now))
                 {
@@ -440,7 +446,8 @@ public sealed class AutomationEngine : IDisposable
                 }
 
                 SetSkip(automationId, null);
-                RecordRun(automation, now);
+                // Saving also brings in what another PC changed: it may have been deleted or turned off there.
+                if (!RecordRun(automation, now)) return Skip(null, "This automation was turned off or deleted.");
                 RunResult result;
                 TouchedSet touched;
                 lock (_gate)
@@ -655,24 +662,37 @@ public sealed class AutomationEngine : IDisposable
         return mem is null ? a.LastRun : a.LastRun is { } l && l > mem ? l : mem;
     }
 
-    private void RecordRun(Automation a, DateTimeOffset now)
+    /// <summary>The automation as it is in the library now; null when it is gone or off.</summary>
+    private Automation? Current(Guid id) => _services.Library.Automations.FirstOrDefault(x => x.Id == id) is { Enabled: true } a ? a : null;
+
+    /// <summary>Notes the run. False when the automation turned out to be gone or off, so it must not run.</summary>
+    private bool RecordRun(Automation a, DateTimeOffset now)
     {
-        lock (_gate) _lastRun[a.Id] = now;
         try
         {
-            SaveChange(a, copy => copy.LastRun = now);
+            if (!SaveChange(a, copy => copy.LastRun = now)) return false;
         }
-        catch (Exception ex) { TriggerLog.Write("Couldn't save the last run time: " + ex.Message); }
+        catch (Exception ex)
+        {
+            TriggerLog.Write("Couldn't save the last run time: " + ex.Message);
+            if (Current(a.Id) is null) return false;
+        }
+        lock (_gate) _lastRun[a.Id] = now;
+        return true;
     }
 
-    /// <summary>Changes the automation as it is in the library now. Tried twice: when another PC changed it meanwhile, the first try only brings that in.</summary>
-    private void SaveChange(Automation a, Action<Automation> change)
+    /// <summary>
+    /// Changes the automation as it is in the library now, and only while it is there and on: one that was deleted never comes back.
+    /// Tried twice: when another PC changed it meanwhile, the first try only brings that in. False when there was nothing to change.
+    /// </summary>
+    private bool SaveChange(Automation a, Action<Automation> change)
     {
         for (var attempt = 1; ; attempt++)
         {
-            var copy = (_services.Library.Automations.FirstOrDefault(x => x.Id == a.Id) ?? a).Clone();
+            if (Current(a.Id) is not { } latest) return false;
+            var copy = latest.Clone();
             change(copy);
-            try { _services.Library.SaveAutomation(copy); return; }
+            try { _services.Library.SaveAutomation(copy, basedOn: latest, keepOther: false); return true; }
             catch (LibraryException) when (attempt == 1) { }
         }
     }

@@ -65,7 +65,8 @@ public sealed class ReminderService : IReminderService, IDisposable
             var shortcut = _services.Library.GetById(id);
             // A newer version may have put limits on it that this one doesn't know, as with automations: say so instead of running it.
             var why = reminder.SchemaVersion > Reminder.CurrentSchemaVersion ? Strings.Get("ReminderService_NewerNotRun")
-                : shortcut is null ? "The shortcut for this reminder was deleted, so it didn't run." : null;
+                // While the library folder is missing nothing can be said about the shortcut itself.
+                : shortcut is null ? _services.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "The shortcut for this reminder was deleted, so it didn't run." : null;
             if (why is not null)
             {
                 body = (body.Length > 0 ? body + "\n" : "") + why;
