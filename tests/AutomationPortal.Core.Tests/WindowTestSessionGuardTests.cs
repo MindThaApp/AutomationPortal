@@ -182,6 +182,87 @@ public sealed class WindowTestSessionGuardTests
         Assert.True(testMethodCount >= 7, $"Expected at least 7 test methods in AutomationPortal.Flyout.Tests, found {testMethodCount}.");
     }
 
+    [Fact]
+    public void Every_window_flyout_test_reports_skipped_outside_test_session_and_never_returns_silently()
+    {
+        var blockedReasons = new[]
+        {
+            WindowTestSessionGuard.SkipReasonIfBlocked(1, 1u, "OwnerUser", "Default", launchesChildProcess: true),
+            WindowTestSessionGuard.SkipReasonIfBlocked(2, 1u, "OwnerUser", "Default", launchesChildProcess: false),
+            WindowTestSessionGuard.SkipReasonIfBlocked(1, 1u, "OwnerUser", "PortalTestDesktop", launchesChildProcess: true),
+            WindowTestSessionGuard.SkipReasonIfBlocked(1, 1u, "SpTest", "Default", launchesChildProcess: true),
+        };
+
+        foreach (var reason in blockedReasons)
+        {
+            Assert.False(string.IsNullOrWhiteSpace(reason));
+            var ex = Assert.Throws<InvalidOperationException>(() => WindowTestSessionGuard.ThrowIfReason(reason));
+            Assert.Equal(reason, ex.Message);
+        }
+
+        if (WindowTestSessionGuard.EvaluateCurrentProcess() is { } currentReason)
+        {
+            var ex = Assert.Throws<InvalidOperationException>(() => WindowTestSessionGuard.ThrowIfBlocked());
+            Assert.Equal(currentReason, ex.Message);
+        }
+
+        var repoRoot = FindRepoRoot();
+        var flyoutTestsDir = Path.Combine(repoRoot, "tests", "AutomationPortal.Flyout.Tests");
+        var guardPath = Path.Combine(flyoutTestsDir, "WindowTestSessionGuard.cs");
+        var csFiles = Directory.EnumerateFiles(flyoutTestsDir, "*.cs", SearchOption.AllDirectories)
+            .Where(p => !p.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+                     && !p.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+                     && !string.Equals(Path.GetFullPath(p), Path.GetFullPath(guardPath), StringComparison.OrdinalIgnoreCase))
+            .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        Assert.NotEmpty(csFiles);
+        var foundRealScreenAttribute = false;
+        var testMethodCount = 0;
+
+        foreach (var file in csFiles)
+        {
+            var text = File.ReadAllText(file);
+            var rel = Path.GetRelativePath(repoRoot, file);
+
+            Assert.DoesNotMatch(
+                @"(?:WindowTestSessionGuard\.\w+|EvaluateCurrentProcess|SkipReasonIfBlocked|ThrowIfBlocked|SkipIfBlocked)\s*\([^)]*\)[^;{}]*\breturn\s*;",
+                text);
+
+            if (text.Contains("class RealScreenFactAttribute", StringComparison.Ordinal))
+            {
+                foundRealScreenAttribute = true;
+                var ctorBody = ExtractMethodBody(text, "public RealScreenFactAttribute");
+                Assert.Contains("WindowTestSessionGuard.EvaluateCurrentProcess(", ctorBody, StringComparison.Ordinal);
+                Assert.Matches(@"\bSkip\s*=", ctorBody);
+                Assert.DoesNotMatch(@"\breturn\s*;", ctorBody);
+            }
+
+            if (text.Contains("void RunSerialised(", StringComparison.Ordinal))
+            {
+                var helperBody = ExtractMethodBody(text, "void RunSerialised");
+                Assert.Contains("WindowTestSessionGuard.ThrowIfBlocked(", helperBody, StringComparison.Ordinal);
+                Assert.DoesNotMatch(@"\breturn\s*;", helperBody);
+            }
+
+            if (Regex.IsMatch(text, @"\[(?:RealScreenFact|Fact|Theory)\b"))
+            {
+                Assert.DoesNotContain("[Fact]", text, StringComparison.Ordinal);
+                Assert.DoesNotContain("[Theory]", text, StringComparison.Ordinal);
+
+                foreach (var body in ExtractTestMethodBodies(text))
+                {
+                    testMethodCount++;
+                    Assert.Contains("RunSerialised(", body, StringComparison.Ordinal);
+                    Assert.DoesNotMatch(@"^\s*\{\s*(?:if\s*\([^)]*WindowTestSessionGuard[^)]*\)\s*)?return\s*;", body);
+                }
+            }
+        }
+
+        Assert.True(foundRealScreenAttribute, "RealScreenFactAttribute must exist in AutomationPortal.Flyout.Tests.");
+        Assert.True(testMethodCount >= 7, $"Expected at least 7 RealScreenFact test methods in AutomationPortal.Flyout.Tests, found {testMethodCount}.");
+    }
+
     private static string FindRepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

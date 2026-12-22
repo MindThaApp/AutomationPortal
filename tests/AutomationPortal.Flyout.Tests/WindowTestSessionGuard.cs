@@ -64,9 +64,12 @@ internal static class WindowTestSessionGuard
         }
     }
 
-    public static void ThrowIfBlocked(bool launchesChildProcess = true)
+    public static void ThrowIfBlocked(bool launchesChildProcess = true) =>
+        ThrowIfReason(EvaluateCurrentProcess(launchesChildProcess));
+
+    internal static void ThrowIfReason(string? reason)
     {
-        if (EvaluateCurrentProcess(launchesChildProcess) is { } reason)
+        if (reason is not null)
         {
             throw new InvalidOperationException(reason);
         }
