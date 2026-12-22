@@ -333,11 +333,11 @@ public class DisplayAndSettingsTests
     public void Console_output_is_decoded_line_by_line_as_utf8_or_the_console_code_page()
     {
         var oem = ProcessRunner.OemEncoding();
-        var bytes = System.Text.Encoding.UTF8.GetBytes("    All User Profile     : Ramin’s iPhone\r\n")
+        var bytes = System.Text.Encoding.UTF8.GetBytes("    All User Profile     : Alex’s iPhone\r\n")
             .Concat(oem.GetBytes("    Profil für alle Benutzer    : Zuhause\r\n"))
             .Concat(System.Text.Encoding.ASCII.GetBytes("last line without newline")).ToArray();
         var lines = ConsoleText.Decode(bytes).Split("\r\n");
-        Assert.Equal("    All User Profile     : Ramin’s iPhone", lines[0]);
+        Assert.Equal("    All User Profile     : Alex’s iPhone", lines[0]);
         Assert.Equal("    Profil für alle Benutzer    : Zuhause", lines[1]);
         Assert.Equal("last line without newline", lines[2]);
         Assert.Equal("", ConsoleText.Decode(Array.Empty<byte>()));
