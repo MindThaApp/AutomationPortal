@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外観の変更はすぐに反映されます。「元に戻す」で、変更を始める前の見た目に戻ります。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外観の変更はすぐに反映されます。まだ元に戻す変更はありません。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>元に戻す変更はありません。外観は最初の変更の前と同じです</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>やり直す…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>やり直す</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>古いキーのファイルを別名で残し、キーをもう一度追加できるようにします</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>新しいキーでやり直しますか?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>この PC に保存した AI キーと Portal AI Host の許可はここでは使えなくなり、もう一度追加する必要があります。デスクトップ、「送る」、右クリック メニューのショートカットは、実行前に確認することがあります。
+
+古いファイルは名前を変えて残します。何も削除されません。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>キーをもう一度追加できます。古いファイルは「{0}」として残しました。</value></data>
 </root>

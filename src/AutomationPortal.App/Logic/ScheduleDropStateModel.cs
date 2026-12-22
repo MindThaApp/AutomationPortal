@@ -23,6 +23,8 @@ public enum ScheduleDropState
     PlanFull,
     /// <summary>The shortcut is gone from the library.</summary>
     ShortcutMissing,
+    /// <summary>automations.json can't be saved right now, so a schedule can't be made.</summary>
+    ReadOnly,
 }
 
 /// <summary>The one action that moves the card on from its state.</summary>
@@ -37,7 +39,8 @@ public sealed record ScheduleDropInput(
     bool Paused,
     string? PauseText,
     bool PlanFull,
-    bool AlreadyScheduled);
+    bool AlreadyScheduled,
+    string? ReadOnlyReason = null);
 
 public sealed record ScheduleDropModel(
     ScheduleDropState State,
@@ -110,6 +113,7 @@ public static class ScheduleDropStateModel
         ScheduleDropState state;
         string status;
         if (i.ShortcutName is null) { state = ScheduleDropState.ShortcutMissing; status = Strings.Get("Schedule_Status_Missing"); }
+        else if (i.ReadOnlyReason is { } why) { state = ScheduleDropState.ReadOnly; status = why; }
         else if (i.Paused) { state = ScheduleDropState.Paused; status = Strings.Format("Schedule_Status_Paused", i.PauseText ?? ""); }
         else if (i.PlanFull) { state = ScheduleDropState.PlanFull; status = Strings.Get("Schedule_Status_PlanFull"); }
         else if (day < today) { state = ScheduleDropState.PastDay; status = Strings.Format("Schedule_Status_PastDay", dayText); }

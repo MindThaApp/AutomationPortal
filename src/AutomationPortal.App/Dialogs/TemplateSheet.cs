@@ -207,6 +207,9 @@ public sealed class TemplateSheet
     private FrameworkElement WhenBlank()
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
+        // The shortcut can still be added; only its schedule can't.
+        var why = _host.Library.WhyReadOnly(LibraryChange.Automations);
+        if (why is not null) _repeat = TemplateRepeat.Off;
         var time = AutomationPortal.Editor.RtlLayout.KeepLtr(new Wpf.Ui.Controls.TextBox { Text = _time, Width = 72, Margin = new Thickness(0, 4, 6, 4), Visibility = _repeat == TemplateRepeat.Off ? Visibility.Collapsed : Visibility.Visible });
         AutomationProperties.SetName(time, "At what time");
         var at = Word("at");
@@ -217,6 +220,7 @@ public sealed class TemplateSheet
             time.Visibility = at.Visibility = _repeat == TemplateRepeat.Off ? Visibility.Collapsed : Visibility.Visible;
             UpdateState();
         });
+        Infrastructure.ReadOnlyUi.Disable(combo, why);
         time.TextChanged += (_, _) => { _time = time.Text; UpdateState(); };
         panel.Children.Add(combo);
         panel.Children.Add(at);

@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外觀變更會立即生效。按「還原」即可恢復到您開始變更之前的樣子。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外觀變更會立即生效。目前沒有可還原的內容。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>沒有可還原的內容：外觀與第一次變更之前相同</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>重新開始…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>重新開始</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>將舊的金鑰檔案放到一旁，讓您再次新增金鑰</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>用新金鑰重新開始？</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此電腦上儲存的 AI 金鑰和 Portal AI Host 權限將在此失效，您需要再次新增。桌面、「傳送到」和右鍵選單中的捷徑在執行前可能會詢問。
+
+舊檔案會重新命名並保留。不會刪除任何內容。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>現在可以再次新增金鑰。舊檔案已保留為「{0}」。</value></data>
 </root>

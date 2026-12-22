@@ -384,6 +384,7 @@ public partial class LibraryPage : UserControl, IAppPage
     private void OnTileRun(object? sender, ShortcutTileViewModel tile)
     {
         HideBar();
+        if (SaysReadOnly(tile.Shortcut)) return;
         TileRunGate.Start(tile.Shortcut, _host.Settings.Current, _host.Actions,
             steps => _ = RunAfterCheckAsync(tile, steps), () => _host.Runs.Toggle(tile.Shortcut, RunSource.Library));
     }
@@ -758,14 +759,25 @@ public partial class LibraryPage : UserControl, IAppPage
         menu.IsOpen = true;
     }
 
+    /// <summary>For the keys and clicks that reach a shortcut without its menu: shows why it can't be changed or run here.</summary>
+    private bool SaysReadOnly(Shortcut s, bool change = false)
+    {
+        var why = JsonShortcutLibrary.WhyReadOnly(s) ?? (change ? _host.Library.WhyReadOnly(LibraryChange.Shortcuts) : null);
+        if (why is not null) ShowBar(BarLook.Problem, s.Name, why, null, null);
+        return why is not null;
+    }
+
     private ContextMenu BuildMenu(ShortcutTileViewModel tile)
     {
         var s = tile.Shortcut;
         var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
-        Wpf.Ui.Controls.MenuItem Add(string header, SymbolRegular icon, Action action, string? gesture = null)
+        var newer = JsonShortcutLibrary.WhyReadOnly(s);
+        var locked = newer ?? _host.Library.WhyReadOnly(LibraryChange.Shortcuts);
+        Wpf.Ui.Controls.MenuItem Add(string header, SymbolRegular icon, Action action, string? gesture = null, string? off = null)
         {
             var mi = new Wpf.Ui.Controls.MenuItem { Header = header, Icon = new SymbolIcon(icon), InputGestureText = gesture ?? "" };
             mi.Click += (_, _) => action();
+            ReadOnlyUi.Disable(mi, off);
             menu.Items.Add(mi);
             return mi;
         }
@@ -777,12 +789,12 @@ public partial class LibraryPage : UserControl, IAppPage
             peek.ToolTip = Strings.Get("Peek_Tip");
             System.Windows.Automation.AutomationProperties.SetHelpText(peek, Strings.Get("Peek_Tip"));
         }
-        Add("Edit", SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E");
-        Add("Duplicate", SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D");
-        Add("Rename", SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2");
-        Add(Strings.Get("MainWindow_ChangeIcon"), SymbolRegular.Emoji24, () => _ = ChangeIconAsync(s));
+        Add("Edit", SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E", newer);
+        Add("Duplicate", SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D", locked);
+        Add("Rename", SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2", locked);
+        Add(Strings.Get("MainWindow_ChangeIcon"), SymbolRegular.Emoji24, () => _ = ChangeIconAsync(s), off: locked);
         menu.Items.Add(new Separator());
-        Add(s.Pinned ? "Unpin" : "Pin", s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned));
+        Add(s.Pinned ? "Unpin" : "Pin", s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned), off: locked);
 
         var moveIcon = new SymbolIcon(SymbolRegular.FolderArrowRight24);
         AutomationPortal.Editor.RtlLayout.SetMirrorInRtl(moveIcon, true);
@@ -796,17 +808,18 @@ public partial class LibraryPage : UserControl, IAppPage
         }
         AddFolder(Strings.Get("LibraryPage_NoFolder"), null);
         foreach (var f in _host.Library.Folders) AddFolder(f.Name, f.Id);
+        ReadOnlyUi.Disable(move, locked);
         menu.Items.Add(move);
 
-        Add("Hotkey…", SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s));
+        Add("Hotkey…", SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s), off: locked);
         // The keyboard route to what dragging a tile onto the day stream does.
         if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad)
-            Add(Strings.Get("Schedule_Menu"), SymbolRegular.CalendarClock24, () => launchpad.ScheduleShortcut(s.Id));
+            Add(Strings.Get("Schedule_Menu"), SymbolRegular.CalendarClock24, () => launchpad.ScheduleShortcut(s.Id), off: newer ?? _host.Library.WhyReadOnly(LibraryChange.Automations));
         menu.Items.Add(new Separator());
-        Add(Strings.Get("LibraryPage_AddToDesktop"), SymbolRegular.Desktop24, () => _ = AddToDesktopAsync(s));
-        Add("Export…", SymbolRegular.ArrowExport24, () => Export(s));
+        Add(Strings.Get("LibraryPage_AddToDesktop"), SymbolRegular.Desktop24, () => _ = AddToDesktopAsync(s), off: newer);
+        Add("Export…", SymbolRegular.ArrowExport24, () => Export(s), off: newer);
         menu.Items.Add(new Separator());
-        Add("Delete", SymbolRegular.Delete24, () => _ = DeleteAsync(s), "Del");
+        Add("Delete", SymbolRegular.Delete24, () => _ = DeleteAsync(s), "Del", locked);
         return menu;
     }
 
@@ -820,6 +833,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private void Duplicate(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         if (!_host.AllowNewShortcut(Main)) return;
         var copy = s.Clone();
         copy.Id = Guid.NewGuid();
@@ -837,6 +851,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task RenameAsync(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         var name = await Prompts.AskTextAsync(Main, Strings.Get("LibraryPage_RenameShortcut"), "Name", s.Name, "Rename",
             n => _host.Library.IsNameTaken(n, s.Id) ? $"A shortcut named \"{n}\" already exists. Choose a different name." : null);
         if (name is not null) Mutate(s, c => c.Name = name);
@@ -851,6 +866,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task SetHotkeyAsync(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         var recorder = new HotkeyRecorderBox { Value = s.Hotkey ?? "", HorizontalAlignment = HorizontalAlignment.Stretch };
         var body = new StackPanel();
         body.Children.Add(Ui.Text(Strings.Get("LibraryPage_PressTheKeysYou"), secondary: true, size: 13));
@@ -886,6 +902,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task DeleteAsync(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         // Deleting is recoverable, so it happens at once with an Undo; the question stays only when automations depend on it.
         var automations = _host.Library.Automations.Count(a => a.ShortcutId == s.Id);
         if (automations > 0)

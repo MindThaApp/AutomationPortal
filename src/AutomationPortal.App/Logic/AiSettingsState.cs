@@ -13,6 +13,8 @@ public enum HostCardPhase
     AccessRemoved,
     Ready,
     ReadyDefault,
+    /// <summary>The saved keys can't be read or changed, so access can't be used or asked for.</summary>
+    KeysUnreadable,
 }
 
 public enum HostPrimaryAction
@@ -75,7 +77,12 @@ public enum ProviderCardPhase
     Incomplete,
     Ready,
     ReadyDefault,
+    /// <summary>There may be a key, but the saved keys can't be read.</summary>
+    KeysUnreadable,
 }
+
+/// <summary>What the page says above the cards while keys can't be saved, and whether "Start again" can help.</summary>
+public sealed record KeysNoticeModel(string StatusLine, bool ShowStartAgain);
 
 public sealed record ProviderCardModel(
     ProviderCardPhase Phase,
@@ -94,12 +101,17 @@ public sealed record ProviderCardModel(
 /// </summary>
 public static class AiSettingsState
 {
+    /// <summary>Null when keys can be read and saved. "Start again" only when neither waiting nor updating would bring the keys back.</summary>
+    public static KeysNoticeModel? EvaluateKeys(string? keysReadOnlyReason, bool canStartAgain) =>
+        keysReadOnlyReason is null ? null : new KeysNoticeModel(keysReadOnlyReason, canStartAgain);
+
     public static HostCardModel EvaluateHost(
         PortalAiHostState? state,
         bool isDefault,
         bool hasHostToken,
         bool busy,
-        string? note)
+        string? note,
+        string? keysReadOnlyReason = null)
     {
         if (state is null)
         {
@@ -141,8 +153,15 @@ public static class AiSettingsState
             PortalAiHostPhase.NeedsAccess => HostCardPhase.NeedsAccess,
             PortalAiHostPhase.AccessRemoved => HostCardPhase.AccessRemoved,
             PortalAiHostPhase.Ready => isDefault ? HostCardPhase.ReadyDefault : HostCardPhase.Ready,
+            PortalAiHostPhase.KeysUnreadable => HostCardPhase.KeysUnreadable,
             _ => HostCardPhase.NotRunning,
         };
+        // Access that couldn't be saved is not worth asking for.
+        if (keysReadOnlyReason is not null && phase is HostCardPhase.NeedsAccess or HostCardPhase.AccessRemoved)
+        {
+            phase = HostCardPhase.KeysUnreadable;
+            status = keysReadOnlyReason ?? status;
+        }
 
         var (action, label) = phase switch
         {
@@ -156,11 +175,11 @@ public static class AiSettingsState
         return new HostCardModel(
             phase,
             status,
-            ShowHint: !state.IsReady && note is null,
+            ShowHint: !state.IsReady && note is null && phase != HostCardPhase.KeysUnreadable,
             action,
             label,
             PrimaryEnabled: !busy,
-            ShowForget: hasHostToken,
+            ShowForget: hasHostToken && keysReadOnlyReason is null,
             ShowRefresh: true,
             SecondaryEnabled: !busy,
             DisabledReason: busy ? status : null);
@@ -268,7 +287,8 @@ public static class AiSettingsState
         bool hasKey,
         string endpoint,
         bool ready,
-        bool isDefault)
+        bool isDefault,
+        string? keyProblem = null)
     {
         if (ready)
         {
@@ -287,6 +307,8 @@ public static class AiSettingsState
         var name = ShortName(info);
         var (phase, status) = (!isClaude && !settings.Enabled)
             ? (ProviderCardPhase.TurnedOff, Strings.Get("AiSettingsPanel_TurnedOff"))
+            : (info.NeedsKey && keyProblem is not null)
+                ? (ProviderCardPhase.KeysUnreadable, keyProblem)
             : (info.NeedsKey && !hasKey)
                 ? (ProviderCardPhase.NeedsKey, $"Add your key to start using {name}.")
                 : (info.NeedsEndpoint && string.IsNullOrWhiteSpace(endpoint))

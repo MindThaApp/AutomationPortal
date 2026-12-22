@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Hoàn nguyên sẽ trả lại giao diện như trước khi bạn thay đổi.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Chưa có gì để hoàn nguyên.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Không có gì để hoàn nguyên: giao diện giống như trước thay đổi đầu tiên của bạn</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Bắt đầu lại…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Bắt đầu lại</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Cất riêng tệp khóa cũ để bạn có thể thêm lại các khóa</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Bắt đầu lại với khóa mới?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Các khóa AI và quyền của Portal AI Host đã lưu trên PC này sẽ không còn dùng được ở đây, và bạn cần thêm lại. Các phím tắt trên màn hình, trong Gửi tới và trong menu chuột phải có thể hỏi trước khi chạy.
+
+Tệp cũ được đổi tên và giữ lại. Không có gì bị xóa.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Giờ bạn có thể thêm lại các khóa. Tệp cũ được giữ với tên "{0}".</value></data>
 </root>

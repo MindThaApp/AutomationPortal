@@ -45,6 +45,8 @@ public sealed class AiSettingsPanel : UserControl
 
         _root.Children.Add(Text(Strings.Get("AiSettingsPanel_ChooseWhichAIThe"), wrap: true));
         ((TextBlock)_root.Children[0]).Margin = new Thickness(0, 0, 0, 10);
+        if (AiSettingsState.EvaluateKeys(store.KeysReadOnlyReason, (_host.Secrets as DpapiSecretStore)?.CanStartAgain == true) is { } keys) _root.Children.Add(KeysNotice(keys));
+        else if (_keysNote is { } note) _root.Children.Add(Note(note));
 
         var local = AiProviderRegistry.All.Where(p => p.IsLocal && p.Id != AiProviderIds.WindowsAi && p.Id != AiProviderIds.PortalAiHost).ToList();
         foreach (var info in AiProviderRegistry.All.Where(p => !p.IsLocal)) _root.Children.Add(Card(info, store, defaultId));
@@ -59,6 +61,56 @@ public sealed class AiSettingsPanel : UserControl
         _root.Children.Add(HostCard(store, defaultId));
         if (AiProviderRegistry.Get(AiProviderIds.WindowsAi) is not null) _root.Children.Add(WindowsAiCard(store, defaultId));
         foreach (var info in local) _root.Children.Add(Card(info, store, defaultId));
+    }
+
+    // ---- saved keys that can't be used ---------------------------------------------------------------
+
+    private string? _keysNote;
+
+    private static System.Windows.Controls.TextBox Note(string text)
+    {
+        var t = new System.Windows.Controls.TextBox
+        {
+            Text = text, IsReadOnly = true, IsTabStop = false, BorderThickness = new Thickness(0), Background = System.Windows.Media.Brushes.Transparent,
+            Padding = new Thickness(0), TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 0, 0, 10),
+        };
+        t.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "DsTextPrimaryBrush");
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(t, System.Windows.Automation.AutomationLiveSetting.Polite);
+        System.Windows.Automation.AutomationProperties.SetName(t, text);
+        return t;
+    }
+
+    /// <summary>One card above the providers: why keys can't be saved, and "Start again" when that is the only way on.</summary>
+    private UIElement KeysNotice(KeysNoticeModel model)
+    {
+        var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 10) };
+        card.SetResourceReference(Border.BackgroundProperty, "DsCautionBackgroundBrush");
+        var body = new StackPanel();
+        var text = Note(model.StatusLine);
+        body.Children.Add(text);
+        if (model.ShowStartAgain)
+        {
+            var again = new Button { Content = Strings.Get("AiSettingsPanel_StartAgain"), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = Strings.Get("AiSettingsPanel_StartAgain_Tip") };
+            System.Windows.Automation.AutomationProperties.SetName(again, Strings.Get("AiSettingsPanel_StartAgain"));
+            System.Windows.Automation.AutomationProperties.SetHelpText(again, Strings.Get("AiSettingsPanel_StartAgain_Tip"));
+            again.Click += (_, _) => _ = StartAgainAsync();
+            body.Children.Add(again);
+        }
+        else text.Margin = new Thickness(0);
+        card.Child = body;
+        return card;
+    }
+
+    /// <summary>Only after the person read what is lost and chose it; Cancel is the default button.</summary>
+    private async Task StartAgainAsync()
+    {
+        if (_host.Secrets is not DpapiSecretStore secrets) return;
+        var owner = Window.GetWindow(this);
+        if (!await Dialogs.Prompts.ConfirmAsync(owner, Strings.Get("AiSettingsPanel_StartAgain_Title"), Strings.Get("AiSettingsPanel_StartAgain_Message"),
+                Strings.Get("AiSettingsPanel_StartAgain_Ok"), danger: true, cancelIsDefault: true)) return;
+        try { _keysNote = Strings.Format("AiSettingsPanel_StartAgain_Done", secrets.StartAgain()); }
+        catch (LibraryException ex) { await Dialogs.Prompts.MessageAsync(owner, Strings.Get("AiSettingsPanel_StartAgain_Title"), ex.Message); }
+        await RefreshHostAsync();
     }
 
     // ---- Portal AI Host ----------------------------------------------------------------------------
@@ -77,7 +129,7 @@ public sealed class AiSettingsPanel : UserControl
     private UIElement HostCard(AiProviderStore store, string defaultId)
     {
         var id = AiProviderIds.PortalAiHost;
-        var model = AiSettingsState.EvaluateHost(_hostState, id == defaultId, store.HasHostToken, _hostBusy, _hostNote);
+        var model = AiSettingsState.EvaluateHost(_hostState, id == defaultId, store.HasHostToken, _hostBusy, _hostNote, store.KeysReadOnlyReason);
         var name = Strings.Get("AiSettingsPanel_HostName");
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
@@ -261,7 +313,8 @@ public sealed class AiSettingsPanel : UserControl
             {
                 var s = Store.Get(id); s.Enabled = on; c.Providers[id] = s;
                 // Free and private: if nothing else is set up yet, it becomes the default the moment it is turned on.
-                if (on && Store.SetupProblem(c.DefaultProvider) is not null) c.DefaultProvider = id;
+                // Not when the keys just can't be read: the default may be set up fine.
+                if (on && Store.KeyProblem(c.DefaultProvider) is null && Store.SetupProblem(c.DefaultProvider) is not null) c.DefaultProvider = id;
             });
             Rebuild();
         };
@@ -287,7 +340,7 @@ public sealed class AiSettingsPanel : UserControl
         var settings = store.Get(id);
         var problem = store.SetupProblem(id);
         var ready = problem is null;
-        var cardModel = AiSettingsState.EvaluateProvider(info, settings, store.GetKey(id) is not null, store.EffectiveEndpoint(id), ready, id == defaultId);
+        var cardModel = AiSettingsState.EvaluateProvider(info, settings, store.HasKey(id), store.EffectiveEndpoint(id), ready, id == defaultId, store.KeyProblem(id));
 
         var card = new Border { Style = Res("SurfaceCard"), Margin = new Thickness(0, 0, 0, 6) };
         var body = new StackPanel();
@@ -341,12 +394,13 @@ public sealed class AiSettingsPanel : UserControl
         body.Children.Add(form);
         form.Children.Add(Text(info.Help));
 
-        if (info.NeedsKey || info.OptionalKey)
+        // While keys can't be saved, the card at the top says why; a key box here couldn't work.
+        if ((info.NeedsKey || info.OptionalKey) && store.KeysReadOnlyReason is null)
         {
             var row = new Grid { Margin = new Thickness(0, 10, 0, 0) };
             row.ColumnDefinitions.Add(new ColumnDefinition());
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var key = new Wpf.Ui.Controls.PasswordBox { PlaceholderText = store.GetKey(id) is null ? Strings.Get("AiSettingsPanel_PasteYourKeyHere") : "A key is saved. Paste a new one to replace it." };
+            var key = new Wpf.Ui.Controls.PasswordBox { PlaceholderText = !store.HasKey(id) ? Strings.Get("AiSettingsPanel_PasteYourKeyHere") : "A key is saved. Paste a new one to replace it." };
             System.Windows.Automation.AutomationProperties.SetName(key, info.Name + " key");
             row.Children.Add(key);
             var buttons = new WrapPanel { Margin = new Thickness(8, 0, 0, 0) };
@@ -361,7 +415,7 @@ public sealed class AiSettingsPanel : UserControl
                 Rebuild();
             };
             buttons.Children.Add(save);
-            if (store.GetKey(id) is not null)
+            if (store.HasKey(id))
             {
                 var remove = new Button { Content = "Remove", Margin = new Thickness(8, 0, 0, 0) };
                 System.Windows.Automation.AutomationProperties.SetName(remove, $"Remove, {info.Name}");

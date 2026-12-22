@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। वापस लें दबाने पर वह रूप लौट आता है जो बदलाव शुरू करने से पहले था।</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। अभी वापस लेने के लिए कुछ नहीं है।</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>वापस लेने के लिए कुछ नहीं: रूप-रंग पहले बदलाव से पहले जैसा ही है</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>फिर से शुरू करें…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>फिर से शुरू करें</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>कुंजियों की पुरानी फ़ाइल अलग रख देता है, ताकि आप अपनी कुंजियाँ फिर से जोड़ सकें</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>नई कुंजियों के साथ फिर से शुरू करें?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>इस PC पर सहेजी गई AI कुंजियाँ और Portal AI Host की अनुमति यहाँ काम करना बंद कर देंगी और आपको उन्हें फिर से जोड़ना होगा। डेस्कटॉप, Send to और राइट-क्लिक मेनू के शॉर्टकट चलने से पहले पूछ सकते हैं।
+
+पुरानी फ़ाइल का नाम बदलकर उसे रखा जाता है। कुछ भी हटाया नहीं जाता।</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>अब आप अपनी कुंजियाँ फिर से जोड़ सकते हैं। पुरानी फ़ाइल "{0}" नाम से रखी गई है।</value></data>
 </root>

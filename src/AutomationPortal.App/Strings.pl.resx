@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Cofnij przywraca wygląd sprzed zmian.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Na razie nie ma czego cofać.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nie ma czego cofać: wygląd jest taki sam jak przed pierwszą zmianą</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Zacznij od nowa…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Zacznij od nowa</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Odkłada stary plik z kluczami, aby można było dodać klucze ponownie</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Zacząć od nowa z nowymi kluczami?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Klucze AI i zgoda Portal AI Host zapisane na tym komputerze przestaną tu działać i trzeba będzie dodać je ponownie. Skróty na pulpicie, w menu Wyślij do i w menu podręcznym mogą pytać przed uruchomieniem.
+
+Stary plik otrzyma nową nazwę i zostanie zachowany. Nic nie jest usuwane.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Możesz teraz ponownie dodać klucze. Stary plik zachowano jako „{0}”.</value></data>
 </root>

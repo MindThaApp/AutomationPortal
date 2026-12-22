@@ -3676,4 +3676,12 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>As mudanças de aparência valem na hora. Reverter devolve o visual de antes das suas mudanças.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>As mudanças de aparência valem na hora. Ainda não há nada para reverter.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada para reverter: a aparência é a mesma de antes da sua primeira mudança</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Recomeçar…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Recomeçar</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Separa o arquivo antigo de chaves para você poder adicionar suas chaves de novo</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Recomeçar com chaves novas?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>As chaves de IA e a permissão do Portal AI Host salvas neste PC deixam de funcionar aqui, e você precisará adicioná-las de novo. Os atalhos na área de trabalho, em Enviar para e no menu do botão direito podem perguntar antes de executar.
+
+O arquivo antigo é renomeado e mantido. Nada é excluído.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Agora você pode adicionar suas chaves de novo. O arquivo antigo foi guardado como "{0}".</value></data>
 </root>
