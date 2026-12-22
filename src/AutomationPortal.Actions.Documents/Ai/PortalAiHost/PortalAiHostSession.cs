@@ -42,7 +42,8 @@ public sealed record PortalAiHostCapabilities(int Revision, bool ChatAvailable, 
     private static string? Text(JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 }
 
-public enum PortalAiHostPhase { NotInstalled, NotRunning, NeedsAccess, WaitingForAccess, AccessRemoved, NoModel, Ready }
+/// <summary><see cref="KeysUnreadable"/>: the saved keys can't be read or changed, so access can't be used or asked for.</summary>
+public enum PortalAiHostPhase { NotInstalled, NotRunning, NeedsAccess, WaitingForAccess, AccessRemoved, NoModel, Ready, KeysUnreadable }
 
 public sealed record PortalAiHostState(PortalAiHostPhase Phase, string Message, PortalAiHostCapabilities? Capabilities = null, PortalAiHostEndpoint? Endpoint = null)
 {
@@ -92,10 +93,24 @@ public sealed class PortalAiHostSession
 
     public static string TokenName => AiProviderStore.KeyName(AiProviderIds.PortalAiHost);
 
-    public bool HasToken => !string.IsNullOrWhiteSpace(_secrets.Get(TokenName));
+    public bool HasToken => TryToken(out var token, out _) && !string.IsNullOrWhiteSpace(token);
 
-    public Task<PortalAiHostState> GetStateAsync(CancellationToken ct = default) =>
-        EvaluateAsync(_http, _discovery, _secrets.Get(TokenName), RemoveToken, ct);
+    private bool TryToken(out string? token, out string? problem)
+    {
+        token = problem = null;
+        try { token = _secrets.Get(TokenName); return true; }
+        catch (LibraryException ex) { problem = ex.Message; return false; }
+    }
+
+    public Task<PortalAiHostState> GetStateAsync(CancellationToken ct = default)
+    {
+        TryToken(out var token, out var problem);
+        // Without a token the next step is asking for one, and that is no use while it couldn't be saved.
+        if (string.IsNullOrWhiteSpace(token)) problem ??= _secrets.LoadError;
+        if (problem is null) return EvaluateAsync(_http, _discovery, token, RemoveToken, ct);
+        PortalAiHostStatus.SetReady(false);
+        return Task.FromResult(new PortalAiHostState(PortalAiHostPhase.KeysUnreadable, problem));
+    }
 
     private void RemoveToken() => _secrets.Remove(TokenName);
 
@@ -172,6 +187,8 @@ public sealed class PortalAiHostSession
     /// </summary>
     public async Task<PortalAiHostAccessResult> RequestAccessAsync(string appVersion, CancellationToken ct = default)
     {
+        // Asked first: once the person has said yes in the host, a token that can't be saved is lost and the host lists an app that has none.
+        if (_secrets.LoadError is { } unsaved) return new(PortalAiHostAccessOutcome.Failed, unsaved);
         var endpoint = await _discovery.DiscoverAsync(ct);
         if (endpoint is null) return new(PortalAiHostAccessOutcome.NotRunning, Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn"));
         PortalAiHostStatus.SetPending(true);

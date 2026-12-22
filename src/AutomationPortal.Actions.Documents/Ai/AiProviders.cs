@@ -104,6 +104,9 @@ public sealed class AiProviderSettings
     [JsonPropertyName("endpoint")] public string? Endpoint { get; set; }
     /// <summary>Azure OpenAI deployment name.</summary>
     [JsonPropertyName("deployment")] public string? Deployment { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 }
 
 public sealed class AiProviderConfig
@@ -112,6 +115,9 @@ public sealed class AiProviderConfig
     /// <summary>True once the user has picked the default provider. Until then Portal AI Host is used when it is ready.</summary>
     [JsonPropertyName("defaultChosen")] public bool DefaultChosen { get; set; }
     [JsonPropertyName("providers")] public Dictionary<string, AiProviderSettings> Providers { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 }
 
 public sealed record AiTestResult(bool Ok, string Message);
@@ -125,7 +131,7 @@ public sealed class AiProviderStore
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     private static readonly Dictionary<string, (DateTime At, IReadOnlyList<string> Models)> ModelCache = new();
 
-    private readonly string _path;
+    private readonly GuardedJsonFile<AiProviderConfig> _file;
     private readonly ISecretStore _secrets;
     private readonly Func<HttpClient?> _http;
     private readonly Func<HttpClient?> _hostHttp;
@@ -135,7 +141,7 @@ public sealed class AiProviderStore
     /// The app's shared client follows redirects and never checks who owns the host's port, so the host never gets it.</param>
     public AiProviderStore(string path, ISecretStore secrets, Func<HttpClient?>? http = null, Func<HttpClient?>? hostHttp = null)
     {
-        _path = path; _secrets = secrets; _http = http ?? (() => null); _hostHttp = hostHttp ?? (() => null);
+        _file = new GuardedJsonFile<AiProviderConfig>(path, Json); _secrets = secrets; _http = http ?? (() => null); _hostHttp = hostHttp ?? (() => null);
     }
 
     public static AiProviderStore For(AutomationPortalServices services) =>
@@ -148,19 +154,26 @@ public sealed class AiProviderStore
         get
         {
             if (_config is not null) return _config;
-            try { _config = File.Exists(_path) ? JsonSerializer.Deserialize<AiProviderConfig>(File.ReadAllText(_path), Json) : null; }
-            catch (Exception ex) when (ex is JsonException or IOException) { _config = null; }
-            _config ??= new AiProviderConfig();
-            _config.Providers = new Dictionary<string, AiProviderSettings>(_config.Providers ?? new(), StringComparer.OrdinalIgnoreCase);
-            return _config;
+            var read = Normalize(_file.Read());
+            // Not kept when the file couldn't be read: these are only the defaults, and the next look may find the person's own.
+            return _file.LoadError is null ? _config = read : read;
         }
     }
 
+    private static AiProviderConfig Normalize(AiProviderConfig c)
+    {
+        c.Providers = new Dictionary<string, AiProviderSettings>(c.Providers ?? new(), StringComparer.OrdinalIgnoreCase);
+        return c;
+    }
+
+    /// <summary>Why the provider settings can't be read or changed right now, or null.</summary>
+    public string? ConfigProblem { get { _ = Config; return _file.LoadError; } }
+
+    /// <summary>Changes what is in the file now and saves it. Throws <see cref="LibraryException"/> when it can't be read or saved.</summary>
     public void Update(Action<AiProviderConfig> change)
     {
-        change(Config);
-        Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-        AtomicFile.WriteAllText(_path, JsonSerializer.Serialize(Config, Json));
+        _file.Update(c => change(_config = Normalize(c)));
+        _config = null;
     }
 
     public string DefaultProviderId
@@ -177,7 +190,7 @@ public sealed class AiProviderStore
 
     private bool HostIsReady() => PortalAiHostStatus.ReadyHint && HasHostToken;
 
-    public bool HasHostToken => GetKey(AiProviderIds.PortalAiHost) is not null;
+    public bool HasHostToken => HasKey(AiProviderIds.PortalAiHost);
 
     /// <summary>The Portal AI Host access flow, using this store's secret store and the host's own guarded HTTP client.</summary>
     public PortalAiHostSession Host => new(_hostHttp(), _secrets);
@@ -200,11 +213,29 @@ public sealed class AiProviderStore
         return new AiProviderSettings
         {
             // Claude counts as on when it has a key (including the key saved by older versions).
-            Enabled = id == AiProviderIds.Claude && !string.IsNullOrWhiteSpace(GetKey(id)),
+            Enabled = id == AiProviderIds.Claude && HasKey(id),
             Endpoint = info?.DefaultEndpoint,
         };
     }
 
+    /// <summary>True when a key is saved and can be read. When it is false, <see cref="KeyProblem"/> says whether that is only because the keys can't be read.</summary>
+    public bool HasKey(string id)
+    {
+        try { return GetKey(id) is not null; }
+        catch (LibraryException) { return false; }
+    }
+
+    /// <summary>Why the saved keys can't be read, or null when they can (also when there are none).</summary>
+    public string? KeyProblem(string id)
+    {
+        try { GetKey(id); return null; }
+        catch (LibraryException ex) { return ex.Message; }
+    }
+
+    /// <summary>Why keys can't be saved or removed right now, or null. A newer version's keys can be read but not changed.</summary>
+    public string? KeysReadOnlyReason => _secrets.LoadError;
+
+    /// <summary>The saved key, or null when there is none. Throws <see cref="LibraryException"/> when that can't be told.</summary>
     public string? GetKey(string id)
     {
         var key = _secrets.Get(KeyName(id));
@@ -228,7 +259,10 @@ public sealed class AiProviderStore
     public string? SetupProblem(string id)
     {
         var info = AiProviderRegistry.Get(id) ?? throw new ActionException(Strings.Format("AiProviderRegistry_Error_DonTKnowThe", id));
+        if (ConfigProblem is { } unread) return unread;
         var s = Get(id);
+        // "Add your key" would be wrong when there may well be one that can't be read.
+        if ((info.NeedsKey || id is AiProviderIds.Claude or AiProviderIds.PortalAiHost) && KeyProblem(id) is { } locked) return locked;
         if (id == AiProviderIds.Claude)
             return GetKey(id) is null ? Strings.Get("AiProviderStore_Message_AddYourAIKey") : null;
         if (id == AiProviderIds.PortalAiHost)
@@ -249,7 +283,13 @@ public sealed class AiProviderStore
         var info = AiProviderRegistry.Get(id) ?? throw new ActionException(Strings.Format("AiProviderRegistry_Error_DonTKnowThe", id));
         var s = Get(id);
         var copy = new AiProviderSettings { Enabled = s.Enabled, Model = s.Model, Deployment = s.Deployment, Endpoint = EffectiveEndpoint(id) };
-        return new AiProviderContext(info, copy, GetKey(id), id == AiProviderIds.PortalAiHost ? _hostHttp() : _http());
+        string? key = null;
+        if (info.NeedsKey || info.OptionalKey || id is AiProviderIds.Claude or AiProviderIds.PortalAiHost)
+        {
+            try { key = GetKey(id); }
+            catch (LibraryException ex) { throw new ActionException(ex.Message, ex); }
+        }
+        return new AiProviderContext(info, copy, key, id == AiProviderIds.PortalAiHost ? _hostHttp() : _http());
     }
 
     public IAiProvider Create(string id)
