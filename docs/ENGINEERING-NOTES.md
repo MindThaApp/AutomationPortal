@@ -14,3 +14,17 @@ Things to know:
 - UI Automation and `AutomationElement.FromHandle` are tied to the calling desktop, so the UIA-based checks in `AutomationPortal.Flyout.Tests` do not work on a hidden desktop. Use window handles, `PrintWindow` and posted messages instead.
 - Kill the app by process handle at the end (`TerminateProcess`) and close the desktop; remove only your own temp folder.
 - WinUI 3: reported by others not to render on a `CreateDesktop` desktop. Not tested here. Check a WinUI app with a one-scene spike before relying on this.
+
+## Store files: one guard, and how to change a format
+
+Every JSON file the app keeps goes through `StoreGuard` (Core/Storage). Do not read or write one with `File.*` directly.
+
+- Missing means empty. Locked, unreadable or newer means the file is never written and the person gets one message. Damaged means the bytes are copied to `<file>.corrupt-<time>` before anything replaces it, and the damaged file never becomes the `.bak`.
+- `secrets.dat` is stricter: a file that can't be unlocked may be whole for another Windows account, so it is never replaced or copied, and no message holds a key.
+- `CheckBeforeWrite` looks at the file again right before a save, because a synced folder or a second copy of the app may have changed it since it was loaded.
+- A purge that can't read its `purge-state.dat` removes nothing.
+
+To change a format:
+- A new optional field needs nothing: older versions keep fields they don't know (`ExtraFields`). Do this whenever an older version can safely ignore the field.
+- If an older version must not run or edit the item (a new limit, a new kind of step value), raise `CurrentSchemaVersion` on that type. Older versions then show it read-only. Lists carry the version on their items; `secrets.dat`, `saved-values.json` and the purge states carry a number called `schemaVersion` on the root object.
+- Versions released before this guard do not check, so they can still write over a newer file.
