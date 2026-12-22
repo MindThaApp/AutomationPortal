@@ -80,8 +80,10 @@ public sealed partial class AppHost
             _pendingDiagnostics.Clear();
         }
         foreach (var m in toShow) ShowDiagnostic(m);
-        if (LibraryStore.LoadErrors.Count > 0 && _shownDiagnostics.Add("library-load"))
-            ShowDiagnostic($"{LibraryStore.LoadErrors.Count} shortcut file{(LibraryStore.LoadErrors.Count == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(LibraryStore.LoadErrors.Count == 1 ? "it" : "them")}. Details are in the log.");
+        // Files from a newer version have their own message (the library reports them); this one is only for files that couldn't be read.
+        var unread = LibraryStore.LoadErrors.Count - LibraryStore.NewerVersionFiles;
+        if (unread > 0 && _shownDiagnostics.Add("library-load"))
+            ShowDiagnostic($"{unread} shortcut file{(unread == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(unread == 1 ? "it" : "them")}. Details are in the log.");
     }
 
     private void BuildIntegration(AutomationPortalPaths basePaths, bool noShellRegistration, string[] args)

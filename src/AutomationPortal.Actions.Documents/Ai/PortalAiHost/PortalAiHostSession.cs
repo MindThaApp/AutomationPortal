@@ -161,7 +161,8 @@ public sealed class PortalAiHostSession
     /// <summary>The host no longer accepts the token: delete it and remember, for this run, to tell the user.</summary>
     public static void RejectToken(Action? removeToken)
     {
-        removeToken?.Invoke();
+        try { removeToken?.Invoke(); }
+        catch (LibraryException) { /* secrets.dat can't be changed just now (the store says why); the access is gone either way */ }
         PortalAiHostStatus.SetRemoved(PortalAiHostStatus.AccessRemovedMessage);
     }
 

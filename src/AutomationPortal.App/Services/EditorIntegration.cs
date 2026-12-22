@@ -22,10 +22,22 @@ public sealed class EditorLauncher : IShortcutEditorLauncher
         Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive && w.IsVisible)
         ?? Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsVisible);
 
-    public void Open(Guid shortcutId) => ShortcutEditor.Open(shortcutId, Context, _host.MainWindowOwner());
+    public void Open(Guid shortcutId)
+    {
+        if (!SaysReadOnly(shortcutId)) ShortcutEditor.Open(shortcutId, Context, _host.MainWindowOwner());
+    }
+
+    /// <summary>A shortcut from a newer version can't be saved here, so the editor isn't opened for it: the reason shows instead.</summary>
+    private bool SaysReadOnly(Guid shortcutId)
+    {
+        if (_host.Library.GetById(shortcutId) is not { } s || JsonShortcutLibrary.WhyReadOnly(s) is not { } why) return false;
+        _ = Prompts.MessageAsync(ActiveWindow(), s.Name, why);
+        return true;
+    }
 
     public bool OpenAtStep(Guid shortcutId, string? stepUid)
     {
+        if (SaysReadOnly(shortcutId)) return false;
         ShortcutEditor.OpenAtStep(shortcutId, stepUid, Context, out var found, _host.MainWindowOwner());
         return found;
     }

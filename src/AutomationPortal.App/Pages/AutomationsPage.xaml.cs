@@ -274,7 +274,7 @@ public partial class AutomationsPage : UserControl, IAppPage
                 ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationBack") };
             resume.Click += (_, _) => SetEnabled(a, true);
             row.Children.Add(p);
-            row.Children.Add(resume);
+            if (!IsReadOnly(a)) row.Children.Add(resume);
             text.Children.Add(row);
         }
         var status = _host.TriggerHost.Automations.GetStatus(a.Id);
@@ -314,6 +314,7 @@ public partial class AutomationsPage : UserControl, IAppPage
         var toggle = new ToggleSwitch { IsChecked = a.Enabled, Margin = new Thickness(10, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationOn") };
         AutomationProperties.SetName(toggle, Strings.Get("AutomationsPage_TurnThisAutomationOn"));
         toggle.Click += (_, _) => SetEnabled(a, toggle.IsChecked == true);
+        if (IsReadOnly(a)) { toggle.IsEnabled = false; toggle.ToolTip = a.PausedReason; ToolTipService.SetShowOnDisabled(toggle, true); }
         var act = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_Activity"), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_SeeWhenThisAutomation") };
         act.Click += (_, _) => _ = AutomationActivityDialog.ShowAsync(Owner, _host.TriggerHost.Automations.Activity, a.Id, ActivityTitle(a));
         right.Children.Add(test);
@@ -360,6 +361,8 @@ public partial class AutomationsPage : UserControl, IAppPage
             if (await Prompts.ConfirmAsync(Owner, Strings.Get("AutomationsPage_DeleteAutomation"), Strings.Get("AutomationsPage_DeleteThisAutomationThe"), "Delete", danger: true))
                 _host.Library.DeleteAutomation(a.Id);
         };
+        if (IsReadOnly(a))
+            foreach (var item in new[] { edit, delete }) { item.IsEnabled = false; item.ToolTip = a.PausedReason; ToolTipService.SetShowOnDisabled(item, true); }
         menu.Items.Add(edit);
         menu.Items.Add(open);
         menu.Items.Add(activity);
@@ -372,9 +375,14 @@ public partial class AutomationsPage : UserControl, IAppPage
 
     // ---- actions ---------------------------------------------------------------------------
 
-    private Task EditAsync(Automation a, AutomationProblem problem) => AutomationWizardWindow.ShowAsync(_host, Owner, null, a, focus: AutomationFixTarget.For(problem));
+    /// <summary>Saved by a newer version: shown, but it can't be switched, edited or deleted here (<see cref="Automation.PausedReason"/> says why).</summary>
+    private static bool IsReadOnly(Automation a) => a.SchemaVersion > Automation.CurrentSchemaVersion;
 
-    private Task EditAsync(Automation a) => AutomationWizardWindow.ShowAsync(_host, Owner, null, a);
+    private Task EditAsync(Automation a, AutomationProblem problem) => IsReadOnly(a) ? SayReadOnlyAsync(a) : AutomationWizardWindow.ShowAsync(_host, Owner, null, a, focus: AutomationFixTarget.For(problem));
+
+    private Task EditAsync(Automation a) => IsReadOnly(a) ? SayReadOnlyAsync(a) : AutomationWizardWindow.ShowAsync(_host, Owner, null, a);
+
+    private Task SayReadOnlyAsync(Automation a) => Prompts.MessageAsync(Owner, Strings.Get("AutomationsPage_EditAutomation"), "Paused: " + a.PausedReason);
 
     private void OnNewAutomation(object sender, RoutedEventArgs e) => _ = AutomationWizardWindow.ShowAsync(_host, Owner);
 
