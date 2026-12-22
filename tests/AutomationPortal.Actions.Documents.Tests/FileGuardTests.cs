@@ -114,6 +114,24 @@ public class FileGuardTests
     }
 
     [Fact]
+    public void MoveByCopyKeepsTheWholeSourceWhenACopyDiffersInContentButNotInSize()
+    {
+        using var d = new TempDir();
+        d.File("t/a.txt", "12345");
+        d.File("t/sub/b.txt", "abc");
+        var src = Path.Combine(d.Path, "t");
+        var target = Path.Combine(d.Path, "moved");
+
+        var ex = Assert.Throws<ActionException>(() => Transfer.MoveByCopy(src, target,
+            afterCopy: staging => File.WriteAllText(Path.Combine(staging, "sub", "b.txt"), "xyz")));   // same size, other bytes
+
+        Assert.NotNull(ex.Message);
+        Assert.Equal("12345", File.ReadAllText(Path.Combine(src, "a.txt")));
+        Assert.Equal("abc", File.ReadAllText(Path.Combine(src, "sub", "b.txt")));
+        Assert.False(Directory.Exists(target));                                  // nothing half-moved into place
+    }
+
+    [Fact]
     public void CopyNeverRemovesAFileItDidNotMake()
     {
         using var d = new TempDir();
