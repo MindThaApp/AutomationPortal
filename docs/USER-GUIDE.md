@@ -392,7 +392,7 @@ Sidebar > **Run History** (Ctrl+6).
 - **Open at failed step** opens the editor with the step that did not finish selected.
 - **Copy details** copies a short summary without your files, passwords or keys.
 - **Files changed** lists what the run created, moved, renamed or replaced.
-- **Undo file changes** puts back the files the run created, moved, renamed or replaced. You see the list first. New files go to the Recycle Bin and nothing is overwritten. An item that can't go to the Recycle Bin (its drive has none, it is too big, or it is stored only online) is left as it is, and the list says why.
+- **Undo file changes** puts back the files the run created, moved, renamed or replaced. You see the list first. New files go to the Recycle Bin and nothing is overwritten. An item that can't go to the Recycle Bin (its drive has none, it is too big, or it is stored only online) is left as it is, and the list says why. When the Recycle Bin is full, Windows removes the oldest items for good; if one run sends more than the bin holds, the run says so.
 - **Clear history...** removes the whole history. Your shortcuts are not affected.
 
 `[screenshot: Run History with a run selected and the Undo file changes button]`
