@@ -68,12 +68,13 @@ public static class RunResultText
 
     /// <summary>
     /// What an undo did, item by item: everything put back, or exactly which items were and weren't, and why.
+    /// <c>Done</c> is true only when everything was put back; callers decide by it, never by the title, which is translated.
     /// </summary>
-    public static (string Title, string Message) UndoReport(IReadOnlyList<UndoOutcome> results)
+    public static (string Title, string Message, bool Done) UndoReport(IReadOnlyList<UndoOutcome> results)
     {
         var done = results.Count(r => r.Done);
         if (results.Count > 0 && done == results.Count)
-            return (Strings.Get("RunResultText_Undone"), results.Count == 1 ? Strings.Get("RunResultText_ChangePutBack") : Strings.Format("RunResultText_AllPutBack", results.Count));
+            return (Strings.Get("RunResultText_Undone"), results.Count == 1 ? Strings.Get("RunResultText_ChangePutBack") : Strings.Format("RunResultText_AllPutBack", results.Count), true);
 
         var title = done == 0 ? Strings.Get("RunResultText_NothingPutBack") : Strings.Format("RunResultText_PutBackSome", done, results.Count);
         var missed = results.Where(r => !r.Done).ToList();
@@ -82,7 +83,7 @@ public static class RunResultText
             lines.Add("• " + (r.Step.Automatic ? $"{ItemName(r.Step.Change)}: {r.Problem}" : r.Step.Description));
         if (missed.Count > MaxListed) lines.Add(Strings.Format("RunResultText_AndMore", missed.Count - MaxListed));
         lines.Add(Strings.Get("RunResultText_NothingWasOverwritten"));
-        return (title, string.Join("\n", lines));
+        return (title, string.Join("\n", lines), false);
     }
 
     private static string ItemName(FileChange c)

@@ -798,7 +798,7 @@ public partial class DayStream : UserControl
             if (ask) await RunUndo.RunAsync(Window.GetWindow(this), paths, p.RunId);
             else
             {
-                var (title, message) = await RunUndo.UndoWithoutAskingAsync(paths, p.RunId);
+                var (title, message, _) = await RunUndo.UndoWithoutAskingAsync(paths, p.RunId);
                 _notes[p.RunId] = title + ". " + message;
             }
         }

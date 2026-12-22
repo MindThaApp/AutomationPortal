@@ -738,8 +738,8 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task UndoRunAsync(string runId)
     {
-        var (title, message) = await RunUndo.UndoWithoutAskingAsync(_host.Paths, runId);
-        ShowBar(title == "Undone" ? BarLook.Done : BarLook.Problem, title, message, null, runId);
+        var (title, message, done) = await RunUndo.UndoWithoutAskingAsync(_host.Paths, runId);
+        ShowBar(done ? BarLook.Done : BarLook.Problem, title, message, null, runId);
     }
 
     private async void OnResultUndo(object sender, RoutedEventArgs e)

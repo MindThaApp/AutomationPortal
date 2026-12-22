@@ -745,7 +745,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
             await Dispatcher.InvokeAsync(() => RunUndo.RunAsync(null, Paths, runId)).Task.Unwrap();
             return;
         }
-        var (title, message) = await RunUndo.UndoWithoutAskingAsync(Paths, runId);
+        var (title, message, _) = await RunUndo.UndoWithoutAskingAsync(Paths, runId);
         Notifications.Show(title, message, null, () => OpenRunHistory(runId));
     }
 

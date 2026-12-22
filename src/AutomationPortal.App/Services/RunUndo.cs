@@ -73,8 +73,9 @@ public static class RunUndo
     /// <summary>
     /// The one-click Undo on the result bar and the toast: undoes exactly this run's recorded changes, with the same safety rules as
     /// above (nothing is overwritten, anything changed since the run is left as it is), and says what was and wasn't put back.
+    /// <c>Done</c> is true only when everything was put back.
     /// </summary>
-    public static async Task<(string Title, string Message)> UndoWithoutAskingAsync(AutomationPortalPaths paths, string runId)
+    public static async Task<(string Title, string Message, bool Done)> UndoWithoutAskingAsync(AutomationPortalPaths paths, string runId)
     {
         var store = new FileJournal(paths);
         JournaledRun? run;
@@ -83,14 +84,14 @@ public static class RunUndo
         if (!FileUndo.CanUndo(run))
             return (Strings.Get("RunUndo_NothingToUndo"), run?.UndoneAt is not null
                 ? Strings.Get("RunUndo_ThisRunsFileChanges")
-                : Strings.Get("RunUndo_ThisRunDidntChange"));
-        if (store.IsUndoing(runId)) return (Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_ThisRunsFileChanges2"));
+                : Strings.Get("RunUndo_ThisRunDidntChange"), false);
+        if (store.IsUndoing(runId)) return (Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_ThisRunsFileChanges2"), false);
         try { return RunResultText.UndoReport(await Task.Run(() => FileUndo.Execute(run!, store))); }
-        catch (ActionException ex) { return ("Couldn't undo", ex.Message); }
+        catch (ActionException ex) { return ("Couldn't undo", ex.Message, false); }
         catch (Exception ex)
         {
             AppLog.Write("Undo file changes failed: " + ex.Message);
-            return ("Couldn't undo", "Something went wrong while undoing: " + ex.Message + " See details for what was put back.");
+            return ("Couldn't undo", "Something went wrong while undoing: " + ex.Message + " See details for what was put back.", false);
         }
     }
 }
