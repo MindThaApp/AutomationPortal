@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Uruchom ten skrót ponownie.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Jeśli Windows zgłosi, że element jest za duży dla Kosza i pyta, czy usunąć go trwale, wybierz Nie, aby go zachować.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Element, który nie może trafić do Kosza, pozostaje bez zmian.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>zniknął, brak potwierdzenia w Koszu</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>może być w Koszu</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Te zmiany zostały już cofnięte.</value>

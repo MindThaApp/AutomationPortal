@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Voer deze snelkoppeling opnieuw uit.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Als Windows zegt dat een item te groot is voor de Prullenbak en vraagt het definitief te verwijderen, kies Nee om het te bewaren.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Een item dat niet naar de prullenbak kan, blijft zoals het is.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>weg, niet bevestigd in de prullenbak</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>misschien in de prullenbak</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Deze wijzigingen zijn al ongedaan gemaakt.</value>

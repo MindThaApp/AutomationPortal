@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Jalankan pintasan ini lagi.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Jika Windows mengatakan item terlalu besar untuk Recycle Bin dan meminta menghapusnya permanen, pilih Tidak untuk menyimpannya.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Item yang tidak dapat masuk ke Tong Sampah dibiarkan apa adanya.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>tidak ada lagi, belum dipastikan di Tong Sampah</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>mungkin di Tong Sampah</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Perubahan ini sudah dibatalkan.</value>

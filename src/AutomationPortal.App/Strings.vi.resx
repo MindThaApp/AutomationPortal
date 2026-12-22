@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Chạy phím tắt này lại.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Nếu Windows báo một mục quá lớn đối với Thùng rác và hỏi có xóa vĩnh viễn không, hãy chọn Không để giữ lại.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Mục không thể vào Thùng rác được giữ nguyên.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>không còn nữa, chưa xác nhận trong Thùng rác</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>có thể đang ở trong Thùng rác</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Những thay đổi này đã được hoàn tác trước đó.</value>

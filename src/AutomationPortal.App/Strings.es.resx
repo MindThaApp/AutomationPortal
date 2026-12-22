@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Ejecutar este acceso directo de nuevo.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Si Windows dice que un elemento es demasiado grande para la Papelera de reciclaje y pregunta si quiere eliminarlo definitivamente, elija No para conservarlo.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Un elemento que no puede ir a la Papelera de reciclaje se deja como está.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>ya no está, sin confirmar en la Papelera de reciclaje</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>puede estar en la Papelera de reciclaje</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>Estos cambios ya se deshicieron.</value>

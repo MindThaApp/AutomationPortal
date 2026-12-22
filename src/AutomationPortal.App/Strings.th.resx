@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>เรียกใช้ทางลัดนี้อีกครั้ง</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>หาก Windows แจ้งว่ารายการใหญ่เกินไปสำหรับถังรีไซเคิลและถามว่าจะลบถาวรหรือไม่ ให้เลือกไม่ เพื่อเก็บไว้</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>รายการที่ไปที่ถังขยะไม่ได้จะถูกปล่อยไว้ตามเดิม</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>หายไปแล้ว ยังไม่ยืนยันว่าอยู่ในถังขยะ</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>อาจอยู่ในถังขยะ</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>การเปลี่ยนแปลงเหล่านี้ถูกเลิกทำไปแล้ว</value>

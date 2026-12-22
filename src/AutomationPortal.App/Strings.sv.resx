@@ -564,8 +564,14 @@
   <data name="RunHistoryActions_RunThisShortcutAgain" xml:space="preserve">
     <value>Kör den här genvägen igen.</value>
   </data>
-  <data name="RunHistoryActions_IfWindowsSaysAn" xml:space="preserve">
-    <value>Om Windows säger att ett objekt är för stort för Papperskorgen och frågar om det ska tas bort permanent, välj Nej för att behålla det.</value>
+  <data name="RunHistoryActions_ItemsThatCantGo" xml:space="preserve">
+    <value>Ett objekt som inte kan hamna i papperskorgen lämnas som det är.</value>
+  </data>
+  <data name="RunHistory_GoneUnconfirmed" xml:space="preserve">
+    <value>borta, inte bekräftad i papperskorgen</value>
+  </data>
+  <data name="RunHistory_RecycleUnfinished" xml:space="preserve">
+    <value>kan vara i papperskorgen</value>
   </data>
   <data name="RunResultText_TheseChangesWereAlready" xml:space="preserve">
     <value>De här ändringarna har redan ångrats.</value>
