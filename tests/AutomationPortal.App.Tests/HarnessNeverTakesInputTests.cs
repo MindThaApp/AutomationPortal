@@ -51,14 +51,14 @@ public class HarnessNeverTakesInputTests
     [Fact]
     public void Tests_that_use_the_real_screen_are_skipped_unless_asked_for()
     {
-        // Any test file that sends key presses or takes the foreground must gate its tests behind AP_REAL_SCREEN_TESTS.
+        // Any test file that sends key presses or takes the foreground must gate its tests behind WindowTestSessionGuard.
         var offenders = new List<string>();
         foreach (var f in Directory.GetFiles(Path.Combine(RepoRoot(), "tests"), "*.cs", SearchOption.AllDirectories))
         {
             if (f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") || f.EndsWith("HarnessNeverTakesInputTests.cs", StringComparison.Ordinal)) continue;
             var text = File.ReadAllText(f);
             if (!Regex.IsMatch(text, @"\b(SendInput|SetCursorPos|SetForegroundWindow|AllowSetForegroundWindow|SwitchToThisWindow|BringWindowToTop|keybd_event|mouse_event)\(")) continue;
-            if (!text.Contains("AP_REAL_SCREEN_TESTS", StringComparison.Ordinal)) offenders.Add(Path.GetFileName(f));
+            if (!text.Contains("WindowTestSessionGuard", StringComparison.Ordinal)) offenders.Add(Path.GetFileName(f));
         }
         Assert.True(offenders.Count == 0, "Not gated: " + string.Join(", ", offenders));
     }
@@ -72,23 +72,24 @@ public class HarnessNeverTakesInputTests
         Assert.DoesNotContain("[Fact]", text);
         Assert.DoesNotContain("[Theory]", text);
         Assert.Equal(7, Regex.Matches(text, @"\[RealScreenFact\]").Count);
-        // The only switch is the environment variable the owner sets for one run: no marker file read from disk.
-        Assert.Contains("Environment.GetEnvironmentVariable(\"AP_REAL_SCREEN_TESTS\") != \"1\"", text);
+        // Gated by fail-closed WindowTestSessionGuard: no marker file read from disk or env var bypass.
+        Assert.Contains("WindowTestSessionGuard.EvaluateCurrentProcess(", text);
         Assert.DoesNotContain(".flag", text);
         Assert.DoesNotContain("OwnerAway", text);
-        // The helpers that take the foreground or send keys refuse to run unless the variable is set, whatever calls them.
+        // The helpers that take the foreground or send keys refuse to run unless WindowTestSessionGuard allows it, whatever calls them.
         foreach (var helper in new[] { "ForceActivate", "SendEscapeKey" })
         {
             var at = text.IndexOf($"private static void {helper}(", StringComparison.Ordinal);
             Assert.True(at > 0, helper);
             Assert.Contains("RequireRealScreen();", text.Substring(at, 120));
         }
-        Assert.Contains("throw new InvalidOperationException", text.Substring(text.IndexOf("private static void RequireRealScreen()", StringComparison.Ordinal), 400));
+        Assert.Contains("WindowTestSessionGuard.ThrowIfBlocked()", text.Substring(text.IndexOf("private static void RequireRealScreen()", StringComparison.Ordinal), 120));
+        var retired = string.Concat("owner", "-away", ".", "flag");
         foreach (var f in Directory.GetFiles(RepoRoot(), "*", SearchOption.AllDirectories))
         {
             var rel = Path.GetRelativePath(RepoRoot(), f);
             if (rel.StartsWith(".") || rel.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar) || rel.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)) continue;
-            Assert.False(Path.GetFileName(f).Equals("owner-away.flag", StringComparison.OrdinalIgnoreCase), rel);
+            Assert.False(Path.GetFileName(f).Equals(retired, StringComparison.OrdinalIgnoreCase), rel);
         }
     }
 
