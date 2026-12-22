@@ -2997,27 +2997,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 raccourci épinglé est en cours d'exécution.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Entrée exécuter      Tab saisir du texte      Ctrl+Entrée modifier      Maj+Entrée aperçu      Échap fermer</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Entrée exécuter      Tab saisir un autre texte      Ctrl+Entrée modifier      Maj+Entrée aperçu      Échap fermer</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Saisissez l'entrée, puis appuyez sur Entrée      Retour arrière revenir      Échap fermer</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Texte sélectionné : {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Saisie de l'entrée pour {0}. Appuyez sur Entrée pour exécuter.</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Interrogation de {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Impossible d'obtenir une réponse. Réessayez ou effacez la recherche.</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Réponse prête. Copiez-la ou appuyez sur Échap pour fermer.</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>Aucun raccourci dans votre bibliothèque pour l'instant. Créez-en un pour l'exécuter d'ici.</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Aucun résultat pour « {0} ». Essayez une autre recherche ou videz le champ.</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Aucun résultat. Essayez une autre recherche.</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Texte sélectionné prêt — {0} raccourcis correspondants.</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 résultat prêt.</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} résultats prêts.</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>Nouveau raccourci</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Ouvrir l'éditeur pour créer votre premier raccourci</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Effacer la recherche</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Vider le champ de recherche et afficher tous les raccourcis</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>Aucune réponse à copier pour l'instant</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Attendez la fin de la réponse avant de copier</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>Aucune réponse à copier car la requête a échoué</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Vérifier les raccourcis</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Aller à la section Clavier pour choisir un autre raccourci.</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Vérifier la position</value></data>
@@ -3036,49 +3036,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Tous les paramètres sont actifs.</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Suppression des liens et des données…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>Mise à jour de Supprimés récemment...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>Aucun raccourci supprimé récemment. Les raccourcis supprimés restent ici pendant {0} jours.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 raccourci endommagé ne peut pas être restauré. Vous pouvez le supprimer définitivement.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>{0} raccourcis endommagés ne peuvent pas être restaurés. Vous pouvez les supprimer définitivement.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>{0} raccourcis sur {1} peuvent être restaurés ; {2} endommagés et ne seront pas supprimés automatiquement.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>1 raccourci conservé sur ce PC pendant {0} jours avant suppression définitive.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>{0} raccourcis conservés sur ce PC pendant {1} jours avant suppression définitive.</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>Supprimer définitivement tous les raccourcis dans Supprimés récemment.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>Rien à vider. Supprimés récemment est déjà vide.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>Attendez la fin de l'action en cours avant de vider.</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>Attendez la fin de l'action en cours.</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>Restaurer ce raccourci dans votre bibliothèque.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>Impossible de restaurer car la copie enregistrée est endommagée.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>Impossible de restaurer ce raccourci.</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>Supprimer définitivement ce raccourci. Cette action est irréversible.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Aucun raccourci ni commande n&apos;est encore disponible.</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">

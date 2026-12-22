@@ -2997,27 +2997,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 angeheftete Verknüpfung wird ausgeführt.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Eingabe ausführen      Tab Text eingeben      Strg+Eingabe bearbeiten      Umschalt+Eingabe Vorschau      Esc schließen</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Eingabe ausführen      Tab anderen Text eingeben      Strg+Eingabe bearbeiten      Umschalt+Eingabe Vorschau      Esc schließen</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Eingabe eintippen, dann Eingabe drücken      Rücktaste zurück      Esc schließen</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Ausgewählter Text: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Eingabe für {0}. Zum Ausführen Eingabe drücken.</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>{0} wird gefragt...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Antwort konnte nicht abgerufen werden. Versuchen Sie es erneut oder löschen Sie die Suche.</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Antwort bereit. Kopieren Sie sie oder drücken Sie Esc zum Schließen.</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>Noch keine Verknüpfungen in Ihrer Bibliothek. Erstellen Sie eine, um sie von hier auszuführen.</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Keine Treffer für „{0}“. Versuchen Sie eine andere Suche oder leeren Sie das Feld.</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nichts gefunden. Versuchen Sie eine andere Suche.</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Ausgewählter Text bereit — {0} passende Verknüpfungen.</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 Ergebnis bereit.</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} Ergebnisse bereit.</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>Neue Verknüpfung</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Editor öffnen, um Ihre erste Verknüpfung zu erstellen</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Suche löschen</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Suchfeld leeren und alle Verknüpfungen anzeigen</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>Noch keine Antwort zum Kopieren</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Warten Sie, bis die Antwort fertig ist, bevor Sie kopieren</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>Es gibt keine Antwort zum Kopieren, da die Anfrage fehlgeschlagen ist</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Tastenkürzel prüfen</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Zum Abschnitt Tastatur springen, um ein anderes Kürzel zu wählen.</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Standort prüfen</value></data>
@@ -3036,49 +3036,49 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Alle Einstellungen sind aktiv.</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Links und Daten werden entfernt…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>„Kürzlich gelöscht“ wird aktualisiert...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>Keine kürzlich gelöschten Verknüpfungen. Gelöschte Verknüpfungen bleiben {0} Tage hier.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 beschädigte Verknüpfung kann nicht wiederhergestellt werden. Sie können sie endgültig löschen.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>{0} beschädigte Verknüpfungen können nicht wiederhergestellt werden. Sie können sie endgültig löschen.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>{0} von {1} Verknüpfungen können wiederhergestellt werden; {2} beschädigt und werden nicht automatisch entfernt.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>1 Verknüpfung wird {0} Tage auf diesem PC aufbewahrt, bevor sie endgültig entfernt wird.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>{0} Verknüpfungen werden {1} Tage auf diesem PC aufbewahrt, bevor sie endgültig entfernt werden.</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>Alle Verknüpfungen in „Kürzlich gelöscht“ endgültig löschen.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>Nichts zu leeren. „Kürzlich gelöscht“ ist bereits leer.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>Warten Sie, bis die aktuelle Aktion abgeschlossen ist, bevor Sie leeren.</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>Warten Sie, bis die aktuelle Aktion abgeschlossen ist.</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>Diese Verknüpfung in Ihrer Bibliothek wiederherstellen.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>Wiederherstellen nicht möglich, da die gespeicherte Kopie beschädigt ist.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>Diese Verknüpfung kann nicht wiederhergestellt werden.</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>Diese Verknüpfung endgültig entfernen. Dies kann nicht rückgängig gemacht werden.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Es sind noch keine Kurzbefehle oder Befehle verfügbar.</value></data>
   <data name="Launchpad_Shelves_Name" xml:space="preserve">
