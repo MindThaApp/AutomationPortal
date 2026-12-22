@@ -3813,4 +3813,8 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>हटाया गया</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} में नए से बदला गया</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} में बदलाव किया गया</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि सेटिंग्स फ़ाइल अभी पढ़ी नहीं जा सकती। फ़ाइल पढ़े जाने योग्य होने पर ऐप को फिर से शुरू करें।</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि ऐप शुरू होते समय सेटिंग्स फ़ाइल क्षतिग्रस्त थी। अपनी पसंद लागू करने के लिए ऐप को फिर से शुरू करें।</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि ये सेटिंग्स Automation Portal के नए संस्करण द्वारा सहेजी गई थीं।</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>इस सत्र में क्रैश रिपोर्ट बंद रहेंगी क्योंकि ऐप शुरू होते समय आपकी सेटिंग्स पढ़ी नहीं जा सकीं। अपनी सहेजी गई पसंद के लिए ऐप को फिर से शुरू करें।</value></data>
 </root>

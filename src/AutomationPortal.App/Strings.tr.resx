@@ -3813,4 +3813,8 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="RunHistory_Deleted" xml:space="preserve"><value>silindi</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} içinde yenisiyle değiştirildi</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde düzenlendi</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Ayar dosyası şu anda okunamadığı için bu oturum boyunca kilitlenme raporları kapalı kalır. Dosya okunabilir olduğunda uygulamayı yeniden başlatın.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Uygulama başlatılırken ayar dosyası bozuk olduğu için bu oturum boyunca kilitlenme raporları kapalı kalır. Seçiminizi kullanmak için uygulamayı yeniden başlatın.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Bu ayarlar Automation Portal’ın daha yeni bir sürümü tarafından kaydedildiği için bu oturum boyunca kilitlenme raporları kapalı kalır.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Uygulama başlatılırken ayarlarınız okunamadığı için bu oturum boyunca kilitlenme raporları kapalı kalır. Kayıtlı seçiminizi kullanmak için uygulamayı yeniden başlatın.</value></data>
 </root>

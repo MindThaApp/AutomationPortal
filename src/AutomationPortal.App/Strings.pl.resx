@@ -3813,4 +3813,8 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ nie można teraz odczytać pliku ustawień. Uruchom aplikację ponownie, gdy plik będzie czytelny.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ plik ustawień był uszkodzony przy uruchomieniu. Uruchom aplikację ponownie, aby użyć swojego wyboru.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ te ustawienia zostały zapisane przez nowszą wersję Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Raporty o awariach pozostaną wyłączone w tej sesji, ponieważ nie udało się odczytać ustawień przy uruchomieniu. Uruchom aplikację ponownie, aby użyć zapisanego wyboru.</value></data>
 </root>

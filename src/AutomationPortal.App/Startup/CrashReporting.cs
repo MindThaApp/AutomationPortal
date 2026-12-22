@@ -51,7 +51,7 @@ internal sealed class CrashReporting : IDisposable
         string? localRoot = null,
         bool settingsUnreadable = false) =>
         Current = new CrashReporting(
-            CrashReportRedactor.ForThisPc(),
+            AutomationPortalCrashRedactor.ForThisPc(),
             localRoot,
             IsBlocked(explicitDataRoot, sandbox, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_CRASH_REPORTS")),
             settingsUnreadable);
@@ -104,6 +104,8 @@ internal sealed class CrashReporting : IDisposable
     public static bool IsAvailable => Dsn.Length > 0;
 
     public bool IsRunning => _sdk is not null;
+
+    public bool SettingsUnreadable => _settingsUnreadable;
 
     public static string EnvironmentName(bool packaged, bool debug) => packaged ? "store" : debug ? "dev" : "beta";
 
@@ -186,8 +188,8 @@ internal sealed class CrashReporting : IDisposable
         {
             var data = string.IsNullOrWhiteSpace(storeId)
                 ? null
-                : new Dictionary<string, string> { ["store_id"] = _redactor.Redact(storeId) ?? string.Empty };
-            SentrySdk.AddBreadcrumb(_redactor.Redact(message) ?? message, category: "store", level: BreadcrumbLevel.Info, data: data);
+                : new Dictionary<string, string> { ["store_id"] = CrashSentryScrubber.RedactText(_redactor, storeId) ?? string.Empty };
+            SentrySdk.AddBreadcrumb(CrashSentryScrubber.RedactText(_redactor, message) ?? message, category: "store", level: BreadcrumbLevel.Info, data: data);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException) { }
     }

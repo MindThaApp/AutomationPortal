@@ -235,4 +235,29 @@ public class SettingsPageStateModelTests
         Assert.All(states, s => Assert.False(string.IsNullOrWhiteSpace(s.StatusText)));
         Assert.Equal(states.Length, states.Select(s => s.StatusText).Distinct().Count());
     }
+
+    [Fact]
+    public void Unreadable_start_shows_crash_reports_off_and_disabled_with_distinct_reasons()
+    {
+        var ready = SettingsPageStateModel.Evaluate(ReadyInput());
+        Assert.True(ready.CrashReportsEnabled);
+        Assert.Null(ready.CrashReportsDisabledReason);
+        Assert.True(ready.IsCrashReportsChecked(true));
+        Assert.False(ready.IsCrashReportsChecked(false));
+
+        var cantRead = SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.CantRead, CrashReportsBlockedAtStart = true });
+        var damaged = SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.Damaged, CrashReportsBlockedAtStart = true });
+        var newer = SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.NewerVersion, CrashReportsBlockedAtStart = true });
+        // Even after TryAgain() clears LoadProblem, CrashReportsBlockedAtStart keeps the switch off with its reason for the session.
+        var recoveredMidRun = SettingsPageStateModel.Evaluate(ReadyInput() with { LoadProblem = AutomationPortal.Core.SettingsLoadProblem.None, CrashReportsBlockedAtStart = true });
+
+        var blockedStates = new[] { cantRead, damaged, newer, recoveredMidRun };
+        Assert.All(blockedStates, s =>
+        {
+            Assert.False(s.CrashReportsEnabled);
+            Assert.False(s.IsCrashReportsChecked(true));
+            Assert.False(string.IsNullOrWhiteSpace(s.CrashReportsDisabledReason));
+        });
+        Assert.Equal(blockedStates.Length, blockedStates.Select(s => s.CrashReportsDisabledReason).Distinct().Count());
+    }
 }

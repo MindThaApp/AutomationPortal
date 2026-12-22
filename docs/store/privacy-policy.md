@@ -67,7 +67,7 @@ beyond what the action needs.
 ## Crash reports
 
 Crash reports are **on by default, from first launch**, so problems can be fixed quickly. The welcome offers a ticked box you can untick with one click, and
-**Settings > Privacy > Send crash reports** turns them off or on at any time. Turning them off stops sending straight away, and the app doesn't ask again.
+**Settings > Privacy > Send crash reports** turns them off or on at any time. Turning them off stops sending straight away, and the app doesn't ask again. If a report can't be sent straight away (for example, while you're offline), it waits on this PC until it can be sent, and turning crash reports off deletes any waiting reports.
 
 **What is sent, only when the app crashes:** the error type, a scrubbed error message, the stack trace (code locations in the app), the app version,
 and the Windows version. It goes to Sentry (sentry.io), hosted in Germany. No IP address is stored. Crash reports are kept for 90 days and then deleted.

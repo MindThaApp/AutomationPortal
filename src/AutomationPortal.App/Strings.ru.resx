@@ -3813,4 +3813,8 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>удалён</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>заменён в {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>изменён в {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Отчёты о сбоях остаются отключёнными в этом сеансе, так как файл настроек сейчас не читается. Перезапустите приложение, когда файл станет доступен.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Отчёты о сбоях остаются отключёнными в этом сеансе, так как файл настроек был повреждён при запуске. Перезапустите приложение, чтобы применить ваш выбор.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Отчёты о сбоях остаются отключёнными в этом сеансе, так как эти настройки были сохранены более новой версией Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Отчёты о сбоях остаются отключёнными в этом сеансе, так как настройки не удалось прочитать при запуске. Перезапустите приложение, чтобы использовать сохранённый выбор.</value></data>
 </root>

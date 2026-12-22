@@ -194,15 +194,19 @@ public sealed class WelcomeWindow : FluentWindow
     {
         var picks = FirstRun.RecommendedIndexes(_starters.Select(s => s.Item.FilePath).ToList());
         for (var i = 0; i < _starters.Count; i++) _starters[i].Box.IsChecked = picks.Contains(i);
-        if (_crash is not null) _crash.IsChecked = true;
+        if (_crash is not null && _crash.IsEnabled) _crash.IsChecked = true;
         Finish(true);
     }
 
     private void SaveCrashChoice()
     {
-        if (_crash is null) return;
+        if (_crash is null || !_crash.IsEnabled) return;
         var on = _crash.IsChecked == true;
-        WelcomeFlow.SaveCrashChoice(on, v => _host.Settings.Update(x => x.SendCrashReports = v), v => Startup.CrashReporting.Current?.Update(v));
+        WelcomeFlow.TrySaveCrashChoice(
+            on,
+            v => _host.Settings.Update(x => x.SendCrashReports = v),
+            v => Startup.CrashReporting.Current?.Update(v),
+            ex => AppLog.Write("Save crash choice: " + ex.Message));
     }
 
     // Text sizes follow the in-app text size setting, on top of Windows text scaling ---------------------------------
@@ -608,7 +612,31 @@ public sealed class WelcomeWindow : FluentWindow
             text.Children.Add(whatsSent);
             Grid.SetColumn(text, 1);
             row.Children.Add(text);
-            _crash = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = WelcomeFlow.CrashReportsDefault(_host.Settings.Current), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            var crashBlocked = Startup.CrashReporting.Current?.SettingsUnreadable == true
+                || _host.Settings.LoadProblem != SettingsLoadProblem.None
+                || _host.Settings.Current.LibraryUnknown != SettingsLoadProblem.None;
+            var blockedReason = !crashBlocked
+                ? null
+                : Strings.Get(_host.Settings.LoadProblem switch
+                {
+                    SettingsLoadProblem.NewerVersion => "SettingsPage_CrashReports_Reason_NewerVersion",
+                    SettingsLoadProblem.Damaged => "SettingsPage_CrashReports_Reason_Damaged",
+                    SettingsLoadProblem.CantRead => "SettingsPage_CrashReports_Reason_CantRead",
+                    _ => "SettingsPage_CrashReports_Reason_BlockedAtStart",
+                });
+            _crash = new Wpf.Ui.Controls.ToggleSwitch
+            {
+                IsChecked = !crashBlocked && WelcomeFlow.CrashReportsDefault(_host.Settings.Current),
+                IsEnabled = !crashBlocked,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(16, 0, 0, 0),
+                ToolTip = blockedReason,
+            };
+            if (crashBlocked)
+            {
+                ToolTipService.SetShowOnDisabled(_crash, true);
+                AutomationProperties.SetHelpText(_crash, blockedReason ?? "");
+            }
             AutomationProperties.SetName(_crash, Strings.Get("Welcome2_CrashTitle"));
             AutomationProperties.SetAutomationId(_crash, "WelcomeCrashReports");
             _crash.Checked += (_, _) => SaveCrashChoice();

@@ -41,13 +41,29 @@ public sealed class WelcomeFlow
     public static bool CrashReportsDefault(AppSettings settings) => settings.SendCrashReports;
 
     /// <summary>
-    /// Remembers the crash-report choice as soon as it is made: saves it, then lets the reporter start or stop.
-    /// The same call runs again when the window closes, however it closes.
+    /// Remembers the crash-report choice as soon as it is made: tells the reporter first so sending stops at once even if saving fails,
+    /// then saves the setting. The same call runs again when the window closes, however it closes.
     /// </summary>
     public static void SaveCrashChoice(bool on, Action<bool> saveSetting, Action<bool>? applyToReporter)
     {
-        saveSetting(on);
         applyToReporter?.Invoke(on);
+        saveSetting(on);
+    }
+
+    /// <summary>
+    /// Tells the crash reporter first, then tries to save the setting; a locked or unwritable settings file never stops an opt-out.
+    /// </summary>
+    public static void TrySaveCrashChoice(bool on, Action<bool> saveSetting, Action<bool>? applyToReporter, Action<Exception>? onSaveError = null)
+    {
+        applyToReporter?.Invoke(on);
+        try
+        {
+            saveSetting(on);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            onSaveError?.Invoke(ex);
+        }
     }
 
     /// <summary>Explicit Controls-rule state snapshot for each step and runtime state of the start-up wizard.</summary>

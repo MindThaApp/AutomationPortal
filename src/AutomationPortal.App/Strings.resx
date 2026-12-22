@@ -1577,4 +1577,8 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="RunHistory_Deleted" xml:space="preserve"><value>deleted</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>replaced in {0}</value><comment>Run History file row. {0} = folder</comment></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>changed in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Crash reports stay off for this session because the settings file can't be read right now. Restart the app once it's readable.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Crash reports stay off for this session because the settings file was damaged when the app started. Restart the app to use your choice.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Crash reports stay off for this session because these settings were saved by a newer version of Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Crash reports stay off for this session because your settings couldn't be read when the app started. Restart the app to use your saved choice.</value></data>
 </root>

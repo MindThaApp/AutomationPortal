@@ -39,7 +39,8 @@ public sealed record SettingsPageStateInput(
     bool HasCoordinates,
     bool IsSearchActive,
     int MatchingSectionCount,
-    SettingsLoadProblem LoadProblem = SettingsLoadProblem.None);
+    SettingsLoadProblem LoadProblem = SettingsLoadProblem.None,
+    bool CrashReportsBlockedAtStart = false);
 
 public sealed record SettingsPageState(
     SettingsPageStatusKind Kind,
@@ -69,7 +70,12 @@ public sealed record SettingsPageState(
     bool BackupAndRestoreEnabled,
     string? BackupAndRestoreDisabledReason,
     bool ChangeLibraryEnabled,
-    string? ChangeLibraryDisabledReason);
+    string? ChangeLibraryDisabledReason,
+    bool CrashReportsEnabled = true,
+    string? CrashReportsDisabledReason = null)
+{
+    public bool IsCrashReportsChecked(bool savedChoice) => CrashReportsEnabled && savedChoice;
+}
 
 /// <summary>Explicit state model for SettingsPage: every state has one honest status line, one primary action, and only controls that work in that state.</summary>
 public static class SettingsPageStateModel
@@ -191,6 +197,17 @@ public static class SettingsPageStateModel
                 ? Strings.Get("SettingsPage_Reason_LinksAlreadyOff")
                 : null;
 
+        var crashReportsBlocked = input.LoadProblem != SettingsLoadProblem.None || input.CrashReportsBlockedAtStart;
+        var crashReportsDisabledReason = !crashReportsBlocked
+            ? null
+            : Strings.Get(input.LoadProblem switch
+            {
+                SettingsLoadProblem.NewerVersion => "SettingsPage_CrashReports_Reason_NewerVersion",
+                SettingsLoadProblem.Damaged => "SettingsPage_CrashReports_Reason_Damaged",
+                SettingsLoadProblem.CantRead => "SettingsPage_CrashReports_Reason_CantRead",
+                _ => "SettingsPage_CrashReports_Reason_BlockedAtStart",
+            });
+
         return new SettingsPageState(
             Kind: kind,
             StatusText: statusText,
@@ -219,6 +236,8 @@ public static class SettingsPageStateModel
             BackupAndRestoreEnabled: !input.IsRemovingData,
             BackupAndRestoreDisabledReason: removingReason,
             ChangeLibraryEnabled: !input.IsRemovingData,
-            ChangeLibraryDisabledReason: removingReason);
+            ChangeLibraryDisabledReason: removingReason,
+            CrashReportsEnabled: !crashReportsBlocked,
+            CrashReportsDisabledReason: crashReportsDisabledReason);
     }
 }

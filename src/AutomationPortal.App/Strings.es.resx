@@ -3813,4 +3813,8 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminado</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>reemplazado en {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificado en {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque el archivo de ajustes no se puede leer ahora. Reinicia la app cuando sea legible.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque el archivo de ajustes estaba dañado al iniciar la app. Reinicia la app para usar tu elección.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque estos ajustes los guardó una versión más reciente de Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Los informes de errores permanecen desactivados en esta sesión porque tus ajustes no pudieron leerse al iniciar la app. Reinicia la app para usar tu elección guardada.</value></data>
 </root>

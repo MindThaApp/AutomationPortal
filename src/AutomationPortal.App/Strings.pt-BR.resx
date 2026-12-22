@@ -3813,4 +3813,8 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   <data name="RunHistory_Deleted" xml:space="preserve"><value>excluído</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>substituído em {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>alterado em {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque o arquivo de configurações não pode ser lido agora. Reinicie o app quando ele puder ser lido.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque o arquivo de configurações estava danificado ao iniciar o app. Reinicie o app para usar sua escolha.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque estas configurações foram salvas por uma versão mais recente do Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Os relatórios de falha permanecem desativados nesta sessão porque suas configurações não puderam ser lidas ao iniciar o app. Reinicie o app para usar sua escolha salva.</value></data>
 </root>

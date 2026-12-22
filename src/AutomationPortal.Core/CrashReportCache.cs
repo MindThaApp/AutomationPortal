@@ -12,8 +12,48 @@ public static class CrashReportCache
     private const string Parent = "CrashReports";
     // The name up to version 1 of the rules.
     private const string FirstName = "Outbox";
+    private const string OptOutFileName = "opt-out";
 
     public static string Folder(string dataRoot) => Path.Combine(dataRoot, Parent, NameOf(CrashReportRedactor.Version));
+
+    internal static string OptOutFile(string dataRoot) => Path.Combine(dataRoot, Parent, OptOutFileName);
+
+    internal static bool IsOptedOut(string dataRoot)
+    {
+        if (string.IsNullOrWhiteSpace(dataRoot)) return false;
+        try
+        {
+            var parent = new DirectoryInfo(Path.Combine(dataRoot, Parent));
+            var file = new FileInfo(Path.Combine(parent.FullName, OptOutFileName));
+            return parent.Exists && file.Exists && !IsLink(parent) && !IsLink(file);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    internal static void SetOptedOut(string dataRoot, bool optedOut)
+    {
+        if (string.IsNullOrWhiteSpace(dataRoot)) return;
+        try
+        {
+            var parent = new DirectoryInfo(Path.Combine(dataRoot, Parent));
+            var file = new FileInfo(Path.Combine(parent.FullName, OptOutFileName));
+            if (optedOut)
+            {
+                if (parent.Exists && IsLink(parent)) return;
+                if (!parent.Exists) parent.Create();
+                if (IsLink(parent) || (file.Exists && IsLink(file))) return;
+                if (!file.Exists) File.WriteAllText(file.FullName, "off\n");
+            }
+            else if (parent.Exists && file.Exists && !IsLink(parent) && !IsLink(file))
+            {
+                file.Delete();
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
 
     /// <summary>Removes the cache folders of older rules. Only their exact names, inside this app's own data folder.</summary>
     public static void RemoveOlder(string dataRoot)
@@ -30,6 +70,8 @@ public static class CrashReportCache
 
     private static string NameOf(int version) => version == 1 ? FirstName : $"{FirstName}-{version.ToString(CultureInfo.InvariantCulture)}";
 
+    private static bool IsLink(FileSystemInfo info) => (info.Attributes & FileAttributes.ReparsePoint) != 0;
+
     private static void Remove(string dataRoot, string name)
     {
         try
@@ -41,7 +83,5 @@ public static class CrashReportCache
             folder.Delete(recursive: true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-
-        static bool IsLink(DirectoryInfo d) => (d.Attributes & FileAttributes.ReparsePoint) != 0;
     }
 }

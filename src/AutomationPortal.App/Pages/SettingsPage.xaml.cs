@@ -382,7 +382,8 @@ public partial class SettingsPage : UserControl, IAppPage
             HasCoordinates: _showCoordinates,
             IsSearchActive: _searchActive,
             MatchingSectionCount: _matchingSectionCount,
-            LoadProblem: _host.Settings.LoadProblem));
+            LoadProblem: _host.Settings.LoadProblem,
+            CrashReportsBlockedAtStart: Startup.CrashReporting.Current?.SettingsUnreadable == true || _host.Settings.Current.LibraryUnknown != SettingsLoadProblem.None));
         _pageState = state;
 
         SettingsStatusBanner.Visibility = state.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
@@ -413,6 +414,13 @@ public partial class SettingsPage : UserControl, IAppPage
         ApplyControlState(BackUpLibraryButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_BackUpLibraryNow_Tip"));
         ApplyControlState(RestoreBackupButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_AddsTheShortcutsIn_Tip"));
         ApplyControlState(ChangeLibraryButton, state.ChangeLibraryEnabled, state.ChangeLibraryDisabledReason, null);
+        ApplyControlState(CrashReportsToggle, state.CrashReportsEnabled, state.CrashReportsDisabledReason, null);
+        CrashReportsReasonText.Text = state.CrashReportsDisabledReason ?? "";
+        CrashReportsReasonText.Visibility = string.IsNullOrEmpty(state.CrashReportsDisabledReason) ? Visibility.Collapsed : Visibility.Visible;
+        var wasLoading = _loading;
+        _loading = true;
+        try { CrashReportsToggle.IsChecked = state.IsCrashReportsChecked(_host.Settings.Current.SendCrashReports); }
+        finally { _loading = wasLoading; }
     }
 
     private static void ApplyControlState(FrameworkElement control, bool enabled, string? disabledReason, string? enabledTooltip)
@@ -865,8 +873,11 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         if (_loading) return;
         var on = CrashReportsToggle.IsChecked == true;
-        _host.Settings.Update(s => s.SendCrashReports = on);
-        Startup.CrashReporting.Current?.Update(on);
+        WelcomeFlow.TrySaveCrashChoice(
+            on,
+            v => _host.Settings.Update(s => s.SendCrashReports = v),
+            v => Startup.CrashReporting.Current?.Update(v),
+            ex => AppLog.Write("Save crash choice: " + ex.Message));
     }
 
     private void OnNotifyToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.NotifyOnHotkeyRuns = NotifyToggle.IsChecked == true); }

@@ -3813,4 +3813,8 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="RunHistory_Deleted" xml:space="preserve"><value>supprimé</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>remplacé dans {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modifié dans {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car le fichier de paramètres est illisible pour le moment. Redémarrez l’app dès qu’il sera lisible.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car le fichier de paramètres était endommagé au démarrage. Redémarrez l’app pour appliquer votre choix.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car ces paramètres ont été enregistrés par une version plus récente d’Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Les rapports de plantage restent désactivés pour cette session car vos paramètres n’ont pas pu être lus au démarrage. Redémarrez l’app pour utiliser votre choix enregistré.</value></data>
 </root>

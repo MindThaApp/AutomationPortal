@@ -1,0 +1,102 @@
+using AutomationPortal.App.Startup;
+using Xunit;
+
+namespace AutomationPortal.App.Tests;
+
+public sealed class CrashReportRedactorTests
+{
+    private static AutomationPortalCrashRedactor Redactor() =>
+        new("Bob", "BOBS-PC", "CONTOSO", @"C:\Users\Bob");
+
+    [Fact]
+    public void Url_with_query_is_removed()
+    {
+        var text = Redactor().Redact("Request to https://api.example.com/v1/orders?customer=jane&token=abc123 failed");
+        Assert.DoesNotContain("example", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("jane", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("abc123", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.UrlToken, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Fact]
+    public void Plain_web_addresses_are_removed()
+    {
+        var text = Redactor().Redact("See https://example.com and http://example.org/docs/private.");
+        Assert.DoesNotContain("example.com", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("example.org", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("private", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.UrlToken, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("Invalid key sk-proj-AbCdEf1234567890XyZ")]
+    [InlineData("api_key=Zx81QwErTy99Uu")]
+    [InlineData("Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig")]
+    [InlineData("used 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08")]
+    public void Keys_and_tokens_are_removed(string input)
+    {
+        var text = Redactor().Redact(input);
+        Assert.Contains(AutomationPortalCrashRedactor.SecretToken, text);
+        Assert.DoesNotContain("AbCdEf", text);
+        Assert.DoesNotContain("Zx81", text);
+        Assert.DoesNotContain("eyJ", text);
+        Assert.DoesNotContain("9f86d", text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData(@"Could not find file 'C:\Users\Bob\Documents\Report.docx'.", "Report")]
+    [InlineData(@"Access to the path 'C:\Users\Bob\OneDrive - Contoso\Taxes 2026\Return.pdf' is denied.", "Contoso")]
+    [InlineData(@"The network path was not found: \\fileserver\HR\Salaries\Q3 Review.xlsx", "Salaries")]
+    [InlineData(@"The network path was not found: \\fileserver\HR\Salaries\Q3 Review.xlsx", "fileserver")]
+    [InlineData("Shortcut 'Backup holiday photos' failed at step 3", "holiday")]
+    [InlineData("Shortcut \"Pay Mum's rent\" failed", "rent")]
+    [InlineData("Shortcut \u201CMorning routine\u201D failed", "Morning")]
+    [InlineData("Could not copy Report.docx to the share", "Report")]
+    [InlineData("Could not copy Holiday-2026(1).jpeg to the share", "Holiday")]
+    [InlineData(@"Denied for CONTOSO\bob.smith", "bob.smith")]
+    [InlineData(@"Denied for BOBS-PC\Bob", "BOBS-PC")]
+    [InlineData("Owner S-1-5-21-1004336348-1177238915-682003330-1001 not allowed", "1004336348")]
+    [InlineData("Clipboard held 'my bank PIN is 4821'", "4821")]
+    public void Realistic_messages_do_not_leak(string input, string secret)
+    {
+        var text = Redactor().Redact(input);
+        Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Bob", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("The shortcut \"Backup holiday photos\" failed: Couldn't understand 'my private text' as a date.", "Backup|holiday|photos|private")]
+    [InlineData("The shortcut \"Pay Mum's rent\" failed: Missing value", "Pay|Mum|rent")]
+    public void Shortcut_names_and_user_text_in_quotes_are_removed(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.NameToken, text);
+        Assert.StartsWith("The shortcut <name> failed:", text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("The command failed (exit code 1). Output: \"Customer Alice Smith token=sk-proj-AbCdEf1234567890XyZ\"", "Alice|Smith|AbCdEf")]
+    [InlineData("The command failed (exit code 1). api_key=Secret12345 https://internal.corp/report", "Secret12345|internal.corp|report")]
+    public void Script_output_in_error_messages_is_scrubbed(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Fact]
+    public void Plain_error_text_survives_apostrophes()
+    {
+        var r = Redactor();
+        const string message = "It couldn't finish and doesn't know why: step timed out after 30 seconds.";
+        Assert.Equal(message, r.Redact(message));
+    }
+}

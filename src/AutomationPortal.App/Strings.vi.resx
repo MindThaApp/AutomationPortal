@@ -3813,4 +3813,8 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>đã xóa</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>đã thay thế trong {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>đã thay đổi trong {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Báo cáo sự cố vẫn tắt trong phiên này vì hiện không đọc được tệp cài đặt. Hãy khởi động lại ứng dụng khi tệp đọc được.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Báo cáo sự cố vẫn tắt trong phiên này vì tệp cài đặt bị hỏng khi khởi động ứng dụng. Hãy khởi động lại ứng dụng để dùng lựa chọn của bạn.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Báo cáo sự cố vẫn tắt trong phiên này vì các cài đặt này được lưu bởi phiên bản Automation Portal mới hơn.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Báo cáo sự cố vẫn tắt trong phiên này vì không thể đọc cài đặt của bạn khi khởi động ứng dụng. Hãy khởi động lại ứng dụng để dùng lựa chọn đã lưu.</value></data>
 </root>

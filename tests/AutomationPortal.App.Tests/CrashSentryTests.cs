@@ -119,6 +119,11 @@ public sealed class CrashSentryTests : IDisposable
             type: "ui.Anna Smith",
             data: new Dictionary<string, string> { ["Anna Smith key"] = "Anna Smith val" },
             category: "nav.Anna Smith"));
+        scope.AddBreadcrumb(new Breadcrumb(
+            @"Store check for Anna Smith at C:\Users\annas\store.dat",
+            type: "info",
+            data: new Dictionary<string, string> { ["store_id"] = "Anna Smith id" },
+            category: "store"));
         scope.AddAttachment(Encoding.UTF8.GetBytes("2026-12-22 log Anna Smith opened C:\\Users\\annas\\x.pdf\n"), CrashSentryScrubber.LogTailName, AttachmentType.Default, "text/plain");
         scope.AddAttachment(Encoding.UTF8.GetBytes("Shortcut content Anna Smith"), "Anna Smith.autoportal", AttachmentType.Default, "application/json");
 
@@ -199,9 +204,9 @@ public sealed class CrashSentryTests : IDisposable
 
         var ex = Assert.Single(evt.SentryExceptions!);
         Assert.DoesNotContain("Anna", ex.Type!, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("Anna", ex.Module!, StringComparison.OrdinalIgnoreCase);
+        Assert.Null(ex.Module);
         Assert.DoesNotContain("Anna", ex.Mechanism!.Type!, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("Anna", ex.Mechanism.Description!, StringComparison.OrdinalIgnoreCase);
+        Assert.Null(ex.Mechanism.Description);
         Assert.DoesNotContain("Anna", ex.Mechanism.Source!, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Anna", ex.Mechanism.HelpLink!, StringComparison.OrdinalIgnoreCase);
         Assert.Empty(ex.Mechanism.Data);
@@ -362,5 +367,145 @@ public sealed class CrashSentryTests : IDisposable
         Assert.Equal("store", CrashReporting.EnvironmentName(true, false));
         Assert.Equal("dev", CrashReporting.EnvironmentName(false, true));
         Assert.Equal("beta", CrashReporting.EnvironmentName(false, false));
+    }
+
+    [Fact]
+    public void ScrubBreadcrumb_only_lets_store_breadcrumbs_pass()
+    {
+        var redactor = new AutomationPortalCrashRedactor("Bob", "BOBS-PC");
+        Assert.Null(CrashSentryScrubber.ScrubBreadcrumb(new Breadcrumb("Clicked 'Backup photos'", "ui.click"), redactor));
+        Assert.Null(CrashSentryScrubber.ScrubBreadcrumb(new Breadcrumb("Navigated", "nav", category: "navigation"), redactor));
+        Assert.Null(CrashSentryScrubber.ScrubBreadcrumb(new Breadcrumb("Uppercase category", "info", category: "Store"), redactor));
+
+        var kept = CrashSentryScrubber.ScrubBreadcrumb(new Breadcrumb(
+            @"Store check failed for C:\Users\Bob\file.txt",
+            type: "info",
+            data: new Dictionary<string, string> { ["detail"] = "user bob@example.com" },
+            category: "store"), redactor);
+
+        Assert.NotNull(kept);
+        Assert.Equal("store", kept!.Category);
+        Assert.DoesNotContain("Bob", kept.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("example.com", kept.Data!["detail"], StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void Scrub_replaces_every_extra_value_with_removed()
+    {
+        var evt = new SentryEvent();
+        evt.SetExtra("clipboard", "password hunter2");
+        evt.SetExtra("Anna Smith key", "safe");
+        CrashSentryScrubber.Scrub(evt, new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"));
+
+        Assert.Equal("<removed>", evt.Extra["clipboard"]);
+        Assert.Equal("<removed>", evt.Extra["removed"]);
+        Assert.False(evt.Extra.ContainsKey("Anna Smith key"));
+    }
+
+    [Fact]
+    public void Scrub_replaces_every_tag_except_source_with_removed()
+    {
+        var evt = new SentryEvent();
+        evt.SetTag("source", "AppDomain.UnhandledException");
+        evt.SetTag("shortcut", "Backup holiday photos");
+        evt.SetTag("Anna Smith tag", "secret");
+        CrashSentryScrubber.Scrub(evt, new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"));
+
+        Assert.Equal("AppDomain.UnhandledException", evt.Tags["source"]);
+        Assert.Equal("<removed>", evt.Tags["shortcut"]);
+        Assert.Equal("<removed>", evt.Tags["removed"]);
+        Assert.False(evt.Tags.ContainsKey("Anna Smith tag"));
+    }
+
+    [Fact]
+    public void Scrub_empties_fingerprint()
+    {
+        var evt = new SentryEvent();
+        evt.SetFingerprint(["{{ default }}", "Backup holiday photos"]);
+        CrashSentryScrubber.Scrub(evt, new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"));
+        Assert.Empty(evt.Fingerprint ?? []);
+    }
+
+    [Fact]
+    public void Scrub_empties_exception_module()
+    {
+        var evt = new SentryEvent { SentryExceptions = [new SentryException { Type = "System.Exception", Module = "MyShortcuts" }] };
+        CrashSentryScrubber.Scrub(evt, new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"));
+        Assert.Null(evt.SentryExceptions!.Single().Module);
+    }
+
+    [Fact]
+    public void Scrub_empties_thread_name()
+    {
+        var evt = new SentryEvent { SentryThreads = [new SentryThread { Name = "Backup holiday photos" }] };
+        CrashSentryScrubber.Scrub(evt, new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"));
+        Assert.Null(evt.SentryThreads!.Single().Name);
+    }
+
+    [Fact]
+    public void Scrub_empties_mechanism_description()
+    {
+        var evt = new SentryEvent
+        {
+            SentryExceptions =
+            [
+                new SentryException
+                {
+                    Type = "System.Exception",
+                    Mechanism = new Mechanism { Type = "AppDomain.UnhandledException", Description = "Backup holiday photos" },
+                },
+            ],
+        };
+        CrashSentryScrubber.Scrub(evt, new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"));
+        var mechanism = evt.SentryExceptions!.Single().Mechanism!;
+        Assert.Equal("AppDomain.UnhandledException", mechanism.Type);
+        Assert.Null(mechanism.Description);
+    }
+
+    [Fact]
+    public async Task Opt_out_under_real_file_lock_tells_reporter_first_and_stops_sending_and_clears_cache()
+    {
+        Directory.CreateDirectory(Paths.RoamingRoot);
+        var initial = new AppSettings { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = null, WelcomeShown = true };
+        File.WriteAllText(Paths.SettingsFile, AutomationPortalJson.Serialize(initial, indented: true));
+
+        var store = new JsonSettingsStore(Paths);
+        var cacheFolder = CrashReportCache.Folder(Paths.LocalRoot);
+        Directory.CreateDirectory(cacheFolder);
+        var waitingEnvelope = Path.Combine(cacheFolder, "waiting.envelope");
+        File.WriteAllText(waitingEnvelope, "{\"event_id\":\"abcd\"}\n{\"type\":\"event\"}\n{\"message\":\"ok\"}");
+
+        var transport = new InMemoryTransport();
+        using var reporter = CrashReporting.CreateForTesting(
+            new AutomationPortalCrashRedactor("Anna Smith", "ANNA-PC"),
+            Paths.LocalRoot,
+            transport);
+        reporter.SetWanted(true);
+        reporter.Apply();
+        Assert.True(reporter.IsRunning);
+
+        Exception? saveError = null;
+        using (new FileStream(Paths.SettingsFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            Logic.WelcomeFlow.TrySaveCrashChoice(
+                false,
+                v => store.Update(x => x.SendCrashReports = v),
+                v => reporter.Update(v),
+                ex => saveError = ex);
+
+            // Reporter was told first even though saving threw under the real file lock.
+            Assert.IsType<IOException>(saveError);
+            reporter.CaptureCrash(new InvalidOperationException("after opt-out"), "test", handled: true);
+            await reporter.WhenReadyAsync();
+            Assert.False(reporter.IsRunning);
+            Assert.False(File.Exists(waitingEnvelope));
+            Assert.False(Directory.Exists(cacheFolder));
+            Assert.Empty(transport.Envelopes);
+        }
+
+        // After the lock clears, the next launch still sees the opt-out.
+        var reloaded = new JsonSettingsStore(Paths);
+        Assert.False(reloaded.Current.SendCrashReports);
+        Assert.False(CrashReporting.CanSendAtStart(reloaded, Paths));
     }
 }

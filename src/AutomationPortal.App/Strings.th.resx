@@ -3813,4 +3813,8 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>รายงานข้อขัดข้องจะปิดอยู่ตลอดเซสชันนี้เพราะตอนนี้อ่านไฟล์การตั้งค่าไม่ได้ โปรดรีสตาร์ตแอปเมื่อไฟล์อ่านได้แล้ว</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>รายงานข้อขัดข้องจะปิดอยู่ตลอดเซสชันนี้เพราะไฟล์การตั้งค่าเสียหายตอนเปิดแอป โปรดรีสตาร์ตแอปเพื่อใช้ตัวเลือกของคุณ</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>รายงานข้อขัดข้องจะปิดอยู่ตลอดเซสชันนี้เพราะการตั้งค่านี้ถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>รายงานข้อขัดข้องจะปิดอยู่ตลอดเซสชันนี้เพราะอ่านการตั้งค่าของคุณไม่ได้ตอนเปิดแอป โปรดรีสตาร์ตแอปเพื่อใช้ตัวเลือกที่บันทึกไว้</value></data>
 </root>

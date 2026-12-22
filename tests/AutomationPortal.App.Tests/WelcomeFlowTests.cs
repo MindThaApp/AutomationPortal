@@ -53,6 +53,17 @@ public class WelcomeFlowTests
     }
 
     [Fact]
+    public void SaveCrashChoice_tells_reporter_before_saving_so_a_save_failure_still_stops_reporting()
+    {
+        var order = new List<string>();
+        Assert.Throws<IOException>(() => WelcomeFlow.SaveCrashChoice(
+            false,
+            _ => { order.Add("save"); throw new IOException("locked"); },
+            on => order.Add("reporter:" + on)));
+        Assert.Equal(new[] { "reporter:False", "save" }, order);
+    }
+
+    [Fact]
     public void Try_sample_is_one_text_step_with_only_typed_text_and_a_case_choice()
     {
         var s = TrySample.Create("hello there");

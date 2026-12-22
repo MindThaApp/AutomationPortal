@@ -66,12 +66,37 @@ public sealed class JsonSettingsStore : ISettingsStore
                 break;
         }
         if (LoadError is not null) StoreDiagnostics.Report(LoadError);
-        if (c.Missing && FromBackup() is { } last) return last;
-        if (c.Value is not { } loaded) return new AppSettings { SettingsVersion = AppSettings.CurrentVersion, LibraryUnknown = c.Problem, LibraryFolder = c.Problem == SettingsLoadProblem.Damaged ? LastKnownLibrary() : null };
+        if (c.Missing && FromBackup() is { } last)
+        {
+            SyncCrashOptOut(last);
+            return last;
+        }
+        if (c.Value is not { } loaded)
+        {
+            var backup = c.Problem == SettingsLoadProblem.Damaged ? LastBackup() : null;
+            var optedOut = CrashReportCache.IsOptedOut(_paths.LocalRoot) || backup?.CrashReportsChoice == false;
+            if (optedOut) CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
+            return new AppSettings
+            {
+                SettingsVersion = AppSettings.CurrentVersion,
+                LibraryUnknown = c.Problem,
+                LibraryFolder = backup?.LibraryFolder,
+                CrashReportsChoice = optedOut ? false : null,
+            };
+        }
         // "Can't be read" and "newer" were true for a moment, not for this file; only the person's choice ends the question.
         if (loaded.LibraryUnknown != SettingsLoadProblem.None) loaded.LibraryUnknown = SettingsLoadProblem.Damaged;
+        SyncCrashOptOut(loaded);
         if (Migrate(loaded)) { try { Write(loaded, backup: true); } catch (IOException) { } }
         return loaded;
+    }
+
+    private void SyncCrashOptOut(AppSettings settings)
+    {
+        if (settings.CrashReportsChoice == false)
+            CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
+        else if (CrashReportCache.IsOptedOut(_paths.LocalRoot))
+            settings.CrashReportsChoice = false;
     }
 
     /// <summary>
@@ -100,9 +125,9 @@ public sealed class JsonSettingsStore : ISettingsStore
             || (_current.LibraryUnknown is SettingsLoadProblem.CantRead or SettingsLoadProblem.NewerVersion && again.LibraryUnknown != _current.LibraryUnknown)) _current = again;
     }
 
-    /// <summary>Where the library was before the last change of the settings: worth proposing, not worth relying on.</summary>
-    private string? LastKnownLibrary() =>
-        StoreGuard.Read(_paths.SettingsFile + ".bak", AppSettings.CurrentVersion, r => r.Deserialize<AppSettings>(AutomationPortalJson.Options), VersionProperty).Value?.LibraryFolder;
+    /// <summary>The last good settings before the last change: worth proposing and preserving opt-outs, not worth relying on for the library.</summary>
+    private AppSettings? LastBackup() =>
+        StoreGuard.Read(_paths.SettingsFile + ".bak", AppSettings.CurrentVersion, r => r.Deserialize<AppSettings>(AutomationPortalJson.Options), VersionProperty).Value;
 
     /// <summary>Reads settings.json again after it couldn't be read. True when it is in use now.</summary>
     public bool TryAgain()
@@ -168,8 +193,13 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             // The real file may hold the library location and more; only write once we have actually read it.
             TakeOver();
+            var before = _current.CrashReportsChoice;
             change(_current);
+            if (_current.CrashReportsChoice == false)
+                CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
             if (!_unreadable) Save();
+            if (!_unreadable && _current.CrashReportsChoice == true && before != true)
+                CrashReportCache.SetOptedOut(_paths.LocalRoot, false);
             snapshot = _current;
         }
         Changed?.Invoke(this, snapshot);

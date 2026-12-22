@@ -3813,4 +3813,8 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="RunHistory_Deleted" xml:space="preserve"><value>verwijderd</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>vervangen in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>gewijzigd in {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat het instellingenbestand nu niet kan worden gelezen. Start de app opnieuw zodra het weer leesbaar is.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat het instellingenbestand bij het starten beschadigd was. Start de app opnieuw om je keuze te gebruiken.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat deze instellingen zijn opgeslagen door een nieuwere versie van Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Crashrapporten blijven deze sessie uit omdat je instellingen bij het starten niet konden worden gelezen. Start de app opnieuw om je opgeslagen keuze te gebruiken.</value></data>
 </root>

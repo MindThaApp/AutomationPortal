@@ -145,4 +145,63 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
         AssertEverySettingMatches(expected, disk);
         AssertEverySettingMatches(expected, store.Current);
     }
+
+    [Fact]
+    public void Crash_reports_opt_out_survives_a_damaged_settings_file_without_a_backup()
+    {
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.SendCrashReports = false);
+        Assert.False(File.Exists(Paths.SettingsFile + ".bak"));
+
+        File.WriteAllText(Paths.SettingsFile, "{ not json");
+
+        var afterDamage = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.Damaged, afterDamage.LoadProblem);
+        Assert.False(afterDamage.Current.SendCrashReports);
+        Assert.Equal(false, afterDamage.Current.CrashReportsChoice);
+
+        afterDamage.Update(s => s.Theme = ThemeSetting.Dark);
+
+        var afterSave = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.None, afterSave.LoadProblem);
+        Assert.False(afterSave.Current.SendCrashReports);
+        Assert.Equal(false, afterSave.Current.CrashReportsChoice);
+    }
+
+    [Fact]
+    public void Crash_reports_opt_out_in_backup_survives_a_damaged_settings_file()
+    {
+        Directory.CreateDirectory(Paths.RoamingRoot);
+        var backup = SavedNonDefaults();
+        File.WriteAllText(Paths.SettingsFile + ".bak", AutomationPortalJson.Serialize(backup, indented: true));
+        File.WriteAllText(Paths.SettingsFile, "{ not json");
+
+        var afterDamage = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.Damaged, afterDamage.LoadProblem);
+        Assert.False(afterDamage.Current.SendCrashReports);
+
+        afterDamage.Update(s => s.Theme = ThemeSetting.Light);
+
+        var afterSave = new JsonSettingsStore(Paths);
+        Assert.False(afterSave.Current.SendCrashReports);
+        Assert.Equal(false, afterSave.Current.CrashReportsChoice);
+    }
+
+    [Fact]
+    public void Crash_reports_opt_out_under_real_lock_survives_next_load_and_clears_when_re_enabled()
+    {
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.SendCrashReports = true);
+
+        using (new FileStream(Paths.SettingsFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            Assert.Throws<IOException>(() => store.Update(s => s.SendCrashReports = false));
+        }
+
+        var nextRun = new JsonSettingsStore(Paths);
+        Assert.False(nextRun.Current.SendCrashReports);
+
+        nextRun.Update(s => s.SendCrashReports = true);
+        Assert.True(new JsonSettingsStore(Paths).Current.SendCrashReports);
+    }
 }

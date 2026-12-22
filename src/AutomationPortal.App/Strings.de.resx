@@ -3813,4 +3813,8 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>gelöscht</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersetzt in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>geändert in {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da die Einstellungsdatei gerade nicht gelesen werden kann. Starten Sie die App neu, sobald sie lesbar ist.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da die Einstellungsdatei beim Start beschädigt war. Starten Sie die App neu, um Ihre Wahl zu verwenden.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da diese Einstellungen von einer neueren Version von Automation Portal gespeichert wurden.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Absturzberichte bleiben für diese Sitzung aus, da Ihre Einstellungen beim Start nicht gelesen werden konnten. Starten Sie die App neu, um Ihre gespeicherte Wahl zu verwenden.</value></data>
 </root>

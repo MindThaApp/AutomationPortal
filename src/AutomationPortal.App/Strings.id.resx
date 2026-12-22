@@ -3813,4 +3813,8 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="RunHistory_Deleted" xml:space="preserve"><value>dihapus</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ditimpa di {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>diubah di {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena berkas pengaturan tidak bisa dibaca sekarang. Mulai ulang app setelah berkas bisa dibaca.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena berkas pengaturan rusak saat app dimulai. Mulai ulang app untuk memakai pilihan Anda.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena pengaturan ini disimpan oleh versi Automation Portal yang lebih baru.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Laporan kerusakan tetap nonaktif selama sesi ini karena pengaturan Anda tidak bisa dibaca saat app dimulai. Mulai ulang app untuk memakai pilihan tersimpan Anda.</value></data>
 </root>

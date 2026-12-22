@@ -3813,4 +3813,8 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已刪除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被取代</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被變更</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>由於目前無法讀取設定檔，當機報告在本次工作階段中將保持關閉。檔案可讀取後請重新啟動應用程式。</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>由於啟動時設定檔已損毀，當機報告在本次工作階段中將保持關閉。請重新啟動應用程式以使用您的選擇。</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>由於這些設定是由較新版本的 Automation Portal 所儲存，當機報告在本次工作階段中將保持關閉。</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>由於啟動時無法讀取您的設定，當機報告在本次工作階段中將保持關閉。請重新啟動應用程式以使用您儲存的選擇。</value></data>
 </root>

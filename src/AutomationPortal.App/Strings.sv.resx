@@ -3813,4 +3813,8 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="RunHistory_Deleted" xml:space="preserve"><value>borttagen</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersatt i {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>ändrad i {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom inställningsfilen inte kan läsas just nu. Starta om appen när den går att läsa.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom inställningsfilen var skadad vid start. Starta om appen för att använda ditt val.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom de här inställningarna sparades av en nyare version av Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>Kraschrapporter förblir avstängda under den här sessionen eftersom dina inställningar inte kunde läsas vid start. Starta om appen för att använda ditt sparade val.</value></data>
 </root>

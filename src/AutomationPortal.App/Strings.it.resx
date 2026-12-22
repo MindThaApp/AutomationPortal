@@ -3813,4 +3813,8 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminato</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>sostituito in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificato in {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché il file delle impostazioni non è leggibile ora. Riavvia l’app quando sarà leggibile.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché il file delle impostazioni era danneggiato all’avvio. Riavvia l’app per usare la tua scelta.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché queste impostazioni sono state salvate da una versione più recente di Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>I rapporti di arresto anomalo restano disattivati per questa sessione perché non è stato possibile leggere le impostazioni all’avvio. Riavvia l’app per usare la tua scelta salvata.</value></data>
 </root>

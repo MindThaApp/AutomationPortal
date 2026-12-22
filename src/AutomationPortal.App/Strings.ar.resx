@@ -3813,4 +3813,8 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>حُذف</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>استُبدل في {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>غُيّر في {0}</value></data>
+  <data name="SettingsPage_CrashReports_Reason_CantRead" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لتعذّر قراءة ملف الإعدادات الآن. أعد تشغيل التطبيق عندما يصبح قابلاً للقراءة.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لأن ملف الإعدادات كان تالفاً عند بدء التطبيق. أعد تشغيل التطبيق لاستخدام اختيارك.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_NewerVersion" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لأن هذه الإعدادات حُفظت بإصدار أحدث من Automation Portal.</value></data>
+  <data name="SettingsPage_CrashReports_Reason_BlockedAtStart" xml:space="preserve"><value>تبقى تقارير الأعطال متوقفة طوال هذه الجلسة لتعذّر قراءة إعداداتك عند بدء التطبيق. أعد تشغيل التطبيق لاستخدام اختيارك المحفوظ.</value></data>
 </root>
