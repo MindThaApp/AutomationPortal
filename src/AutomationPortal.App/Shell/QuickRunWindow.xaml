@@ -90,8 +90,8 @@
                 </ListBox.ItemTemplate>
             </ListBox>
             <StackPanel x:Name="EmptyStatePanel" Visibility="Collapsed" Margin="24,18,24,18" HorizontalAlignment="Left">
-                <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" TextWrapping="Wrap"
-                           Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
+                <TextBox x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" Style="{StaticResource SelectableSecondaryText}"
+                         FontSize="{DynamicResource DsFontSizeBody}" />
                 <ui:Button x:Name="EmptyStateAction" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Margin="0,12,0,0" Appearance="Primary" Click="OnEmptyStateAction" />
             </StackPanel>
         </Grid>
@@ -104,21 +104,23 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBox x:Name="AnswerText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" MaxHeight="220"
-                             VerticalScrollBarVisibility="Auto" FontSize="{DynamicResource DsFontSizeBody}" Foreground="{DynamicResource DsTextPrimaryBrush}"
+                    <TextBox x:Name="AnswerText" Style="{StaticResource SelectableText}" MaxHeight="220"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto" FontSize="{DynamicResource DsFontSizeBody}"
                              AutomationProperties.Name="{local:Str QuickRunAnswer_BoxName}" />
-                    <TextBlock x:Name="AnswerPrivacy" Margin="0,6,0,0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap" />
+                    <TextBox x:Name="AnswerPrivacy" Style="{StaticResource SelectableSecondaryText}" Margin="0,6,0,0" FontSize="{DynamicResource DsFontSizeReadable}" />
                 </StackPanel>
                 <ui:Button x:Name="CopyAnswer" Grid.Column="1" Content="{local:Str QuickRunAnswer_Copy}" Icon="{ui:SymbolIcon Copy24}" Appearance="Primary" VerticalAlignment="Top"
                            Margin="12,0,0,0" Click="OnCopyAnswer" ToolTip="{local:Str QuickRunWindow_CopyAnswer_Tip}" AutomationProperties.Name="{local:Str QuickRunAnswer_CopyName}" AutomationProperties.HelpText="{local:Str QuickRunWindow_CopyAnswer_Tip}" />
+                <ui:Button x:Name="CopyErrorDetails" Grid.Column="1" Content="{local:Str SettingsPage_CopyDetails}" Icon="{ui:SymbolIcon Copy20}" Appearance="Secondary" VerticalAlignment="Top"
+                           Margin="12,0,0,0" Visibility="Collapsed" Click="OnCopyErrorDetails" ToolTip="{local:Str SettingsPage_CopyDetails_Tip}" AutomationProperties.Name="{local:Str SettingsPage_CopyDetails}" AutomationProperties.HelpText="{local:Str SettingsPage_CopyDetails_Tip}" />
             </Grid>
         </Border>
 
         <Border Grid.Row="4" Padding="22,9" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DsDividerBrush}">
             <StackPanel>
-                <TextBlock x:Name="StatusLineText" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap"
-                           AutomationProperties.LiveSetting="Polite" />
-                <TextBlock x:Name="Hints" Margin="0,2,0,0" FontSize="{DynamicResource DsFontSizeCaption}" Foreground="{DynamicResource DsTextTertiaryBrush}" TextWrapping="Wrap" />
+                <TextBox x:Name="StatusLineText" Style="{StaticResource SelectableSecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}"
+                         AutomationProperties.LiveSetting="Polite" />
+                <TextBox x:Name="Hints" Style="{StaticResource SelectableText}" Margin="0,2,0,0" FontSize="{DynamicResource DsFontSizeCaption}" Foreground="{DynamicResource DsTextTertiaryBrush}" />
             </StackPanel>
         </Border>
     </Grid>

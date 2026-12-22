@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>無法儲存此捷徑。請再試一次。</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>複製詳細資料</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>複製此問題的技術詳細資料，以便貼到訊息中</value></data>
 </root>

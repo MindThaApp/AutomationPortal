@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>انسخ التفاصيل التقنية لهذه المشكلة للصقها في رسالة</value></data>
 </root>

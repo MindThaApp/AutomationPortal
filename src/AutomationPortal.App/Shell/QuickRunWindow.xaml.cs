@@ -267,12 +267,22 @@ public partial class QuickRunWindow : LightDismissWindow
         CopyAnswer.Visibility = model.CanCopyAnswer ? Visibility.Visible : Visibility.Collapsed;
         CopyAnswer.ToolTip = model.CopyAnswerTooltip;
         AutomationProperties.SetHelpText(CopyAnswer, model.CopyAnswerTooltip);
+        CopyErrorDetails.Visibility = model.State == QuickRunState.AnswerError ? Visibility.Visible : Visibility.Collapsed;
 
         StatusLineText.Text = model.StatusLine;
         StatusLineText.SetResourceReference(
-            TextBlock.ForegroundProperty,
+            Control.ForegroundProperty,
             model.IsCautionStatus ? "DsCautionBrush" : "DsTextSecondaryBrush");
         Hints.Text = model.HintsText;
+    }
+
+    internal void ShowAnswerErrorForTest(string message) => ShowAnswer(message, "", canCopy: false, isAsking: false);
+
+    private void OnCopyErrorDetails(object sender, RoutedEventArgs e)
+    {
+        var details = string.IsNullOrWhiteSpace(AnswerText.Text) ? StatusLineText.Text : AnswerText.Text;
+        try { Clipboard.SetText(details); }
+        catch (Exception ex) { AppLog.Write("Quick Run copy details failed: " + ex.Message); }
     }
 
     private void OnEmptyStateAction(object sender, RoutedEventArgs e)

@@ -231,7 +231,7 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private void ShowHotkeyProblems()
     {
-        void Show(System.Windows.Controls.TextBlock box, string which)
+        void Show(System.Windows.Controls.TextBox box, string which)
         {
             var p = _host.HotkeyProblem(which);
             box.Text = p ?? "";

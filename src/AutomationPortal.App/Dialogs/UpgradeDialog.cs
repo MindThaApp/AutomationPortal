@@ -29,29 +29,18 @@ public static class UpgradeDialog
         var catalogUnavailable = false;
         var trialJustStarted = false;
         var purchaseCompleted = false;
+        var feedbackIsError = false;
         string? feedbackMessage = null;
 
-        var body = new StackPanel();
-        var bodyText = Ui.Text(initialState.BodyMessage, size: 14);
-        body.Children.Add(bodyText);
-
-        var offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
-        body.Children.Add(offers);
-        var catalogBanner = new Wpf.Ui.Controls.InfoBar
-        {
-            Severity = InfoBarSeverity.Informational,
-            IsClosable = true,
-            IsOpen = false,
-            Visibility = Visibility.Collapsed,
-            Margin = new Thickness(0, 10, 0, 0),
-        };
-        AutomationProperties.SetLiveSetting(catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
-        body.Children.Add(catalogBanner);
-        var status = Ui.Text("", secondary: true, size: 13);
-        status.Margin = new Thickness(0, 10, 0, 0);
-        status.Visibility = Visibility.Collapsed;
-        AutomationProperties.SetLiveSetting(status, System.Windows.Automation.AutomationLiveSetting.Polite);
-        body.Children.Add(status);
+        var body = BuildContent(
+            initialState.BodyMessage,
+            out var bodyText,
+            out var offers,
+            out var catalogBanner,
+            out var catalogBannerText,
+            out var status,
+            out var statusCopyDetails,
+            onDismissCatalog: () => { catalogUnavailable = false; });
 
         var dlg = new FlowDialog(initialState.Title, body, primaryText: null, secondaryText: initialState.SecondaryButtonText, width: 500);
         _open = dlg;
@@ -70,12 +59,13 @@ public static class UpgradeDialog
             bodyText.Text = viewState.BodyMessage;
             dlg.SetSecondaryText(viewState.SecondaryButtonText);
 
-            catalogBanner.Message = viewState.CatalogBannerMessage ?? "";
+            catalogBannerText.Text = viewState.CatalogBannerMessage ?? "";
             catalogBanner.Visibility = viewState.ShowCatalogBanner ? Visibility.Visible : Visibility.Collapsed;
-            catalogBanner.IsOpen = viewState.ShowCatalogBanner;
 
             status.Text = viewState.FeedbackLine ?? "";
+            status.SetResourceReference(Control.ForegroundProperty, feedbackIsError ? "DsCriticalBrush" : "DsTextSecondaryBrush");
             status.Visibility = viewState.ShowFeedbackLine ? Visibility.Visible : Visibility.Collapsed;
+            statusCopyDetails.Visibility = viewState.ShowFeedbackLine && feedbackIsError ? Visibility.Visible : Visibility.Collapsed;
 
             offers.Children.Clear();
             var actionButtons = new List<System.Windows.Controls.Primitives.ButtonBase>();
@@ -96,12 +86,13 @@ public static class UpgradeDialog
                     catalogUnavailable = false;
                     var started = plan.StartTrial();
                     trialJustStarted = started;
+                    feedbackIsError = !started;
                     feedbackMessage = Strings.Get(started ? "Trial_Started" : "Trial_StartFailed");
                     Apply();
                 };
                 trialRow.Children.Add(start);
                 actionButtons.Add(start);
-                trialRow.Children.Add(Ui.Text(Strings.Get("Trial_StartNote"), secondary: true, size: 13));
+                trialRow.Children.Add(Ui.Selectable(Strings.Get("Trial_StartNote"), secondary: true, size: 13));
                 offers.Children.Add(trialRow);
             }
 
@@ -110,7 +101,7 @@ public static class UpgradeDialog
                 foreach (var offerItem in viewState.OfferItems)
                 {
                     var row = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
-                    row.Children.Add(Ui.Text(offerItem.Blurb, secondary: true, size: 13));
+                    row.Children.Add(Ui.Selectable(offerItem.Blurb, secondary: true, size: 13));
                     var button = new Wpf.Ui.Controls.Button
                     {
                         Content = offerItem.BuyLabel,
@@ -125,6 +116,7 @@ public static class UpgradeDialog
                     {
                         isBuying = true;
                         catalogUnavailable = false;
+                        feedbackIsError = false;
                         feedbackMessage = null;
                         Apply();
                         var reply = await plan.BuyAsync(selectedOffer, new WindowInteropHelper(dlg).Handle);
@@ -132,11 +124,13 @@ public static class UpgradeDialog
                         if (reply.Status == PurchaseStatus.CatalogUnavailable)
                         {
                             catalogUnavailable = true;
+                            feedbackIsError = false;
                             feedbackMessage = null;
                         }
                         else
                         {
                             catalogUnavailable = false;
+                            feedbackIsError = reply.Status is not (PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased or PurchaseStatus.NotPurchased);
                             feedbackMessage = PlanText.PurchaseLine(reply);
                         }
                         if (reply.Status is PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased)
@@ -152,6 +146,10 @@ public static class UpgradeDialog
             SetEnabled(offers, viewState.AreOffersEnabled);
             AutomationPortal.Editor.UI.AccessKeys.Apply(actionButtons);
         }
+
+        // Wire dismiss so it also re-evaluates the view state.
+        if (catalogBanner.Child is Grid g && g.Children.OfType<Wpf.Ui.Controls.Button>().FirstOrDefault(b => Grid.GetColumn(b) == 2) is { } dismiss)
+            dismiss.Click += (_, _) => Apply();
 
         Apply();
         EventHandler onChanged = (_, _) => dlg.Dispatcher.BeginInvoke(() => { if (dlg.IsVisible && !isBuying) Apply(); });
@@ -186,6 +184,44 @@ public static class UpgradeDialog
             TrialJustStarted: trialJustStarted,
             PurchaseCompleted: purchaseCompleted,
             FeedbackMessage: feedbackMessage));
+    }
+
+    internal static StackPanel BuildContent(
+        string initialBodyMessage,
+        out System.Windows.Controls.TextBox bodyText,
+        out StackPanel offers,
+        out Border catalogBanner,
+        out System.Windows.Controls.TextBox catalogBannerText,
+        out System.Windows.Controls.TextBox status,
+        out Wpf.Ui.Controls.Button statusCopyDetails,
+        Action? onDismissCatalog = null)
+    {
+        var body = new StackPanel();
+        bodyText = Ui.Selectable(initialBodyMessage, size: 14);
+        body.Children.Add(bodyText);
+
+        offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
+        body.Children.Add(offers);
+
+        (catalogBanner, catalogBannerText, _) = Ui.ProblemBanner(
+            onDismiss: onDismissCatalog ?? (() => { }),
+            critical: true);
+        catalogBanner.Margin = new Thickness(0, 10, 0, 0);
+        body.Children.Add(catalogBanner);
+
+        var statusBox = Ui.Selectable("", secondary: true, size: 13);
+        statusBox.Margin = new Thickness(0, 10, 0, 0);
+        statusBox.Visibility = Visibility.Collapsed;
+        AutomationProperties.SetLiveSetting(statusBox, System.Windows.Automation.AutomationLiveSetting.Polite);
+        status = statusBox;
+        body.Children.Add(statusBox);
+
+        statusCopyDetails = Ui.CopyDetailsButton(() => statusBox.Text);
+        statusCopyDetails.HorizontalAlignment = HorizontalAlignment.Left;
+        statusCopyDetails.Margin = new Thickness(0, 6, 0, 0);
+        statusCopyDetails.Visibility = Visibility.Collapsed;
+        body.Children.Add(statusCopyDetails);
+        return body;
     }
 
     private static void SetEnabled(Panel panel, bool on) => panel.IsEnabled = on;

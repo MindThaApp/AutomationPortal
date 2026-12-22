@@ -21,8 +21,8 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str RunHistoryPage_RunHistory}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
-                <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
-                <TextBlock x:Name="TimeSavedText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" Visibility="Collapsed" />
+                <TextBox x:Name="SubtitleText" Style="{StaticResource SelectableSecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
+                <TextBox x:Name="TimeSavedText" Style="{StaticResource SelectableSecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" Visibility="Collapsed" />
             </StackPanel>
             <WrapPanel x:Name="FilterBar" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
                 <ui:TextBox x:Name="FilterBox" MinWidth="150" MaxWidth="200" Margin="0,2,8,2" PlaceholderText="{local:Str RunHistoryPage_SearchByName}" AutomationProperties.Name="{local:Str RunHistoryPage_SearchByName}" Icon="{ui:SymbolIcon Search20}" TextChanged="OnFilterChanged" ToolTipService.ShowOnDisabled="True" />

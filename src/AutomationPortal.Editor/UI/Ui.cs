@@ -39,6 +39,43 @@ internal static class Ui
         return t;
     }
 
+    public static System.Windows.Controls.TextBox Selectable(string text, string fgKey = Primary, double size = 14, FontWeight? weight = null, bool wrap = true, bool tabStop = false)
+    {
+        var t = new System.Windows.Controls.TextBox
+        {
+            Text = text,
+            IsReadOnly = true,
+            IsTabStop = tabStop,
+            IsUndoEnabled = false,
+            FontSize = size,
+            FontWeight = weight ?? FontWeights.Normal,
+            TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
+            BorderThickness = new Thickness(0),
+            Background = Brushes.Transparent,
+            Padding = new Thickness(0),
+            FocusVisualStyle = null,
+            VerticalAlignment = VerticalAlignment.Center,
+            Style = null,
+        };
+        t.SetResourceReference(Control.ForegroundProperty, fgKey);
+        return t;
+    }
+
+    public static Wpf.Ui.Controls.Button CopyDetailsButton(Func<string> getText)
+    {
+        var label = Strings.Get("ResultsDrawer_CopyDetails");
+        var tip = Strings.Get("ResultsDrawer_CopyDetails_Tip");
+        var b = TextButton(label, () =>
+        {
+            try { Clipboard.SetText(getText()); }
+            catch (Exception ex) when (ex is System.Runtime.InteropServices.ExternalException or InvalidOperationException) { }
+        }, SymbolRegular.Copy20);
+        b.ToolTip = tip;
+        System.Windows.Automation.AutomationProperties.SetName(b, label);
+        System.Windows.Automation.AutomationProperties.SetHelpText(b, tip);
+        return b;
+    }
+
     public static SymbolIcon Icon(string name, double size = 16, string? fgKey = null)
     {
         var icon = new SymbolIcon { Symbol = IconNames.Resolve(name), FontSize = size, VerticalAlignment = VerticalAlignment.Center };

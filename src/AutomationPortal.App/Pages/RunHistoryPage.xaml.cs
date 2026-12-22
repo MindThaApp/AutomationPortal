@@ -237,13 +237,13 @@ public partial class RunHistoryPage : UserControl, IAppPage
         var head = new StackPanel { Orientation = Orientation.Horizontal };
         head.Children.Add(new SymbolIcon(row.StatusSymbol) { FontSize = 30, Foreground = row.StatusBrush, Margin = new Thickness(0, 0, 12, 0) });
         var titles = new StackPanel();
-        titles.Children.Add(Ui.Text(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
-        var meta = Ui.Text($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13);
+        titles.Children.Add(Ui.Selectable(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
+        var meta = Ui.Selectable($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13);
         System.Windows.Documents.Typography.SetNumeralAlignment(meta, FontNumeralAlignment.Tabular);
         titles.Children.Add(meta);
         head.Children.Add(titles);
         DetailsPanel.Children.Add(head);
-        var src = Ui.Text(row.SourceText, secondary: true, size: 12);
+        var src = Ui.Selectable(row.SourceText, secondary: true, size: 12);
         src.Margin = new Thickness(0, 6, 0, 0);
         DetailsPanel.Children.Add(src);
         DetailsPanel.Children.Add(BuildActions(r));
@@ -252,7 +252,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         // Problem
         if (r.Status == RunStatus.Failed && !string.IsNullOrWhiteSpace(r.ErrorMessage))
         {
-            var err = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(r.ErrorMessage!, size: 14) };
+            var err = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Selectable(r.ErrorMessage!, size: 14, tabStop: true) };
             err.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
             DetailsPanel.Children.Add(err);
         }
@@ -263,14 +263,14 @@ public partial class RunHistoryPage : UserControl, IAppPage
         if (!string.IsNullOrWhiteSpace(r.OutputPreview))
         {
             DetailsPanel.Children.Add(Heading("Result"));
-            var box = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(r.OutputPreview, size: 13) };
+            var box = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Selectable(r.OutputPreview, size: 13, tabStop: true) };
             box.SetResourceReference(Border.BackgroundProperty, "ControlFillColorDefaultBrush");
             DetailsPanel.Children.Add(box);
         }
 
         // Steps
         DetailsPanel.Children.Add(Heading(r.Steps.Count == 0 ? "Steps" : $"Steps ({r.Steps.Count})"));
-        if (r.Steps.Count == 0) DetailsPanel.Children.Add(Ui.Text("No steps were recorded for this run.", secondary: true, size: 13));
+        if (r.Steps.Count == 0) DetailsPanel.Children.Add(Ui.Selectable("No steps were recorded for this run.", secondary: true, size: 13));
         var n = 0;
         foreach (var s in r.Steps)
         {
@@ -328,7 +328,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
         var panel = new StackPanel();
         panel.Children.Add(Heading(Strings.Get("RunHistoryPage_FilesChanged")));
-        var summary = Ui.Text(char.ToUpperInvariant(RunResultText.Summary(changes)[0]) + RunResultText.Summary(changes)[1..] + ".", secondary: true, size: 12);
+        var summary = Ui.Selectable(char.ToUpperInvariant(RunResultText.Summary(changes)[0]) + RunResultText.Summary(changes)[1..] + ".", secondary: true, size: 12);
         summary.Margin = new Thickness(0, -4, 0, 6);
         panel.Children.Add(summary);
         var (shown, more) = RunHistoryGrouping.FileRows(changes, 4);
@@ -338,11 +338,9 @@ public partial class RunHistoryPage : UserControl, IAppPage
             g.ColumnDefinitions.Add(new ColumnDefinition());
             g.ColumnDefinitions.Add(new ColumnDefinition());
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var name = Ui.Text(row.Name, size: 13);
-            name.TextTrimming = TextTrimming.CharacterEllipsis;
+            var name = Ui.Selectable(row.Name, size: 13);
             g.Children.Add(name);
-            var what = Ui.Text(row.What, secondary: true, size: 13);
-            what.TextTrimming = TextTrimming.CharacterEllipsis;
+            var what = Ui.Selectable(row.What, secondary: true, size: 13);
             what.Margin = new Thickness(8, 0, 8, 0);
             Grid.SetColumn(what, 1);
             g.Children.Add(what);
@@ -354,7 +352,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
             g.Children.Add(show);
             panel.Children.Add(g);
         }
-        if (more > 0) panel.Children.Add(Ui.Text($"and {more} more", secondary: true, size: 12));
+        if (more > 0) panel.Children.Add(Ui.Selectable($"and {more} more", secondary: true, size: 12));
         return panel;
     }
 
@@ -419,21 +417,20 @@ public partial class RunHistoryPage : UserControl, IAppPage
         grid.Children.Add(chip);
 
         var text = new StackPanel();
-        var title = Ui.Text($"{number}. {(string.IsNullOrWhiteSpace(s.Title) ? info?.Title ?? s.ActionId : s.Title)}", weight: FontWeights.SemiBold);
+        var title = Ui.Selectable($"{number}. {(string.IsNullOrWhiteSpace(s.Title) ? info?.Title ?? s.ActionId : s.Title)}", weight: FontWeights.SemiBold);
         text.Children.Add(title);
         if (failedStep && !string.IsNullOrWhiteSpace(s.Error))
         {
-            var e = Ui.Text(s.Error!, size: 13);
-            e.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var e = Ui.Selectable(s.Error!, size: 13, fgKey: "DsCriticalBrush", tabStop: true);
             text.Children.Add(e);
         }
         else if (!string.IsNullOrWhiteSpace(s.OutputPreview))
-            text.Children.Add(Ui.Text(s.OutputPreview, secondary: true, size: 12));
+            text.Children.Add(Ui.Selectable(s.OutputPreview, secondary: true, size: 12));
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
         var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-        var durText = AutomationPortal.Editor.RtlLayout.KeepLtr(Ui.Text(HistoryRowVm.FriendlyDuration(s.DurationMs), secondary: true, size: 12));
+        var durText = AutomationPortal.Editor.RtlLayout.KeepLtr(Ui.Selectable(HistoryRowVm.FriendlyDuration(s.DurationMs), secondary: true, size: 12, wrap: false));
         System.Windows.Documents.Typography.SetNumeralAlignment(durText, FontNumeralAlignment.Tabular);
         right.Children.Add(durText);
         var mark = new SymbolIcon(failedStep ? SymbolRegular.DismissCircle20 : SymbolRegular.CheckmarkCircle20) { FontSize = 18, Margin = new Thickness(10, 0, 0, 0) };

@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Não foi possível salvar este atalho. Tente novamente.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Copiar detalhes</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Copie os detalhes técnicos deste problema para colar em uma mensagem</value></data>
 </root>

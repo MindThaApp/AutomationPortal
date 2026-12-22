@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać tego skrótu. Spróbuj ponownie.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Kopiuj szczegóły</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Skopiuj szczegóły techniczne tego problemu, aby wkleić je do wiadomości</value></data>
 </root>

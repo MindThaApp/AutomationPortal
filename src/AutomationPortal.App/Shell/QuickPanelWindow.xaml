@@ -22,7 +22,7 @@
 
         <StackPanel Grid.Row="0" Margin="4,0,4,8">
             <TextBlock Text="{local:Str QuickPanelWindow_Pinned}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock x:Name="StatusLineText" Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBox x:Name="StatusLineText" Style="{StaticResource SelectableSecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420">

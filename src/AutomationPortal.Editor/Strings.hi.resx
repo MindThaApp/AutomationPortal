@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>यह शॉर्टकट सहेजा नहीं जा सका। फिर से कोशिश करें।</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>इस समस्या का तकनीकी विवरण कॉपी करें ताकि संदेश में चिपका सकें</value></data>
 </root>

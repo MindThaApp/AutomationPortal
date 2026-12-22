@@ -197,26 +197,26 @@ public partial class GalleryPage : UserControl, IAppPage
         head.ColumnDefinitions.Add(new ColumnDefinition());
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         head.Children.Add(Ui.Chip(t.Icon, t.Color, 36, 18));
-        var name = Ui.Text(t.Title, size: 15, weight: FontWeights.SemiBold);
+        var name = Ui.Selectable(t.Title, size: 15, weight: FontWeights.SemiBold);
         name.Margin = new Thickness(12, 0, 8, 0);
         name.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(name, 1);
         head.Children.Add(name);
-        var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 2, 8, 2), VerticalAlignment = VerticalAlignment.Center, Child = Ui.Text(t.Badge, size: 13) };
+        var badge = new Border { CornerRadius = AutomationPortal.Editor.Radius.Card, Padding = new Thickness(8, 2, 8, 2), VerticalAlignment = VerticalAlignment.Center, Child = Ui.Selectable(t.Badge, size: 13, wrap: false) };
         badge.SetResourceReference(Border.BackgroundProperty, t.ChangesFiles && t.Badge == "Changes files" ? "DsCautionBackgroundBrush" : "DsHoverBrush");
         Grid.SetColumn(badge, 2);
         head.Children.Add(badge);
         stack.Children.Add(head);
 
-        var summary = Ui.Text(t.Summary, secondary: true, size: 13);
+        var summary = Ui.Selectable(t.Summary, secondary: true, size: 13);
         summary.Margin = new Thickness(0, 10, 0, 10);
         stack.Children.Add(summary);
 
         var story = new StackPanel();
-        story.Children.Add(Ui.Text(Strings.Get("GalleryPage_WhatItWillDo"), size: 13, weight: FontWeights.SemiBold));
+        story.Children.Add(Ui.Selectable(Strings.Get("GalleryPage_WhatItWillDo"), size: 13, weight: FontWeights.SemiBold));
         for (var i = 0; i < t.Story.Count; i++)
         {
-            var line = Ui.Text($"{i + 1}  {t.Story[i]}", size: 13);
+            var line = Ui.Selectable($"{i + 1}  {t.Story[i]}", size: 13);
             line.Margin = new Thickness(0, 4, 0, 0);
             story.Children.Add(line);
         }
@@ -270,8 +270,8 @@ public partial class GalleryPage : UserControl, IAppPage
         head.ColumnDefinitions.Add(new ColumnDefinition());
         head.Children.Add(Ui.Chip(s.Icon, s.Color, 56, 28));
         var titles = new StackPanel { Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        titles.Children.Add(Ui.Text(s.Name, size: 22, weight: FontWeights.SemiBold));
-        if (!string.IsNullOrWhiteSpace(s.Description)) titles.Children.Add(Ui.Text(s.Description!, secondary: true, size: 14));
+        titles.Children.Add(Ui.Selectable(s.Name, size: 22, weight: FontWeights.SemiBold));
+        if (!string.IsNullOrWhiteSpace(s.Description)) titles.Children.Add(Ui.Selectable(s.Description!, secondary: true, size: 14));
         Grid.SetColumn(titles, 1);
         head.Children.Add(titles);
         body.Children.Add(head);
@@ -280,7 +280,7 @@ public partial class GalleryPage : UserControl, IAppPage
         if (warnings.Count > 0)
         {
             var kinds = warnings.Select(w => w.Kind == ImportWarningKind.Unknown ? $"{w.ActionId} (not available on this PC)" : w.Describe()).Distinct();
-            var warn = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(12, 10, 12, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text("Heads up: this shortcut includes " + string.Join(", ", kinds) + ".", size: 13) };
+            var warn = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(12, 10, 12, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Selectable("Heads up: this shortcut includes " + string.Join(", ", kinds) + ".", size: 13) };
             warn.SetResourceReference(Border.BackgroundProperty, "DsCautionBackgroundBrush");
             body.Children.Add(warn);
         }
@@ -290,7 +290,7 @@ public partial class GalleryPage : UserControl, IAppPage
         stepsHeading.Margin = new Thickness(0, 20, 0, 8);
         body.Children.Add(stepsHeading);
         var steps = s.Actions.Where(a => a.Flow is null or { Role: FlowRole.Start }).ToList();
-        if (steps.Count == 0) body.Children.Add(Ui.Text("This shortcut has no steps yet.", secondary: true));
+        if (steps.Count == 0) body.Children.Add(Ui.Selectable("This shortcut has no steps yet.", secondary: true));
         var n = 0;
         foreach (var a in steps)
         {
@@ -303,9 +303,9 @@ public partial class GalleryPage : UserControl, IAppPage
             chip.VerticalAlignment = VerticalAlignment.Top;
             row.Children.Add(chip);
             var text = new StackPanel { Margin = new Thickness(12, 0, 0, 0) };
-            text.Children.Add(Ui.Text(d?.Title ?? Strings.Get("GalleryPage_UnknownStep"), weight: FontWeights.SemiBold, size: 14));
+            text.Children.Add(Ui.Selectable(d?.Title ?? Strings.Get("GalleryPage_UnknownStep"), weight: FontWeights.SemiBold, size: 14));
             if (d is not null && d.Summary.Length > 0)
-                text.Children.Add(Ui.Text(Logic.AutomationSentence.RenderSummary(d.SummarySegments, d.Parameters, a.Parameters), secondary: true, size: 12));
+                text.Children.Add(Ui.Selectable(Logic.AutomationSentence.RenderSummary(d.SummarySegments, d.Parameters, a.Parameters), secondary: true, size: 12));
             Grid.SetColumn(text, 1);
             row.Children.Add(text);
             body.Children.Add(row);

@@ -170,6 +170,11 @@ public partial class AutomationsPage : UserControl, IAppPage
             StatusBannerIcon.SetResourceReference(Control.ForegroundProperty, fgKey);
             StatusBannerIcon.Symbol = icon;
             StatusBannerActionButton.Icon = new SymbolIcon(actionIcon);
+            StatusBannerCopyDetailsButton.Visibility = model.BannerSeverity == AutomationsBannerSeverity.Critical ? Visibility.Visible : Visibility.Collapsed;
+        }
+        else
+        {
+            StatusBannerCopyDetailsButton.Visibility = Visibility.Collapsed;
         }
 
         EmptyReveal.Set(EmptyState, model.ShowEmptyState);
@@ -243,33 +248,36 @@ public partial class AutomationsPage : UserControl, IAppPage
             sentence.Inlines.Add(run);
         }
         text.Children.Add(sentence);
-        if (model.ConditionsText.Length > 0) text.Children.Add(Ui.Text(model.ConditionsText, secondary: true, size: 12));
+        if (model.ConditionsText.Length > 0) text.Children.Add(Ui.Selectable(model.ConditionsText, secondary: true, size: 12));
 
         var last = recent.FirstOrDefault(r => r.ShortcutId == a.ShortcutId);
         var (ranCount, ranLast) = RanTimes.For(a.ShortcutId, all);
         var lastLine = AutomationSentence.LastRunText(a.LastRun ?? (last is { Status: RunStatus.Succeeded or RunStatus.Failed } ? last.Started : null), DateTimeOffset.Now);
-        var lastTb = Ui.Text(lastLine, secondary: true, size: 12);
+        var lastTb = Ui.Selectable(lastLine, secondary: true, size: 12);
         System.Windows.Documents.Typography.SetNumeralAlignment(lastTb, FontNumeralAlignment.Tabular);
         text.Children.Add(lastTb);
         if (RanTimes.Text(ranCount, ranLast, DateTimeOffset.Now) is { } ranLine)
         {
-            var ranTb = Ui.Text(ranLine, secondary: true, size: 12);
+            var ranTb = Ui.Selectable(ranLine, secondary: true, size: 12);
             System.Windows.Documents.Typography.SetNumeralAlignment(ranTb, FontNumeralAlignment.Tabular);
             text.Children.Add(ranTb);
         }
         if (last is { Status: RunStatus.Failed, ErrorMessage: { Length: > 0 } err } && (a.LastRun is null || last.Started >= a.LastRun.Value.AddMinutes(-1)))
         {
-            var e = Ui.Text("The last run didn't finish: " + err, size: 12);
-            e.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var e = Ui.Selectable("The last run didn't finish: " + err, size: 12, fgKey: "DsCriticalBrush");
             text.Children.Add(e);
-            text.Children.Add(FixButton(Strings.Get("AutomationsPage_SeeWhatHappened"), SymbolRegular.History24, () => _host.OpenRunHistory(last.RunId)));
+            var rowActions = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+            var fix = FixButton(Strings.Get("AutomationsPage_SeeWhatHappened"), SymbolRegular.History24, () => _host.OpenRunHistory(last.RunId));
+            fix.Margin = new Thickness(0, 0, 8, 0);
+            rowActions.Children.Add(fix);
+            rowActions.Children.Add(Ui.CopyDetailsButton(() => e.Text));
+            text.Children.Add(rowActions);
         }
         if (!a.Enabled && a.PausedReason is { Length: > 0 } paused)
         {
             var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
-            var p = Ui.Text("Paused: " + paused, size: 12);
+            var p = Ui.Selectable("Paused: " + paused, size: 12, fgKey: "DsCautionBrush");
             p.VerticalAlignment = VerticalAlignment.Center;
-            p.SetResourceReference(TextBlock.ForegroundProperty, "DsCautionBrush");
             var resume = new Wpf.Ui.Controls.Button { Content = "Resume", Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(10, 0, 0, 0),
                 ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationBack") };
             resume.Click += (_, _) => SetEnabled(a, true);
@@ -280,20 +288,24 @@ public partial class AutomationsPage : UserControl, IAppPage
         var status = _host.TriggerHost.Automations.GetStatus(a.Id);
         if (status.Error is { Length: > 0 })
         {
-            var err2 = Ui.Text("Problem: " + status.Error, size: 12);
-            err2.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var err2 = Ui.Selectable("Problem: " + status.Error, size: 12, fgKey: "DsCriticalBrush");
             text.Children.Add(err2);
-            text.Children.Add(FixButton(Strings.Get("AutomationsPage_EditAutomation"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerError)));
+            var rowActions = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+            var fix = FixButton(Strings.Get("AutomationsPage_EditAutomation"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerError));
+            fix.Margin = new Thickness(0, 0, 8, 0);
+            rowActions.Children.Add(fix);
+            rowActions.Children.Add(Ui.CopyDetailsButton(() => err2.Text));
+            text.Children.Add(rowActions);
         }
-        else if (status.LastSkipReason is { Length: > 0 }) text.Children.Add(Ui.Text("Skipped last time: " + status.LastSkipReason, secondary: true, size: 12));
+        else if (status.LastSkipReason is { Length: > 0 }) text.Children.Add(Ui.Selectable("Skipped last time: " + status.LastSkipReason, secondary: true, size: 12));
         if (model.TriggerMissing)
         {
-            text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_ThisAutomationCantRun"), secondary: true, size: 12));
+            text.Children.Add(Ui.Selectable(Strings.Get("AutomationsPage_ThisAutomationCantRun"), secondary: true, size: 12));
             text.Children.Add(FixButton(Strings.Get("AutomationsPage_PickAnotherTrigger"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerMissing)));
         }
         if (model.ShortcutMissing)
         {
-            text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_TheShortcutItRuns"), secondary: true, size: 12));
+            text.Children.Add(Ui.Selectable(Strings.Get("AutomationsPage_TheShortcutItRuns"), secondary: true, size: 12));
             text.Children.Add(FixButton(Strings.Get("AutomationsPage_ChooseAnotherShortcut"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.ShortcutMissing)));
         }
         Grid.SetColumn(text, 1);
@@ -440,8 +452,27 @@ public partial class AutomationsPage : UserControl, IAppPage
         TestIcon.SetResourceReference(Control.ForegroundProperty, failed ? "DsCriticalBrush" : success ? "DsSuccessBrush" : "DsTextSecondaryBrush");
         TestBar.SetResourceReference(Border.BackgroundProperty, failed ? "DsCriticalBackgroundBrush" : success ? "DsSuccessBackgroundBrush" : "DsCardBrush");
         TestDetails.Visibility = result is not null && !running ? Visibility.Visible : Visibility.Collapsed;
+        TestCopyDetails.Visibility = failed ? Visibility.Visible : Visibility.Collapsed;
         TestBar.Visibility = Visibility.Visible;
     }
+
+    private void OnStatusBannerCopyDetails(object sender, RoutedEventArgs e)
+    {
+        try { Clipboard.SetText(StatusBannerText.Text); }
+        catch (Exception ex) { AppLog.Write("Copy details failed: " + ex.Message); }
+    }
+
+    private void OnTestCopyDetails(object sender, RoutedEventArgs e)
+    {
+        var details = string.IsNullOrWhiteSpace(TestMessage.Text)
+            ? TestTitle.Text
+            : TestTitle.Text + Environment.NewLine + TestMessage.Text;
+        try { Clipboard.SetText(details); }
+        catch (Exception ex) { AppLog.Write("Copy details failed: " + ex.Message); }
+    }
+
+    internal void ShowTestFailureForTest(string title, string message) =>
+        ShowTest(title, message, null, SymbolRegular.ErrorCircle24, failed: true);
 
     private void OnTestDetails(object sender, RoutedEventArgs e) => _host.OpenRunHistory(_testResult?.RunId);
     private void OnDismissTest(object sender, RoutedEventArgs e) => TestBar.Visibility = Visibility.Collapsed;

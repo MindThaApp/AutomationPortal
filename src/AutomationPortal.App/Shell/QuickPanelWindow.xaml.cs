@@ -118,7 +118,7 @@ public partial class QuickPanelWindow : LightDismissWindow
 
         StatusLineText.Text = model.StatusLine;
         StatusLineText.SetResourceReference(
-            System.Windows.Controls.TextBlock.ForegroundProperty,
+            System.Windows.Controls.Control.ForegroundProperty,
             model.IsCautionStatus ? "DsCautionBrush" : "DsTextSecondaryBrush");
 
         TileList.Visibility = model.ShowTileList ? Visibility.Visible : Visibility.Collapsed;

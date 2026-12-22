@@ -561,6 +561,18 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private void OnSeeDetails(object sender, RoutedEventArgs e) => _host.OpenRunHistory(_barRunId);
 
+    private void OnCopyResultDetails(object sender, RoutedEventArgs e)
+    {
+        var details = string.IsNullOrWhiteSpace(ResultMessage.Text)
+            ? ResultTitle.Text
+            : ResultTitle.Text + Environment.NewLine + ResultMessage.Text;
+        try { Clipboard.SetText(details); }
+        catch (Exception ex) { AppLog.Write("Copy details failed: " + ex.Message); }
+    }
+
+    internal void ShowErrorBarForTest(string title, string message, string? runId = null) =>
+        ShowBar(BarLook.Problem, title, message, null, runId);
+
     private void OnDismissResult(object sender, RoutedEventArgs e)
     {
         _barToken++;
@@ -596,6 +608,7 @@ public partial class LibraryPage : UserControl, IAppPage
         ResultHotkey.Visibility = offerHotkey is null ? Visibility.Collapsed : Visibility.Visible;
         _barRunId = runId;
         ResultDetails.Visibility = runId is null ? Visibility.Collapsed : Visibility.Visible;
+        ResultCopyDetails.Visibility = look == BarLook.Problem ? Visibility.Visible : Visibility.Collapsed;
         RevealBar();
         // A successful result closes itself; a problem stays until dismissed.
         hideAfter ??= look == BarLook.Done ? SuccessBarTime : null;

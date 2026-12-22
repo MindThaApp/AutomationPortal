@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossibile salvare questa scorciatoia. Riprova.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Copia dettagli</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Copia i dettagli tecnici di questo problema per incollarli in un messaggio</value></data>
 </root>

@@ -17,8 +17,7 @@ public static class Prompts
         var body = new StackPanel();
         var box = new Wpf.Ui.Controls.TextBox { Text = initial, PlaceholderText = placeholder ?? "" };
         body.Children.Add(Ui.Labeled(label, box, bottom: 4));
-        var error = Ui.Text("", size: 12);
-        error.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+        var error = Ui.Selectable("", size: 12, fgKey: "DsCriticalBrush");
         error.Visibility = Visibility.Collapsed;
         body.Children.Add(error);
 
@@ -39,7 +38,7 @@ public static class Prompts
     public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string okText = "OK", bool danger = false, string cancelText = "Cancel")
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
+        body.Children.Add(Ui.Selectable(message));
         var dlg = new FlowDialog(title, body, okText, cancelText, width: 440, danger: danger);
         return dlg.ShowTopmostAsync(default, owner);
     }
@@ -54,23 +53,22 @@ public static class Prompts
     public static async Task<CallerDecision> AskCallerAsync(CallerPrompt prompt, TimeSpan timeout, CancellationToken ct, Action? manage = null)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(prompt.Question, size: 16, weight: FontWeights.SemiBold));
+        body.Children.Add(Ui.Selectable(prompt.Question, size: 16, weight: FontWeights.SemiBold));
 
         var badge = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 2, 8, 2), Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
-            Child = Ui.Text(ShortcutEffects.Badge(prompt.Effect), size: 12) };
+            Child = Ui.Selectable(ShortcutEffects.Badge(prompt.Effect), size: 12) };
         badge.SetResourceReference(Border.BackgroundProperty, prompt.Effect == ShortcutEffect.ChangesFiles ? "DsCautionBackgroundBrush" : "DsHoverBrush");
         body.Children.Add(badge);
 
         void Line(string text, double top = 6)
         {
-            var line = Ui.Text(text);
+            var line = Ui.Selectable(text);
             line.Margin = new Thickness(0, top, 0, 0);
             body.Children.Add(line);
         }
         void Box(string text)
         {
-            var block = Ui.Text(text, secondary: true, size: 12);
-            block.TextWrapping = TextWrapping.Wrap;
+            var block = Ui.Selectable(text, secondary: true, size: 12);
             var scroll = new ScrollViewer { Content = block, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 4, 0, 0) };
             body.Children.Add(scroll);
         }
@@ -117,7 +115,7 @@ public static class Prompts
     public static async Task<(bool Run, bool Remember)> AskLinkAsync(string message, bool offerRemember)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
+        body.Children.Add(Ui.Selectable(message));
         var remember = new CheckBox { Content = Strings.Get("Prompts_DontAskAgainFor"), Margin = new Thickness(0, 14, 0, 0) };
         if (offerRemember) body.Children.Add(remember);
         var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, "Run", "Don't run", width: 480);
@@ -127,11 +125,25 @@ public static class Prompts
         return (ok, ok && offerRemember && remember.IsChecked == true);
     }
 
-    public static Task MessageAsync(Window? owner, string title, string message, string okText = "OK")
+    internal static FlowDialog BuildMessageDialog(string title, string message, string okText = "OK", bool copyDetails = true)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
+        body.Children.Add(Ui.Selectable(message, tabStop: true));
         var dlg = new FlowDialog(title, body, okText, null, width: 440);
-        return dlg.ShowTopmostAsync(default, owner);
+        if (copyDetails)
+        {
+            var copy = dlg.AddLeftButton(Strings.Get("SettingsPage_CopyDetails"), () =>
+            {
+                try { Clipboard.SetText(string.IsNullOrWhiteSpace(title) ? message : title + Environment.NewLine + Environment.NewLine + message); }
+                catch (Exception ex) { AppLog.Write("Copy details failed: " + ex.Message); }
+            });
+            copy.ToolTip = Strings.Get("SettingsPage_CopyDetails_Tip");
+            System.Windows.Automation.AutomationProperties.SetName(copy, Strings.Get("SettingsPage_CopyDetails"));
+            System.Windows.Automation.AutomationProperties.SetHelpText(copy, Strings.Get("SettingsPage_CopyDetails_Tip"));
+        }
+        return dlg;
     }
+
+    public static Task MessageAsync(Window? owner, string title, string message, string okText = "OK", bool copyDetails = true) =>
+        BuildMessageDialog(title, message, okText, copyDetails).ShowTopmostAsync(default, owner);
 }

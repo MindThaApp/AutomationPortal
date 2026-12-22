@@ -105,7 +105,7 @@ public class DiscoverabilityAndDelightTests
         var history = LoadXaml("AutomationPortal.App", @"Pages\RunHistoryPage.xaml");
         Assert.Equal("Tabular", Attr(ByName(history, "SubtitleText"), "Typography.NumeralAlignment"));
         Assert.Equal("Tabular", Attr(ByName(history, "TimeSavedText"), "Typography.NumeralAlignment"));
-        var tabularTexts = history.Descendants().Where(e => e.Name.LocalName == "TextBlock" && Attr(e, "Typography.NumeralAlignment") == "Tabular").ToList();
+        var tabularTexts = history.Descendants().Where(e => e.Name.LocalName is "TextBlock" or "TextBox" && Attr(e, "Typography.NumeralAlignment") == "Tabular").ToList();
         Assert.True(tabularTexts.Count >= 4, "Expected SubtitleText, TimeSavedText, When, and Duration to use Tabular numerals.");
 
         var actionPanel = LoadXaml("AutomationPortal.Editor", @"UI\ActionPanelView.xaml");

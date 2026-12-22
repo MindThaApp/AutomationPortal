@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Bu kısayol kaydedilemedi. Tekrar deneyin.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Bu sorunun teknik ayrıntılarını bir iletiye yapıştırmak üzere kopyalayın</value></data>
 </root>

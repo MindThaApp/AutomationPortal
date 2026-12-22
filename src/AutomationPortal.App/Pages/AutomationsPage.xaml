@@ -23,7 +23,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str AutomationsPage_Automations}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" />
-                <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
+                <TextBox x:Name="SubtitleText" Style="{StaticResource SelectableSecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
             </StackPanel>
             <WrapPanel x:Name="HeaderButtons" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
                 <ui:ToggleSwitch x:Name="PauseToggle" Content="{local:Str AutomationsPage_PauseAllAutomations}" OffContent="{local:Str AutomationsPage_PauseAllAutomations}" OnContent="{local:Str AutomationsPage_AllAutomationsArePaused}" Click="OnPauseToggle" Margin="0,2,16,2"
@@ -39,10 +39,12 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="StatusBannerIcon" Symbol="PauseCircle24" FontSize="22" Foreground="{DynamicResource DsCautionBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
-                <TextBlock x:Name="StatusBannerText" Grid.Column="1" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <ui:Button x:Name="StatusBannerActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
+                <TextBox x:Name="StatusBannerText" Style="{StaticResource SelectableText}" Grid.Column="1" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" />
+                <ui:Button x:Name="StatusBannerCopyDetailsButton" Grid.Column="2" Content="{local:Str SettingsPage_CopyDetails}" AutomationProperties.Name="{local:Str SettingsPage_CopyDetails}" AutomationProperties.HelpText="{local:Str SettingsPage_CopyDetails_Tip}" ToolTip="{local:Str SettingsPage_CopyDetails_Tip}" Icon="{ui:SymbolIcon Copy16}" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="OnStatusBannerCopyDetails" />
+                <ui:Button x:Name="StatusBannerActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="3" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
             </Grid>
         </Border>
 
@@ -53,14 +55,16 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="TestIcon" Symbol="Info24" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock x:Name="TestTitle" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="TestMessage" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    <TextBox x:Name="TestTitle" Style="{StaticResource SelectableText}" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" />
+                    <TextBox x:Name="TestMessage" Style="{StaticResource SelectableSecondaryText}" />
                 </StackPanel>
-                <ui:Button x:Name="TestDetails" Grid.Column="2" Content="{local:Str AutomationsPage_SeeDetails}" AutomationProperties.Name="{local:Str AutomationsPage_SeeDetails_Name}" Click="OnTestDetails" Margin="12,0,0,0" Visibility="Collapsed" />
-                <ui:Button Grid.Column="3" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissTest" Margin="4,0,0,0" ToolTip="{local:Str AutomationsPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_Dismiss_Name}" />
+                <ui:Button x:Name="TestCopyDetails" Grid.Column="2" Content="{local:Str SettingsPage_CopyDetails}" AutomationProperties.Name="{local:Str SettingsPage_CopyDetails}" AutomationProperties.HelpText="{local:Str SettingsPage_CopyDetails_Tip}" ToolTip="{local:Str SettingsPage_CopyDetails_Tip}" Icon="{ui:SymbolIcon Copy16}" Click="OnTestCopyDetails" Margin="12,0,0,0" Visibility="Collapsed" />
+                <ui:Button x:Name="TestDetails" Grid.Column="3" Content="{local:Str AutomationsPage_SeeDetails}" AutomationProperties.Name="{local:Str AutomationsPage_SeeDetails_Name}" Click="OnTestDetails" Margin="12,0,0,0" Visibility="Collapsed" />
+                <ui:Button Grid.Column="4" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissTest" Margin="4,0,0,0" ToolTip="{local:Str AutomationsPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_Dismiss_Name}" />
             </Grid>
         </Border>
 

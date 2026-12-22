@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>无法保存此快捷方式。请重试。</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>复制详细信息</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>复制此问题的技术详细信息，以便粘贴到消息中</value></data>
 </root>

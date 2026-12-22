@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>บันทึกทางลัดนี้ไม่ได้ ลองอีกครั้ง</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>คัดลอกรายละเอียด</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>คัดลอกรายละเอียดทางเทคนิคของปัญหานี้เพื่อวางในข้อความ</value></data>
 </root>

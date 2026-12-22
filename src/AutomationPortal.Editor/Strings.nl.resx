@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Deze snelkoppeling kon niet worden opgeslagen. Probeer het opnieuw.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Kopieer de technische details van dit probleem om ze in een bericht te plakken</value></data>
 </root>

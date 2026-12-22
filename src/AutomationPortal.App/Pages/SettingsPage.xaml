@@ -259,7 +259,7 @@
                     <ui:Button x:Name="UseLocationButton" Content="{local:Str SettingsPage_UseMyCurrentLocation}" Margin="0,2,6,2" Click="OnUseLocation" AutomationProperties.Name="{local:Str SettingsPage_UseMyCurrentLocation_Name}" />
                     <ui:Button x:Name="EnterCoordinatesButton" Content="{local:Str SettingsPage_EnterCoordinatesInstead}" Appearance="Transparent" Margin="0,2,0,2" Click="OnEnterCoordinates" AutomationProperties.Name="{local:Str SettingsPage_EnterCoordinatesInstead_Name}" />
                   </WrapPanel>
-                  <TextBlock x:Name="HomeProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="460" HorizontalAlignment="Right" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_LocationProblem_Name}" />
+                  <TextBox x:Name="HomeProblem" Style="{StaticResource SelectableText}" Visibility="Collapsed" MaxWidth="460" HorizontalAlignment="Right" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_LocationProblem_Name}" />
                 </StackPanel>
             </ui:CardControl>
 
@@ -283,7 +283,7 @@
                         <TextBlock Text="{local:Str SettingsPage_PressTheseKeysAnywhere}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="QuickRunKey" Width="220" ValueChanged="OnQuickRunKey" AutomationProperties.Name="{local:Str SettingsPage_QuickRun}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysAnywhere}" /><TextBlock x:Name="QuickRunKeyProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="QuickRunKey" Width="220" ValueChanged="OnQuickRunKey" AutomationProperties.Name="{local:Str SettingsPage_QuickRun}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysAnywhere}" /><TextBox x:Name="QuickRunKeyProblem" Style="{StaticResource SelectableText}" Visibility="Collapsed" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon ClipboardTextEdit24}">
                 <ui:CardControl.Header>
@@ -292,7 +292,7 @@
                         <TextBlock Text="{local:Str SettingsPage_SelectSomeTextIn}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="SelectionKey" Width="220" ValueChanged="OnSelectionKey" AutomationProperties.Name="{local:Str SettingsPage_RunOnSelectedText}" AutomationProperties.HelpText="{local:Str SettingsPage_SelectSomeTextIn}" /><TextBlock x:Name="SelectionKeyProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="SelectionKey" Width="220" ValueChanged="OnSelectionKey" AutomationProperties.Name="{local:Str SettingsPage_RunOnSelectedText}" AutomationProperties.HelpText="{local:Str SettingsPage_SelectSomeTextIn}" /><TextBox x:Name="SelectionKeyProblem" Style="{StaticResource SelectableText}" Visibility="Collapsed" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Cursor24}">
                 <ui:CardControl.Header>
@@ -301,7 +301,7 @@
                         <TextBlock Text="{local:Str SettingsPage_PressTheseKeysTo}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="PanelKey" Width="220" ValueChanged="OnPanelKey" AutomationProperties.Name="{local:Str SettingsPage_QuickPanelAtThe}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysTo}" /><TextBlock x:Name="PanelKeyProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="PanelKey" Width="220" ValueChanged="OnPanelKey" AutomationProperties.Name="{local:Str SettingsPage_QuickPanelAtThe}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysTo}" /><TextBox x:Name="PanelKeyProblem" Style="{StaticResource SelectableText}" Visibility="Collapsed" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
             </ui:CardControl>
 
 <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Keyboard24}">

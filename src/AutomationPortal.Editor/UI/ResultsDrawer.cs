@@ -19,7 +19,7 @@ internal sealed class ResultsDrawer : Border
     private readonly Border _body = new() { Height = 0, ClipToBounds = true };
     private readonly ContentControl _content = new() { Focusable = false };
     private readonly SymbolIcon _chevron;
-    private readonly TextBlock _status;
+    private readonly System.Windows.Controls.TextBox _status;
     private readonly ContentControl _statusIcon = new() { Focusable = false };
     private readonly ToggleButton _resultTab;
     private readonly ToggleButton _varsTab;
@@ -52,7 +52,7 @@ internal sealed class ResultsDrawer : Border
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         _statusIcon.Margin = new Thickness(16, 0, 8, 0);
         header.Children.Add(_statusIcon);
-        _status = Ui.Text("Ready", Ui.Primary, 13.5);
+        _status = Ui.Selectable("Ready", Ui.Primary, 13.5, wrap: false);
         System.Windows.Documents.Typography.SetNumeralAlignment(_status, FontNumeralAlignment.Tabular);
         Grid.SetColumn(_status, 1);
         header.Children.Add(_status);
@@ -82,7 +82,7 @@ internal sealed class ResultsDrawer : Border
         header.Children.Add(right);
         header.MouseLeftButtonUp += (_, e) =>
         {
-            if (e.OriginalSource is DependencyObject d && Ui.FindAncestor<Wpf.Ui.Controls.Button>(d) is not null) return;
+            if (e.OriginalSource is DependencyObject d && (Ui.FindAncestor<Wpf.Ui.Controls.Button>(d) is not null || Ui.FindAncestor<System.Windows.Controls.TextBox>(d) is { SelectionLength: > 0 })) return;
             SetOpen(!_open);
         };
         header.ToolTip = Strings.Get("ResultsDrawer_ShowOrHideThe");
@@ -224,7 +224,7 @@ internal sealed class ResultsDrawer : Border
         var stack = new StackPanel();
         if (lines.Count == 0)
         {
-            stack.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ActivityEmpty"), Ui.Secondary, 13.5, wrap: true));
+            stack.Children.Add(Ui.Selectable(Strings.Get("ResultsDrawer_ActivityEmpty"), Ui.Secondary, 13.5, wrap: true));
             _content.Content = stack;
             return;
         }
@@ -237,7 +237,7 @@ internal sealed class ResultsDrawer : Border
         head.Children.Add(copy);
         head.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ActivityTab"), Ui.Secondary, 12, FontWeights.SemiBold));
         stack.Children.Add(head);
-        foreach (var line in lines) stack.Children.Add(Ui.Text(line, Ui.Primary, 13, wrap: true));
+        stack.Children.Add(Ui.Selectable(string.Join(Environment.NewLine, lines), Ui.Primary, 13, wrap: true));
         _content.Content = stack;
         _scroll.Dispatcher.BeginInvoke(new Action(_scroll.ScrollToEnd), System.Windows.Threading.DispatcherPriority.Loaded);
     }
@@ -248,7 +248,7 @@ internal sealed class ResultsDrawer : Border
         var stack = new StackPanel();
         if (r is null)
         {
-            stack.Children.Add(Ui.Text(_vm.IsRunning ? "Running… the result appears here when it's done." : Strings.Get("ResultsDrawer_RunTheShortcutTo"), Ui.Secondary, 13.5, wrap: true));
+            stack.Children.Add(Ui.Selectable(_vm.IsRunning ? "Running… the result appears here when it's done." : Strings.Get("ResultsDrawer_RunTheShortcutTo"), Ui.Secondary, 13.5, wrap: true));
         }
         else
         {
@@ -258,12 +258,12 @@ internal sealed class ResultsDrawer : Border
                 banner.SetResourceReference(Border.BackgroundProperty, Ui.CardFill);
                 banner.SetResourceReference(Border.BorderBrushProperty, "DsAccentBrush");
                 var bs = new StackPanel();
-                bs.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5, FontWeights.SemiBold, wrap: true));
+                bs.Children.Add(Ui.Selectable(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5, FontWeights.SemiBold, wrap: true));
                 if (r.DryRunPlan is { } plan)
                 {
-                    bs.Children.Add(Ui.Text(plan.Summary(), Ui.Secondary, 13, wrap: true));
+                    bs.Children.Add(Ui.Selectable(plan.Summary(), Ui.Secondary, 13, wrap: true));
                     foreach (var c in plan.Changes.Where(c => c.ChangesFiles).Take(20))
-                        bs.Children.Add(Ui.Text("• " + c.Describe(), Ui.Primary, 12.5, wrap: true));
+                        bs.Children.Add(Ui.Selectable("• " + c.Describe(), Ui.Primary, 12.5, wrap: true));
                 }
                 banner.Child = bs;
                 stack.Children.Add(banner);
@@ -273,8 +273,14 @@ internal sealed class ResultsDrawer : Border
                 var b = new Border { CornerRadius = Radius.Card, Padding = new Thickness(12, 10, 12, 10), Margin = new Thickness(0, 0, 0, 12) };
                 b.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
                 var s = new StackPanel();
-                s.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ItDidntFinish"), Ui.Primary, 14, FontWeights.SemiBold));
-                s.Children.Add(Ui.Text(r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"), Ui.Primary, 13.5, wrap: true));
+                var errTitle = Strings.Get("ResultsDrawer_ItDidntFinish");
+                var errMsg = r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong");
+                s.Children.Add(Ui.Selectable(errTitle, Ui.Primary, 14, FontWeights.SemiBold));
+                s.Children.Add(Ui.Selectable(errMsg, Ui.Primary, 13.5, wrap: true));
+                var copyDetails = Ui.CopyDetailsButton(() => errTitle + Environment.NewLine + errMsg);
+                copyDetails.HorizontalAlignment = HorizontalAlignment.Left;
+                copyDetails.Margin = new Thickness(0, 8, 0, 0);
+                s.Children.Add(copyDetails);
                 s.Children.Add(ExplainPanelFor(r));
                 b.Child = s;
                 stack.Children.Add(b);
@@ -293,7 +299,7 @@ internal sealed class ResultsDrawer : Border
                 stack.Children.Add(ContentView.Build(r.Output));
             }
             else if (r.Status != RunStatus.Failed && !r.IsDryRun)
-                stack.Children.Add(Ui.Text(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5, wrap: true));
+                stack.Children.Add(Ui.Selectable(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5, wrap: true));
         }
         _content.Content = stack;
     }

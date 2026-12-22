@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Det gick inte att spara genvägen. Försök igen.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Kopiera de tekniska detaljerna om problemet så att du kan klistra in dem i ett meddelande</value></data>
 </root>

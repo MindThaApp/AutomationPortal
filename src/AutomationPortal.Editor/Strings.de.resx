@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Details kopieren</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Die technischen Details dieses Problems kopieren, um sie in eine Nachricht einzufügen</value></data>
 </root>

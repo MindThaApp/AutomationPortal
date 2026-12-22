@@ -6,6 +6,7 @@ using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.Logic;
 using AutomationPortal.App.Services;
 using Wpf.Ui.Controls;
+using TextBox = System.Windows.Controls.TextBox;
 
 namespace AutomationPortal.App.Pages;
 
@@ -16,14 +17,17 @@ namespace AutomationPortal.App.Pages;
 public sealed class PlanSettingsPanel : Border
 {
     private readonly AppHost _host;
-    private readonly TextBlock _youHave;
-    private readonly TextBlock _overCap;
+    private readonly TextBox _youHave;
+    private readonly TextBox _overCap;
     private readonly WrapPanel _offers = new();
     private readonly Wpf.Ui.Controls.Button _restore;
-    private readonly Wpf.Ui.Controls.InfoBar _catalogBanner;
-    private readonly TextBlock _status;
+    private readonly Border _catalogBanner;
+    private readonly TextBox _catalogBannerText;
+    private readonly TextBox _status;
+    private readonly Wpf.Ui.Controls.Button _statusCopyDetails;
     private PlanSettingsPhase _activityPhase = PlanSettingsPhase.Idle;
     private string? _statusMessage;
+    private bool _statusIsError;
 
     public PlanSettingsPanel(AppHost host)
     {
@@ -45,10 +49,10 @@ public sealed class PlanSettingsPanel : Border
         var stack = new StackPanel();
         Grid.SetColumn(stack, 1);
         grid.Children.Add(stack);
-        stack.Children.Add(Ui.Text(Strings.Get("Plan_CardTitle"), size: 14));
-        _youHave = Ui.Text("", secondary: true, size: 13);
+        stack.Children.Add(Ui.Selectable(Strings.Get("Plan_CardTitle"), size: 14));
+        _youHave = Ui.Selectable("", secondary: true, size: 13);
         stack.Children.Add(_youHave);
-        _overCap = Ui.Text("", secondary: true, size: 13);
+        _overCap = Ui.Selectable("", secondary: true, size: 13);
         stack.Children.Add(_overCap);
         _offers.Margin = new Thickness(0, 8, 0, 0);
         stack.Children.Add(_offers);
@@ -63,21 +67,23 @@ public sealed class PlanSettingsPanel : Border
         _restore.Click += async (_, _) => await RestoreAsync();
         stack.Children.Add(_restore);
 
-        _catalogBanner = new Wpf.Ui.Controls.InfoBar
-        {
-            Severity = InfoBarSeverity.Informational,
-            IsClosable = true,
-            IsOpen = false,
-            Visibility = Visibility.Collapsed,
-            Margin = new Thickness(0, 6, 0, 0),
-        };
-        AutomationProperties.SetLiveSetting(_catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
+        (_catalogBanner, _catalogBannerText, _) = Ui.ProblemBanner(
+            onDismiss: () => { _activityPhase = PlanSettingsPhase.Idle; Show(); },
+            critical: true);
+        _catalogBanner.Margin = new Thickness(0, 6, 0, 0);
         stack.Children.Add(_catalogBanner);
 
-        _status = Ui.Text("", secondary: true, size: 13);
+        _status = Ui.Selectable("", secondary: true, size: 13);
+        _status.Margin = new Thickness(0, 4, 0, 0);
         _status.Visibility = Visibility.Collapsed;
         AutomationProperties.SetLiveSetting(_status, System.Windows.Automation.AutomationLiveSetting.Polite);
         stack.Children.Add(_status);
+
+        _statusCopyDetails = Ui.CopyDetailsButton(() => _status.Text);
+        _statusCopyDetails.HorizontalAlignment = HorizontalAlignment.Left;
+        _statusCopyDetails.Margin = new Thickness(0, 6, 0, 0);
+        _statusCopyDetails.Visibility = Visibility.Collapsed;
+        stack.Children.Add(_statusCopyDetails);
 
         Child = grid;
 
@@ -109,6 +115,30 @@ public sealed class PlanSettingsPanel : Border
             ActivityPhase: _activityPhase,
             Message: _statusMessage));
 
+        ApplyState(state, count);
+    }
+
+    internal void ApplyStateForTest(PlanSettingsPhase phase, string? message = null, bool isError = false)
+    {
+        _activityPhase = phase;
+        _statusMessage = message;
+        _statusIsError = isError;
+        var state = PlanSettingsState.Evaluate(new PlanSettingsInput(
+            SellsAddOns: true,
+            Tier: Tier.Free,
+            TrialDaysLeft: null,
+            ShortcutCap: TierRules.FreeShortcuts,
+            ShortcutCount: _host.Library.All.Count,
+            CanStartTrial: false,
+            Offers: new[] { StoreOffer.Plus, StoreOffer.Pro },
+            ActivityPhase: phase,
+            Message: message));
+        ApplyState(state, _host.Library.All.Count);
+    }
+
+    private void ApplyState(PlanSettingsState state, int count)
+    {
+        var plan = _host.Plan;
         Visibility = state.IsVisible ? Visibility.Visible : Visibility.Collapsed;
         if (!state.IsVisible) return;
 
@@ -138,7 +168,8 @@ public sealed class PlanSettingsPanel : Border
             AutomationProperties.SetHelpText(start, trialTip);
             start.Click += (_, _) =>
             {
-                SetStatus(Strings.Get(_host.Plan.StartTrial() ? "Trial_Started" : "Trial_StartFailed"));
+                var ok = _host.Plan.StartTrial();
+                SetStatus(Strings.Get(ok ? "Trial_Started" : "Trial_StartFailed"), isError: !ok);
             };
             _offers.Children.Add(start);
         }
@@ -176,23 +207,25 @@ public sealed class PlanSettingsPanel : Border
         {
             _status.Text = "";
             _status.Visibility = Visibility.Collapsed;
-            _catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
+            _statusCopyDetails.Visibility = Visibility.Collapsed;
+            _catalogBannerText.Text = Strings.Get("Plan_CatalogUnavailable");
             _catalogBanner.Visibility = Visibility.Visible;
-            _catalogBanner.IsOpen = true;
         }
         else
         {
-            _catalogBanner.IsOpen = false;
             _catalogBanner.Visibility = Visibility.Collapsed;
             var statusLine = busyTip ?? state.StatusMessage ?? "";
             _status.Text = statusLine;
+            _status.SetResourceReference(Control.ForegroundProperty, _statusIsError && busyTip is null ? "DsCriticalBrush" : "DsTextSecondaryBrush");
             _status.Visibility = string.IsNullOrEmpty(statusLine) ? Visibility.Collapsed : Visibility.Visible;
+            _statusCopyDetails.Visibility = _statusIsError && busyTip is null && !string.IsNullOrEmpty(statusLine) ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
-    private void SetStatus(string? text)
+    private void SetStatus(string? text, bool isError = false)
     {
         _statusMessage = text;
+        _statusIsError = isError && !string.IsNullOrWhiteSpace(text);
         _activityPhase = string.IsNullOrWhiteSpace(text) ? PlanSettingsPhase.Idle : PlanSettingsPhase.StatusMessage;
         Show();
     }
@@ -202,6 +235,7 @@ public sealed class PlanSettingsPanel : Border
         if (_activityPhase is PlanSettingsPhase.OpeningStore or PlanSettingsPhase.CheckingPurchases) return;
         _activityPhase = PlanSettingsPhase.OpeningStore;
         _statusMessage = null;
+        _statusIsError = false;
         Show();
         try
         {
@@ -212,17 +246,20 @@ public sealed class PlanSettingsPanel : Border
             {
                 _activityPhase = PlanSettingsPhase.CatalogUnavailable;
                 _statusMessage = null;
+                _statusIsError = false;
                 Show();
             }
             else
             {
-                SetStatus(PlanText.PurchaseLine(reply));
+                var isErr = reply.Status is not (PurchaseStatus.Succeeded or PurchaseStatus.AlreadyPurchased or PurchaseStatus.NotPurchased);
+                SetStatus(PlanText.PurchaseLine(reply), isError: isErr);
             }
         }
         catch
         {
             _activityPhase = PlanSettingsPhase.Idle;
             _statusMessage = null;
+            _statusIsError = false;
             Show();
             throw;
         }
@@ -233,16 +270,18 @@ public sealed class PlanSettingsPanel : Border
         if (_activityPhase is PlanSettingsPhase.OpeningStore or PlanSettingsPhase.CheckingPurchases) return;
         _activityPhase = PlanSettingsPhase.CheckingPurchases;
         _statusMessage = null;
+        _statusIsError = false;
         Show();
         try
         {
             var outcome = await _host.Plan.RefreshAsync();
-            SetStatus(PlanText.RestoreLine(outcome, _host.Plan.Tier));
+            SetStatus(PlanText.RestoreLine(outcome, _host.Plan.Tier), isError: outcome == RefreshOutcome.StoreUnavailable);
         }
         catch
         {
             _activityPhase = PlanSettingsPhase.Idle;
             _statusMessage = null;
+            _statusIsError = false;
             Show();
             throw;
         }

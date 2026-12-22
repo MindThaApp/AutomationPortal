@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>この問題の技術的な詳細をコピーして、メッセージに貼り付けられます</value></data>
 </root>

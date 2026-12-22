@@ -25,7 +25,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Name="TitleText" Style="{StaticResource PageTitle}" Text="{local:Str LibraryPage_AllShortcuts}" TextWrapping="Wrap" />
-                <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
+                <TextBox x:Name="SubtitleText" Style="{StaticResource SelectableSecondaryText}" Typography.NumeralAlignment="Tabular" Margin="2,2,0,0" />
             </StackPanel>
             <WrapPanel x:Name="HeaderButtons" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
                 <ui:Button x:Name="ClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Margin="0,2,8,2" Visibility="Collapsed" Click="OnClearSearch"
@@ -56,14 +56,15 @@
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="ResultIcon" Symbol="ErrorCircle24" FontSize="22" Foreground="{DynamicResource DsCriticalBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock x:Name="ResultTitle" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="ResultMessage" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    <TextBox x:Name="ResultTitle" Style="{StaticResource SelectableText}" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" />
+                    <TextBox x:Name="ResultMessage" Style="{StaticResource SelectableSecondaryText}" />
                     <ContentControl x:Name="ResultExplain" Focusable="False" IsTabStop="False" Visibility="Collapsed" />
                 </StackPanel>
                 <ui:Button Grid.Column="2" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissResult" Margin="4,0,0,0" VerticalAlignment="Top" ToolTip="{local:Str LibraryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str LibraryPage_Dismiss_Name}" />
                 <WrapPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
                     <ui:Button x:Name="ResultUndo" Content="{local:Str LibraryPage_Undo}" AutomationProperties.Name="{local:Str LibraryPage_Undo_Name}" Icon="{ui:SymbolIcon ArrowUndo16}" Click="OnResultUndo" Margin="0,0,8,4" Visibility="Collapsed" />
                     <ui:Button x:Name="ResultHotkey" Content="{local:Str LibraryPage_GiveItAHotkey2}" AutomationProperties.Name="{local:Str LibraryPage_GiveItAHotkey_Name}" Icon="{ui:SymbolIcon Keyboard24}" Click="OnResultHotkey" Margin="0,0,8,4" Visibility="Collapsed" />
+                    <ui:Button x:Name="ResultCopyDetails" Content="{local:Str SettingsPage_CopyDetails}" AutomationProperties.Name="{local:Str SettingsPage_CopyDetails}" AutomationProperties.HelpText="{local:Str SettingsPage_CopyDetails_Tip}" ToolTip="{local:Str SettingsPage_CopyDetails_Tip}" Icon="{ui:SymbolIcon Copy16}" Click="OnCopyResultDetails" Margin="0,0,8,4" Visibility="Collapsed" />
                     <ui:Button x:Name="ResultDetails" Content="{local:Str LibraryPage_SeeDetails}" AutomationProperties.Name="{local:Str LibraryPage_SeeDetails_Name}" Click="OnSeeDetails" Margin="0,0,0,4" />
                 </WrapPanel>
             </Grid>
@@ -123,8 +124,8 @@
                     <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                         <ui:SymbolIcon x:Name="EmptyIcon" Symbol="Flash24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock x:Name="EmptyTitle" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                    <TextBlock x:Name="EmptyText" Style="{StaticResource SecondaryText}" TextAlignment="Center" />
+                    <TextBox x:Name="EmptyTitle" Style="{StaticResource SelectableText}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBox x:Name="EmptyText" Style="{StaticResource SelectableSecondaryText}" TextAlignment="Center" />
                     <WrapPanel x:Name="EmptyButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                         <ui:Button x:Name="EmptyClearSearchButton" Content="{local:Str LibraryPage_ClearSearch}" AutomationProperties.Name="{local:Str LibraryPage_ClearSearch}" Appearance="Primary" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearSearch" Margin="5,0,5,8" Visibility="Collapsed" ToolTip="{local:Str LibraryPage_ClearSearch_Tip}" AutomationProperties.HelpText="{local:Str LibraryPage_ClearSearch_Tip}" />
                         <ui:Button x:Name="EmptyShowAllButton" Content="{local:Str LibraryPage_ShowAllShortcuts}" AutomationProperties.Name="{local:Str LibraryPage_ShowAllShortcuts}" Appearance="Primary" Icon="{ui:SymbolIcon Apps24}" Click="OnShowAllShortcuts" Margin="5,0,5,8" Visibility="Collapsed" />

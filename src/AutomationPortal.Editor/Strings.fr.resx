@@ -975,4 +975,6 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossible d&apos;enregistrer ce raccourci. Réessayez.</value>
   </data>
+  <data name="ResultsDrawer_CopyDetails" xml:space="preserve"><value>Copier les détails</value></data>
+  <data name="ResultsDrawer_CopyDetails_Tip" xml:space="preserve"><value>Copier les détails techniques de ce problème pour les coller dans un message</value></data>
 </root>
