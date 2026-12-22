@@ -228,14 +228,14 @@ public sealed class EditedMeanwhileTests : IDisposable
     [InlineData(LibraryFolderState.NotFound, SettingsLoadProblem.None, true, true, false, true, true)]
     [InlineData(LibraryFolderState.NotInFolder, SettingsLoadProblem.None, false, true, false, true, true)]
     [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.CantRead, true, true, false, false, false)]
-    [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.NewerVersion, true, true, false, false, false)]
+    [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.NewerVersion, true, false, false, false, false)]
     [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.Damaged, true, false, true, true, true)]
     [InlineData(LibraryFolderState.SettingsUnreadable, SettingsLoadProblem.Damaged, false, false, false, true, true)]
     public void Each_missing_state_names_its_cause_and_offers_only_what_can_help(LibraryFolderState state, SettingsLoadProblem settings, bool holds, bool retry, bool use, bool choose, bool start)
     {
         var m = LibraryPageStateModel.Evaluate(Page(0, 0, missing: true, "the reason") with { FolderState = state, SettingsProblem = settings, LibraryFolder = "X:\\Lib", FolderHoldsLibrary = holds });
         Assert.Equal((retry, use, choose, start), (m.Missing!.ShowRetry, m.Missing.ShowUseThis, m.Missing.ShowChoose, m.Missing.ShowNew));
-        Assert.Equal(retry ? LibraryPrimaryAction.LookAgain : use ? LibraryPrimaryAction.UseThisLibrary : LibraryPrimaryAction.ChooseFolder, m.PrimaryAction);
+        Assert.Equal(settings == SettingsLoadProblem.NewerVersion ? LibraryPrimaryAction.UpdateApp : retry ? LibraryPrimaryAction.LookAgain : use ? LibraryPrimaryAction.UseThisLibrary : LibraryPrimaryAction.ChooseFolder, m.PrimaryAction);
         Assert.Equal(state != LibraryFolderState.NotFound, m.Missing.Text.Contains("the reason"));
         // A folder that is only a guess is shown when it is offered, and never as the place that was looked in.
         Assert.Equal(use || state != LibraryFolderState.SettingsUnreadable, m.Missing.Text.Contains("X:\\Lib"));
@@ -243,14 +243,69 @@ public sealed class EditedMeanwhileTests : IDisposable
         Assert.False(m.CanCreateShortcut);
     }
 
+    [Theory]
+    [InlineData(SettingsLoadProblem.CantRead, false, false, true, false)]
+    [InlineData(SettingsLoadProblem.CantRead, true, false, true, true)]
+    [InlineData(SettingsLoadProblem.NewerVersion, false, true, false, true)]
+    [InlineData(SettingsLoadProblem.Damaged, true, false, false, false)]
+    public void Settings_that_stay_unreadable_leave_a_way_on(SettingsLoadProblem problem, bool stuck, bool update, bool retry, bool open)
+    {
+        var m = LibraryPageStateModel.Evaluate(Page(0, 0, missing: true, "the reason") with { FolderState = LibraryFolderState.SettingsUnreadable, SettingsProblem = problem, SettingsStuck = stuck });
+        Assert.Equal((update, retry, open), (m.Missing!.ShowUpdate, m.Missing.ShowRetry, m.Missing.ShowOpenSettings));
+        Assert.Equal(open, m.Missing.Text.Contains("settings.json"));
+        if (update) Assert.Equal(LibraryPrimaryAction.UpdateApp, m.PrimaryAction);
+    }
+
+    [Fact]
+    public void Folder_with_only_lists_is_offered_and_never_the_first_choice()
+    {
+        var m = LibraryPageStateModel.Evaluate(Page(0, 0, missing: true, "the reason") with { FolderState = LibraryFolderState.NotInFolder, FolderHoldsOnlyLists = true });
+        Assert.True(m.Missing!.ShowUseAnyway);
+        Assert.Equal(LibraryPrimaryAction.LookAgain, m.PrimaryAction);
+        Assert.False(LibraryPageStateModel.Evaluate(Page(0, 0, missing: true, "the reason") with { FolderState = LibraryFolderState.NotInFolder }).Missing!.ShowUseAnyway);
+    }
+
     [Fact]
     public void Settings_that_can_be_read_again_open_the_library_they_name()
     {
-        var here = Paths;
-        Assert.Equal(LibraryStart.Next.Wait, LibraryStart.After(false, here, here));
-        Assert.Equal(LibraryStart.Next.UseLibrary, LibraryStart.After(true, here, here.WithLibrary(here.LibraryFolder + "\\")));
-        Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(true, here, here.WithLibrary(Path.Combine(_root, "elsewhere"))));
-        Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(true, here, here.ForSettings(new AppSettings { LibraryUnknown = SettingsLoadProblem.Damaged }, true)));
+        var none = Array.Empty<string>();
+        var here = Paths.ForSettings(new AppSettings { LibraryUnknown = SettingsLoadProblem.CantRead }, true);
+        Assert.Equal(LibraryStart.Next.UseLibrary, LibraryStart.After(here, Paths.WithLibrary(here.LibraryFolder + "\\"), false, none));
+        Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(here, Paths.WithLibrary(Path.Combine(_root, "elsewhere")), false, none));
+        Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(here, Paths.ForSettings(new AppSettings { LibraryUnknown = SettingsLoadProblem.Damaged }, true), false, none));
+        // The same problem as now: a restart would change nothing, whoever asks.
+        foreach (var byPerson in new[] { false, true }) Assert.Equal(LibraryStart.Next.Wait, LibraryStart.After(here, here, byPerson, none));
+    }
+
+    [Theory]
+    [InlineData("moved")]
+    [InlineData("damaged")]
+    public void Settings_that_are_locked_at_every_start_restart_the_app_only_once(string what)
+    {
+        Directory.CreateDirectory(Paths.RoamingRoot);
+        File.WriteAllText(Paths.SettingsFile, what == "damaged" ? "{ oops" : "{ \"settingsVersion\": 1, \"libraryFolder\": \"" + Path.Combine(_root, "moved").Replace("\\", "\\\\") + "\" }");
+        IReadOnlyList<string> args = new[] { "--background" };
+        var restarts = 0;
+        for (var start = 0; start < 5; start++)
+        {
+            JsonSettingsStore store;
+            AutomationPortalPaths inUse;
+            using (new FileStream(Paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                store = new JsonSettingsStore(Paths);
+                inUse = Paths.ForSettings(store.Current, true);
+                store.TryAgain();
+                Assert.Equal(LibraryStart.Next.Wait, LibraryStart.After(inUse, Paths.ForSettings(store.Current, true), false, args));
+            }
+            store.TryAgain();   // five seconds later it is free
+            var wanted = Paths.ForSettings(store.Current, true);
+            var next = LibraryStart.After(inUse, wanted, false, args);
+            Assert.Equal(LibraryStart.Next.Restart, LibraryStart.After(inUse, wanted, byPerson: true, args));   // the person can always ask for it
+            if (next == LibraryStart.Next.Restart) { restarts++; args = LibraryStart.RestartArgs(args, automatic: true); }
+        }
+        Assert.Equal(1, restarts);
+        Assert.Equal(new[] { "--background", LibraryStart.RestartedSwitch }, args);
+        Assert.Contains(LibraryStart.RestartedSwitch, LibraryStart.RestartArgs(args, automatic: false));   // still the same chain
     }
 
     [Fact]

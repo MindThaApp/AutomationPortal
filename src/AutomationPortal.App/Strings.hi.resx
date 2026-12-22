@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>यह लाइब्रेरी इस्तेमाल करें</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>ऊपर दिखाए गए फ़ोल्डर की लाइब्रेरी खोलता है</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>आपकी सेटिंग फिर से पढ़ने की कोशिश करता है</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>सेटिंग फ़ोल्डर खोलें</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>settings.json वाला फ़ोल्डर खोलता है</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>अगर यह ठीक न हो: सेटिंग फ़ोल्डर खोलें, Automation Portal बंद करें, settings.json का नाम बदलें और Automation Portal फिर से शुरू करें। तब वह उस फ़ाइल के बिना शुरू होता है। आपकी लाइब्रेरी नहीं बदलती।</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>फिर भी यह फ़ोल्डर इस्तेमाल करें</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>फ़ोल्डर में जो है उसे शॉर्टकट के बिना खोलता है</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>इस फ़ोल्डर में स्निपेट, ऑटोमेशन या फ़ोल्डर हैं, लेकिन कोई शॉर्टकट नहीं है:
+{0}
+
+अगर यह अभी सिंक हो रहा है, तो रद्द करें और पूरा होने तक रुकें। अगर आपके पास कोई शॉर्टकट नहीं था, तो आप इसे अभी इस्तेमाल कर सकते हैं।</value></data>
 </root>

@@ -3742,4 +3742,13 @@ Salvar a sua? A outra versão é guardada como cópia.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Usar esta biblioteca</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Abre a biblioteca na pasta mostrada acima</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Tenta ler suas configurações de novo</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Abrir a pasta de configurações</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Abre a pasta que contém settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Se isso continuar: abra a pasta de configurações, feche o Automation Portal, renomeie settings.json e inicie o Automation Portal de novo. Ele então inicia sem esse arquivo. Sua biblioteca não é alterada.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Usar esta pasta mesmo assim</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Abre o que está na pasta, sem atalhos</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Esta pasta tem trechos, automações ou pastas, mas nenhum atalho:
+{0}
+
+Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tinha atalhos, pode usá-la agora.</value></data>
 </root>

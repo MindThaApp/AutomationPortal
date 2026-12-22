@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>이 라이브러리 사용</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>위에 표시된 폴더의 라이브러리를 엽니다</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>설정을 다시 읽어 봅니다</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>설정 폴더 열기</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>settings.json이 있는 폴더를 엽니다</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>계속 이 상태라면 설정 폴더를 열고 Automation Portal을 닫은 다음 settings.json의 이름을 바꾸고 Automation Portal을 다시 시작하세요. 그러면 그 파일 없이 시작합니다. 라이브러리는 변경되지 않습니다.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>그래도 이 폴더 사용</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>바로 가기 없이 폴더의 내용을 엽니다</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>이 폴더에는 스니펫, 자동화 또는 폴더가 있지만 바로 가기가 없습니다:
+{0}
+
+아직 동기화 중이면 취소하고 끝날 때까지 기다리세요. 원래 바로 가기가 없었다면 지금 사용할 수 있습니다.</value></data>
 </root>

@@ -1524,4 +1524,13 @@ Save yours? The other version is kept as a copy.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Use this library</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Opens the library in the folder shown above</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Tries to read your settings again</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Open settings folder</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Opens the folder with settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>If this doesn't go away: open the settings folder, close Automation Portal, rename settings.json and start Automation Portal again. It then starts without that file. Your library isn't changed.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Use this folder anyway</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Opens what is in the folder, without shortcuts</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>This folder has snippets, automations or folders in it, but no shortcuts:
+{0}
+
+If it is still syncing, cancel and wait until that is done. If you had no shortcuts, you can use it now.</value></data>
 </root>

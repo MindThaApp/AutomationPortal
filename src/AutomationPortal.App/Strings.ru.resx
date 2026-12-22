@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Использовать эту библиотеку</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Открывает библиотеку в папке, указанной выше</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Пытается снова прочитать настройки</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Открыть папку настроек</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Открывает папку с файлом settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Если это не проходит: откройте папку настроек, закройте Automation Portal, переименуйте settings.json и снова запустите Automation Portal. Он запустится без этого файла. Библиотека не изменится.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Всё равно использовать эту папку</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Открывает то, что есть в папке, без ярлыков</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>В этой папке есть фрагменты, автоматизации или папки, но нет ярлыков:
+{0}
+
+Если она ещё синхронизируется, нажмите «Отмена» и дождитесь окончания. Если ярлыков у вас не было, её можно использовать сейчас.</value></data>
 </root>

@@ -205,7 +205,9 @@ public partial class LibraryPage : UserControl, IAppPage
             FolderState: _host.LibraryStore.FolderState,
             SettingsProblem: _host.Paths.SettingsProblem,
             LibraryFolder: _host.Paths.LibraryFolder,
-            FolderHoldsLibrary: _host.LibraryStore.IsLibraryMissing && AutomationPortalPaths.HoldsLibrary(_host.Paths.LibraryFolder)));
+            FolderHoldsLibrary: _host.LibraryStore.IsLibraryMissing && AutomationPortalPaths.HoldsLibrary(_host.Paths.LibraryFolder),
+            FolderHoldsOnlyLists: totalLibraryCount == 0 && _host.LibraryStore.IsLibraryMissing && AutomationPortalPaths.HoldsOnlyLists(_host.Paths.LibraryFolder),
+            SettingsStuck: _host.SettingsStuck));
 
         // Keep existing view models so a running spinner survives a reload.
         var keep = new HashSet<Guid>(list.Select(s => s.Id));
@@ -342,7 +344,8 @@ public partial class LibraryPage : UserControl, IAppPage
         EmptyShowAllButton.Visibility = Visibility.Collapsed;
         var missing = model.Missing is not null;
         foreach (var (b, show) in new (FrameworkElement, bool?)[]
-                 { (MissingText, missing), (MissingRetryButton, model.Missing?.ShowRetry), (MissingUseButton, model.Missing?.ShowUseThis), (MissingChooseButton, model.Missing?.ShowChoose), (MissingNewButton, model.Missing?.ShowNew) })
+                 { (MissingText, missing), (MissingRetryButton, model.Missing?.ShowRetry), (MissingUseButton, model.Missing?.ShowUseThis), (MissingChooseButton, model.Missing?.ShowChoose), (MissingNewButton, model.Missing?.ShowNew),
+                   (MissingUseAnywayButton, model.Missing?.ShowUseAnyway), (MissingUpdateButton, model.Missing?.ShowUpdate), (MissingOpenSettingsButton, model.Missing?.ShowOpenSettings) })
             b.Visibility = show == true ? Visibility.Visible : Visibility.Collapsed;
         MissingChooseButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.ChooseFolder ? ControlAppearance.Primary : ControlAppearance.Secondary;
         EmptyText.Visibility = missing ? Visibility.Collapsed : Visibility.Visible;
@@ -403,9 +406,15 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async void OnMissingRetry(object sender, RoutedEventArgs e)
     {
-        await Task.Run(() => _host.LookForLibraryAgain());
+        await Task.Run(() => _host.LookForLibraryAgain(byPerson: true));
         if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "", null, null);
     }
+
+    private async void OnMissingUseAnyway(object sender, RoutedEventArgs e) => await LibraryRecovery.UseAnywayAsync(_host, Main);
+
+    private void OnMissingUpdate(object sender, RoutedEventArgs e) => _host.OpenStorePage();
+
+    private void OnMissingOpenSettings(object sender, RoutedEventArgs e) => SettingsPage.OpenFolder(_host.Paths.RoamingRoot);
 
     private async void OnMissingUse(object sender, RoutedEventArgs e) => await LibraryRecovery.UseFolderAsync(_host, Main, _host.Paths.LibraryFolder);
 

@@ -3742,4 +3742,13 @@
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>ใช้คลังนี้</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>เปิดคลังในโฟลเดอร์ที่แสดงด้านบน</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>ลองอ่านการตั้งค่าของคุณอีกครั้ง</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>เปิดโฟลเดอร์การตั้งค่า</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>เปิดโฟลเดอร์ที่มี settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>หากยังเป็นอยู่: เปิดโฟลเดอร์การตั้งค่า ปิด Automation Portal เปลี่ยนชื่อ settings.json แล้วเริ่ม Automation Portal อีกครั้ง แอปจะเริ่มโดยไม่มีไฟล์นั้น คลังของคุณไม่เปลี่ยนแปลง</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>ใช้โฟลเดอร์นี้อยู่ดี</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>เปิดสิ่งที่อยู่ในโฟลเดอร์โดยไม่มีทางลัด</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>โฟลเดอร์นี้มีข้อความลัด การทำงานอัตโนมัติ หรือโฟลเดอร์ แต่ไม่มีทางลัด:
+{0}
+
+หากยังซิงค์อยู่ ให้ยกเลิกแล้วรอจนเสร็จ หากคุณไม่เคยมีทางลัด ก็ใช้ได้เลยตอนนี้</value></data>
 </root>

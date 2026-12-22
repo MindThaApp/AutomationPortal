@@ -3742,4 +3742,13 @@ Spara din? Den andra versionen sparas som en kopia.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Använd det här biblioteket</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Öppnar biblioteket i mappen som visas ovan</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Försöker läsa dina inställningar igen</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Öppna inställningsmappen</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Öppnar mappen med settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Om det inte går över: öppna inställningsmappen, stäng Automation Portal, byt namn på settings.json och starta Automation Portal igen. Då startar det utan den filen. Ditt bibliotek ändras inte.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Använd mappen ändå</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Öppnar det som finns i mappen, utan genvägar</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Den här mappen innehåller textsnuttar, automatiseringar eller mappar, men inga genvägar:
+{0}
+
+Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om du inte hade några genvägar kan du använda den nu.</value></data>
 </root>

@@ -3742,4 +3742,13 @@ Zapisać Twoją? Druga wersja zostanie zachowana jako kopia.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Użyj tej biblioteki</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Otwiera bibliotekę w folderze pokazanym powyżej</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Próbuje ponownie odczytać ustawienia</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Otwórz folder ustawień</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Otwiera folder z plikiem settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Jeśli to nie mija: otwórz folder ustawień, zamknij Automation Portal, zmień nazwę pliku settings.json i ponownie uruchom Automation Portal. Uruchomi się wtedy bez tego pliku. Biblioteka się nie zmieni.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Mimo to użyj tego folderu</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Otwiera zawartość folderu bez skrótów</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Ten folder zawiera fragmenty, automatyzacje lub foldery, ale nie ma w nim skrótów:
+{0}
+
+Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrótów nie było, możesz użyć go teraz.</value></data>
 </root>

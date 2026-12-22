@@ -3742,4 +3742,13 @@ Salvare la tua? L'altra versione viene conservata come copia.</value></data>
   <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Usa questa libreria</value></data>
   <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Apre la libreria nella cartella mostrata sopra</value></data>
   <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Prova a leggere di nuovo le impostazioni</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Apri la cartella delle impostazioni</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Apre la cartella che contiene settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Se il problema rimane: apri la cartella delle impostazioni, chiudi Automation Portal, rinomina settings.json e riavvia Automation Portal. Si avvierà senza quel file. La libreria non viene modificata.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Usa comunque questa cartella</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Apre ciò che c'è nella cartella, senza scorciatoie</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Questa cartella contiene frammenti, automazioni o cartelle, ma nessuna scorciatoia:
+{0}
+
+Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi scorciatoie, puoi usarla ora.</value></data>
 </root>

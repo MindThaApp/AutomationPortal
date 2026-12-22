@@ -28,6 +28,7 @@ public enum LibraryPrimaryAction
     LookAgain,
     UseThisLibrary,
     ChooseFolder,
+    UpdateApp,
     None
 }
 
@@ -47,10 +48,13 @@ public sealed record LibraryPageInput(
     LibraryFolderState FolderState = LibraryFolderState.NotFound,
     SettingsLoadProblem SettingsProblem = SettingsLoadProblem.None,
     string LibraryFolder = "",
-    bool FolderHoldsLibrary = false);
+    bool FolderHoldsLibrary = false,
+    bool FolderHoldsOnlyLists = false,
+    bool SettingsStuck = false);
 
 /// <summary>What the page says and offers while there is no library to show: only what can help in that state.</summary>
-public sealed record LibraryMissingModel(string Title, string Text, bool ShowRetry, string RetryTooltip, bool ShowUseThis, bool ShowChoose, bool ShowNew);
+public sealed record LibraryMissingModel(string Title, string Text, bool ShowRetry, string RetryTooltip, bool ShowUseThis, bool ShowChoose, bool ShowNew,
+    bool ShowUseAnyway = false, bool ShowUpdate = false, bool ShowOpenSettings = false);
 
 public sealed record LibraryPageModel(
     LibraryPageState State,
@@ -88,7 +92,7 @@ public static class LibraryPageStateModel
             return model with
             {
                 State = LibraryPageState.LibraryMissing, StatusLine = missing.Title, Missing = missing,
-                PrimaryAction = missing.ShowRetry ? LibraryPrimaryAction.LookAgain : missing.ShowUseThis ? LibraryPrimaryAction.UseThisLibrary : LibraryPrimaryAction.ChooseFolder,
+                PrimaryAction = missing.ShowUpdate ? LibraryPrimaryAction.UpdateApp : missing.ShowRetry ? LibraryPrimaryAction.LookAgain : missing.ShowUseThis ? LibraryPrimaryAction.UseThisLibrary : LibraryPrimaryAction.ChooseFolder,
                 ShowClearSearch = false, ShowRecentlyDeleted = false, ShowUpgradeButton = false, CanCreateShortcut = false, CreateDisabledTooltip = why,
                 ShowTileList = false, ShowNewShortcutTile = false, ShowStartHere = false, ShowEmptyState = true,
             };
@@ -108,11 +112,16 @@ public static class LibraryPageStateModel
         var settings = input.FolderState == LibraryFolderState.SettingsUnreadable;
         // A damaged settings file was replaced, so a choice can be saved, and looking again can't help. In the other cases it is the other way round.
         var damaged = settings && input.SettingsProblem == SettingsLoadProblem.Damaged;
-        var useThis = damaged && input.FolderHoldsLibrary;
+        var useThis = damaged && (input.FolderHoldsLibrary || input.FolderHoldsOnlyLists);
+        // Settings of a newer version don't change by looking again.
+        var newer = settings && input.SettingsProblem == SettingsLoadProblem.NewerVersion;
+        var stuck = settings && !damaged && (newer || input.SettingsStuck);
         var text = input.FolderState == LibraryFolderState.NotFound ? Strings.Format("LibraryPage_Missing_Text", input.LibraryFolder)
-            : useThis || !settings ? why + "\n\n" + input.LibraryFolder : why;
-        return new(MissingTitle(input.FolderState), text, ShowRetry: !damaged, Strings.Get(settings ? "LibraryPage_NotReady_RetrySettings_Tip" : "LibraryPage_Missing_Retry_Tip"),
-            ShowUseThis: useThis, ShowChoose: !settings || damaged, ShowNew: !settings || damaged);
+            : useThis || !settings ? why + "\n\n" + input.LibraryFolder
+            : stuck ? why + "\n\n" + Strings.Get("LibraryPage_NotReady_SettingsHelp") : why;
+        return new(MissingTitle(input.FolderState), text, ShowRetry: !damaged && !newer, Strings.Get(settings ? "LibraryPage_NotReady_RetrySettings_Tip" : "LibraryPage_Missing_Retry_Tip"),
+            ShowUseThis: useThis, ShowChoose: !settings || damaged, ShowNew: !settings || damaged,
+            ShowUseAnyway: input.FolderState == LibraryFolderState.NotInFolder && input.FolderHoldsOnlyLists, ShowUpdate: newer, ShowOpenSettings: stuck);
     }
 
     private static LibraryPageModel EvaluateWritable(LibraryPageInput input)

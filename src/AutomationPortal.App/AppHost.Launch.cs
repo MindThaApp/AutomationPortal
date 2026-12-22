@@ -68,21 +68,30 @@ public sealed partial class AppHost
     }
 
     private readonly object _lookGate = new();
+    private readonly long _settingsSince = Environment.TickCount64;
+    /// <summary>True once the settings have stayed unreadable for a minute, or after the person tried again: waiting alone doesn't seem to help.</summary>
+    internal bool SettingsStuck { get; private set; }
 
     /// <summary>Looks for the library folder again and, when it was the settings that couldn't be read, reads those first. Not on the UI thread: a locked file takes a moment.</summary>
-    internal void LookForLibraryAgain()
+    internal void LookForLibraryAgain(bool byPerson)
     {
         lock (_lookGate)
         {
             if (IsExiting) return;
             if (Paths.SettingsProblem == SettingsLoadProblem.None) { LibraryStore.Reload(); return; }
-            var readable = _settingsStore.TryAgain();
-            switch (Logic.LibraryStart.After(readable, Paths, _basePaths.ForSettings(_settingsStore.Current, ranBefore: true)))
+            _settingsStore.TryAgain();
+            switch (Logic.LibraryStart.After(Paths, _basePaths.ForSettings(_settingsStore.Current, ranBefore: true), byPerson, _args))
             {
                 case Logic.LibraryStart.Next.UseLibrary: LibraryStore.SettingsWereRead(); break;
                 // Everything was built around the wrong folder. Nothing was opened, so there is nothing to lose.
-                case Logic.LibraryStart.Next.Restart: Dispatcher.BeginInvoke(() => { if (!IsExiting) Restart(); }); break;
-                default: return;
+                case Logic.LibraryStart.Next.Restart: Dispatcher.BeginInvoke(() => { if (!IsExiting) Restart(automatic: !byPerson); }); break;
+                default:
+                    // Readable by now, with the one automatic restart used up: "Try again" is all it takes.
+                    if (_settingsStore.Current.LibraryUnknown != Paths.SettingsProblem) return;
+                    if (SettingsStuck || !(byPerson || Environment.TickCount64 - _settingsSince > 60_000)) return;
+                    SettingsStuck = true;
+                    LibraryStore.Reload();   // the page looks again and says what else can be done
+                    return;
             }
             _settingsTimer?.Dispose();
             _settingsTimer = null;
@@ -586,12 +595,13 @@ public sealed partial class AppHost
     }
 
     /// <summary>Starts a fresh copy of the app once this one has closed (used after the library location changes).</summary>
-    public void Restart()
+    /// <param name="automatic">True when nobody asked for it.</param>
+    public void Restart(bool automatic = false)
     {
         var exe = Environment.ProcessPath;
         if (exe is not null)
         {
-            var extra = _args.Where(a => a != "--unregister").Select(a => " \"" + a.Replace("\"", "") + "\"");
+            var extra = Logic.LibraryStart.RestartArgs(_args, automatic).Select(a => " \"" + a.Replace("\"", "") + "\"");
             try
             {
                 Process.Start(new ProcessStartInfo("cmd.exe", $"/c ping -n 3 127.0.0.1 >nul & \"{exe}\"{string.Concat(extra)}") { UseShellExecute = false, CreateNoWindow = true });
