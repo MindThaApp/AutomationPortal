@@ -73,6 +73,10 @@ public partial class App : Application
 
         try
         {
+            if (AutomationPortal.Core.Shell.ContrastCheckArgs.WindowsTheme(args, dataRoot) is { } winTheme)
+                Wpf.Ui.Appearance.ApplicationThemeManager.Apply(winTheme == "dark" ? Wpf.Ui.Appearance.ApplicationTheme.Dark : Wpf.Ui.Appearance.ApplicationTheme.Light);
+            if (AutomationPortal.Core.Shell.ContrastCheckArgs.HasContrastCheck(args, dataRoot))
+                System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
             _host = AppHost.Create(args, Dispatcher);
             var reporter = CrashReporting.Create(dataRoot, AppHost.ArgValue(args, "--shell-sandbox") is not null);
             reporter.Update(_host.Settings.Current.SendCrashReports);

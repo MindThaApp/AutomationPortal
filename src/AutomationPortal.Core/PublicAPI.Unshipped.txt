@@ -470,3 +470,24 @@ AutomationPortal.Core.AppearanceSnapshot.AccentPreset.init -> void
 AutomationPortal.Core.AppearanceSnapshot.AppearanceSnapshot(AutomationPortal.Core.ThemeSetting Theme, AutomationPortal.Core.AccentMode AccentMode, string AccentPreset, AutomationPortal.Core.MaterialSetting Material, AutomationPortal.Core.CornerStyle CornerStyle, AutomationPortal.Core.Density Density, int TextScale, AutomationPortal.Core.MotionSetting MotionMode, AutomationPortal.Core.TileLook TileLook, AutomationPortal.Core.TileSize TileSize, AutomationPortal.Core.TileColouring TileColouring) -> void
 AutomationPortal.Core.AppearanceSnapshot.ApplyTo(AutomationPortal.Core.AppSettings s) -> void
 static AutomationPortal.Core.AppearanceSnapshot.Of(AutomationPortal.Core.AppSettings s) -> AutomationPortal.Core.AppearanceSnapshot
+AutomationPortal.Core.Shell.ContrastCheckArgs
+static AutomationPortal.Core.Shell.ContrastCheckArgs.HasContrastCheck(System.Collections.Generic.IReadOnlyList<string> args, string? dataRoot) -> bool
+static AutomationPortal.Core.Shell.ContrastCheckArgs.IsAllowed(System.Collections.Generic.IReadOnlyList<string> args, string? dataRoot) -> bool
+static AutomationPortal.Core.Shell.ContrastCheckArgs.WindowsTheme(System.Collections.Generic.IReadOnlyList<string> args, string? dataRoot) -> string?
+AutomationPortal.Core.Shell.ContrastMath
+static AutomationPortal.Core.Shell.ContrastMath.Luminance(string hex) -> double
+static AutomationPortal.Core.Shell.ContrastMath.Ratio(string foregroundHex, string backgroundHex) -> double
+AutomationPortal.Core.Shell.PixelContrast
+const double AutomationPortal.Core.Shell.PixelContrast.LargeMinimum = 3 -> double
+const double AutomationPortal.Core.Shell.PixelContrast.TextMinimum = 4.5 -> double
+static AutomationPortal.Core.Shell.PixelContrast.IsOtherThemeSurface(uint colour, bool dark) -> bool
+static AutomationPortal.Core.Shell.PixelContrast.Ratio(uint a, uint b) -> double
+static AutomationPortal.Core.Shell.PixelContrast.Read(System.ReadOnlySpan<byte> bgra, int imageWidth, int imageHeight, int x, int y, int width, int height, uint baseColour) -> AutomationPortal.Core.Shell.PixelReading?
+static AutomationPortal.Core.Shell.PixelContrast.WithFullInk(AutomationPortal.Core.Shell.PixelReading reading, uint wanted) -> AutomationPortal.Core.Shell.PixelReading
+AutomationPortal.Core.Shell.PixelReading
+AutomationPortal.Core.Shell.PixelReading.Background.get -> uint
+AutomationPortal.Core.Shell.PixelReading.Equals(AutomationPortal.Core.Shell.PixelReading other) -> bool
+AutomationPortal.Core.Shell.PixelReading.Ink.get -> uint
+AutomationPortal.Core.Shell.PixelReading.PixelReading(uint Background, uint Ink, double Ratio) -> void
+AutomationPortal.Core.Shell.PixelReading.Ratio.get -> double
+static AutomationPortal.Core.Shell.PixelReading.Hex(uint rgb) -> string

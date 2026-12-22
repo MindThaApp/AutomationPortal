@@ -298,10 +298,29 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         ApplyAppHotkeys();
         TriggerHost.ShortcutHotkeys.ConflictsChanged += (_, _) => HotkeyProblemsChanged?.Invoke(this, EventArgs.Empty);
         if (!StartInBackground) ShowMainWindow();
-        ShowRequestedWindow();
-        var welcomeShowing = Logic.FirstRun.ShouldShowWelcome(Settings.Current, StartInBackground, _customDataRoot, ArgValue(_args, "--show") is not null, Library.All.Count());
-        if (welcomeShowing) Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowWelcome);
-        ScheduleWhatsNew(welcomeShowing);
+        var contrastCheck = Core.Shell.ContrastCheckArgs.HasContrastCheck(_args, _customDataRoot ? Paths.RoamingRoot : null);
+        if (!contrastCheck)
+        {
+            ShowRequestedWindow();
+            var welcomeShowing = Logic.FirstRun.ShouldShowWelcome(Settings.Current, StartInBackground, _customDataRoot, ArgValue(_args, "--show") is not null, Library.All.Count());
+            if (welcomeShowing) Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowWelcome);
+            ScheduleWhatsNew(welcomeShowing);
+        }
+        else
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, async () =>
+            {
+                try
+                {
+                    if (MainWindow is { } mw)
+                        await new Services.ContrastCheck(this, mw).RunAsync(Path.GetDirectoryName(Paths.RoamingRoot) ?? Paths.RoamingRoot);
+                }
+                finally
+                {
+                    Exit();
+                }
+            });
+        }
         StartIntegration();
     }
 
