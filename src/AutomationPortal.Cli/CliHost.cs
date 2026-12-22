@@ -22,8 +22,9 @@ internal sealed class CliHost : IDisposable
         UserFolders.UseRoot(dataRoot);
         var basePaths = ResolveBasePaths(dataRoot, PortableMode.MarkerOnly);
         BasePaths = basePaths;
+        var ranBefore = File.Exists(basePaths.SettingsFile);
         var settings = new JsonSettingsStore(basePaths);
-        var paths = string.IsNullOrWhiteSpace(settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(settings.Current.LibraryFolder);
+        var paths = basePaths.ForSettings(settings.Current, ranBefore && string.IsNullOrWhiteSpace(dataRoot));
 
         // The clipboard and imaging actions need a single STA thread with a message loop, like the app's UI thread.
         _dispatcher = WpfHost.StartStaDispatcher();
@@ -36,6 +37,8 @@ internal sealed class CliHost : IDisposable
             .Build();
 
         _library = new JsonShortcutLibrary(paths, engine.Actions, watch: false);
+        // Otherwise every command would only say that it doesn't know the shortcut.
+        if (_library.IsLibraryMissing) Console.Error.WriteLine($"{_library.WhyReadOnly(LibraryChange.Shortcuts)} ({paths.LibraryFolder})");
         var services = engine.Services;
         services.Library = _library;
         services.History = new JsonlRunHistory(paths);

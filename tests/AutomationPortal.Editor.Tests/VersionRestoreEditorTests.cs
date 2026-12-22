@@ -70,6 +70,36 @@ public class VersionRestoreEditorTests
     }
 
     [Fact]
+    public void Saving_over_a_version_that_arrived_while_editing_puts_it_in_the_history()
+    {
+        using var host = new TestHost();
+        using var lib = new JsonShortcutLibrary(host.Services.Paths, null, watch: false);
+        host.Services.Library = lib;
+        var s = new Shortcut { Name = "S" };
+        lib.Save(s);
+        s.Actions.Add(ActionInstance.Create("content.text", ("text", "x")));
+        lib.Save(s);   // starts the merge window of the history
+        var vm = new EditorViewModel(new EditorContext(host.Services, ActionRegistry.CreateWithBuiltIns()), lib.GetById(s.Id)!.Clone(), isNew: false);
+        vm.AutosavePaused = true;
+        vm.Shortcut.Description = "mine";
+        vm.MetadataEdited();
+        var theirs = lib.GetById(s.Id)!.Clone(); theirs.Description = "theirs";
+        lib.Save(theirs);
+        Pump();
+
+        Assert.True(vm.SaveNow());
+        Assert.Equal("mine", lib.GetById(s.Id)!.Description);
+        Assert.Contains(lib.Versions.List(s.Id), v => lib.Versions.Read(v).Description == "theirs");
+        var kept = lib.Versions.List(s.Id).Count;
+
+        vm.Shortcut.Description = "mine again";
+        vm.MetadataEdited();
+        Assert.True(vm.SaveNow());
+        Assert.Equal(kept, lib.Versions.List(s.Id).Count);   // its own edits don't fill the history
+        vm.Detach();
+    }
+
+    [Fact]
     public void AutosavePaused_StopsTheTimerFromSaving()
     {
         var (host, s, vm) = Open();
