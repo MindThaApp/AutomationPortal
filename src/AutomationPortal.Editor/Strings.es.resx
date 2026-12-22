@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>No se pudo guardar este atajo. Inténtalo de nuevo.</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>Obtener Power Plan Manager en Microsoft Store</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>Power Plan Manager no está instalado. Consíguelo en Microsoft Store.</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>Acciones</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>Explora o busca acciones para añadirlas a tu acceso directo</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>Añadir paso debajo</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>Mostrar menos ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>Mostrar menos opciones</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>Mostrar más ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>Mostrar más opciones</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>Tecla de acceso rápido</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>Haz clic y pulsa las teclas que quieras usar</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>Entrada del registro de actividad</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>Haz clic o pulsa Intro para contraer</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>Error de ejecución</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>Haz clic o pulsa Intro para ver el valor completo</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>Estado del ensayo</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>Estado de guardado</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>Elegir el color {0}</value></data>
 </root>

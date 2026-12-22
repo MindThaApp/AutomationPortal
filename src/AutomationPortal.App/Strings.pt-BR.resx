@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>As mudanças de aparência valem na hora. Reverter devolve o visual de antes das suas mudanças.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>As mudanças de aparência valem na hora. Ainda não há nada para reverter.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada para reverter: a aparência é a mesma de antes da sua primeira mudança</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Abrir o editor de automações para corrigir este problema</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Desativada</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Status das automações</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Detalhes do resultado do teste</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Resultado do teste</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Dia vazio</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Pausada</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Aviso de atalho adicionado</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Adicionar {0} aos seus atalhos</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Configurar {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Status da galeria</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Tecla de atalho</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Clique e pressione as teclas que deseja usar</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Detalhes do resultado</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Título do resultado</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Atalhos</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Seus atalhos. Selecione um para executar ou editar.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Status do catálogo da Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Erro de validação de entrada</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Status do Painel Rápido</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Atalhos fixados</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Seus atalhos fixados. Clique ou pressione Enter para executar um.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Dicas de teclado</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Nenhuma correspondência</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Aviso de privacidade de IA</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Status da Execução Rápida</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Pausar gravação</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Pausar ou retomar a gravação</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Retomar gravação</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Parar gravação</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Parar gravação ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Erro de execução</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Saída da execução</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Erro da etapa</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Saída da etapa</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Escolha uma pasta diferente para armazenar seus atalhos</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Problema na tecla de atalho</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Caminho da pasta da biblioteca</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Escolha quando links de páginas da web e outros apps podem executar atalhos</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Mova sua pasta de atalhos para o OneDrive para mantê-la em backup</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Perguntar novamente na próxima vez que {0} tentar executar "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Parar de permitir que {0} execute atalhos sem perguntar</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Status de reversão da aparência</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Status das configurações</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Status da avaliação</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Detectar sua latitude e longitude usando a localização do Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Erro de código curto</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Visualização do trecho</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Status dos trechos</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Resumo dos trechos</value></data>
 </root>

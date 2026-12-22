@@ -22,7 +22,7 @@
             <Setter Property="Padding" Value="4,2,4,2" />
             <Setter Property="BorderThickness" Value="0,0,0,2" />
             <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DsFocusVisual}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type TextBox}">
@@ -92,7 +92,7 @@
                 <TextBox x:Name="NameBox" Style="{StaticResource FmTitleBoxStyle}" MaxLength="80"
                          AutomationProperties.Name="{local:Str DetailsSheet_ShortcutName}"
                          ToolTip="{local:Str ShortcutEditorWindow_ClickToRenameTip}" AutomationProperties.HelpText="{local:Str ShortcutEditorWindow_ClickToRenameTip}" />
-                <TextBlock x:Name="SaveText" FontSize="{DynamicResource DsFontSizeReadable}" Margin="6,2,0,0" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                <TextBox x:Name="SaveText" Style="{DynamicResource DsSelectableText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="6,2,0,0" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str ShortcutEditorWindow_SaveStatus_Name}" />
             </StackPanel>
 
             <WrapPanel x:Name="HeaderToolbar" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
@@ -134,8 +134,9 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Grid.Column="0" Symbol="Eye24" FontSize="18" Foreground="{DynamicResource DsAccentBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
-                <TextBlock x:Name="DryRunStatusText" Grid.Column="1" Text="{local:Str DryRun_BarTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                           Foreground="{DynamicResource DsTextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="0,0,12,0" />
+                <TextBox x:Name="DryRunStatusText" Grid.Column="1" Style="{DynamicResource DsSelectableText}" Text="{local:Str DryRun_BarTitle}" VerticalAlignment="Center"
+                         Foreground="{DynamicResource DsTextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="0,0,12,0"
+                         AutomationProperties.Name="{local:Str ShortcutEditorWindow_DryRunStatus_Name}" />
                 <ui:Button x:Name="DryRunNextButton" Grid.Column="2" Appearance="Primary" Content="{local:Str DryRun_NextStep}" AutomationProperties.Name="{local:Str DryRun_NextStepName}"
                            Icon="{ui:SymbolIcon ArrowStepIn24}" local:RtlLayout.MirrorInRtl="True" Margin="0,0,8,0" Padding="12,5" Visibility="Collapsed"
                            ToolTip="{local:Str ActionRowView_WaitingForYouPress}" AutomationProperties.HelpText="{local:Str ActionRowView_WaitingForYouPress}" />

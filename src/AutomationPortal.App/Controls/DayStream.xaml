@@ -41,7 +41,7 @@
                                 <Setter TargetName="Back" Property="BorderThickness" Value="1" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.55" />
+                                <Setter Property="Foreground" Value="{DynamicResource DsTextDisabledBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -100,7 +100,7 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBox x:Name="StatusText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0"
+                    <TextBox x:Name="StatusText" Style="{DynamicResource DsSelectableText}"
                              VerticalAlignment="Center" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular"
                              AutomationProperties.Name="{local:Str DayStream_Status_Name}" AutomationProperties.LiveSetting="Polite" />
                     <ui:Button x:Name="PrimaryButton" Grid.Column="1" Content="{local:Str DayStream_Action_History}" AutomationProperties.Name="{local:Str DayStream_Action_History}" ToolTip="{local:Str DayStream_Action_History_Tip}" Margin="8,0,0,0" Padding="10,4" FontSize="{DynamicResource DsFontSizeReadable}" Click="OnPrimary" VerticalAlignment="Center" />
@@ -129,8 +129,9 @@
                                 <Path Stroke="{DynamicResource FlowEmptyGradient}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 4,38 L 44,38" />
                             </Canvas>
                         </Viewbox>
-                        <TextBox x:Name="EmptyTitle" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0"
-                                 TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0" FontSize="{DynamicResource DsFontSizeBody}" FontWeight="SemiBold" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                        <TextBox x:Name="EmptyTitle" Style="{DynamicResource DsSelectableText}" IsTabStop="False"
+                                 TextAlignment="Center" Margin="0,12,0,0" FontSize="{DynamicResource DsFontSizeBody}" FontWeight="SemiBold" Foreground="{DynamicResource DsTextPrimaryBrush}"
+                                 AutomationProperties.Name="{local:Str DayStream_EmptyTitle_Name}" />
                         <ui:Button x:Name="EmptyButton" Content="{local:Str DayStream_Action_New}" AutomationProperties.Name="{local:Str DayStream_Action_New}" ToolTip="{local:Str DayStream_Action_New_Tip}" Appearance="Primary" HorizontalAlignment="Center" Margin="0,12,0,0" Click="OnPrimary" Icon="{ui:SymbolIcon Add20}" />
                     </StackPanel>
 
@@ -138,7 +139,7 @@
                     <Border x:Name="ErrorPanel" Grid.Row="0" VerticalAlignment="Top" Margin="16,4,16,8" Padding="12,10" CornerRadius="{DynamicResource DsRadiusControl}" Visibility="Collapsed"
                             Background="{DynamicResource DsCriticalBackgroundBrush}" BorderBrush="{DynamicResource DsStrokeBrush}" BorderThickness="1">
                         <StackPanel>
-                            <TextBox x:Name="ErrorText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" TextWrapping="Wrap"
+                            <TextBox x:Name="ErrorText" Style="{DynamicResource DsSelectableText}"
                                      FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" AutomationProperties.Name="{local:Str DayStream_HistoryError_Name}" />
                             <Button x:Name="CopyErrorButton" Style="{StaticResource StreamLink}" HorizontalAlignment="Left" Click="OnCopyError"
                                     AutomationProperties.Name="{local:Str DayStream_CopyDetails}" AutomationProperties.HelpText="{local:Str DayStream_CopyError_Tip}" ToolTip="{local:Str DayStream_CopyError_Tip}">

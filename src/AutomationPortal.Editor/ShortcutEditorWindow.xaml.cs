@@ -211,7 +211,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         if (error is not null)
         {
             SaveText.Text = error;
-            SaveText.SetResourceReference(TextBlock.ForegroundProperty, Ui.Critical);
+            SaveText.SetResourceReference(Control.ForegroundProperty, Ui.Critical);
             NameBox.Text = _vm.Name;
             return;
         }
@@ -224,12 +224,12 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         if (_vm.SaveError is { Length: > 0 } err)
         {
             SaveText.Text = err;
-            SaveText.SetResourceReference(TextBlock.ForegroundProperty, Ui.Critical);
+            SaveText.SetResourceReference(Control.ForegroundProperty, Ui.Critical);
         }
         else
         {
             SaveText.Text = _vm.SaveStatus;
-            SaveText.SetResourceReference(TextBlock.ForegroundProperty, Ui.Tertiary);
+            SaveText.SetResourceReference(Control.ForegroundProperty, Ui.Tertiary);
         }
     }
 
@@ -338,7 +338,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         catch (LibraryException ex)
         {
             SaveText.Text = ex.Message;
-            SaveText.SetResourceReference(TextBlock.ForegroundProperty, Ui.Critical);
+            SaveText.SetResourceReference(Control.ForegroundProperty, Ui.Critical);
         }
     }
 

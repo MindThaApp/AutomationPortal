@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外观更改会立即生效。点击“还原”即可恢复到你开始更改之前的样子。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外观更改会立即生效。目前没有可还原的内容。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>没有可还原的内容：外观与第一次更改之前相同</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>打开自动化编辑器以解决此问题</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>已关闭</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>自动化状态</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>测试结果详情</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>测试结果</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>空闲日</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>已暂停</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>已添加快捷方式通知</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>将“{0}”添加到快捷方式</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>设置“{0}”</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>图库状态</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>快捷键</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>点击后按要使用的按键</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>结果详情</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>结果标题</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>快捷方式</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>您的快捷方式。选择一项以运行或编辑。</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>商店目录状态</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>输入验证错误</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>快捷面板状态</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>已固定的快捷方式</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>您固定的快捷方式。点击或按 Enter 运行。</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>键盘提示</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>无匹配项</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>AI 隐私声明</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>快速运行状态</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>暂停录制</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>暂停或继续录制</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>继续录制</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>停止录制</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>停止录制 ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>运行错误</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>运行输出</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>步骤错误</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>步骤输出</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>选择另一个文件夹来存储您的快捷方式</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>快捷键问题</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>库文件夹路径</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>选择网页和其他应用中的链接何时可以运行快捷方式</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>将快捷方式文件夹移至 OneDrive 以保持备份</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>下次“{0}”尝试运行“{1}”时再次询问</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>停止允许“{0}”在未询问的情况下运行快捷方式</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>外观还原状态</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>设置状态</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>试用状态</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>使用 Windows 位置信息检测您的纬度和经度</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>短代码错误</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>片段预览</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>片段状态</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>片段摘要</value></data>
 </root>

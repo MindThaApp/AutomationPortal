@@ -72,14 +72,9 @@ internal static class ContentView
 
     private static FrameworkElement SelectableText(string text)
     {
-        var box = new System.Windows.Controls.TextBox
-        {
-            Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(2), Margin = new Thickness(-2), BorderBrush = Brushes.Transparent, Background = Brushes.Transparent,
-            Padding = new Thickness(0), MaxHeight = 220, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontSize = 14, FocusVisualStyle = null,
-        };
-        box.SetResourceReference(Control.ForegroundProperty, Ui.Primary);
-        box.GotKeyboardFocus += (_, _) => box.SetResourceReference(Control.BorderBrushProperty, "DsTextPrimaryBrush");
-        box.LostKeyboardFocus += (_, _) => box.BorderBrush = Brushes.Transparent;
+        var box = Ui.SelectableText(text, Ui.Primary, 14, wrap: true);
+        box.MaxHeight = 220;
+        box.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
         return box;
     }
 

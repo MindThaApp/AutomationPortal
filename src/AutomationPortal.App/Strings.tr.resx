@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Görünüm değişiklikleri hemen uygulanır. Geri al, değiştirmeye başlamadan önceki görünümü geri getirir.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Görünüm değişiklikleri hemen uygulanır. Henüz geri alınacak bir şey yok.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Geri alınacak bir şey yok: görünüm ilk değişikliğinizden önceki gibi</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Bu sorunu düzeltmek için otomasyon düzenleyicisini açın</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Otomasyon durumu</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Test sonucu ayrıntıları</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Test sonucu</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Boş gün</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Duraklatıldı</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Eklenen kısayol bildirimi</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>{0} öğesini kısayollarınıza ekleyin</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>{0} kurulumunu yapın</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Galeri durumu</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Kısayol tuşu</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Tıklayın, ardından kullanmak istediğiniz tuşlara basın</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Sonuç ayrıntıları</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Sonuç başlığı</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Kısayollar</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Kısayollarınız. Çalıştırmak veya düzenlemek için birini seçin.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Mağaza kataloğu durumu</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Giriş doğrulama hatası</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Hızlı Panel durumu</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Sabitlenen kısayollar</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Sabitlenmiş kısayollarınız. Çalıştırmak için tıklayın veya Enter tuşuna basın.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Klavye ipuçları</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Eşleşme yok</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Yapay zeka gizlilik bildirimi</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Hızlı Çalıştır durumu</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Kaydı duraklat</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Kaydı duraklatın veya sürdürün</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Kaydı sürdür</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Kaydı durdur</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Kaydı durdur ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Çalıştırma hatası</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Çalıştırma çıktısı</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Adım hatası</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Adım çıktısı</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Kısayollarınızı depolamak için farklı bir klasör seçin</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Kısayol tuşu sorunu</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Kitaplık klasörü yolu</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Web sayfalarından ve diğer uygulamalardan gelen bağlantıların kısayolları ne zaman çalıştırabileceğini seçin</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Yedekli kalması için kısayollar klasörünüzü OneDrive'a taşıyın</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>{0} bir sonraki sefer "{1}" kısayolunu çalıştırmayı denediğinde tekrar sor</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>{0} uygulamasının sormadan kısayol çalıştırmasına izin vermeyi durdur</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Görünüm geri alma durumu</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Ayarlar durumu</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Deneme sürümü durumu</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Windows konumunu kullanarak enlem ve boylamınızı algılayın</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Kısa kod hatası</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Parçacık önizlemesi</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Parçacık durumu</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Parçacık özeti</value></data>
 </root>

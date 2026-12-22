@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। वापस लें दबाने पर वह रूप लौट आता है जो बदलाव शुरू करने से पहले था।</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>रूप-रंग के बदलाव तुरंत लागू होते हैं। अभी वापस लेने के लिए कुछ नहीं है।</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>वापस लेने के लिए कुछ नहीं: रूप-रंग पहले बदलाव से पहले जैसा ही है</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>इस समस्या को ठीक करने के लिए ऑटोमेशन संपादक खोलें</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>बंद</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>ऑटोमेशन की स्थिति</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>परीक्षण परिणाम विवरण</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>परीक्षण परिणाम</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>खाली दिन</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>रोका गया</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>जोड़े गए शॉर्टकट की सूचना</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>{0} को अपने शॉर्टकट में जोड़ें</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>{0} सेट अप करें</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>गैलरी की स्थिति</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>हॉटकी</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>क्लिक करें, फिर वे कुंजियाँ दबाएँ जिनका आप उपयोग करना चाहते हैं</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>परिणाम विवरण</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>परिणाम शीर्षक</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>शॉर्टकट</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>आपके शॉर्टकट। चलाने या संपादित करने के लिए किसी एक को चुनें।</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>स्टोर कैटलॉग स्थिति</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>इनपुट सत्यापन त्रुटि</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>क्विक पैनल स्थिति</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>पिन किए गए शॉर्टकट</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>आपके पिन किए गए शॉर्टकट। चलाने के लिए क्लिक करें या Enter दबाएँ।</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>कीबोर्ड संकेत</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>कोई मिलान नहीं</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>AI गोपनीयता सूचना</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>क्विक रन स्थिति</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>रिकॉर्डिंग रोकें</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>रिकॉर्डिंग रोकें या फिर शुरू करें</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>रिकॉर्डिंग फिर शुरू करें</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>रिकॉर्डिंग रोकें</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>रिकॉर्डिंग रोकें ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>रन त्रुटि</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>रन आउटपुट</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>चरण त्रुटि</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>चरण आउटपुट</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>अपने शॉर्टकट सहेजने के लिए कोई दूसरा फ़ोल्डर चुनें</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>हॉटकी समस्या</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>लाइब्रेरी फ़ोल्डर पथ</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>चुनें कि वेब पेजों और अन्य ऐप्स के लिंक शॉर्टकट कब चला सकते हैं</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>बैकअप के लिए अपने शॉर्टकट फ़ोल्डर को OneDrive में ले जाएँ</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>अगली बार जब {0} "{1}" चलाने का प्रयास करे तो फिर से पूछें</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>{0} को बिना पूछे शॉर्टकट चलाने की अनुमति बंद करें</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>दिखावट वापस करने की स्थिति</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>सेटिंग्स स्थिति</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>परीक्षण अवधि की स्थिति</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Windows लोकेशन का उपयोग करके अपना अक्षांश और देशांतर पता करें</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>शॉर्ट कोड त्रुटि</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>स्निपेट पूर्वावलोकन</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>स्निपेट की स्थिति</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>स्निपेट सारांश</value></data>
 </root>

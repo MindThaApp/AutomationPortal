@@ -53,10 +53,9 @@ public sealed class WhatsNewWindow : FluentWindow
         bar.Icon = new ImageIcon { Source = new BitmapImage(new Uri("pack://application:,,,/Assets/automationportal.png")) };
         root.Children.Add(bar);
 
-        var dark = Wpf.Ui.Appearance.ApplicationThemeManager.GetAppTheme() == Wpf.Ui.Appearance.ApplicationTheme.Dark;
         var body = new StackPanel { Margin = new Thickness(Inset, 8, Inset, 16) };
         if (content.Thanks.Length > 0)
-            body.Children.Add(Pad(WelcomeWindow.SecondaryText(content.Thanks, Fs(TypeRamp.Body), dark), 0, 0, 0, 16));
+            body.Children.Add(Pad(Ui.Text(content.Thanks, secondary: true, size: Fs(TypeRamp.Body)), 0, 0, 0, 16));
 
         body.Children.Add(Pad(Heading(Strings.Get("WhatsNew_Fixed")), 0, 0, 0, 6));
         foreach (var fix in content.Fixes)
@@ -65,7 +64,7 @@ public sealed class WhatsNewWindow : FluentWindow
         if (content.Cards.Count > 0)
         {
             body.Children.Add(Pad(Heading(Strings.Get("WhatsNew_Highlights")), 0, 12, 0, 8));
-            foreach (var card in content.Cards) body.Children.Add(BuildCard(card, dark));
+            foreach (var card in content.Cards) body.Children.Add(BuildCard(card));
         }
 
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = body };
@@ -156,7 +155,7 @@ public sealed class WhatsNewWindow : FluentWindow
         return row;
     }
 
-    private FrameworkElement BuildCard(WhatsNewCard card, bool dark)
+    private FrameworkElement BuildCard(WhatsNewCard card)
     {
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -166,12 +165,17 @@ public sealed class WhatsNewWindow : FluentWindow
         imageArea.SetResourceReference(Border.BackgroundProperty, "FlowEmptyGradient");
         var source = LoadImage(card.Image);
         if (source is not null) imageArea.Child = new System.Windows.Controls.Image { Source = source, Width = 40, Height = 40, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        else imageArea.Child = new SymbolIcon { Symbol = SymbolRegular.Flash24, FontSize = 32, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        else
+        {
+            var fallback = new SymbolIcon { Symbol = SymbolRegular.Flash24, FontSize = 32, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            fallback.SetResourceReference(Control.ForegroundProperty, "FlowChipForeground");
+            imageArea.Child = fallback;
+        }
         grid.Children.Add(imageArea);
 
         var text = new StackPanel();
         text.Children.Add(Ui.Text(card.Title, false, Fs(TypeRamp.PanelTitle), FontWeights.SemiBold));
-        if (card.Body.Length > 0) text.Children.Add(Pad(WelcomeWindow.SecondaryText(card.Body, Fs(TypeRamp.Body), dark), 0, 4, 0, 0));
+        if (card.Body.Length > 0) text.Children.Add(Pad(Ui.Text(card.Body, secondary: true, size: Fs(TypeRamp.Body)), 0, 4, 0, 0));
         if (card.ShowMe is { } target && NavFor(target) is { } nav)
         {
             var link = new Wpf.Ui.Controls.Button

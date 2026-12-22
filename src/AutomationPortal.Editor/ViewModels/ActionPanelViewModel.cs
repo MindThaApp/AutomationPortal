@@ -29,7 +29,10 @@ internal sealed partial class PanelAction : ObservableObject
     public bool ShowDescription { get; }
     public string OneLine => ActionPanelText.FirstSentence(Descriptor.Description);
     public ActionDescriptor Descriptor { get; }
-    [ObservableProperty] private bool _isFavourite;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FavouriteActionLabel))]
+    private bool _isFavourite;
+    public string FavouriteActionLabel => Strings.Get(IsFavourite ? "ActionPanelView_RemoveFromFavourites" : "ActionPanelView_AddToFavourites");
     public string ColorKey => Descriptor.Color;
     public override string ToString() => ShowDescription && !string.IsNullOrWhiteSpace(OneLine) ? $"{Descriptor.Title}, {OneLine}" : Descriptor.Title;
 }

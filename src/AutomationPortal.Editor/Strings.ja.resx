@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>Microsoft Store から Power Plan Manager を入手</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>Power Plan Manager がインストールされていません。Microsoft Store から入手してください。</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>アクション</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>ショートカットに追加するアクションを参照または検索します</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>下にステップを追加</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>折りたたむ ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>詳細オプションを折りたたむ</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>もっと見る ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>詳細オプションを表示</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>ホットキー</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>クリックしてから使用したいキーを押してください</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>アクティビティ ログ項目</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>クリックまたは Enter で折りたたみます</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>実行エラー</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>クリックまたは Enter で完全な値を表示します</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>ドライ ランの状態</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>保存状態</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>色 {0} を選択</value></data>
 </root>

@@ -31,7 +31,7 @@ public sealed class WelcomeWindow : FluentWindow
     /// <summary>The one left/right inset shared by the stepper, the content and the footer.</summary>
     private const double Inset = 40;
     private readonly StackPanel _dotRow = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(Inset, 4, Inset, 8) };
-    private readonly System.Windows.Controls.TextBlock _stepStatus = new() { Margin = new Thickness(Inset, 0, Inset, 6), Opacity = 0.78, TextWrapping = TextWrapping.Wrap };
+    private readonly System.Windows.Controls.TextBlock _stepStatus = new() { Margin = new Thickness(Inset, 0, Inset, 6), TextWrapping = TextWrapping.Wrap };
     private readonly Wpf.Ui.Controls.Button _next = new(), _back = new(), _skip = new(), _recommended = new(), _tour = new();
     private readonly ScrollViewer _scroll = new();
     private System.Windows.Controls.Primitives.ToggleButton? _crash;
@@ -85,6 +85,7 @@ public sealed class WelcomeWindow : FluentWindow
         AutomationProperties.SetName(_dotRow, "Progress");
         AutomationProperties.SetAutomationId(_dotRow, "WelcomeProgress");
         AutomationProperties.SetAutomationId(_stepStatus, "WelcomeStepStatus");
+        _stepStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
         var headerStack = new StackPanel { Orientation = Orientation.Vertical };
         headerStack.Children.Add(_dotRow);
         headerStack.Children.Add(_stepStatus);
@@ -209,12 +210,8 @@ public sealed class WelcomeWindow : FluentWindow
 
     private double Fs(double size) => AppearanceMath.FontSize(size, _host.Settings.Current.TextScale);
 
-    private System.Windows.Controls.TextBlock T(string text, bool secondary = false, double size = TypeRamp.Body, FontWeight? weight = null)
-    {
-        var t = Ui.Text(text, secondary, Fs(size), weight);
-        if (secondary && !HighContrast.Active) t.Foreground = SecondaryBrush(IsDarkTheme);
-        return t;
-    }
+    private System.Windows.Controls.TextBlock T(string text, bool secondary = false, double size = TypeRamp.Body, FontWeight? weight = null) =>
+        Ui.Text(text, secondary, Fs(size), weight);
 
     /// <summary>Secondary text takes its colour from the token values directly (#FFF at 79% in dark, #000 at 61% in light, alpha in the colour, element opacity 1), so no style or lookup order can turn it white or fade it further.</summary>
     public static Color SecondaryColor(bool dark) => dark ? Color.FromArgb(0xC9, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x9C, 0, 0, 0);

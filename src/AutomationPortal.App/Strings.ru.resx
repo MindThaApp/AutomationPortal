@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Изменения внешнего вида применяются сразу. «Отменить» вернёт вид, который был до ваших изменений.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Изменения внешнего вида применяются сразу. Пока нечего отменять.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Нечего отменять: внешний вид такой же, как до первого изменения</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Открыть редактор автоматизаций для устранения проблемы</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Состояние автоматизаций</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Сведения о результате проверки</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Результат проверки</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Пустой день</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Пауза</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Уведомление о добавлении команды</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Добавить «{0}» в ваши команды</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Настроить «{0}»</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Состояние галереи</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Горячая клавиша</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Нажмите здесь, затем нажмите нужные клавиши</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Подробности результата</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Заголовок результата</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Команды</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Ваши команды. Выберите одну для запуска или редактирования.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Состояние каталога Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Ошибка проверки ввода</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Состояние быстрой панели</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Закреплённые команды</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Закреплённые команды. Нажмите или нажмите Enter для запуска.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Подсказки клавиатуры</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Совпадений нет</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Уведомление о конфиденциальности ИИ</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Состояние быстрого запуска</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Приостановить запись</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Приостановить или возобновить запись</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Возобновить запись</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Остановить запись</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Остановить запись ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Ошибка выполнения</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Вывод запуска</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Ошибка шага</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Вывод шага</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Выбрать другую папку для хранения команд</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Проблема с горячей клавишей</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Путь к папке библиотеки</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Выберите, когда ссылки с веб-страниц и из других приложений могут запускать команды</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Переместить папку команд в OneDrive для резервного копирования</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Спрашивать снова, когда {0} попытается запустить «{1}»</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Запретить приложению {0} запускать команды без запроса</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Состояние возврата оформления</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Состояние настроек</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Статус пробного периода</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Определить широту и долготу с помощью службы определения местоположения Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Ошибка короткого кода</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Предпросмотр фрагмента</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Состояние фрагментов</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Сводка по фрагментам</value></data>
 </root>

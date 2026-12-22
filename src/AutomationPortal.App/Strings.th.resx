@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>การเปลี่ยนรูปลักษณ์มีผลทันที ปุ่มย้อนกลับจะคืนรูปลักษณ์เป็นก่อนที่คุณจะเริ่มเปลี่ยน</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>การเปลี่ยนรูปลักษณ์มีผลทันที ยังไม่มีอะไรให้ย้อนกลับ</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>ไม่มีอะไรให้ย้อนกลับ: รูปลักษณ์เหมือนกับก่อนการเปลี่ยนครั้งแรกของคุณ</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>เปิดตัวแก้ไขอัตโนมัติเพื่อแก้ไขปัญหานี้</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>ปิด</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>สถานะการทำงานอัตโนมัติ</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>รายละเอียดผลการทดสอบ</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>ผลการทดสอบ</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>วันที่ว่าง</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>การแจ้งเตือนทางลัดที่เพิ่มแล้ว</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>เพิ่ม {0} ลงในทางลัดของคุณ</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>ตั้งค่า {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>สถานะแกลเลอรี</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>ปุ่มลัด</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>คลิก แล้วกดปุ่มที่คุณต้องการใช้</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>รายละเอียดผลลัพธ์</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>ชื่อผลลัพธ์</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>ทางลัด</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>ทางลัดของคุณ เลือกรายการเพื่อเรียกใช้หรือแก้ไข</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>สถานะแค็ตตาล็อก Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>ข้อผิดพลาดในการตรวจสอบข้อมูล</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>สถานะแผงด่วน</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>ทางลัดที่ปักหมุด</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>ทางลัดที่ปักหมุดไว้ คลิกหรือกด Enter เพื่อเรียกใช้</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>คำแนะนำแป้นพิมพ์</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>ไม่พบรายการที่ตรงกัน</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>ประกาศความเป็นส่วนตัวของ AI</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>สถานะเรียกใช้ด่วน</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>หยุดบันทึกชั่วคราว</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>หยุดชั่วคราวหรือบันทึกต่อ</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>บันทึกต่อ</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>หยุดการบันทึก</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>หยุดการบันทึก ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>ข้อผิดพลาดในการเรียกใช้</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>ผลลัพธ์การทำงาน</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>ข้อผิดพลาดของขั้นตอน</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>ผลลัพธ์ของขั้นตอน</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>เลือกโฟลเดอร์อื่นเพื่อจัดเก็บทางลัดของคุณ</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>ปัญหาปุ่มลัด</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>เส้นทางโฟลเดอร์คลัง</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>เลือกเวลาที่ลิงก์จากหน้าเว็บและแอปอื่นสามารถเรียกใช้ทางลัดได้</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>ย้ายโฟลเดอร์ทางลัดไปยัง OneDrive เพื่อสำรองข้อมูลไว้</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>ถามอีกครั้งในครั้งต่อไปที่ {0} พยายามเรียกใช้ "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>หยุดอนุญาตให้ {0} เรียกใช้ทางลัดโดยไม่ถาม</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>สถานะการย้อนกลับรูปลักษณ์</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>สถานะการตั้งค่า</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>สถานะการทดลองใช้</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>ตรวจจับละติจูดและลองจิจูดของคุณโดยใช้ตำแหน่งของ Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>ข้อผิดพลาดของรหัสย่อ</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>ตัวอย่างข้อความย่อ</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>สถานะข้อความย่อ</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>สรุปข้อความย่อ</value></data>
 </root>

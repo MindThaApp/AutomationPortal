@@ -177,6 +177,9 @@ public partial class SettingsPage : UserControl, IAppPage
                 case TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text):
                     sb.Append(tb.Text).Append(' ');
                     break;
+                case System.Windows.Controls.TextBox tbox when tbox.IsReadOnly && !string.IsNullOrWhiteSpace(tbox.Text):
+                    sb.Append(tbox.Text).Append(' ');
+                    break;
                 case ContentControl cc:
                     if (cc is Wpf.Ui.Controls.CardControl card)
                     {
@@ -231,7 +234,7 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private void ShowHotkeyProblems()
     {
-        void Show(System.Windows.Controls.TextBlock box, string which)
+        void Show(System.Windows.Controls.TextBox box, string which)
         {
             var p = _host.HotkeyProblem(which);
             box.Text = p ?? "";
@@ -403,16 +406,16 @@ public partial class SettingsPage : UserControl, IAppPage
         CoordinatesPanel.Visibility = state.ShowCoordinatesPanel ? Visibility.Visible : Visibility.Collapsed;
         EnterCoordinatesButton.Visibility = state.ShowEnterCoordinatesButton ? Visibility.Visible : Visibility.Collapsed;
 
-        ApplyControlState(UseLocationButton, state.UseLocationEnabled, state.UseLocationDisabledReason, null);
-        ApplyControlState(MoveToOneDriveButton, state.MoveToOneDriveEnabled, state.MoveToOneDriveDisabledReason, null);
-        ApplyControlState(LinksModeBox, state.LinksModeEnabled, state.LinksModeDisabledReason, null);
+        ApplyControlState(UseLocationButton, state.UseLocationEnabled, state.UseLocationDisabledReason, Strings.Get("SettingsPage_UseMyCurrentLocation_Tip"));
+        ApplyControlState(MoveToOneDriveButton, state.MoveToOneDriveEnabled, state.MoveToOneDriveDisabledReason, Strings.Get("SettingsPage_MoveToOneDrive_Tip"));
+        ApplyControlState(LinksModeBox, state.LinksModeEnabled, state.LinksModeDisabledReason, Strings.Get("SettingsPage_LinksMode_Tip"));
         RestoreLinksButton.Visibility = state.ShowRestoreLinksButton ? Visibility.Visible : Visibility.Collapsed;
         RestoreLinksButton.IsEnabled = state.RestoreLinksEnabled;
         ApplyControlState(RemoveLinksButton, state.RemoveLinksEnabled, state.RemoveLinksDisabledReason, Strings.Get("SettingsPage_RemoveLinks_Tip"));
         ApplyControlState(RemoveLinksAndDataButton, state.RemoveLinksAndDataEnabled, state.RemoveLinksAndDataDisabledReason, Strings.Get("SettingsPage_RemoveLinksAndData_Tip"));
         ApplyControlState(BackUpLibraryButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_BackUpLibraryNow_Tip"));
         ApplyControlState(RestoreBackupButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_AddsTheShortcutsIn_Tip"));
-        ApplyControlState(ChangeLibraryButton, state.ChangeLibraryEnabled, state.ChangeLibraryDisabledReason, null);
+        ApplyControlState(ChangeLibraryButton, state.ChangeLibraryEnabled, state.ChangeLibraryDisabledReason, Strings.Get("SettingsPage_ChangeLibrary_Tip"));
     }
 
     private static void ApplyControlState(FrameworkElement control, bool enabled, string? disabledReason, string? enabledTooltip)
@@ -420,8 +423,16 @@ public partial class SettingsPage : UserControl, IAppPage
         control.IsEnabled = enabled;
         ToolTipService.SetShowOnDisabled(control, !enabled && !string.IsNullOrEmpty(disabledReason));
         var tip = enabled ? enabledTooltip : disabledReason;
-        control.ToolTip = string.IsNullOrEmpty(tip) ? null : tip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(control, tip ?? "");
+        if (!string.IsNullOrEmpty(tip))
+        {
+            control.ToolTip = tip;
+            System.Windows.Automation.AutomationProperties.SetHelpText(control, tip);
+        }
+        else if (!enabled)
+        {
+            control.ToolTip = null;
+            System.Windows.Automation.AutomationProperties.SetHelpText(control, "");
+        }
     }
 
     private void OnSettingsStatusAction(object sender, RoutedEventArgs e)
@@ -478,8 +489,10 @@ public partial class SettingsPage : UserControl, IAppPage
             text.Children.Add(Infrastructure.Ui.Text(name, size: 14));
             if (name != id) text.Children.Add(Infrastructure.Ui.Text(id, secondary: true, size: 12));
             grid.Children.Add(text);
-            var remove = new Wpf.Ui.Controls.Button { Content = "Remove", VerticalAlignment = VerticalAlignment.Center };
+            var removeTip = Strings.Format("SettingsPage_RemoveCaller_Tip", name);
+            var remove = new Wpf.Ui.Controls.Button { Content = "Remove", VerticalAlignment = VerticalAlignment.Center, ToolTip = removeTip };
             System.Windows.Automation.AutomationProperties.SetName(remove, "Remove " + name + " from the apps allowed to run shortcuts");
+            System.Windows.Automation.AutomationProperties.SetHelpText(remove, removeTip);
             remove.Click += (_, _) => CallerConsent.Forget(_host.Settings, id);   // Settings.Changed reloads this list
             AddAllowedRow(grid, remove);
         }
@@ -496,8 +509,10 @@ public partial class SettingsPage : UserControl, IAppPage
             text.Children.Add(Infrastructure.Ui.Text($"{app} runs \"{shortcut}\"", size: 14));
             text.Children.Add(Infrastructure.Ui.Text(Strings.Get("SettingsPage_OnlyThisShortcutWithout"), secondary: true, size: 12));
             grid.Children.Add(text);
-            var remove = new Wpf.Ui.Controls.Button { Content = "Remove", VerticalAlignment = VerticalAlignment.Center };
+            var pairTip = Strings.Format("SettingsPage_RemoveCallerPair_Tip", app, shortcut);
+            var remove = new Wpf.Ui.Controls.Button { Content = "Remove", VerticalAlignment = VerticalAlignment.Center, ToolTip = pairTip };
             System.Windows.Automation.AutomationProperties.SetName(remove, $"Ask again when {app} runs {shortcut}");
+            System.Windows.Automation.AutomationProperties.SetHelpText(remove, pairTip);
             var k = key;
             remove.Click += (_, _) => CallerConsent.ForgetPair(_host.Settings, k);
             AddAllowedRow(grid, remove);

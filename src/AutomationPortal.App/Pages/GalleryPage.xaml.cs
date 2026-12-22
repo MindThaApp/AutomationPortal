@@ -155,11 +155,12 @@ public partial class GalleryPage : UserControl, IAppPage
             var canAdd = _stateModel?.CanAddFromGallery ?? true;
             var quick = new Wpf.Ui.Controls.Button { Content = risky ? "Add…" : "Add", Appearance = ControlAppearance.Secondary, Padding = new Thickness(12, 3, 12, 3), Opacity = 0, IsEnabled = canAdd };
             AutomationProperties.SetName(quick, "Add " + s.Name);
-            if (!canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
-            {
-                quick.ToolTip = _stateModel.AddDisabledTooltip;
-                AutomationProperties.SetHelpText(quick, _stateModel.AddDisabledTooltip);
-            }
+            var quickTip = !canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip)
+                ? _stateModel.AddDisabledTooltip
+                : Strings.Format("GalleryPage_QuickAdd_Tip", s.Name);
+            quick.ToolTip = quickTip;
+            AutomationProperties.SetHelpText(quick, quickTip);
+            ToolTipService.SetShowOnDisabled(quick, true);
             quick.Click += (_, e) => { e.Handled = true; if (risky) _ = ShowDetailsAsync(item); else _ = AddAsync(item, withAutomation: false); };
             Grid.SetColumn(quick, 1);
             footer.Children.Add(quick);
@@ -232,16 +233,14 @@ public partial class GalleryPage : UserControl, IAppPage
             IsEnabled = isEnabled, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0),
         };
         AutomationProperties.SetName(button, (t.ComingSoon ? "Coming soon: " : "Set up ") + t.Title);
-        if (t.ComingSoon && !string.IsNullOrEmpty(_stateModel?.ComingSoonTooltip))
-        {
-            button.ToolTip = _stateModel.ComingSoonTooltip;
-            AutomationProperties.SetHelpText(button, _stateModel.ComingSoonTooltip);
-        }
-        else if (!t.ComingSoon && !canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
-        {
-            button.ToolTip = _stateModel.AddDisabledTooltip;
-            AutomationProperties.SetHelpText(button, _stateModel.AddDisabledTooltip);
-        }
+        var setUpTip = t.ComingSoon && !string.IsNullOrEmpty(_stateModel?.ComingSoonTooltip)
+            ? _stateModel.ComingSoonTooltip
+            : !t.ComingSoon && !canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip)
+                ? _stateModel.AddDisabledTooltip
+                : Strings.Format("GalleryPage_SetUp_Tip", t.Title);
+        button.ToolTip = setUpTip;
+        AutomationProperties.SetHelpText(button, setUpTip);
+        ToolTipService.SetShowOnDisabled(button, true);
         if (item is not null) button.Click += (_, _) => _ = SetUpAsync(item, t);
         stack.Children.Add(button);
         card.Child = stack;

@@ -88,6 +88,7 @@ public sealed class PeekCard : Border
 
         // The one honest status line, selectable
         _status = Selectable("", secondary: true);
+        _status.IsTabStop = true;
         _status.Margin = new Thickness(0, 4, 4, 0);
         AutomationProperties.SetName(_status, Strings.Get("Peek_Status_Name"));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
@@ -403,15 +404,8 @@ public sealed class PeekCard : Border
     /// <summary>Read-only text that can be selected and copied.</summary>
     private static TextBox Selectable(string text, bool strong = false, bool secondary = false)
     {
-        var t = new TextBox
-        {
-            Text = text, IsReadOnly = true, IsTabStop = false, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(0),
-            Background = Brushes.Transparent, Padding = new Thickness(0), FontWeight = strong ? FontWeights.SemiBold : FontWeights.Normal,
-            FocusVisualStyle = null,
-        };
-        t.Style = null;
+        var t = Infrastructure.Ui.SelectableText(text, secondary: secondary, weight: strong ? FontWeights.SemiBold : FontWeights.Normal, isTabStop: false);
         t.SetResourceReference(Control.FontSizeProperty, "DsFontSizeReadable");
-        t.SetResourceReference(Control.ForegroundProperty, secondary ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush");
         return t;
     }
 }

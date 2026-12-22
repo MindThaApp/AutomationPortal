@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Weergavewijzigingen gelden direct. Terugdraaien brengt de weergave terug zoals die was voordat je begon.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Weergavewijzigingen gelden direct. Er is nog niets om terug te draaien.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niets om terug te draaien: de weergave is gelijk aan die voor je eerste wijziging</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Open de automatiseringseditor om dit probleem op te lossen</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Uit</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Status van automatiseringen</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Details van testresultaat</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Testresultaat</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Lege dag</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Gepauzeerd</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Melding toegevoegde snelkoppeling</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>{0} toevoegen aan je snelkoppelingen</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>{0} instellen</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Galeriestatus</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Sneltoets</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Klik en druk vervolgens op de toetsen die je wilt gebruiken</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Resultaatdetails</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Resultaattitel</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Snelkoppelingen</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Je snelkoppelingen. Selecteer er een om uit te voeren of te bewerken.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Status van Store-catalogus</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Invoervalidatiefout</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Status van Snelpaneel</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Vastgemaakte snelkoppelingen</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Je vastgemaakte snelkoppelingen. Klik of druk op Enter om er een uit te voeren.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Toetsenbordtips</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Geen resultaten</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>AI-privacyverklaring</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Status van Snel uitvoeren</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Opname pauzeren</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Opname pauzeren of hervatten</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Opname hervatten</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Opname stoppen</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Opname stoppen ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Uitvoeringsfout</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Uitvoer</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Stapfout</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Stapuitvoer</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Kies een andere map om je snelkoppelingen op te slaan</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Sneltoetsprobleem</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Pad naar bibliotheekmap</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Kies wanneer links van webpagina's en andere apps snelkoppelingen mogen uitvoeren</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Verplaats je snelkoppelingsmap naar OneDrive zodat deze blijft geback-upt</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Opnieuw vragen de volgende keer dat {0} "{1}" probeert uit te voeren</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Sta niet langer toe dat {0} snelkoppelingen uitvoert zonder te vragen</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Status voor terugzetten weergave</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Instellingenstatus</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Proefstatus</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Detecteer je breedte- en lengtegraad via Windows-locatie</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Fout in korte code</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Voorbeeld van fragment</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Status van fragmenten</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Overzicht van fragmenten</value></data>
 </root>

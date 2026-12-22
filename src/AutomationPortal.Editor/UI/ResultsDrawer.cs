@@ -237,7 +237,8 @@ internal sealed class ResultsDrawer : Border
         head.Children.Add(copy);
         head.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ActivityTab"), Ui.Secondary, 12, FontWeights.SemiBold));
         stack.Children.Add(head);
-        foreach (var line in lines) stack.Children.Add(Ui.Text(line, Ui.Primary, 13, wrap: true));
+        var activityLineName = Strings.Get("ResultsDrawer_ActivityLine");
+        foreach (var line in lines) stack.Children.Add(Ui.SelectableText(line, Ui.Primary, 13, wrap: true, automationName: activityLineName));
         _content.Content = stack;
         _scroll.Dispatcher.BeginInvoke(new Action(_scroll.ScrollToEnd), System.Windows.Threading.DispatcherPriority.Loaded);
     }
@@ -273,8 +274,8 @@ internal sealed class ResultsDrawer : Border
                 var b = new Border { CornerRadius = Radius.Card, Padding = new Thickness(12, 10, 12, 10), Margin = new Thickness(0, 0, 0, 12) };
                 b.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
                 var s = new StackPanel();
-                s.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ItDidntFinish"), Ui.Primary, 14, FontWeights.SemiBold));
-                s.Children.Add(Ui.Text(r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"), Ui.Primary, 13.5, wrap: true));
+                s.Children.Add(Ui.SelectableText(Strings.Get("ResultsDrawer_ItDidntFinish"), Ui.Primary, 14, FontWeights.SemiBold, automationName: Strings.Get("ResultsDrawer_ErrorTitle")));
+                s.Children.Add(Ui.SelectableText(r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"), Ui.Primary, 13.5, wrap: true, automationName: Strings.Get("ResultsDrawer_ErrorTitle")));
                 s.Children.Add(ExplainPanelFor(r));
                 b.Child = s;
                 stack.Children.Add(b);
@@ -330,45 +331,57 @@ internal sealed class ResultsDrawer : Border
         }
         foreach (var item in _vm.Inspector)
         {
-            var card = new Border { CornerRadius = Radius.Card, Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 0, 6), BorderThickness = new Thickness(1), Cursor = Cursors.Hand };
+            var card = new Border { CornerRadius = Radius.Card, Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 0, 6), BorderThickness = new Thickness(1) };
             card.SetResourceReference(Border.BorderBrushProperty, Ui.CardStroke);
             card.SetResourceReference(Border.BackgroundProperty, Ui.CardFill);
-            var grid = new Grid();
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 140, MaxWidth = 260 });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            grid.ColumnDefinitions.Add(new ColumnDefinition());
-            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            var cardStack = new StackPanel();
+            var headerGrid = new Grid();
+            headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 140, MaxWidth = 260 });
+            headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            headerGrid.ColumnDefinitions.Add(new ColumnDefinition());
             var chip = Ui.IconChip(item.Icon, item.ColorKey, 24, 14, 6);
             chip.Margin = new Thickness(0, 0, 10, 0);
-            grid.Children.Add(chip);
+            headerGrid.Children.Add(chip);
             var name = Ui.Text(item.Name, Ui.Primary, 13.5, FontWeights.SemiBold);
             Grid.SetColumn(name, 1);
-            grid.Children.Add(name);
+            headerGrid.Children.Add(name);
             var kind = Ui.Text(item.Kind, Ui.Tertiary, 12);
             kind.Margin = new Thickness(8, 0, 12, 0);
             Grid.SetColumn(kind, 2);
-            grid.Children.Add(kind);
+            headerGrid.Children.Add(kind);
             var preview = Ui.Text(item.Preview, Ui.Secondary, 13);
             Grid.SetColumn(preview, 3);
-            grid.Children.Add(preview);
+            headerGrid.Children.Add(preview);
             var expanded = _expandedVars.Contains(item.Name);
+            var tip = Strings.Get(expanded ? "ResultsDrawer_CollapseVariableTip" : "ResultsDrawer_ExpandVariableTip");
+            var toggle = new ToggleButton
+            {
+                Template = Ui.TransparentButtonTemplate(),
+                Content = headerGrid,
+                IsChecked = expanded,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Padding = new Thickness(0),
+                Cursor = Cursors.Hand,
+                ToolTip = tip,
+            };
+            toggle.SetResourceReference(FocusVisualStyleProperty, "DsFocusVisual");
+            System.Windows.Automation.AutomationProperties.SetName(toggle, $"{item.Name}, {item.Kind}, {item.Preview}");
+            System.Windows.Automation.AutomationProperties.SetHelpText(toggle, tip);
+            var varName = item.Name;
+            toggle.Click += (_, _) =>
+            {
+                if (!_expandedVars.Remove(varName)) _expandedVars.Add(varName);
+                RenderVariables();
+            };
+            cardStack.Children.Add(toggle);
             if (expanded)
             {
                 var detail = ContentView.Build(item.Value, 160);
                 detail.Margin = new Thickness(34, 8, 0, 0);
-                Grid.SetRow(detail, 1);
-                Grid.SetColumnSpan(detail, 4);
-                grid.Children.Add(detail);
+                cardStack.Children.Add(detail);
             }
-            card.Child = grid;
-            card.MouseLeftButtonUp += (_, _) =>
-            {
-                if (!_expandedVars.Remove(item.Name)) _expandedVars.Add(item.Name);
-                RenderVariables();
-            };
-            card.ToolTip = "Click to " + (expanded ? "collapse" : "see the full value");
+            card.Child = cardStack;
             stack.Children.Add(card);
         }
         _content.Content = stack;

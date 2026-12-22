@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Bu kısayol kaydedilemedi. Tekrar deneyin.</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>Microsoft Store'dan Power Plan Manager edinin</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>Power Plan Manager yüklü değil. Microsoft Store'dan edinin.</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>Eylemler</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>Kısayolunuza eklemek için eylemlere göz atın veya arayın</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>Alta adım ekle</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>Daha az göster ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>Daha az seçenek göster</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>Daha fazla göster ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>Daha fazla seçenek göster</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>Kısayol tuşu</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>Tıklayın, ardından kullanmak istediğiniz tuşlara basın</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>Etkinlik günlüğü kaydı</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>Daraltmak için tıklayın veya Enter tuşuna basın</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>Çalıştırma hatası</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>Tam değeri görmek için tıklayın veya Enter tuşuna basın</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>Deneme çalıştırması durumu</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>Kaydetme durumu</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>{0} rengini seç</value></data>
 </root>

@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>無法儲存此捷徑。請再試一次。</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>從 Microsoft Store 取得 Power Plan Manager</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>未安裝 Power Plan Manager。請從 Microsoft Store 取得。</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>動作</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>瀏覽或搜尋要新增至捷徑的動作</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>在下方新增步驟</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>顯示較少 ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>收合選項</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>顯示更多 ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>顯示更多選項</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>快速鍵</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>按一下後再按下要使用的按鍵</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>活動記錄項目</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>按一下或按 Enter 收合</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>執行錯誤</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>按一下或按 Enter 查看完整值</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>試執行狀態</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>儲存狀態</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>選擇顏色 {0}</value></data>
 </root>

@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Los cambios de apariencia se aplican al instante. Revertir devuelve el aspecto que tenía antes de tus cambios.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Los cambios de apariencia se aplican al instante. Todavía no hay nada que revertir.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nada que revertir: la apariencia es la misma que antes de tu primer cambio</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Abrir el editor de automatizaciones para corregir este problema</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Desactivada</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Estado de las automatizaciones</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Detalles del resultado de la prueba</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Resultado de la prueba</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Día vacío</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>En pausa</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Aviso de acceso directo añadido</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Añadir {0} a tus accesos directos</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Configurar {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Estado de la galería</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Tecla de acceso rápido</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Haz clic y pulsa las teclas que quieras usar</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Detalles del resultado</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Título del resultado</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Accesos directos</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Tus accesos directos. Selecciona uno para ejecutarlo o editarlo.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Estado del catálogo de la Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Error de validación de entrada</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Estado del panel rápido</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Accesos directos fijados</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Tus accesos directos fijados. Haz clic o pulsa Intro para ejecutar uno.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Sugerencias de teclado</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Sin coincidencias</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Aviso de privacidad de IA</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Estado de Ejecución rápida</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Pausar grabación</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Pausar o reanudar la grabación</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Reanudar grabación</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Detener grabación</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Detener grabación ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Error de ejecución</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Resultado de la ejecución</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Error del paso</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Resultado del paso</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Elige una carpeta distinta para guardar tus accesos directos</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Problema con la tecla de acceso rápido</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Ruta de la carpeta de la biblioteca</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Elige cuándo pueden ejecutar accesos directos los enlaces de páginas web y otras aplicaciones</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Mueve tu carpeta de accesos directos a OneDrive para mantenerla respaldada</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Volver a preguntar la próxima vez que {0} intente ejecutar «{1}»</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Dejar de permitir que {0} ejecute accesos directos sin preguntar</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Estado al revertir la apariencia</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Estado de la configuración</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Estado de la prueba</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Detectar tu latitud y longitud mediante la ubicación de Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Error de código corto</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Vista previa del fragmento</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Estado de los fragmentos</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Resumen de fragmentos</value></data>
 </root>

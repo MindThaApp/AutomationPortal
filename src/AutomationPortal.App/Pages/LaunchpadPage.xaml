@@ -38,6 +38,17 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="ShelfCountText" TargetType="TextBlock">
+            <Setter Property="Margin" Value="6,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+            <Setter Property="Foreground" Value="{DynamicResource DsTextSecondaryBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource FlowIdentityTextBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
     <!-- Space and time side by side: the launchpad (shelves and tiles) and the day stream (what ran, what comes next) -->
@@ -71,7 +82,7 @@
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Symbol="Pin20" FontSize="16" VerticalAlignment="Center" />
                             <TextBlock x:Name="PinnedLabel" Text="{local:Str QuickPanelWindow_Pinned}" Margin="7,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock x:Name="PinnedCount" Margin="6,0,0,0" VerticalAlignment="Center" Opacity="0.75" Typography.NumeralAlignment="Tabular" />
+                            <TextBlock x:Name="PinnedCount" Style="{StaticResource ShelfCountText}" />
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="AllShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="All" AutomationProperties.AcceleratorKey="Ctrl+2"
@@ -79,7 +90,7 @@
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Symbol="Apps20" FontSize="16" VerticalAlignment="Center" />
                             <TextBlock x:Name="AllLabel" Text="{local:Str Launchpad_Shelf_All}" Margin="7,0,0,0" VerticalAlignment="Center" />
-                            <TextBlock x:Name="AllCount" Margin="6,0,0,0" VerticalAlignment="Center" Opacity="0.75" Typography.NumeralAlignment="Tabular" />
+                            <TextBlock x:Name="AllCount" Style="{StaticResource ShelfCountText}" />
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="SnippetsShelf" GroupName="Shelf" Style="{StaticResource ShelfChip}" Click="OnShelfClick" Tag="Snippets" AutomationProperties.AcceleratorKey="Ctrl+3"
@@ -101,7 +112,7 @@
 
             <Grid x:Name="StatusHost" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                 <!-- Read-only text box so the line can be selected and copied -->
-                <TextBox x:Name="StatusText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" VerticalAlignment="Center"
+                <TextBox x:Name="StatusText" Style="{DynamicResource DsSelectableText}" VerticalAlignment="Center"
                          FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular"
                          AutomationProperties.Name="{local:Str Launchpad_Status_Name}" AutomationProperties.LiveSetting="Polite" />
             </Grid>

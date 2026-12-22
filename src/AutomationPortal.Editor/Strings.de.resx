@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>Power Plan Manager aus dem Microsoft Store holen</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>Power Plan Manager ist nicht installiert. Hol ihn dir aus dem Microsoft Store.</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>Aktionen</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>Aktionen durchsuchen, um sie zu deiner Verknüpfung hinzuzufügen</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>Schritt darunter hinzufügen</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>Weniger anzeigen ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>Weniger Optionen anzeigen</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>Mehr anzeigen ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>Mehr Optionen anzeigen</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>Tastenkombination</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>Klicken und dann die gewünschten Tasten drücken</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>Aktivitätsprotokolleintrag</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>Klicken oder Eingabetaste drücken zum Einklappen</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>Ausführungsfehler</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>Klicken oder Eingabetaste drücken, um den vollständigen Wert anzuzeigen</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>Probelauf-Status</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>Speicherstatus</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>Farbe {0} wählen</value></data>
 </root>

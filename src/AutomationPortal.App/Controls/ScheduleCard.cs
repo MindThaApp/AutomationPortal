@@ -85,15 +85,10 @@ public sealed class ScheduleCard : System.Windows.Controls.Border
         root.Children.Add(head);
 
         // The one honest status line, selectable
-        _status.Style = null;
-        _status.FocusVisualStyle = null;
+        _status.SetResourceReference(FrameworkElement.StyleProperty, "DsSelectableText");
         _status.IsReadOnly = true;
-        _status.IsTabStop = false;
-        _status.BorderThickness = new Thickness(0);
-        _status.Background = System.Windows.Media.Brushes.Transparent;
-        _status.Padding = new Thickness(0);
+        _status.IsTabStop = true;
         _status.Margin = new Thickness(0, 4, 4, 0);
-        _status.TextWrapping = TextWrapping.Wrap;
         _status.SetResourceReference(TextBox.FontSizeProperty, "DsFontSizeReadable");
         _status.SetResourceReference(TextBox.ForegroundProperty, "DsTextSecondaryBrush");
         AutomationProperties.SetName(_status, Strings.Get("Schedule_Status_Name"));

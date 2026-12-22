@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Les changements d'apparence s'appliquent tout de suite. Annuler rétablit l'aspect d'avant vos changements.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Les changements d'apparence s'appliquent tout de suite. Il n'y a encore rien à annuler.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Rien à annuler : l'apparence est la même qu'avant votre premier changement</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Ouvrir l'éditeur d'automatisations pour corriger ce problème</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Désactivée</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>État des automatisations</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Détails du résultat du test</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Résultat du test</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Journée vide</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>En pause</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Notification de raccourci ajouté</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Ajouter {0} à vos raccourcis</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Configurer {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>État de la galerie</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Raccourci clavier</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Cliquez, puis appuyez sur les touches souhaitées</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Détails du résultat</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Titre du résultat</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Raccourcis</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Vos raccourcis. Sélectionnez-en un pour l'exécuter ou le modifier.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>État du catalogue du Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Erreur de validation de saisie</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>État du panneau rapide</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Raccourcis épinglés</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Vos raccourcis épinglés. Cliquez ou appuyez sur Entrée pour en exécuter un.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Indications clavier</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Avis de confidentialité de l'IA</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>État de l'exécution rapide</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Mettre l'enregistrement en pause</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Mettre en pause ou reprendre l'enregistrement</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Reprendre l'enregistrement</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Arrêter l'enregistrement</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Arrêter l'enregistrement ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Erreur d'exécution</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Sortie d'exécution</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Erreur de l'étape</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Sortie de l'étape</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Choisir un autre dossier pour stocker vos raccourcis</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Problème de raccourci clavier</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Chemin du dossier de la bibliothèque</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Choisissez quand les liens des pages web et autres applications peuvent exécuter des raccourcis</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Déplacer votre dossier de raccourcis vers OneDrive pour qu'il reste sauvegardé</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Redemander la prochaine fois que {0} essaie d'exécuter « {1} »</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Ne plus autoriser {0} à exécuter des raccourcis sans demander</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>État de réinitialisation de l'apparence</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>État des paramètres</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>État de l'essai</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Détecter votre latitude et longitude via la localisation Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Erreur de code court</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Aperçu du texte rapide</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>État des textes rapides</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Résumé des textes rapides</value></data>
 </root>

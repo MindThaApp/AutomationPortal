@@ -44,7 +44,7 @@ public sealed class EditorDialog : FluentWindow
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.Children.Add(new TitleBar { Title = title, ShowMinimize = false, ShowMaximize = false, CanMaximize = false });
 
-        var body = Ui.Text(message, Ui.Primary, 14, wrap: true);
+        var body = Ui.SelectableText(message, Ui.Primary, 14, wrap: true, automationName: title);
         body.Margin = new Thickness(24, 8, 24, 16);
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = body, MaxHeight = Math.Max(200, SystemParameters.WorkArea.Height * 0.6) };
         Grid.SetRow(scroll, 1);

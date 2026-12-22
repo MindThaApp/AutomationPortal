@@ -28,8 +28,8 @@ public sealed class ExplainFixPanel : StackPanel
     private readonly TextBlock _status;
     private readonly System.Windows.Controls.TextBox _text;
     private readonly Wpf.Ui.Controls.Button _copy;
-    private readonly TextBlock _problem;
-    private readonly TextBlock _setup;
+    private readonly System.Windows.Controls.TextBox _problem;
+    private readonly Wpf.Ui.Controls.HyperlinkButton _setup;
     private CancellationTokenSource? _cts;
     private bool _working;
 
@@ -83,20 +83,20 @@ public sealed class ExplainFixPanel : StackPanel
         _copy.Visibility = Visibility.Collapsed;
         Children.Add(_copy);
 
-        _problem = Ui.Text("", Ui.Critical, 12.5, wrap: true);
+        _problem = Ui.SelectableText("", Ui.Critical, 12.5, wrap: true);
         _problem.Margin = new Thickness(0, 8, 0, 0);
         _problem.Visibility = Visibility.Collapsed;
         Children.Add(_problem);
 
-        _setup = new TextBlock
+        _setup = new Wpf.Ui.Controls.HyperlinkButton
         {
-            Text = Strings.Get("ExplainFix_SetUp"), FontSize = 12.5, Cursor = System.Windows.Input.Cursors.Hand, TextDecorations = TextDecorations.Underline,
-            Focusable = true, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 4, 0, 0),
+            Content = Strings.Get("ExplainFix_SetUp"), FontSize = 12.5, Padding = new Thickness(0),
+            Visibility = Visibility.Collapsed, Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
         };
-        _setup.SetResourceReference(TextBlock.ForegroundProperty, Ui.Accent);
+        _setup.SetResourceReference(FocusVisualStyleProperty, "DsFocusVisual");
         AutomationProperties.SetName(_setup, Strings.Get("ExplainFix_SetUpName"));
-        _setup.MouseLeftButtonUp += (_, _) => _source.OpenAiSettings();
-        _setup.KeyDown += (_, e) => { if (e.Key is System.Windows.Input.Key.Enter or System.Windows.Input.Key.Space) _source.OpenAiSettings(); };
+        AutomationProperties.SetHelpText(_setup, Strings.Get("ExplainFix_SetUpName"));
+        _setup.Click += (_, _) => _source.OpenAiSettings();
         Children.Add(_setup);
 
         Unloaded += (_, _) => _cts?.Cancel();

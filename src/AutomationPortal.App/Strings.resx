@@ -1458,4 +1458,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Appearance changes apply at once. Revert puts back how it looked before you started changing it.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Appearance changes apply at once. There is nothing to revert yet.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nothing to revert: the appearance is the same as before your first change</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Open the automation editor to fix this issue</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Off</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Automations status</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Test result details</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Test result</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Empty day</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Paused</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Added shortcut notice</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Add {0} to your shortcuts</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Set up {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Gallery status</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Hotkey</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Click, then press the keys you want to use</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Result details</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Result title</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Your shortcuts. Select one to run or edit it.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Store catalog status</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Input validation error</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Quick Panel status</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Pinned shortcuts</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Your pinned shortcuts. Click or press Enter to run one.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Keyboard hints</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>No matches</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>AI privacy notice</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Quick Run status</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Pause recording</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Pause or resume recording</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Resume recording</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Stop recording ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Run error</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Run output</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Step error</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Step output</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Choose a different folder to store your shortcuts</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Hotkey problem</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Library folder path</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Choose when links from web pages and other apps can run shortcuts</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Move your shortcuts folder into OneDrive so it stays backed up</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Ask again the next time {0} tries to run "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Stop allowing {0} to run shortcuts without asking</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Appearance revert status</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Settings status</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Trial status</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Detect your latitude and longitude using Windows location</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Short code error</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Snippet preview</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Snippets status</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Snippets summary</value></data>
 </root>

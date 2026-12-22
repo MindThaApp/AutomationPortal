@@ -92,12 +92,31 @@ internal sealed partial class ActionPanelView : UserControl
                 if (_pressedGet)
                 {
                     e.Handled = true;
-                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(PowerPlanManagerCheck.StoreLink) { UseShellExecute = true })?.Dispose(); } catch { }
+                    OpenPpmStore();
                 }
                 else if (_pressedStar) { Vm.ToggleFavourite(a); e.Handled = true; }
                 else Vm.RequestAdd(a.Descriptor);
                 break;
         }
+    }
+
+    private static void OpenPpmStore()
+    {
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(PowerPlanManagerCheck.StoreLink) { UseShellExecute = true })?.Dispose(); } catch { }
+    }
+
+    private void OnGetClick(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        OpenPpmStore();
+    }
+
+    private void OnStarClick(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        if (Vm is null || sender is not ToggleButton tb || tb.DataContext is not PanelAction a) return;
+        Vm.ToggleFavourite(a);
+        tb.GetBindingExpression(ToggleButton.IsCheckedProperty)?.UpdateTarget();
     }
     private void OnContextMenuOpening(object sender, ContextMenuEventArgs e)
     {

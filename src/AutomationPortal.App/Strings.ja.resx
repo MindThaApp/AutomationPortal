@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外観の変更はすぐに反映されます。「元に戻す」で、変更を始める前の見た目に戻ります。</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外観の変更はすぐに反映されます。まだ元に戻す変更はありません。</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>元に戻す変更はありません。外観は最初の変更の前と同じです</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>自動化エディターを開いてこの問題を修正します</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>オフ</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>自動化の状態</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>テスト結果の詳細</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>テスト結果</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>予定なしの1日</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>一時停止中</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>ショートカット追加の通知</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>{0} をショートカットに追加します</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>{0} を設定します</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>ギャラリーの状態</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>ホットキー</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>クリックしてから使用したいキーを押してください</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>結果の詳細</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>結果のタイトル</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>ショートカット</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>ショートカット一覧です。選択して実行または編集できます。</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>ストア カタログの状態</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>入力検証エラー</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>クイック パネルの状態</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>ピン留めされたショートカット</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>ピン留めされたショートカットです。クリックまたは Enter で実行します。</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>キーボードのヒント</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>一致なし</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>AI プライバシー通知</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>クイック ランの状態</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>記録を一時停止</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>記録を一時停止または再開します</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>記録を再開</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>記録を停止</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>記録を停止 ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>実行エラー</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>実行出力</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>ステップ エラー</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>ステップ出力</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>ショートカットを保存する別のフォルダーを選択します</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>ホットキーの問題</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>ライブラリー フォルダーのパス</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Web ページや他のアプリからのリンクでショートカットを実行できるタイミングを選択します</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>バックアップを保つためにショートカット フォルダーを OneDrive に移動します</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>次回 {0} が「{1}」を実行しようとしたときに再度確認します</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>{0} が確認なしでショートカットを実行できないようにします</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>外観を元に戻す状態</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>設定の状態</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>試用期間の状態</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Windows の位置情報を使って緯度と経度を検出します</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>ショート コード エラー</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>スニペットのプレビュー</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>スニペットの状態</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>スニペットの概要</value></data>
 </root>

@@ -40,9 +40,9 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <!-- A read-only box, so the status line (cause and all) can be selected and copied -->
-                    <TextBox x:Name="SettingsStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0"
-                             VerticalAlignment="Center" TextWrapping="Wrap" FocusVisualStyle="{x:Null}"
-                             FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                    <TextBox x:Name="SettingsStatusText" Style="{DynamicResource DsSelectableText}"
+                             VerticalAlignment="Center" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}"
+                             AutomationProperties.Name="{local:Str SettingsPage_Status_Name}" AutomationProperties.LiveSetting="Polite" />
                     <ui:Button x:Name="SettingsStatusActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Margin="12,0,0,0" Visibility="Collapsed"
                                Appearance="Primary" VerticalAlignment="Center" Click="OnSettingsStatusAction" />
                 </Grid>
@@ -62,8 +62,9 @@
                 <ui:CardControl.Header>
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_Revert}" Style="{StaticResource CardTitle}" />
-                        <TextBox x:Name="RevertStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" Margin="-2,0,0,0" TextWrapping="Wrap"
-                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                        <TextBox x:Name="RevertStatusText" IsReadOnly="True" Style="{DynamicResource DsSelectableText}" Margin="-2,0,0,0"
+                                 FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}"
+                                 AutomationProperties.Name="{local:Str SettingsPage_RevertStatus_Name}" />
                     </StackPanel>
                 </ui:CardControl.Header>
                 <ui:Button x:Name="RevertButton" Content="{local:Str SettingsPage_Revert_Button}" Icon="{ui:SymbolIcon ArrowUndo24}" Appearance="Primary" MinWidth="170" MinHeight="44"
@@ -256,10 +257,10 @@
                       <ui:TextBox x:Name="HomeLatBox" Width="90" Margin="0,2,6,2" FlowDirection="LeftToRight" PlaceholderText="{local:Str SettingsPage_Latitude}" AutomationProperties.Name="{local:Str SettingsPage_HomeLatitudeFromMinus_Name}" LostFocus="OnHomeChanged" />
                       <ui:TextBox x:Name="HomeLonBox" Width="90" Margin="0,2,6,2" FlowDirection="LeftToRight" PlaceholderText="{local:Str SettingsPage_Longitude}" AutomationProperties.Name="{local:Str SettingsPage_HomeLongitudeFromMinus_Name}" LostFocus="OnHomeChanged" />
                     </WrapPanel>
-                    <ui:Button x:Name="UseLocationButton" Content="{local:Str SettingsPage_UseMyCurrentLocation}" Margin="0,2,6,2" Click="OnUseLocation" AutomationProperties.Name="{local:Str SettingsPage_UseMyCurrentLocation_Name}" />
+                    <ui:Button x:Name="UseLocationButton" Content="{local:Str SettingsPage_UseMyCurrentLocation}" Margin="0,2,6,2" Click="OnUseLocation" AutomationProperties.Name="{local:Str SettingsPage_UseMyCurrentLocation_Name}" ToolTip="{local:Str SettingsPage_UseMyCurrentLocation_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_UseMyCurrentLocation_Tip}" />
                     <ui:Button x:Name="EnterCoordinatesButton" Content="{local:Str SettingsPage_EnterCoordinatesInstead}" Appearance="Transparent" Margin="0,2,0,2" Click="OnEnterCoordinates" AutomationProperties.Name="{local:Str SettingsPage_EnterCoordinatesInstead_Name}" />
                   </WrapPanel>
-                  <TextBlock x:Name="HomeProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="460" HorizontalAlignment="Right" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_LocationProblem_Name}" />
+                  <TextBox x:Name="HomeProblem" Visibility="Collapsed" Style="{DynamicResource DsSelectableText}" MaxWidth="460" HorizontalAlignment="Right" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_LocationProblem_Name}" />
                 </StackPanel>
             </ui:CardControl>
 
@@ -283,7 +284,7 @@
                         <TextBlock Text="{local:Str SettingsPage_PressTheseKeysAnywhere}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="QuickRunKey" Width="220" ValueChanged="OnQuickRunKey" AutomationProperties.Name="{local:Str SettingsPage_QuickRun}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysAnywhere}" /><TextBlock x:Name="QuickRunKeyProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="QuickRunKey" Width="220" ValueChanged="OnQuickRunKey" AutomationProperties.Name="{local:Str SettingsPage_QuickRun}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysAnywhere}" /><TextBox x:Name="QuickRunKeyProblem" Visibility="Collapsed" Style="{DynamicResource DsSelectableText}" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_HotkeyProblem_Name}" /></StackPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon ClipboardTextEdit24}">
                 <ui:CardControl.Header>
@@ -292,7 +293,7 @@
                         <TextBlock Text="{local:Str SettingsPage_SelectSomeTextIn}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="SelectionKey" Width="220" ValueChanged="OnSelectionKey" AutomationProperties.Name="{local:Str SettingsPage_RunOnSelectedText}" AutomationProperties.HelpText="{local:Str SettingsPage_SelectSomeTextIn}" /><TextBlock x:Name="SelectionKeyProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="SelectionKey" Width="220" ValueChanged="OnSelectionKey" AutomationProperties.Name="{local:Str SettingsPage_RunOnSelectedText}" AutomationProperties.HelpText="{local:Str SettingsPage_SelectSomeTextIn}" /><TextBox x:Name="SelectionKeyProblem" Visibility="Collapsed" Style="{DynamicResource DsSelectableText}" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_HotkeyProblem_Name}" /></StackPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Cursor24}">
                 <ui:CardControl.Header>
@@ -301,7 +302,7 @@
                         <TextBlock Text="{local:Str SettingsPage_PressTheseKeysTo}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="PanelKey" Width="220" ValueChanged="OnPanelKey" AutomationProperties.Name="{local:Str SettingsPage_QuickPanelAtThe}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysTo}" /><TextBlock x:Name="PanelKeyProblem" Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel HorizontalAlignment="Right"><ctl:HotkeyRecorderBox x:Name="PanelKey" Width="220" ValueChanged="OnPanelKey" AutomationProperties.Name="{local:Str SettingsPage_QuickPanelAtThe}" AutomationProperties.HelpText="{local:Str SettingsPage_PressTheseKeysTo}" /><TextBox x:Name="PanelKeyProblem" Visibility="Collapsed" Style="{DynamicResource DsSelectableText}" MaxWidth="260" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsCriticalBrush}" Margin="0,4,0,0" AutomationProperties.Name="{local:Str SettingsPage_HotkeyProblem_Name}" /></StackPanel>
             </ui:CardControl>
 
 <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Keyboard24}">
@@ -323,7 +324,7 @@
                         <TextBlock Text="{local:Str SettingsPage_RecordingKeysHelp}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <TextBlock Text="Ctrl+Alt+S   Ctrl+Alt+Esc" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_RecordingKeysTip}" AutomationProperties.Name="{local:Str SettingsPage_RecordingKeysTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_RecordingKeysTip}" />
+                <TextBox Text="Ctrl+Alt+S   Ctrl+Alt+Esc" Style="{DynamicResource DsSelectableText}" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_RecordingKeysTip}" AutomationProperties.Name="{local:Str SettingsPage_RecordingKeysTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_RecordingKeysTip}" />
             </ui:CardControl>
             <!-- Library -->
             <TextBlock Text="{local:Str SettingsPage_LibraryAndBackup}" x:Name="SecLibrary" Style="{StaticResource SectionTitle}" />
@@ -331,12 +332,12 @@
                 <ui:CardControl.Header>
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_WhereYourShortcutsAre}" Style="{StaticResource CardTitle}" />
-                        <TextBlock x:Name="LibraryPathText" Style="{StaticResource CardDescription}" FlowDirection="LeftToRight" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" />
+                        <TextBox x:Name="LibraryPathText" Style="{DynamicResource DsSelectableText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" FlowDirection="LeftToRight" HorizontalAlignment="Left" AutomationProperties.Name="{local:Str SettingsPage_LibraryPath_Name}" />
                     </StackPanel>
                 </ui:CardControl.Header>
                 <WrapPanel>
                     <ui:Button Content="{local:Str SettingsPage_Open}" Margin="0,2,8,2" AutomationProperties.Name="{local:Str SettingsPage_Open_Name}" Click="OnOpenLibrary" ToolTip="{local:Str SettingsPage_ShowTheFolderIn_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ShowTheFolderIn_Tip}" />
-                    <ui:Button x:Name="ChangeLibraryButton" Content="{local:Str SettingsPage_CHange}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_Change_Name}" Click="OnChangeLibrary" />
+                    <ui:Button x:Name="ChangeLibraryButton" Content="{local:Str SettingsPage_CHange}" Margin="0,2,0,2" AutomationProperties.Name="{local:Str SettingsPage_Change_Name}" ToolTip="{local:Str SettingsPage_ChangeLibrary_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_ChangeLibrary_Tip}" Click="OnChangeLibrary" />
                 </WrapPanel>
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Cloud24}">
@@ -346,7 +347,7 @@
                         <TextBlock Text="{local:Str SettingsPage_CopiesYourLibraryInto}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ui:Button x:Name="MoveToOneDriveButton" Content="{local:Str SettingsPage_MoveToOneDrive}" AutomationProperties.Name="{local:Str SettingsPage_MoveToOneDrive_Name}" Click="OnMoveToOneDrive" />
+                <ui:Button x:Name="MoveToOneDriveButton" Content="{local:Str SettingsPage_MoveToOneDrive}" AutomationProperties.Name="{local:Str SettingsPage_MoveToOneDrive_Name}" ToolTip="{local:Str SettingsPage_MoveToOneDrive_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_MoveToOneDrive_Tip}" Click="OnMoveToOneDrive" />
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Archive24}">
                 <ui:CardControl.Header>
@@ -403,7 +404,7 @@
                         <TextBlock Text="{local:Str SettingsPage_WebPagesAndOther}" Style="{StaticResource CardDescription}" TextWrapping="Wrap" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="LinksModeBox" MinWidth="170" SelectionChanged="OnLinksModeChanged" AutomationProperties.Name="{local:Str SettingsPage_WhatAutomationportalLinksMay_Name}">
+                <ComboBox x:Name="LinksModeBox" MinWidth="170" SelectionChanged="OnLinksModeChanged" AutomationProperties.Name="{local:Str SettingsPage_WhatAutomationportalLinksMay_Name}" ToolTip="{local:Str SettingsPage_LinksMode_Tip}" AutomationProperties.HelpText="{local:Str SettingsPage_LinksMode_Tip}">
                     <ComboBoxItem Content="{local:Str SettingsPage_Never}" />
                     <ComboBoxItem Content="{local:Str SettingsPage_AskEveryTime}" />
                     <ComboBoxItem Content="{local:Str SettingsPage_PerShortcut}" />
@@ -454,7 +455,7 @@
                         <TextBlock Text="{local:Str SettingsPage_CommandLineHelp}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <TextBlock Text="ap run &quot;Name&quot;" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_CommandLineTip}" AutomationProperties.Name="{local:Str SettingsPage_CommandLineTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_CommandLineTip}" />
+                <TextBox Text="ap run &quot;Name&quot;" Style="{DynamicResource DsSelectableText}" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_CommandLineTip}" AutomationProperties.Name="{local:Str SettingsPage_CommandLineTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_CommandLineTip}" />
             </ui:CardControl>
             <!-- Privacy -->
             <TextBlock Text="{local:Str SettingsPage_Privacy}" x:Name="SecPrivacy" Style="{StaticResource SectionTitle}" />
@@ -506,8 +507,8 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{local:Str SettingsPage_AutomationPortal}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" />
-                            <TextBox x:Name="VersionText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str SettingsPage_AutomationPortal}" Typography.NumeralAlignment="Tabular" />
-                            <TextBlock x:Name="TrialText" Style="{StaticResource CardDescription}" Typography.NumeralAlignment="Tabular" Visibility="Collapsed" />
+                            <TextBox x:Name="VersionText" Style="{DynamicResource DsSelectableText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str SettingsPage_AutomationPortal}" Typography.NumeralAlignment="Tabular" />
+                            <TextBox x:Name="TrialText" Style="{DynamicResource DsSelectableText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular" Visibility="Collapsed" AutomationProperties.Name="{local:Str SettingsPage_TrialStatus_Name}" />
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Text="{local:Str SettingsPage_AutomationPortalWorksOn}" Style="{StaticResource CardDescription}" Margin="0,12,0,0" />

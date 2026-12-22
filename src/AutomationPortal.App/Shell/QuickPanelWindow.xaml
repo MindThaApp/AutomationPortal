@@ -22,12 +22,14 @@
 
         <StackPanel Grid.Row="0" Margin="4,0,4,8">
             <TextBlock Text="{local:Str QuickPanelWindow_Pinned}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock x:Name="StatusLineText" Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBox x:Name="StatusLineText" Style="{DynamicResource DsSelectableText}" Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,2,0,0" AutomationProperties.Name="{local:Str QuickPanelWindow_Status_Name}" AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420">
             <Grid>
-                <ItemsControl x:Name="TileList" KeyboardNavigation.DirectionalNavigation="Contained">
+                <ItemsControl x:Name="TileList" KeyboardNavigation.DirectionalNavigation="Contained"
+                              AutomationProperties.Name="{local:Str QuickPanelWindow_TileList_Name}"
+                              AutomationProperties.HelpText="{local:Str QuickPanelWindow_TileList_Tip}">
                     <!-- The panel's tiles always put the name under the icon, whatever tile look is chosen for the library -->
                     <ItemsControl.Resources>
                         <ResourceDictionary>
@@ -50,7 +52,7 @@
                 <StackPanel x:Name="EmptyState" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,24" MaxWidth="360">
                     <ui:SymbolIcon Symbol="Pin24" FontSize="34" Foreground="{DynamicResource DsTextSecondaryBrush}" HorizontalAlignment="Center" />
                     <TextBlock Text="{local:Str QuickPanelWindow_NothingIsPinnedYet}" FontWeight="SemiBold" FontSize="{DynamicResource DsFontSizePanelTitle}" HorizontalAlignment="Center" Margin="0,10,0,4" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                    <TextBlock Text="{local:Str QuickPanelWindow_PinYourFavouriteShortcuts}" Style="{StaticResource SecondaryText}" TextAlignment="Center" />
+                    <TextBox Text="{local:Str QuickPanelWindow_PinYourFavouriteShortcuts}" Style="{DynamicResource DsSelectableText}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextAlignment="Center" AutomationProperties.Name="{local:Str QuickPanelWindow_NothingIsPinnedYet}" />
                 </StackPanel>
             </Grid>
         </ScrollViewer>

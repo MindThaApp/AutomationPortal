@@ -82,7 +82,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         _emptyPanel = new StackPanel { Margin = new Thickness(24, 12, 24, 0), Visibility = Visibility.Collapsed };
         _empty = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap };
         _empty.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
-        _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
+        _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
         _emptyAction.Click += (_, _) =>
         {
             if (_state is { PrimaryAction: CommandPalettePrimaryAction.CreateShortcut, CreateShortcutName: { } name } && _create is not null)
@@ -199,7 +199,9 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         _empty.Text = model.StatusLine;
         _emptyAction.Visibility = model.ShowEmptyActionButton ? Visibility.Visible : Visibility.Collapsed;
         _emptyAction.Content = model.PrimaryActionLabel;
+        _emptyAction.ToolTip = model.PrimaryActionLabel;
         AutomationProperties.SetName(_emptyAction, model.PrimaryActionLabel);
+        AutomationProperties.SetHelpText(_emptyAction, model.PrimaryActionLabel);
     }
 
     private void OnKeyDown(object sender, KeyEventArgs e)

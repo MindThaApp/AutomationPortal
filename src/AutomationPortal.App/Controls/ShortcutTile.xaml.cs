@@ -53,7 +53,7 @@ public partial class ShortcutTile : UserControl
 
     public Button Button => TileButton;
 
-    private const double RestOpacity = 0.7;
+    private const double RestOpacity = 1.0;
 
     private bool? _actionsShown;
 
@@ -75,8 +75,7 @@ public partial class ShortcutTile : UserControl
 
     private void ShowMore(bool show)
     {
-        AutomationPortal.Editor.Motion.Animate(MoreButton, OpacityProperty, null, show ? 1 : RestOpacity,
-            show ? MotionRole.Fast : MotionRole.Leave, show ? Motion.Settle : Motion.Leave);
+        MoreIcon.SetResourceReference(Control.ForegroundProperty, show ? "DsTextPrimaryBrush" : "DsTextSecondaryBrush");
     }
 
     // Tile motion is coded rather than in XAML storyboards so it follows the Windows animation setting while the app runs.

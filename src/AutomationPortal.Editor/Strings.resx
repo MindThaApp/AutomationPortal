@@ -341,4 +341,22 @@
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Run the shortcut to see each step here as it starts and finishes.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copy the activity log</value></data>
   <data name="EditorViewModel_SaveFailed" xml:space="preserve"><value>Couldn&apos;t save this shortcut. Try again.</value></data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>Get Power Plan Manager from the Microsoft Store</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>Power Plan Manager isn't installed. Get it from the Microsoft Store.</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>Actions</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>Browse or search actions to add to your shortcut</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>Add step below</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>Show less ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>Show less options</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>Show more ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>Show more options</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>Hotkey</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>Click, then press the keys you want to use</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>Activity log entry</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>Click or press Enter to collapse</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>Run error</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>Click or press Enter to see the full value</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>Dry run status</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>Save status</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>Choose colour {0}</value></data>
 </root>

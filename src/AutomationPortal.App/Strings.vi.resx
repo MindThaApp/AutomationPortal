@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Hoàn nguyên sẽ trả lại giao diện như trước khi bạn thay đổi.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Thay đổi giao diện được áp dụng ngay. Chưa có gì để hoàn nguyên.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Không có gì để hoàn nguyên: giao diện giống như trước thay đổi đầu tiên của bạn</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Mở trình chỉnh sửa tự động hóa để khắc phục sự cố này</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Tắt</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Trạng thái tự động hóa</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Chi tiết kết quả kiểm tra</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Kết quả kiểm tra</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Ngày trống</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Thông báo đã thêm lối tắt</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Thêm {0} vào lối tắt của bạn</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Thiết lập {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Trạng thái thư viện</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Nhấp rồi nhấn các phím bạn muốn sử dụng</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Chi tiết kết quả</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Tiêu đề kết quả</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Lối tắt</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Các lối tắt của bạn. Chọn một mục để chạy hoặc chỉnh sửa.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Trạng thái danh mục Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Lỗi xác thực đầu vào</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Trạng thái Bảng nhanh</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Lối tắt đã ghim</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Các lối tắt đã ghim của bạn. Nhấp hoặc nhấn Enter để chạy.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Gợi ý bàn phím</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Không có kết quả khớp</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Thông báo quyền riêng tư AI</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Trạng thái Chạy nhanh</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Tạm dừng ghi</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Tạm dừng hoặc tiếp tục ghi</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Tiếp tục ghi</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Dừng ghi</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Dừng ghi ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Lỗi chạy</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Kết quả chạy</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Lỗi bước</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Đầu ra của bước</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Chọn một thư mục khác để lưu trữ lối tắt của bạn</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Sự cố phím tắt</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Đường dẫn thư mục thư viện</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Chọn khi nào liên kết từ trang web và ứng dụng khác có thể chạy lối tắt</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Di chuyển thư mục lối tắt của bạn vào OneDrive để luôn được sao lưu</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Hỏi lại vào lần sau khi {0} cố chạy "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Ngừng cho phép {0} chạy lối tắt mà không hỏi</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Trạng thái hoàn tác giao diện</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Trạng thái cài đặt</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Trạng thái dùng thử</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Phát hiện vĩ độ và kinh độ bằng vị trí của Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Lỗi mã ngắn</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Xem trước đoạn văn bản</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Trạng thái đoạn văn bản</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Tóm tắt đoạn văn bản</value></data>
 </root>

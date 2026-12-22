@@ -32,6 +32,7 @@
     <SolidColorBrush x:Key="DsCategoryTealBrush" Color="{StaticResource DsCategoryTealColor}" />
     <SolidColorBrush x:Key="DsCategorySlateBrush" Color="{StaticResource DsCategorySlateColor}" />
     <SolidColorBrush x:Key="DsFlowJadeBrush" Color="{StaticResource DsFlowJadeColor}" />
+    <SolidColorBrush x:Key="FlowChipForeground" Color="#FFFFFF" />
 
     <!-- Radii -->
     <CornerRadius x:Key="DsRadiusControl">4</CornerRadius>
@@ -94,6 +95,31 @@
                     <Rectangle Margin="-2" SnapsToDevicePixels="True" IsHitTestVisible="False"
                                RadiusX="5" RadiusY="5"
                                Stroke="{DynamicResource DsFocusRingBrush}" StrokeThickness="2" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Read-only selectable text: looks like a TextBlock, keeps keyboard focus ring and standard copy menu. -->
+    <Style x:Key="DsSelectableText" TargetType="{x:Type TextBox}">
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource DsFocusVisual}" />
+        <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource DsTextPrimaryBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource DsAccentBrush}" />
+        <Setter Property="SelectionOpacity" Value="0.35" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" Focusable="False"
+                                  HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                  VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

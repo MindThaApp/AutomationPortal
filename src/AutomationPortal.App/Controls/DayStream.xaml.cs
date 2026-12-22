@@ -588,15 +588,9 @@ public partial class DayStream : UserControl
     /// <summary>Read-only text that can be selected and copied (all text in the stream can).</summary>
     private static TextBox Selectable(string text, bool strong = false, bool secondary = false)
     {
-        var t = new TextBox
-        {
-            Text = text, IsReadOnly = true, IsTabStop = false, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(0),
-            Background = Brushes.Transparent, Padding = new Thickness(0), FontWeight = strong ? FontWeights.SemiBold : FontWeights.Normal,
-            FocusVisualStyle = null,
-        };
-        t.Style = null;
+        var t = Ui.SelectableText(text, secondary: secondary, weight: strong ? FontWeights.SemiBold : FontWeights.Normal, isTabStop: false);
+        t.TextWrapping = TextWrapping.Wrap;
         t.SetResourceReference(Control.FontSizeProperty, "DsFontSizeReadable");
-        t.SetResourceReference(Control.ForegroundProperty, secondary ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush");
         return t;
     }
 
@@ -653,6 +647,7 @@ public partial class DayStream : UserControl
             var again = RunHistoryActions.RunAgain(shortcut, inRecentlyDeleted: false);
             var run = Link(Strings.Get("DayStream_RunAgain"), SymbolRegular.ArrowRepeatAll16, again.Tooltip, () => _ = RunAgain.RunAsync(_host, Window.GetWindow(this), p.ShortcutId, again.AsksForFiles), this);
             run.IsEnabled = again.Enabled;
+            ToolTipService.SetShowOnDisabled(run, true);
             links.Children.Add(run);
             links.Children.Add(Link(Strings.Get("DayStream_CopyDetails"), SymbolRegular.Copy16, Strings.Get("DayStream_CopyDetails_Tip"), () => CopyDetails(p.Record), this));
         }
@@ -685,9 +680,23 @@ public partial class DayStream : UserControl
         var when = Selectable(u.When, secondary: true);
         ClickThrough(when, Edit);
         stack.Children.Add(when);
+        if (paused)
+        {
+            var badge = new Border
+            {
+                CornerRadius = AutomationPortal.Editor.Radius.Control,
+                Padding = new Thickness(6, 1, 6, 1),
+                Margin = new Thickness(0, 3, 0, 0),
+                BorderThickness = new Thickness(1),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Child = Ui.Text(Strings.Get("DayStream_PausedBadge"), secondary: true, size: 12, weight: FontWeights.SemiBold),
+            };
+            badge.SetResourceReference(Border.BackgroundProperty, "DsHoverBrush");
+            badge.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
+            stack.Children.Add(badge);
+        }
         body.Children.Add(stack);
         var row = new Button { Style = (Style)FindResource("StreamRow"), Content = RowGrid(u.At, Dot(u.Family is { } f ? ShortcutFamilies.BrushKey(f) : "DsTextSecondaryBrush", SymbolRegular.Clock16), body), ToolTip = Strings.Get("DayStream_Upcoming_Tip") };
-        row.Opacity = paused ? 0.6 : 1;
         AutomationProperties.SetName(row, Strings.Format("DayStream_RowUpcoming_Name", u.Name, u.At.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture), u.When));
         AutomationProperties.SetHelpText(row, Strings.Get("DayStream_Upcoming_Tip"));
         row.Click += (_, _) => Edit();

@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>无法保存此快捷方式。请重试。</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>从 Microsoft Store 获取 Power Plan Manager</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>未安装 Power Plan Manager。请从 Microsoft Store 获取。</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>操作</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>浏览或搜索要添加到快捷方式的操作</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>在下方添加步骤</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>收起 ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>收起选项</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>展开 ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>显示更多选项</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>快捷键</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>点击后按要使用的按键</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>活动日志条目</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>点击或按 Enter 折叠</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>运行错误</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>点击或按 Enter 查看完整值</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>试运行状态</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>保存状态</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>选择颜色 {0}</value></data>
 </root>

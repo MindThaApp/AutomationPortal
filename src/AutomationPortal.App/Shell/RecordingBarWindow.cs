@@ -55,9 +55,10 @@ public sealed class RecordingBarWindow : Window
         var outer = new StackPanel();
         var row = new StackPanel { Orientation = Orientation.Horizontal };
 
-        _dot.Width = 14; _dot.Height = 14; _dot.CornerRadius = new CornerRadius(7); _dot.Background = AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextBrush : new SolidColorBrush(Color.FromRgb(0xE0, 0x2E, 0x2E));
+        _dot.Width = 14; _dot.Height = 14; _dot.CornerRadius = new CornerRadius(7);
         _dot.VerticalAlignment = VerticalAlignment.Center; _dot.Margin = new Thickness(0, 0, 10, 0);
         AutomationProperties.SetName(_dot, "Recording");
+        UpdateDotAppearance(false);
         StartPulse();
         row.Children.Add(_dot);
 
@@ -76,10 +77,16 @@ public sealed class RecordingBarWindow : Window
 
         _pause.Content = "Pause"; _pause.Icon = new SymbolIcon(SymbolRegular.Pause24); _pause.Margin = new Thickness(0, 0, 8, 0);
         _pause.Focusable = false;
+        _pause.ToolTip = Strings.Get("RecordingBarWindow_Pause_Tip");
+        AutomationProperties.SetName(_pause, Strings.Get("RecordingBarWindow_Pause_Name"));
+        AutomationProperties.SetHelpText(_pause, Strings.Get("RecordingBarWindow_Pause_Tip"));
         _pause.Click += (_, _) => { _session.TogglePause(); Refresh(); };
         row.Children.Add(_pause);
 
-        var stop = new Wpf.Ui.Controls.Button { Content = $"Stop ({session.StopHotkey})", Icon = new SymbolIcon(SymbolRegular.Stop24), Appearance = ControlAppearance.Danger, Margin = new Thickness(0, 0, 14, 0), Focusable = false };
+        var stopTip = Strings.Format("RecordingBarWindow_Stop_Tip", session.StopHotkey);
+        var stop = new Wpf.Ui.Controls.Button { Content = $"Stop ({session.StopHotkey})", Icon = new SymbolIcon(SymbolRegular.Stop24), Appearance = ControlAppearance.Danger, Margin = new Thickness(0, 0, 14, 0), Focusable = false, ToolTip = stopTip };
+        AutomationProperties.SetName(stop, Strings.Get("RecordingBarWindow_Stop_Name"));
+        AutomationProperties.SetHelpText(stop, stopTip);
         stop.Click += (_, _) => _session.Stop();
         row.Children.Add(stop);
 
@@ -93,9 +100,12 @@ public sealed class RecordingBarWindow : Window
 
         _tick.Tick += (_, _) => Refresh();
         _tick.Start();
+        void OnHcChanged() => UpdateDotAppearance(_session.IsPaused);
+        AutomationPortal.Editor.HighContrast.Changed += OnHcChanged;
         Closing += (_, _) => TearDownVisuals();
         Closed += (_, _) =>
         {
+            AutomationPortal.Editor.HighContrast.Changed -= OnHcChanged;
             TearDownVisuals();
             _lifecycle?.Dispose();
             _lifecycle = null;
@@ -156,10 +166,27 @@ public sealed class RecordingBarWindow : Window
         _label.Text = LabelText(paused);
         _pause.Content = paused ? "Resume" : "Pause";
         _pause.Icon = new SymbolIcon(paused ? SymbolRegular.Record24 : SymbolRegular.Pause24);
+        AutomationProperties.SetName(_pause, Strings.Get(paused ? "RecordingBarWindow_Resume_Name" : "RecordingBarWindow_Pause_Name"));
         if (_wasPaused == paused) return;
         _wasPaused = paused;
-        if (paused) { _dot.BeginAnimation(OpacityProperty, null); _dot.Opacity = 0.4; }
-        else StartPulse();
+        if (paused) { _dot.BeginAnimation(OpacityProperty, null); UpdateDotAppearance(true); }
+        else { UpdateDotAppearance(false); StartPulse(); }
+    }
+
+    private void UpdateDotAppearance(bool paused)
+    {
+        _dot.Opacity = 1;
+        if (paused)
+        {
+            _dot.Background = Brushes.Transparent;
+            _dot.BorderThickness = new Thickness(2);
+            _dot.SetResourceReference(Border.BorderBrushProperty, AutomationPortal.Editor.HighContrast.Active ? "DsTextPrimaryBrush" : "DsTextSecondaryBrush");
+        }
+        else
+        {
+            _dot.BorderThickness = new Thickness(0);
+            _dot.Background = AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextBrush : new SolidColorBrush(Color.FromRgb(0xE0, 0x2E, 0x2E));
+        }
     }
 
     private string LabelText(bool paused) =>

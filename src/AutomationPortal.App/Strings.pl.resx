@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Cofnij przywraca wygląd sprzed zmian.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Na razie nie ma czego cofać.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nie ma czego cofać: wygląd jest taki sam jak przed pierwszą zmianą</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Otwórz edytor automatyzacji, aby naprawić ten problem</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Wył.</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Stan automatyzacji</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Szczegóły wyniku testu</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Wynik testu</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Pusty dzień</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Wstrzymano</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Powiadomienie o dodanym skrócie</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Dodaj {0} do swoich skrótów</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Skonfiguruj {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Stan galerii</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Skrót klawiszowy</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Kliknij, a następnie naciśnij wybrane klawisze</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Szczegóły wyniku</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Tytuł wyniku</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Skróty</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Twoje skróty. Wybierz jeden, aby go uruchomić lub edytować.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Stan katalogu Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Błąd walidacji danych</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Stan Szybkiego panelu</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Przypięte skróty</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Twoje przypięte skróty. Kliknij lub naciśnij Enter, aby uruchomić.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Wskazówki klawiaturowe</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Brak wyników</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Informacja o prywatności AI</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Stan Szybkiego uruchamiania</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Wstrzymaj nagrywanie</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Wstrzymaj lub wznów nagrywanie</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Wznów nagrywanie</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Zatrzymaj nagrywanie</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Zatrzymaj nagrywanie ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Błąd uruchomienia</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Wynik uruchomienia</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Błąd kroku</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Wynik kroku</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Wybierz inny folder do przechowywania skrótów</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Problem ze skrótem klawiszowym</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Ścieżka folderu biblioteki</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Wybierz, kiedy linki ze stron i innych aplikacji mogą uruchamiać skróty</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Przenieś folder skrótów do OneDrive, aby był stale archiwizowany</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Zapytaj ponownie, gdy aplikacja {0} spróbuje uruchomić „{1}”</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Przestań zezwalać aplikacji {0} na uruchamianie skrótów bez pytania</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Stan przywracania wyglądu</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Stan ustawień</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Stan wersji próbnej</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Wykryj szerokość i długość geograficzną za pomocą lokalizacji Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Błąd krótkiego kodu</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Podgląd fragmentu</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Stan fragmentów</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Podsumowanie fragmentów</value></data>
 </root>

@@ -41,7 +41,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="StatusBannerIcon" Symbol="PauseCircle24" FontSize="22" Foreground="{DynamicResource DsCautionBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
-                <TextBlock x:Name="StatusBannerText" Grid.Column="1" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox x:Name="StatusBannerText" Grid.Column="1" Style="{DynamicResource DsSelectableText}" AutomationProperties.Name="{local:Str AutomationsPage_StatusBanner_Name}" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" />
                 <ui:Button x:Name="StatusBannerActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnStatusBannerAction" />
             </Grid>
         </Border>
@@ -56,8 +56,8 @@
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="TestIcon" Symbol="Info24" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock x:Name="TestTitle" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="TestMessage" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    <TextBox x:Name="TestTitle" Style="{DynamicResource DsSelectableText}" AutomationProperties.Name="{local:Str AutomationsPage_TestResultTitle_Name}" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" />
+                    <TextBox x:Name="TestMessage" Style="{DynamicResource DsSelectableText}" AutomationProperties.Name="{local:Str AutomationsPage_TestResultMessage_Name}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
                 </StackPanel>
                 <ui:Button x:Name="TestDetails" Grid.Column="2" Content="{local:Str AutomationsPage_SeeDetails}" AutomationProperties.Name="{local:Str AutomationsPage_SeeDetails_Name}" Click="OnTestDetails" Margin="12,0,0,0" Visibility="Collapsed" />
                 <ui:Button Grid.Column="3" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissTest" Margin="4,0,0,0" ToolTip="{local:Str AutomationsPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str AutomationsPage_Dismiss_Name}" />

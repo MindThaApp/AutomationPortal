@@ -19,8 +19,7 @@ public sealed class HistoryRowVm
         When = FriendlyTime(r.Started);
         Duration = FriendlyDuration(r.DurationMs);
         StatusSymbol = r.Status switch { RunStatus.Succeeded => SymbolRegular.CheckmarkCircle24, RunStatus.Failed => SymbolRegular.ErrorCircle24, RunStatus.Cancelled => SymbolRegular.DismissCircle24, _ => SymbolRegular.RecordStop24 };
-        StatusBrush = new SolidColorBrush(AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextColor : r.Status switch { RunStatus.Succeeded => Color.FromRgb(0x2F, 0xB3, 0x44), RunStatus.Failed => Color.FromRgb(0xE0, 0x31, 0x31), RunStatus.Cancelled => Color.FromRgb(0x86, 0x8E, 0x96), _ => Color.FromRgb(0xF0, 0x8C, 0x00) });
-        StatusBrush.Freeze();
+        StatusBrushKey = r.Status switch { RunStatus.Succeeded => "DsSuccessBrush", RunStatus.Failed => "DsCriticalBrush", RunStatus.Cancelled => "DsTextSecondaryBrush", _ => "DsCautionBrush" };
         SourceSymbol = r.Source switch
         {
             RunSource.Editor => SymbolRegular.Edit24, RunSource.Library => SymbolRegular.Apps24, RunSource.Hotkey => SymbolRegular.Keyboard24,
@@ -39,7 +38,7 @@ public sealed class HistoryRowVm
     public string When { get; }
     public string Duration { get; }
     public SymbolRegular StatusSymbol { get; }
-    public SolidColorBrush StatusBrush { get; }
+    public string StatusBrushKey { get; }
     public SymbolRegular SourceSymbol { get; }
     public string SourceText { get; }
 
@@ -235,7 +234,9 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
         // Header
         var head = new StackPanel { Orientation = Orientation.Horizontal };
-        head.Children.Add(new SymbolIcon(row.StatusSymbol) { FontSize = 30, Foreground = row.StatusBrush, Margin = new Thickness(0, 0, 12, 0) });
+        var headIcon = new SymbolIcon(row.StatusSymbol) { FontSize = 30, Margin = new Thickness(0, 0, 12, 0) };
+        headIcon.SetResourceReference(Control.ForegroundProperty, row.StatusBrushKey);
+        head.Children.Add(headIcon);
         var titles = new StackPanel();
         titles.Children.Add(Ui.Text(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
         var meta = Ui.Text($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13);
@@ -252,7 +253,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         // Problem
         if (r.Status == RunStatus.Failed && !string.IsNullOrWhiteSpace(r.ErrorMessage))
         {
-            var err = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(r.ErrorMessage!, size: 14) };
+            var err = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.SelectableText(r.ErrorMessage!, size: 14, automationName: Strings.Get("RunHistoryPage_Error_Name")) };
             err.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
             DetailsPanel.Children.Add(err);
         }
@@ -263,7 +264,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         if (!string.IsNullOrWhiteSpace(r.OutputPreview))
         {
             DetailsPanel.Children.Add(Heading("Result"));
-            var box = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(r.OutputPreview, size: 13) };
+            var box = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.SelectableText(r.OutputPreview, size: 13, automationName: Strings.Get("RunHistoryPage_Result_Name")) };
             box.SetResourceReference(Border.BackgroundProperty, "ControlFillColorDefaultBrush");
             DetailsPanel.Children.Add(box);
         }
@@ -423,12 +424,12 @@ public partial class RunHistoryPage : UserControl, IAppPage
         text.Children.Add(title);
         if (failedStep && !string.IsNullOrWhiteSpace(s.Error))
         {
-            var e = Ui.Text(s.Error!, size: 13);
-            e.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var e = Ui.SelectableText(s.Error!, size: 13, automationName: Strings.Get("RunHistoryPage_StepError_Name"));
+            e.SetResourceReference(Control.ForegroundProperty, "DsCriticalBrush");
             text.Children.Add(e);
         }
         else if (!string.IsNullOrWhiteSpace(s.OutputPreview))
-            text.Children.Add(Ui.Text(s.OutputPreview, secondary: true, size: 12));
+            text.Children.Add(Ui.SelectableText(s.OutputPreview, secondary: true, size: 12, automationName: Strings.Get("RunHistoryPage_StepOutput_Name")));
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
@@ -437,7 +438,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         System.Windows.Documents.Typography.SetNumeralAlignment(durText, FontNumeralAlignment.Tabular);
         right.Children.Add(durText);
         var mark = new SymbolIcon(failedStep ? SymbolRegular.DismissCircle20 : SymbolRegular.CheckmarkCircle20) { FontSize = 18, Margin = new Thickness(10, 0, 0, 0) };
-        mark.Foreground = AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextBrush : failedStep ? new SolidColorBrush(Color.FromRgb(0xE0, 0x31, 0x31)) : new SolidColorBrush(Color.FromRgb(0x2F, 0xB3, 0x44));
+        mark.SetResourceReference(Control.ForegroundProperty, failedStep ? "DsCriticalBrush" : "DsSuccessBrush");
         right.Children.Add(mark);
         Grid.SetColumn(right, 2);
         grid.Children.Add(right);

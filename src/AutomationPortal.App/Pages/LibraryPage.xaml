@@ -56,8 +56,8 @@
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="ResultIcon" Symbol="ErrorCircle24" FontSize="22" Foreground="{DynamicResource DsCriticalBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock x:Name="ResultTitle" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="ResultMessage" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    <TextBox x:Name="ResultTitle" Style="{DynamicResource DsSelectableText}" AutomationProperties.Name="{local:Str LibraryPage_ResultTitle_Name}" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" />
+                    <TextBox x:Name="ResultMessage" Style="{DynamicResource DsSelectableText}" AutomationProperties.Name="{local:Str LibraryPage_ResultMessage_Name}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
                     <ContentControl x:Name="ResultExplain" Focusable="False" IsTabStop="False" Visibility="Collapsed" />
                 </StackPanel>
                 <ui:Button Grid.Column="2" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissResult" Margin="4,0,0,0" VerticalAlignment="Top" ToolTip="{local:Str LibraryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str LibraryPage_Dismiss_Name}" />
@@ -88,7 +88,9 @@
             </StackPanel>
             <Grid>
                 <ItemsControl x:Name="TileList" AllowDrop="True" DragOver="OnListDragOver" Drop="OnListDrop"
-                              KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Continue">
+                              KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Continue"
+                              AutomationProperties.Name="{local:Str LibraryPage_TileList_Name}"
+                              AutomationProperties.HelpText="{local:Str LibraryPage_TileList_Tip}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel />

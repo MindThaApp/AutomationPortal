@@ -262,7 +262,7 @@ public partial class AutomationsPage : UserControl, IAppPage
             var e = Ui.Text("The last run didn't finish: " + err, size: 12);
             e.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
             text.Children.Add(e);
-            text.Children.Add(FixButton(Strings.Get("AutomationsPage_SeeWhatHappened"), SymbolRegular.History24, () => _host.OpenRunHistory(last.RunId)));
+            text.Children.Add(FixButton(Strings.Get("AutomationsPage_SeeWhatHappened"), SymbolRegular.History24, Strings.Get("AutomationsPage_SeeWhatHappened"), () => _host.OpenRunHistory(last.RunId)));
         }
         if (!a.Enabled && a.PausedReason is { Length: > 0 } paused)
         {
@@ -270,12 +270,30 @@ public partial class AutomationsPage : UserControl, IAppPage
             var p = Ui.Text("Paused: " + paused, size: 12);
             p.VerticalAlignment = VerticalAlignment.Center;
             p.SetResourceReference(TextBlock.ForegroundProperty, "DsCautionBrush");
+            var resumeTip = Strings.Get("AutomationsPage_TurnThisAutomationBack");
             var resume = new Wpf.Ui.Controls.Button { Content = "Resume", Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(10, 0, 0, 0),
-                ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationBack") };
+                ToolTip = resumeTip };
+            AutomationProperties.SetName(resume, "Resume");
+            AutomationProperties.SetHelpText(resume, resumeTip);
             resume.Click += (_, _) => SetEnabled(a, true);
             row.Children.Add(p);
             row.Children.Add(resume);
             text.Children.Add(row);
+        }
+        else if (!a.Enabled)
+        {
+            var offBadge = new Border
+            {
+                CornerRadius = AutomationPortal.Editor.Radius.Control,
+                Padding = new Thickness(8, 2, 8, 2),
+                Margin = new Thickness(0, 4, 0, 0),
+                BorderThickness = new Thickness(1),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Child = Ui.Text(Strings.Get("AutomationsPage_OffBadge"), secondary: true, size: 12, weight: FontWeights.SemiBold),
+            };
+            offBadge.SetResourceReference(Border.BackgroundProperty, "DsHoverBrush");
+            offBadge.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
+            text.Children.Add(offBadge);
         }
         var status = _host.TriggerHost.Automations.GetStatus(a.Id);
         if (status.Error is { Length: > 0 })
@@ -283,18 +301,18 @@ public partial class AutomationsPage : UserControl, IAppPage
             var err2 = Ui.Text("Problem: " + status.Error, size: 12);
             err2.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
             text.Children.Add(err2);
-            text.Children.Add(FixButton(Strings.Get("AutomationsPage_EditAutomation"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerError)));
+            text.Children.Add(FixButton(Strings.Get("AutomationsPage_EditAutomation"), SymbolRegular.Edit24, Strings.Get("AutomationsPage_FixAction_Tip"), () => _ = EditAsync(a, AutomationProblem.TriggerError)));
         }
         else if (status.LastSkipReason is { Length: > 0 }) text.Children.Add(Ui.Text("Skipped last time: " + status.LastSkipReason, secondary: true, size: 12));
         if (model.TriggerMissing)
         {
             text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_ThisAutomationCantRun"), secondary: true, size: 12));
-            text.Children.Add(FixButton(Strings.Get("AutomationsPage_PickAnotherTrigger"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerMissing)));
+            text.Children.Add(FixButton(Strings.Get("AutomationsPage_PickAnotherTrigger"), SymbolRegular.Edit24, Strings.Get("AutomationsPage_FixAction_Tip"), () => _ = EditAsync(a, AutomationProblem.TriggerMissing)));
         }
         if (model.ShortcutMissing)
         {
             text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_TheShortcutItRuns"), secondary: true, size: 12));
-            text.Children.Add(FixButton(Strings.Get("AutomationsPage_ChooseAnotherShortcut"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.ShortcutMissing)));
+            text.Children.Add(FixButton(Strings.Get("AutomationsPage_ChooseAnotherShortcut"), SymbolRegular.Edit24, Strings.Get("AutomationsPage_FixAction_Tip"), () => _ = EditAsync(a, AutomationProblem.ShortcutMissing)));
         }
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
@@ -306,15 +324,26 @@ public partial class AutomationsPage : UserControl, IAppPage
             HorizontalAlignment = narrowRow ? HorizontalAlignment.Left : HorizontalAlignment.Right,
             Margin = narrowRow ? new Thickness(0, 10, 0, 0) : new Thickness(12, 0, 0, 0),
         };
-        var test = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_TestNow"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(0, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_RunTheShortcutOnce"), IsEnabled = !model.ShortcutMissing };
+        var testTip = model.ShortcutMissing ? Strings.Get("AutomationsPage_TheShortcutItRuns") : Strings.Get("AutomationsPage_RunTheShortcutOnce");
+        var test = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_TestNow"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(0, 2, 0, 2), ToolTip = testTip, IsEnabled = !model.ShortcutMissing };
+        ToolTipService.SetShowOnDisabled(test, true);
+        AutomationProperties.SetName(test, Strings.Get("AutomationsPage_TestNow"));
+        AutomationProperties.SetHelpText(test, testTip);
         test.Click += (_, _) => _ = TestAsync(a);
-        var more = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.MoreHorizontal24), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_MoreOptions") };
-        System.Windows.Automation.AutomationProperties.SetName(more, Strings.Get("AutomationsPage_MoreOptions"));
+        var moreTip = Strings.Get("AutomationsPage_MoreOptions");
+        var more = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.MoreHorizontal24), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = moreTip };
+        System.Windows.Automation.AutomationProperties.SetName(more, moreTip);
+        System.Windows.Automation.AutomationProperties.SetHelpText(more, moreTip);
         more.Click += (_, _) => ShowMenu(a, more);
-        var toggle = new ToggleSwitch { IsChecked = a.Enabled, Margin = new Thickness(10, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationOn") };
-        AutomationProperties.SetName(toggle, Strings.Get("AutomationsPage_TurnThisAutomationOn"));
+        var toggleTip = Strings.Get("AutomationsPage_TurnThisAutomationOn");
+        var toggle = new ToggleSwitch { IsChecked = a.Enabled, Margin = new Thickness(10, 2, 0, 2), ToolTip = toggleTip };
+        AutomationProperties.SetName(toggle, toggleTip);
+        AutomationProperties.SetHelpText(toggle, toggleTip);
         toggle.Click += (_, _) => SetEnabled(a, toggle.IsChecked == true);
-        var act = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_Activity"), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_SeeWhenThisAutomation") };
+        var actTip = Strings.Get("AutomationsPage_SeeWhenThisAutomation");
+        var act = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_Activity"), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = actTip };
+        AutomationProperties.SetName(act, Strings.Get("AutomationsPage_Activity"));
+        AutomationProperties.SetHelpText(act, actTip);
         act.Click += (_, _) => _ = AutomationActivityDialog.ShowAsync(Owner, _host.TriggerHost.Automations.Activity, a.Id, ActivityTitle(a));
         right.Children.Add(test);
         right.Children.Add(act);
@@ -326,15 +355,17 @@ public partial class AutomationsPage : UserControl, IAppPage
         card.Tag = right;
 
         card.Child = grid;
-        card.Opacity = a.Enabled ? 1 : 0.6;
+        if (!a.Enabled) card.SetResourceReference(Border.BackgroundProperty, "DsHoverBrush");
         card.MouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2 && e.OriginalSource is not (System.Windows.Controls.Primitives.ButtonBase or ToggleSwitch)) _ = EditAsync(a); };
         return card;
     }
 
     /// <summary>A button under a problem line. It only opens a window; nothing changes until the person confirms there.</summary>
-    private static Wpf.Ui.Controls.Button FixButton(string label, SymbolRegular icon, Action open)
+    private static Wpf.Ui.Controls.Button FixButton(string label, SymbolRegular icon, string tooltip, Action open)
     {
-        var b = new Wpf.Ui.Controls.Button { Content = label, Icon = new SymbolIcon(icon), Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+        var b = new Wpf.Ui.Controls.Button { Content = label, Icon = new SymbolIcon(icon), Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = tooltip };
+        AutomationProperties.SetName(b, label);
+        AutomationProperties.SetHelpText(b, tooltip);
         b.Click += (_, _) => open();
         return b;
     }

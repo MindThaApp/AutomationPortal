@@ -29,7 +29,7 @@ internal sealed class ActionRowView : Grid
     private ContentControl? _statusHost;
     private StackPanel? _banners;
     private ContentControl? _moreHost;
-    private TextBlock? _moreLink;
+    private System.Windows.Controls.Button? _moreLink;
     private ParameterForm? _moreForm;
     private FrameworkElement? _retryPanel;
     private IReadOnlyList<ParameterDescriptor> _remaining = Array.Empty<ParameterDescriptor>();
@@ -240,13 +240,16 @@ internal sealed class ActionRowView : Grid
             .ToList();
         if (_remaining.Count > 0 || vm.Action.OnError.Mode == ErrorMode.Retry)
         {
-            _moreLink = new TextBlock { FontSize = 13, Margin = new Thickness(4, 2, 0, 0), Cursor = Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Left, Focusable = true };
-            if (Application.Current?.TryFindResource("DsFocusVisual") is Style fs) _moreLink.FocusVisualStyle = fs;
-            _moreLink.SetResourceReference(TextBlock.ForegroundProperty, Ui.Secondary);
-            _moreLink.MouseEnter += (_, _) => _moreLink.TextDecorations = TextDecorations.Underline;
-            _moreLink.MouseLeave += (_, _) => _moreLink.TextDecorations = null;
-            _moreLink.MouseLeftButtonUp += (_, e) => { e.Handled = true; vm.ShowMore = !vm.ShowMore; };
-            _moreLink.KeyDown += (_, e) => { if (e.Key is Key.Enter or Key.Space) { e.Handled = true; vm.ShowMore = !vm.ShowMore; } };
+            var more = new Wpf.Ui.Controls.HyperlinkButton
+            {
+                FontSize = 13,
+                Padding = new Thickness(0),
+                Margin = new Thickness(4, 2, 0, 0),
+                HorizontalAlignment = HorizontalAlignment.Left,
+            };
+            more.SetResourceReference(FocusVisualStyleProperty, "DsFocusVisual");
+            more.Click += (_, _) => vm.ShowMore = !vm.ShowMore;
+            _moreLink = more;
             sentenceBox.Children.Add(_moreLink);
         }
         Grid.SetColumn(sentenceBox, 1);
@@ -274,22 +277,33 @@ internal sealed class ActionRowView : Grid
         {
             var retries = ErrorPolicy.ClampRetries(vm.Action.OnError.Retries);
             var delayText = ErrorPolicy.ClampDelaySeconds(vm.Action.OnError.RetryDelaySeconds).ToString("0.#", CultureInfo.CurrentCulture);
+            var retryTip = retries == 1
+                ? Strings.Format("ActionRowView_OnErrorRetryBadgeTipOne", delayText)
+                : Strings.Format("ActionRowView_OnErrorRetryBadgeTip", retries, delayText);
+            var retryText = Strings.Format("ActionRowView_OnErrorRetryBadge", retries);
             var retryBadge = new Border
             {
                 CornerRadius = new CornerRadius(9),
                 Padding = new Thickness(8, 1, 8, 2),
-                Margin = new Thickness(0, 6, 6, 0),
                 BorderThickness = new Thickness(HighContrast.Active ? 1 : 0),
-                Cursor = Cursors.Hand,
-                ToolTip = retries == 1
-                    ? Strings.Format("ActionRowView_OnErrorRetryBadgeTipOne", delayText)
-                    : Strings.Format("ActionRowView_OnErrorRetryBadgeTip", retries, delayText),
             };
             retryBadge.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
             retryBadge.SetResourceReference(Border.BorderBrushProperty, Ui.CardStroke);
-            retryBadge.Child = Ui.Text(Strings.Format("ActionRowView_OnErrorRetryBadge", retries), Ui.Secondary, 12);
-            retryBadge.MouseLeftButtonUp += (_, e) => { e.Handled = true; vm.ShowMore = !vm.ShowMore; };
-            right.Children.Add(retryBadge);
+            retryBadge.Child = Ui.Text(retryText, Ui.Secondary, 12);
+            var retryBtn = new System.Windows.Controls.Button
+            {
+                Template = Ui.TransparentButtonTemplate(),
+                Content = retryBadge,
+                Margin = new Thickness(0, 6, 6, 0),
+                Padding = new Thickness(0),
+                Cursor = Cursors.Hand,
+                ToolTip = retryTip,
+            };
+            retryBtn.SetResourceReference(FocusVisualStyleProperty, "DsFocusVisual");
+            AutomationProperties.SetName(retryBtn, retryText);
+            AutomationProperties.SetHelpText(retryBtn, retryTip);
+            retryBtn.Click += (_, _) => vm.ShowMore = !vm.ShowMore;
+            right.Children.Add(retryBtn);
         }
         else if (vm.Action.OnError.Mode == ErrorMode.Continue)
         {
@@ -331,7 +345,7 @@ internal sealed class ActionRowView : Grid
         _card.MouseLeftButtonUp += (_, e) => { };
         _card.ContextMenuOpening += (_, e) => e.Handled = true;
         _card.MouseRightButtonUp += (_, e) => { e.Handled = true; ShowMenu(_card); };
-        if (vm.Action.Disabled) _card.Opacity = 0.6;
+        if (vm.Action.Disabled) _card.SetResourceReference(Border.BackgroundProperty, Ui.SubtleHover);
         return _card;
     }
 
@@ -436,29 +450,34 @@ internal sealed class ActionRowView : Grid
 
     private FrameworkElement BuildInsertZone()
     {
-        var zone = new Grid { Height = 16, Background = Brushes.Transparent, Focusable = true, FocusVisualStyle = null };
-        System.Windows.Automation.AutomationProperties.SetName(zone, "Add step below");
-        var circle = new Border { Width = 20, Height = 20, CornerRadius = Radius.Card, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Opacity = 0, Cursor = Cursors.Hand, ToolTip = Strings.Get("ActionRowView_AddAnActionHere") };
+        var circle = new Border { Width = 20, Height = 20, CornerRadius = Radius.Card, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Opacity = 0, Cursor = Cursors.Hand };
         circle.SetResourceReference(Border.BackgroundProperty, "DsAccentBrush");
         var plus = Ui.Icon(SymbolRegular.Add12, 12);
         plus.SetResourceReference(Control.ForegroundProperty, "DsOnAccentTextBrush");
         plus.HorizontalAlignment = HorizontalAlignment.Center;
         circle.Child = plus;
-        zone.Children.Add(circle);
+        var tip = Strings.Get("ActionRowView_AddAnActionHere");
+        var zone = new System.Windows.Controls.Button
+        {
+            Template = Ui.TransparentButtonTemplate(),
+            Height = 16,
+            Padding = new Thickness(0),
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center,
+            Cursor = Cursors.Hand,
+            Content = circle,
+            ToolTip = tip,
+        };
+        zone.SetResourceReference(FocusVisualStyleProperty, "DsFocusVisual");
+        System.Windows.Automation.AutomationProperties.SetName(zone, Strings.Get("ActionRowView_AddStepBelow"));
+        System.Windows.Automation.AutomationProperties.SetHelpText(zone, tip);
         void Fade(double to) => Motion.Animate(circle, OpacityProperty, null, to, 120);
         zone.GotKeyboardFocus += (_, _) => Fade(1);
         zone.LostKeyboardFocus += (_, _) => Fade(0);
-        zone.KeyDown += (_, e) =>
-        {
-            if (e.Key is not (Key.Enter or Key.Space) || _vm is null) return;
-            e.Handled = true;
-            QuickInsert.Show(circle, _vm.Owner, _vm.Owner.Doc.IndexOf(_vm.Action) + 1);
-        };
         zone.MouseEnter += (_, _) => Fade(1);
         zone.MouseLeave += (_, _) => Fade(0);
-        zone.MouseLeftButtonUp += (_, e) =>
+        zone.Click += (_, _) =>
         {
-            e.Handled = true;
             if (_vm is null) return;
             QuickInsert.Show(circle, _vm.Owner, _vm.Owner.Doc.IndexOf(_vm.Action) + 1);
         };
@@ -553,9 +572,10 @@ internal sealed class ActionRowView : Grid
         if (_vm is null || _moreHost is null) return;
         if (_moreLink is not null)
         {
-            var moreLabel = _vm.ShowMore ? "Show Less ▴" : "Show more ▾";
-            _moreLink.Text = moreLabel;
-            AutomationProperties.SetName(_moreLink, _vm.ShowMore ? "Show less options" : "Show more options");
+            _moreLink.Content = Strings.Get(_vm.ShowMore ? "ActionRowView_ShowLess" : "ActionRowView_ShowMore");
+            var moreName = Strings.Get(_vm.ShowMore ? "ActionRowView_ShowLessName" : "ActionRowView_ShowMoreName");
+            AutomationProperties.SetName(_moreLink, moreName);
+            AutomationProperties.SetHelpText(_moreLink, moreName);
         }
         var hasRetry = _vm.Action.OnError.Mode == ErrorMode.Retry;
         if (!_vm.ShowMore || (_remaining.Count == 0 && !hasRetry))

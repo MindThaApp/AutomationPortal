@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>บันทึกทางลัดนี้ไม่ได้ ลองอีกครั้ง</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>รับ Power Plan Manager จาก Microsoft Store</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>ไม่ได้ติดตั้ง Power Plan Manager รับได้จาก Microsoft Store</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>การทำงาน</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>เรียกดูหรือค้นหาการทำงานเพื่อเพิ่มลงในทางลัดของคุณ</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>เพิ่มขั้นตอนด้านล่าง</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>แสดงน้อยลง ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>แสดงตัวเลือกน้อยลง</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>แสดงเพิ่มเติม ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>แสดงตัวเลือกเพิ่มเติม</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>ปุ่มลัด</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>คลิก แล้วกดปุ่มที่คุณต้องการใช้</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>รายการบันทึกกิจกรรม</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>คลิกหรือกด Enter เพื่อยุบ</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>ข้อผิดพลาดในการเรียกใช้</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>คลิกหรือกด Enter เพื่อดูค่าเต็ม</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>สถานะการทดลองทำงาน</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>สถานะการบันทึก</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>เลือกสี {0}</value></data>
 </root>

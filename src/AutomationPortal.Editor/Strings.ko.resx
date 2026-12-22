@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>이 바로 가기를 저장하지 못했습니다. 다시 시도하세요.</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>Microsoft Store에서 Power Plan Manager 받기</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>Power Plan Manager가 설치되어 있지 않습니다. Microsoft Store에서 받으세요.</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>동작</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>바로 가기에 추가할 동작을 찾아보거나 검색하세요</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>아래에 단계 추가</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>간략히 보기 ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>옵션 접기</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>더 보기 ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>추가 옵션 보기</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>단축키</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>클릭한 다음 사용할 키를 누르세요</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>활동 로그 항목</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>클릭하거나 Enter 키를 눌러 접습니다</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>실행 오류</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>클릭하거나 Enter 키를 눌러 전체 값을 봅니다</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>예행 연습 상태</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>저장 상태</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>색상 {0} 선택</value></data>
 </root>

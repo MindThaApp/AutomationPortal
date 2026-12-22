@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Le modifiche all'aspetto si applicano subito. Ripristina riporta l'aspetto di prima delle tue modifiche.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Le modifiche all'aspetto si applicano subito. Non c'è ancora nulla da ripristinare.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Niente da ripristinare: l'aspetto è lo stesso di prima della tua prima modifica</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Apri l'editor delle automazioni per risolvere questo problema</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Disattivata</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Stato delle automazioni</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Dettagli del risultato del test</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Risultato del test</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Giorno vuoto</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>In pausa</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Avviso collegamento aggiunto</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Aggiungi {0} ai tuoi collegamenti</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Configura {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Stato della galleria</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Tasto di scelta rapida</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Fai clic, quindi premi i tasti che vuoi usare</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Dettagli del risultato</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Titolo del risultato</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Collegamenti</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>I tuoi collegamenti. Selezionane uno per eseguirlo o modificarlo.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Stato del catalogo Store</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Errore di convalida dell'input</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Stato del pannello rapido</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Collegamenti aggiunti</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>I tuoi collegamenti aggiunti. Fai clic o premi Invio per eseguirne uno.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Suggerimenti da tastiera</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Nessuna corrispondenza</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Informativa sulla privacy IA</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Stato di Esecuzione rapida</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Metti in pausa la registrazione</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Metti in pausa o riprendi la registrazione</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Riprendi la registrazione</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Interrompi registrazione</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Interrompi registrazione ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Errore di esecuzione</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Risultato dell'esecuzione</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Errore del passaggio</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Risultato del passaggio</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Scegli una cartella diversa per salvare i tuoi collegamenti</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Problema con il tasto di scelta rapida</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Percorso della cartella libreria</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Scegli quando i link da pagine web e altre app possono eseguire i collegamenti</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Sposta la cartella dei collegamenti in OneDrive per mantenerla sottoposta a backup</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Chiedi di nuovo la prossima volta che {0} prova a eseguire "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Non consentire più a {0} di eseguire collegamenti senza chiedere</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Stato ripristino aspetto</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Stato delle impostazioni</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Stato della prova</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Rileva latitudine e longitudine usando la posizione di Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Errore codice breve</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Anteprima dello snippet</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Stato degli snippet</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Riepilogo degli snippet</value></data>
 </root>

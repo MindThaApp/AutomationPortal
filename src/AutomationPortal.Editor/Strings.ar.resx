@@ -975,4 +975,22 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
   </data>
+  <data name="ActionPanelView_GetPpm_Name" xml:space="preserve"><value>احصل على Power Plan Manager من Microsoft Store</value></data>
+  <data name="ActionPanelView_GetPpm_Tip" xml:space="preserve"><value>تطبيق Power Plan Manager غير مثبت. احصل عليه من Microsoft Store.</value></data>
+  <data name="ActionPanelView_PanelList_Name" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="ActionPanelView_PanelList_Tip" xml:space="preserve"><value>تصفح الإجراءات أو ابحث عنها لإضافتها إلى اختصارك</value></data>
+  <data name="ActionRowView_AddStepBelow" xml:space="preserve"><value>إضافة خطوة بالأسفل</value></data>
+  <data name="ActionRowView_ShowLess" xml:space="preserve"><value>عرض أقل ▴</value></data>
+  <data name="ActionRowView_ShowLessName" xml:space="preserve"><value>إظهار خيارات أقل</value></data>
+  <data name="ActionRowView_ShowMore" xml:space="preserve"><value>عرض المزيد ▾</value></data>
+  <data name="ActionRowView_ShowMoreName" xml:space="preserve"><value>إظهار المزيد من الخيارات</value></data>
+  <data name="HotkeyRecorder_Name" xml:space="preserve"><value>مفتاح الاختصار</value></data>
+  <data name="HotkeyRecorder_Tip" xml:space="preserve"><value>انقر ثم اضغط على المفاتيح التي تريد استخدامها</value></data>
+  <data name="ResultsDrawer_ActivityLine" xml:space="preserve"><value>سجل النشاط</value></data>
+  <data name="ResultsDrawer_CollapseVariableTip" xml:space="preserve"><value>انقر أو اضغط Enter للطي</value></data>
+  <data name="ResultsDrawer_ErrorTitle" xml:space="preserve"><value>خطأ التشغيل</value></data>
+  <data name="ResultsDrawer_ExpandVariableTip" xml:space="preserve"><value>انقر أو اضغط Enter لعرض القيمة الكاملة</value></data>
+  <data name="ShortcutEditorWindow_DryRunStatus_Name" xml:space="preserve"><value>حالة التشغيل التجريبي</value></data>
+  <data name="ShortcutEditorWindow_SaveStatus_Name" xml:space="preserve"><value>حالة الحفظ</value></data>
+  <data name="ValueEditors_ColorSwatchTip" xml:space="preserve"><value>اختر اللون {0}</value></data>
 </root>

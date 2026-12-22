@@ -17,8 +17,9 @@ public static class Prompts
         var body = new StackPanel();
         var box = new Wpf.Ui.Controls.TextBox { Text = initial, PlaceholderText = placeholder ?? "" };
         body.Children.Add(Ui.Labeled(label, box, bottom: 4));
-        var error = Ui.Text("", size: 12);
-        error.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+        var error = Ui.SelectableText("", size: 12, automationName: Strings.Get("Prompts_ValidationError_Name"));
+        error.SetResourceReference(Control.ForegroundProperty, "DsCriticalBrush");
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(error, System.Windows.Automation.AutomationLiveSetting.Polite);
         error.Visibility = Visibility.Collapsed;
         body.Children.Add(error);
 
@@ -39,7 +40,7 @@ public static class Prompts
     public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string okText = "OK", bool danger = false, string cancelText = "Cancel")
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
+        body.Children.Add(Ui.SelectableText(message, automationName: title));
         var dlg = new FlowDialog(title, body, okText, cancelText, width: 440, danger: danger);
         return dlg.ShowTopmostAsync(default, owner);
     }
@@ -69,8 +70,7 @@ public static class Prompts
         }
         void Box(string text)
         {
-            var block = Ui.Text(text, secondary: true, size: 12);
-            block.TextWrapping = TextWrapping.Wrap;
+            var block = Ui.SelectableText(text, secondary: true, size: 12);
             var scroll = new ScrollViewer { Content = block, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 4, 0, 0) };
             body.Children.Add(scroll);
         }
@@ -117,7 +117,7 @@ public static class Prompts
     public static async Task<(bool Run, bool Remember)> AskLinkAsync(string message, bool offerRemember)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
+        body.Children.Add(Ui.SelectableText(message));
         var remember = new CheckBox { Content = Strings.Get("Prompts_DontAskAgainFor"), Margin = new Thickness(0, 14, 0, 0) };
         if (offerRemember) body.Children.Add(remember);
         var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, "Run", "Don't run", width: 480);
@@ -130,7 +130,7 @@ public static class Prompts
     public static Task MessageAsync(Window? owner, string title, string message, string okText = "OK")
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
+        body.Children.Add(Ui.SelectableText(message, automationName: title));
         var dlg = new FlowDialog(title, body, okText, null, width: 440);
         return dlg.ShowTopmostAsync(default, owner);
     }

@@ -65,7 +65,27 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <ui:SymbolIcon Symbol="{Binding StatusSymbol}" FontSize="22" Foreground="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <ui:SymbolIcon Symbol="{Binding StatusSymbol}" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <ui:SymbolIcon.Style>
+                                        <Style TargetType="ui:SymbolIcon">
+                                            <Setter Property="Foreground" Value="{DynamicResource DsCautionBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatusBrushKey}" Value="DsSuccessBrush">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DsSuccessBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding StatusBrushKey}" Value="DsCriticalBrush">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DsCriticalBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding StatusBrushKey}" Value="DsTextSecondaryBrush">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DsTextSecondaryBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding StatusBrushKey}" Value="DsCautionBrush">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DsCautionBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Text="{Binding When}" FontSize="{DynamicResource DsFontSizeReadable}" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource DsTextSecondaryBrush}" TextTrimming="CharacterEllipsis" />

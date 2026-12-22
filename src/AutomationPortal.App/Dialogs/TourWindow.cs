@@ -164,23 +164,29 @@ public sealed class TourWindow : FluentWindow
     {
         var i = _nav.Current;
         var stop = _stops[i];
-        var dark = Wpf.Ui.Appearance.ApplicationThemeManager.GetAppTheme() == Wpf.Ui.Appearance.ApplicationTheme.Dark;
 
         var panel = new StackPanel();
         var frame = new Border { Height = _imageHeight, CornerRadius = new CornerRadius(12), BorderThickness = new Thickness(1), ClipToBounds = true };
         frame.SetResourceReference(Border.BackgroundProperty, "FlowEmptyGradient");
         frame.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
         var source = ImageFor(stop);
-        frame.Child = source is null
-            ? new SymbolIcon { Symbol = SymbolRegular.Image24, FontSize = 40, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, ToolTip = Strings.Get("Tour_ImageMissing") }
-            : new System.Windows.Controls.Image { Source = source, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8) };
+        if (source is null)
+        {
+            var fallback = new SymbolIcon { Symbol = SymbolRegular.Image24, FontSize = 40, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, ToolTip = Strings.Get("Tour_ImageMissing") };
+            fallback.SetResourceReference(Control.ForegroundProperty, "FlowChipForeground");
+            frame.Child = fallback;
+        }
+        else
+        {
+            frame.Child = new System.Windows.Controls.Image { Source = source, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8) };
+        }
         AutomationProperties.SetName(frame, stop.Title);
         panel.Children.Add(frame);
         var title = Ui.Text(stop.Title, false, Fs(TypeRamp.PanelTitle), FontWeights.SemiBold);
         AutomationProperties.SetHeadingLevel(title, System.Windows.Automation.AutomationHeadingLevel.Level1);
         title.Margin = new Thickness(0, 16, 0, 0);
         panel.Children.Add(title);
-        var body = WelcomeWindow.SecondaryText(stop.Body, Fs(TypeRamp.Body), dark);
+        var body = Ui.Text(stop.Body, secondary: true, size: Fs(TypeRamp.Body));
         body.Margin = new Thickness(0, 4, 0, 0);
         body.MinHeight = Fs(TypeRamp.Body) * 1.4 * 3;   // room for three lines, so the window does not jump between stops
         panel.Children.Add(body);

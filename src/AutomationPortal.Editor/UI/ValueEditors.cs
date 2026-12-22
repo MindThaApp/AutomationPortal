@@ -422,13 +422,27 @@ internal static class ValueEditors
         void Select(string c) { hex.Text = c; }
         foreach (var c in Swatches)
         {
-            var sw = new Border
+            var swatch = new Border
             {
-                Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Margin = new Thickness(0, 0, 6, 6), Cursor = System.Windows.Input.Cursors.Hand,
-                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(c)), BorderThickness = new Thickness(1), ToolTip = c,
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 0x80, 0x80, 0x80)),
+                Width = 26, Height = 26, CornerRadius = new CornerRadius(13),
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(c)), BorderThickness = new Thickness(1),
             };
-            sw.MouseLeftButtonUp += (_, _) => Select(c);
+            swatch.SetResourceReference(Border.BorderBrushProperty, "DsStrokeLipBrush");
+            var tip = Strings.Format("ValueEditors_ColorSwatchTip", c);
+            var sw = new System.Windows.Controls.Button
+            {
+                Template = Ui.TransparentButtonTemplate(),
+                Content = swatch,
+                Margin = new Thickness(0, 0, 6, 6),
+                Padding = new Thickness(0),
+                Cursor = System.Windows.Input.Cursors.Hand,
+                ToolTip = tip,
+            };
+            sw.SetResourceReference(FrameworkElement.FocusVisualStyleProperty, "DsFocusVisual");
+            System.Windows.Automation.AutomationProperties.SetName(sw, c);
+            System.Windows.Automation.AutomationProperties.SetHelpText(sw, tip);
+            var colorHex = c;
+            sw.Click += (_, _) => Select(colorHex);
             wrap.Children.Add(sw);
         }
         hex.TextChanged += (_, _) =>

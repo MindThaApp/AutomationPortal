@@ -37,6 +37,8 @@ public static class UpgradeDialog
 
         var offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(offers);
+        var catalogBannerText = Ui.SelectableText("", size: 13, automationName: Strings.Get("Plan_CatalogBanner_Name"));
+        AutomationProperties.SetLiveSetting(catalogBannerText, System.Windows.Automation.AutomationLiveSetting.Polite);
         var catalogBanner = new Wpf.Ui.Controls.InfoBar
         {
             Severity = InfoBarSeverity.Informational,
@@ -44,10 +46,11 @@ public static class UpgradeDialog
             IsOpen = false,
             Visibility = Visibility.Collapsed,
             Margin = new Thickness(0, 10, 0, 0),
+            Content = catalogBannerText,
         };
         AutomationProperties.SetLiveSetting(catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
         body.Children.Add(catalogBanner);
-        var status = Ui.Text("", secondary: true, size: 13);
+        var status = Ui.SelectableText("", secondary: true, size: 13);
         status.Margin = new Thickness(0, 10, 0, 0);
         status.Visibility = Visibility.Collapsed;
         AutomationProperties.SetLiveSetting(status, System.Windows.Automation.AutomationLiveSetting.Polite);
@@ -70,7 +73,10 @@ public static class UpgradeDialog
             bodyText.Text = viewState.BodyMessage;
             dlg.SetSecondaryText(viewState.SecondaryButtonText);
 
-            catalogBanner.Message = viewState.CatalogBannerMessage ?? "";
+            var bannerMsg = viewState.CatalogBannerMessage ?? "";
+            catalogBanner.Message = "";
+            catalogBannerText.Text = bannerMsg;
+            AutomationProperties.SetName(catalogBanner, bannerMsg);
             catalogBanner.Visibility = viewState.ShowCatalogBanner ? Visibility.Visible : Visibility.Collapsed;
             catalogBanner.IsOpen = viewState.ShowCatalogBanner;
 
@@ -81,6 +87,7 @@ public static class UpgradeDialog
             var actionButtons = new List<System.Windows.Controls.Primitives.ButtonBase>();
             if (viewState.ShowTrialAction)
             {
+                var trialTip = Strings.Get("Trial_StartNote");
                 var trialRow = new StackPanel { Margin = new Thickness(0, 0, 0, 14) };
                 var start = new Wpf.Ui.Controls.Button
                 {
@@ -89,8 +96,11 @@ public static class UpgradeDialog
                     Margin = new Thickness(0, 0, 0, 4),
                     MinWidth = 160,
                     IsEnabled = viewState.CanStartTrialAction,
+                    ToolTip = trialTip,
                 };
+                ToolTipService.SetShowOnDisabled(start, true);
                 AutomationProperties.SetName(start, Strings.Get("Trial_StartButton").Replace("_", ""));
+                AutomationProperties.SetHelpText(start, trialTip);
                 start.Click += (_, _) =>
                 {
                     catalogUnavailable = false;
@@ -101,7 +111,6 @@ public static class UpgradeDialog
                 };
                 trialRow.Children.Add(start);
                 actionButtons.Add(start);
-                trialRow.Children.Add(Ui.Text(Strings.Get("Trial_StartNote"), secondary: true, size: 13));
                 offers.Children.Add(trialRow);
             }
 
@@ -118,8 +127,11 @@ public static class UpgradeDialog
                         Margin = new Thickness(0, 4, 0, 0),
                         MinWidth = 160,
                         IsEnabled = offerItem.IsEnabled,
+                        ToolTip = offerItem.Blurb,
                     };
+                    ToolTipService.SetShowOnDisabled(button, true);
                     AutomationProperties.SetName(button, offerItem.BuyLabel);
+                    AutomationProperties.SetHelpText(button, offerItem.Blurb);
                     var selectedOffer = offerItem.Offer;
                     button.Click += async (_, _) =>
                     {

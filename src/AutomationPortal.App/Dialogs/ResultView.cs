@@ -20,12 +20,11 @@ public static class ResultView
         // One block of text: show it large and selectable.
         if (value.Count == 1 && value[0] is TextItem or NumberItem or BooleanItem or DateItem or UrlItem)
         {
-            var box = new System.Windows.Controls.TextBox
-            {
-                Text = value.AsText(), IsReadOnly = true, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true,
-                BorderThickness = new Thickness(0), Background = Brushes.Transparent, FontSize = 15,
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MinHeight = 60, MaxHeight = 420,
-            };
+            var box = Ui.SelectableText(value.AsText(), size: 15);
+            box.AcceptsReturn = true;
+            box.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            box.MinHeight = 60;
+            box.MaxHeight = 420;
             return box;
         }
 

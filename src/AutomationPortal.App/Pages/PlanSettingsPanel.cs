@@ -21,7 +21,8 @@ public sealed class PlanSettingsPanel : Border
     private readonly WrapPanel _offers = new();
     private readonly Wpf.Ui.Controls.Button _restore;
     private readonly Wpf.Ui.Controls.InfoBar _catalogBanner;
-    private readonly TextBlock _status;
+    private readonly System.Windows.Controls.TextBox _catalogBannerText;
+    private readonly System.Windows.Controls.TextBox _status;
     private PlanSettingsPhase _activityPhase = PlanSettingsPhase.Idle;
     private string? _statusMessage;
 
@@ -63,6 +64,8 @@ public sealed class PlanSettingsPanel : Border
         _restore.Click += async (_, _) => await RestoreAsync();
         stack.Children.Add(_restore);
 
+        _catalogBannerText = Ui.SelectableText("", size: 13, automationName: Strings.Get("Plan_CatalogBanner_Name"));
+        AutomationProperties.SetLiveSetting(_catalogBannerText, System.Windows.Automation.AutomationLiveSetting.Polite);
         _catalogBanner = new Wpf.Ui.Controls.InfoBar
         {
             Severity = InfoBarSeverity.Informational,
@@ -70,11 +73,12 @@ public sealed class PlanSettingsPanel : Border
             IsOpen = false,
             Visibility = Visibility.Collapsed,
             Margin = new Thickness(0, 6, 0, 0),
+            Content = _catalogBannerText,
         };
         AutomationProperties.SetLiveSetting(_catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
         stack.Children.Add(_catalogBanner);
 
-        _status = Ui.Text("", secondary: true, size: 13);
+        _status = Ui.SelectableText("", secondary: true, size: 13);
         _status.Visibility = Visibility.Collapsed;
         AutomationProperties.SetLiveSetting(_status, System.Windows.Automation.AutomationLiveSetting.Polite);
         stack.Children.Add(_status);
@@ -174,9 +178,12 @@ public sealed class PlanSettingsPanel : Border
 
         if (state.ShowCatalogBanner)
         {
+            var bannerMsg = Strings.Get("Plan_CatalogUnavailable");
             _status.Text = "";
             _status.Visibility = Visibility.Collapsed;
-            _catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
+            _catalogBanner.Message = "";
+            _catalogBannerText.Text = bannerMsg;
+            AutomationProperties.SetName(_catalogBanner, bannerMsg);
             _catalogBanner.Visibility = Visibility.Visible;
             _catalogBanner.IsOpen = true;
         }

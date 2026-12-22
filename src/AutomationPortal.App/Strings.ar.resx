@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>تُطبَّق تغييرات المظهر فورًا. يعيد زر التراجع المظهر كما كان قبل أن تبدأ بتغييره.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>تُطبَّق تغييرات المظهر فورًا. لا يوجد ما يمكن التراجع عنه بعد.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>لا شيء للتراجع عنه: المظهر مطابق لما كان قبل أول تغيير</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>افتح محرر الأتمتة لإصلاح هذه المشكلة</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>متوقفة</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>حالة الأتمتة</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>تفاصيل نتيجة الاختبار</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>نتيجة الاختبار</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>يوم فارغ</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>إشعار إضافة اختصار</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>أضف {0} إلى اختصاراتك</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>إعداد {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>حالة المعرض</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>مفتاح الاختصار</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>انقر ثم اضغط على المفاتيح التي تريد استخدامها</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>تفاصيل النتيجة</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>عنوان النتيجة</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>الاختصارات</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>اختصاراتك. حدد واحدًا لتشغيله أو تعديله.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>حالة كتالوج المتجر</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>خطأ في التحقق من الإدخال</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>حالة اللوحة السريعة</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>الاختصارات المثبتة</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>اختصاراتك المثبتة. انقر أو اضغط Enter لتشغيل أحدها.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>تلميحات لوحة المفاتيح</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>لا توجد نتائج مطابقة</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>إشعار خصوصية الذكاء الاصطناعي</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>حالة التشغيل السريع</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>إيقاف التسجيل مؤقتًا</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>إيقاف التسجيل مؤقتًا أو استئنافه</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>استئناف التسجيل</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>إيقاف التسجيل</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>إيقاف التسجيل ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>خطأ التشغيل</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>مخرجات التشغيل</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>خطأ الخطوة</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>مخرجات الخطوة</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>اختر مجلدًا مختلفًا لحفظ اختصاراتك</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>مشكلة في مفتاح الاختصار</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>مسار مجلد المكتبة</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>اختر متى يمكن للروابط من صفحات الويب والتطبيقات الأخرى تشغيل الاختصارات</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>انقل مجلد اختصاراتك إلى OneDrive ليبقى محفوظًا بنسخة احتياطية</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>اسأل مجددًا في المرة القادمة التي يحاول فيها {0} تشغيل "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>إيقاف السماح لتطبيق {0} بتشغيل الاختصارات دون سؤال</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>حالة استعادة المظهر</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>حالة الإعدادات</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>حالة الفترة التجريبية</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>اكتشاف خط العرض والطول باستخدام موقع Windows</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>خطأ الرمز المختصر</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>معاينة المقتطف</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>حالة المقتطفات</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>ملخص المقتطفات</value></data>
 </root>

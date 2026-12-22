@@ -35,7 +35,7 @@
             </Border>
 
             <TextBox x:Name="Box" Grid.Column="2" FontSize="{DynamicResource DsFontSizeSubtitle}" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"
-                     Padding="0,4" FocusVisualStyle="{x:Null}" CaretBrush="{DynamicResource DsTextPrimaryBrush}"
+                     Padding="0,4" FocusVisualStyle="{DynamicResource DsFocusVisual}" CaretBrush="{DynamicResource DsTextPrimaryBrush}"
                      Foreground="{DynamicResource DsTextPrimaryBrush}"
                      TextChanged="OnTextChanged" PreviewKeyDown="OnBoxKeyDown" AutomationProperties.Name="{local:Str QuickRunWindow_QuickRunSearch_Name}" />
             <TextBlock x:Name="Placeholder" Grid.Column="2" Text="{local:Str QuickRunWindow_TypeAShortcutName}" FontSize="{DynamicResource DsFontSizeSubtitle}" IsHitTestVisible="False" VerticalAlignment="Center"
@@ -45,13 +45,12 @@
         <Border Grid.Row="1" Height="1" Background="{DynamicResource DsDividerBrush}" />
 
         <Grid Grid.Row="2">
-            <ListBox x:Name="ResultList" MaxHeight="450" BorderThickness="0" Background="Transparent" Margin="8,8,8,4" Focusable="False"
+            <ListBox x:Name="ResultList" MaxHeight="450" BorderThickness="0" Background="Transparent" Margin="8,8,8,4"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionMode="Single" AutomationProperties.Name="{local:Str QuickRunWindow_AutomationPortalQuickRun}">
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource FlowListItem}">
                         <Setter Property="Padding" Value="0" />
                         <Setter Property="Margin" Value="0,1" />
-                        <Setter Property="Focusable" Value="False" />
                         <EventSetter Event="PreviewMouseLeftButtonUp" Handler="OnRowClick" />
                     </Style>
                 </ListBox.ItemContainerStyle>
@@ -90,8 +89,8 @@
                 </ListBox.ItemTemplate>
             </ListBox>
             <StackPanel x:Name="EmptyStatePanel" Visibility="Collapsed" Margin="24,18,24,18" HorizontalAlignment="Left">
-                <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" TextWrapping="Wrap"
-                           Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
+                <TextBox x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" Style="{DynamicResource DsSelectableText}"
+                         Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" AutomationProperties.Name="{local:Str QuickRunWindow_NoMatches_Name}" />
                 <ui:Button x:Name="EmptyStateAction" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Margin="0,12,0,0" Appearance="Primary" Click="OnEmptyStateAction" />
             </StackPanel>
         </Grid>
@@ -104,10 +103,10 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBox x:Name="AnswerText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" MaxHeight="220"
+                    <TextBox x:Name="AnswerText" Style="{DynamicResource DsSelectableText}" MaxHeight="220"
                              VerticalScrollBarVisibility="Auto" FontSize="{DynamicResource DsFontSizeBody}" Foreground="{DynamicResource DsTextPrimaryBrush}"
                              AutomationProperties.Name="{local:Str QuickRunAnswer_BoxName}" />
-                    <TextBlock x:Name="AnswerPrivacy" Margin="0,6,0,0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap" />
+                    <TextBox x:Name="AnswerPrivacy" Style="{DynamicResource DsSelectableText}" Margin="0,6,0,0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str QuickRunWindow_Privacy_Name}" />
                 </StackPanel>
                 <ui:Button x:Name="CopyAnswer" Grid.Column="1" Content="{local:Str QuickRunAnswer_Copy}" Icon="{ui:SymbolIcon Copy24}" Appearance="Primary" VerticalAlignment="Top"
                            Margin="12,0,0,0" Click="OnCopyAnswer" ToolTip="{local:Str QuickRunWindow_CopyAnswer_Tip}" AutomationProperties.Name="{local:Str QuickRunAnswer_CopyName}" AutomationProperties.HelpText="{local:Str QuickRunWindow_CopyAnswer_Tip}" />
@@ -116,9 +115,10 @@
 
         <Border Grid.Row="4" Padding="22,9" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DsDividerBrush}">
             <StackPanel>
-                <TextBlock x:Name="StatusLineText" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" TextWrapping="Wrap"
-                           AutomationProperties.LiveSetting="Polite" />
-                <TextBlock x:Name="Hints" Margin="0,2,0,0" FontSize="{DynamicResource DsFontSizeCaption}" Foreground="{DynamicResource DsTextTertiaryBrush}" TextWrapping="Wrap" />
+                <TextBox x:Name="StatusLineText" Style="{DynamicResource DsSelectableText}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}"
+                         AutomationProperties.Name="{local:Str QuickRunWindow_Status_Name}" AutomationProperties.LiveSetting="Polite" />
+                <TextBox x:Name="Hints" Style="{DynamicResource DsSelectableText}" Margin="0,2,0,0" FontSize="{DynamicResource DsFontSizeCaption}" Foreground="{DynamicResource DsTextTertiaryBrush}"
+                         AutomationProperties.Name="{local:Str QuickRunWindow_Hints_Name}" />
             </StackPanel>
         </Border>
     </Grid>

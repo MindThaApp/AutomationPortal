@@ -20,6 +20,23 @@ public static class Ui
         return t;
     }
 
+    public static System.Windows.Controls.TextBox SelectableText(string text, bool secondary = false, double size = 14, FontWeight? weight = null, bool wrap = true, bool isTabStop = true, string? automationName = null)
+    {
+        var box = new System.Windows.Controls.TextBox
+        {
+            Text = text,
+            FontSize = size,
+            FontWeight = weight ?? FontWeights.Normal,
+            TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
+            IsReadOnly = true,
+            IsTabStop = isTabStop,
+        };
+        box.SetResourceReference(FrameworkElement.StyleProperty, "DsSelectableText");
+        box.SetResourceReference(Control.ForegroundProperty, secondary ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush");
+        if (!string.IsNullOrWhiteSpace(automationName)) System.Windows.Automation.AutomationProperties.SetName(box, automationName);
+        return box;
+    }
+
     public static StackPanel Labeled(string label, FrameworkElement field, double bottom = 12)
     {
         var p = new StackPanel { Margin = new Thickness(0, 0, 0, bottom) };
@@ -40,14 +57,22 @@ public static class Ui
     /// <summary>A solid category-colour square with a white glyph (high contrast: the system highlight).</summary>
     public static Border Chip(string iconName, string colorKey, double size = 34, double iconSize = 18)
     {
+        var icon = new SymbolIcon(Icons.Parse(iconName)) { FontSize = iconSize, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        icon.SetResourceReference(Control.ForegroundProperty, "FlowChipForeground");
         var chip = new Border
         {
             Width = size, Height = size, CornerRadius = AutomationPortal.Editor.Radius.Card,
-            Child = new SymbolIcon(Icons.Parse(iconName)) { FontSize = iconSize, Foreground = AutomationPortal.Editor.HighContrast.OnChip, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Child = icon,
         };
         chip.SetResourceReference(Border.CornerRadiusProperty, "DsRadiusCard");
-        if (AutomationPortal.Editor.HighContrast.Active) chip.Background = SystemColors.HighlightBrush;
-        else chip.SetResourceReference(Border.BackgroundProperty, Palette.CategoryResourceKey(colorKey));
+        void ApplyBg()
+        {
+            if (AutomationPortal.Editor.HighContrast.Active) chip.Background = SystemColors.HighlightBrush;
+            else chip.SetResourceReference(Border.BackgroundProperty, Palette.CategoryResourceKey(colorKey));
+        }
+        ApplyBg();
+        chip.Loaded += (_, _) => { AutomationPortal.Editor.HighContrast.Changed += ApplyBg; ApplyBg(); };
+        chip.Unloaded += (_, _) => AutomationPortal.Editor.HighContrast.Changed -= ApplyBg;
         return chip;
     }
 

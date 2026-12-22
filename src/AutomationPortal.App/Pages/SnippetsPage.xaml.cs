@@ -217,7 +217,6 @@ public partial class SnippetsPage : UserControl, IAppPage
         }
 
         EditorPanel.IsEnabled = model.EditorEnabled;
-        EditorPanel.Opacity = model.EditorEnabled ? 1 : 0.4;
         EditorCard.ToolTip = model.EditorTooltip;
         ToolTipService.SetShowOnDisabled(EditorCard, true);
 
@@ -336,7 +335,6 @@ public partial class SnippetsPage : UserControl, IAppPage
         _loading = true;
         _editing = s?.Clone();
         EditorPanel.IsEnabled = s is not null;
-        EditorPanel.Opacity = s is null ? 0.4 : 1;
         AbbrBox.Text = s?.Abbreviation ?? "";
         BodyBox.Text = s?.Text ?? "";
         FolderBox.Text = s?.Folder ?? "";

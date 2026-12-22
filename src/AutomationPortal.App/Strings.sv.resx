@@ -3676,4 +3676,54 @@
   <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Utseendeändringar gäller direkt. Ångra återställer utseendet som det var innan du började ändra.</value></data>
   <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Utseendeändringar gäller direkt. Det finns inget att ångra än.</value></data>
   <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Inget att ångra: utseendet är detsamma som före din första ändring</value></data>
+  <data name="AutomationsPage_FixAction_Tip" xml:space="preserve"><value>Öppna automatiseringsredigeraren för att åtgärda det här problemet</value></data>
+  <data name="AutomationsPage_OffBadge" xml:space="preserve"><value>Av</value></data>
+  <data name="AutomationsPage_StatusBanner_Name" xml:space="preserve"><value>Status för automatiseringar</value></data>
+  <data name="AutomationsPage_TestResultMessage_Name" xml:space="preserve"><value>Information om testresultat</value></data>
+  <data name="AutomationsPage_TestResultTitle_Name" xml:space="preserve"><value>Testresultat</value></data>
+  <data name="DayStream_EmptyTitle_Name" xml:space="preserve"><value>Tom dag</value></data>
+  <data name="DayStream_PausedBadge" xml:space="preserve"><value>Pausad</value></data>
+  <data name="GalleryPage_AddedBanner_Name" xml:space="preserve"><value>Avisering om tillagd genväg</value></data>
+  <data name="GalleryPage_QuickAdd_Tip" xml:space="preserve"><value>Lägg till {0} i dina genvägar</value></data>
+  <data name="GalleryPage_SetUp_Tip" xml:space="preserve"><value>Konfigurera {0}</value></data>
+  <data name="GalleryPage_Status_Name" xml:space="preserve"><value>Galleristatus</value></data>
+  <data name="HotkeyRecorderBox_Name" xml:space="preserve"><value>Snabbtangent</value></data>
+  <data name="HotkeyRecorderBox_Tip" xml:space="preserve"><value>Klicka och tryck sedan på de tangenter du vill använda</value></data>
+  <data name="LibraryPage_ResultMessage_Name" xml:space="preserve"><value>Resultatdetaljer</value></data>
+  <data name="LibraryPage_ResultTitle_Name" xml:space="preserve"><value>Resultatrubrik</value></data>
+  <data name="LibraryPage_TileList_Name" xml:space="preserve"><value>Genvägar</value></data>
+  <data name="LibraryPage_TileList_Tip" xml:space="preserve"><value>Dina genvägar. Välj en för att köra eller redigera den.</value></data>
+  <data name="Plan_CatalogBanner_Name" xml:space="preserve"><value>Status för Store-katalogen</value></data>
+  <data name="Prompts_ValidationError_Name" xml:space="preserve"><value>Inmatningsfel</value></data>
+  <data name="QuickPanelWindow_Status_Name" xml:space="preserve"><value>Status för snabbpanelen</value></data>
+  <data name="QuickPanelWindow_TileList_Name" xml:space="preserve"><value>Fästa genvägar</value></data>
+  <data name="QuickPanelWindow_TileList_Tip" xml:space="preserve"><value>Dina fästa genvägar. Klicka eller tryck på Retur för att köra en.</value></data>
+  <data name="QuickRunWindow_Hints_Name" xml:space="preserve"><value>Tangentbordstips</value></data>
+  <data name="QuickRunWindow_NoMatches_Name" xml:space="preserve"><value>Inga träffar</value></data>
+  <data name="QuickRunWindow_Privacy_Name" xml:space="preserve"><value>Sekretessmeddelande för AI</value></data>
+  <data name="QuickRunWindow_Status_Name" xml:space="preserve"><value>Status för snabbkörning</value></data>
+  <data name="RecordingBarWindow_Pause_Name" xml:space="preserve"><value>Pausa inspelning</value></data>
+  <data name="RecordingBarWindow_Pause_Tip" xml:space="preserve"><value>Pausa eller återuppta inspelningen</value></data>
+  <data name="RecordingBarWindow_Resume_Name" xml:space="preserve"><value>Återuppta inspelning</value></data>
+  <data name="RecordingBarWindow_Stop_Name" xml:space="preserve"><value>Stoppa inspelning</value></data>
+  <data name="RecordingBarWindow_Stop_Tip" xml:space="preserve"><value>Stoppa inspelningen ({0})</value></data>
+  <data name="RunHistoryPage_Error_Name" xml:space="preserve"><value>Körningsfel</value></data>
+  <data name="RunHistoryPage_Result_Name" xml:space="preserve"><value>Körningsutdata</value></data>
+  <data name="RunHistoryPage_StepError_Name" xml:space="preserve"><value>Stegfel</value></data>
+  <data name="RunHistoryPage_StepOutput_Name" xml:space="preserve"><value>Stegutdata</value></data>
+  <data name="SettingsPage_ChangeLibrary_Tip" xml:space="preserve"><value>Välj en annan mapp för att lagra dina genvägar</value></data>
+  <data name="SettingsPage_HotkeyProblem_Name" xml:space="preserve"><value>Problem med snabbtangent</value></data>
+  <data name="SettingsPage_LibraryPath_Name" xml:space="preserve"><value>Sökväg till biblioteksmappen</value></data>
+  <data name="SettingsPage_LinksMode_Tip" xml:space="preserve"><value>Välj när länkar från webbsidor och andra appar får köra genvägar</value></data>
+  <data name="SettingsPage_MoveToOneDrive_Tip" xml:space="preserve"><value>Flytta din genvägsmapp till OneDrive så att den säkerhetskopieras</value></data>
+  <data name="SettingsPage_RemoveCallerPair_Tip" xml:space="preserve"><value>Fråga igen nästa gång {0} försöker köra "{1}"</value></data>
+  <data name="SettingsPage_RemoveCaller_Tip" xml:space="preserve"><value>Sluta tillåta att {0} kör genvägar utan att fråga</value></data>
+  <data name="SettingsPage_RevertStatus_Name" xml:space="preserve"><value>Status för återställning av utseende</value></data>
+  <data name="SettingsPage_Status_Name" xml:space="preserve"><value>Inställningsstatus</value></data>
+  <data name="SettingsPage_TrialStatus_Name" xml:space="preserve"><value>Provperiodsstatus</value></data>
+  <data name="SettingsPage_UseMyCurrentLocation_Tip" xml:space="preserve"><value>Identifiera latitud och longitud med hjälp av Windows-plats</value></data>
+  <data name="SnippetsPage_AbbrError_Name" xml:space="preserve"><value>Kortkodfel</value></data>
+  <data name="SnippetsPage_PreviewText_Name" xml:space="preserve"><value>Förhandsgranskning av textsnutt</value></data>
+  <data name="SnippetsPage_StatusBanner_Name" xml:space="preserve"><value>Status för textsnuttar</value></data>
+  <data name="SnippetsPage_Subtitle_Name" xml:space="preserve"><value>Sammanfattning av textsnuttar</value></data>
 </root>

@@ -35,9 +35,11 @@ public sealed class HotkeyRecorderBox : Border
         BorderThickness = new Thickness(1);
         Padding = new Thickness(10, 6, 10, 6);
         Cursor = Cursors.Hand;
-        FocusVisualStyle = null;
-        ToolTip = "Click, then press the keys you want to use";
-        AutomationProperties.SetName(this, "Hotkey");
+        SetResourceReference(FocusVisualStyleProperty, "DsFocusVisual");
+        var tip = Strings.Get("HotkeyRecorderBox_Tip");
+        ToolTip = tip;
+        AutomationProperties.SetName(this, Strings.Get("HotkeyRecorderBox_Name"));
+        AutomationProperties.SetHelpText(this, tip);
         SetResourceReference(BackgroundProperty, "ControlFillColorDefaultBrush");
         SetResourceReference(BorderBrushProperty, "DsStrokeBrush");
         _icon.SetResourceReference(Control.ForegroundProperty, "DsTextSecondaryBrush");

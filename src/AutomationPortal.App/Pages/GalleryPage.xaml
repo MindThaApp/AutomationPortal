@@ -18,7 +18,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str GalleryPage_Gallery}" Style="{StaticResource PageTitle}" />
-                <TextBlock x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+                <TextBox x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{DynamicResource DsSelectableText}" Foreground="{DynamicResource DsTextSecondaryBrush}" Margin="2,2,0,0" AutomationProperties.Name="{local:Str GalleryPage_Status_Name}" AutomationProperties.LiveSetting="Polite" />
             </StackPanel>
             <ui:Button x:Name="PrimaryActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Appearance="Primary" Visibility="Collapsed" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnPrimaryAction" />
         </Grid>
@@ -36,7 +36,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Symbol="CheckmarkCircle24" FontSize="22" Foreground="{DynamicResource DsSuccessBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
-                <TextBlock x:Name="AddedText" AutomationProperties.LiveSetting="Polite" Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox x:Name="AddedText" Style="{DynamicResource DsSelectableText}" AutomationProperties.Name="{local:Str GalleryPage_AddedBanner_Name}" AutomationProperties.LiveSetting="Polite" Grid.Column="1" VerticalAlignment="Center" />
                 <ui:Button Grid.Column="2" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissAdded" Margin="4,0,0,0" VerticalAlignment="Top" ToolTip="{local:Str GalleryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str GalleryPage_Dismiss_Name}" />
                 <ui:Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left" Content="{local:Str GalleryPage_ShowIt}" AutomationProperties.Name="{local:Str GalleryPage_ShowIt_Name}" Click="OnShowAdded" Margin="0,8,0,0" />
             </Grid>
