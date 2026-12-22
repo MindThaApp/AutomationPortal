@@ -106,7 +106,7 @@ public class HeldFileTests
         using var hold = HeldFile.Hold(file);
         File.Move(file, file + ".bak");
         try { File.CreateSymbolicLink(file, other); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
-        Assert.False(HeldFile.Remove(hold, HeldFile.Sha256(hold), file, isLink: false));
+        Assert.Equal(HeldFile.Found.AnotherFile, HeldFile.Remove(hold, HeldFile.Sha256(hold), file, isLink: false));
         Assert.Equal("other", File.ReadAllText(file));
     }
 
@@ -121,7 +121,7 @@ public class HeldFileTests
             Assert.Throws<UnauthorizedAccessException>(() => HeldFile.Remove(hold, "", file, isLink: false));
             File.SetAttributes(file, FileAttributes.Normal);
             File.Move(file, file + ".bak");
-            Assert.False(HeldFile.Remove(hold, "", file, isLink: false));
+            Assert.Equal(HeldFile.Found.Nothing, HeldFile.Remove(hold, "", file, isLink: false));
         }
         Assert.Equal("v1", File.ReadAllText(file + ".bak"));
     }

@@ -1609,16 +1609,16 @@
     <value>Ainda lá: {0} e mais {1}.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Uma execução foi interrompida enquanto substituía '{0}' em {1}. A versão anterior recuperou o nome.</value>
+    <value>Uma substituição não terminou corretamente. A versão anterior de '{0}' em {1} recuperou o nome.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Uma execução foi interrompida enquanto substituía '{0}' em {1}. A versão anterior está em {2}.</value>
+    <value>Uma substituição não terminou corretamente. A versão anterior de '{0}' em {1} agora está em {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Esta execução enviou para a Lixeira mais do que cabe nela, então o Windows já pode ter excluído definitivamente os primeiros itens. Verifique a Lixeira agora se ainda precisar deles.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{0} de {1} itens não foram excluídos:</value>
+    <value>Não foi confirmado que {0} de {1} itens estão na Lixeira:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' de {1} sumiu, mas o Windows não confirmou que foi para a Lixeira. Procure lá.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>Na Lixeira ele se chama '{0}'. Restaure-o e depois renomeie para '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>'{0}' foi copiado para '{1}'. O original foi renomeado, movido ou excluído durante a movimentação, então não está mais em '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>'{0}' foi movido para '{1}'. Links não são movidos, então ficaram em '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>'{0}' foi movido para '{1}'. Só restam pastas vazias em '{2}'; uma delas pode estar aberta em outro programa.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Esta execução já moveu '{0}' para '{1}'. O que precisava ficar foi deixado onde está.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' é só o que restou de uma movimentação anterior, então não substitui a pasta completa. Fica ao lado dela como '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>A versão anterior de '{0}' em {1} ainda tem um nome temporário porque está aberta em outro programa. Está em {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Uma cópia não foi concluída e pode estar incompleta. Está em {0}. Exclua-a você mesmo se não precisar dela.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>A execução foi cancelada antes de chegar a mais {0}.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' foi movido de {1} só em parte. Itens que ficaram lá: {2}. Mova o resto de volta você mesmo, se quiser.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' em {1} contém o que foi movido para lá, então é deixado como está.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Não encontrado.</value>

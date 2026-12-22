@@ -1609,16 +1609,16 @@
     <value>Остались там: {0} и ещё {1}.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Запуск прервался во время замены «{0}» в {1}. Прежней версии возвращено её имя.</value>
+    <value>Замена не завершилась как следует. Прежней версии «{0}» в {1} возвращено её имя.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Запуск прервался во время замены «{0}» в {1}. Прежняя версия находится здесь: {2}.</value>
+    <value>Замена не завершилась как следует. Прежняя версия «{0}» в {1} теперь находится здесь: {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Этот запуск отправил в корзину больше, чем она вмещает, поэтому Windows уже могла безвозвратно удалить первые объекты. Проверьте корзину сейчас, если они ещё нужны.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>Не удалено объектов: {0} из {1}:</value>
+    <value>Не подтверждено наличие в корзине объектов: {0} из {1}:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>«{0}» из {1} исчез, но Windows не подтвердила, что он попал в корзину. Поищите его там.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>В корзине он называется «{0}». Восстановите его, а затем переименуйте в «{1}».</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>«{0}» скопирован в «{1}». Во время перемещения оригинал переименовали, переместили или удалили, поэтому его больше нет в «{2}».</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>«{0}» перемещена в «{1}». Ссылки не перемещаются, поэтому они остались в «{2}».</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>«{0}» перемещена в «{1}». В «{2}» остались только пустые папки; одна из них может быть открыта в другой программе.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Этот запуск уже переместил «{0}» в «{1}». То, что должно было остаться, оставлено на месте.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>«{0}» — это лишь остаток от прежнего перемещения, поэтому он не заменяет полную папку. Он помещается рядом как «{1}».</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>У прежней версии «{0}» в {1} всё ещё временное имя, потому что она открыта в другой программе. Она находится здесь: {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Копирование не завершилось, копия может быть неполной. Она находится здесь: {0}. Удалите её сами, если она не нужна.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>Запуск отменён до обработки остальных объектов: {0}.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>«{0}» перемещена из {1} лишь частично. Осталось там объектов: {2}. Верните остальное сами, если хотите.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>«{0}» в {1} содержит то, что туда переместили, поэтому остаётся как есть.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Не найдено.</value>

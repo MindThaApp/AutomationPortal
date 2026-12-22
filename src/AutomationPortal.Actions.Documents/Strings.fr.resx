@@ -1609,16 +1609,16 @@
     <value>Toujours là : {0} et {1} de plus.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Une exécution a été interrompue pendant le remplacement de « {0} » dans {1}. La version précédente a retrouvé son nom.</value>
+    <value>Un remplacement ne s'est pas terminé correctement. La version précédente de « {0} » dans {1} a retrouvé son nom.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Une exécution a été interrompue pendant le remplacement de « {0} » dans {1}. La version précédente se trouve ici : {2}.</value>
+    <value>Un remplacement ne s'est pas terminé correctement. La version précédente de « {0} » dans {1} se trouve maintenant ici : {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Cette exécution a envoyé dans la Corbeille plus qu'elle ne peut contenir : Windows a peut-être déjà supprimé définitivement les premiers éléments. Vérifiez la Corbeille maintenant si vous en avez encore besoin.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{0} éléments sur {1} n'ont pas été supprimés :</value>
+    <value>La présence de {0} éléments sur {1} dans la Corbeille n'est pas confirmée :</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>« {0} » de {1} a disparu, mais Windows n'a pas confirmé son envoi dans la Corbeille. Cherchez-le là.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>Dans la Corbeille, il s'appelle « {0} ». Restaurez-le, puis renommez-le en « {1} ».</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>« {0} » a été copié vers « {1} ». L'original a été renommé, déplacé ou supprimé pendant le déplacement : il n'est donc plus dans « {2} ».</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>« {0} » a été déplacé vers « {1} ». Les liens ne sont pas déplacés : ils sont restés dans « {2} ».</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>« {0} » a été déplacé vers « {1} ». Il ne reste que des dossiers vides dans « {2} » ; l'un d'eux est peut-être ouvert dans un autre programme.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Cette exécution a déjà déplacé « {0} » vers « {1} ». Ce qui devait rester a été laissé à sa place.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>« {0} » n'est que le reste d'un déplacement précédent : il ne remplace donc pas le dossier complet. Il est placé à côté sous le nom « {1} ».</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>La version précédente de « {0} » dans {1} porte encore un nom temporaire, car un autre programme l'a ouverte. Elle se trouve ici : {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Une copie n'a pas été terminée et est peut-être incomplète. Elle se trouve ici : {0}. Supprimez-la vous-même si vous n'en avez pas besoin.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>L'exécution a été annulée avant d'en traiter {0} de plus.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>« {0} » n'a été déplacé qu'en partie depuis {1}. Éléments restés là : {2}. Remettez le reste vous-même si vous le souhaitez.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>« {0} » dans {1} contient ce qui y a été déplacé : il est donc laissé tel quel.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Introuvable.</value>

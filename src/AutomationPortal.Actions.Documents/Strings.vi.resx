@@ -1609,16 +1609,16 @@
     <value>Vẫn còn ở đó: {0} và {1} mục khác.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Một lần chạy bị gián đoạn khi đang thay thế '{0}' trong {1}. Phiên bản trước đã có lại tên của nó.</value>
+    <value>Một lần thay thế không kết thúc đúng cách. Phiên bản trước của '{0}' trong {1} đã có lại tên của nó.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Một lần chạy bị gián đoạn khi đang thay thế '{0}' trong {1}. Phiên bản trước nằm tại {2}.</value>
+    <value>Một lần thay thế không kết thúc đúng cách. Phiên bản trước của '{0}' trong {1} hiện nằm tại {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Lần chạy này đã gửi vào Thùng rác nhiều hơn sức chứa, nên Windows có thể đã xóa vĩnh viễn những mục đầu tiên. Hãy kiểm tra Thùng rác ngay nếu bạn vẫn cần chúng.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{0} trong số {1} mục chưa được xóa:</value>
+    <value>{0} trong số {1} mục chưa được xác nhận là có trong Thùng rác:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' từ {1} không còn nữa, nhưng Windows không xác nhận rằng nó đã vào Thùng rác. Hãy tìm nó ở đó.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>Trong Thùng rác, nó có tên '{0}'. Hãy khôi phục rồi đổi tên thành '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>Đã sao chép '{0}' tới '{1}'. Bản gốc đã bị đổi tên, di chuyển hoặc xóa trong lúc di chuyển, nên không còn ở '{2}' nữa.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>Đã di chuyển '{0}' tới '{1}'. Liên kết không được di chuyển, nên vẫn ở '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>Đã di chuyển '{0}' tới '{1}'. Chỉ còn các thư mục trống ở '{2}'; có thể một thư mục đang mở trong chương trình khác.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Lần chạy này đã di chuyển '{0}' tới '{1}' rồi. Những gì phải ở lại được giữ nguyên tại chỗ.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' chỉ là phần còn lại của một lần di chuyển trước, nên không thay thế thư mục đầy đủ. Nó được đặt bên cạnh với tên '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>Phiên bản trước của '{0}' trong {1} vẫn mang tên tạm thời vì đang mở trong chương trình khác. Nó nằm tại {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Một bản sao chưa hoàn tất và có thể không đầy đủ. Nó nằm tại {0}. Hãy tự xóa nếu bạn không cần.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>Lần chạy đã bị hủy trước khi xử lý {0} mục nữa.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' chỉ được di chuyển một phần khỏi {1}. Số mục còn ở đó: {2}. Nếu muốn, hãy tự di chuyển phần còn lại về.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' trong {1} chứa những gì đã được di chuyển tới đó, nên được giữ nguyên.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Không tìm thấy.</value>

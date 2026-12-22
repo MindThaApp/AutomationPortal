@@ -327,12 +327,16 @@ public sealed class AskAiAboutFileAction : ShortcutAction
         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
         // The target is a name that was free a moment ago: it is never replaced (a clash throws), the move is a rename on one drive,
         // and the original is only removed after a verified copy otherwise.
-        var note = Transfer.MoveFile(source, target, ct: ctx.CancellationToken, progress: ctx.ReportProgress);
+        var note = Transfer.MoveFile(source, target, ct: ctx.CancellationToken, progress: ctx.ReportProgress, store: ctx.Journal.Store);
         if (note is not null) ctx.ReportProgress(note);
         // The original stayed (it was saved again meanwhile, or couldn't be removed): what is at the target is a copy.
-        if (File.Exists(source)) ctx.Journal.MoveLeftSource(source, target, Transfer.Sha256Hex(target));
-        else ctx.Journal.Moved(source, target);
-        ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_Moved", Path.GetFileName(target)));
+        if (!File.Exists(source))
+        {
+            ctx.Journal.Moved(source, target);
+            ctx.ReportProgress(Strings.Format("AskAiAboutFileAction_Progress_Moved", Path.GetFileName(target)));
+        }
+        else if (Transfer.TryHashFile(target) is { } sha) ctx.Journal.MoveLeftSource(source, target, sha);
+        else ctx.Journal.Copied(source, target);
         return target;
     }
 }

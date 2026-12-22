@@ -1609,16 +1609,16 @@
     <value>Noch dort: {0} und {1} weitere.</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>Ein Durchlauf wurde unterbrochen, während „{0}“ in {1} ersetzt wurde. Die frühere Version hat ihren Namen zurück.</value>
+    <value>Ein Ersetzen wurde nicht richtig beendet. Die frühere Version von „{0}“ in {1} hat ihren Namen zurück.</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>Ein Durchlauf wurde unterbrochen, während „{0}“ in {1} ersetzt wurde. Die frühere Version liegt unter {2}.</value>
+    <value>Ein Ersetzen wurde nicht richtig beendet. Die frühere Version von „{0}“ in {1} liegt jetzt unter {2}.</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>Dieser Durchlauf hat mehr in den Papierkorb verschoben, als hineinpasst. Windows hat die ersten Elemente vielleicht schon endgültig entfernt. Sehen Sie jetzt im Papierkorb nach, wenn Sie sie noch brauchen.</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{0} von {1} Elementen wurden nicht gelöscht:</value>
+    <value>{0} von {1} Elementen sind nicht sicher im Papierkorb:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>„{0}“ aus {1} ist weg, aber Windows hat nicht bestätigt, dass es im Papierkorb ist. Suchen Sie dort danach.</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>Im Papierkorb heißt es „{0}“. Stellen Sie es wieder her und benennen Sie es dann in „{1}“ um.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>„{0}“ wurde nach „{1}“ kopiert. Das Original wurde während des Verschiebens umbenannt, verschoben oder gelöscht und ist nicht mehr in „{2}“.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>„{0}“ wurde nach „{1}“ verschoben. Verknüpfte Ordner und Dateien werden nicht verschoben und blieben in „{2}“.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>„{0}“ wurde nach „{1}“ verschoben. In „{2}“ sind nur noch leere Ordner; einer ist vielleicht in einem anderen Programm geöffnet.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Dieser Durchlauf hat „{0}“ schon nach „{1}“ verschoben. Was dableiben musste, blieb, wo es ist.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>„{0}“ ist nur der Rest einer früheren Verschiebung und ersetzt daher den vollständigen Ordner nicht. Es kommt als „{1}“ daneben.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>Die frühere Version von „{0}“ in {1} hat noch einen vorläufigen Namen, weil ein anderes Programm sie geöffnet hat. Sie liegt unter {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Eine Kopie wurde nicht fertig und ist vielleicht unvollständig. Sie liegt unter {0}. Löschen Sie sie selbst, wenn Sie sie nicht brauchen.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>Der Durchlauf wurde abgebrochen, bevor {0} weitere an der Reihe waren.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>„{0}“ wurde nur teilweise aus {1} verschoben. Dort gebliebene Elemente: {2}. Verschieben Sie den Rest selbst zurück, falls gewünscht.</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>„{0}“ in {1} enthält, was dorthin verschoben wurde, daher bleibt es, wie es ist.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Nicht gefunden.</value>

@@ -1609,16 +1609,16 @@
     <value>仍在原處：{0}，還有 {1} 個。</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>取代 {1} 中的 '{0}' 時執行中斷。先前的版本已恢復原來的名稱。</value>
+    <value>一次取代未正常結束。{1} 中 '{0}' 的先前版本已恢復原來的名稱。</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>取代 {1} 中的 '{0}' 時執行中斷。先前的版本位於 {2}。</value>
+    <value>一次取代未正常結束。{1} 中 '{0}' 的先前版本現在位於 {2}。</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>這次執行移到資源回收筒的內容超過其容量，因此 Windows 可能已永久刪除最先移入的項目。如果仍需要它們，請立即檢查資源回收筒。</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{1} 個項目中有 {0} 個未被刪除：</value>
+    <value>{1} 個項目中有 {0} 個未確認在資源回收筒中：</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>來自 {1} 的 '{0}' 已不在原處，但 Windows 未確認它已移到資源回收筒。請在那裡尋找。</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>它在資源回收筒中的名稱是 '{0}'。請先還原，再重新命名為 '{1}'。</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>已將 '{0}' 複製到 '{1}'。原始檔案在移動期間遭到重新命名、移走或刪除，因此已不在 '{2}'。</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>已將 '{0}' 移到 '{1}'。連結不會被移動，因此仍留在 '{2}'。</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>已將 '{0}' 移到 '{1}'。'{2}' 中只剩下空資料夾，其中一個可能已在另一個程式中開啟。</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>這次執行已將 '{0}' 移到 '{1}'。必須留下的內容保持在原處。</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' 只是先前一次移動後剩下的部分，因此不會取代完整的資料夾。它會以 '{1}' 的名稱放在旁邊。</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>{1} 中 '{0}' 的先前版本已在另一個程式中開啟，因此仍使用暫時名稱。它位於 {2}。</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>有一個複本未完成，可能不完整。它位於 {0}。如果不需要，請自行刪除。</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>執行在處理另外 {0} 個項目之前已取消。</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' 只有一部分從 {1} 移走。留在那裡的項目數：{2}。如果需要，請自行將其餘部分移回。</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} 中的 '{0}' 包含移動到那裡的內容，因此保持原樣。</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>找不到。</value>

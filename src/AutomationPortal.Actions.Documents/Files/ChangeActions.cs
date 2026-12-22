@@ -174,7 +174,7 @@ internal static class TransferParams
         if (previewOnly)
         {
             var planned = new List<string>();
-            Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, preview: planned);
+            Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, preview: planned, store: new FileJournal(ctx.Services.Paths));
             return ContentValue.Texts(planned);
         }
         ReportInterrupted(ctx);
@@ -209,7 +209,7 @@ internal static class TransferParams
         if (string.IsNullOrWhiteSpace(dest)) throw new ActionException(Strings.Get("TransferParams_Error_ChooseTheFolderTo"));
         var sub = await ctx.GetTextAsync("subfolder");
         var mode = Transfer.ParseMode(await ctx.GetChoiceAsync("ifExists", "keep"));
-        var result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, plan: plan, step: ctx.Descriptor.Title);
+        var result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, plan: plan, step: ctx.Descriptor.Title, store: new FileJournal(ctx.Services.Paths));
         return ContentValue.Files(result.Paths);
     }
 }
@@ -315,7 +315,8 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
         }
         if (left.Count == 1 && files.Count == 1) throw new ActionException(left[0]);
         if (left.Count > 0)
-            throw new ActionException(Strings.Format("DeleteFilesAction_Error_SomeWereLeft", left.Count, files.Count) + "\n" + string.Join("\n", left));
+            throw new ActionException(Strings.Format("DeleteFilesAction_Error_SomeWereLeft", left.Count, files.Count) + "\n" + string.Join("\n", left)
+                + (handled < files.Count ? "\n" + Strings.Format("DeleteFilesAction_Message_NotReached", files.Count - handled) : ""));
         return ContentValue.Empty;
     }
 

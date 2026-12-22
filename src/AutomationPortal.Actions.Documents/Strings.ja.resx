@@ -1609,16 +1609,16 @@
     <value>残っているもの: {0} ほか {1} 件。</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>{1} の '{0}' を置き換えている途中で実行が中断されました。以前のバージョンは元の名前に戻りました。</value>
+    <value>置き換えが正しく終了しませんでした。{1} の '{0}' の以前のバージョンは元の名前に戻りました。</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>{1} の '{0}' を置き換えている途中で実行が中断されました。以前のバージョンは {2} にあります。</value>
+    <value>置き換えが正しく終了しませんでした。{1} の '{0}' の以前のバージョンは現在 {2} にあります。</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>この実行でごみ箱の容量を超える量を移動したため、最初の項目は Windows によって既に完全に削除された可能性があります。まだ必要な場合は、今すぐごみ箱を確認してください。</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{1} 個中 {0} 個の項目が削除されませんでした:</value>
+    <value>{1} 個中 {0} 個の項目は、ごみ箱にあることを確認できていません:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>{1} の '{0}' はなくなりましたが、ごみ箱に移動したことを Windows が確認できませんでした。ごみ箱の中を探してください。</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>ごみ箱では '{0}' という名前です。復元してから、名前を '{1}' に変更してください。</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>'{0}' を '{1}' にコピーしました。元のファイルは移動中に名前の変更、移動、または削除が行われたため、'{2}' にはもうありません。</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>'{0}' を '{1}' に移動しました。リンクは移動されないため、'{2}' に残っています。</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>'{0}' を '{1}' に移動しました。'{2}' には空のフォルダーだけが残っています。別のプログラムで開かれている可能性があります。</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>この実行で '{0}' は既に '{1}' に移動済みです。残す必要があったものは、そのままにしてあります。</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' は以前の移動で残ったものだけなので、完全なフォルダーを置き換えません。その隣に '{1}' として置かれます。</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>{1} の '{0}' の以前のバージョンは、別のプログラムで開かれているため、まだ一時的な名前のままです。{2} にあります。</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>コピーが完了しておらず、不完全な可能性があります。{0} にあります。不要であれば、ご自身で削除してください。</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>残り {0} 個に進む前に実行がキャンセルされました。</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' は {1} から一部だけ移動されました。残った項目: {2}。必要であれば、残りはご自身で戻してください。</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} の '{0}' には移動されたものが入っているため、そのままにします。</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>見つかりません。</value>

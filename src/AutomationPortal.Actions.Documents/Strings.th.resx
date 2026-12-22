@@ -1609,16 +1609,16 @@
     <value>ยังอยู่ที่เดิม: {0} และอีก {1} รายการ</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>การทำงานหยุดกลางคันขณะแทนที่ '{0}' ใน {1} เวอร์ชันก่อนหน้าได้ชื่อเดิมคืนแล้ว</value>
+    <value>การแทนที่สิ้นสุดไม่สมบูรณ์ เวอร์ชันก่อนหน้าของ '{0}' ใน {1} ได้ชื่อเดิมคืนแล้ว</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>การทำงานหยุดกลางคันขณะแทนที่ '{0}' ใน {1} เวอร์ชันก่อนหน้าอยู่ที่ {2}</value>
+    <value>การแทนที่สิ้นสุดไม่สมบูรณ์ ตอนนี้เวอร์ชันก่อนหน้าของ '{0}' ใน {1} อยู่ที่ {2}</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>การทำงานครั้งนี้ส่งรายการไปที่ถังขยะมากกว่าที่ถังขยะเก็บได้ Windows จึงอาจลบรายการแรกๆ ถาวรไปแล้ว หากยังต้องการ โปรดตรวจสอบถังขยะตอนนี้</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>ไม่ได้ลบ {0} จาก {1} รายการ:</value>
+    <value>ยังไม่ยืนยันว่า {0} จาก {1} รายการอยู่ในถังขยะ:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' จาก {1} หายไปแล้ว แต่ Windows ไม่ได้ยืนยันว่าไปที่ถังขยะ โปรดหาที่นั่น</value>
@@ -1628,6 +1628,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>ในถังขยะมีชื่อว่า '{0}' โปรดกู้คืน แล้วเปลี่ยนชื่อเป็น '{1}'</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>คัดลอก '{0}' ไปที่ '{1}' แล้ว ต้นฉบับถูกเปลี่ยนชื่อ ย้าย หรือลบระหว่างการย้าย จึงไม่ได้อยู่ใน '{2}' แล้ว</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>ย้าย '{0}' ไปที่ '{1}' แล้ว ลิงก์จะไม่ถูกย้าย จึงยังอยู่ใน '{2}'</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>ย้าย '{0}' ไปที่ '{1}' แล้ว ใน '{2}' เหลือเพียงโฟลเดอร์ว่าง ซึ่งอาจมีโฟลเดอร์หนึ่งเปิดอยู่ในโปรแกรมอื่น</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>การทำงานครั้งนี้ย้าย '{0}' ไปที่ '{1}' แล้ว ส่วนที่ต้องคงอยู่ถูกปล่อยไว้ที่เดิม</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' เป็นเพียงส่วนที่เหลือจากการย้ายครั้งก่อน จึงไม่แทนที่โฟลเดอร์ที่ครบถ้วน แต่จะวางไว้ข้างกันในชื่อ '{1}'</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>เวอร์ชันก่อนหน้าของ '{0}' ใน {1} ยังใช้ชื่อชั่วคราว เพราะเปิดอยู่ในโปรแกรมอื่น โดยอยู่ที่ {2}</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>การคัดลอกยังไม่เสร็จและสำเนาอาจไม่ครบถ้วน โดยอยู่ที่ {0} โปรดลบด้วยตัวเองหากไม่ต้องการ</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>การทำงานถูกยกเลิกก่อนจะถึงอีก {0} รายการ</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' ถูกย้ายจาก {1} เพียงบางส่วน รายการที่ยังอยู่ที่นั่น: {2} หากต้องการ โปรดย้ายส่วนที่เหลือกลับด้วยตัวเอง</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>'{0}' ใน {1} มีสิ่งที่ถูกย้ายไปที่นั่น จึงปล่อยไว้ตามเดิม</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>ไม่พบ</value>

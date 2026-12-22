@@ -1601,16 +1601,16 @@
     <value>अभी भी वहाँ है: {0} और {1} अन्य।</value>
   </data>
   <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
-    <value>{1} में '{0}' को बदलते समय एक रन बीच में रुक गया। पहले वाले संस्करण को उसका नाम वापस मिल गया है।</value>
+    <value>एक बदलाव ठीक से पूरा नहीं हुआ। {1} में '{0}' के पहले वाले संस्करण को उसका नाम वापस मिल गया है।</value>
   </data>
   <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
-    <value>{1} में '{0}' को बदलते समय एक रन बीच में रुक गया। पहले वाला संस्करण यहाँ है: {2}।</value>
+    <value>एक बदलाव ठीक से पूरा नहीं हुआ। {1} में '{0}' का पहले वाला संस्करण अब यहाँ है: {2}।</value>
   </data>
   <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
     <value>इस रन ने रीसायकल बिन में उसकी क्षमता से ज़्यादा भेजा है, इसलिए हो सकता है Windows ने पहली चीज़ें हमेशा के लिए हटा दी हों। अगर आपको उनकी ज़रूरत है, तो अभी रीसायकल बिन देखें।</value>
   </data>
   <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
-    <value>{1} में से {0} आइटम नहीं हटाए गए:</value>
+    <value>{1} में से {0} आइटम की रीसायकल बिन में होने की पुष्टि नहीं हुई:</value>
   </data>
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>{1} से '{0}' अब नहीं है, लेकिन Windows ने पुष्टि नहीं की कि वह रीसायकल बिन में गई। उसे वहाँ देखें।</value>
@@ -1620,6 +1620,36 @@
   </data>
   <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
     <value>रीसायकल बिन में इसका नाम '{0}' है। इसे वापस लाएँ, फिर इसका नाम बदलकर '{1}' करें।</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>'{0}' को '{1}' में कॉपी किया गया। ले जाने के दौरान मूल फ़ाइल का नाम बदला गया, उसे कहीं और ले जाया गया या हटाया गया, इसलिए वह अब '{2}' में नहीं है।</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>'{0}' को '{1}' में ले जाया गया। लिंक नहीं ले जाए जाते, इसलिए वे '{2}' में ही रहे।</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>'{0}' को '{1}' में ले जाया गया। '{2}' में केवल खाली फ़ोल्डर बचे हैं; हो सकता है उनमें से कोई दूसरे प्रोग्राम में खुला हो।</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>इस रन ने '{0}' को पहले ही '{1}' में ले जाया है। जिसे रुकना था, उसे वहीं छोड़ दिया गया।</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' केवल पहले ले जाने के बाद बचा हुआ हिस्सा है, इसलिए यह पूरे फ़ोल्डर की जगह नहीं लेता। यह उसके बगल में '{1}' नाम से जाता है।</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>{1} में '{0}' के पहले वाले संस्करण का नाम अभी भी अस्थायी है, क्योंकि वह दूसरे प्रोग्राम में खुला है। वह यहाँ है: {2}।</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>एक कॉपी पूरी नहीं हुई और अधूरी हो सकती है। वह यहाँ है: {0}। ज़रूरत न हो तो उसे खुद हटा दें।</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>{0} और तक पहुँचने से पहले रन रद्द कर दिया गया।</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' को {1} से केवल आंशिक रूप से ले जाया गया। वहाँ रह गए आइटम: {2}। चाहें तो बाकी को खुद वापस ले जाएँ।</value>
+  </data>
+  <data name="FileUndo_Message_HoldsWhatWasMoved" xml:space="preserve">
+    <value>{1} में '{0}' में वह है जो वहाँ ले जाया गया था, इसलिए उसे जैसा है वैसा छोड़ दिया गया।</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>नहीं मिला।</value>

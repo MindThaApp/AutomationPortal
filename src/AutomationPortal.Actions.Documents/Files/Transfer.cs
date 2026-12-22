@@ -42,13 +42,16 @@ public static class Transfer
     /// <summary>
     /// Moves or copies the sources. Changes are recorded in <paramref name="journal"/>. With <paramref name="preview"/> or
     /// <paramref name="plan"/> nothing is touched: each planned step is described there instead (the result's paths are where
-    /// items would go). <paramref name="step"/> names the step in the plan.
+    /// items would go). <paramref name="step"/> names the step in the plan. <paramref name="store"/> is where the app keeps its notes
+    /// about unfinished moves, when there is no journal (a preview).
     /// </summary>
     public static TransferResult Run(IEnumerable<string> sources, string destinationRoot, string subfolderTemplate,
         ConflictMode mode, bool move, CancellationToken ct = default, RunFileJournal? journal = null, List<string>? preview = null,
-        Func<string, bool>? recycle = null, FileChangePlan? plan = null, string step = "", bool isRetry = false, Action<string>? progress = null)
+        Func<string, bool>? recycle = null, FileChangePlan? plan = null, string step = "", bool isRetry = false, Action<string>? progress = null,
+        FileJournal? store = null)
     {
         var dryRun = preview is not null || plan is not null;
+        store ??= journal?.Store;
         if (!dryRun) { TestRootGuard.Check(destinationRoot); Directory.CreateDirectory(destinationRoot); }
         var results = new List<string>();
         var notes = new List<string>();
@@ -94,6 +97,14 @@ public static class Transfer
                 continue;
             }
 
+            if (!dryRun && isRetry && move && isDir && journal?.FindMovedTarget(src) is { } already && Directory.Exists(already) && IsUnderDirectory(already, destDir))
+            {
+                // This run moved it before the step failed on something else. What is here now is only what had to stay.
+                notes.Add(Strings.Format("Transfer_Message_AlreadyMovedRest", Path.GetFileName(src.TrimEnd('\\', '/')), already) + Named(Leftovers(src).Names));
+                results.Add(already);
+                continue;
+            }
+
             if (isDir && IsInside(destDir, src))
                 throw new ActionException(Strings.Format("Transfer_Error_CanTPutThe", Path.GetFileName(src)));
 
@@ -127,7 +138,8 @@ public static class Transfer
                     skipped++;
                     continue;
                 }
-                if (taken && mode == ConflictMode.KeepBoth)
+                var rest = taken && move && isDir && mode == ConflictMode.Replace && PartialMoves.IsRest(store, src, target);
+                if (taken && (mode == ConflictMode.KeepBoth || rest))
                 {
                     // The same names OutputTarget.UniquePath gives when it really runs: "name (2).ext", "name (3).ext" …
                     var stem = Path.GetFileNameWithoutExtension(target);
@@ -136,7 +148,8 @@ public static class Transfer
                         target = Path.Combine(destDir, $"{stem} ({n}){ext}");
                 }
                 planned.Add(target);
-                var replacing = taken && mode == ConflictMode.Replace;
+                var replacing = taken && mode == ConflictMode.Replace && !rest;
+                var restNote = rest ? RestNote(src, target) : null;
                 // An old one that can't go to the Recycle Bin is kept under another name; see DiscardAside.
                 var why = replacing ? RecycleBin.Reason(RecycleBin.CheckItem(target, nameGrowth: AsideGrowth)) : null;
                 var kept = "";
@@ -151,11 +164,11 @@ public static class Transfer
                 preview?.Add(replacing
                     ? why is null ? Strings.Format("Transfer_Message_TheOneThereNow", verb, src, target)
                           : Strings.Format("Transfer_Message_TheOneThereNowIsKept", verb, src, target, Path.GetFileName(kept))
-                    : Strings.Format("Transfer_Message_VerbSourceTarget", verb, src, target));
+                    : Strings.Format("Transfer_Message_VerbSourceTarget", verb, src, target) + (rest ? " " + restNote : ""));
                 if (replacing)
                     plan?.Add(why is null ? new PlannedChange(PlannedChangeKind.Recycle, step, target, Note: Strings.Get("Transfer_Note_ReplacedByTheNew"))
                                   : new PlannedChange(PlannedChangeKind.Rename, step, target, kept, Note: why));
-                plan?.Add(new PlannedChange(move ? PlannedChangeKind.Move : PlannedChangeKind.Copy, step, src, target));
+                plan?.Add(new PlannedChange(move ? PlannedChangeKind.Move : PlannedChangeKind.Copy, step, src, target, restNote));
                 results.Add(target);
                 continue;
             }
@@ -170,6 +183,10 @@ public static class Transfer
                 {
                     case ConflictMode.Skip: skipped++; continue;
                     case ConflictMode.KeepBoth: target = OutputTarget.UniquePath(destDir, Path.GetFileName(target)); break;
+                    case ConflictMode.Replace when move && isDir && PartialMoves.IsRest(store, src, target):
+                        target = OutputTarget.UniquePath(destDir, Path.GetFileName(target));
+                        notes.Add(RestNote(src, target));
+                        break;
                     case ConflictMode.Replace:
                         ProtectedPaths.Ensure(target, FileVerb.Replace);
                         if (Directory.Exists(target) != isDir)
@@ -183,7 +200,7 @@ public static class Transfer
                         {
                             if (!File.Exists(target) && !Directory.Exists(target)) return;
                             if (!isDir) backup = journal?.BackUp(target);
-                            aside = MoveAside(target, journal?.Store);
+                            aside = MoveAside(target, store);
                             TestAfterMakingRoom.Value?.Invoke(aside);
                         };
                         break;
@@ -196,11 +213,11 @@ public static class Transfer
             {
                 if (isDir)
                 {
-                    if (move) note = MoveFolder(src, target, makeRoom, ct, progress);
-                    else CopyDirectoryFresh(src, target, skipped: links, makeRoom: makeRoom, ct: ct);
+                    if (move) note = MoveFolder(src, target, makeRoom, ct, progress, store);
+                    else CopyDirectoryFresh(src, target, skipped: links, makeRoom: makeRoom, ct: ct, store: store);
                 }
-                else if (move) note = MoveFile(src, target, makeRoom, ct, progress);
-                else CopyFileFresh(src, target, makeRoom: makeRoom);
+                else if (move) note = MoveFile(src, target, makeRoom, ct, progress, store);
+                else CopyFileFresh(src, target, makeRoom: makeRoom, store: store);
             }
             catch (Exception ex)
             {
@@ -230,6 +247,8 @@ public static class Transfer
                         else journal.Copied(src, target);
                     }
                 }
+                else if (move && isDir && note is not null && Directory.Exists(src) && Leftovers(src).Names.Count is > 0 and var stayedBehind)
+                    journal.MovedPartly(src, target, stayedBehind);
                 else if (move) journal.Moved(src, target);
                 else if (aside is null) journal.Copied(src, target);
             }
@@ -239,6 +258,10 @@ public static class Transfer
         }
         return new TransferResult(results, skipped) { Notes = notes };
     }
+
+    /// <summary>The rest of an earlier move goes beside the full folder.</summary>
+    private static string RestNote(string src, string target) =>
+        Strings.Format("Transfer_Message_RestPutBeside", Path.GetFileName(src.TrimEnd('\\', '/')), Path.GetFileName(target));
 
     /// <summary>How much longer the name of an item moved aside is.</summary>
     private static readonly int AsideGrowth = ReplacedItems.Marker.Length + 8;
@@ -340,6 +363,7 @@ public static class Transfer
     {
         var destDir = Path.GetDirectoryName(Path.GetFullPath(target))!;
         var temp = target + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8];
+        PartCopies.Begin(journal?.Store, temp, new FileInfo(src).Length);
         try { File.Copy(src, temp); }
         catch { TryDeleteFile(temp); throw; }
         string? backup;
@@ -354,6 +378,7 @@ public static class Transfer
             if (earlier.Length == 0) throw;
             throw new ActionException(Strings.Format("Transfer_Error_CouldnTReplaceIt", Path.GetFileName(target)) + earlier, ex);
         }
+        PartCopies.End(temp);
         var old = DiscardAside(aside, destDir, recycle);
         if (!RecordOld(journal, target, backup, old, aside)) journal?.Copied(src, target);
         return old;
@@ -365,16 +390,18 @@ public static class Transfer
     /// at <paramref name="target"/> meanwhile.
     /// </summary>
     /// <param name="makeRoom">Called when the copy is ready, just before it gets its name: moves aside what is there now.</param>
-    private static void CopyFileFresh(string src, string target, Action<string>? check = null, Action? makeRoom = null)
+    private static void CopyFileFresh(string src, string target, Action<string>? check = null, Action? makeRoom = null, FileJournal? store = null)
     {
         var temp = target + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8];
         if (File.Exists(temp) || Directory.Exists(temp)) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", temp));
+        PartCopies.Begin(store, temp, new FileInfo(src).Length);
         try
         {
             File.Copy(src, temp);
             check?.Invoke(temp);
             makeRoom?.Invoke();
             File.Move(temp, target, overwrite: false);
+            PartCopies.End(temp);
         }
         catch
         {
@@ -405,6 +432,7 @@ public static class Transfer
             File.Delete(path);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        finally { PartCopies.End(path); }
     }
 
     private static void TryDeleteDirectory(string path)
@@ -417,6 +445,7 @@ public static class Transfer
             Directory.Delete(path, true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        finally { PartCopies.End(path); }
     }
 
     private static bool IsInside(string candidate, string folder)
@@ -428,21 +457,23 @@ public static class Transfer
 
     /// <summary>Moves a folder; across drives it copies, checks the copy, then removes the original. Returns a note for the user, or null.</summary>
     /// <param name="makeRoom">Called just before the folder gets its new name: moves aside what is there now.</param>
-    internal static string? MoveFolder(string src, string target, Action? makeRoom = null, CancellationToken ct = default, Action<string>? progress = null)
+    internal static string? MoveFolder(string src, string target, Action? makeRoom = null, CancellationToken ct = default, Action<string>? progress = null,
+        FileJournal? store = null)
     {
         if (SameDrive(src, target))
         {
             makeRoom?.Invoke();
             Directory.Move(src, target);
+            PartialMoves.End(store, src);
             return null;
         }
         if (makeRoom is null && TestOtherDrive.Value is not true)
         {
             // Within one network share the volume can't be told, but a rename works.
-            try { Directory.Move(src, target); return null; }
+            try { Directory.Move(src, target); PartialMoves.End(store, src); return null; }
             catch (IOException) when (!Directory.Exists(target) && !File.Exists(target)) { }
         }
-        return MoveByCopy(src, target, makeRoom: makeRoom, ct: ct, progress: progress);
+        return MoveByCopy(src, target, makeRoom: makeRoom, ct: ct, progress: progress, store: store);
     }
 
     /// <summary>The real volume decides, not the drive letter: a junction or a mounted folder can lead to another volume. Unknown counts as different.</summary>
@@ -461,9 +492,10 @@ public static class Transfer
     /// Moves a file to <paramref name="target"/>, which must not exist. On the same drive it is a rename; across drives it is
     /// copy, verify, then delete (see <see cref="MoveFileByCopy"/>). Returns a note for the user, or null.
     /// </summary>
-    internal static string? MoveFile(string src, string target, Action? makeRoom = null, CancellationToken ct = default, Action<string>? progress = null)
+    internal static string? MoveFile(string src, string target, Action? makeRoom = null, CancellationToken ct = default, Action<string>? progress = null,
+        FileJournal? store = null)
     {
-        if (!SameDrive(src, target)) return MoveFileByCopy(src, target, makeRoom: makeRoom, ct: ct, progress: progress);
+        if (!SameDrive(src, target)) return MoveFileByCopy(src, target, makeRoom: makeRoom, ct: ct, progress: progress, store: store);
         makeRoom?.Invoke();
         File.Move(src, target, overwrite: false);
         return null;
@@ -476,7 +508,7 @@ public static class Transfer
     /// </summary>
     /// <param name="afterCopy">Tests only: called with the unverified copy.</param>
     internal static string? MoveFileByCopy(string src, string target, Action<string>? afterCopy = null, Action? makeRoom = null,
-        CancellationToken ct = default, Action<string>? progress = null)
+        CancellationToken ct = default, Action<string>? progress = null, FileJournal? store = null)
     {
         var before = new FileInfo(src);
         var isLink = before.LinkTarget is not null;
@@ -494,12 +526,14 @@ public static class Transfer
                 if (new FileInfo(copy).Length != length || !string.Equals(HeldFile.Sha256(copy, ct, read), hash, StringComparison.OrdinalIgnoreCase))
                     throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe", before.Name));
                 ct.ThrowIfCancellationRequested();
-            }, makeRoom);
+            }, makeRoom, store);
+            HeldFile.FlushFolder(Path.GetDirectoryName(Path.GetFullPath(target))!);
             TestBeforeRemoving.Value?.Invoke(src);
             try
             {
-                if (!HeldFile.Remove(hold, hash, src, isLink))
-                    return Strings.Format("Transfer_Message_OriginalChanged", before.Name, target, before.DirectoryName);
+                if (HeldFile.Remove(hold, hash, src, isLink) is not HeldFile.Found.Removed and var found)
+                    return Strings.Format(found == HeldFile.Found.Nothing ? "Transfer_Message_OriginalGone" : "Transfer_Message_OriginalChanged",
+                        before.Name, target, before.DirectoryName);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -536,7 +570,7 @@ public static class Transfer
     /// </summary>
     /// <param name="afterCopy">Tests only: called with the unchecked copy.</param>
     internal static string? MoveByCopy(string src, string target, Action? beforeRemovingOriginals = null, Action<string>? afterCopy = null,
-        Action? makeRoom = null, CancellationToken ct = default, Action<string>? progress = null)
+        Action? makeRoom = null, CancellationToken ct = default, Action<string>? progress = null, FileJournal? store = null)
     {
         var name = Path.GetFileName(src.TrimEnd('\\', '/'));
         var listed = ListFiles(src);
@@ -560,7 +594,9 @@ public static class Transfer
             if (missing > 0)
                 throw new ActionException(Strings.Format("Transfer_Error_CouldnTMoveThe2", name, missing, listed.Count));
             ct.ThrowIfCancellationRequested();
-        }, makeRoom: makeRoom, ct: ct);
+        }, makeRoom: makeRoom, ct: ct, store: store);
+        HeldFile.FlushFolder(Path.GetDirectoryName(Path.GetFullPath(target).TrimEnd('\\', '/'))!);
+        PartialMoves.Begin(store, src, target);
 
         beforeRemovingOriginals?.Invoke();
         string? problem = null;
@@ -572,28 +608,38 @@ public static class Transfer
             problem ??= stayed;
         }
         RemoveEmptyFolders(new DirectoryInfo(src));
+        PartialMoves.End(store, src);
         if (!Directory.Exists(src)) return null;
-        var left = Leftovers(src);
+        var (left, files) = Leftovers(src);
         // Every listed file is safe in the new place; something is still in the original (a file that was open, or one added during the move).
-        return (problem is null ? Strings.Format("Transfer_Message_MovedToButSome", name, target, src) : Strings.Format("Transfer_Message_MovedToButSomeProblem", name, target, src, problem))
-            + left;
+        var text = problem is not null ? Strings.Format("Transfer_Message_MovedToButSomeProblem", name, target, src, problem)
+            : files > 0 ? Strings.Format("Transfer_Message_MovedToButSome", name, target, src)
+            : Strings.Format(left.Count > 0 ? "Transfer_Message_MovedButLinksStayed" : "Transfer_Message_MovedButEmptyFoldersStayed", name, target, src);
+        return text + Named(left);
     }
 
     private const int MostNamed = 10;
 
-    /// <summary>" Still there: 'a.txt', 'sub\b.txt'." for what is left in a folder after a move; empty when only empty folders are.</summary>
-    private static string Leftovers(string folder)
+    /// <summary>What is left in a folder after a move: its files and the links in it, which aren't followed. Empty folders don't count.</summary>
+    private static (List<string> Names, int Files) Leftovers(string folder)
     {
         var names = new List<string>();
+        var files = 0;
         void Walk(DirectoryInfo dir)
         {
-            foreach (var f in dir.EnumerateFiles()) names.Add(Path.GetRelativePath(folder, f.FullName));
+            foreach (var f in dir.EnumerateFiles()) { names.Add(Path.GetRelativePath(folder, f.FullName)); files++; }
             foreach (var d in dir.EnumerateDirectories())
                 if (d.Attributes.HasFlag(FileAttributes.ReparsePoint)) names.Add(Path.GetRelativePath(folder, d.FullName));
                 else Walk(d);
         }
         try { Walk(new DirectoryInfo(folder)); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        return (names, files);
+    }
+
+    /// <summary>" Still there: 'a.txt', 'sub\b.txt'."</summary>
+    private static string Named(List<string> names)
+    {
         if (names.Count == 0) return "";
         var shown = string.Join(", ", names.Take(MostNamed).Select(n => $"'{n}'"));
         return " " + (names.Count > MostNamed ? Strings.Format("Transfer_Message_StillThereMore", shown, names.Count - MostNamed) : Strings.Format("Transfer_Message_StillThere", shown));
@@ -631,18 +677,20 @@ public static class Transfer
     /// can look at the copy before it is renamed and throw to stop. On failure only that new folder is removed.
     /// </summary>
     private static void CopyDirectoryFresh(string src, string target, Action<string>? check = null, List<string>? skipped = null,
-        Action? makeRoom = null, CancellationToken ct = default)
+        Action? makeRoom = null, CancellationToken ct = default, FileJournal? store = null)
     {
         var full = Path.GetFullPath(target).TrimEnd('\\', '/');
         var parent = Path.GetDirectoryName(full)!;
         var staging = Path.Combine(parent, "." + Path.GetFileName(full) + ".autoportal-copying-" + Guid.NewGuid().ToString("N")[..8]);
         if (Directory.Exists(staging) || File.Exists(staging)) throw new IOException(Strings.Format("Transfer_Error_AlreadyExists", staging));
+        PartCopies.Begin(store, staging);
         try
         {
             CopyTree(src, staging, skipped, ct);
             check?.Invoke(staging);
             makeRoom?.Invoke();
             Directory.Move(staging, full);
+            PartCopies.End(staging);
         }
         catch
         {
@@ -704,7 +752,7 @@ public static class Transfer
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
     }
 
-    private static string? TryHashFile(string path)
+    internal static string? TryHashFile(string path)
     {
         try
         {
@@ -720,7 +768,7 @@ public static class Transfer
         return actual is not null && string.Equals(actual, expectedHex, StringComparison.OrdinalIgnoreCase);
     }
 
-    private enum Removal { Removed, Changed, Failed }
+    private enum Removal { Removed, Changed, Gone, Failed }
 
     /// <summary>
     /// Removes an original whose verified copy has the contents <paramref name="expectedHex"/>: it is held open without write
@@ -736,7 +784,12 @@ public static class Transfer
             using var hold = HeldFile.Hold(src);
             if (!string.Equals(HeldFile.Sha256(hold, ct, read), expectedHex, StringComparison.OrdinalIgnoreCase)) return Removal.Changed;
             TestBeforeRemoving.Value?.Invoke(src);
-            return HeldFile.Remove(hold, expectedHex, src, isLink) ? Removal.Removed : Removal.Changed;
+            return HeldFile.Remove(hold, expectedHex, src, isLink) switch
+            {
+                HeldFile.Found.Removed => Removal.Removed,
+                HeldFile.Found.Nothing => Removal.Gone,
+                _ => Removal.Changed,
+            };
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

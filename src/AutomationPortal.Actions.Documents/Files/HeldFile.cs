@@ -15,50 +15,77 @@ internal static class HeldFile
     /// <summary>Opens the file so nobody can change its contents meanwhile. Others may still rename or delete it.</summary>
     public static FileStream Hold(string path) => new(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
 
+    /// <summary>What the name led to. Only <see cref="Removed"/> removed anything.</summary>
+    internal enum Found { Removed, AnotherFile, Nothing }
+
     /// <summary>
-    /// Removes <paramref name="path"/> when it is still the held file. False when the name leads to another file, or to nothing, now:
-    /// then nothing is removed. A link that led to the held file is removed itself, never what it points at.
+    /// Removes <paramref name="path"/> when it is still the held file. When the name leads to another file, or to nothing, now,
+    /// nothing is removed. A link that led to the held file is removed itself, never what it points at.
     /// </summary>
     /// <param name="sha256">The held file's contents, for drives that can't say whether two open files are the same one.</param>
     /// <exception cref="IOException">It is the held file, but it can't be removed.</exception>
-    public static bool Remove(FileStream held, string sha256, string path, bool isLink)
+    public static Found Remove(FileStream held, string sha256, string path, bool isLink)
     {
         using var named = Open(path, DELETE | FILE_READ_ATTRIBUTES, FileShareAll, FILE_FLAG_OPEN_REPARSE_POINT);
-        if (named is null) return false;
+        if (named is null) return Found.Nothing;
         if (IsLinkHandle(named))
         {
-            if (!isLink) return false;
+            if (!isLink) return Found.AnotherFile;
             using var end = Open(path, FILE_READ_ATTRIBUTES, FileShareAll, 0);
-            if (end is null || Same(held.SafeFileHandle, end) is not true) return false;
+            if (end is null || Same(NumberOf(held.SafeFileHandle), NumberOf(end)) is not true) return Found.AnotherFile;
             Delete(named);
-            return true;
+            return Found.Removed;
         }
-        if (isLink) return false;
-        switch (Same(held.SafeFileHandle, named))
+        if (isLink) return Found.AnotherFile;
+        var number = NumberOf(named);
+        switch (Same(NumberOf(held.SafeFileHandle), number))
         {
-            case true: Delete(named); return true;
-            case false: return false;
+            case true: Delete(named); return Found.Removed;
+            case false:
+                // Some drives give a file another number each time it is opened. Then the numbers say nothing.
+                using (var second = Open(path, FILE_READ_ATTRIBUTES, FileShareAll, FILE_FLAG_OPEN_REPARSE_POINT))
+                    if (second is null || Same(number, NumberOf(second)) is not false) return Found.AnotherFile;
+                break;
         }
-        // The drive gives its files no numbers: read what the name leads to and compare the contents, then remove exactly that.
+        // The drive's numbers can't tell: read what the name leads to and compare the contents, then remove exactly that.
         named.Dispose();
         using var again = Open(path, DELETE | GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, FILE_FLAG_OPEN_REPARSE_POINT);
-        if (again is null || IsLinkHandle(again)) return false;
+        if (again is null) return Found.Nothing;
+        if (IsLinkHandle(again)) return Found.AnotherFile;
         using var stream = new FileStream(again, FileAccess.Read);
-        if (!string.Equals(Convert.ToHexString(SHA256.HashData(stream)), sha256, StringComparison.OrdinalIgnoreCase)) return false;
+        if (!string.Equals(Convert.ToHexString(SHA256.HashData(stream)), sha256, StringComparison.OrdinalIgnoreCase)) return Found.AnotherFile;
         Delete(again);
-        return true;
+        return Found.Removed;
     }
 
-    /// <summary>Whether two open handles are the same file on the same volume; null when the drive can't tell.</summary>
-    internal static bool? Same(SafeFileHandle a, SafeFileHandle b)
+    /// <summary>The number a volume gives a file, with the volume's own.</summary>
+    internal readonly record struct FileNumber(ulong Volume, ulong Low, ulong High);
+
+    /// <summary>Whether two numbers are the same file; null when one of them isn't a number: all zeros and all ones both mean "not available".</summary>
+    internal static bool? Same(FileNumber? a, FileNumber? b) => Usable(a) && Usable(b) ? a == b : null;
+
+    private static bool Usable(FileNumber? n) => n is { } x && (x.Low | x.High) != 0 && x.Low != ulong.MaxValue;
+
+    /// <summary>Tests only: stands in for the numbers a drive gives.</summary>
+    internal static readonly AsyncLocal<Func<FileNumber?>?> TestNumber = new();
+
+    private static FileNumber? NumberOf(SafeFileHandle file)
     {
-        if (GetFileInformationByHandleEx(a, FileIdInfoClass, out FILE_ID_INFO x, (uint)Marshal.SizeOf<FILE_ID_INFO>())
-            && GetFileInformationByHandleEx(b, FileIdInfoClass, out FILE_ID_INFO y, (uint)Marshal.SizeOf<FILE_ID_INFO>())
-            && (x.IdLow | x.IdHigh) != 0)
-            return x.Volume == y.Volume && x.IdLow == y.IdLow && x.IdHigh == y.IdHigh;
+        if (TestNumber.Value is { } standIn) return standIn();
+        if (GetFileInformationByHandleEx(file, FileIdInfoClass, out FILE_ID_INFO id, (uint)Marshal.SizeOf<FILE_ID_INFO>())
+            && new FileNumber(id.Volume, id.IdLow, id.IdHigh) is var number && Usable(number)) return number;
         // FAT and some network drives only have the older, shorter number.
-        if (!GetFileInformationByHandle(a, out var i) || !GetFileInformationByHandle(b, out var j) || (i.IndexHigh | i.IndexLow) == 0) return null;
-        return i.VolumeSerial == j.VolumeSerial && i.IndexHigh == j.IndexHigh && i.IndexLow == j.IndexLow;
+        return GetFileInformationByHandle(file, out var old) ? new FileNumber(old.VolumeSerial, ((ulong)old.IndexHigh << 32) | old.IndexLow, 0) : null;
+    }
+
+    /// <summary>
+    /// Asks Windows to write the names in a folder to the disk, so a rename in it survives a power cut. False when the drive doesn't
+    /// do that for folders; the copies themselves were written before.
+    /// </summary>
+    public static bool FlushFolder(string folder)
+    {
+        using var handle = CreateFileW(LongForm(folder), GENERIC_WRITE, FileShareAll, IntPtr.Zero, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, IntPtr.Zero);
+        return !handle.IsInvalid && FlushFileBuffers(handle);
     }
 
     /// <summary>Makes sure a finished copy is on the disk and not only in memory, before the original goes.</summary>
@@ -98,9 +125,9 @@ internal static class HeldFile
 
     // ---- Windows ----------------------------------------------------------------------------
 
-    private const uint GENERIC_READ = 0x80000000, DELETE = 0x10000, FILE_READ_ATTRIBUTES = 0x80;
+    private const uint GENERIC_READ = 0x80000000, GENERIC_WRITE = 0x40000000, DELETE = 0x10000, FILE_READ_ATTRIBUTES = 0x80;
     private const uint FILE_SHARE_READ = 1, FILE_SHARE_WRITE = 2, FILE_SHARE_DELETE = 4, FileShareAll = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
-    private const uint OPEN_EXISTING = 3, FILE_FLAG_OPEN_REPARSE_POINT = 0x00200000;
+    private const uint OPEN_EXISTING = 3, FILE_FLAG_OPEN_REPARSE_POINT = 0x00200000, FILE_FLAG_BACKUP_SEMANTICS = 0x02000000;
     private const int FileDispositionInfoClass = 4, FileAttributeTagInfoClass = 9, FileIdInfoClass = 18, FileDispositionInfoExClass = 21;
     private const uint FILE_DISPOSITION_DELETE = 1, FILE_DISPOSITION_POSIX_SEMANTICS = 2;
     private const uint NameSurrogate = 0x20000000;   // the reparse tag of a link or junction; cloud and deduplicated files don't have it
@@ -164,6 +191,10 @@ internal static class HeldFile
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern SafeFileHandle CreateFileW(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool FlushFileBuffers(SafeFileHandle file);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
