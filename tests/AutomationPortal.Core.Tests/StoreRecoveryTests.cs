@@ -168,13 +168,23 @@ public sealed class StoreRecoveryTests : IDisposable
         using (store) Assert.True(fired.Wait(TimeSpan.FromSeconds(15)));
     }
 
+    /// <summary>The watcher may still be looking at the file that was just written, and Windows doesn't move a folder with an open file.</summary>
+    private static void MoveWhenFree(string from, string to)
+    {
+        for (var i = 0; ; i++)
+        {
+            try { Directory.Move(from, to); return; }
+            catch (IOException) when (i < 50) { Thread.Sleep(50); }
+        }
+    }
+
     [Fact]
     public void Library_folder_that_comes_back_is_noticed_and_watched_again()
     {
         using var lib = new JsonShortcutLibrary(Paths, null, watch: true) { FolderCheckMs = 100 };
         lib.SaveFolder(new ShortcutFolder { Name = "first" });
         var away = Paths.LibraryFolder + "-away";
-        Directory.Move(Paths.LibraryFolder, away);
+        MoveWhenFree(Paths.LibraryFolder, away);
         Assert.Throws<LibraryException>(() => lib.SaveFolder(new ShortcutFolder { Name = "refused" }));
         Thread.Sleep(500);
         Assert.Equal("first", Assert.Single(lib.Folders).Name);

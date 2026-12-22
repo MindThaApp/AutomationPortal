@@ -155,13 +155,20 @@ public sealed class DpapiSecretStore : ISecretStore
     private Dictionary<string, JsonElement> Read()
     {
         var name = Path.GetFileName(_file);
-        var r = StoreFile.ReadBytes(_file);
+        // One screen asks many times: after the first full wait, a file that stays locked is only tried once per question for a while.
+        var r = StoreFile.ReadBytes(_file, _lockedAt is { } at && Environment.TickCount64 - at < 5000 ? 1 : 5);
+        _lockedAt = r.Status == StoreReadStatus.Unreadable ? _lockedAt ?? Environment.TickCount64 : null;
         if (r.Status == StoreReadStatus.Missing) return Found(new(), SettingsLoadProblem.None, null);
         if (r.Status == StoreReadStatus.Unreadable) return Found(new(), SettingsLoadProblem.CantRead, StoreGuard.MessageFor(SettingsLoadProblem.CantRead, name));
         if (!LooksProtected(r.Bytes!)) return Found(new(), SettingsLoadProblem.Damaged, Strings.Format("StoreGuard_SecretsDamaged", name), canStartAgain: true);
         byte[] plain;
-        try { plain = ProtectedData.Unprotect(r.Bytes!, Entropy, DataProtectionScope.CurrentUser); }
-        catch (CryptographicException) { return Found(new(), SettingsLoadProblem.CantRead, Strings.Format("StoreGuard_SecretsLocked", name), canStartAgain: true); }
+        try { plain = Unprotect(r.Bytes!); }
+        catch (CryptographicException ex)
+        {
+            // Anything else (a work account away from its network, a temporary profile, the service still starting) may work later.
+            return IsFinal(ex) ? Found(new(), SettingsLoadProblem.CantRead, Strings.Format("StoreGuard_SecretsLocked", name), canStartAgain: true)
+                : Found(new(), SettingsLoadProblem.CantRead, Strings.Get("StoreGuard_SecretsNotNow"));
+        }
         var c = StoreGuard.Parse(plain, 1, Entries);
         return c.Problem switch
         {
@@ -170,6 +177,14 @@ public sealed class DpapiSecretStore : ISecretStore
             _ => Found(new(), c.Problem, Strings.Format("StoreGuard_SecretsDamaged", name), canStartAgain: true),
         };
     }
+
+    private long? _lockedAt;
+
+    /// <summary>Windows' unlocking, replaceable in tests.</summary>
+    internal Func<byte[], byte[]> Unprotect { get; set; } = b => ProtectedData.Unprotect(b, Entropy, DataProtectionScope.CurrentUser);
+
+    /// <summary>The codes that mean a wrong key or bad data: NTE_BAD_KEY_STATE, NTE_BAD_DATA and ERROR_INVALID_DATA.</summary>
+    private static bool IsFinal(CryptographicException ex) => unchecked((uint)ex.HResult) is 0x8009000B or 0x80090005 or 0x8007000D;
 
     private static Dictionary<string, JsonElement> Entries(JsonElement root)
     {
@@ -197,15 +212,69 @@ public sealed class DpapiSecretStore : ISecretStore
         {
             Read();
             if (!_canStartAgain) throw new LibraryException(_error ?? Strings.Get("StoreGuard_SecretsFine"));
+            // The .bak first: left in place, it would be written over by the second new key.
+            string? bak = null;
             try
             {
+                if (File.Exists(_file + ".bak")) bak = PutAside(_file + ".bak");
                 var aside = PutAside(_file);
-                if (File.Exists(_file + ".bak")) PutAside(_file + ".bak");
                 Read();
                 return Path.GetFileName(aside);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
+                if (bak is not null && File.Exists(_file)) { try { File.Move(bak, _file + ".bak", overwrite: false); } catch (Exception back) when (back is IOException or UnauthorizedAccessException) { } }
+                throw new LibraryException(StoreGuard.MessageFor(SettingsLoadProblem.CantRead, Path.GetFileName(_file)), ex);
+            }
+        }
+    }
+
+    /// <summary>True when the keys can't be used but the copy from before the last change (secrets.dat.bak) still opens and holds some.</summary>
+    public bool HasLastGoodKeys { get { lock (_gate) { Read(); return _canStartAgain && LastGood() is not null; } } }
+
+    /// <summary>The bytes of the .bak when this account can open it, this version can read all of it, and there are keys in it.</summary>
+    private byte[]? LastGood()
+    {
+        var r = StoreFile.ReadBytes(_file + ".bak", 1);
+        if (r.Status != StoreReadStatus.Ok || !LooksProtected(r.Bytes!)) return null;
+        try { return StoreGuard.Parse(Unprotect(r.Bytes!), 1, Entries) is { Problem: SettingsLoadProblem.None, Value.Count: > 0 } ? r.Bytes : null; }
+        catch (CryptographicException) { return null; }
+    }
+
+    /// <summary>
+    /// Puts the copy from before the last change in place of the file that can't be used, which is put aside under a name not used yet.
+    /// The copy itself stays. Nothing is deleted or overwritten. Returns the new name of the file that was put aside.
+    /// </summary>
+    public string UseLastGoodKeys()
+    {
+        lock (_gate)
+        {
+            Read();
+            if (!_canStartAgain || LastGood() is not { } good) throw new LibraryException(_error ?? Strings.Get("StoreGuard_SecretsFine"));
+            var temp = _file + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
+            var created = false;
+            string? aside = null;
+            try
+            {
+                // Written and checked first: without the file, "no keys" would be true for a moment.
+                using (var fs = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    created = true;
+                    fs.Write(good);
+                    fs.Flush(flushToDisk: true);
+                }
+                if (!File.ReadAllBytes(temp).AsSpan().SequenceEqual(good)) throw new IOException("The copy didn't match.");
+                aside = PutAside(_file);
+                File.Move(temp, _file, overwrite: false);
+                created = false;
+                Read();
+                return Path.GetFileName(aside);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                if (aside is not null && !File.Exists(_file)) { try { File.Move(aside, _file, overwrite: false); } catch (Exception back) when (back is IOException or UnauthorizedAccessException) { } }
+                // Only the temp file this call made (CreateNew) is removed.
+                if (created) { try { File.Delete(temp); } catch (Exception gone) when (gone is IOException or UnauthorizedAccessException) { } }
                 throw new LibraryException(StoreGuard.MessageFor(SettingsLoadProblem.CantRead, Path.GetFileName(_file)), ex);
             }
         }
@@ -538,7 +607,7 @@ public sealed class ReminderStore : IReminderService, IDisposable
         var next = _items.Where(r => !_shown.Contains((r.Id, r.When))).ToList();
         change(next);
         StoreGuard.CheckItems(_file, Reminder.CurrentSchemaVersion, next.Select(r => r.SchemaVersion));
-        var healthy = StoreGuard.CheckBeforeWrite(_file, Reminder.CurrentSchemaVersion);
+        var healthy = StoreGuard.CheckBeforeWrite(_file, Reminder.CurrentSchemaVersion, expected: _known);
         var text = AutomationPortalJson.Serialize(next, indented: true);
         StoreFile.WriteText(_file, text, backup: healthy);
         _known = StoreGuard.HashOf(new UTF8Encoding(false).GetBytes(text));

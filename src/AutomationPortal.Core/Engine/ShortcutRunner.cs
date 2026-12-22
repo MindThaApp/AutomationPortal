@@ -73,7 +73,7 @@ public sealed class ShortcutRunner : IShortcutRunner
             {
                 ShortcutId = shortcutId, Status = RunStatus.Failed, Started = DateTimeOffset.Now,
                 Source = options?.Source ?? RunSource.Library,
-                ErrorMessage = Strings.Get("ShortcutRunner_ThatShortcutDoesnT"),
+                ErrorMessage = _services.LibraryOrNull?.WhyReadOnly(LibraryChange.Shortcuts) ?? Strings.Get("ShortcutRunner_ThatShortcutDoesnT"),
             });
         }
         return RunAsync(shortcut, input, options);

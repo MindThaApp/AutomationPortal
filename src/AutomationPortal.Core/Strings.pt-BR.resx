@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Suas automações estão pausadas neste PC, porque "{0}" foi salvo por uma versão mais recente do Automation Portal. Atualize o Automation Portal para usá-las aqui.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Lembretes atrasados em um arquivo salvo por uma versão mais recente: {0}. Atualize o Automation Portal para vê-los.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Suas chaves salvas podem ser lidas, então não é preciso recomeçar.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": este item foi excluído nesse meio-tempo em outro PC ou por outro programa, então sua mudança não foi salva.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada, então seus atalhos não podem ser mostrados e nada é salvo. Reconecte a unidade ou coloque a pasta de volta, ou escolha o que fazer em Todos os atalhos.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>A pasta da sua biblioteca voltou, mas com conteúdo diferente. O que havia aqui antes foi mantido: atalhos alterados no histórico de versões e os que faltam em Excluídos recentemente.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>As outras listas foram guardadas como {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Algo em "{0}" foi alterado aqui e em outro lugar ao mesmo tempo. Sua mudança está salva. A outra versão foi guardada como "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" foi alterado aqui e em outro lugar ao mesmo tempo. Sua mudança está salva. A outra versão está no histórico de versões.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" foi alterado em outro lugar nesse meio-tempo e essa versão não pôde ser guardada. Por isso sua mudança ainda não foi salva. Tente de novo daqui a pouco.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>O Windows não consegue desbloquear suas chaves salvas agora, então o Automation Portal não vai alterá-las. Entre de novo ou conecte-se à rede do trabalho e tente outra vez.</value></data>
 </root>

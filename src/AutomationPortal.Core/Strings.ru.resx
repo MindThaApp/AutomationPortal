@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Автоматизации на этом компьютере приостановлены, потому что файл «{0}» сохранён более новой версией Automation Portal. Чтобы использовать их здесь, обновите Automation Portal.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Просроченные напоминания в файле, сохранённом более новой версией: {0}. Чтобы увидеть их, обновите Automation Portal.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Сохранённые ключи читаются, начинать заново не нужно.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>«{0}»: этот элемент тем временем удалён на другом компьютере или другой программой, поэтому ваше изменение не сохранено.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Папка библиотеки не найдена, поэтому ярлыки не показаны и ничего не сохраняется. Подключите диск снова или верните папку на место либо выберите, что делать, в разделе «Все ярлыки».</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Папка библиотеки снова на месте, но её содержимое другое. То, что было здесь раньше, сохранено: изменённые ярлыки — в истории версий, недостающие — в «Недавно удалённых».</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Остальные списки сохранены как {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Что-то в файле «{0}» изменено одновременно здесь и в другом месте. Ваше изменение сохранено. Другая версия сохранена как «{1}».</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>«{0}»: изменено одновременно здесь и в другом месте. Ваше изменение сохранено. Другая версия — в истории версий.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>Тем временем «{0}» изменено в другом месте, и сохранить ту версию не удалось. Поэтому ваше изменение ещё не сохранено. Попробуйте чуть позже.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows сейчас не может открыть сохранённые ключи, поэтому Automation Portal не будет их менять. Войдите в систему снова или подключитесь к рабочей сети и попробуйте ещё раз.</value></data>
 </root>

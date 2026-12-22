@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Các tự động hóa của bạn đang tạm dừng trên PC này, vì "{0}" được lưu bằng phiên bản Automation Portal mới hơn. Hãy cập nhật Automation Portal để dùng ở đây.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Số lời nhắc quá hạn trong tệp do phiên bản mới hơn lưu: {0}. Hãy cập nhật Automation Portal để xem.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Các khóa đã lưu vẫn đọc được, nên không cần bắt đầu lại.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": mục này vừa bị xóa trên máy tính khác hoặc bởi chương trình khác, nên thay đổi của bạn chưa được lưu.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Không tìm thấy thư mục thư viện của bạn, nên không thể hiển thị phím tắt và không có gì được lưu. Hãy kết nối lại ổ đĩa hoặc đặt thư mục về chỗ cũ, hoặc chọn cách xử lý trong Tất cả phím tắt.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Thư mục thư viện của bạn đã trở lại, nhưng nội dung khác trước. Những gì có trước đây được giữ lại: phím tắt đã thay đổi trong lịch sử phiên bản, phím tắt còn thiếu trong Đã xóa gần đây.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Các danh sách khác được giữ với tên {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Có nội dung trong "{0}" được thay đổi ở đây và ở nơi khác cùng lúc. Thay đổi của bạn đã được lưu. Phiên bản kia được giữ với tên "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" được thay đổi ở đây và ở nơi khác cùng lúc. Thay đổi của bạn đã được lưu. Phiên bản kia nằm trong lịch sử phiên bản.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" vừa được thay đổi ở nơi khác và không giữ lại được phiên bản đó. Vì vậy thay đổi của bạn chưa được lưu. Hãy thử lại sau giây lát.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Hiện Windows không mở được các khóa đã lưu, nên Automation Portal sẽ không thay đổi chúng. Hãy đăng nhập lại hoặc kết nối mạng cơ quan rồi thử lại.</value></data>
 </root>

@@ -126,4 +126,12 @@
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Automatyzacje na tym komputerze są wstrzymane, ponieważ plik „{0}” zapisała nowsza wersja Automation Portal. Aby używać ich tutaj, zaktualizuj Automation Portal.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Zaległe przypomnienia w pliku zapisanym przez nowszą wersję: {0}. Aby je zobaczyć, zaktualizuj Automation Portal.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Zapisane klucze można odczytać, więc nie trzeba zaczynać od nowa.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>„{0}”: ten element został w międzyczasie usunięty na innym komputerze lub przez inny program, więc zmiana nie została zapisana.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Nie znaleziono folderu biblioteki, więc nie można pokazać skrótów i nic nie jest zapisywane. Podłącz ponownie dysk lub przywróć folder na miejsce albo wybierz, co zrobić, w sekcji Wszystkie skróty.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Folder biblioteki wrócił, ale ma inną zawartość. To, co było tu wcześniej, zostało zachowane: zmienione skróty w historii wersji, brakujące w Ostatnio usuniętych.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Pozostałe listy zachowano jako {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Coś w pliku „{0}” zmieniono jednocześnie tutaj i gdzie indziej. Twoja zmiana jest zapisana. Drugą wersję zachowano jako „{1}”.</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>„{0}” zmieniono jednocześnie tutaj i gdzie indziej. Twoja zmiana jest zapisana. Druga wersja jest w historii wersji.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>„{0}” zmieniono w międzyczasie gdzie indziej i nie udało się zachować tamtej wersji. Dlatego Twoja zmiana nie jest jeszcze zapisana. Spróbuj ponownie za chwilę.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows nie może teraz odblokować zapisanych kluczy, więc Automation Portal ich nie zmieni. Zaloguj się ponownie lub połącz z siecią firmową i spróbuj jeszcze raz.</value></data>
 </root>

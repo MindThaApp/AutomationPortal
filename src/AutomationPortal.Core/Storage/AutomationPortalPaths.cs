@@ -10,6 +10,9 @@ public sealed class AutomationPortalPaths
     /// <summary>The library folder (default %APPDATA%\Automation Portal\Library; may live in OneDrive).</summary>
     public string LibraryFolder { get; }
 
+    /// <summary>True when the library folder was chosen by the person, or was there before: when it is missing, it isn't made again without asking.</summary>
+    public bool LibraryMustExist { get; private init; }
+
     /// <summary>With no roots given the real folders are used, and data from the folders used before the rename is copied over once.</summary>
     public AutomationPortalPaths(string? roamingRoot = null, string? localRoot = null, string? libraryFolder = null)
         : this(roamingRoot, localRoot, libraryFolder, LegacyRoots(roamingRoot, localRoot, UsesPackageFolders).Roaming, LegacyRoots(roamingRoot, localRoot, UsesPackageFolders).Local)
@@ -81,7 +84,25 @@ public sealed class AutomationPortalPaths
         new(Path.Combine(root, "roaming"), Path.Combine(root, "local"));
 
     /// <summary>Same paths but with the library elsewhere (Settings › Library).</summary>
-    public AutomationPortalPaths WithLibrary(string? libraryFolder) => new(RoamingRoot, LocalRoot, libraryFolder);
+    public AutomationPortalPaths WithLibrary(string? libraryFolder) => new(RoamingRoot, LocalRoot, libraryFolder) { LibraryMustExist = !string.IsNullOrWhiteSpace(libraryFolder) };
+
+    /// <summary>
+    /// The paths a host uses: the library folder from the settings, or the default one. The default one must exist when the app has saved
+    /// settings before (<paramref name="ranBefore"/>); on a first run it is made.
+    /// </summary>
+    public AutomationPortalPaths ForSettings(AppSettings settings, bool ranBefore) =>
+        !string.IsNullOrWhiteSpace(settings.LibraryFolder) ? WithLibrary(settings.LibraryFolder) : ranBefore ? new(RoamingRoot, LocalRoot, null) { LibraryMustExist = true } : this;
+
+    /// <summary>A folder for a new library in the app's own data folder that holds nothing yet: "Library", then "Library (2)" ... An older library there is never taken for the new one.</summary>
+    public string NewLibraryFolder()
+    {
+        for (var n = 1; ; n++)
+        {
+            var folder = Path.Combine(RoamingRoot, n == 1 ? "Library" : $"Library ({n})");
+            if (File.Exists(folder)) continue;
+            if (!Directory.Exists(folder) || !Directory.EnumerateFileSystemEntries(folder).Any()) return folder;
+        }
+    }
 
     public string ShortcutsFolder => Path.Combine(LibraryFolder, "shortcuts");
     public string FoldersFile => Path.Combine(LibraryFolder, "folders.json");
@@ -157,14 +178,17 @@ public static class StoreFile
 {
     private const int Attempts = 5;
 
-    public static StoreRead ReadBytes(string path)
+    public static StoreRead ReadBytes(string path) => ReadBytes(path, Attempts);
+
+    /// <summary>With fewer tries for a file that was found locked a moment ago: each full round waits over half a second.</summary>
+    internal static StoreRead ReadBytes(string path, int attempts)
     {
         string? error = null;
-        for (var i = 0; i < Attempts; i++)
+        for (var i = 0; i < attempts; i++)
         {
             try { return new(StoreReadStatus.Ok, null, File.ReadAllBytes(path), null); }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return new(StoreReadStatus.Missing, null, null, null); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error = ex.Message; if (i < Attempts - 1) Thread.Sleep(40 << i); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error = ex.Message; if (i < attempts - 1) Thread.Sleep(40 << i); }
         }
         return new(StoreReadStatus.Unreadable, null, null, error);
     }
