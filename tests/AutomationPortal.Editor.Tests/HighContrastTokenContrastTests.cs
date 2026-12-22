@@ -36,7 +36,23 @@ public class HighContrastTokenContrastTests
         ("DsCardBrush", "FlowFamilyFilesBrush"), ("DsCardBrush", "FlowFamilyTextBrush"), ("DsCardBrush", "FlowFamilyPcBrush"),
         ("DsCardBrush", "FlowSuccessBrush"), ("DsCardBrush", "FlowFailBrush"),
         ("FlowSuccessBrush", "FlowOnStatusBrush"), ("FlowFailBrush", "FlowOnStatusBrush"),
+        // Text straight on the window (headings, page titles, hints, placeholder labels) and on the window's own layers.
+        ("ApplicationBackgroundBrush", "DsTextPrimaryBrush"), ("ApplicationBackgroundBrush", "DsTextSecondaryBrush"), ("ApplicationBackgroundBrush", "DsTextTertiaryBrush"),
+        ("ApplicationBackgroundBrush", "TextFillColorPrimaryBrush"), ("ApplicationBackgroundBrush", "TextFillColorSecondaryBrush"), ("ApplicationBackgroundBrush", "TextFillColorTertiaryBrush"),
+        ("DsWindowBrush", "DsTextPrimaryBrush"), ("DsCanvasBrush", "DsTextPrimaryBrush"), ("DsLayerBrush", "DsTextSecondaryBrush"),
     };
+
+    [Fact]
+    public void The_window_background_and_its_layers_are_the_system_window_colour()
+    {
+        var map = Map();
+        foreach (var key in new[] { "ApplicationBackgroundBrush", "DsWindowBrush", "DsCanvasBrush", "DsLayerBrush", "DsCardBrush", "SolidBackgroundFillColorBaseBrush" })
+        {
+            Assert.True(map.ContainsKey(key), key + " is missing from the high contrast dictionary");
+            Assert.Equal("WindowColor", map[key]);
+        }
+        Assert.Equal("ApplicationBackgroundBrush", HighContrast.WindowBackgroundKey);
+    }
 
     private static string HighContrastXaml()
     {

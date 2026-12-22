@@ -8,30 +8,52 @@ namespace AutomationPortal.Editor;
 /// <summary>Follows the Windows high contrast setting: custom-coloured parts use system colours so text stays readable.</summary>
 public static class HighContrast
 {
-    public static bool Active => SystemParameters.HighContrast;
+    public static bool Active => Override ?? SystemParameters.HighContrast;
+
+    /// <summary>For tests: treats high contrast as on or off without changing Windows. Null follows Windows.</summary>
+    internal static bool? Override { get; set; }
 
     /// <summary>Raised on the UI thread after the Windows high contrast setting changes.</summary>
     public static event Action? Changed;
 
     private static Application? _app;
-    private static readonly ConditionalWeakTable<FluentWindow, object> Original = new();
+    private static readonly ConditionalWeakTable<FluentWindow, object> MadeSolid = new();
+
+    /// <summary>Where a high contrast problem is written (the app log); nothing when unset.</summary>
+    public static Action<string>? Log { get; set; }
 
     /// <summary>The backdrop to use now: the one asked for, or none (a solid window) in high contrast.</summary>
     public static WindowBackdropType Backdrop(WindowBackdropType wanted) => Active ? WindowBackdropType.None : wanted;
 
-    /// <summary>Translucent materials (Mica, acrylic) go solid in high contrast and come back when it is switched off.</summary>
+    /// <summary>The resource the window background follows in high contrast: the system window colour (Tokens.HighContrast.xaml).</summary>
+    public const string WindowBackgroundKey = "ApplicationBackgroundBrush";
+
+    /// <summary>
+    /// Translucent materials (Mica, acrylic) go solid in high contrast and come back when it is switched off.
+    /// The window's WindowBackdropType is never changed here: changing it rebuilds the window chrome, and in high contrast that
+    /// failed on a loading or shown window ("not a context for this Freezable"), which left the window blank. The material is
+    /// removed from the window instead, and the background follows the system window colour. A failure is logged, never thrown.
+    /// </summary>
     public static void ApplyBackdrop(FluentWindow window)
     {
-        if (Active)
+        try
         {
-            if (window.WindowBackdropType == WindowBackdropType.None) return;
-            Original.AddOrUpdate(window, window.WindowBackdropType);
-            window.WindowBackdropType = WindowBackdropType.None;
+            if (Active)
+            {
+                MadeSolid.AddOrUpdate(window, true);
+                if (window.WindowBackdropType != WindowBackdropType.None) WindowBackdrop.RemoveBackdrop(window);
+                window.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, WindowBackgroundKey);
+            }
+            else if (MadeSolid.TryGetValue(window, out _))
+            {
+                MadeSolid.Remove(window);
+                if (window.WindowBackdropType != WindowBackdropType.None && WindowBackdrop.RemoveBackground(window))
+                    WindowBackdrop.ApplyBackdrop(window, window.WindowBackdropType);
+            }
         }
-        else if (Original.TryGetValue(window, out var was))
+        catch (Exception ex)
         {
-            Original.Remove(window);
-            window.WindowBackdropType = (WindowBackdropType)was;
+            Log?.Invoke("High contrast: the window backdrop could not be changed; the window stays as it is. " + ex);
         }
     }
 
