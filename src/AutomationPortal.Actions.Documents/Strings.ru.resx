@@ -865,7 +865,7 @@
     <value>Удалить {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Отправляет файлы или папки в корзину, откуда их ещё можно восстановить. Включите «Удалить навсегда», чтобы обойти корзину.</value>
+    <value>Отправляет файлы или папки в корзину, откуда их ещё можно восстановить. Включите «Удалить навсегда», чтобы обойти корзину. Когда корзина заполнена, Windows безвозвратно удаляет самые старые объекты.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Удалённые файлы</value>
@@ -1258,7 +1258,7 @@
     <value>Отправить новый «{0}» в {1} в корзину, если он не менялся с момента запуска. Прежний файл восстановите из корзины сами.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>«{0}» из {1} был отправлен в корзину. Восстановите его оттуда сами.</value>
+    <value>«{0}» из {1} был отправлен в корзину. Восстановите его оттуда сами, если Windows не удалила его, чтобы освободить место.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>«{0}» в {1} удалён безвозвратно, и вернуть его нельзя.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Он оставлен как есть: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>«{0}» скопирован в «{1}», но оригинал в «{2}» изменили или сохранили заново во время перемещения, поэтому он оставлен там. Копия — это версия до этого изменения.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Проверка копии «{0}»: {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Остались там: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Остались там: {0} и ещё {1}.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Запуск прервался во время замены «{0}» в {1}. Прежней версии возвращено её имя.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Запуск прервался во время замены «{0}» в {1}. Прежняя версия находится здесь: {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Этот запуск отправил в корзину больше, чем она вмещает, поэтому Windows уже могла безвозвратно удалить первые объекты. Проверьте корзину сейчас, если они ещё нужны.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>Не удалено объектов: {0} из {1}:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>«{0}» из {1} исчез, но Windows не подтвердила, что он попал в корзину. Поищите его там.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>«{0}» из {1} был на пути в корзину, когда запуск перестал ждать. Поищите его в обоих местах.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>В корзине он называется «{0}». Восстановите его, а затем переименуйте в «{1}».</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Не найдено.</value>

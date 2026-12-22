@@ -865,7 +865,7 @@
     <value>حذف {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>يرسل الملفات أو المجلدات إلى سلة المحذوفات، حيث يمكنك استعادتها. فعّل "الحذف نهائيًا" لتجاوز سلة المحذوفات.</value>
+    <value>يرسل الملفات أو المجلدات إلى سلة المحذوفات، حيث يمكنك استعادتها. فعّل "الحذف نهائيًا" لتجاوز سلة المحذوفات. عندما تمتلئ سلة المحذوفات، يزيل Windows أقدم العناصر نهائيًا.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>الملفات المحذوفة</value>
@@ -1258,7 +1258,7 @@
     <value>إرسال '{0}' الجديد في {1} إلى سلة المحذوفات، إذا لم يتغير منذ التشغيل. استعد السابق من سلة المحذوفات بنفسك.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>ذهب '{0}' من {1} إلى سلة المحذوفات. استعده من هناك بنفسك.</value>
+    <value>ذهب '{0}' من {1} إلى سلة المحذوفات. استعده من هناك بنفسك، ما لم يكن Windows قد أزاله لتوفير مساحة.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>حُذف '{0}' في {1} نهائيًا ولا يمكن استعادته.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>تُرك كما هو: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>نُسخ '{0}' إلى '{1}'، لكن الأصل في '{2}' تغيّر أو حُفظ من جديد أثناء النقل، لذلك تُرك هناك. النسخة هي الإصدار الذي سبق ذلك.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>جارٍ التحقق من نسخة '{0}': {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>ما زال هناك: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>ما زال هناك: {0} و{1} غيرها.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>توقف تشغيل أثناء استبدال '{0}' في {1}. استعاد الإصدار السابق اسمه.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>توقف تشغيل أثناء استبدال '{0}' في {1}. الإصدار السابق موجود في {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>أرسل هذا التشغيل إلى سلة المحذوفات أكثر مما تتسع له، لذلك ربما أزال Windows العناصر الأولى نهائيًا. تحقق من سلة المحذوفات الآن إذا كنت لا تزال بحاجة إليها.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>لم يُحذف {0} من {1} من العناصر:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' من {1} لم يعد موجودًا، لكن Windows لم يؤكد أنه ذهب إلى سلة المحذوفات. ابحث عنه هناك.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>كان '{0}' من {1} في طريقه إلى سلة المحذوفات عندما توقف التشغيل عن الانتظار. ابحث عنه في المكانين.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>اسمه في سلة المحذوفات '{0}'. استعده، ثم أعد تسميته إلى '{1}'.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>غير موجود.</value>

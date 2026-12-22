@@ -865,7 +865,7 @@
     <value>{files} verwijderen</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Stuurt bestanden of mappen naar de prullenbak, waar je ze nog kunt terughalen. Zet "Permanent verwijderen" aan om de prullenbak over te slaan.</value>
+    <value>Stuurt bestanden of mappen naar de prullenbak, waar je ze nog kunt terughalen. Zet "Permanent verwijderen" aan om de prullenbak over te slaan. Als de prullenbak vol is, verwijdert Windows de oudste items permanent.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Verwijderde bestanden</value>
@@ -1258,7 +1258,7 @@
     <value>De nieuwe '{0}' in {1} naar de prullenbak sturen, als die niet is veranderd sinds de run. Zet de vorige zelf terug uit de prullenbak.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' uit {1} is naar de prullenbak gegaan. Haal hem zelf daar terug.</value>
+    <value>'{0}' uit {1} is naar de prullenbak gegaan. Haal hem zelf daar terug, tenzij Windows hem heeft verwijderd om ruimte te maken.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' in {1} is permanent verwijderd en kan niet worden teruggehaald.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Het is gelaten zoals het is: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>'{0}' is gekopieerd naar '{1}', maar het origineel in '{2}' is tijdens het verplaatsen gewijzigd of opnieuw opgeslagen en is daar gebleven. De kopie is de versie van daarvoor.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Kopie van '{0}' controleren: {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Nog daar: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Nog daar: {0} en nog {1}.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Een run is onderbroken tijdens het vervangen van '{0}' in {1}. De vorige versie heeft zijn naam terug.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Een run is onderbroken tijdens het vervangen van '{0}' in {1}. De vorige versie staat in {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Deze run heeft meer naar de prullenbak gestuurd dan erin past, dus Windows heeft de eerste items misschien al permanent verwijderd. Kijk nu in de prullenbak als je ze nog nodig hebt.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{0} van {1} items zijn niet verwijderd:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' uit {1} is weg, maar Windows heeft niet bevestigd dat het in de prullenbak staat. Zoek het daar.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' uit {1} was onderweg naar de prullenbak toen de run stopte met wachten. Zoek het op beide plekken.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>In de prullenbak heet het '{0}'. Zet het terug en wijzig de naam daarna in '{1}'.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Niet gevonden.</value>

@@ -865,7 +865,7 @@
     <value>Usuń {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Przenosi pliki lub foldery do Kosza, skąd nadal możesz je przywrócić. Włącz „Usuń trwale”, aby pominąć Kosz.</value>
+    <value>Przenosi pliki lub foldery do Kosza, skąd nadal możesz je przywrócić. Włącz „Usuń trwale”, aby pominąć Kosz. Gdy Kosz jest pełny, system Windows trwale usuwa najstarsze elementy.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Usunięte pliki</value>
@@ -1258,7 +1258,7 @@
     <value>Przenieś nowy „{0}” w {1} do Kosza, jeśli nie zmienił się od uruchomienia. Wcześniejszą wersję przywróć z Kosza samodzielnie.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>„{0}” z {1} trafił do Kosza. Przywróć go stamtąd samodzielnie.</value>
+    <value>„{0}” z {1} trafił do Kosza. Przywróć go stamtąd samodzielnie, chyba że system Windows usunął go, aby zwolnić miejsce.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>„{0}” w {1} został usunięty trwale i nie da się go przywrócić.</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>Pozostawiono go bez zmian: {0}.</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>Skopiowano „{0}” do „{1}”, ale oryginał w „{2}” został zmieniony lub zapisany ponownie podczas przenoszenia, więc tam pozostał. Kopia to wersja sprzed tej zmiany.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Sprawdzanie kopii „{0}”: {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Nadal tam są: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Nadal tam są: {0} i jeszcze {1}.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Uruchomienie zostało przerwane podczas zastępowania „{0}” w {1}. Wcześniejsza wersja odzyskała swoją nazwę.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Uruchomienie zostało przerwane podczas zastępowania „{0}” w {1}. Wcześniejsza wersja jest tutaj: {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>To uruchomienie wysłało do Kosza więcej, niż się w nim mieści, więc system Windows mógł już trwale usunąć pierwsze elementy. Sprawdź teraz Kosz, jeśli nadal ich potrzebujesz.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>Nie usunięto {0} z {1} elementów:</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>„{0}” z {1} zniknął, ale system Windows nie potwierdził, że trafił do Kosza. Poszukaj go tam.</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>„{0}” z {1} był w drodze do Kosza, gdy uruchomienie przestało czekać. Poszukaj go w obu miejscach.</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>W Koszu nazywa się „{0}”. Przywróć go, a potem zmień nazwę na „{1}”.</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>Nie znaleziono.</value>

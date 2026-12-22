@@ -865,7 +865,7 @@
     <value>刪除 {files}</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>將檔案或資料夾移到資源回收筒，您之後仍可還原。開啟「永久刪除」即可略過資源回收筒。</value>
+    <value>將檔案或資料夾移到資源回收筒，您之後仍可還原。開啟「永久刪除」即可略過資源回收筒。資源回收筒已滿時，Windows 會永久刪除最舊的項目。</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>已刪除的檔案</value>
@@ -1258,7 +1258,7 @@
     <value>如果 {1} 中新的 '{0}' 自執行以來沒有變更，就將它移到資源回收筒。請自行從資源回收筒還原先前的檔案。</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>來自 {1} 的 '{0}' 已移到資源回收筒。請自行從那裡還原。</value>
+    <value>來自 {1} 的 '{0}' 已移到資源回收筒。如果 Windows 沒有為了騰出空間而將它移除，請自行從那裡還原。</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} 中的 '{0}' 已被永久刪除，無法復原。</value>
@@ -1595,6 +1595,39 @@
   </data>
   <data name="FileUndo_Message_ItWasLeftAsItIs" xml:space="preserve">
     <value>它保持原樣：{0}。</value>
+  </data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>已將 '{0}' 複製到 '{1}'，但 '{2}' 中的原始檔案在移動期間遭到變更或重新儲存，因此留在原處。複本是在那之前的版本。</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>正在檢查 '{0}' 的複本：{1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>仍在原處：{0}。</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>仍在原處：{0}，還有 {1} 個。</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>取代 {1} 中的 '{0}' 時執行中斷。先前的版本已恢復原來的名稱。</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>取代 {1} 中的 '{0}' 時執行中斷。先前的版本位於 {2}。</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>這次執行移到資源回收筒的內容超過其容量，因此 Windows 可能已永久刪除最先移入的項目。如果仍需要它們，請立即檢查資源回收筒。</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>{1} 個項目中有 {0} 個未被刪除：</value>
+  </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>來自 {1} 的 '{0}' 已不在原處，但 Windows 未確認它已移到資源回收筒。請在那裡尋找。</value>
+  </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>執行停止等待時，來自 {1} 的 '{0}' 正在移到資源回收筒。請在兩個位置尋找。</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>它在資源回收筒中的名稱是 '{0}'。請先還原，再重新命名為 '{1}'。</value>
   </data>
   <data name="RecycleBin_Error_NotFound" xml:space="preserve">
     <value>找不到。</value>
