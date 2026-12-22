@@ -541,3 +541,13 @@ static AutomationPortal.Core.AutomationPortalPaths.HoldsLibrary(string folder) -
 AutomationPortal.Core.Reminder.FirstDue.get -> System.DateTimeOffset?
 AutomationPortal.Core.Reminder.FirstDue.set -> void
 static AutomationPortal.Core.AutomationPortalPaths.HoldsOnlyLists(string folder) -> bool
+AutomationPortal.Core.BackupKeeper
+AutomationPortal.Core.BackupKeeper.BackupKeeper(System.Func<string, bool> recycle, System.TimeProvider clock = null) -> void
+AutomationPortal.Core.BackupKeeper.Begin(string path) -> AutomationPortal.Core.BackupKeeper.Ticket
+AutomationPortal.Core.BackupKeeper.Ticket
+AutomationPortal.Core.BackupKeeper.Ticket.Commit() -> void
+AutomationPortal.Core.BackupKeeper.Ticket.Created.get -> System.Collections.Generic.IReadOnlyList<string>
+AutomationPortal.Core.BackupKeeper.Ticket.Rollback() -> void
+const AutomationPortal.Core.BackupKeeper.DailyToKeep = 14 -> int
+const AutomationPortal.Core.BackupKeeper.FolderName = "Automation Portal backups" -> string
+static AutomationPortal.Core.PathSafety.IsInOwnBackupFolder(string path) -> bool

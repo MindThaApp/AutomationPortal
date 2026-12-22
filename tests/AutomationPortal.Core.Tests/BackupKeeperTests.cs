@@ -147,6 +147,61 @@ public class BackupKeeperTests : IDisposable
     }
 
     [Fact]
+    public void Rollback_never_deletes_a_backup_when_the_original_is_gone_or_changed()
+    {
+        // A swap that failed halfway (the original already moved away, the new version only under its temp name) must not cost the backups.
+        File.WriteAllText(Book, "original");
+        var t = _keeper.Begin(Book);
+        File.Delete(Book);
+        t.Rollback();
+        Assert.Equal("original", File.ReadAllText(Path.Combine(Folder, "book.first.bak.xlsx")));
+
+        File.WriteAllText(Book, "changed by someone");
+        _clock.AddDays(1);
+        var t2 = _keeper.Begin(Book);
+        File.WriteAllText(Book, "newer");
+        t2.Rollback();
+        Assert.True(File.Exists(Path.Combine(Folder, "book.2026-01-02.bak.xlsx")));
+        Assert.Equal("changed by someone", File.ReadAllText(Path.Combine(Folder, "book.2026-01-02.bak.xlsx")));
+    }
+
+    [Fact]
+    public void A_future_dated_daily_is_neither_counted_nor_recycled_and_today_is_never_recycled()
+    {
+        File.WriteAllText(Book, "original");
+        Directory.CreateDirectory(Folder);
+        for (var d = 1; d <= 14; d++) File.WriteAllText(Path.Combine(Folder, $"book.2025-12-{d:00}.bak.xlsx"), "old");
+        var future = Path.Combine(Folder, "book.2099-01-01.bak.xlsx"); File.WriteAllText(future, "clock was wrong once");
+        Change("x");                                    // creates the first backup and today's daily: 15 real dailies now
+        Assert.Equal(new[] { Path.Combine(Folder, "book.2025-12-01.bak.xlsx") }, _recycleCalls);   // only the single oldest one
+        Assert.True(File.Exists(future));
+        Assert.True(File.Exists(Path.Combine(Folder, "book.2026-01-01.bak.xlsx")));
+    }
+
+    [Fact]
+    public void A_leftover_temp_file_from_an_interrupted_copy_is_not_a_backup_and_no_temp_file_is_left()
+    {
+        File.WriteAllText(Book, "original");
+        Directory.CreateDirectory(Folder);
+        File.WriteAllText(Path.Combine(Folder, ".book.first.bak.xlsx.autoportal-tmp-deadbeef"), "");   // died mid-copy
+        Change("x");
+        Assert.Equal("original", File.ReadAllText(Path.Combine(Folder, "book.first.bak.xlsx")));
+        Assert.DoesNotContain(Names, n => n.Contains("autoportal-tmp") && !n.EndsWith("deadbeef"));
+    }
+
+    [Fact]
+    public void A_symbolic_link_in_place_of_the_backup_folder_refuses_the_change()
+    {
+        File.WriteAllText(Book, "original");
+        var elsewhere = Path.Combine(_root, "elsewhere"); Directory.CreateDirectory(elsewhere);
+        try { Directory.CreateSymbolicLink(Folder, elsewhere); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }   // this account may not create links: nothing to test here
+        var ex2 = Assert.Throws<ActionException>(() => _keeper.Begin(Book));
+        Assert.Contains("link", ex2.Message);
+        Assert.Empty(Directory.GetFiles(elsewhere));
+    }
+
+    [Fact]
     public void A_missing_file_needs_no_backup_and_no_folder()
     {
         var t = _keeper.Begin(Book);

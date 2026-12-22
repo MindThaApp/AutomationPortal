@@ -34,24 +34,29 @@ public sealed class BackupKeeper
     public sealed class Ticket
     {
         private readonly BackupKeeper _keeper;
-        private readonly string _folder, _stem, _ext;
+        private readonly string _original, _folder, _stem, _ext;
         private readonly bool _createdFolder;
-        internal Ticket(BackupKeeper keeper, string folder, string stem, string ext, IReadOnlyList<string> created, bool createdFolder)
-        { _keeper = keeper; _folder = folder; _stem = stem; _ext = ext; Created = created; _createdFolder = createdFolder; }
+        internal Ticket(BackupKeeper keeper, string original, string folder, string stem, string ext, IReadOnlyList<string> created, bool createdFolder)
+        { _keeper = keeper; _original = original; _folder = folder; _stem = stem; _ext = ext; Created = created; _createdFolder = createdFolder; }
 
         /// <summary>The backups this call made: none when the file needed none (nothing to back up, or today's already exists).</summary>
         public IReadOnlyList<string> Created { get; }
 
         /// <summary>The rewrite worked: removes the daily backups beyond the last <see cref="DailyToKeep"/>. Never throws.</summary>
-        public void Commit() => _keeper.Prune(_folder, _stem, _ext);
+        public void Commit() => _keeper.Prune(_folder, _stem, _ext, Created);
 
-        /// <summary>The rewrite failed: removes only the backup this call made (and the folder if this call made it and it is empty).</summary>
+        /// <summary>
+        /// The rewrite failed. A backup is only ever removed when the file is still exactly what it was backed up from (so removing it
+        /// loses nothing and retries don't pile up backups); if the file is gone or changed, e.g. a swap that failed halfway, every backup
+        /// stays. The backup folder is removed only when this call made it and it is empty.
+        /// </summary>
         public void Rollback()
         {
             try
             {
                 foreach (var made in Created.Where(File.Exists))
                 {
+                    if (!File.Exists(_original) || !SameContent(_original, made)) continue;
                     File.SetAttributes(made, FileAttributes.Normal);
                     File.Delete(made);
                 }
@@ -72,12 +77,12 @@ public sealed class BackupKeeper
         var stem = Path.GetFileNameWithoutExtension(full);
         var ext = Path.GetExtension(full);
         var folder = Path.Combine(Path.GetDirectoryName(full)!, FolderName);
-        if (!File.Exists(full)) return new Ticket(this, folder, stem, ext, Array.Empty<string>(), false);
+        if (!File.Exists(full)) return new Ticket(this, full, folder, stem, ext, Array.Empty<string>(), false);
 
         var existed = Directory.Exists(folder);
         try
         {
-            if (existed && new DirectoryInfo(folder).Attributes.HasFlag(FileAttributes.ReparsePoint))
+            if (existed && IsLink(new DirectoryInfo(folder)))
                 throw new IOException("it is a link, not a folder");
             Directory.CreateDirectory(folder);
         }
@@ -101,32 +106,74 @@ public sealed class BackupKeeper
         {
             throw new ActionException($"Couldn't make a backup of '{Path.GetFileName(full)}' in '{FolderName}' ({ex.Message}); the file was not changed.", ex);
         }
-        return new Ticket(this, folder, stem, ext, created, !existed);
+        return new Ticket(this, full, folder, stem, ext, created, !existed);
     }
 
-    /// <summary>Copies without ever replacing a file. False when a file was already there (someone made it a moment ago): it covers us.</summary>
+    /// <summary>
+    /// True only for a real link (symbolic link or junction). Not for other reparse points such as OneDrive's Files On Demand
+    /// placeholders, which are ordinary folders and files to us.
+    /// </summary>
+    private static bool IsLink(FileSystemInfo info)
+    {
+        try { return info.LinkTarget is not null; }
+        catch (IOException) { return false; }
+    }
+
+    private static bool SameContent(string a, string b)
+    {
+        using var fa = new FileStream(a, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var fb = new FileStream(b, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        return fa.Length == fb.Length
+            && System.Security.Cryptography.SHA256.HashData(fa).AsSpan().SequenceEqual(System.Security.Cryptography.SHA256.HashData(fb));
+    }
+
+    /// <summary>
+    /// Copies without ever replacing a file, and never leaves a half-written file under the final name: the copy is made under a
+    /// temporary name in the same folder, flushed to disk, and only then renamed into place. False when a file was already there
+    /// (someone made it a moment ago): it covers us.
+    /// </summary>
     private static bool CopyNew(string from, string to)
     {
-        try { File.Copy(from, to, overwrite: false); return true; }
+        var temp = Path.Combine(Path.GetDirectoryName(to)!, "." + Path.GetFileName(to) + PathSafety.TempMarker + "-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            using (var src = new FileStream(from, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (var dst = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                src.CopyTo(dst);
+                dst.Flush(flushToDisk: true);
+            }
+            File.Move(temp, to, overwrite: false);
+            return true;
+        }
         // ERROR_FILE_EXISTS / ERROR_ALREADY_EXISTS
-        catch (IOException ex) when ((ex.HResult & 0xFFFF) is 0x50 or 0xB7) { return false; }
+        catch (IOException ex) when ((ex.HResult & 0xFFFF) is 0x50 or 0xB7) { TryDelete(temp); return false; }
+        catch { TryDelete(temp); throw; }
     }
 
-    private void Prune(string folder, string stem, string ext)
+    private static void TryDelete(string temp)
+    {
+        try { File.Delete(temp); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    private void Prune(string folder, string stem, string ext, IReadOnlyList<string> madeNow)
     {
         try
         {
+            var today = DateOnly.FromDateTime(_clock.GetLocalNow().DateTime);
             var pattern = new Regex("^" + Regex.Escape(stem) + @"\.(\d{4}-\d{2}-\d{2})\.bak" + Regex.Escape(ext) + "$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             var dailies = new List<(DateOnly Day, string Path)>();
             foreach (var f in new DirectoryInfo(folder).EnumerateFiles())
             {
-                if (f.Attributes.HasFlag(FileAttributes.ReparsePoint)) continue;
+                if (IsLink(f)) continue;
                 var m = pattern.Match(f.Name);
-                if (m.Success && DateOnly.TryParseExact(m.Groups[1].Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+                // A date after today (the clock was wrong once) is neither counted nor ever removed; it is just left alone.
+                if (m.Success && DateOnly.TryParseExact(m.Groups[1].Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) && day <= today)
                     dailies.Add((day, f.FullName));
             }
             foreach (var old in dailies.OrderByDescending(d => d.Day).Skip(DailyToKeep))
             {
+                if (madeNow.Contains(old.Path, StringComparer.OrdinalIgnoreCase) || old.Day == today) continue;   // never what this very call just made
                 try { _recycle(old.Path); }   // false (not recycled) or an error: leave the file
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ActionException) { }
             }
