@@ -663,7 +663,7 @@ public sealed class AutomationEngine : IDisposable
                     case FileChangeKind.Moved or FileChangeKind.Renamed:
                         if (from is not null) _recorded[NormalizePath(from)] = false;
                         _recorded[NormalizePath(path)] = true; break;
-                    case FileChangeKind.Recycled or FileChangeKind.Deleted:
+                    case FileChangeKind.Recycled or FileChangeKind.Deleted or FileChangeKind.GoneUnconfirmed or FileChangeKind.RecycleUnfinished:
                         _recorded[NormalizePath(path)] = false; break;
                 }
             }

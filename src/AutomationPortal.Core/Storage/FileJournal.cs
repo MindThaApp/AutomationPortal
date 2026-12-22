@@ -19,12 +19,16 @@ public enum FileChangeKind
     Recycled,
     /// <summary>Deleted for good (the user chose "Delete permanently").</summary>
     Deleted,
-    /// <summary>The item at <see cref="FileChange.Path"/> is new; the one it replaced is kept at <see cref="FileChange.Backup"/> (or only in the Recycle Bin when null).</summary>
+    /// <summary>The item at <see cref="FileChange.Path"/> is new; the one it replaced is kept at <see cref="FileChange.Backup"/> (or only in the Recycle Bin when null, under the name of <see cref="FileChange.From"/> if that is set).</summary>
     Replaced,
     /// <summary>Changed in place without a copy of the old version.</summary>
     Changed,
     /// <summary>A cross-drive move copied and verified the file at <see cref="FileChange.Path"/>, but removing <see cref="FileChange.From"/> failed.</summary>
     MoveLeftSource,
+    /// <summary>Gone after it was sent to the Recycle Bin, but Windows didn't confirm that it is there.</summary>
+    GoneUnconfirmed,
+    /// <summary>On its way to the Recycle Bin when the run stopped waiting; it may be there or still in its place.</summary>
+    RecycleUnfinished,
 }
 
 /// <summary>One change a run made to files. <see cref="Path"/> is where the item is after the change.</summary>
@@ -607,7 +611,10 @@ public sealed class RunFileJournal
     public void Recycled(string path) => Add(FileChangeKind.Recycled, path);
     public void Deleted(string path) => Add(FileChangeKind.Deleted, path);
     public void Changed(string path) => Add(FileChangeKind.Changed, path);
-    public void Replaced(string path, string? backup) => Add(FileChangeKind.Replaced, path, backup: backup);
+    public void GoneUnconfirmed(string path) => Add(FileChangeKind.GoneUnconfirmed, path);
+    public void RecycleUnfinished(string path) => Add(FileChangeKind.RecycleUnfinished, path);
+    /// <param name="inBinAs">The path the replaced item had when it went to the Recycle Bin; its name there is the last part.</param>
+    public void Replaced(string path, string? backup, string? inBinAs = null) => Add(FileChangeKind.Replaced, path, from: inBinAs, backup: backup);
 
     /// <summary>
     /// Keeps a copy of a file about to be replaced or changed in place. The first copy made in a run is reused, so undo returns the
@@ -677,14 +684,14 @@ public sealed class RunFileJournal
         }
     }
 
-    /// <summary>True when this run already deleted or recycled <paramref name="path"/>.</summary>
+    /// <summary>True when this run already deleted or recycled <paramref name="path"/>, confirmed or not.</summary>
     public bool WasDeleted(string path)
     {
         string full;
         try { full = Path.GetFullPath(path); }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
         lock (_gate)
-            return _changes.Any(c => c.Kind is FileChangeKind.Deleted or FileChangeKind.Recycled
+            return _changes.Any(c => c.Kind is FileChangeKind.Deleted or FileChangeKind.Recycled or FileChangeKind.GoneUnconfirmed or FileChangeKind.RecycleUnfinished
                                      && string.Equals(c.Path, full, StringComparison.OrdinalIgnoreCase));
     }
 
