@@ -1,4 +1,6 @@
+using System.IO;
 using System.Reflection;
+using System.Windows.Threading;
 using System.Windows;
 using System.Windows.Media;
 using AutomationPortal.App.Services;
@@ -103,6 +105,7 @@ public class HighContrastForcedThemeTests
             try
             {
                 AutomationPortal.Editor.DesignTokens.Attach(app);
+                ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
                 Override.SetValue(null, true);
                 AutomationPortal.Editor.DesignTokens.Apply(app);
                 var t = AutomationPortal.App.Dialogs.WelcomeWindow.SecondaryText("sample", 14, dark);
@@ -112,15 +115,77 @@ public class HighContrastForcedThemeTests
                 Override.SetValue(null, false);
                 AutomationPortal.Editor.DesignTokens.Apply(app);
                 RaiseChanged();
+                ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
+                Drain(t);
                 Assert.Equal(AutomationPortal.App.Dialogs.WelcomeWindow.SecondaryColor(dark), Shown(t));
 
                 // ... and on again.
                 Override.SetValue(null, true);
                 AutomationPortal.Editor.DesignTokens.Apply(app);
                 RaiseChanged();
+                ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
+                Drain(t);
                 Assert.Equal(SystemColors.WindowTextColor, Shown(t));
             }
             finally { Override.SetValue(null, null); }
         });
+    }
+
+    /// <summary>Lets a handler that was queued to run after the theme was applied run.</summary>
+    private static void Drain(DispatcherObject o)
+    {
+        var frame = new DispatcherFrame();
+        o.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () => frame.Continue = false);
+        Dispatcher.PushFrame(frame);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Secondary_text_reads_the_theme_that_applies_when_high_contrast_changes_not_the_one_it_was_built_with(bool builtDark)
+    {
+        SharedSta.Run(() =>
+        {
+            var app = NewApp();
+            try
+            {
+                AutomationPortal.Editor.DesignTokens.Attach(app);
+                ApplicationThemeManager.Apply(builtDark ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
+                Override.SetValue(null, true);
+                AutomationPortal.Editor.DesignTokens.Apply(app);
+                var t = AutomationPortal.App.Dialogs.WelcomeWindow.SecondaryText("sample", 14, builtDark);
+                Assert.Equal(SystemColors.WindowTextColor, Shown(t));
+
+                // High contrast off with the OTHER theme applied: that theme's colour, not the one from when the text was built.
+                var other = !builtDark;
+                ApplicationThemeManager.Apply(other ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
+                Override.SetValue(null, false);
+                AutomationPortal.Editor.DesignTokens.Apply(app);
+                RaiseChanged();
+                // ThemeService (also listening to the change) applies the theme from its handler; earlier tests' services are still
+                // subscribed here and may apply theirs, so apply the theme under test the way the live one does.
+                ApplicationThemeManager.Apply(other ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
+                Drain(t);
+                Assert.Equal(AutomationPortal.App.Dialogs.WelcomeWindow.SecondaryColor(other), Shown(t));
+
+                // The theme changes on its own (Windows, System mode): the text follows.
+                ApplicationThemeManager.Apply(builtDark ? ApplicationTheme.Dark : ApplicationTheme.Light, updateAccent: false);
+                Drain(t);
+                Assert.Equal(AutomationPortal.App.Dialogs.WelcomeWindow.SecondaryColor(builtDark), Shown(t));
+            }
+            finally { Override.SetValue(null, null); }
+        });
+    }
+
+    [Fact]
+    public void The_welcome_window_text_and_the_tour_text_share_one_follow_path()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "src", "AutomationPortal.App", "Dialogs", "WelcomeWindow.cs"))) dir = dir.Parent;
+        Assert.NotNull(dir);
+        var src = File.ReadAllText(Path.Combine(dir!.FullName, "src", "AutomationPortal.App", "Dialogs", "WelcomeWindow.cs"));
+        var t = src.Substring(src.IndexOf("TextBlock T(string text", StringComparison.Ordinal), 500);
+        Assert.Contains("FollowSecondary(t", t);
+        Assert.DoesNotContain("SecondaryBrushFor(", t);
     }
 }

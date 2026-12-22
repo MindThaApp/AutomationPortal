@@ -212,7 +212,7 @@ public sealed class WelcomeWindow : FluentWindow
     private System.Windows.Controls.TextBlock T(string text, bool secondary = false, double size = TypeRamp.Body, FontWeight? weight = null)
     {
         var t = Ui.Text(text, secondary, Fs(size), weight);
-        if (secondary && SecondaryBrushFor(IsDarkTheme, HighContrast.Active) is { } brush) t.Foreground = brush;
+        if (secondary) FollowSecondary(t, IsDarkTheme);
         return t;
     }
 
@@ -225,17 +225,39 @@ public sealed class WelcomeWindow : FluentWindow
     public static System.Windows.Controls.TextBlock SecondaryText(string text, double size, bool dark)
     {
         var t = Ui.Text(text, true, size);
-        ApplySecondary(t, dark);
-        // Follows high contrast switched on or off while the window is open.
-        var weak = new WeakReference<System.Windows.Controls.TextBlock>(t);
-        Action? follow = null;
-        follow = () =>
-        {
-            if (weak.TryGetTarget(out var tb)) ApplySecondary(tb, dark);
-            else HighContrast.Changed -= follow;
-        };
-        HighContrast.Changed += follow;
+        FollowSecondary(t, dark);
         return t;
+    }
+
+    /// <summary>
+    /// The one place secondary text gets its colour: the fixed theme grey, or the system text colour in high contrast. It is set now with
+    /// <paramref name="dark"/>, and again whenever high contrast or the app theme changes, using the theme that applies THEN. The high
+    /// contrast change is handled after the current dispatcher work: ThemeService also listens to it and applies the theme from there,
+    /// so reading the theme at once would still see the old one. The app theme change is handled the same way, so the theme is read once it has been fully applied.
+    /// </summary>
+    public static void FollowSecondary(System.Windows.Controls.TextBlock t, bool dark)
+    {
+        ApplySecondary(t, dark);
+        var weak = new WeakReference<System.Windows.Controls.TextBlock>(t);
+        Action? onHighContrast = null;
+        Wpf.Ui.Appearance.ThemeChangedEvent? onTheme = null;
+        void Detach()
+        {
+            HighContrast.Changed -= onHighContrast;
+            Wpf.Ui.Appearance.ApplicationThemeManager.Changed -= onTheme;
+        }
+        onHighContrast = () =>
+        {
+            if (!weak.TryGetTarget(out var tb)) { Detach(); return; }
+            tb.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => ApplySecondary(tb, IsDarkTheme));
+        };
+        onTheme = (_, _) =>
+        {
+            if (!weak.TryGetTarget(out var tb)) { Detach(); return; }
+            tb.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => ApplySecondary(tb, IsDarkTheme));
+        };
+        HighContrast.Changed += onHighContrast;
+        Wpf.Ui.Appearance.ApplicationThemeManager.Changed += onTheme;
     }
 
     /// <summary>The fixed secondary colour for the theme, or null in high contrast, where the text must use the system colours.</summary>
