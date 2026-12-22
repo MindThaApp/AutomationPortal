@@ -470,3 +470,20 @@ AutomationPortal.Core.AppearanceSnapshot.AccentPreset.init -> void
 AutomationPortal.Core.AppearanceSnapshot.AppearanceSnapshot(AutomationPortal.Core.ThemeSetting Theme, AutomationPortal.Core.AccentMode AccentMode, string AccentPreset, AutomationPortal.Core.MaterialSetting Material, AutomationPortal.Core.CornerStyle CornerStyle, AutomationPortal.Core.Density Density, int TextScale, AutomationPortal.Core.MotionSetting MotionMode, AutomationPortal.Core.TileLook TileLook, AutomationPortal.Core.TileSize TileSize, AutomationPortal.Core.TileColouring TileColouring) -> void
 AutomationPortal.Core.AppearanceSnapshot.ApplyTo(AutomationPortal.Core.AppSettings s) -> void
 static AutomationPortal.Core.AppearanceSnapshot.Of(AutomationPortal.Core.AppSettings s) -> AutomationPortal.Core.AppearanceSnapshot
+AutomationPortal.Core.Automation.SchemaVersion.get -> int
+AutomationPortal.Core.Automation.SchemaVersion.set -> void
+AutomationPortal.Core.Reminder.SchemaVersion.get -> int
+AutomationPortal.Core.Reminder.SchemaVersion.set -> void
+AutomationPortal.Core.ShortcutFolder.SchemaVersion.get -> int
+AutomationPortal.Core.ShortcutFolder.SchemaVersion.set -> void
+AutomationPortal.Core.Snippet.SchemaVersion.get -> int
+AutomationPortal.Core.Snippet.SchemaVersion.set -> void
+const AutomationPortal.Core.Automation.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.Reminder.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.Shortcut.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.ShortcutFolder.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.Snippet.CurrentSchemaVersion = 1 -> int
+AutomationPortal.Core.DpapiSecretStore.LoadError.get -> string
+AutomationPortal.Core.DpapiSecretStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonShortcutLibrary.NewerVersionFiles.get -> int
+static AutomationPortal.Core.JsonShortcutLibrary.WhyReadOnly(AutomationPortal.Core.Shortcut shortcut) -> string

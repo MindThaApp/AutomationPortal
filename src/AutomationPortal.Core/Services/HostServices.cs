@@ -62,6 +62,13 @@ public sealed class Reminder
     public string? Body { get; set; }
     public Guid? ShortcutIdToRun { get; set; }
     public bool Sound { get; set; } = true;
+    /// <summary>The newest item format this version can read.</summary>
+    public const int CurrentSchemaVersion = 1;
+    /// <summary>The format this was saved in. Higher than <see cref="CurrentSchemaVersion"/> means a newer version saved it: it is never written back.</summary>
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+    internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
 }
 
 public interface IReminderService

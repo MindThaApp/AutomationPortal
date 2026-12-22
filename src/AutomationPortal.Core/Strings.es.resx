@@ -109,4 +109,14 @@
     <value>Las condiciones solo se pueden usar donde se espera una comparación.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Imagen en el portapapeles</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" lo guardó una versión más reciente de Automation Portal, así que esta versión no lo cambiará. Actualiza Automation Portal para hacer cambios.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} archivos de la biblioteca los guardó una versión más reciente de Automation Portal, así que esta versión no los cambiará. Actualiza Automation Portal para hacer cambios.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" no se puede leer ahora mismo, así que Automation Portal no lo cambiará. Cierra lo que lo tenga abierto y vuelve a intentarlo.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" está dañado. Se guardó una copia como "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" está dañado y no se pudo copiar, así que Automation Portal no lo cambiará.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Tus claves guardadas no se pueden desbloquear con esta cuenta de Windows, así que Automation Portal no las cambiará. Para empezar de nuevo, cambia el nombre de "{0}" y añade tus claves otra vez.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Tus claves guardadas están dañadas, así que Automation Portal no las cambiará. Para empezar de nuevo, cambia el nombre de "{0}" y añade tus claves otra vez.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" se creó con una versión más reciente de Automation Portal. Actualiza Automation Portal para ejecutarlo o cambiarlo.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>la guardó una versión más reciente de Automation Portal. Actualiza Automation Portal para usarla aquí.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" tiene un valor guardado que esta versión no puede leer. Se conserva tal como está.</value></data>
 </root>

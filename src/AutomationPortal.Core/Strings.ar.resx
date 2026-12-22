@@ -109,4 +109,14 @@
     <value>لا يمكن استخدام الشروط إلا حيث تُتوقع مقارنة.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>صورة في الحافظة</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>حُفظ "{0}" بواسطة إصدار أحدث من Automation Portal، لذلك لن يغيّره هذا الإصدار. حدّث Automation Portal لإجراء تغييرات.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>حُفظت ملفات في المكتبة (العدد: {0}) بواسطة إصدار أحدث من Automation Portal، لذلك لن يغيّرها هذا الإصدار. حدّث Automation Portal لإجراء تغييرات.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>تتعذّر قراءة "{0}" الآن، لذلك لن يغيّره Automation Portal. أغلق أي برنامج يفتحه ثم حاول مرة أخرى.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>الملف "{0}" تالف. تم الاحتفاظ بنسخة باسم "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>الملف "{0}" تالف وتعذّر إنشاء نسخة منه، لذلك لن يغيّره Automation Portal.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>لا يمكن فتح مفاتيحك المحفوظة بحساب Windows هذا، لذلك لن يغيّرها Automation Portal. للبدء من جديد، أعد تسمية "{0}" ثم أضف مفاتيحك مرة أخرى.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>مفاتيحك المحفوظة تالفة، لذلك لن يغيّرها Automation Portal. للبدء من جديد، أعد تسمية "{0}" ثم أضف مفاتيحك مرة أخرى.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>أُنشئ "{0}" بإصدار أحدث من Automation Portal. حدّث Automation Portal لتشغيله أو تغييره.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامه هنا.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>يحتوي "{0}" على قيمة محفوظة لا يستطيع هذا الإصدار قراءتها. تبقى كما هي.</value></data>
 </root>

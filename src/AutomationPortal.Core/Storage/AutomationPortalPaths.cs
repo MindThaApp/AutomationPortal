@@ -106,27 +106,33 @@ public sealed class AutomationPortalPaths
     public string HistoryFile(DateTimeOffset when) => Path.Combine(HistoryFolder, $"runs-{when:yyyy-MM}.jsonl");
 }
 
-/// <summary>Atomic file writes: temp file in the same folder, then replace.</summary>
+/// <summary>Atomic file writes: a new temp file in the same folder, written through to the disk, then a replace. A crash or a full disk leaves the old file whole.</summary>
 public static class AtomicFile
 {
-    public static void WriteAllText(string path, string contents)
-    {
-        var dir = Path.GetDirectoryName(path)!;
-        Directory.CreateDirectory(dir);
-        var tmp = Path.Combine(dir, Path.GetFileName(path) + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp");
-        File.WriteAllText(tmp, contents, new System.Text.UTF8Encoding(false));
-        try { File.Move(tmp, path, overwrite: true); }
-        catch { try { File.Delete(tmp); } catch { } throw; }
-    }
+    public static void WriteAllText(string path, string contents) => WriteAllBytes(path, new System.Text.UTF8Encoding(false).GetBytes(contents));
 
     public static void WriteAllBytes(string path, byte[] contents)
     {
         var dir = Path.GetDirectoryName(path)!;
         Directory.CreateDirectory(dir);
         var tmp = Path.Combine(dir, Path.GetFileName(path) + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp");
-        File.WriteAllBytes(tmp, contents);
-        try { File.Move(tmp, path, overwrite: true); }
-        catch { try { File.Delete(tmp); } catch { } throw; }
+        var created = false;
+        try
+        {
+            using (var fs = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                created = true;
+                fs.Write(contents);
+                fs.Flush(flushToDisk: true);
+            }
+            File.Move(tmp, path, overwrite: true);
+        }
+        catch
+        {
+            // Only the temp file this call made (CreateNew) is removed.
+            if (created) { try { File.Delete(tmp); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { } }
+            throw;
+        }
     }
 }
 
@@ -169,7 +175,7 @@ public static class StoreFile
         return r.Status == StoreReadStatus.Ok ? r with { Text = new System.Text.UTF8Encoding(false).GetString(StripBom(r.Bytes!)) } : r;
     }
 
-    private static byte[] StripBom(byte[] b) => b.Length >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF ? b[3..] : b;
+    internal static byte[] StripBom(byte[] b) => b.Length >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF ? b[3..] : b;
 
     /// <summary>Keeps the last good version as <c>file.bak</c>, then writes atomically.</summary>
     public static void WriteText(string path, string text, bool backup = true)
@@ -192,6 +198,45 @@ public static class StoreFile
     /// <summary>Copies an unparseable file aside (<c>file.corrupt-yyyyMMdd-HHmmss</c>) so a later save can't destroy the only copy.</summary>
     public static void Quarantine(string path)
     {
-        try { File.Copy(path, path + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"), true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        if (ReadBytes(path) is { Status: StoreReadStatus.Ok } r) KeepCopy(path, r.Bytes!, "corrupt");
+    }
+
+    /// <summary>
+    /// Writes <paramref name="bytes"/> next to <paramref name="path"/> as <c>file.{tag}-yyyyMMdd-HHmmss</c> (then <c> (2)</c>, <c> (3)</c> ...),
+    /// never over an existing file, and checks the copy by reading it back. With <paramref name="reuse"/>, an earlier copy with the same
+    /// bytes is enough. Returns the copy, or null when none could be made.
+    /// </summary>
+    internal static string? KeepCopy(string path, byte[] bytes, string tag, bool reuse = true)
+    {
+        try
+        {
+            if (reuse)
+                foreach (var old in Directory.EnumerateFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + "." + tag + "-*"))
+                    if (new FileInfo(old).Length == bytes.Length && File.ReadAllBytes(old).AsSpan().SequenceEqual(bytes)) return old;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* make a new one */ }
+        var stem = path + "." + tag + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
+        for (var n = 1; n < 1000; n++)
+        {
+            var target = n == 1 ? stem : stem + " (" + n + ")";
+            if (File.Exists(target) || Directory.Exists(target)) continue;
+            var created = false;
+            try
+            {
+                using (var fs = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    created = true;
+                    fs.Write(bytes);
+                    fs.Flush(flushToDisk: true);
+                }
+                if (File.ReadAllBytes(target).AsSpan().SequenceEqual(bytes)) return target;
+            }
+            catch (IOException) when (!created && File.Exists(target)) { continue; /* lost a race for the name */ }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            // Only the incomplete copy this call made (CreateNew) is removed.
+            if (created) { try { File.Delete(target); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { } }
+            return null;
+        }
+        return null;
     }
 }

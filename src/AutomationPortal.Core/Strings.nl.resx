@@ -109,4 +109,14 @@
     <value>Voorwaarden kunnen alleen worden gebruikt waar een vergelijking wordt verwacht.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Afbeelding op het klembord</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" is opgeslagen door een nieuwere versie van Automation Portal, dus deze versie wijzigt het niet. Werk Automation Portal bij om wijzigingen te maken.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} bibliotheekbestanden zijn opgeslagen door een nieuwere versie van Automation Portal, dus deze versie wijzigt ze niet. Werk Automation Portal bij om wijzigingen te maken.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" kan nu niet worden gelezen, dus Automation Portal wijzigt het niet. Sluit wat het bestand open heeft en probeer het opnieuw.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" is beschadigd. Er is een kopie bewaard als "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" is beschadigd en kon niet worden gekopieerd, dus Automation Portal wijzigt het niet.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Je opgeslagen sleutels kunnen niet worden ontgrendeld met dit Windows-account, dus Automation Portal wijzigt ze niet. Wil je opnieuw beginnen, hernoem dan "{0}" en voeg je sleutels opnieuw toe.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Je opgeslagen sleutels zijn beschadigd, dus Automation Portal wijzigt ze niet. Wil je opnieuw beginnen, hernoem dan "{0}" en voeg je sleutels opnieuw toe.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" is gemaakt met een nieuwere versie van Automation Portal. Werk Automation Portal bij om het uit te voeren of te wijzigen.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>opgeslagen door een nieuwere versie van Automation Portal. Werk Automation Portal bij om deze hier te gebruiken.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" bevat een opgeslagen waarde die deze versie niet kan lezen. De waarde blijft zoals die is.</value></data>
 </root>

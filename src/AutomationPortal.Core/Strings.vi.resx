@@ -109,4 +109,14 @@
     <value>Điều kiện chỉ có thể dùng ở nơi cần một phép so sánh.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Hình ảnh trong khay nhớ tạm</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" được lưu bằng phiên bản Automation Portal mới hơn, nên phiên bản này sẽ không thay đổi tệp. Hãy cập nhật Automation Portal để thay đổi.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} tệp trong thư viện được lưu bằng phiên bản Automation Portal mới hơn, nên phiên bản này sẽ không thay đổi chúng. Hãy cập nhật Automation Portal để thay đổi.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>Hiện không đọc được "{0}", nên Automation Portal sẽ không thay đổi tệp. Hãy đóng chương trình đang mở tệp rồi thử lại.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" bị hỏng. Một bản sao đã được giữ với tên "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" bị hỏng và không tạo được bản sao, nên Automation Portal sẽ không thay đổi tệp.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Không mở khóa được các khóa đã lưu bằng tài khoản Windows này, nên Automation Portal sẽ không thay đổi chúng. Để bắt đầu lại, hãy đổi tên "{0}" rồi thêm lại các khóa.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Các khóa đã lưu bị hỏng, nên Automation Portal sẽ không thay đổi chúng. Để bắt đầu lại, hãy đổi tên "{0}" rồi thêm lại các khóa.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" được tạo bằng phiên bản Automation Portal mới hơn. Hãy cập nhật Automation Portal để chạy hoặc thay đổi.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>được lưu bằng phiên bản Automation Portal mới hơn. Hãy cập nhật Automation Portal để dùng ở đây.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" có một giá trị đã lưu mà phiên bản này không đọc được. Giá trị đó được giữ nguyên.</value></data>
 </root>

@@ -109,4 +109,14 @@
     <value>條件只能用在需要比較的地方。</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>剪貼簿中的影像</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>「{0}」是由較新版本的 Automation Portal 儲存的，因此此版本不會變更它。若要變更，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>資料庫中有 {0} 個檔案是由較新版本的 Automation Portal 儲存的，因此此版本不會變更它們。若要變更，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>目前無法讀取「{0}」，因此 Automation Portal 不會變更它。請關閉正在使用它的程式，然後再試一次。</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>「{0}」已損毀。已保留一份複本，名為「{1}」。</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>「{0}」已損毀且無法複製，因此 Automation Portal 不會變更它。</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>此 Windows 帳戶無法解鎖您儲存的金鑰，因此 Automation Portal 不會變更它們。若要重新開始，請重新命名「{0}」，然後再次新增金鑰。</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>您儲存的金鑰已損毀，因此 Automation Portal 不會變更它們。若要重新開始，請重新命名「{0}」，然後再次新增金鑰。</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>「{0}」是用較新版本的 Automation Portal 建立的。若要執行或變更它，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>由較新版本的 Automation Portal 儲存。若要在此使用，請更新 Automation Portal。</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>「{0}」中有一個此版本無法讀取的已儲存值。它會原樣保留。</value></data>
 </root>

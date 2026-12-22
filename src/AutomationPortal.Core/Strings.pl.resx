@@ -109,4 +109,14 @@
     <value>Warunki można używać tylko tam, gdzie oczekiwane jest porównanie.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Obraz w schowku</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>Plik „{0}” zapisała nowsza wersja Automation Portal, więc ta wersja go nie zmieni. Aby wprowadzić zmiany, zaktualizuj Automation Portal.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>Pliki biblioteki ({0}) zapisała nowsza wersja Automation Portal, więc ta wersja ich nie zmieni. Aby wprowadzić zmiany, zaktualizuj Automation Portal.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>Pliku „{0}” nie można teraz odczytać, więc Automation Portal go nie zmieni. Zamknij programy, które go używają, i spróbuj ponownie.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>Plik „{0}” jest uszkodzony. Zachowano kopię jako „{1}”.</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>Plik „{0}” jest uszkodzony i nie udało się zrobić kopii, więc Automation Portal go nie zmieni.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Zapisanych kluczy nie można odblokować na tym koncie Windows, więc Automation Portal ich nie zmieni. Aby zacząć od nowa, zmień nazwę pliku „{0}” i dodaj klucze ponownie.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Zapisane klucze są uszkodzone, więc Automation Portal ich nie zmieni. Aby zacząć od nowa, zmień nazwę pliku „{0}” i dodaj klucze ponownie.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>„{0}” utworzono w nowszej wersji Automation Portal. Aby to uruchomić lub zmienić, zaktualizuj Automation Portal.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>zapisano w nowszej wersji Automation Portal. Aby użyć jej tutaj, zaktualizuj Automation Portal.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>Plik „{0}” zawiera zapisaną wartość, której ta wersja nie może odczytać. Pozostaje bez zmian.</value></data>
 </root>

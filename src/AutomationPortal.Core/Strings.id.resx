@@ -109,4 +109,14 @@
     <value>Kondisi hanya bisa dipakai di tempat yang membutuhkan perbandingan.</value>
   </data>
   <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Gambar di clipboard</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" disimpan oleh Automation Portal versi yang lebih baru, jadi versi ini tidak akan mengubahnya. Perbarui Automation Portal untuk membuat perubahan.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} berkas pustaka disimpan oleh Automation Portal versi yang lebih baru, jadi versi ini tidak akan mengubahnya. Perbarui Automation Portal untuk membuat perubahan.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" tidak dapat dibaca saat ini, jadi Automation Portal tidak akan mengubahnya. Tutup program yang membukanya lalu coba lagi.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" rusak. Salinannya disimpan sebagai "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" rusak dan salinannya tidak dapat dibuat, jadi Automation Portal tidak akan mengubahnya.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Kunci tersimpan Anda tidak dapat dibuka dengan akun Windows ini, jadi Automation Portal tidak akan mengubahnya. Untuk memulai lagi, ganti nama "{0}" lalu tambahkan kunci Anda lagi.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Kunci tersimpan Anda rusak, jadi Automation Portal tidak akan mengubahnya. Untuk memulai lagi, ganti nama "{0}" lalu tambahkan kunci Anda lagi.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" dibuat dengan Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk menjalankan atau mengubahnya.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" berisi nilai tersimpan yang tidak dapat dibaca versi ini. Nilai itu dibiarkan apa adanya.</value></data>
 </root>
