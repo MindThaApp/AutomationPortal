@@ -27,7 +27,19 @@ public sealed partial class SnippetRow : ObservableObject
     public Visibility FolderVisibility => string.IsNullOrWhiteSpace(Folder) ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>Why it can't be switched right now, or null.</summary>
-    public string? ReadOnlyReason { get; init; }
+    public string? ReadOnlyReason
+    {
+        get => _readOnlyReason;
+        set
+        {
+            if (_readOnlyReason == value) return;
+            _readOnlyReason = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanChange));
+            OnPropertyChanged(nameof(ToggleTip));
+        }
+    }
+    private string? _readOnlyReason;
     public bool CanChange => ReadOnlyReason is null;
     public string ToggleTip => ReadOnlyReason ?? Strings.Get("SnippetsPage_TurnThisSnippetOn_Tip");
 
@@ -203,8 +215,10 @@ public partial class SnippetsPage : UserControl, IAppPage
             HasFolders: hasFolders,
             HasSelection: SnippetList.SelectedItem is not null,
             ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Snippets),
-            HasUnsavedText: _session?.Unsaved == true));
+            HasUnsavedText: _session?.Unsaved == true,
+            NotSavedReason: _session?.Notice is { Kind: SnippetNoticeKind.NotSaved } notSaved ? notSaved.Text : null));
         _stateModel = model;
+        foreach (var row in _rows) row.ReadOnlyReason = model.RowToggleReason;
 
         SubtitleText.Text = model.StatusLine;
         AutomationPortal.App.Infrastructure.EmptyReveal.Set(EmptyState, model.ShowEmptyState);

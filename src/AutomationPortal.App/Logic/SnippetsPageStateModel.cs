@@ -33,7 +33,9 @@ public sealed record SnippetsPageInput(
     bool HasFolders,
     bool HasSelection,
     string? ReadOnlyReason = null,
-    bool HasUnsavedText = false);
+    bool HasUnsavedText = false,
+    /// <summary>Why the text in the editor couldn't be saved (the snippets file couldn't be written), while that notice is open; else null.</summary>
+    string? NotSavedReason = null);
 
 public sealed record SnippetsPageModel(
     SnippetsPageState State,
@@ -53,7 +55,14 @@ public sealed record SnippetsPageModel(
     bool DeleteEnabled,
     string DeleteTooltip,
     bool NewSnippetIsPrimary,
-    bool CanChange = true);
+    bool CanChange = true)
+{
+    /// <summary>
+    /// Why the on/off switches of the rows can't work now, or null. A switch saves the same file, so while a save failed it can only fail too:
+    /// the switches are off with that reason until Save again works, the text is discarded, or the list is read again and can be saved.
+    /// </summary>
+    public string? RowToggleReason { get; init; }
+}
 
 /// <summary>
 /// Explicit state model for <see cref="Pages.SnippetsPage"/>: one honest status line,
@@ -65,6 +74,7 @@ public static class SnippetsPageStateModel
     {
         var model = EvaluateWritable(input);
         if (input.ReadOnlyReason is { } reason) model = ReadOnly(model, reason);
+        model = model with { RowToggleReason = input.ReadOnlyReason ?? input.NotSavedReason };
         // Text that isn't saved yet stays in reach (to select, copy or save again), whatever else the page can or can't do.
         return input.HasUnsavedText ? model with { ShowEmptyState = false, ShowMainGrid = true, EditorEnabled = true, EditorTooltip = null } : model;
     }
