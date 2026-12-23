@@ -718,7 +718,7 @@ public partial class SettingsPage : UserControl, IAppPage
         {
             s.LibraryFolder = next;
             // An adopted library's automations never start on their own: the user turns them on after looking at them.
-            if (targetHasLibrary) s.AutomationsPaused = true;
+            if (targetHasLibrary) { s.AutomationsPaused = true; s.AutomationsPausedUntil = null; }   // an earlier "pause for an hour" must not end this one
         });
         if (notSaved is not null)
         {
