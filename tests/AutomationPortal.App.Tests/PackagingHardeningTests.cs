@@ -1,7 +1,9 @@
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
@@ -92,48 +94,12 @@ public class PackagingHardeningTests
                 literals.Add(("UserToken", user, true));
         }
 
-        static bool IsWordBoundary(string text, int index, int length)
-        {
-            static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c == '_';
-            if (index > 0 && IsWordChar(text[index - 1])) return false;
-            var after = index + length;
-            if (after < text.Length && IsWordChar(text[after])) return false;
-            return true;
-        }
-
         var leaks = new List<string>();
         foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
         {
             var bytes = File.ReadAllBytes(file);
             var rel = Path.GetRelativePath(dir, file);
-            var encodings = new (string Name, string Text)[]
-            {
-                ("UTF-8", Encoding.UTF8.GetString(bytes)),
-                ("UTF-16LE", Encoding.Unicode.GetString(bytes)),
-            };
-
-            foreach (var (encName, text) in encodings)
-            {
-                foreach (var (ruleName, needle, wholeWord) in literals)
-                {
-                    var idx = text.IndexOf(needle, StringComparison.OrdinalIgnoreCase);
-                    while (idx >= 0)
-                    {
-                        if (!wholeWord || IsWordBoundary(text, idx, needle.Length))
-                        {
-                            leaks.Add($"[{ruleName}] {rel} ({encName})");
-                            break;
-                        }
-                        idx = text.IndexOf(needle, idx + 1, StringComparison.OrdinalIgnoreCase);
-                    }
-                }
-
-                if (text.Contains("\\.", StringComparison.Ordinal) || text.Contains("/.", StringComparison.Ordinal))
-                {
-                    if (HiddenToolPathRegex.IsMatch(text))
-                        leaks.Add($"[HiddenToolPath] {rel} ({encName})");
-                }
-            }
+            ScanBytesAndMpdbForLeaks(rel, bytes, literals, leaks);
 
             if (file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
                 file.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
@@ -149,6 +115,240 @@ public class PackagingHardeningTests
         }
 
         return leaks;
+    }
+
+    private const int MaxMpdbUncompressedBytes = 64 * 1024 * 1024;
+
+    private static void ScanBytesAndMpdbForLeaks(
+        string rel,
+        byte[] bytes,
+        List<(string Name, string Needle, bool WholeWord)> literals,
+        List<string> leaks)
+    {
+        ScanRawSpanForLeaks(rel, bytes, literals, mpdbTag: null, leaks);
+
+        var span = bytes.AsSpan();
+        var searchFrom = 0;
+        while (searchFrom <= bytes.Length - 9)
+        {
+            var relIdx = span[searchFrom..].IndexOf("MPDB"u8);
+            if (relIdx < 0)
+                break;
+
+            var pos = searchFrom + relIdx;
+            searchFrom = pos + 1;
+            if (pos + 9 > bytes.Length)
+                break;
+
+            var uncompressedLength = BinaryPrimitives.ReadInt32LittleEndian(span.Slice(pos + 4, 4));
+            if (uncompressedLength <= 0 || uncompressedLength > MaxMpdbUncompressedBytes)
+                continue;
+
+            var decompressed = TryDecompressMpdb(bytes, pos + 8, uncompressedLength);
+            if (decompressed is { Length: > 0 })
+                ScanRawSpanForLeaks(rel, decompressed, literals, mpdbTag: "MPDB", leaks);
+        }
+    }
+
+    private static void ScanRawSpanForLeaks(
+        string rel,
+        ReadOnlySpan<byte> data,
+        List<(string Name, string Needle, bool WholeWord)> literals,
+        string? mpdbTag,
+        List<string> leaks)
+    {
+        var suffix = mpdbTag is null ? string.Empty : $", {mpdbTag}";
+        foreach (var (ruleName, needle, wholeWord) in literals)
+        {
+            if (ContainsUtf8IgnoreCase(data, needle, wholeWord))
+                leaks.Add($"[{ruleName}] {rel} (UTF-8{suffix})");
+            if (ContainsUtf16IgnoreCase(data, needle, wholeWord))
+                leaks.Add($"[{ruleName}] {rel} (UTF-16LE{suffix})");
+        }
+
+        var utf8Text = Encoding.UTF8.GetString(data);
+        if ((utf8Text.Contains("\\.", StringComparison.Ordinal) || utf8Text.Contains("/.", StringComparison.Ordinal)) &&
+            HiddenToolPathRegex.IsMatch(utf8Text))
+        {
+            leaks.Add($"[HiddenToolPath] {rel} (UTF-8{suffix})");
+        }
+
+        var utf16Even = Encoding.Unicode.GetString(data);
+        var utf16Odd = data.Length >= 3 ? Encoding.Unicode.GetString(data[1..]) : string.Empty;
+        if (((utf16Even.Contains("\\.", StringComparison.Ordinal) || utf16Even.Contains("/.", StringComparison.Ordinal)) &&
+             HiddenToolPathRegex.IsMatch(utf16Even)) ||
+            ((utf16Odd.Contains("\\.", StringComparison.Ordinal) || utf16Odd.Contains("/.", StringComparison.Ordinal)) &&
+             HiddenToolPathRegex.IsMatch(utf16Odd)))
+        {
+            leaks.Add($"[HiddenToolPath] {rel} (UTF-16LE{suffix})");
+        }
+    }
+
+    private static byte[]? TryDecompressMpdb(byte[] data, int offset, int expectedLength)
+    {
+        try
+        {
+            using var compressed = new MemoryStream(data, offset, data.Length - offset, writable: false);
+            using var deflate = new DeflateStream(compressed, CompressionMode.Decompress);
+            using var output = new MemoryStream(Math.Min(expectedLength, 65536));
+            Span<byte> buffer = stackalloc byte[8192];
+            var total = 0;
+            int read;
+            while ((read = deflate.Read(buffer)) > 0)
+            {
+                total += read;
+                if (total > MaxMpdbUncompressedBytes)
+                    return null;
+
+                output.Write(buffer[..read]);
+            }
+
+            return output.ToArray();
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException)
+        {
+            return null;
+        }
+    }
+
+    private static bool ContainsUtf8IgnoreCase(ReadOnlySpan<byte> data, string needle, bool wholeWord) =>
+        ContainsEncodedIgnoreCase(data, Encoding.UTF8.GetBytes(needle.ToLowerInvariant()), step: 1, wholeWord);
+
+    private static bool ContainsUtf16IgnoreCase(ReadOnlySpan<byte> data, string needle, bool wholeWord) =>
+        ContainsEncodedIgnoreCase(data, Encoding.Unicode.GetBytes(needle.ToLowerInvariant()), step: 2, wholeWord);
+
+    private static bool IsAsciiWordByte(byte b) =>
+        b is (>= (byte)'0' and <= (byte)'9') or (>= (byte)'A' and <= (byte)'Z') or (>= (byte)'a' and <= (byte)'z') or (byte)'_';
+
+    private static bool ContainsEncodedIgnoreCase(ReadOnlySpan<byte> data, ReadOnlySpan<byte> needleLower, int step, bool wholeWord)
+    {
+        if (needleLower.Length == 0 || data.Length < needleLower.Length) return false;
+        byte f0 = needleLower[0];
+        byte f0Upper = f0 is >= (byte)'a' and <= (byte)'z' ? (byte)(f0 - 32) : f0;
+        var pos = 0;
+        while (pos <= data.Length - needleLower.Length)
+        {
+            var idx = f0 == f0Upper
+                ? data[pos..].IndexOf(f0)
+                : data[pos..].IndexOfAny(f0, f0Upper);
+            if (idx < 0) return false;
+            var candidate = pos + idx;
+            if (candidate + needleLower.Length > data.Length) return false;
+
+            var match = true;
+            for (var j = 1; j < needleLower.Length; j++)
+            {
+                var b = data[candidate + j];
+                if ((step == 1 || (j & 1) == 0) && b is >= (byte)'A' and <= (byte)'Z')
+                    b = (byte)(b + 32);
+                if (b != needleLower[j])
+                {
+                    match = false;
+                    break;
+                }
+            }
+
+            if (match && wholeWord)
+            {
+                var end = candidate + needleLower.Length;
+                bool leftBlocked = step == 1
+                    ? candidate > 0 && IsAsciiWordByte(data[candidate - 1])
+                    : candidate >= 2 && data[candidate - 1] == 0 && IsAsciiWordByte(data[candidate - 2]);
+                bool rightBlocked = step == 1
+                    ? end < data.Length && IsAsciiWordByte(data[end])
+                    : end + 1 < data.Length && data[end + 1] == 0 && IsAsciiWordByte(data[end]);
+                if (leftBlocked || rightBlocked)
+                    match = false;
+            }
+
+            if (match) return true;
+            pos = candidate + 1;
+        }
+        return false;
+    }
+
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1, false)]
+    [InlineData(2, false)]
+    [InlineData(3, false)]
+    [InlineData(0, true)]
+    [InlineData(1, true)]
+    [InlineData(2, true)]
+    [InlineData(3, true)]
+    public void LeakScanner_detects_utf8_and_utf16_paths_at_any_byte_offset(int byteOffset, bool utf16)
+    {
+        const string needle = @"C:\Build\Sample\UserWorkspace\Project";
+        const string planted = @"c:\bUiLd\SaMpLe\UserWorkspace\Project\Src\File.cs";
+        const string clean = @"C:\Other\Clean\Workspace\Item\Src\File.cs";
+
+        var encoding = utf16 ? Encoding.Unicode : Encoding.UTF8;
+        var literals = new List<(string Name, string Needle, bool WholeWord)> { ("SamplePath", needle, false) };
+
+        var leakingHits = new List<string>();
+        ScanBytesAndMpdbForLeaks("sample.dll", BuildPaddedPayload(byteOffset, encoding.GetBytes(planted)), literals, leakingHits);
+        Assert.NotEmpty(leakingHits);
+
+        var cleanHits = new List<string>();
+        ScanBytesAndMpdbForLeaks("sample.dll", BuildPaddedPayload(byteOffset, encoding.GetBytes(clean)), literals, cleanHits);
+        Assert.Empty(cleanHits);
+    }
+
+    [Fact]
+    public void LeakScanner_detects_paths_inside_compressed_MPDB_and_ignores_corrupt_MPDB_markers()
+    {
+        const string needle = @"C:\Build\Sample\UserWorkspace\Project";
+        const string planted = @"c:\bUiLd\SaMpLe\UserWorkspace\Project\Src\File.cs";
+        const string clean = @"C:\Other\Clean\Workspace\Item\Src\File.cs";
+        var literals = new List<(string Name, string Needle, bool WholeWord)> { ("SamplePath", needle, false) };
+
+        Encoding[] encodings = [Encoding.UTF8, Encoding.Unicode];
+        foreach (var encoding in encodings)
+        {
+            var innerLeaking = BuildPaddedPayload(byteOffset: 1, encoding.GetBytes(planted));
+            var outerLeaking = BuildPaddedPayload(byteOffset: 3, BuildMpdbBlock(innerLeaking));
+            var leakingHits = new List<string>();
+            ScanBytesAndMpdbForLeaks("sample.dll", outerLeaking, literals, leakingHits);
+            Assert.NotEmpty(leakingHits);
+
+            var innerClean = BuildPaddedPayload(byteOffset: 1, encoding.GetBytes(clean));
+            var outerClean = BuildPaddedPayload(byteOffset: 3, BuildMpdbBlock(innerClean));
+            var cleanHits = new List<string>();
+            ScanBytesAndMpdbForLeaks("sample.dll", outerClean, literals, cleanHits);
+            Assert.Empty(cleanHits);
+        }
+
+        byte[] corruptHeader = [0x4D, 0x50, 0x44, 0x42, 0xFF, 0xFF, 0xFF, 0x7F, 0x01, 0x02, 0x03, 0x04];
+        byte[] badDeflate = [0x4D, 0x50, 0x44, 0x42, 0x20, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00];
+        var corruptHits = new List<string>();
+        ScanBytesAndMpdbForLeaks("sample.dll", corruptHeader, literals, corruptHits);
+        ScanBytesAndMpdbForLeaks("sample.dll", badDeflate, literals, corruptHits);
+        Assert.Empty(corruptHits);
+    }
+
+    private static byte[] BuildPaddedPayload(int byteOffset, byte[] payload)
+    {
+        var buffer = new byte[byteOffset + payload.Length + 4];
+        for (var i = 0; i < byteOffset; i++)
+            buffer[i] = (byte)(0xA1 + i);
+        payload.CopyTo(buffer, byteOffset);
+        buffer[^4] = 0xDE;
+        buffer[^3] = 0xAD;
+        buffer[^2] = 0x00;
+        buffer[^1] = 0xFF;
+        return buffer;
+    }
+
+    private static byte[] BuildMpdbBlock(byte[] uncompressed)
+    {
+        using var ms = new MemoryStream();
+        ms.Write("MPDB"u8);
+        Span<byte> lenBytes = stackalloc byte[4];
+        BinaryPrimitives.WriteInt32LittleEndian(lenBytes, uncompressed.Length);
+        ms.Write(lenBytes);
+        using (var deflate = new DeflateStream(ms, CompressionLevel.SmallestSize, leaveOpen: true))
+            deflate.Write(uncompressed);
+        return ms.ToArray();
     }
 
     private static void CheckPdbDocumentPath(
