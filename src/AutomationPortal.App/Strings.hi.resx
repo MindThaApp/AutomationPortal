@@ -3823,4 +3823,5 @@
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>क्रैश रिपोर्ट सेटिंग सहेजी नहीं जा सकी</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>आपकी सेटिंग फ़ाइल सहेजी नहीं जा सकी ({0})। अगली बार कोई सेटिंग सहेजते समय Automation Portal फिर प्रयास करेगा।</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>क्रैश रिपोर्ट अभी बंद हैं और अगली शुरुआत में भी बंद रहेंगी, हालाँकि आपकी सेटिंग फ़ाइल अपडेट नहीं की जा सकी ({0})।</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>इस सत्र के लिए क्रैश रिपोर्ट बंद हैं, हालाँकि आपकी सेटिंग्स फ़ाइल ({0}) और अगली शुरुआत के लिए यह विकल्प सहेजा नहीं जा सका।</value></data>
 </root>

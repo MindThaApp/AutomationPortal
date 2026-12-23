@@ -33,26 +33,32 @@ public static class CrashReportCache
         }
     }
 
-    public static void SetOptedOut(string dataRoot, bool optedOut)
+    /// <summary>Updates the local opt-out marker and returns whether the marker is written on disk.</summary>
+    public static bool SetOptedOut(string dataRoot, bool optedOut)
     {
-        if (string.IsNullOrWhiteSpace(dataRoot)) return;
+        if (string.IsNullOrWhiteSpace(dataRoot)) return false;
         try
         {
             var parent = new DirectoryInfo(Path.Combine(dataRoot, Parent));
             var file = new FileInfo(Path.Combine(parent.FullName, OptOutFileName));
             if (optedOut)
             {
-                if (parent.Exists && IsLink(parent)) return;
+                if (parent.Exists && IsLink(parent)) return false;
                 if (!parent.Exists) parent.Create();
-                if (IsLink(parent) || (file.Exists && IsLink(file))) return;
+                if (IsLink(parent) || (file.Exists && IsLink(file))) return false;
                 if (!file.Exists) File.WriteAllText(file.FullName, "off\n");
+                return true;
             }
-            else if (parent.Exists && file.Exists && !IsLink(parent) && !IsLink(file))
+            if (parent.Exists && file.Exists && !IsLink(parent) && !IsLink(file))
             {
                 file.Delete();
             }
+            return false;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 
     /// <summary>Removes the cache folders of older rules. Only their exact names, inside this app's own data folder.</summary>

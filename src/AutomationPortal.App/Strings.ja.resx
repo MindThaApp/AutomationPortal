@@ -3823,4 +3823,5 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>クラッシュレポートの設定を保存できませんでした</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>設定ファイルを保存できませんでした ({0})。次に設定を保存するときに Automation Portal が再試行します。</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>クラッシュレポートは現在オフになっており、次回の起動時もオフのままになりますが、設定ファイルを更新できませんでした ({0})。</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>このセッションではクラッシュ レポートはオフになっていますが、設定ファイル ({0}) と次回起動時の設定を保存できませんでした。</value></data>
 </root>

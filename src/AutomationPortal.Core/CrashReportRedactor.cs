@@ -173,6 +173,7 @@ public class CrashReportRedactor
         }
         var cut = !log && text.Length > _maxTextLength;
         if (cut) text = text[..CutPosition(text)];
+        if (!identifier) text = PreprocessText(text);
         for (var start = 0; start < text.Length;)
         {
             CheckTime();
@@ -224,6 +225,9 @@ public class CrashReportRedactor
         while (cut > 0 && char.IsWhiteSpace(text[cut - 1])) cut--;
         return cut;
     }
+
+    /// <summary>Optional whole-text pass before splitting into lines (skipped for identifiers).</summary>
+    protected virtual string PreprocessText(string text) => text;
 
     /// <summary>Cleans one line (no line breaks in it) into <paramref name="result"/>.</summary>
     protected virtual void CleanLine(string line, bool identifier, StringBuilder result)

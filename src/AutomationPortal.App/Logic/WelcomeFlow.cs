@@ -66,6 +66,27 @@ public sealed class WelcomeFlow
         }
     }
 
+    public static string FormatCrashSaveError(bool on, bool optOutMarkerWritten, string errorMessage) =>
+        on
+            ? Strings.Format("SettingsPage_CrashReports_SaveOnFailed", errorMessage)
+            : optOutMarkerWritten
+                ? Strings.Format("SettingsPage_CrashReports_SaveOffFailed", errorMessage)
+                : Strings.Format("SettingsPage_CrashReports_SaveOffMarkerFailed", errorMessage);
+
+    public static async Task<bool> TryStartRecommendedAsync(
+        bool canChangeCrashChoice,
+        Action<bool> saveSetting,
+        Action<bool>? applyToReporter,
+        Func<Exception, Task> showErrorAsync)
+    {
+        if (!canChangeCrashChoice) return true;
+        Exception? saveError = null;
+        TrySaveCrashChoice(true, saveSetting, applyToReporter, ex => saveError = ex);
+        if (saveError is null) return true;
+        await showErrorAsync(saveError);
+        return false;
+    }
+
     /// <summary>Explicit Controls-rule state snapshot for each step and runtime state of the start-up wizard.</summary>
     public static WelcomeStepSnapshot Describe(int step, bool isRunningSample = false, string? sampleError = null)
     {

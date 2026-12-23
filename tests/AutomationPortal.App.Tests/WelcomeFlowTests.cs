@@ -142,4 +142,56 @@ public class WelcomeFlowTests
             }
         });
     }
+
+    [Fact]
+    public void FormatCrashSaveError_claims_next_start_only_when_marker_was_written()
+    {
+        var withMarker = WelcomeFlow.FormatCrashSaveError(on: false, optOutMarkerWritten: true, errorMessage: "locked");
+        Assert.Contains("will stay off on the next start", withMarker);
+        Assert.Contains("locked", withMarker);
+
+        var withoutMarker = WelcomeFlow.FormatCrashSaveError(on: false, optOutMarkerWritten: false, errorMessage: "locked");
+        Assert.DoesNotContain("will stay off on the next start", withoutMarker);
+        Assert.Contains("locked", withoutMarker);
+    }
+
+    [Fact]
+    public async Task TryStartRecommendedAsync_waits_for_error_and_does_not_finish_when_save_fails()
+    {
+        var errorShown = false;
+        var errorDismissed = new TaskCompletionSource<bool>();
+        var task = WelcomeFlow.TryStartRecommendedAsync(
+            canChangeCrashChoice: true,
+            saveSetting: _ => throw new IOException("settings.json is locked"),
+            applyToReporter: _ => { },
+            showErrorAsync: async ex =>
+            {
+                errorShown = true;
+                Assert.Contains("locked", ex.Message);
+                await errorDismissed.Task;
+            });
+
+        Assert.True(errorShown);
+        Assert.False(task.IsCompleted);
+
+        errorDismissed.SetResult(true);
+        var shouldFinish = await task;
+        Assert.False(shouldFinish);
+    }
+
+    [Fact]
+    public async Task TryStartRecommendedAsync_finishes_when_save_succeeds()
+    {
+        bool? saved = null;
+        var errorShown = false;
+        var shouldFinish = await WelcomeFlow.TryStartRecommendedAsync(
+            canChangeCrashChoice: true,
+            saveSetting: v => saved = v,
+            applyToReporter: _ => { },
+            showErrorAsync: _ => { errorShown = true; return Task.CompletedTask; });
+
+        Assert.True(shouldFinish);
+        Assert.True(saved);
+        Assert.False(errorShown);
+    }
 }

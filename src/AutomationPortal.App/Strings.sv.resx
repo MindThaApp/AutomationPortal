@@ -3823,4 +3823,5 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Det gick inte att spara inställningen för kraschrapporter</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Inställningsfilen kunde inte sparas ({0}). Automation Portal försöker igen nästa gång en inställning sparas.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Kraschrapporter är avstängda nu och förblir avstängda vid nästa start, även om inställningsfilen inte kunde uppdateras ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Kraschrapporter är avstängda för den här sessionen, men det gick inte att spara din inställningsfil ({0}) eller valet för nästa start.</value></data>
 </root>

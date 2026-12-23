@@ -3823,4 +3823,5 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Impossibile salvare l&apos;impostazione dei rapporti sugli arresti anomali</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Impossibile salvare il file delle impostazioni ({0}). Automation Portal riproverà al prossimo salvataggio di un&apos;impostazione.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>I rapporti sugli arresti anomali sono disattivati ora e resteranno disattivati al prossimo avvio, anche se non è stato possibile aggiornare il file delle impostazioni ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>I report sugli arresti anomali sono disattivati per questa sessione, ma non è stato possibile salvare il file delle impostazioni ({0}) né la scelta per il prossimo avvio.</value></data>
 </root>

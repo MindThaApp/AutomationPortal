@@ -3823,4 +3823,5 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>No se pudo guardar el ajuste de informes de errores</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>No se pudo guardar tu archivo de configuración ({0}). Automation Portal lo intentará de nuevo la próxima vez que se guarde un ajuste.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Los informes de errores están desactivados ahora y seguirán desactivados en el próximo inicio, aunque no se pudo actualizar tu archivo de configuración ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Los informes de fallos están desactivados en esta sesión, aunque no se pudo guardar tu archivo de configuración ({0}) ni la opción para el próximo inicio.</value></data>
 </root>

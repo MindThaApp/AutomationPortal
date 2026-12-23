@@ -3823,4 +3823,5 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Nie udało się zapisać ustawienia raportów o awariach</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Nie można zapisać pliku ustawień ({0}). Automation Portal spróbuje ponownie przy następnym zapisie ustawienia.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Raporty o awariach są teraz wyłączone i pozostaną wyłączone przy następnym uruchomieniu, mimo że nie udało się zaktualizować pliku ustawień ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Raporty o awariach są wyłączone w tej sesji, ale nie udało się zapisać pliku ustawień ({0}) ani wyboru dla następnego uruchomienia.</value></data>
 </root>

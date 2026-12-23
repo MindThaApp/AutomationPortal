@@ -3823,4 +3823,5 @@
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>无法保存崩溃报告设置</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>无法保存你的设置文件 ({0})。Automation Portal 将在下次保存设置时重试。</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>崩溃报告现已关闭，并在下次启动时保持关闭，但未能更新你的设置文件 ({0})。</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>本次会话已关闭崩溃报告，但无法保存你的设置文件 ({0}) 及下次启动的选项。</value></data>
 </root>

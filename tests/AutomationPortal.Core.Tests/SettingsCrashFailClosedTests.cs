@@ -254,4 +254,37 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
         Assert.True(nextRun.Current.SendCrashReports);
         Assert.Equal(true, nextRun.Current.CrashReportsChoice);
     }
+
+    [Fact]
+    public void Reports_on_only_in_backup_of_damaged_settings_counts_as_off_and_can_be_turned_on_again()
+    {
+        Directory.CreateDirectory(Paths.RoamingRoot);
+        var backup = new AppSettings
+        {
+            SettingsVersion = AppSettings.CurrentVersion,
+            LibraryFolder = @"D:\UserShortcuts\Library",
+            CrashReportsChoice = true,
+        };
+        File.WriteAllText(Paths.SettingsFile + ".bak", AutomationPortalJson.Serialize(backup, indented: true));
+        File.WriteAllText(Paths.SettingsFile, "{ not json");
+
+        var afterDamage = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.Damaged, afterDamage.LoadProblem);
+        Assert.False(afterDamage.Current.SendCrashReports);
+        Assert.Equal(false, afterDamage.Current.CrashReportsChoice);
+        Assert.True(CrashReportCache.IsOptedOut(Paths.LocalRoot));
+
+        // After recovery, switching crash reports back on works in the normal way and clears the opt-out marker.
+        afterDamage.Update(s =>
+        {
+            s.LibraryUnknown = SettingsLoadProblem.None;
+            s.SendCrashReports = true;
+        });
+
+        Assert.False(CrashReportCache.IsOptedOut(Paths.LocalRoot));
+        var nextRun = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsLoadProblem.None, nextRun.LoadProblem);
+        Assert.True(nextRun.Current.SendCrashReports);
+        Assert.Equal(true, nextRun.Current.CrashReportsChoice);
+    }
 }

@@ -3823,4 +3823,5 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Tidak dapat menyimpan pengaturan laporan kerusakan</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>File pengaturan Anda tidak dapat disimpan ({0}). Automation Portal akan mencoba lagi saat pengaturan berikutnya disimpan.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Laporan kerusakan sudah mati sekarang dan akan tetap mati pada awal berikutnya, meskipun file pengaturan Anda tidak dapat diperbarui ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Laporan kerusakan dimatikan untuk sesi ini, namun file pengaturan Anda ({0}) dan pilihan untuk mulai berikutnya tidak dapat disimpan.</value></data>
 </root>

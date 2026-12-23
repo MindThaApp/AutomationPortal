@@ -1587,4 +1587,5 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Couldn&apos;t save crash report setting</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Your settings file couldn&apos;t be saved ({0}). Automation Portal will try again the next time a setting is saved.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Crash reports are off right now and will stay off on the next start, though your settings file couldn&apos;t be updated ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Crash reports are off for this session, though your settings file ({0}) and the choice for the next start couldn&apos;t be saved.</value></data>
 </root>

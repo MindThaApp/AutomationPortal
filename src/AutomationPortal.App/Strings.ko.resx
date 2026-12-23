@@ -3823,4 +3823,5 @@
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>충돌 보고서 설정을 저장할 수 없습니다</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>설정 파일을 저장할 수 없습니다({0}). 다음에 설정을 저장할 때 Automation Portal이 다시 시도합니다.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>충돌 보고서는 지금 꺼져 있으며 다음 시작 시에도 꺼진 상태로 유지되지만, 설정 파일을 업데이트할 수 없었습니다({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>이 세션에서는 충돌 보고서가 꺼져 있지만, 설정 파일({0})과 다음 시작 시 유지할 선택 사항을 저장할 수 없었습니다.</value></data>
 </root>

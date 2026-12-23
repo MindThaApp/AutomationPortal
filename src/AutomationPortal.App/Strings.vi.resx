@@ -3823,4 +3823,5 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Không thể lưu cài đặt báo cáo sự cố</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Không thể lưu tệp cài đặt của bạn ({0}). Automation Portal sẽ thử lại vào lần lưu cài đặt tiếp theo.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Báo cáo sự cố hiện đang tắt và sẽ vẫn tắt ở lần khởi động tiếp theo, dù không thể cập nhật tệp cài đặt ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Báo cáo sự cố đã tắt cho phiên này, nhưng không thể lưu tệp cài đặt của bạn ({0}) và lựa chọn cho lần khởi động tiếp theo.</value></data>
 </root>

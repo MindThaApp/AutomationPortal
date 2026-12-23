@@ -77,4 +77,22 @@ public sealed class CrashReportCacheTests : IDisposable
 
         Assert.True(File.Exists(file));
     }
+
+    [Fact]
+    public void SetOptedOut_returns_whether_marker_was_written()
+    {
+        Assert.False(CrashReportCache.SetOptedOut("", true));
+        Assert.True(CrashReportCache.SetOptedOut(_root, true));
+        Assert.True(CrashReportCache.IsOptedOut(_root));
+        Assert.True(CrashReportCache.SetOptedOut(_root, true));
+
+        Assert.False(CrashReportCache.SetOptedOut(_root, false));
+        Assert.False(CrashReportCache.IsOptedOut(_root));
+
+        var blockedRoot = Path.Combine(_root, "blocked");
+        Directory.CreateDirectory(blockedRoot);
+        File.WriteAllText(Path.Combine(blockedRoot, "CrashReports"), "not a directory");
+        Assert.False(CrashReportCache.SetOptedOut(blockedRoot, true));
+        Assert.False(CrashReportCache.IsOptedOut(blockedRoot));
+    }
 }

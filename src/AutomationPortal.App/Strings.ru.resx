@@ -3823,4 +3823,5 @@
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Не удалось сохранить настройку отчётов о сбоях</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Не удалось сохранить файл настроек ({0}). Automation Portal повторит попытку при следующем сохранении настроек.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Отчёты о сбоях уже выключены и останутся выключенными при следующем запуске, хотя обновить файл настроек не удалось ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Отчёты о сбоях отключены на этот сеанс, однако не удалось сохранить файл настроек ({0}) и выбор для следующего запуска.</value></data>
 </root>

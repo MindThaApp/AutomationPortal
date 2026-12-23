@@ -3823,4 +3823,5 @@
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>ไม่สามารถบันทึกการตั้งค่ารายงานข้อขัดข้องได้</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>ไม่สามารถบันทึกไฟล์การตั้งค่าของคุณได้ ({0}) Automation Portal จะลองอีกครั้งเมื่อบันทึกการตั้งค่าครั้งถัดไป</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>รายงานข้อขัดข้องปิดอยู่ตอนนี้และจะยังคงปิดอยู่เมื่อเริ่มต้นครั้งถัดไป แม้ว่าจะไม่สามารถอัปเดตไฟล์การตั้งค่าของคุณได้ ({0})</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>รายงานข้อขัดข้องปิดอยู่สำหรับเซสชันนี้ แต่ไม่สามารถบันทึกไฟล์การตั้งค่าของคุณ ({0}) และตัวเลือกสำหรับการเริ่มต้นครั้งถัดไปได้</value></data>
 </root>

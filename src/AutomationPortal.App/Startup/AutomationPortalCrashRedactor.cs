@@ -17,10 +17,11 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
     public const string NameToken = "<name>";
     public new const string SecretToken = "<secret>";
 
-    private static readonly SearchValues<char> QuoteOpeners = SearchValues.Create("'\"\u2018\u201C");
+    private static readonly SearchValues<char> QuoteOpeners =
+        SearchValues.Create("'\"\u2018\u201C\u201E\u201A\u201D\u00AB\u2039\u300C\u300E");
 
     // Bare extensions the app deals with that the shared document list does not include.
-    private static readonly HashSet<string> ExtraExtensions = new(["ps1", "bat", "cmd", "autoportal"], StringComparer.OrdinalIgnoreCase);
+    private static readonly HashSet<string> ExtraExtensions = new(["ps1", "bat", "cmd", "autoportal", "flowmate", "py", "vbs", "psm1"], StringComparer.OrdinalIgnoreCase);
 
     public static IReadOnlySet<string> ExtraFileExtensions => ExtraExtensions;
 
@@ -43,6 +44,8 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
 
     protected override bool IsDocumentExtension(string extension) =>
         base.IsDocumentExtension(extension) || ExtraExtensions.Contains(extension);
+
+    protected override string PreprocessText(string text) => MaskQuoted(text);
 
     protected override void CleanLine(string line, bool identifier, StringBuilder result)
     {
@@ -87,6 +90,7 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
         {
             var c = text[i];
             char close;
+            var altClose = '\0';
             if (c == '\'')
             {
                 if (i > 0 && IsQuoteBarrier(text[i - 1], includeSingleQuote: true)) continue;
@@ -105,16 +109,47 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
             {
                 close = '\u201D';
             }
+            else if (c == '\u201E')
+            {
+                close = '\u201C';
+                altClose = '\u201D';
+            }
+            else if (c == '\u201A')
+            {
+                close = '\u2018';
+            }
+            else if (c == '\u201D')
+            {
+                close = '\u201D';
+            }
+            else if (c == '\u00AB')
+            {
+                close = '\u00BB';
+            }
+            else if (c == '\u2039')
+            {
+                close = '\u203A';
+            }
+            else if (c == '\u300C')
+            {
+                close = '\u300D';
+            }
+            else if (c == '\u300E')
+            {
+                close = '\u300F';
+            }
             else
             {
                 continue;
             }
 
+            var isApostropheClose = close is '\'' or '\u2019';
             var end = text.Length;
             for (var j = i + 1; j < text.Length; j++)
             {
-                if (text[j] != close) continue;
-                if (j + 1 < text.Length && (IsWordChar(text[j + 1]) || text[j + 1] == close)) continue;
+                var ch = text[j];
+                if (ch != close && !(altClose != '\0' && ch == altClose)) continue;
+                if (j + 1 < text.Length && ((isApostropheClose && IsWordChar(text[j + 1])) || text[j + 1] == ch)) continue;
                 end = j + 1;
                 break;
             }
@@ -142,7 +177,7 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
     [GeneratedRegex(@"\b(?:https?|ftp|wss?|file|mailto)://(?:[^\s""'<>]|<path>)+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex UrlPattern();
 
-    [GeneratedRegex(@"(?<![\w.<>\\/\-])[\w\-()]+(?<ext>\.(?:ps1|bat|cmd|autoportal))(?![\w])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<![\w.<>\\/\-])[\w\-()]+(?<ext>\.(?:ps1|bat|cmd|autoportal|flowmate|py|vbs|psm1))(?![\w])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex ExtraBareFileName();
 
     [GeneratedRegex(@"\bBearer\s+(?!<secret>)(?:<token>|[A-Za-z0-9._~+/\-]+=*)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

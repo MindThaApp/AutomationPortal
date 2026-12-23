@@ -3823,4 +3823,5 @@
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>無法儲存當機報告設定</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>無法儲存你的設定檔 ({0})。Automation Portal 將在下次儲存設定時重試。</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>當機報告現已關閉，並在下次啟動時保持關閉，但無法更新你的設定檔 ({0})。</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>本次工作階段已關閉當機報告，但無法儲存你的設定檔 ({0}) 及下次啟動的選項。</value></data>
 </root>

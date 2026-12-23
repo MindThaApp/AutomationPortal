@@ -75,8 +75,8 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             var backup = c.Problem == SettingsLoadProblem.Damaged ? LastBackup() : null;
             var optedOut = CrashReportCache.IsOptedOut(_paths.LocalRoot) || backup?.CrashReportsChoice == false;
-            // After a damaged settings file, an unknown crash-report choice counts as OFF.
-            bool? crashChoice = optedOut ? false : c.Problem == SettingsLoadProblem.Damaged ? backup?.CrashReportsChoice ?? false : null;
+            // After a damaged settings file, an unknown crash-report choice (including an ON value only in .bak) counts as OFF.
+            bool? crashChoice = optedOut || c.Problem == SettingsLoadProblem.Damaged ? false : null;
             if (crashChoice == false) CrashReportCache.SetOptedOut(_paths.LocalRoot, true);
             return new AppSettings
             {

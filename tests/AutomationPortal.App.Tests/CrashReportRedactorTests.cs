@@ -113,6 +113,10 @@ public sealed class CrashReportRedactorTests
     [InlineData("Could not run backup-anna.bat", "backup|anna")]
     [InlineData("Could not run deploy-anna.cmd", "deploy|anna")]
     [InlineData("Could not import Anna-Taxes.autoportal", "Anna|Taxes")]
+    [InlineData("Could not import Anna-Taxes.flowmate", "Anna|Taxes")]
+    [InlineData("Could not run export-anna.py", "export|anna")]
+    [InlineData("Could not run cleanup-anna.vbs", "cleanup|anna")]
+    [InlineData("Could not import helpers-anna.psm1", "helpers|anna")]
     [InlineData("Could not run My Secret.ps1", "Secret")]
     public void Bare_app_and_script_filenames_are_redacted(string input, string secrets)
     {
@@ -123,9 +127,12 @@ public sealed class CrashReportRedactorTests
         Assert.Equal(text, Redactor().Redact(text));
 
         // Also verify ScrubExtras directly handles the app's extra bare file names.
-        var extras = AutomationPortalCrashRedactor.ScrubExtras("Could not run payroll-anna.ps1");
-        Assert.DoesNotContain("payroll", extras, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("<file>.ps1", extras);
+        foreach (var ext in new[] { "ps1", "bat", "cmd", "autoportal", "flowmate", "py", "vbs", "psm1" })
+        {
+            var extras = AutomationPortalCrashRedactor.ScrubExtras($"Could not run payroll-anna.{ext}");
+            Assert.DoesNotContain("payroll", extras, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains($"<file>.{ext}", extras);
+        }
     }
 
     [Fact]
@@ -137,19 +144,61 @@ public sealed class CrashReportRedactorTests
             "png", "jpg", "jpeg", "gif", "bmp", "webp", "heic", "tif", "tiff", "svg",
             "zip", "7z", "rar", "mp3", "mp4", "m4a", "wav", "mkv", "avi", "mov",
             "json", "xml", "htm", "html", "log", "ini", "lnk",
-            "ps1", "bat", "cmd", "autoportal",
+            "ps1", "bat", "cmd", "autoportal", "flowmate", "py", "vbs", "psm1",
         ];
 
         var missingFromShared = mainExtensions
             .Where(ext => !CrashPrivacy.CrashReportRedactor.SharedDocumentExtensions.Contains(ext))
             .ToArray();
 
-        Assert.Equal(["ps1", "bat", "cmd", "autoportal"], missingFromShared);
+        Assert.Equal(["ps1", "bat", "cmd", "autoportal", "flowmate", "py", "vbs", "psm1"], missingFromShared);
         Assert.All(missingFromShared, ext => Assert.Contains(ext, AutomationPortalCrashRedactor.ExtraFileExtensions));
 
         var covered = new HashSet<string>(CrashPrivacy.CrashReportRedactor.SharedDocumentExtensions, StringComparer.OrdinalIgnoreCase);
         covered.UnionWith(AutomationPortalCrashRedactor.ExtraFileExtensions);
         Assert.All(mainExtensions, ext => Assert.Contains(ext, covered));
+    }
+
+    [Theory]
+    [InlineData("Ordner \u201EKestrel Vault\u201C nicht gefunden", "Kestrel|Vault", "Ordner <name> nicht gefunden")]
+    [InlineData("Ordner \u201AAmber Ledger\u2018 nicht gefunden", "Amber|Ledger", "Ordner <name> nicht gefunden")]
+    [InlineData("Dossier \u00AB Cobalt Annex \u00BB introuvable", "Cobalt|Annex", "Dossier <name> introuvable")]
+    [InlineData("Dossier \u00AB\u00A0Cobalt Annex\u00A0\u00BB introuvable", "Cobalt|Annex", "Dossier <name> introuvable")]
+    [InlineData("\u041F\u0430\u043F\u043A\u0430 \u00ABFjord Depot\u00BB \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430", "Fjord|Depot", "\u041F\u0430\u043F\u043A\u0430 <name> \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430")]
+    [InlineData("Folder \u201ECedar Alcove\u201D nie istnieje", "Cedar|Alcove", "Folder <name> nie istnieje")]
+    [InlineData("Mappen \u201DLinden Nook\u201D hittades inte", "Linden|Nook", "Mappen <name> hittades inte")]
+    [InlineData("\u30D5\u30A9\u30EB\u30C0\u300CQuarry Shelf\u300D\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093", "Quarry|Shelf", "\u30D5\u30A9\u30EB\u30C0<name>\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093")]
+    [InlineData("\u8CC7\u6599\u593E\u300EHarbor Crate\u300F\u627E\u4E0D\u5230", "Harbor|Crate", "\u8CC7\u6599\u593E<name>\u627E\u4E0D\u5230")]
+    [InlineData("Ordner \u2039Bramble Loft\u203A fehlt", "Bramble|Loft", "Ordner <name> fehlt")]
+    [InlineData("Dossier \u2039 Pebble Shed \u203A manquant", "Pebble|Shed", "Dossier <name> manquant")]
+    public void Quoted_names_in_app_languages_are_redacted(string input, string secrets, string expected)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(expected, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("Shortcut \u201EKestrel Vault\nsecond secret\r\nthird secret", "Kestrel|Vault|second|third")]
+    [InlineData("Shortcut \u201AAmber Ledger\nmore secret", "Amber|Ledger|more|secret")]
+    [InlineData("Dossier \u00AB Cobalt Annex\nsecond secret", "Cobalt|Annex|second|secret")]
+    [InlineData("Mappen \u201DLinden Nook\nsecond secret", "Linden|Nook|second|secret")]
+    [InlineData("\u30D5\u30A9\u30EB\u30C0\u300CQuarry Shelf\nsecond secret", "Quarry|Shelf|second|secret")]
+    [InlineData("\u8CC7\u6599\u593E\u300EHarbor Crate\nsecond secret", "Harbor|Crate|second|secret")]
+    [InlineData("Ordner \u2039Bramble Loft\nsecond secret", "Bramble|Loft|second|secret")]
+    [InlineData("Shortcut 'Pebble Shed\nsecond secret", "Pebble|Shed|second|secret")]
+    [InlineData("Shortcut \"Pebble Shed\r\nsecond secret", "Pebble|Shed|second|secret")]
+    public void Unclosed_quotes_run_to_end_of_text_across_line_breaks(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.NameToken, text);
+        Assert.DoesNotContain("\n", text);
+        Assert.DoesNotContain("\r", text);
+        Assert.Equal(text, Redactor().Redact(text));
     }
 
     [Fact]

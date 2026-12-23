@@ -3823,4 +3823,5 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Kan instelling voor crashrapporten niet opslaan</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Uw instellingenbestand kon niet worden opgeslagen ({0}). Automation Portal probeert het opnieuw wanneer er weer een instelling wordt opgeslagen.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Crashrapporten staan nu uit en blijven uit bij de volgende start, al kon uw instellingenbestand niet worden bijgewerkt ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Crashrapporten staan uit voor deze sessie, maar je instellingenbestand ({0}) en de keuze voor de volgende start konden niet worden opgeslagen.</value></data>
 </root>

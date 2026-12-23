@@ -3823,4 +3823,5 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Impossible d&apos;enregistrer le paramètre des rapports de plantage</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Votre fichier de paramètres n&apos;a pas pu être enregistré ({0}). Automation Portal réessaiera lors du prochain enregistrement d&apos;un paramètre.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Les rapports de plantage sont désactivés dès maintenant et le resteront au prochain démarrage, bien que votre fichier de paramètres n&apos;ait pas pu être mis à jour ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Les rapports de plantage sont désactivés pour cette session, mais votre fichier de paramètres ({0}) et le choix pour le prochain démarrage n&apos;ont pas pu être enregistrés.</value></data>
 </root>

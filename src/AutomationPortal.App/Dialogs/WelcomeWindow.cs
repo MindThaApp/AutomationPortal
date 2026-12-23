@@ -36,7 +36,7 @@ public sealed class WelcomeWindow : FluentWindow
     private readonly ScrollViewer _scroll = new();
     private System.Windows.Controls.Primitives.ToggleButton? _crash;
     private UIElement? _tryInput;
-    private bool _finished, _accepted;
+    private bool _finished, _accepted, _startingRecommended, _suppressCrashSave;
 
     public WelcomeWindow(AppHost host)
     {
@@ -159,7 +159,7 @@ public sealed class WelcomeWindow : FluentWindow
 
         // Esc always means Skip, even while a text box has the focus.
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Finish(false); e.Handled = true; } };
-        Closed += (_, _) => { SaveCrashChoice(showError: false); _closed.TrySetResult(_finished && _accepted); };
+        Closed += (_, _) => { SaveCrashChoiceSync(showError: false); _closed.TrySetResult(_finished && _accepted); };
         Loaded += (_, _) => ShowStep(null);
         DialogMotion.Attach(this);
     }
@@ -190,15 +190,35 @@ public sealed class WelcomeWindow : FluentWindow
     }
 
     /// <summary>Ticks the recommended starters, turns crash reports on and finishes.</summary>
-    private void StartRecommended()
+    private async void StartRecommended()
     {
-        var picks = FirstRun.RecommendedIndexes(_starters.Select(s => s.Item.FilePath).ToList());
-        for (var i = 0; i < _starters.Count; i++) _starters[i].Box.IsChecked = picks.Contains(i);
-        if (_crash is not null && _crash.IsEnabled) _crash.IsChecked = true;
-        Finish(true);
+        if (_finished || _startingRecommended) return;
+        _startingRecommended = true;
+        try
+        {
+            var picks = FirstRun.RecommendedIndexes(_starters.Select(s => s.Item.FilePath).ToList());
+            for (var i = 0; i < _starters.Count; i++) _starters[i].Box.IsChecked = picks.Contains(i);
+            if (_crash is not null && _crash.IsEnabled)
+            {
+                _suppressCrashSave = true;
+                try { _crash.IsChecked = true; }
+                finally { _suppressCrashSave = false; }
+                var canFinish = await WelcomeFlow.TryStartRecommendedAsync(
+                    canChangeCrashChoice: true,
+                    v => _host.Settings.Update(x => x.SendCrashReports = v),
+                    v => Startup.CrashReporting.Current?.Update(v),
+                    ex => ShowSaveCrashErrorAsync(on: true, ex));
+                if (!canFinish) return;
+            }
+            Finish(true);
+        }
+        finally
+        {
+            _startingRecommended = false;
+        }
     }
 
-    private void SaveCrashChoice(bool showError = true)
+    private void SaveCrashChoiceSync(bool showError = true)
     {
         if (_crash is null || !_crash.IsEnabled) return;
         var on = _crash.IsChecked == true;
@@ -210,11 +230,16 @@ public sealed class WelcomeWindow : FluentWindow
             {
                 AppLog.Write("Save crash choice: " + ex.Message);
                 if (!showError) return;
-                var message = on
-                    ? Strings.Format("SettingsPage_CrashReports_SaveOnFailed", ex.Message)
-                    : Strings.Format("SettingsPage_CrashReports_SaveOffFailed", ex.Message);
-                _ = Prompts.MessageAsync(this, Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"), message);
+                _ = ShowSaveCrashErrorAsync(on, ex);
             });
+    }
+
+    private Task ShowSaveCrashErrorAsync(bool on, Exception ex)
+    {
+        AppLog.Write("Save crash choice: " + ex.Message);
+        var markerWritten = !on && CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+        var message = WelcomeFlow.FormatCrashSaveError(on, markerWritten, ex.Message);
+        return Prompts.MessageAsync(this, Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"), message);
     }
 
     // Text sizes follow the in-app text size setting, on top of Windows text scaling ---------------------------------
@@ -666,29 +691,43 @@ public sealed class WelcomeWindow : FluentWindow
                     AutomationProperties.SetHelpText(keepOff, Strings.Get("SettingsPage_CrashReports_KeepOffNextStart_Tip"));
                     keepOff.Click += (_, _) =>
                     {
-                        CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+                        var markerWritten = CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+                        if (!markerWritten && _host.Settings.LoadProblem != SettingsLoadProblem.None)
+                        {
+                            Startup.CrashReporting.Current?.Update(false);
+                            _ = Prompts.MessageAsync(
+                                this,
+                                Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"),
+                                WelcomeFlow.FormatCrashSaveError(false, false, Strings.Get("SettingsPage_CrashReports_Reason_CantRead")));
+                            return;
+                        }
+                        var saved = true;
                         WelcomeFlow.TrySaveCrashChoice(
                             false,
                             v => _host.Settings.Update(x => x.SendCrashReports = v),
                             v => Startup.CrashReporting.Current?.Update(v),
                             ex =>
                             {
+                                saved = false;
                                 AppLog.Write("Save crash choice: " + ex.Message);
                                 _ = Prompts.MessageAsync(
                                     this,
                                     Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"),
-                                    Strings.Format("SettingsPage_CrashReports_SaveOffFailed", ex.Message));
+                                    WelcomeFlow.FormatCrashSaveError(false, markerWritten, ex.Message));
                             });
-                        keepOff.Visibility = Visibility.Collapsed;
-                        reasonBlock.Text = blockedReason + " " + Strings.Get("SettingsPage_CrashReports_KeptOffNextStart");
+                        if (markerWritten || saved)
+                        {
+                            keepOff.Visibility = Visibility.Collapsed;
+                            reasonBlock.Text = blockedReason + " " + Strings.Get("SettingsPage_CrashReports_KeptOffNextStart");
+                        }
                     };
                     text.Children.Add(keepOff);
                 }
             }
             AutomationProperties.SetName(_crash, Strings.Get("Welcome2_CrashTitle"));
             AutomationProperties.SetAutomationId(_crash, "WelcomeCrashReports");
-            _crash.Checked += (_, _) => SaveCrashChoice(showError: !_finished);
-            _crash.Unchecked += (_, _) => SaveCrashChoice(showError: !_finished);
+            _crash.Checked += (_, _) => { if (!_suppressCrashSave) SaveCrashChoiceSync(showError: !_finished); };
+            _crash.Unchecked += (_, _) => { if (!_suppressCrashSave) SaveCrashChoiceSync(showError: !_finished); };
             Grid.SetColumn(_crash, 2);
             row.Children.Add(_crash);
             panel.Children.Add(Card(row, new Thickness(0, 12, 0, 0)));

@@ -882,9 +882,8 @@ public partial class SettingsPage : UserControl, IAppPage
             ex =>
             {
                 AppLog.Write("Save crash choice: " + ex.Message);
-                var message = on
-                    ? Strings.Format("SettingsPage_CrashReports_SaveOnFailed", ex.Message)
-                    : Strings.Format("SettingsPage_CrashReports_SaveOffFailed", ex.Message);
+                var markerWritten = !on && CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+                var message = WelcomeFlow.FormatCrashSaveError(on, markerWritten, ex.Message);
                 _ = Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"), message);
             });
         ApplyState();
@@ -893,7 +892,17 @@ public partial class SettingsPage : UserControl, IAppPage
     private void OnKeepCrashReportsOff(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
-        CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+        var markerWritten = CrashReportCache.SetOptedOut(_host.Paths.LocalRoot, true);
+        if (!markerWritten && _host.Settings.LoadProblem != SettingsLoadProblem.None)
+        {
+            Startup.CrashReporting.Current?.Update(false);
+            _ = Prompts.MessageAsync(
+                Owner,
+                Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"),
+                WelcomeFlow.FormatCrashSaveError(false, false, Strings.Get("SettingsPage_CrashReports_Reason_CantRead")));
+            ApplyState();
+            return;
+        }
         WelcomeFlow.TrySaveCrashChoice(
             false,
             v => _host.Settings.Update(s => s.SendCrashReports = v),
@@ -904,7 +913,7 @@ public partial class SettingsPage : UserControl, IAppPage
                 _ = Prompts.MessageAsync(
                     Owner,
                     Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"),
-                    Strings.Format("SettingsPage_CrashReports_SaveOffFailed", ex.Message));
+                    WelcomeFlow.FormatCrashSaveError(false, markerWritten, ex.Message));
             });
         ApplyState();
     }

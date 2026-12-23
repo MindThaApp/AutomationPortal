@@ -3823,4 +3823,5 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Einstellung für Absturzberichte konnte nicht gespeichert werden</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Ihre Einstellungsdatei konnte nicht gespeichert werden ({0}). Automation Portal versucht es beim nächsten Speichern einer Einstellung erneut.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Absturzberichte sind jetzt aus und bleiben auch beim nächsten Start aus, auch wenn Ihre Einstellungsdatei nicht aktualisiert werden konnte ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Absturzberichte sind für diese Sitzung aus, Ihre Einstellungsdatei ({0}) und die Wahl für den nächsten Start konnten jedoch nicht gespeichert werden.</value></data>
 </root>

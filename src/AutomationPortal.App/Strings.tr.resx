@@ -3823,4 +3823,5 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Kilitlenme raporu ayarı kaydedilemedi</value></data>
   <data name="SettingsPage_CrashReports_SaveOnFailed" xml:space="preserve"><value>Ayar dosyanız kaydedilemedi ({0}). Automation Portal bir sonraki ayar kaydedildiğinde yeniden deneyecek.</value></data>
   <data name="SettingsPage_CrashReports_SaveOffFailed" xml:space="preserve"><value>Kilitlenme raporları şu anda kapalı ve bir sonraki başlangıçta da kapalı kalacak, ancak ayar dosyanız güncellenemedi ({0}).</value></data>
+  <data name="SettingsPage_CrashReports_SaveOffMarkerFailed" xml:space="preserve"><value>Kilitlenme raporları bu oturum için kapalı, ancak ayar dosyanız ({0}) ve sonraki başlangıç tercihi kaydedilemedi.</value></data>
 </root>
