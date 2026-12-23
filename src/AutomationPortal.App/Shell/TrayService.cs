@@ -64,6 +64,8 @@ public sealed class TrayService : IDisposable
         catch (Exception ex) { AppLog.Write("Tray icon create failed: " + ex.Message); }
         _onSettingsChanged = (_, _) => { if (!_disposed && !_host.IsExiting) _host.Dispatcher.BeginInvoke(UpdateTooltip); };
         _host.Settings.Changed += _onSettingsChanged;
+        // The first open after a switch shows the menu that was already there, so it is made again when high contrast changes.
+        AutomationPortal.Editor.HighContrast.Changed += RefreshMenu;
         _host.Runs.StateChanged += OnRunStateChanged;
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
         _timer.Tick += (_, _) => { ResumeIfDue(); UpdateTooltip(); };
@@ -214,7 +216,8 @@ public sealed class TrayService : IDisposable
         {
             var shortcut = pinned.First(x => x.Id == id);
             var mi = Add(menu, shortcut.Name, Icons.Parse(shortcut.Icon), () => _host.Runs.Toggle(shortcut, AutomationPortal.Core.RunSource.Library));
-            mi.Icon = new SymbolIcon(Icons.Parse(shortcut.Icon)) { Foreground = Palette.Solid(shortcut.Color) };
+            // In high contrast the icon takes the row's text colour, so it stays readable on the highlighted row too.
+            if (!AutomationPortal.Editor.HighContrast.Active) mi.Icon = new SymbolIcon(Icons.Parse(shortcut.Icon)) { Foreground = Palette.Solid(shortcut.Color) };
         }
         if (model.ShowMorePinned)
             Add(menu, Strings.Get("TrayService_MorePinned"), SymbolRegular.Pin24, () => _host.ShowFromTray(new NavTarget(AppPage.Pinned)));
@@ -257,6 +260,7 @@ public sealed class TrayService : IDisposable
     public void Dispose()
     {
         _disposed = true;
+        AutomationPortal.Editor.HighContrast.Changed -= RefreshMenu;
         _timer?.Stop();
         if (_onSettingsChanged is not null)
         {

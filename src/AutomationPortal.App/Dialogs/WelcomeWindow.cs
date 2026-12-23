@@ -359,8 +359,9 @@ public sealed class WelcomeWindow : FluentWindow
         AutomationProperties.SetName(grid, Strings.Get("Welcome2_HeroName"));
 
         var disc = new Ellipse { Width = 136, Height = 136, StrokeThickness = 1 };
-        if (hc) { disc.Fill = SystemColors.WindowBrush; disc.Stroke = SystemColors.WindowTextBrush; }
-        else { disc.SetResourceReference(Shape.FillProperty, "DsCardBrush"); disc.SetResourceReference(Shape.StrokeProperty, "DsStrokeLipBrush"); }   // the stronger control stroke keeps the disc visible on the light surface
+        // Resource keys only: they hold the system colours in high contrast, and the picture follows when it is switched while the window is open.
+        disc.SetResourceReference(Shape.FillProperty, "DsCardBrush");
+        disc.SetResourceReference(Shape.StrokeProperty, "DsStrokeLipBrush");   // the stronger control stroke keeps the disc visible on the light surface
         grid.Children.Add(disc);
 
         var ring = new Canvas { Width = size, Height = size };
@@ -400,8 +401,7 @@ public sealed class WelcomeWindow : FluentWindow
             Stretch = Stretch.Uniform, Width = 58, Height = 70, StrokeLineJoin = PenLineJoin.Round,
             RenderTransformOrigin = new Point(0.5, 0.5),
         };
-        if (hc) bolt.Fill = SystemColors.HighlightBrush;
-        else bolt.SetResourceReference(Shape.FillProperty, "DsAccentBrush");
+        bolt.SetResourceReference(Shape.FillProperty, "DsAccentBrush");
         var pop = new ScaleTransform(1, 1);
         bolt.RenderTransform = pop;
         grid.Children.Add(bolt);

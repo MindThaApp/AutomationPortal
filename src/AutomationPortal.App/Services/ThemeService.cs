@@ -90,6 +90,7 @@ public sealed class ThemeService
                 if (!HighContrast.Active && fw is not Dialogs.CommandPaletteWindow && fw.WindowBackdropType != BackdropFor(_material))
                     fw.WindowBackdropType = BackdropFor(_material);
                 WindowBackgroundManager.UpdateBackground(fw, theme.Value, HighContrast.Backdrop(fw.WindowBackdropType));
+                HighContrast.KeepMaterialVisible(fw);
             }
         }
         catch (Exception) { /* window not shown yet; the backdrop is applied when it is */ }

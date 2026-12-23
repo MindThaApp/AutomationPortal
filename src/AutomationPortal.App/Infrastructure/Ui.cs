@@ -43,11 +43,12 @@ public static class Ui
         var chip = new Border
         {
             Width = size, Height = size, CornerRadius = AutomationPortal.Editor.Radius.Card,
-            Child = new SymbolIcon(Icons.Parse(iconName)) { FontSize = iconSize, Foreground = AutomationPortal.Editor.HighContrast.OnChip, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Child = new SymbolIcon(Icons.Parse(iconName)) { FontSize = iconSize, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
         chip.SetResourceReference(Border.CornerRadiusProperty, "DsRadiusCard");
-        if (AutomationPortal.Editor.HighContrast.Active) chip.Background = SystemColors.HighlightBrush;
-        else chip.SetResourceReference(Border.BackgroundProperty, Palette.CategoryResourceKey(colorKey));
+        // Both keys hold the selection pair in high contrast, so a square that is already on screen follows the setting both ways.
+        chip.SetResourceReference(Border.BackgroundProperty, Palette.CategoryResourceKey(colorKey));
+        ((SymbolIcon)chip.Child).SetResourceReference(IconElement.ForegroundProperty, "FlowChipForeground");
         return chip;
     }
 

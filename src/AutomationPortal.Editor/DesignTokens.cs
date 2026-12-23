@@ -20,11 +20,22 @@ public static class DesignTokens
     {
         if (_attached) return;
         _attached = true;
+        ShowTooltipsOnDisabledControls();
         var merged = app.Resources.MergedDictionaries;
         if (!merged.Any(d => IsNamed(d, "Tokens")))
             merged.Add(new ResourceDictionary { Source = new Uri(Folder + "Tokens.xaml", UriKind.Absolute) });
         Apply(app);
         ApplicationThemeManager.Changed += (_, _) => Apply(app);
+    }
+
+    private static bool _disabledTooltips;
+
+    /// <summary>A disabled button says in its tooltip why it is off, and WPF hides tooltips of disabled controls unless told otherwise: told here once, for every control.</summary>
+    private static void ShowTooltipsOnDisabledControls()
+    {
+        if (_disabledTooltips) return;
+        _disabledTooltips = true;
+        System.Windows.Controls.ToolTipService.ShowOnDisabledProperty.OverrideMetadata(typeof(System.Windows.Controls.Control), new FrameworkPropertyMetadata(true));
     }
 
     /// <summary>Which token set is in force right now.</summary>
@@ -37,13 +48,48 @@ public static class DesignTokens
         var merged = app.Resources.MergedDictionaries;
         var set = CurrentSet;
         var current = merged.FirstOrDefault(d => d.Source is { } s && s.OriginalString.Contains("/Tokens.", StringComparison.Ordinal) && !IsNamed(d, "Tokens"));
-        if (current is null || !IsNamed(current, "Tokens." + set))
+        var highContrast = set == "HighContrast";
+        var colors = highContrast ? HighContrast.Colors : null;
+        if (current is null || !IsNamed(current, "Tokens." + set) || colors != _highContrastColors)
         {
+            var next = new ResourceDictionary { Source = new Uri(Folder + "Tokens." + set + ".xaml", UriKind.Absolute) };
+            if (colors is not null) HighContrastTheme.AddTo(next, app, colors);
+            merged.Add(next);
             if (current is not null) merged.Remove(current);
-            merged.Add(new ResourceDictionary { Source = new Uri(Folder + "Tokens." + set + ".xaml", UriKind.Absolute) });
+            _highContrastColors = colors;
         }
-        ApplyAccent(app, set == "HighContrast");
+        SetLibraryAccentAside(app, highContrast);
+        ApplyAccent(app, highContrast);
     }
+
+    /// <summary>The system colours the high contrast set in force was built with, or null outside high contrast: another contrast theme needs a new set.</summary>
+    private static HighContrastColors? _highContrastColors;
+
+    private static readonly Dictionary<string, object> AccentSetAside = new();
+
+    /// <summary>
+    /// The library writes its accent straight into the application's resources, over every merged dictionary, each time the theme is applied.
+    /// In high contrast those entries are taken out, so the system colours below them show; they come back when it is switched off.
+    /// </summary>
+    private static void SetLibraryAccentAside(Application app, bool highContrast)
+    {
+        var r = app.Resources;
+        if (highContrast)
+        {
+            foreach (var key in HighContrastTheme.AccentKeys)
+            {
+                if (!IsOwn(r, key)) continue;
+                AccentSetAside[key] = r[key];
+                r.Remove(key);
+            }
+            return;
+        }
+        foreach (var (key, value) in AccentSetAside) if (!IsOwn(r, key)) r[key] = value;
+        AccentSetAside.Clear();
+    }
+
+    /// <summary>True when the dictionary itself holds the key, not one merged into it.</summary>
+    private static bool IsOwn(ResourceDictionary r, string key) => r.Keys.OfType<string>().Contains(key);
 
     private static bool IsNamed(ResourceDictionary d, string name) =>
         d.Source is { } s && s.OriginalString.EndsWith("/" + name + ".xaml", StringComparison.Ordinal);

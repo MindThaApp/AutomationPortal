@@ -436,7 +436,7 @@ public class RenderedFitTests
         {
             var at = xaml.IndexOf($"<ComboBox x:Name=\"{name}\"", StringComparison.Ordinal);
             Assert.True(at > 0, name);
-            Assert.Contains("Style=\"{StaticResource ChoiceBox}\"", xaml.Substring(at, xaml.IndexOf('>', at) - at));
+            Assert.Contains("Style=\"{DynamicResource ChoiceBox}\"", xaml.Substring(at, xaml.IndexOf('>', at) - at));
         }
     }
 }

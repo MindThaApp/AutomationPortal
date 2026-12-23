@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
+using Microsoft.Win32;
 using Wpf.Ui.Controls;
 
 namespace AutomationPortal.Editor;
@@ -12,6 +13,12 @@ public static class HighContrast
 
     /// <summary>For tests: treats high contrast as on or off without changing Windows. Null follows Windows.</summary>
     internal static bool? Override { get; set; }
+
+    /// <summary>For tests: the system colours to use instead of the ones Windows uses now.</summary>
+    internal static HighContrastColors? ColorsOverride { get; set; }
+
+    /// <summary>The system colours high contrast is drawn with.</summary>
+    public static HighContrastColors Colors => ColorsOverride ?? HighContrastColors.Current;
 
     /// <summary>Raised on the UI thread after the Windows high contrast setting changes.</summary>
     public static event Action? Changed;
@@ -27,6 +34,9 @@ public static class HighContrast
 
     /// <summary>The resource the window background follows in high contrast: the system window colour (Tokens.HighContrast.xaml).</summary>
     public const string WindowBackgroundKey = "ApplicationBackgroundBrush";
+
+    /// <summary>The resource the window border follows in high contrast: the system text colour.</summary>
+    public const string WindowBorderKey = "DsStrokeBrush";
 
     /// <summary>
     /// Translucent materials (Mica, acrylic) go solid in high contrast and come back when it is switched off.
@@ -54,8 +64,11 @@ public static class HighContrast
             else if (MadeSolid.TryGetValue(window, out _))
             {
                 MadeSolid.Remove(window);
+                window.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                window.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
                 if (window.WindowBackdropType != WindowBackdropType.None && WindowBackdrop.RemoveBackground(window))
                     WindowBackdrop.ApplyBackdrop(window, window.WindowBackdropType);
+                KeepMaterialVisible(window);
             }
         }
         catch (Exception ex)
@@ -64,12 +77,25 @@ public static class HighContrast
         }
     }
 
+    /// <summary>
+    /// The library makes a window see-through for its material only as a "current value" over a fixed light or dark background. Windows' own theme
+    /// message, which arrives late when high contrast is switched off, drops current values, and the fixed colour then covers the material.
+    /// A window that is see-through now is made so for good (until the library or high contrast sets its background again).
+    /// </summary>
+    public static void KeepMaterialVisible(FluentWindow window)
+    {
+        if (window.Background is SolidColorBrush { Color.A: 0 }) window.Background = Brushes.Transparent;
+    }
+
     private static void Solidify(FluentWindow window)
     {
         try
         {
             if (window.WindowBackdropType != WindowBackdropType.None) WindowBackdrop.RemoveBackdrop(window);
             window.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, WindowBackgroundKey);
+            // Shadows are off and every window is the same solid colour: a line in the text colour marks where a pop-up or dialog ends.
+            window.SetResourceReference(System.Windows.Controls.Control.BorderBrushProperty, WindowBorderKey);
+            window.BorderThickness = new Thickness(1);
         }
         catch (Exception ex)
         {
@@ -89,6 +115,12 @@ public static class HighContrast
             if (e.PropertyName != nameof(SystemParameters.HighContrast)) return;
             app.Dispatcher.BeginInvoke(() => { Apply(); Changed?.Invoke(); });
         };
+        // The system colours can arrive after the setting itself, and one contrast theme can be exchanged for another without the setting changing.
+        SystemEvents.UserPreferenceChanged += (_, e) =>
+        {
+            if (e.Category is UserPreferenceCategory.Color or UserPreferenceCategory.Accessibility or UserPreferenceCategory.General or UserPreferenceCategory.VisualStyle)
+                app.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, FollowColors);
+        };
     }
 
     /// <summary>Fill behind a coloured chip: the category colour normally, the selection colour in high contrast.</summary>
@@ -99,11 +131,21 @@ public static class HighContrast
 
     /// <summary>A drop shadow for a pop-up or card, or nothing in high contrast (shadows are off there).</summary>
     public static System.Windows.Media.Effects.Effect? Shadow(double blur, double depth, double opacity) =>
-        Active ? null : new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = blur, ShadowDepth = depth, Opacity = opacity, Color = Colors.Black };
+        Active ? null : new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = blur, ShadowDepth = depth, Opacity = opacity, Color = System.Windows.Media.Colors.Black };
+
+    private static HighContrastColors? _applied;
+
+    private static void FollowColors()
+    {
+        if (!Active || _applied == Colors) return;
+        Apply();
+        Changed?.Invoke();
+    }
 
     private static void Apply()
     {
         if (_app is null) return;
+        _applied = Active ? Colors : null;
         DesignTokens.Apply(_app);
         foreach (var w in _app.Windows) if (w is FluentWindow fw) ApplyBackdrop(fw);
         var r = _app.Resources;

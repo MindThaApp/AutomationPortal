@@ -76,7 +76,7 @@
                         <TextBlock Text="{local:Str SettingsPage_ChooseLightOrDark}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="ThemeBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnThemeChanged" AutomationProperties.Name="{local:Str SettingsPage_Theme_Name}">
+                <ComboBox x:Name="ThemeBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnThemeChanged" AutomationProperties.Name="{local:Str SettingsPage_Theme_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_SameAsWindows}" Tag="System" />
                     <ComboBoxItem Content="{local:Str SettingsPage_Light}" Tag="Light" />
                     <ComboBoxItem Content="{local:Str SettingsPage_Dark}" Tag="Dark" />
@@ -89,7 +89,7 @@
                         <TextBlock Text="{local:Str SettingsPage_AccentColour_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="AccentBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_AccentColour_Name}">
+                <ComboBox x:Name="AccentBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_AccentColour_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_AccentJade}" Tag="Jade" />
                     <ComboBoxItem Content="{local:Str SettingsPage_WindowsAccent}" Tag="Windows" />
                     <ComboBoxItem Content="{local:Str SettingsPage_AccentBlue}" Tag="Blue" />
@@ -111,7 +111,7 @@
                         <TextBlock Text="{local:Str SettingsPage_WindowBackground_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="MaterialBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_WindowBackground_Name}">
+                <ComboBox x:Name="MaterialBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_WindowBackground_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_Mica}" Tag="Mica" />
                     <ComboBoxItem Content="{local:Str SettingsPage_Acrylic}" Tag="Acrylic" />
                     <ComboBoxItem Content="{local:Str SettingsPage_Solid}" Tag="Solid" />
@@ -124,7 +124,7 @@
                         <TextBlock Text="{local:Str SettingsPage_Corners_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="CornerBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Corners_Name}">
+                <ComboBox x:Name="CornerBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Corners_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_CornersRounded}" Tag="Rounded" />
                     <ComboBoxItem Content="{local:Str SettingsPage_CornersSquare}" Tag="Square" />
                     <ComboBoxItem Content="{local:Str SettingsPage_CornersExtraRound}" Tag="ExtraRound" />
@@ -137,7 +137,7 @@
                         <TextBlock Text="{local:Str SettingsPage_Density_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="DensityBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Density_Name}">
+                <ComboBox x:Name="DensityBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Density_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_DensityCompact}" Tag="Compact" />
                     <ComboBoxItem Content="{local:Str SettingsPage_DensityStandard}" Tag="Standard" />
                     <ComboBoxItem Content="{local:Str SettingsPage_DensityComfortable}" Tag="Comfortable" />
@@ -150,7 +150,7 @@
                         <TextBlock Text="{local:Str SettingsPage_TextSize_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="TextSizeBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TextSize_Name}" />
+                <ComboBox x:Name="TextSizeBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TextSize_Name}" />
             </ui:CardControl>
             <ui:CardControl Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Flash24}">
                 <ui:CardControl.Header>
@@ -159,7 +159,7 @@
                         <TextBlock Text="{local:Str SettingsPage_Motion_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="MotionBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Motion_Name}">
+                <ComboBox x:Name="MotionBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_Motion_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_MotionFollow}" Tag="FollowWindows" />
                     <ComboBoxItem Content="{local:Str SettingsPage_MotionReduced}" Tag="Reduced" />
                     <ComboBoxItem Content="{local:Str SettingsPage_MotionOff}" Tag="Off" />
@@ -172,7 +172,7 @@
                         <TextBlock Text="{local:Str SettingsPage_TileLook_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="TileLookBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileLook_Name}">
+                <ComboBox x:Name="TileLookBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileLook_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_TileCards}" Tag="Cards" />
                     <ComboBoxItem Content="{local:Str SettingsPage_TileCompact}" Tag="Compact" />
                 </ComboBox>
@@ -184,7 +184,7 @@
                         <TextBlock Text="{local:Str SettingsPage_TileSize_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="TileSizeBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileSize_Name}">
+                <ComboBox x:Name="TileSizeBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileSize_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_TileSmall}" Tag="Small" />
                     <ComboBoxItem Content="{local:Str SettingsPage_TileMedium}" Tag="Medium" />
                     <ComboBoxItem Content="{local:Str SettingsPage_TileLarge}" Tag="Large" />
@@ -197,7 +197,7 @@
                         <TextBlock Text="{local:Str SettingsPage_TileColour_Desc}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ComboBox x:Name="TileColourBox" Style="{StaticResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileColour_Name}">
+                <ComboBox x:Name="TileColourBox" Style="{DynamicResource ChoiceBox}" Width="220" SelectionChanged="OnAppearanceChanged" AutomationProperties.Name="{local:Str SettingsPage_TileColour_Name}">
                     <ComboBoxItem Content="{local:Str SettingsPage_TileColourFamily}" Tag="Family" />
                     <ComboBoxItem Content="{local:Str SettingsPage_TileColourMine}" Tag="MyColours" />
                 </ComboBox>
