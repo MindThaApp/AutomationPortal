@@ -214,7 +214,8 @@ public sealed partial class AppHost : IDisposable
     /// <summary>Runs only while settings.json can't be opened, so what was changed meanwhile is saved, and the line in Settings goes, soon after it can be.</summary>
     private void RetrySettings()
     {
-        if (Settings is JsonSettingsStore store) store.SaveWaiting();
+        if (_dataRemoved) { _settingsRetry?.Stop(); return; }
+        Logic.WaitingSettings.Save(Settings, _dataRemoved);
         if (Settings.Current.FileNotice != SettingsFileNotice.CantOpen) _settingsRetry?.Stop();
     }
 
@@ -224,7 +225,7 @@ public sealed partial class AppHost : IDisposable
         try
         {
             _settingsRetry?.Stop();
-            if (Settings is JsonSettingsStore store && !store.SaveWaiting())
+            if (!Logic.WaitingSettings.Save(Settings, _dataRemoved))
                 AppLog.Write("Settings: changes made in this run are lost, because the settings file still couldn't be opened or written at exit.");
         }
         catch (Exception ex) { AppLog.Write("Settings: the last save at exit: " + ex.Message); }

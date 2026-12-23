@@ -24,12 +24,16 @@ public sealed partial class AppHost
         }
     }
 
+    /// <summary>"Remove links and data" has completed, so changes that still wait must not write a new settings.json. Ends when the user puts the links back.</summary>
+    private volatile bool _dataRemoved;
+
     /// <summary>True after "Remove links", until the user puts them back.</summary>
     public bool LinksAreOff => Settings.Current.ShellLinksOff;
 
     /// <summary>Turns links, the file type, the right-click menu and Send to back on, as if the app had just been installed.</summary>
     public void RestoreLinks()
     {
+        _dataRemoved = false;   // the app is in use again
         Settings.Update(s => s.ShellLinksOff = false);
         if (Shell is WindowsShellIntegration w) w.Suspended = false;
         Shell.EnsureRegistered();
@@ -50,6 +54,7 @@ public sealed partial class AppHost
         var wasPaused = (Settings.Current.AutomationsPaused, Settings.Current.AutomationsPausedUntil);
         void Undo()
         {
+            _dataRemoved = false;
             if (Shell is WindowsShellIntegration wu) wu.Suspended = Settings.Current.ShellLinksOff;
             try { Settings.Update(s => (s.AutomationsPaused, s.AutomationsPausedUntil) = wasPaused); }
             catch (Exception ex) { AppLog.Write("Remove data: couldn't restore the automation pause: " + ex.Message); }
@@ -76,6 +81,7 @@ public sealed partial class AppHost
         }
         if (result.Completed)
         {
+            _dataRemoved = true;
             try { Shell.UnregisterAll(); }
             catch (Exception ex) { AppLog.Write("Remove links: " + ex.Message); }
         }
