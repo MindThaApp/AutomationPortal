@@ -109,10 +109,11 @@ public sealed partial class AppHost : IDisposable
             AppLog.FilePath = Path.Combine(basePaths.LogsFolder, "app.log");
 
         UiThread = new DispatcherUiThread(Dispatcher);
-        Settings = new JsonSettingsStore(basePaths);
+        var store = new JsonSettingsStore(basePaths);
+        store.SaveFailed += StartSettingsRetry;
+        Settings = store;
         if (LogSettingsProblem() && Logic.SettingsFileLine.For(Settings.Current.FileNotice) is { } line) StoreDiagnostics.Report(line);
-        if (Settings.Current.FileNotice == SettingsFileNotice.CantOpen)
-            _settingsRetry = new DispatcherTimer(TimeSpan.FromSeconds(10), DispatcherPriority.Background, (_, _) => RetrySettings(), Dispatcher);
+        if (Settings.Current.FileNotice == SettingsFileNotice.CantOpen) StartSettingsRetry();
         Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);
@@ -211,12 +212,27 @@ public sealed partial class AppHost : IDisposable
         return true;
     }
 
-    /// <summary>Runs only while settings.json can't be opened, so what was changed meanwhile is saved, and the line in Settings goes, soon after it can be.</summary>
+    /// <summary>
+    /// Runs only while settings.json can't be opened or a change couldn't be saved, so what waits is saved, and the line in Settings goes,
+    /// soon after it can be. Call from any thread; does nothing when it runs already.
+    /// </summary>
+    private void StartSettingsRetry() => Dispatcher.BeginInvoke(() =>
+    {
+        if (_dataRemoved || _removingData || _settingsRetry is { IsEnabled: true }) return;
+        if (_settingsRetry is null)
+        {
+            _settingsRetry = new DispatcherTimer(DispatcherPriority.Background, Dispatcher);
+            _settingsRetry.Tick += (_, _) => RetrySettings();
+        }
+        _settingsRetry.Interval = Logic.WaitingSettings.FirstWait;
+        _settingsRetry.Start();
+    });
+
     private void RetrySettings()
     {
-        if (_dataRemoved) { _settingsRetry?.Stop(); return; }
-        Logic.WaitingSettings.Save(Settings, _dataRemoved);
-        if (Settings.Current.FileNotice != SettingsFileNotice.CantOpen) _settingsRetry?.Stop();
+        if (_settingsRetry is not { } timer) return;
+        if (Logic.WaitingSettings.TryAgain(Settings, _dataRemoved || _removingData, timer.Interval) is { } wait) timer.Interval = wait;
+        else timer.Stop();
     }
 
     /// <summary>The last try at exit for changes that couldn't be saved.</summary>

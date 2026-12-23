@@ -69,6 +69,35 @@ public sealed class WaitingSettingsTests : IDisposable
     }
 
     [Fact]
+    public void The_tries_go_on_until_the_file_could_be_written_too()
+    {
+        var paths = WithSettings();
+        JsonSettingsStore store;
+        using (new FileStream(paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            store = new JsonSettingsStore(paths);
+            Assert.Equal(WaitingSettings.FirstWait, WaitingSettings.TryAgain(store, false, WaitingSettings.FirstWait));   // nothing waits, but the line in Settings has to go
+            store.Update(s => s.HideStartHere = true);
+            Assert.Equal(WaitingSettings.FirstWait, WaitingSettings.TryAgain(store, false, WaitingSettings.FirstWait));
+        }
+        using (new FileStream(paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            var wait = WaitingSettings.TryAgain(store, false, WaitingSettings.FirstWait);
+            Assert.Equal(SettingsFileNotice.None, store.Current.FileNotice);   // it could be read
+            Assert.Equal(WaitingSettings.FirstWait * 2, wait);
+            for (var i = 0; i < 10; i++) wait = WaitingSettings.TryAgain(store, false, wait!.Value);
+            Assert.Equal(WaitingSettings.LongestWait, wait);
+            Assert.Null(WaitingSettings.TryAgain(store, dataRemoved: true, WaitingSettings.FirstWait));
+        }
+        Assert.Equal(new[] { "settings.json" }, Directory.GetFiles(paths.RoamingRoot, "settings.json*").Where(f => !f.EndsWith(".bak")).Select(Path.GetFileName));
+        Assert.False(new JsonSettingsStore(paths).Current.HideStartHere);
+
+        Assert.Null(WaitingSettings.TryAgain(store, false, WaitingSettings.LongestWait));
+        Assert.True(new JsonSettingsStore(paths).Current.HideStartHere);
+        Assert.Null(WaitingSettings.TryAgain(store, false, WaitingSettings.FirstWait));
+    }
+
+    [Fact]
     public void Another_error_in_what_is_noted_at_the_start_is_not_hidden()
     {
         var store = new JsonSettingsStore(WithSettings());

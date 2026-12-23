@@ -84,6 +84,52 @@ public sealed class SettingsChangesKeptTests : IDisposable
     }
 
     [Fact]
+    public void A_change_that_could_not_be_saved_is_announced_once_and_the_tries_after_it_are_silent()
+    {
+        File.WriteAllText(SettingsFile, Good);
+        var store = Restarted();
+        int failed = 0, changed = 0;
+        store.SaveFailed += () => failed++;
+        store.Changed += (_, _) => changed++;
+        using (new FileStream(SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.NotNull(Record.Exception(() => store.Update(s => s.HideStartHere = true)));
+            Assert.Equal(1, failed);
+            for (var i = 0; i < 3; i++) Assert.False(store.SaveWaiting());
+            Assert.Equal(1, failed);
+            Assert.Equal(0, changed);
+        }
+        Assert.True(store.SaveWaiting());
+        store.Update(s => s.KeepRunningInTray = false);
+        Assert.Equal(1, failed);
+        Assert.True(Restarted().Current.HideStartHere);
+    }
+
+    [Fact]
+    public void Tries_on_a_damaged_file_that_still_has_no_copy_are_silent()
+    {
+        File.WriteAllText(SettingsFile, Damaged);
+        var canCopy = false;
+        var store = WithoutCopies(() => canCopy);
+        store.Update(s => s.HideStartHere = true);
+        int changed = 0, decided = 0;
+        store.Changed += (_, _) => changed++;
+        store.CrashReportsDecided += _ => decided++;
+        for (var i = 0; i < 3; i++) Assert.False(store.SaveWaiting());
+        Assert.Equal((0, 0), (changed, decided));
+        Assert.Equal(SettingsFileNotice.NotSaved, store.Current.FileNotice);
+        Assert.True(store.Current.HideStartHere);
+        Assert.Equal(Damaged, File.ReadAllText(SettingsFile));
+
+        canCopy = true;
+        Assert.True(store.SaveWaiting());
+        Assert.Equal(1, changed);
+        Assert.Equal(Damaged, File.ReadAllText(Assert.Single(Copies())));
+        Assert.True(Restarted().Current.HideStartHere);
+        Assert.False(Restarted().Current.SendCrashReports);
+    }
+
+    [Fact]
     public void The_try_at_exit_does_not_wait()
     {
         File.WriteAllText(SettingsFile, Good);

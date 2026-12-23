@@ -64,6 +64,12 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// </summary>
     public event Action<bool>? CrashReportsDecided;
 
+    /// <summary>
+    /// A change couldn't be saved although settings.json could be read, so it waits in memory for <see cref="SaveWaiting"/>. Comes on the
+    /// thread that made the change, outside the store's lock, before the error reaches the caller.
+    /// </summary>
+    public event Action? SaveFailed;
+
     private AppSettings Load(Reading how)
     {
         var settings = LoadFile(how);
@@ -342,6 +348,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     private void Apply(Action<AppSettings>? change)
     {
         AppSettings? tell = null;
+        var failed = false;
         try
         {
             lock (_gate)
@@ -362,17 +369,24 @@ public sealed class JsonSettingsStore : ISettingsStore
                 finally { if (readAgain || _current.SendCrashReports != reportsWere) CrashReportsDecided?.Invoke(_current.SendCrashReports); }
                 if (_unsaved && !_unreadable)
                 {
+                    failed = true;
                     Save(_current);
+                    failed = false;
                     _unsaved = false;
                 }
                 if (change is not null) tell = _current;
             }
         }
-        finally { if (tell is not null) Changed?.Invoke(this, tell); }
+        finally
+        {
+            if (failed && change is not null) SaveFailed?.Invoke();
+            if (tell is not null) Changed?.Invoke(this, tell);
+        }
     }
 
     /// <summary>
-    /// Loads settings.json again and makes the waiting changes on what it holds. False when it is still locked: then everything stays as it is.
+    /// Loads settings.json again and makes the waiting changes on what it holds. False when it is still locked: then everything stays as it is,
+    /// and the same when a try without a new change finds it still damaged and not copied, so that such tries can go on without a word.
     /// The choice couldn't be read before, so reading it now doesn't turn crash reports on: only the user's own choice, which is then among
     /// those changes, does that in this run. A stored "off" is a plain off. A stored "on" stays in the file and counts from the next start.
     /// After a start with a locked file they stay off until the next start. Reports that are on already, because the choice in a damaged file
@@ -382,6 +396,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         var again = Load(how);
         if (_found == Found.Locked) return false;
+        if (how == Reading.Once && HasNoCopy(again) && again.FileNotice == _current.FileNotice) return false;
         if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
         else if (!_current.SendCrashReports && again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: not false }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
         foreach (var change in _waiting)

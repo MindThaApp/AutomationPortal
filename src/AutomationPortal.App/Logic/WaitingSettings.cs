@@ -3,7 +3,7 @@ using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Logic;
 
-/// <summary>The tries, every few seconds and at exit, to save changes that wait because settings.json couldn't be opened or written.</summary>
+/// <summary>The tries, every so often and at exit, to save changes that wait because settings.json couldn't be opened or written.</summary>
 public static class WaitingSettings
 {
     /// <summary>
@@ -12,6 +12,26 @@ public static class WaitingSettings
     /// </summary>
     public static bool Save(ISettingsStore settings, bool dataRemoved) =>
         dataRemoved || settings is not JsonSettingsStore store || store.SaveWaiting();
+
+    /// <summary>How long the first try waits, and every try while settings.json can't be opened.</summary>
+    public static readonly TimeSpan FirstWait = TimeSpan.FromSeconds(10);
+    /// <summary>The longest wait between two tries.</summary>
+    public static readonly TimeSpan LongestWait = TimeSpan.FromMinutes(5);
+
+    /// <summary>
+    /// One try of the retry timer. Returns how long to wait for the next one, or null when the timer can stop: the file can be opened, and
+    /// nothing waits any more. A file that can be read but not written may stay so for long (read-only, disk full), and each try writes to
+    /// the disk, so those waits get longer.
+    /// </summary>
+    /// <param name="waited">The wait before this try.</param>
+    public static TimeSpan? TryAgain(ISettingsStore settings, bool dataRemoved, TimeSpan waited)
+    {
+        if (dataRemoved) return null;
+        var saved = Save(settings, dataRemoved);
+        if (settings.Current.FileNotice == SettingsFileNotice.CantOpen) return FirstWait;
+        if (saved) return null;
+        return waited * 2 < LongestWait ? waited * 2 : LongestWait;
+    }
 
     /// <summary>
     /// For what the app notes by itself while it starts: a settings.json that can't be written must not stop that. The change counts for this
