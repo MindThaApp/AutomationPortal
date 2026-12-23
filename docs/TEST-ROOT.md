@@ -39,4 +39,4 @@ Items a test recycles go to a folder inside the run's own folder instead; that s
 Some tests are skipped unless switched on by hand:
 
 - `AUTOMATIONPORTAL_TEST_REAL_BIN=1`: tests that use the real Recycle Bin, or make a drive letter for a moment.
-- `AP_REAL_SCREEN_TESTS=1`: tests that use the real screen, keyboard shortcuts and hooks, or read what is open, installed or saved on the PC.
+- `AP_REAL_SCREEN_TESTS=1`: tests that use the real screen, keyboard shortcuts and hooks, or read what is open, playing, installed or saved on the PC, or the network it is on.

@@ -38,7 +38,7 @@ public class LiveTests
         Assert.NotNull(all.AsDictionary()!.Get("Plugged In").AsBool());
     }
 
-    [Fact]
+    [RealSessionFact("Reads the network the PC is on")]
     public async Task Network_details_say_whether_we_are_online()
     {
         using var host = new TestHost();
@@ -136,7 +136,7 @@ public class LiveTests
         Assert.All(layout.Windows, w => { Assert.True(w.Width > 0 && w.Height > 0); Assert.Contains(w.State, new[] { "normal", "maximized", "minimized" }); });
     }
 
-    [Fact]
+    [RealSessionFact("Reads what is playing on the PC")]
     public async Task Now_playing_answers_even_when_nothing_plays()
     {
         using var host = new TestHost();
