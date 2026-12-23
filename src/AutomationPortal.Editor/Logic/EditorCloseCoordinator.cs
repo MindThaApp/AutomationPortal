@@ -11,8 +11,8 @@ internal static class EditorCloseCoordinator
         bool forceClosing,
         bool isShuttingDown,
         Action commitName,
-        bool hasUnkeptDraft,
-        bool hasUnsavedChanges,
+        Func<bool> hasUnkeptDraft,
+        Func<bool> hasUnsavedChanges,
         bool isRunning,
         bool isRecording,
         Func<bool> saveNow,
@@ -24,45 +24,44 @@ internal static class EditorCloseCoordinator
         Func<bool> askStopRunning)
     {
         commitName();
+        var unkeptDraft = hasUnkeptDraft();
+        var unsavedChanges = hasUnsavedChanges();
         if (forceClosing || isShuttingDown)
         {
-            if (hasUnkeptDraft) discardUnsaved();
+            if (unkeptDraft) discardUnsaved();
             stopRun();
-            if (hasUnsavedChanges && !hasUnkeptDraft) saveNow();
+            if (unsavedChanges && !unkeptDraft) saveNow();
             return false;
         }
 
-        if (hasUnkeptDraft)
+        var shouldDiscard = false;
+        if (unkeptDraft)
         {
             switch (askDraft())
             {
                 case EditorUnsavedAction.Cancel:
                     return true;
                 case EditorUnsavedAction.CloseWithoutSaving:
-                    discardUnsaved();
-                    if ((isRunning || isRecording) && !askStopRunning()) return true;
-                    stopRun();
-                    return false;
+                    shouldDiscard = true;
+                    break;
                 case EditorUnsavedAction.Save:
                     if (!saveNow())
                     {
                         tellSaveFailed();
                         return true;
                     }
-                    if ((isRunning || isRecording) && !askStopRunning()) return true;
-                    stopRun();
-                    return false;
+                    break;
             }
         }
-
-        if (hasUnsavedChanges && !saveNow())
+        else if (unsavedChanges && !saveNow())
         {
             if (askSaveFailed() != EditorUnsavedAction.CloseWithoutSaving) return true;
-            discardUnsaved();
+            shouldDiscard = true;
         }
 
         if ((isRunning || isRecording) && !askStopRunning()) return true;
 
+        if (shouldDiscard) discardUnsaved();
         stopRun();
         return false;
     }

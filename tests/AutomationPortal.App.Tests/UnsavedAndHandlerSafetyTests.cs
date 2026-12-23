@@ -324,4 +324,215 @@ public sealed class UnsavedAndHandlerSafetyTests : IDisposable
         Assert.True(discardProceed);
         Assert.True(discarded);
     }
+
+    private static string RepoRoot()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            if (Directory.Exists(Path.Combine(dir.FullName, "src", "AutomationPortal.App"))) return dir.FullName;
+        throw new InvalidOperationException("Repository root not found.");
+    }
+
+    [Fact]
+    public void Library_folder_change_and_recovery_defer_settings_update_until_restart_confirmed()
+    {
+        var root = RepoRoot();
+        var settingsPage = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Pages", "SettingsPage.xaml.cs"));
+        var recovery = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Services", "LibraryRecovery.cs"));
+
+        var changeIdx = settingsPage.IndexOf("private async Task ChangeLibraryAsync", StringComparison.Ordinal);
+        Assert.True(changeIdx >= 0);
+        var changeBody = settingsPage[changeIdx..settingsPage.IndexOf("internal enum LibraryTarget", changeIdx, StringComparison.Ordinal)];
+        Assert.DoesNotContain("_host.Settings.Update(", changeBody[..changeBody.IndexOf("_host.Restart(", StringComparison.Ordinal)]);
+        Assert.Contains("beforeRestart:", changeBody);
+
+        var useIdx = recovery.IndexOf("public static async Task UseFolderAsync", StringComparison.Ordinal);
+        var useEnd = recovery.IndexOf("public static async Task UseAnywayAsync", useIdx, StringComparison.Ordinal);
+        var useBody = recovery[useIdx..useEnd];
+        Assert.DoesNotContain("host.Settings.Update(", useBody[..useBody.IndexOf("host.Restart(", StringComparison.Ordinal)]);
+        Assert.Contains("beforeRestart:", useBody);
+
+        var newIdx = recovery.IndexOf("public static async Task StartNewAsync", StringComparison.Ordinal);
+        var newEnd = recovery.IndexOf("private static async Task<bool> CantSaveSettingsAsync", newIdx, StringComparison.Ordinal);
+        var newBody = recovery[newIdx..newEnd];
+        Assert.DoesNotContain("host.Settings.Update(", newBody[..newBody.IndexOf("host.Restart(", StringComparison.Ordinal)]);
+        Assert.Contains("beforeRestart:", newBody);
+    }
+
+    [Fact]
+    public void AppHost_launch_and_RequestExitAsync_catch_log_and_show_every_error()
+    {
+        var root = RepoRoot();
+        var launch = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.Launch.cs"));
+        var importIdx = launch.IndexOf("internal async Task ImportFromFileAsync", StringComparison.Ordinal);
+        var importEnd = launch.IndexOf("private Task<ImportResult?> ReviewPipeImportAsync", importIdx, StringComparison.Ordinal);
+        var importBody = launch[importIdx..importEnd];
+        Assert.DoesNotContain("IsOperationalFailure", importBody);
+        Assert.Contains("catch (Exception ex)", importBody);
+
+        var host = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.cs"));
+        var reqIdx = host.IndexOf("private async Task RequestExitAsync", StringComparison.Ordinal);
+        var reqEnd = host.IndexOf("private static async Task<ExitPromptChoice> ConfirmStopAndQuitAsync", reqIdx, StringComparison.Ordinal);
+        var reqBody = host[reqIdx..reqEnd];
+        Assert.Contains("catch (Exception ex)", reqBody);
+    }
+
+    [Fact]
+    public void SnippetsPage_OnDelete_does_not_stop_pending_save_timer_before_delete_succeeds()
+    {
+        var root = RepoRoot();
+        var snippets = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Pages", "SnippetsPage.xaml.cs"));
+        var onDeleteIdx = snippets.IndexOf("private async void OnDelete", StringComparison.Ordinal);
+        var onDeleteEnd = snippets.IndexOf("private void ShowEditor", onDeleteIdx, StringComparison.Ordinal);
+        var onDeleteBody = snippets[onDeleteIdx..onDeleteEnd];
+        Assert.DoesNotContain("delete: () => { _saveTimer.Stop();", onDeleteBody);
+        Assert.Contains("DeleteWithPendingEditAsync", onDeleteBody);
+    }
+
+    [Fact]
+    public async Task Restart_library_folder_change_commits_only_after_exit_is_confirmed()
+    {
+        var paths = AutomationPortalPaths.ForRoot(_root);
+        var oldFolder = Path.Combine(_root, "OldLib");
+        var newFolder = Path.Combine(_root, "NewLib");
+        var store = new JsonSettingsStore(paths);
+        store.Update(s => s.LibraryFolder = oldFolder);
+
+        // 1. Cancel on exit prompt leaves old folder in memory and on disk
+        var cancelProceed = await AppExitCoordinator.ConfirmExitAsync(
+            () => new[] { "Open Editor" },
+            () => Array.Empty<string>(),
+            _ => Task.FromResult(ExitPromptChoice.Cancel),
+            () => (true, Array.Empty<(string, string)>()),
+            () => { },
+            _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                store.Update(s => s.LibraryFolder = newFolder);
+                return Task.FromResult(true);
+            });
+        Assert.False(cancelProceed);
+        Assert.Equal(oldFolder, store.Current.LibraryFolder);
+        Assert.Equal(oldFolder, new JsonSettingsStore(paths).Current.LibraryFolder);
+
+        // 2. Failed save on exit also leaves old folder in memory and on disk
+        var saveFailProceed = await AppExitCoordinator.ConfirmExitAsync(
+            () => new[] { "Open Editor" },
+            () => Array.Empty<string>(),
+            _ => Task.FromResult(ExitPromptChoice.Save),
+            () => (false, new[] { ("Open Editor", "locked") }),
+            () => { },
+            _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                store.Update(s => s.LibraryFolder = newFolder);
+                return Task.FromResult(true);
+            });
+        Assert.False(saveFailProceed);
+        Assert.Equal(oldFolder, store.Current.LibraryFolder);
+        Assert.Equal(oldFolder, new JsonSettingsStore(paths).Current.LibraryFolder);
+
+        // 3. Locked settings file during commit fails cleanly and does not discard or proceed
+        var discarded = false;
+        using (new FileStream(paths.SettingsFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var commitFailProceed = await AppExitCoordinator.ConfirmExitAsync(
+                () => new[] { "Open Editor" },
+                () => Array.Empty<string>(),
+                _ => Task.FromResult(ExitPromptChoice.CloseWithoutSaving),
+                () => (true, Array.Empty<(string, string)>()),
+                () => discarded = true,
+                _ => Task.CompletedTask,
+                commitConfirmedExitAsync: () =>
+                {
+                    try { store.Update(s => s.LibraryFolder = newFolder); return Task.FromResult(true); }
+                    catch (IOException) { return Task.FromResult(false); }
+                });
+            Assert.False(commitFailProceed);
+            Assert.False(discarded);
+        }
+        Assert.Equal(oldFolder, store.Current.LibraryFolder);
+        Assert.Equal(oldFolder, new JsonSettingsStore(paths).Current.LibraryFolder);
+
+        // 4. Confirmed exit writes the new library folder and discards unsaved work when chosen
+        var confirmedProceed = await AppExitCoordinator.ConfirmExitAsync(
+            () => new[] { "Open Editor" },
+            () => Array.Empty<string>(),
+            _ => Task.FromResult(ExitPromptChoice.CloseWithoutSaving),
+            () => (true, Array.Empty<(string, string)>()),
+            () => discarded = true,
+            _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                store.Update(s => s.LibraryFolder = newFolder);
+                return Task.FromResult(true);
+            });
+        Assert.True(confirmedProceed);
+        Assert.True(discarded);
+        Assert.Equal(newFolder, store.Current.LibraryFolder);
+        Assert.Equal(newFolder, new JsonSettingsStore(paths).Current.LibraryFolder);
+    }
+
+    [Fact]
+    public async Task ReportErrorAsync_logs_and_shows_every_exception_type()
+    {
+        var logged = new List<Exception>();
+        var shown = new List<string>();
+        foreach (var ex in new Exception[]
+        {
+            new LibraryException("library failure"),
+            new InvalidOperationException("unexpected state"),
+            new System.Text.Json.JsonException("bad json"),
+        })
+        {
+            await PageActionGuards.ReportErrorAsync(
+                ex,
+                e => logged.Add(e),
+                msg => { shown.Add(msg); return Task.CompletedTask; });
+        }
+
+        Assert.Equal(3, logged.Count);
+        Assert.Equal(new[] { "library failure", "unexpected state", "bad json" }, shown);
+    }
+
+    [Fact]
+    public async Task SnippetsPage_DeleteWithPendingEditAsync_keeps_pending_edit_when_delete_fails()
+    {
+        var paths = AutomationPortalPaths.ForRoot(_root);
+        using var lib = new JsonShortcutLibrary(paths, ActionRegistry.CreateWithBuiltIns(), watch: false);
+        var snippet = new Snippet { Abbreviation = ";keep", Text = "Original", Enabled = true };
+        lib.SaveSnippet(snippet);
+
+        var pendingSaveTimerRunning = true;
+        var sessionCleared = false;
+        string? shownError = null;
+        var snippetsFile = Path.Combine(paths.LibraryFolder, "snippets.json");
+
+        using (new FileStream(snippetsFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var deleted = await AutomationPortal.App.Pages.SnippetsPage.DeleteWithPendingEditAsync(
+                confirmAsync: () => Task.FromResult(true),
+                delete: () => lib.DeleteSnippet(snippet.Id),
+                stopPendingSave: () => pendingSaveTimerRunning = false,
+                clearSessionAndReload: () => sessionCleared = true,
+                showError: msg => { shownError = msg; return Task.CompletedTask; });
+
+            Assert.False(deleted);
+            Assert.NotNull(shownError);
+            Assert.True(pendingSaveTimerRunning);
+            Assert.False(sessionCleared);
+            Assert.Single(lib.Snippets);
+        }
+
+        var deletedOk = await AutomationPortal.App.Pages.SnippetsPage.DeleteWithPendingEditAsync(
+            confirmAsync: () => Task.FromResult(true),
+            delete: () => lib.DeleteSnippet(snippet.Id),
+            stopPendingSave: () => pendingSaveTimerRunning = false,
+            clearSessionAndReload: () => sessionCleared = true,
+            showError: _ => Task.CompletedTask);
+
+        Assert.True(deletedOk);
+        Assert.False(pendingSaveTimerRunning);
+        Assert.True(sessionCleared);
+        Assert.Empty(lib.Snippets);
+    }
 }

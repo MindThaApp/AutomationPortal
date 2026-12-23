@@ -382,14 +382,25 @@ public partial class SnippetsPage : UserControl, IAppPage
     {
         if (_session is null || _host.Library.Snippets.FirstOrDefault(x => x.Id == _session.Id) is not { } s) return;
         var owner = Window.GetWindow(this);
-        if (await PageActionGuards.DeleteAsync(
+        await DeleteWithPendingEditAsync(
             confirmAsync: () => Prompts.ConfirmAsync(owner, Strings.Get("SnippetsPage_DeleteSnippet"), $"Delete the snippet \"{s.Abbreviation}\"?", "Delete", danger: true),
-            delete: () => { _saveTimer.Stop(); _host.Library.DeleteSnippet(s.Id); },
-            showError: msg => Prompts.MessageAsync(owner, Strings.Get("SnippetsPage_CouldntDeleteSnippet"), msg)))
-        {
-            _session = null;
-            Reload();
-        }
+            delete: () => _host.Library.DeleteSnippet(s.Id),
+            stopPendingSave: () => _saveTimer.Stop(),
+            clearSessionAndReload: () => { _session = null; Reload(); },
+            showError: msg => Prompts.MessageAsync(owner, Strings.Get("SnippetsPage_CouldntDeleteSnippet"), msg));
+    }
+
+    internal static async Task<bool> DeleteWithPendingEditAsync(
+        Func<Task<bool>> confirmAsync,
+        Action delete,
+        Action stopPendingSave,
+        Action clearSessionAndReload,
+        Func<string, Task> showError)
+    {
+        if (!await PageActionGuards.DeleteAsync(confirmAsync, delete, showError)) return false;
+        stopPendingSave();
+        clearSessionAndReload();
+        return true;
     }
 
     // ---- editor ----------------------------------------------------------------------------

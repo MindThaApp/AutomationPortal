@@ -764,22 +764,15 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(Owner, "Couldn't copy your shortcuts", $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
             return;
         }
-        try
-        {
-            _host.Settings.Update(s =>
+        await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_AutomationPortalWillRestart"), Strings.Get("SettingsPage_YourShortcutsAreReady"));
+        _host.Restart(
+            beforeRestart: () => _host.Settings.Update(s =>
             {
                 s.LibraryFolder = next;
                 // An adopted library's automations never start on their own: the user turns them on after looking at them.
                 if (targetHasLibrary) s.AutomationsPaused = true;
-            });
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
-            return;
-        }
-        await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_AutomationPortalWillRestart"), Strings.Get("SettingsPage_YourShortcutsAreReady"));
-        _host.Restart();
+            }),
+            commitErrorTitle: Strings.Get("SettingsPage_CouldntChangeLibrary"));
     }
 
     internal enum LibraryTarget { Same, InsideCurrent, ExistingLibrary, NotEmpty, EmptyOrNew }

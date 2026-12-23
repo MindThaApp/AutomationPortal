@@ -84,24 +84,34 @@ internal static class AppExitCoordinator
         Func<ExitConfirmationPlan, Task<ExitPromptChoice>> promptAsync,
         Func<(bool Success, IReadOnlyList<(string Name, string Error)> Failures)> trySaveAll,
         Action discardAll,
-        Func<string, Task> showSaveFailedAsync)
+        Func<string, Task> showSaveFailedAsync,
+        Func<Task<bool>>? commitConfirmedExitAsync = null)
     {
         var plan = ExitConfirmationModel.Evaluate(getUnsavedNames(), getRunningNames());
-        if (!plan.NeedsPrompt) return true;
-
-        var choice = await promptAsync(plan);
-        if (choice == ExitPromptChoice.Cancel) return false;
-
-        if (!plan.HasUnsavedWork || choice == ExitPromptChoice.CloseWithoutSaving)
+        var shouldDiscard = false;
+        if (plan.NeedsPrompt)
         {
-            if (plan.HasUnsavedWork) discardAll();
-            return true;
+            var choice = await promptAsync(plan);
+            if (choice == ExitPromptChoice.Cancel) return false;
+
+            if (plan.HasUnsavedWork)
+            {
+                if (choice == ExitPromptChoice.CloseWithoutSaving) shouldDiscard = true;
+                else
+                {
+                    var (saved, failures) = trySaveAll();
+                    if (!saved)
+                    {
+                        await showSaveFailedAsync(ExitConfirmationModel.FormatSaveFailures(failures));
+                        return false;
+                    }
+                }
+            }
         }
 
-        var (saved, failures) = trySaveAll();
-        if (saved) return true;
+        if (commitConfirmedExitAsync is not null && !await commitConfirmedExitAsync()) return false;
 
-        await showSaveFailedAsync(ExitConfirmationModel.FormatSaveFailures(failures));
-        return false;
+        if (shouldDiscard) discardAll();
+        return true;
     }
 }

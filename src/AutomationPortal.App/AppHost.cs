@@ -494,6 +494,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
     private bool _exitPromptOpen;
     private System.Diagnostics.ProcessStartInfo? _pendingRestart;
+    private Action? _pendingRestartCommit;
+    private string? _pendingRestartErrorTitle;
 
     public void Exit()
     {
@@ -510,6 +512,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     internal void ExitOnSystemShutdown()
     {
         _pendingRestart = null;
+        _pendingRestartCommit = null;
+        _pendingRestartErrorTitle = null;
         if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
         if (Dispatcher.HasShutdownFinished)
         {
@@ -566,15 +570,62 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
                 {
                     var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
                     return Dialogs.Prompts.MessageAsync(owner, Strings.Get("AppExit_CouldntSaveTitle"), msg);
+                },
+                commitConfirmedExitAsync: async () =>
+                {
+                    if (_pendingRestartCommit is not { } commit) return true;
+                    try
+                    {
+                        commit();
+                        _pendingRestartCommit = null;
+                        _pendingRestartErrorTitle = null;
+                        return true;
+                    }
+                    catch (Exception ex)
+                    {
+                        var title = _pendingRestartErrorTitle ?? Strings.Get("SettingsPage_CouldntChangeLibrary");
+                        _pendingRestart = null;
+                        _pendingRestartCommit = null;
+                        _pendingRestartErrorTitle = null;
+                        await Logic.PageActionGuards.ReportErrorAsync(
+                            ex,
+                            e => AppLog.Write("Commit before restart failed: " + e),
+                            msg =>
+                            {
+                                var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
+                                return Dialogs.Prompts.MessageAsync(owner, title, msg);
+                            });
+                        return false;
+                    }
                 });
 
             if (!proceed)
             {
                 _pendingRestart = null;
+                _pendingRestartCommit = null;
+                _pendingRestartErrorTitle = null;
                 return;
             }
             if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
             ExecuteExit();
+        }
+        catch (Exception ex)
+        {
+            _pendingRestart = null;
+            _pendingRestartCommit = null;
+            _pendingRestartErrorTitle = null;
+            try
+            {
+                await Logic.PageActionGuards.ReportErrorAsync(
+                    ex,
+                    e => AppLog.Write("Exit failed: " + e),
+                    msg =>
+                    {
+                        var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
+                        return Dialogs.Prompts.MessageAsync(owner, Strings.Get("AppExit_CouldntSaveTitle"), msg);
+                    });
+            }
+            catch (Exception showEx) { AppLog.Write("Exit error dialog failed: " + showEx); }
         }
         finally
         {

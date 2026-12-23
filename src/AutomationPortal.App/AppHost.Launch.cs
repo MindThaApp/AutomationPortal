@@ -283,7 +283,11 @@ public sealed partial class AppHost
         {
             // Can't run anything, so it works whatever Settings › Links says.
             try { OpenNewShortcutForFiles(new NewShortcutRequest(launch.NewShortcutFiles, LaunchArguments.MissingNewShortcutFiles(launch.NewShortcutFiles), null)); }
-            catch (Exception ex) { AppLog.Write("New shortcut from link failed: " + ex); }
+            catch (Exception ex)
+            {
+                AppLog.Write("New shortcut from link failed: " + ex);
+                Notifications.Show("Couldn't open the shortcut editor", ex.Message);
+            }
         }
         else if (first && Integration.CopilotKeyLaunch.ShouldOpenQuickRun(launch, Settings.Current.CopilotKeyOpensQuickRun)) ShowQuickRun();   // the Copilot key points at this app
         else if (launch.Open) ShowFromTray(Enum.TryParse<AppPage>(launch.OpenPage, ignoreCase: true, out var page) ? new NavTarget(page) : null);
@@ -449,7 +453,11 @@ public sealed partial class AppHost
                     if (!string.IsNullOrEmpty(created.Input)) content = ContentValue.Concat(ContentValue.Text(created.Input), content);
                     await Runs.RunAsync(shortcut, content, created.Source);
                 }
-                catch (Exception ex) { AppLog.Write("Run from launch failed: " + ex); }
+                catch (Exception ex)
+                {
+                    AppLog.Write("Run from launch failed: " + ex);
+                    Notifications.Show("Couldn't run that shortcut", $"\"{shortcut.Name}\" didn't start: {ex.Message}");
+                }
             };
             _batches[shortcut.Id] = batch;
         }
@@ -491,11 +499,12 @@ public sealed partial class AppHost
             await FinishImportAsync(result, null, warningsShown: true);
             ShowImported(result);
         }
-        catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); }
-        catch (Exception ex) when (Logic.PageActionGuards.IsOperationalFailure(ex))
+        catch (Exception ex)
         {
-            AppLog.Write("Import from file failed: " + ex);
-            await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message);
+            await Logic.PageActionGuards.ReportErrorAsync(
+                ex,
+                e => AppLog.Write("Import from file failed: " + e),
+                msg => Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), msg));
         }
     }
 
@@ -541,7 +550,11 @@ public sealed partial class AppHost
             await FinishImportAsync(result, null, warningsShown: true);
             ShowImported(result);
         }
-        catch (Exception ex) { AppLog.Write("Finishing an import failed: " + ex); }
+        catch (Exception ex)
+        {
+            AppLog.Write("Finishing an import failed: " + ex);
+            Notifications.Show(Strings.Get("AppHost_CouldntAddShortcut"), ex.Message);
+        }
     }
 
     /// <summary>Shows what the shortcut does and adds it only if the user says so. Null when it wasn't added. Runs on the UI thread.</summary>
@@ -610,14 +623,19 @@ public sealed partial class AppHost
 
     /// <summary>Starts a fresh copy of the app once this one has closed (used after the library location changes).</summary>
     /// <param name="automatic">True when nobody asked for it.</param>
-    public void Restart(bool automatic = false)
+    /// <param name="beforeRestart">Optional change (such as writing the new library folder) to store only after exit/restart is confirmed.</param>
+    /// <param name="commitErrorTitle">Dialog title shown if storing <paramref name="beforeRestart"/> fails.</param>
+    public void Restart(bool automatic = false, Action? beforeRestart = null, string? commitErrorTitle = null)
     {
+        if (IsExiting || _exitPromptOpen) return;
         var exe = Environment.ProcessPath;
         if (exe is not null)
         {
             var extra = Logic.LibraryStart.RestartArgs(_args, automatic).Select(a => " \"" + a.Replace("\"", "") + "\"");
             _pendingRestart = new ProcessStartInfo("cmd.exe", $"/c ping -n 3 127.0.0.1 >nul & \"{exe}\"{string.Concat(extra)}") { UseShellExecute = false, CreateNoWindow = true };
         }
+        _pendingRestartCommit = beforeRestart;
+        _pendingRestartErrorTitle = commitErrorTitle;
         Exit();
     }
 

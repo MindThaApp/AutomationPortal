@@ -97,7 +97,7 @@ public sealed class EditorCloseTests : IDisposable
                 // Cancel keeps editor open without saving or discarding
                 var cancelled = EditorCloseCoordinator.ShouldCancelClose(
                     forceClosing: false, isShuttingDown: false, commitName: () => { },
-                    hasUnkeptDraft: vm.HasUnkeptDraft, hasUnsavedChanges: vm.HasUnsavedChanges,
+                    hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
                     isRunning: false, isRecording: false,
                     saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
                     askDraft: () => EditorUnsavedAction.Cancel,
@@ -121,7 +121,7 @@ public sealed class EditorCloseTests : IDisposable
                     existingVm.MetadataEdited();
                     var existingFailed = EditorCloseCoordinator.ShouldCancelClose(
                         forceClosing: false, isShuttingDown: false, commitName: () => { },
-                        hasUnkeptDraft: existingVm.HasUnkeptDraft, hasUnsavedChanges: existingVm.HasUnsavedChanges,
+                        hasUnkeptDraft: () => existingVm.HasUnkeptDraft, hasUnsavedChanges: () => existingVm.HasUnsavedChanges,
                         isRunning: false, isRecording: false,
                         saveNow: existingVm.SaveNow, discardUnsaved: existingVm.DiscardUnsavedChanges, stopRun: existingVm.Stop,
                         askDraft: () => throw new InvalidOperationException("not a draft"),
@@ -140,7 +140,7 @@ public sealed class EditorCloseTests : IDisposable
                     var draftTellCount = 0;
                     var failedCancel = EditorCloseCoordinator.ShouldCancelClose(
                         forceClosing: false, isShuttingDown: false, commitName: () => { },
-                        hasUnkeptDraft: vm.HasUnkeptDraft, hasUnsavedChanges: vm.HasUnsavedChanges,
+                        hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
                         isRunning: false, isRecording: false,
                         saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
                         askDraft: () => EditorUnsavedAction.Save,
@@ -159,7 +159,7 @@ public sealed class EditorCloseTests : IDisposable
                 // Close without saving discards and allows close
                 var discardedClose = EditorCloseCoordinator.ShouldCancelClose(
                     forceClosing: false, isShuttingDown: false, commitName: () => { },
-                    hasUnkeptDraft: vm.HasUnkeptDraft, hasUnsavedChanges: vm.HasUnsavedChanges,
+                    hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
                     isRunning: false, isRecording: false,
                     saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
                     askDraft: () => EditorUnsavedAction.CloseWithoutSaving,
@@ -193,7 +193,7 @@ public sealed class EditorCloseTests : IDisposable
                 // Clean editor: zero questions asked
                 Assert.False(EditorCloseCoordinator.ShouldCancelClose(
                     forceClosing: false, isShuttingDown: false, commitName: () => { },
-                    hasUnkeptDraft: vm.HasUnkeptDraft, hasUnsavedChanges: vm.HasUnsavedChanges,
+                    hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
                     isRunning: false, isRecording: false,
                     saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
                     askDraft: () => throw new InvalidOperationException("clean should not ask"),
@@ -210,7 +210,7 @@ public sealed class EditorCloseTests : IDisposable
                     var stopped = false;
                     var cancel = EditorCloseCoordinator.ShouldCancelClose(
                         forceClosing: false, isShuttingDown: true, commitName: () => { },
-                        hasUnkeptDraft: vm.HasUnkeptDraft, hasUnsavedChanges: vm.HasUnsavedChanges,
+                        hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
                         isRunning: true, isRecording: false,
                         saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: () => stopped = true,
                         askDraft: () => throw new InvalidOperationException("shutdown must not prompt"),
@@ -234,7 +234,7 @@ public sealed class EditorCloseTests : IDisposable
         var stopped = false;
         var cancelRun = EditorCloseCoordinator.ShouldCancelClose(
             forceClosing: false, isShuttingDown: false, commitName: () => { },
-            hasUnkeptDraft: false, hasUnsavedChanges: false,
+            hasUnkeptDraft: () => false, hasUnsavedChanges: () => false,
             isRunning: true, isRecording: false,
             saveNow: () => true, discardUnsaved: () => { }, stopRun: () => stopped = true,
             askDraft: () => throw new InvalidOperationException("not a draft"),
@@ -246,7 +246,7 @@ public sealed class EditorCloseTests : IDisposable
 
         var allowStop = EditorCloseCoordinator.ShouldCancelClose(
             forceClosing: false, isShuttingDown: false, commitName: () => { },
-            hasUnkeptDraft: false, hasUnsavedChanges: false,
+            hasUnkeptDraft: () => false, hasUnsavedChanges: () => false,
             isRunning: false, isRecording: true,
             saveNow: () => true, discardUnsaved: () => { }, stopRun: () => stopped = true,
             askDraft: () => throw new InvalidOperationException("not a draft"),
@@ -257,73 +257,233 @@ public sealed class EditorCloseTests : IDisposable
         Assert.True(stopped);
     }
 
-    [Fact]
-    public void ShortcutEditor_open_window_registry_reports_unsaved_and_handles_locked_file_on_TrySaveAllEditors()
+    private static readonly Lazy<Dispatcher> SharedUi = new(() =>
     {
-        Exception? staError = null;
+        Dispatcher? dispatcher = null;
+        using var ready = new ManualResetEventSlim();
         var thread = new Thread(() =>
         {
-            try
+            dispatcher = Dispatcher.CurrentDispatcher;
+            ready.Set();
+            Dispatcher.Run();
+        })
+        {
+            IsBackground = true,
+            Name = "EditorCloseTests UI thread",
+        };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        ready.Wait();
+        return dispatcher!;
+    });
+
+    private static void RunOnUi(Action body)
+    {
+        Exception? error = null;
+        SharedUi.Value.Invoke(() => { try { body(); } catch (Exception ex) { error = ex; } });
+        if (error is not null) throw new Xunit.Sdk.XunitException(error.ToString());
+    }
+
+    [Fact]
+    public void ShortcutEditor_open_window_registry_reports_unsaved_and_handles_locked_file_on_TrySaveAllEditors() => RunOnUi(() =>
+    {
+        var (root, lib, saved, file) = RealLibraryWithShortcut("Tray Check");
+        try
+        {
+            _ = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            EditorResources.Ensure();
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
             {
-                var (root, lib, saved, file) = RealLibraryWithShortcut("Tray Check");
+                var ctx = new EditorContext(th.Services, _registry);
+                var vm = new EditorViewModel(ctx, saved, isNew: false);
+                var win = new ShortcutEditorWindow(vm);
+                win.Register();
                 try
                 {
-                    _ = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-                    EditorResources.Ensure();
-                    using var th = new TestHost();
-                    th.Services.Library = lib;
-                    using (lib)
+                    Assert.Empty(ShortcutEditor.GetUnsavedEditors());
+
+                    vm.AutosavePaused = true;
+                    vm.Shortcut.Description = "edited";
+                    vm.MetadataEdited();
+
+                    var unsaved = ShortcutEditor.GetUnsavedEditors();
+                    var entry = Assert.Single(unsaved);
+                    Assert.Equal("Tray Check", entry.Name);
+                    Assert.False(entry.IsUnkeptDraft);
+
+                    using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                     {
-                        var ctx = new EditorContext(th.Services, _registry);
-                        var vm = new EditorViewModel(ctx, saved, isNew: false);
-                        var win = new ShortcutEditorWindow(vm);
-                        win.Register();
-                        try
-                        {
-                            Assert.Empty(ShortcutEditor.GetUnsavedEditors());
-
-                            vm.AutosavePaused = true;
-                            vm.Shortcut.Description = "edited";
-                            vm.MetadataEdited();
-
-                            var unsaved = ShortcutEditor.GetUnsavedEditors();
-                            var entry = Assert.Single(unsaved);
-                            Assert.Equal("Tray Check", entry.Name);
-                            Assert.False(entry.IsUnkeptDraft);
-
-                            using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
-                            {
-                                Assert.False(ShortcutEditor.TrySaveAllEditors(out var failures));
-                                var failure = Assert.Single(failures);
-                                Assert.Equal("Tray Check", failure.Name);
-                                Assert.False(string.IsNullOrWhiteSpace(failure.Error));
-                            }
-
-                            Assert.True(ShortcutEditor.TrySaveAllEditors(out var okFailures));
-                            Assert.Empty(okFailures);
-                            Assert.Empty(ShortcutEditor.GetUnsavedEditors());
-                            Assert.Equal("edited", lib.GetById(saved.Id)!.Description);
-                        }
-                        finally
-                        {
-                            ShortcutEditor.CloseAllForExit();
-                        }
+                        Assert.False(ShortcutEditor.TrySaveAllEditors(out var failures));
+                        var failure = Assert.Single(failures);
+                        Assert.Equal("Tray Check", failure.Name);
+                        Assert.False(string.IsNullOrWhiteSpace(failure.Error));
                     }
+
+                    Assert.True(ShortcutEditor.TrySaveAllEditors(out var okFailures));
+                    Assert.Empty(okFailures);
+                    Assert.Empty(ShortcutEditor.GetUnsavedEditors());
+                    Assert.Equal("edited", lib.GetById(saved.Id)!.Description);
                 }
                 finally
                 {
-                    try { Directory.Delete(root, true); } catch (IOException) { }
+                    ShortcutEditor.CloseAllForExit();
                 }
             }
-            catch (Exception ex) { staError = ex; }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    });
+
+    [Fact]
+    public void Rename_while_NameBox_has_focus_commits_name_before_reading_unsaved_flags_on_close() => RunOnUi(() =>
+    {
+        var (root, lib, saved, _) = RealLibraryWithShortcut("Before Rename");
+        try
+        {
+            _ = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            EditorResources.Ensure();
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var ctx = new EditorContext(th.Services, _registry);
+                var vm = new EditorViewModel(ctx, saved, isNew: false);
+                var win = new ShortcutEditorWindow(vm);
+                win.Register();
+                try
+                {
+                    Assert.False(vm.HasUnsavedChanges);
+                    win.NameBox.Text = "Renamed While Focused";
+                    var cancel = win.HandleClosing(isShuttingDown: false);
+                    Assert.False(cancel);
+                    Assert.Equal("Renamed While Focused", lib.GetById(saved.Id)!.Name);
+                }
+                finally
+                {
+                    ShortcutEditor.CloseAllForExit();
+                }
+            }
+
+            // Also exercise EditorCloseCoordinator directly with a real commitName that flips HasUnsavedChanges from false to true
+            var (root2, lib2, saved2, file2) = RealLibraryWithShortcut("Before Direct Rename");
+            try
+            {
+                using var th2 = new TestHost();
+                th2.Services.Library = lib2;
+                using (lib2)
+                {
+                    var renameVm = new EditorViewModel(new EditorContext(th2.Services, _registry), saved2, isNew: false);
+                    _vms.Add(renameVm);
+                    Assert.False(renameVm.HasUnsavedChanges);
+
+                    using (new FileStream(file2, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                    {
+                        var askedSaveFailed = 0;
+                        var cancelLocked = EditorCloseCoordinator.ShouldCancelClose(
+                            forceClosing: false, isShuttingDown: false,
+                            commitName: () => renameVm.TryRename("Renamed Directly"),
+                            hasUnkeptDraft: () => renameVm.HasUnkeptDraft,
+                            hasUnsavedChanges: () => renameVm.HasUnsavedChanges,
+                            isRunning: false, isRecording: false,
+                            saveNow: renameVm.SaveNow, discardUnsaved: renameVm.DiscardUnsavedChanges, stopRun: renameVm.Stop,
+                            askDraft: () => throw new InvalidOperationException("not a draft"),
+                            askSaveFailed: () => { askedSaveFailed++; return EditorUnsavedAction.Cancel; },
+                            tellSaveFailed: () => { },
+                            askStopRunning: () => true);
+                        Assert.True(cancelLocked);
+                        Assert.Equal(1, askedSaveFailed);
+                        Assert.True(renameVm.HasUnsavedChanges);
+                    }
+
+                    var allowUnlocked = EditorCloseCoordinator.ShouldCancelClose(
+                        forceClosing: false, isShuttingDown: false,
+                        commitName: () => renameVm.TryRename("Renamed Directly"),
+                        hasUnkeptDraft: () => renameVm.HasUnkeptDraft,
+                        hasUnsavedChanges: () => renameVm.HasUnsavedChanges,
+                        isRunning: false, isRecording: false,
+                        saveNow: renameVm.SaveNow, discardUnsaved: renameVm.DiscardUnsavedChanges, stopRun: renameVm.Stop,
+                        askDraft: () => throw new InvalidOperationException("not a draft"),
+                        askSaveFailed: () => throw new InvalidOperationException("save should succeed"),
+                        tellSaveFailed: () => { },
+                        askStopRunning: () => true);
+                    Assert.False(allowUnlocked);
+                    Assert.Equal("Renamed Directly", lib2.GetById(saved2.Id)!.Name);
+                }
+            }
             finally
             {
-                Dispatcher.CurrentDispatcher.InvokeShutdown();
+                try { Directory.Delete(root2, true); } catch (IOException) { }
             }
-        });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.Start();
-        thread.Join();
-        if (staError is not null) throw new Xunit.Sdk.XunitException(staError.ToString());
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    });
+
+    [Fact]
+    public void Keep_open_on_running_draft_or_running_unsaved_edit_leaves_unsaved_state_intact()
+    {
+        var (root, lib, saved, file) = RealLibraryWithShortcut("Running Draft");
+        try
+        {
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var ctx = new EditorContext(th.Services, _registry);
+
+                // Case 1: unkept draft + recording + Close without saving + Keep open
+                var draftVm = new EditorViewModel(ctx, new Shortcut { Name = "New Draft" }, isNew: true);
+                _vms.Add(draftVm);
+                draftVm.ApplyAiResult(Draft("Morning Brief"), isChange: false);
+                Assert.True(draftVm.HasUnkeptDraft);
+                var stoppedDraft = false;
+                var cancelDraft = EditorCloseCoordinator.ShouldCancelClose(
+                    forceClosing: false, isShuttingDown: false, commitName: () => { },
+                    hasUnkeptDraft: () => draftVm.HasUnkeptDraft, hasUnsavedChanges: () => draftVm.HasUnsavedChanges,
+                    isRunning: false, isRecording: true,
+                    saveNow: draftVm.SaveNow, discardUnsaved: draftVm.DiscardUnsavedChanges, stopRun: () => stoppedDraft = true,
+                    askDraft: () => EditorUnsavedAction.CloseWithoutSaving,
+                    askSaveFailed: () => throw new InvalidOperationException("not expected"),
+                    tellSaveFailed: () => throw new InvalidOperationException("not expected"),
+                    askStopRunning: () => false);
+                Assert.True(cancelDraft);
+                Assert.False(stoppedDraft);
+                Assert.True(draftVm.HasUnkeptDraft);
+                Assert.True(draftVm.HasUnsavedChanges);
+
+                // Case 2: unsaved edit + locked file + Close and lose them + Keep open
+                var editVm = new EditorViewModel(ctx, saved, isNew: false);
+                _vms.Add(editVm);
+                editVm.AutosavePaused = true;
+                editVm.Shortcut.Description = "edited while running";
+                editVm.MetadataEdited();
+                using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                {
+                    var stoppedEdit = false;
+                    var cancelEdit = EditorCloseCoordinator.ShouldCancelClose(
+                        forceClosing: false, isShuttingDown: false, commitName: () => { },
+                        hasUnkeptDraft: () => editVm.HasUnkeptDraft, hasUnsavedChanges: () => editVm.HasUnsavedChanges,
+                        isRunning: true, isRecording: false,
+                        saveNow: editVm.SaveNow, discardUnsaved: editVm.DiscardUnsavedChanges, stopRun: () => stoppedEdit = true,
+                        askDraft: () => throw new InvalidOperationException("not a draft"),
+                        askSaveFailed: () => EditorUnsavedAction.CloseWithoutSaving,
+                        tellSaveFailed: () => throw new InvalidOperationException("not expected"),
+                        askStopRunning: () => false);
+                    Assert.True(cancelEdit);
+                    Assert.False(stoppedEdit);
+                    Assert.True(editVm.HasUnsavedChanges);
+                }
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
     }
 }

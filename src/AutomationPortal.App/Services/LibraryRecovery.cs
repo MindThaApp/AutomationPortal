@@ -32,16 +32,9 @@ public static class LibraryRecovery
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_Choose_Message", folder), Strings.Get("LibraryPage_Missing_Choose_Ok"))) return;
         if (onlyLists && !await MakeShortcutsAsync(owner, () => Directory.CreateDirectory(Path.Combine(folder, "shortcuts")))) return;
         // As in Settings: automations of a library that is taken over never start on their own.
-        try
-        {
-            host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; });
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
-        {
-            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_NotReady_Title"), ex.Message);
-            return;
-        }
-        host.Restart();
+        host.Restart(
+            beforeRestart: () => host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; }),
+            commitErrorTitle: Strings.Get("LibraryPage_NotReady_Title"));
     }
 
     /// <summary>The library folder has lists in it but no "shortcuts": the person says it is all there, so the missing folder is made and the library opened.</summary>
@@ -72,18 +65,18 @@ public static class LibraryRecovery
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_New_Title"), Strings.Format("LibraryPage_Missing_New_Message", folder), Strings.Get("LibraryPage_Missing_New_Ok"), cancelIsDefault: true)) return;
         // The old folder may have come back while the question was open.
         if (host.Paths.SettingsProblem == SettingsLoadProblem.None && HoldsLibrary(host.Paths.LibraryFolder)) { host.LibraryStore.Reload(); return; }
-        try
+        if (here)
         {
-            if (here) { host.LibraryStore.CreateLibraryFolder(); return; }
-            Directory.CreateDirectory(Path.Combine(folder, "shortcuts"));
-            host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; });
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
-        {
-            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_New_Title"), ex.Message);
+            await MakeShortcutsAsync(owner, host.LibraryStore.CreateLibraryFolder);
             return;
         }
-        host.Restart();
+        host.Restart(
+            beforeRestart: () =>
+            {
+                Directory.CreateDirectory(Path.Combine(folder, "shortcuts"));
+                host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; });
+            },
+            commitErrorTitle: Strings.Get("LibraryPage_Missing_New_Title"));
     }
 
     /// <summary>With settings that can't be saved the choice would be forgotten by the restart: say so instead.</summary>

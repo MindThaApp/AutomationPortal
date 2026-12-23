@@ -728,12 +728,23 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
     private void OnClosing(object? sender, CancelEventArgs e)
     {
         var shuttingDown = Dispatcher.HasShutdownStarted || (Application.Current?.Dispatcher.HasShutdownStarted ?? false);
-        var cancel = EditorCloseCoordinator.ShouldCancelClose(
+        if (HandleClosing(shuttingDown))
+        {
+            e.Cancel = true;
+            return;
+        }
+        _describeCts?.Cancel();
+        UnwireHandlers();
+        _vm.Detach();
+    }
+
+    internal bool HandleClosing(bool isShuttingDown) =>
+        EditorCloseCoordinator.ShouldCancelClose(
             forceClosing: _forceClosing,
-            isShuttingDown: shuttingDown,
+            isShuttingDown: isShuttingDown,
             commitName: CommitName,
-            hasUnkeptDraft: _vm.HasUnkeptDraft,
-            hasUnsavedChanges: _vm.HasUnsavedChanges,
+            hasUnkeptDraft: () => _vm.HasUnkeptDraft,
+            hasUnsavedChanges: () => _vm.HasUnsavedChanges,
             isRunning: _vm.IsRunning,
             isRecording: _recording,
             saveNow: _vm.SaveNow,
@@ -744,16 +755,6 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             tellSaveFailed: () => EditorDialog.Tell(this, Strings.Get("ShortcutEditorWindow_CouldntSaveTitle"),
                 Strings.Format("ShortcutEditorWindow_CouldntSaveNamed", _vm.Name, _vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe"))),
             askStopRunning: AskStopRunningOnClose);
-
-        if (cancel)
-        {
-            e.Cancel = true;
-            return;
-        }
-        _describeCts?.Cancel();
-        UnwireHandlers();
-        _vm.Detach();
-    }
 
     private EditorUnsavedAction AskSaveDraftOnClose() =>
         EditorDialog.Ask(

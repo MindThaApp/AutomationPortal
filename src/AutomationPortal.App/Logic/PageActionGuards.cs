@@ -102,4 +102,10 @@ internal static class PageActionGuards
             catch (Exception ex) when (IsOperationalFailure(ex)) { }
         }
     }
+
+    internal static async Task ReportErrorAsync(Exception ex, Action<Exception> log, Func<string, Task> showError)
+    {
+        log(ex);
+        await showError(ex.Message);
+    }
 }

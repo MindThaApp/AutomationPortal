@@ -121,15 +121,15 @@ public sealed class JsonSettingsStore : ISettingsStore
         return LoadProblem == SettingsLoadProblem.None;
     }
 
-    /// <summary>Writes <see cref="_current"/>, unless the file on disk has meanwhile been saved by a newer version (then changes stay in memory from here on).</summary>
-    private void Save()
+    /// <summary>Writes <paramref name="settings"/>, unless the file on disk has meanwhile been saved by a newer version (then changes stay in memory from here on).</summary>
+    private void Save(AppSettings settings)
     {
         var c = StoreGuard.Read(_paths.SettingsFile, AppSettings.CurrentVersion, _ => new object(), VersionProperty);
         if (c.Problem == SettingsLoadProblem.NewerVersion) { Load(); return; }
         var name = Path.GetFileName(_paths.SettingsFile);
         if (c.Problem == SettingsLoadProblem.Damaged && StoreGuard.KeepDamagedCopy(_paths.SettingsFile, c) is { } kept) StoreDiagnostics.Report(StoreGuard.MessageFor(c.Problem, name, kept));
         else if (c.Problem != SettingsLoadProblem.None) throw new IOException(StoreGuard.MessageFor(c.Problem, name));
-        Write(_current, backup: c.Problem == SettingsLoadProblem.None);
+        Write(settings, backup: c.Problem == SettingsLoadProblem.None);
     }
 
     private void Write(AppSettings settings, bool backup)
@@ -168,8 +168,17 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             // The real file may hold the library location and more; only write once we have actually read it.
             TakeOver();
-            change(_current);
-            if (!_unreadable) Save();
+            if (_unreadable)
+            {
+                change(_current);
+            }
+            else
+            {
+                var candidate = AutomationPortalJson.Clone(_current);
+                change(candidate);
+                Save(candidate);
+                _current = candidate;
+            }
             snapshot = _current;
         }
         Changed?.Invoke(this, snapshot);
