@@ -992,4 +992,10 @@
 
 Chiudere comunque e perdere le ultime modifiche?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Impossibile salvare "{0}" durante l'arresto di Windows. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Completare la revisione della registrazione?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>I passaggi registrati per "{0}" sono in attesa nella finestra di revisione. Chiudendo questa finestra verranno aggiunti e salvati.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Aggiungi e chiudi</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 passaggio registrato</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} passaggi registrati</value></data>
 </root>

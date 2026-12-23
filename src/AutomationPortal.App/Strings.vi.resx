@@ -3879,4 +3879,58 @@ và dùng thư mục đó từ nay. Bản sao hiện tại của bạn vẫn gi�
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Thư viện của bạn chưa thay đổi. Automation Portal vẫn tiếp tục dùng thư viện hiện tại.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" không còn chứa thư viện Automation Portal nữa nên thư viện của bạn không thay đổi.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" không còn trống nữa nên không có gì được sao chép và thư viện của bạn không thay đổi.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Việc ghi vào "{0}" cũng đang hoạt động và sẽ dừng nếu bạn thoát.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Các bản ghi sau cũng đang hoạt động và sẽ dừng nếu bạn thoát:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Các bước đã ghi cho "{0}" đang chờ trong cửa sổ xem lại.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Các bước đã ghi đang chờ trong cửa sổ xem lại:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Dừng ghi và thoát?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Việc ghi vào "{0}" vẫn đang hoạt động. Thoát sẽ dừng ghi và lưu các bước đã ghi.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Các bản ghi vẫn đang hoạt động. Thoát sẽ dừng chúng và lưu các bước đã ghi:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Lưu các bước đã ghi và thoát?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Các bước đã ghi cho "{0}" đang chờ trong cửa sổ xem lại. Thoát sẽ thêm và lưu chúng.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Các bước đã ghi đang chờ trong cửa sổ xem lại. Thoát sẽ thêm và lưu chúng:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Lưu và thoát</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal không thể khôi phục cài đặt thư viện trước đó nên cài đặt vẫn trỏ tới:
+{1}
+
+Mở lại Automation Portal để dùng thư viện đó hoặc đổi lại trong Cài đặt.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal không thể khởi động lại ({0}) và không thể khôi phục cài đặt thư viện trước đó. Cài đặt vẫn trỏ tới:
+{1}
+
+Mở lại Automation Portal để dùng thư viện đó hoặc đổi lại trong Cài đặt.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Một bản sao thư viện của bạn đã được để lại tại:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal đã sao chép thư viện của bạn tới
+{0}
+vào {1}.
+
+Automation Portal sẽ dùng bản sao cũ đó. Các phím tắt hiện tại vẫn giữ nguyên tại chỗ. Tự động hóa được tạm dừng cho đến khi bạn bật lại trong Tự động hóa để bạn kiểm tra tự động hóa của thư viện đó trước. Automation Portal sẽ khởi động lại để mở thư viện.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Không tìm thấy thư mục thư viện hiện tại của bạn:
+{0}
+
+Hãy kết nối lại và thử lại. Không có gì thay đổi.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>Không tìm thấy OneDrive</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Không được phép trong lần chạy thử</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Lần chạy này dùng thư mục gốc dữ liệu thử nghiệm nên chỉ có thể chuyển thư viện vào một thư mục bên trong đó.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Xóa đoạn trích "{0}"?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Không thể thêm vào màn hình nền</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Không thể thêm vào menu Bắt đầu</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Không tìm thấy phím tắt đó</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal không có phím tắt nào tên "{0}". Có thể phím tắt đã được đổi tên hoặc bị xóa.</value></data>
 </root>

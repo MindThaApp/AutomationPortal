@@ -992,4 +992,10 @@
 
 Tetap tutup dan buang perubahan terbaru Anda?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" tidak dapat disimpan saat Windows dimatikan. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Selesaikan peninjauan perekaman?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Langkah yang direkam untuk "{0}" menunggu di jendela peninjauan. Menutup jendela ini akan menambahkannya dan menyimpannya.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Tambahkan dan tutup</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Tutup</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 langkah direkam</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} langkah direkam</value></data>
 </root>

@@ -3879,4 +3879,58 @@ och använda den mappen hädanefter. Din nuvarande kopia ligger kvar som säkerh
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Ditt bibliotek ändrades inte. Automation Portal fortsätter att använda ditt nuvarande bibliotek.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" innehåller inte längre något Automation Portal-bibliotek, så ditt bibliotek ändrades inte.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" är inte längre tom, så ingenting kopierades och ditt bibliotek ändrades inte.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Inspelning till "{0}" är också aktiv och stoppas om du avslutar.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Inspelningar är också aktiva och stoppas om du avslutar:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Inspelade steg för "{0}" väntar i granskningsfönstret.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Inspelade steg väntar i granskningsfönstret:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Stoppa inspelningen och avsluta?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Inspelning till "{0}" pågår fortfarande. Om du avslutar stoppas den och inspelade steg sparas.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Inspelningar pågår fortfarande. Om du avslutar stoppas de och inspelade steg sparas:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Spara inspelade steg och avsluta?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Inspelade steg för "{0}" väntar i granskningsfönstret. Om du avslutar läggs de till och sparas.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Inspelade steg väntar i granskningsfönstret. Om du avslutar läggs de till och sparas:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Spara och avsluta</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal kunde inte återställa den tidigare biblioteksinställningen, så inställningarna pekar fortfarande på:
+{1}
+
+Öppna Automation Portal igen för att använda det biblioteket, eller ändra tillbaka det i Inställningar.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal kunde inte starta om ({0}) och kunde inte återställa den tidigare biblioteksinställningen. Inställningarna pekar fortfarande på:
+{1}
+
+Öppna Automation Portal igen för att använda det biblioteket, eller ändra tillbaka det i Inställningar.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>En kopia av ditt bibliotek lämnades kvar i:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal har redan kopierat ditt bibliotek till
+{0}
+den {1}.
+
+Automation Portal använder den äldre kopian. Dina nuvarande genvägar finns kvar där de är. Automatiseringar pausas tills du slår på dem igen i Automatiseringar, så att du kan kontrollera det bibliotekets automatiseringar först. Automation Portal startas om för att öppna det.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Din nuvarande biblioteksmapp hittades inte:
+{0}
+
+Anslut den igen och försök igen. Inget ändrades.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive hittades inte</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Inte tillåtet i en testkörning</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Den här körningen använder en rotmapp för testdata, så biblioteket kan bara flyttas till en mapp inuti den.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Ta bort kodavsnittet "{0}"?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Det gick inte att lägga till den på skrivbordet</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Det gick inte att lägga till den i Start-menyn</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Det gick inte att hitta genvägen</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal har ingen genväg som heter "{0}". Den kan ha bytt namn eller tagits bort.</value></data>
 </root>

@@ -3879,4 +3879,58 @@ ve bundan sonra o klasörü kullanacak. Geçerli kopyanız yedek olarak olduğu 
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Kitaplığınız değiştirilmedi. Automation Portal geçerli kitaplığınızı kullanmaya devam eder.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" artık bir Automation Portal kitaplığı içermediğinden kitaplığınız değiştirilmedi.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" artık boş olmadığı için hiçbir şey kopyalanmadı ve kitaplığınız değiştirilmedi.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+"{0}" için kayıt da etkin ve çıkarsanız durdurulacak.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Etkin kayıtlar da var ve çıkarsanız durdurulacak:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+"{0}" için kaydedilen adımlar inceleme penceresinde bekliyor.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Kaydedilen adımlar inceleme penceresinde bekliyor:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Kayıt durdurulup çıkılsın mı?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>"{0}" için kayıt hâlâ etkin. Çıkmak kaydı durdurur ve kaydedilen adımları kaydeder.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Kayıtlar hâlâ etkin. Çıkmak bunları durdurur ve kaydedilen adımları kaydeder:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Kaydedilen adımlar kaydedilip çıkılsın mı?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>"{0}" için kaydedilen adımlar inceleme penceresinde bekliyor. Çıkmak onları ekler ve kaydeder.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Kaydedilen adımlar inceleme penceresinde bekliyor. Çıkmak onları ekler ve kaydeder:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Kaydet ve çık</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal önceki kitaplık ayarını geri yükleyemedi; ayarlar hâlâ şunu gösteriyor:
+{1}
+
+Bu kitaplığı kullanmak için Automation Portal’ı yeniden açın veya Ayarlar’dan geri değiştirin.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal yeniden başlatılamadı ({0}) ve önceki kitaplık ayarı geri yüklenemedi. Ayarlar hâlâ şunu gösteriyor:
+{1}
+
+Bu kitaplığı kullanmak için Automation Portal’ı yeniden açın veya Ayarlar’dan geri değiştirin.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Kitaplığınızın bir kopyası şurada kaldı:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal kitaplığınızı daha önce {1} tarihinde
+{0}
+konumuna kopyalamış.
+
+Automation Portal o eski kopyayı kullanacak. Mevcut kısayollarınız oldukları yerde kalır. Önce o kitaplığın otomasyonlarını kontrol edebilmeniz için otomasyonlar, Otomasyonlar bölümünden tekrar açılana kadar duraklatılır. Açmak için Automation Portal yeniden başlatılacak.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Geçerli kitaplık klasörünüz bulunamadı:
+{0}
+
+Yeniden bağlayıp tekrar deneyin. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive bulunamadı</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Test çalıştırmasında izin verilmiyor</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Bu çalıştırma bir test veri kökü kullanıyor; bu nedenle kitaplık yalnızca bunun içindeki bir klasöre taşınabilir.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>"{0}" kod parçacığı silinsin mi?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Masaüstüne eklenemedi</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Başlat menüsüne eklenemedi</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Bu kısayol bulunamadı</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal’da "{0}" adlı bir kısayol yok. Yeniden adlandırılmış veya silinmiş olabilir.</value></data>
 </root>

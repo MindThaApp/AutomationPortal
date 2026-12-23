@@ -992,4 +992,10 @@
 
 Zamknąć mimo to i utracić ostatnie zmiany?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Nie udało się zapisać „{0}” podczas zamykania systemu Windows. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Zakończyć przegląd nagrania?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Nagrane kroki dla „{0}” czekają w oknie przeglądu. Zamknięcie tego okna doda je i zapisze.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Dodaj i zamknij</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Zamknij</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>Nagrano 1 krok</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>Nagrano {0} kroków</value></data>
 </root>

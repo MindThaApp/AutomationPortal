@@ -3879,4 +3879,58 @@ e userà quella cartella d'ora in poi. La tua copia attuale resta dov'è come ba
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>La tua libreria non è stata modificata. Automation Portal continua a usare la tua libreria attuale.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" non contiene più una libreria di Automation Portal, quindi la tua libreria non è stata modificata.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" non è più vuota, quindi non è stato copiato nulla e la tua libreria non è stata modificata.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Anche la registrazione in "{0}" è attiva e verrà interrotta se esci.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Sono attive anche altre registrazioni che verranno interrotte se esci:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+I passaggi registrati per "{0}" sono in attesa nella finestra di revisione.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Ci sono passaggi registrati in attesa nella finestra di revisione:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Interrompere la registrazione e uscire?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>La registrazione in "{0}" è ancora attiva. Uscendo verrà interrotta e i passaggi registrati verranno salvati.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Alcune registrazioni sono ancora attive. Uscendo verranno interrotte e i passaggi registrati verranno salvati:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Salvare i passaggi registrati e uscire?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>I passaggi registrati per "{0}" sono in attesa nella finestra di revisione. Uscendo verranno aggiunti e salvati.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Ci sono passaggi registrati in attesa nella finestra di revisione. Uscendo verranno aggiunti e salvati:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Salva ed esci</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal non è riuscito a ripristinare l’impostazione precedente della libreria, quindi le impostazioni puntano ancora a:
+{1}
+
+Riapri Automation Portal per usare quella libreria o ripristinala in Impostazioni.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal non è riuscito a riavviarsi ({0}) né a ripristinare l’impostazione precedente della libreria. Le impostazioni puntano ancora a:
+{1}
+
+Riapri Automation Portal per usare quella libreria o ripristinala in Impostazioni.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Una copia della tua libreria è rimasta in:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal ha già copiato la tua libreria in
+{0}
+il {1}.
+
+Automation Portal userà quella copia precedente. Le scorciatoie attuali restano dove sono. Le automazioni sono sospese finché non le riattivi in Automazioni, così puoi controllare prima quelle di questa libreria. Automation Portal verrà riavviato per aprirla.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>La cartella corrente della libreria non è stata trovata:
+{0}
+
+Ricollegala e riprova. Non è stato modificato nulla.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive non trovato</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Non consentito in un’esecuzione di prova</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Questa esecuzione usa una radice di dati di prova, quindi la libreria può essere spostata solo in una cartella al suo interno.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Eliminare lo snippet "{0}"?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Impossibile aggiungerlo al desktop</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Impossibile aggiungerlo al menu Start</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Impossibile trovare quella scorciatoia</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal non ha una scorciatoia chiamata "{0}". Potrebbe essere stata rinominata o eliminata.</value></data>
 </root>

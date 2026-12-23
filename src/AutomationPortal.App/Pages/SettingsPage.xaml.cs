@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -710,7 +711,7 @@ public partial class SettingsPage : UserControl, IAppPage
             var oneDrive = UserFolders.Map("onedrive") ?? Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
             if (string.IsNullOrWhiteSpace(oneDrive) || !Directory.Exists(oneDrive))
             {
-                await Prompts.MessageAsync(owner, "OneDrive wasn't found", Strings.Get("SettingsPage_AutomationPortalCouldntFind"));
+                await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_OneDriveWasntFound"), Strings.Get("SettingsPage_AutomationPortalCouldntFind"));
                 return;
             }
             await ChangeLibraryAsync(Path.Combine(oneDrive, "Automation Portal Library"));
@@ -726,7 +727,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         if (!UserFolders.IsInsideRoot(target))
         {
-            await Prompts.MessageAsync(Owner, "Not allowed in a test run", "This run uses a test data root, so the library can only be moved to a folder inside it.");
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_TestRootNotAllowedTitle"), Strings.Get("SettingsPage_TestRootNotAllowedBody"));
             return;
         }
         // There is nothing to copy from while the library is missing: only a folder that holds one can take its place.
@@ -758,18 +759,25 @@ public partial class SettingsPage : UserControl, IAppPage
                 return;
         }
         var targetHasLibrary = kind == LibraryTarget.ExistingLibrary;
+        var leftoverDate = targetHasLibrary ? _host.UiSettings.FindLeftoverLibraryCopy(next) : null;
         var message = targetHasLibrary
-            ? Strings.Format("SettingsPage_AdoptLibraryMessage", next)
+            ? leftoverDate is { } copiedAt
+                ? Strings.Format("SettingsPage_AdoptOlderCopyMessage", next, copiedAt.LocalDateTime.ToString("g", CultureInfo.CurrentCulture))
+                : Strings.Format("SettingsPage_AdoptLibraryMessage", next)
             : Strings.Format("SettingsPage_CopyLibraryMessage", next);
         if (!await Prompts.ConfirmAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), message, Strings.Get("SettingsPage_Continue"))) return;
+        string? copiedFolder = null;
         _host.Restart(
-            beforeRestart: () => CommitLibraryChange(_host.Paths.LibraryFolder, next, targetHasLibrary, _host.Settings),
+            beforeRestart: () => CommitLibraryChange(_host.Paths.LibraryFolder, next, targetHasLibrary, _host.Settings, () => copiedFolder = next),
             commitErrorTitle: Strings.Get("SettingsPage_CouldntChangeLibrary"),
             restartNote: Strings.Get("AppExit_RestartForLibraryNote"),
-            onCancelled: () => _ = Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), Strings.Get("SettingsPage_LibraryUnchanged")));
+            onCancelled: () => _ = Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), Strings.Get("SettingsPage_LibraryUnchanged")),
+            getLeftoverCopyFolder: () => copiedFolder,
+            onLeftoverCopy: folder => _host.UiSettings.RecordLeftoverLibraryCopy(folder, DateTimeOffset.Now),
+            onCommittedAndRestarted: () => _host.UiSettings.ClearLeftoverLibraryCopy(next));
     }
 
-    internal static void CommitLibraryChange(string current, string next, bool expectedExistingLibrary, ISettingsStore settings)
+    internal static void CommitLibraryChange(string current, string next, bool expectedExistingLibrary, ISettingsStore settings, Action? onCopied = null)
     {
         current = Path.GetFullPath(current).TrimEnd('\\');
         next = Path.GetFullPath(next).TrimEnd('\\');
@@ -783,8 +791,10 @@ public partial class SettingsPage : UserControl, IAppPage
         {
             if (actualKind != LibraryTarget.EmptyOrNew)
                 throw new LibraryException(Strings.Format("SettingsPage_LibraryFolderNoLongerEmpty", next));
-            if (Directory.Exists(current)) CopyDirectory(current, next);
-            else Directory.CreateDirectory(next);
+            if (!Directory.Exists(current))
+                throw new LibraryException(Strings.Format("SettingsPage_CurrentLibraryMissing", current));
+            CopyDirectory(current, next);
+            onCopied?.Invoke();
         }
 
         settings.Update(s =>

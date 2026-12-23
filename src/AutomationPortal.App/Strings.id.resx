@@ -3879,4 +3879,58 @@ dan menggunakan folder itu mulai sekarang. Salinan Anda saat ini tetap di tempat
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Pustaka Anda tidak diubah. Automation Portal tetap menggunakan pustaka Anda saat ini.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" tidak lagi berisi pustaka Automation Portal, sehingga pustaka Anda tidak diubah.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" tidak lagi kosong, sehingga tidak ada yang disalin dan pustaka Anda tidak diubah.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Perekaman ke "{0}" juga aktif dan akan berhenti jika Anda keluar.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Perekaman juga aktif dan akan berhenti jika Anda keluar:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Langkah yang direkam untuk "{0}" menunggu di jendela peninjauan.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Langkah yang direkam menunggu di jendela peninjauan:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Hentikan perekaman dan keluar?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Perekaman ke "{0}" masih aktif. Keluar akan menghentikannya dan menyimpan langkah yang direkam.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Perekaman masih aktif. Keluar akan menghentikannya dan menyimpan langkah yang direkam:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Simpan langkah yang direkam dan keluar?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Langkah yang direkam untuk "{0}" menunggu di jendela peninjauan. Keluar akan menambahkannya dan menyimpannya.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Langkah yang direkam menunggu di jendela peninjauan. Keluar akan menambahkannya dan menyimpannya:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Simpan dan keluar</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal tidak dapat memulihkan setelan pustaka sebelumnya, sehingga setelan masih mengarah ke:
+{1}
+
+Buka kembali Automation Portal untuk menggunakan pustaka tersebut, atau ubah kembali di Pengaturan.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal tidak dapat memulai ulang ({0}) dan tidak dapat memulihkan setelan pustaka sebelumnya. Setelan masih mengarah ke:
+{1}
+
+Buka kembali Automation Portal untuk menggunakan pustaka tersebut, atau ubah kembali di Pengaturan.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Salinan pustaka Anda tertinggal di:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal sudah menyalin pustaka Anda ke
+{0}
+pada {1}.
+
+Automation Portal akan menggunakan salinan lama tersebut. Pintasan Anda saat ini tetap berada di tempatnya. Otomasi dijeda hingga Anda mengaktifkannya kembali di Otomasi agar Anda dapat memeriksa otomasi pustaka tersebut terlebih dahulu. Automation Portal akan memulai ulang untuk membukanya.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Folder pustaka Anda saat ini tidak ditemukan:
+{0}
+
+Sambungkan kembali lalu coba lagi. Tidak ada yang diubah.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive tidak ditemukan</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Tidak diizinkan dalam uji coba</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Eksekusi ini menggunakan root data pengujian, sehingga pustaka hanya dapat dipindahkan ke folder di dalamnya.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Hapus cuplikan "{0}"?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Hapus</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Tidak dapat menambahkannya ke desktop</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Tidak dapat menambahkannya ke menu Mulai</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Pintasan itu tidak ditemukan</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal tidak memiliki pintasan bernama "{0}". Mungkin sudah diganti namanya atau dihapus.</value></data>
 </root>

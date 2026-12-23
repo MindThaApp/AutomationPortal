@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>คลังของคุณไม่ได้เปลี่ยนแปลง Automation Portal ยังคงใช้คลังปัจจุบันของคุณต่อไป</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" ไม่มีคลัง Automation Portal อยู่แล้ว จึงไม่ได้เปลี่ยนคลังของคุณ</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" ไม่ว่างเปล่าอีกต่อไป จึงไม่ได้คัดลอกอะไรและไม่ได้เปลี่ยนคลังของคุณ</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+การบันทึกลงใน "{0}" ก็กำลังทำงานอยู่เช่นกัน และจะหยุดลงหากคุณออก</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+มีการบันทึกที่กำลังทำงานอยู่เช่นกัน และจะหยุดลงหากคุณออก:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+ขั้นตอนที่บันทึกไว้สำหรับ "{0}" กำลังรออยู่ในหน้าต่างตรวจสอบ</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+ขั้นตอนที่บันทึกไว้กำลังรออยู่ในหน้าต่างตรวจสอบ:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>หยุดการบันทึกและออกหรือไม่</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>การบันทึกลงใน "{0}" ยังทำงานอยู่ การออกจะหยุดการบันทึกและบันทึกขั้นตอนที่บันทึกไว้</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>การบันทึกยังทำงานอยู่ การออกจะหยุดการบันทึกและบันทึกขั้นตอนที่บันทึกไว้:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>บันทึกขั้นตอนที่บันทึกไว้และออกหรือไม่</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>ขั้นตอนที่บันทึกไว้สำหรับ "{0}" กำลังรออยู่ในหน้าต่างตรวจสอบ การออกจะเพิ่มและบันทึกขั้นตอนเหล่านั้น</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>ขั้นตอนที่บันทึกไว้กำลังรออยู่ในหน้าต่างตรวจสอบ การออกจะเพิ่มและบันทึกขั้นตอนเหล่านั้น:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>บันทึกและออก</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal ไม่สามารถกู้คืนการตั้งค่าคลังก่อนหน้าได้ การตั้งค่าจึงยังคงชี้ไปที่:
+{1}
+
+เปิด Automation Portal อีกครั้งเพื่อใช้คลังนั้น หรือเปลี่ยนกลับในการตั้งค่า</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal ไม่สามารถรีสตาร์ตได้ ({0}) และไม่สามารถกู้คืนการตั้งค่าคลังก่อนหน้าได้ การตั้งค่ายังคงชี้ไปที่:
+{1}
+
+เปิด Automation Portal อีกครั้งเพื่อใช้คลังนั้น หรือเปลี่ยนกลับในการตั้งค่า</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>สำเนาคลังของคุณยังค้างอยู่ใน:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal ได้คัดลอกคลังของคุณไปยัง
+{0}
+เมื่อ {1} แล้ว
+
+Automation Portal จะใช้สำเนาเดิมนั้น ทางลัดปัจจุบันของคุณจะยังคงอยู่ที่เดิม ระบบอัตโนมัติจะถูกหยุดชั่วคราวจนกว่าคุณจะเปิดใช้งานอีกครั้งในระบบอัตโนมัติ เพื่อให้คุณตรวจสอบระบบอัตโนมัติของคลังนั้นก่อน Automation Portal จะรีสตาร์ตเพื่อเปิดคลังดังกล่าว</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>ไม่พบโฟลเดอร์คลังปัจจุบันของคุณ:
+{0}
+
+เชื่อมต่อใหม่แล้วลองอีกครั้ง ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>ไม่พบ OneDrive</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>ไม่อนุญาตในการรันทดสอบ</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>การรันนี้ใช้โฟลเดอร์หลักของข้อมูลทดสอบ จึงย้ายคลังได้เฉพาะไปยังโฟลเดอร์ภายในนั้นเท่านั้น</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>ลบข้อความย่อ "{0}" หรือไม่</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>ลบ</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>ไม่สามารถเพิ่มลงบนเดสก์ท็อปได้</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>ไม่สามารถเพิ่มลงในเมนูเริ่มได้</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>ไม่พบทางลัดนั้น</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal ไม่มีทางลัดชื่อ "{0}" อาจถูกเปลี่ยนชื่อหรือลบไปแล้ว</value></data>
 </root>

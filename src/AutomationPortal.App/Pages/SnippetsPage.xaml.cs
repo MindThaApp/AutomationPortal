@@ -384,7 +384,7 @@ public partial class SnippetsPage : UserControl, IAppPage
         if (_session is null || _host.Library.Snippets.FirstOrDefault(x => x.Id == _session.Id) is not { } s) return;
         var owner = Window.GetWindow(this);
         await DeleteWithPendingEditAsync(
-            confirmAsync: () => Prompts.ConfirmAsync(owner, Strings.Get("SnippetsPage_DeleteSnippet"), $"Delete the snippet \"{s.Abbreviation}\"?", "Delete", danger: true),
+            confirmAsync: () => Prompts.ConfirmAsync(owner, Strings.Get("SnippetsPage_DeleteSnippet"), Strings.Format("SnippetsPage_DeleteSnippetConfirm", s.Abbreviation), Strings.Get("SnippetsPage_Delete"), danger: true),
             delete: () => _host.Library.DeleteSnippet(s.Id),
             stopPendingSave: () => _saveTimer.Stop(),
             clearSessionAndReload: () => { _session = null; Reload(); },
@@ -440,14 +440,16 @@ public partial class SnippetsPage : UserControl, IAppPage
         _saveTimer.Start();
     }
 
-    internal string? UnsavedItemName
+    internal (Guid Id, string Name)? UnsavedItem
     {
         get
         {
             if (_session is null || (!_saveTimer.IsEnabled && !_session.HasUnsavedWork)) return null;
-            return _session.GetUnsavedDisplayName(AbbrBox.Text);
+            return (_session.Id, _session.GetUnsavedDisplayName(AbbrBox.Text));
         }
     }
+
+    internal string? UnsavedItemName => UnsavedItem?.Name;
 
     internal bool TrySaveUnsaved(out string? error)
     {
@@ -468,8 +470,9 @@ public partial class SnippetsPage : UserControl, IAppPage
 
     internal void FlushSaveSafe()
     {
+        var hadPendingTimer = _saveTimer.IsEnabled;
         _saveTimer.Stop();
-        if (_session is not { } session) return;
+        if (_session is not { } session || !ShouldFlushOnShutdown(hadPendingTimer, session.HasUnsavedWork)) return;
         try
         {
             if (!session.TryPrepareShutdownSave(Typed(session), _host.Library.Snippets, out var toSave)) return;
@@ -479,6 +482,8 @@ public partial class SnippetsPage : UserControl, IAppPage
         }
         catch (Exception ex) { AppLog.Write("Snippet shutdown save failed: " + ex); }
     }
+
+    internal static bool ShouldFlushOnShutdown(bool timerRunning, bool hasUnsavedWork) => timerRunning || hasUnsavedWork;
 
     private void FlushSave()
     {

@@ -23,6 +23,8 @@ public sealed class LocalUiSettingsData
     public bool PlayRunSounds { get; set; }
     /// <summary>Store ids of the add-ons last seen as owned (Plus, Pro, the upgrade). Null until the Store has been read once.</summary>
     public List<string>? OwnedAddOns { get; set; }
+    /// <summary>Library folders this app copied into when a settings write or restart then failed, keyed by normalized path with copy timestamp.</summary>
+    public Dictionary<string, DateTimeOffset> LeftoverLibraryCopies { get; set; } = new();
     /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
     [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
     internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
@@ -91,4 +93,40 @@ public sealed class LocalUiSettings
             if (d.QuickRunRecents.Count > 20) d.QuickRunRecents.RemoveRange(20, d.QuickRunRecents.Count - 20);
         });
     }
+
+    public DateTimeOffset? FindLeftoverLibraryCopy(string folder)
+    {
+        var normalized = NormalizeFolder(folder);
+        lock (_gate)
+        {
+            foreach (var (key, when) in _data.LeftoverLibraryCopies)
+                if (string.Equals(NormalizeFolder(key), normalized, StringComparison.OrdinalIgnoreCase))
+                    return when;
+        }
+        return null;
+    }
+
+    public void RecordLeftoverLibraryCopy(string folder, DateTimeOffset copiedAt)
+    {
+        var normalized = NormalizeFolder(folder);
+        Update(d =>
+        {
+            foreach (var key in d.LeftoverLibraryCopies.Keys.Where(k => string.Equals(NormalizeFolder(k), normalized, StringComparison.OrdinalIgnoreCase)).ToList())
+                d.LeftoverLibraryCopies.Remove(key);
+            d.LeftoverLibraryCopies[normalized] = copiedAt;
+        });
+    }
+
+    public void ClearLeftoverLibraryCopy(string folder)
+    {
+        var normalized = NormalizeFolder(folder);
+        if (FindLeftoverLibraryCopy(normalized) is null) return;
+        Update(d =>
+        {
+            foreach (var key in d.LeftoverLibraryCopies.Keys.Where(k => string.Equals(NormalizeFolder(k), normalized, StringComparison.OrdinalIgnoreCase)).ToList())
+                d.LeftoverLibraryCopies.Remove(key);
+        });
+    }
+
+    private static string NormalizeFolder(string folder) => Path.GetFullPath(folder).TrimEnd('\\', '/');
 }

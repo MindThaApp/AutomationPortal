@@ -992,4 +992,10 @@
 
 ¿Cerrar de todos modos y perder tus últimos cambios?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" no se pudo guardar mientras Windows se apagaba. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>¿Finalizar la revisión de la grabación?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Los pasos grabados para "{0}" están esperando en la ventana de revisión. Si cierras esta ventana, se agregarán y se guardarán.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Agregar y cerrar</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Descartar</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 paso grabado</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} pasos grabados</value></data>
 </root>

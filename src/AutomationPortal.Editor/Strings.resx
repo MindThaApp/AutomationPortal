@@ -358,4 +358,10 @@
 
 Close anyway and lose your latest changes?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" couldn't be saved while Windows was shutting down. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Finish recording review?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Recorded steps for "{0}" are waiting in the review window. Closing this window adds and saves them.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Add and close</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>Recorded 1 step</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>Recorded {0} steps</value></data>
 </root>

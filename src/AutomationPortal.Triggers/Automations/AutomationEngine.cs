@@ -526,23 +526,27 @@ public sealed class AutomationEngine : IDisposable
     }
 
     /// <summary>Names of the shortcuts currently running from triggered automations.</summary>
-    public IReadOnlyList<string> RunningShortcutNames()
+    public IReadOnlyList<string> RunningShortcutNames() =>
+        RunningShortcutItems().Select(x => x.Name).ToList();
+
+    /// <summary>Active triggered automation runs as (automation id, shortcut name).</summary>
+    public IReadOnlyList<(Guid Id, string Name)> RunningShortcutItems()
     {
         List<Guid> ids;
         lock (_gate) ids = _running.ToList();
-        if (ids.Count == 0) return Array.Empty<string>();
+        if (ids.Count == 0) return Array.Empty<(Guid, string)>();
         var automations = new Dictionary<Guid, Automation>();
         foreach (var a in _services.Library.Automations)
             automations.TryAdd(a.Id, a);
-        var names = new List<string>(ids.Count);
+        var items = new List<(Guid, string)>(ids.Count);
         foreach (var id in ids)
         {
             var name = automations.TryGetValue(id, out var a)
                 ? _services.Library.GetById(a.ShortcutId)?.Name
                 : null;
-            names.Add(string.IsNullOrWhiteSpace(name) ? Strings.Get("AutomationEngine_DefaultName") : name);
+            items.Add((id, string.IsNullOrWhiteSpace(name) ? Strings.Get("AutomationEngine_DefaultName") : name));
         }
-        return names;
+        return items;
     }
 
     internal bool WasTouchedByOwnRun(Guid automationId, string path)

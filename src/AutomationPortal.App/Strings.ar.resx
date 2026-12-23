@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>لم يتم تغيير مكتبتك. يستمر Automation Portal في استخدام مكتبتك الحالية.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>لم يعد "{0}" يحتوي على مكتبة Automation Portal، لذا لم يتم تغيير مكتبتك.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>لم يعد "{0}" فارغًا، لذا لم يتم نسخ شيء ولم تتغير مكتبتك.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+التسجيل في "{0}" نشط أيضًا وسيتوقف إذا أنهيت التطبيق.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+هناك تسجيلات نشطة أيضًا وستتوقف إذا أنهيت التطبيق:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+الخطوات المسجلة لـ "{0}" بانتظار المراجعة في نافذة المراجعة.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+الخطوات المسجلة بانتظار المراجعة في نافذة المراجعة:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>هل تريد إيقاف التسجيل والإنهاء؟</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>التسجيل في "{0}" لا يزال نشطًا. سيؤدي الإنهاء إلى إيقافه وحفظ أي خطوات مسجلة.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>لا تزال هناك تسجيلات نشطة. سيؤدي الإنهاء إلى إيقافها وحفظ أي خطوات مسجلة:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>هل تريد حفظ الخطوات المسجلة والإنهاء؟</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>الخطوات المسجلة لـ "{0}" بانتظار المراجعة في نافذة المراجعة. سيؤدي الإنهاء إلى إضافتها وحفظها.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>الخطوات المسجلة بانتظار المراجعة في نافذة المراجعة. سيؤدي الإنهاء إلى إضافتها وحفظها:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>حفظ وإنهاء</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+تعذر على Automation Portal استعادة إعداد المكتبة السابق، لذا لا تزال الإعدادات تشير إلى:
+{1}
+
+أعد فتح Automation Portal لاستخدام تلك المكتبة، أو أعد تغييرها من الإعدادات.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>تعذر على Automation Portal إعادة التشغيل ({0}) وتعذر استعادة إعداد المكتبة السابق. لا تزال الإعدادات تشير إلى:
+{1}
+
+أعد فتح Automation Portal لاستخدام تلك المكتبة، أو أعد تغييرها من الإعدادات.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>تم ترك نسخة من مكتبتك في:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>سبق أن نسخ Automation Portal مكتبتك إلى
+{0}
+في {1}.
+
+سيستخدم Automation Portal تلك النسخة الأقدم. تبقى اختصاراتك الحالية في مكانها. وتتوقف الأتمتة مؤقتًا حتى تعيد تشغيلها من الأتمتة، لتتمكن من فحص أتمتة تلك المكتبة أولًا. سيعيد Automation Portal التشغيل لفتحها.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>لم يتم العثور على مجلد المكتبة الحالي:
+{0}
+
+أعد توصيله وحاول مجددًا. لم يتم تغيير أي شيء.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>لم يتم العثور على OneDrive</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>غير مسموح به في التشغيل التجريبي</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>يستخدم هذا التشغيل جذر بيانات تجريبيًا، لذا لا يمكن نقل المكتبة إلا إلى مجلد بداخله.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>هل تريد حذف المقتطف "{0}"؟</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>تعذر إضافته إلى سطح المكتب</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>تعذر إضافته إلى قائمة ابدأ</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>تعذر العثور على هذا الاختصار</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>لا يحتوي Automation Portal على اختصار باسم "{0}". ربما تمت إعادة تسميته أو حذفه.</value></data>
 </root>

@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>라이브러리가 변경되지 않았습니다. Automation Portal이 현재 라이브러리를 계속 사용합니다.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}"에 더 이상 Automation Portal 라이브러리가 없으므로 라이브러리가 변경되지 않았습니다.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}"이(가) 더 이상 비어 있지 않으므로 아무것도 복사되지 않았고 라이브러리가 변경되지 않았습니다.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+"{0}"에 대한 기록도 진행 중이며 종료하면 중지됩니다.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+다음 기록도 진행 중이며 종료하면 중지됩니다:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+"{0}"에 기록된 단계가 검토 창에서 대기 중입니다.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+기록된 단계가 검토 창에서 대기 중입니다:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>기록을 중지하고 종료할까요?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>"{0}"에 대한 기록이 아직 진행 중입니다. 종료하면 중지되고 기록된 단계가 저장됩니다.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>기록이 아직 진행 중입니다. 종료하면 중지되고 기록된 단계가 저장됩니다:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>기록된 단계를 저장하고 종료할까요?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>"{0}"에 기록된 단계가 검토 창에서 대기 중입니다. 종료하면 추가되고 저장됩니다.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>기록된 단계가 검토 창에서 대기 중입니다. 종료하면 추가되고 저장됩니다:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>저장하고 종료</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal이 이전 라이브러리 설정을 복원하지 못해 설정이 여전히 다음을 가리키고 있습니다:
+{1}
+
+해당 라이브러리를 사용하려면 Automation Portal을 다시 열거나 설정에서 다시 변경하세요.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal을 다시 시작할 수 없으며({0}) 이전 라이브러리 설정도 복원할 수 없습니다. 설정이 여전히 다음을 가리키고 있습니다:
+{1}
+
+해당 라이브러리를 사용하려면 Automation Portal을 다시 열거나 설정에서 다시 변경하세요.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>라이브러리 복사본이 다음 위치에 남아 있습니다:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal이 이미 {1}에 라이브러리를
+{0}
+(으)로 복사했습니다.
+
+Automation Portal은 해당 이전 복사본을 사용합니다. 현재 바로가기는 원래 위치에 그대로 유지됩니다. 해당 라이브러리의 자동화를 먼저 확인할 수 있도록 자동화에서 다시 켤 때까지 자동화가 일시 중지됩니다. 열기 위해 Automation Portal이 다시 시작됩니다.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>현재 라이브러리 폴더를 찾을 수 없습니다:
+{0}
+
+다시 연결한 후 다시 시도하세요. 아무것도 변경되지 않았습니다.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive를 찾을 수 없습니다</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>테스트 실행에서는 허용되지 않습니다</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>이 실행에서는 테스트 데이터 루트를 사용하므로 라이브러리를 그 안의 폴더로만 이동할 수 있습니다.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>스니펫 "{0}"을(를) 삭제할까요?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>바탕 화면에 추가할 수 없습니다</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>시작 메뉴에 추가할 수 없습니다</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>해당 바로가기를 찾을 수 없습니다</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal에 "{0}"(이)라는 바로가기가 없습니다. 이름이 바뀌었거나 삭제되었을 수 있습니다.</value></data>
 </root>

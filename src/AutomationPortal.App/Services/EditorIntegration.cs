@@ -103,14 +103,14 @@ public sealed class EditorHost : IEditorHost
             _ = AutomationWizardWindow.ShowAsync(_host, ActiveWindow(), null, automation);
     }
 
-    public void AddToDesktop(Shortcut shortcut) => Shell(() => _host.Shell.AddToDesktop(shortcut), "the desktop");
-    public void AddToStartMenu(Shortcut shortcut) => Shell(() => _host.Shell.AddToStartMenu(shortcut), "the Start menu");
+    public void AddToDesktop(Shortcut shortcut) => Shell(() => _host.Shell.AddToDesktop(shortcut), Strings.Get("EditorIntegration_CouldntAddToDesktop"));
+    public void AddToStartMenu(Shortcut shortcut) => Shell(() => _host.Shell.AddToStartMenu(shortcut), Strings.Get("EditorIntegration_CouldntAddToStartMenu"));
 
-    private async void Shell(Action add, string where)
+    private async void Shell(Action add, string errorTitle)
     {
         try { await Task.Run(add); }   // the link is written off the UI thread
         catch (NotSupportedException ex) { _ = Prompts.MessageAsync(ActiveWindow(), Strings.Get("LibraryPage_NotAvailableYet"), ex.Message); }
-        catch (Exception ex) { _ = Prompts.MessageAsync(ActiveWindow(), $"Couldn't add it to {where}", ex.Message); }
+        catch (Exception ex) { _ = Prompts.MessageAsync(ActiveWindow(), errorTitle, ex.Message); }
     }
 
     public void Export(Shortcut shortcut) => _host.ExportShortcut(shortcut, ActiveWindow());
@@ -155,12 +155,17 @@ public sealed class EditorHost : IEditorHost
         public required RecordingBarWindow Bar { get; init; }
         public required IMacroRecorderSource Source { get; init; }
         public required CancellationTokenSource CountdownCts { get; init; }
+        public CancellationTokenSource? ReviewCts { get; set; }
+        public AutomationPortal.Core.AppControl.RecordingReview? Review { get; set; }
         public bool StoppedOnClose { get; set; }
     }
 
     private readonly Dictionary<Window, ActiveRecording> _activeRecordings = new();
 
     public bool CanRecord => true;
+
+    public bool IsRecordingReviewOpen(Window editor) =>
+        _activeRecordings.TryGetValue(editor, out var active) && active.Review is not null;
 
     /// <summary>
     /// Record and repeat: pick the app, count down, record the user's clicks and typing in it, then review the steps in plain words.
@@ -181,44 +186,67 @@ public sealed class EditorHost : IEditorHost
         IReadOnlyList<ActionInstance> steps;
         try
         {
-            editor.WindowState = WindowState.Minimized;
-            try { AutomationPortal.Actions.Windows.Apps.RecordableWindows.Activate(picked); } catch { }
-            bar.Show();
-            if (!await bar.CountdownAsync(3, countdownCts.Token) || active.StoppedOnClose)
+            try
             {
+                editor.WindowState = WindowState.Minimized;
+                try { AutomationPortal.Actions.Windows.Apps.RecordableWindows.Activate(picked); } catch { }
+                bar.Show();
+                if (!await bar.CountdownAsync(3, countdownCts.Token) || active.StoppedOnClose)
+                {
+                    if (bar.IsVisible) bar.Close();
+                    return null;
+                }
+                if (!session.Start())
+                {
+                    bar.Close();
+                    await Prompts.MessageAsync(editor, Strings.Get("EditorIntegration_CouldntStartRecording"), session.StartError ?? Strings.Get("EditorIntegration_WindowsWouldntLetAutomation"));
+                    return null;
+                }
+                steps = await session.Finished;
+            }
+            finally
+            {
+                countdownCts.Dispose();
                 if (bar.IsVisible) bar.Close();
-                return null;
+                if (!active.StoppedOnClose)
+                {
+                    if (editor.WindowState == WindowState.Minimized) editor.WindowState = previous == WindowState.Minimized ? WindowState.Normal : previous;
+                    WindowActivation.Run(() => editor.Activate());
+                }
+                (source as IDisposable)?.Dispose();
             }
-            if (!session.Start())
+            if (active.StoppedOnClose) return null;
+            if (steps.Count == 0 && session.LeftOut.Count == 0) return steps;
+            var review = new AutomationPortal.Core.AppControl.RecordingReview(steps, session.LeftOut);
+            var reviewCts = new CancellationTokenSource();
+            active.Review = review;
+            active.ReviewCts = reviewCts;
+            try
             {
-                bar.Close();
-                await Prompts.MessageAsync(editor, Strings.Get("EditorIntegration_CouldntStartRecording"), session.StartError ?? Strings.Get("EditorIntegration_WindowsWouldntLetAutomation"));
+                return await RecordingReviewDialog.ShowAsync(editor, review, picked.AppName, session.Elapsed, reviewCts.Token);
+            }
+            catch (OperationCanceledException) when (active.StoppedOnClose)
+            {
                 return null;
             }
-            steps = await session.Finished;
         }
         finally
         {
             _activeRecordings.Remove(editor);
-            countdownCts.Dispose();
-            if (bar.IsVisible) bar.Close();
-            if (!active.StoppedOnClose)
-            {
-                if (editor.WindowState == WindowState.Minimized) editor.WindowState = previous == WindowState.Minimized ? WindowState.Normal : previous;
-                WindowActivation.Run(() => editor.Activate());
-            }
-            (source as IDisposable)?.Dispose();
+            active.ReviewCts?.Dispose();
         }
-        if (active.StoppedOnClose) return null;
-        if (steps.Count == 0 && session.LeftOut.Count == 0) return steps;
-        var review = new AutomationPortal.Core.AppControl.RecordingReview(steps, session.LeftOut);
-        return await RecordingReviewDialog.ShowAsync(editor, review, picked.AppName, session.Elapsed);
     }
 
     public IReadOnlyList<ActionInstance> StopRecording(Window editor)
     {
         if (!_activeRecordings.TryGetValue(editor, out var active)) return Array.Empty<ActionInstance>();
         active.StoppedOnClose = true;
+        if (active.Review is { } review)
+        {
+            var reviewed = review.Result();
+            try { active.ReviewCts?.Cancel(); } catch (ObjectDisposedException) { }
+            return reviewed;
+        }
         try { active.CountdownCts.Cancel(); } catch (ObjectDisposedException) { }
         var steps = active.Session.StopAndGetSteps();
         if (active.Bar.IsVisible) active.Bar.Close();

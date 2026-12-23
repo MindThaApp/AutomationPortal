@@ -344,7 +344,7 @@ public sealed partial class AppHost
             var shortcut = Commands.Find(target);
             if (shortcut is null)
             {
-                Notifications.Show("Couldn't find that shortcut", $"Automation Portal doesn't have a shortcut called \"{target}\". It may have been renamed or deleted.");
+                Notifications.Show(Strings.Get("AppHost_CouldntFindShortcutTitle"), Strings.Format("AppHost_CouldntFindShortcutBody", target));
                 return;
             }
             // Text that names a file or folder would be used as that file or folder by steps that take files, so a link carrying
@@ -629,7 +629,8 @@ public sealed partial class AppHost
     /// <param name="commitErrorTitle">Dialog title shown if storing <paramref name="beforeRestart"/> fails.</param>
     /// <param name="restartNote">Optional explanation shown in the exit confirmation prompt.</param>
     /// <param name="onCancelled">Optional callback run if the user cancels the exit confirmation prompt.</param>
-    public void Restart(bool automatic = false, Action? beforeRestart = null, string? commitErrorTitle = null, string? restartNote = null, Action? onCancelled = null)
+    public void Restart(bool automatic = false, Action? beforeRestart = null, string? commitErrorTitle = null, string? restartNote = null, Action? onCancelled = null,
+        Func<string?>? getLeftoverCopyFolder = null, Action<string>? onLeftoverCopy = null, Action? onCommittedAndRestarted = null)
     {
         if (IsExiting) return;
         if (_exitPromptOpen)
@@ -651,6 +652,9 @@ public sealed partial class AppHost
         _pendingRestartErrorTitle = commitErrorTitle;
         _pendingRestartNote = restartNote;
         _pendingRestartCancelled = onCancelled;
+        _pendingRestartLeftoverCopy = getLeftoverCopyFolder;
+        _pendingRestartOnLeftoverCopy = onLeftoverCopy;
+        _pendingRestartSucceeded = onCommittedAndRestarted;
         _restartStarted = false;
         Exit();
     }

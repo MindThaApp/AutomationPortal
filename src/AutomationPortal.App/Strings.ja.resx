@@ -3879,4 +3879,58 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>ライブラリは変更されませんでした。Automation Portal は現在のライブラリを引き続き使用します。</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>「{0}」には Automation Portal ライブラリがなくなったため、ライブラリは変更されませんでした。</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>「{0}」は空ではなくなったため、何もコピーされずライブラリも変更されませんでした。</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+「{0}」への記録も進行中のため、終了すると停止します。</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+次の記録も進行中のため、終了すると停止します:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+「{0}」の記録された手順が確認ウィンドウで待機しています。</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+記録された手順が確認ウィンドウで待機しています:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>記録を停止して終了しますか？</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>「{0}」への記録がまだ進行中です。終了すると記録を停止し、記録された手順を保存します。</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>記録がまだ進行中です。終了すると停止し、記録された手順を保存します:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>記録された手順を保存して終了しますか？</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>「{0}」の記録された手順が確認ウィンドウで待機しています。終了すると追加して保存します。</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>記録された手順が確認ウィンドウで待機しています。終了すると追加して保存します:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>保存して終了</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal は以前のライブラリ設定を元に戻せなかったため、設定は引き続き次を参照しています:
+{1}
+
+そのライブラリを使うには Automation Portal を開き直すか、設定で元に戻してください。</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal を再起動できず ({0})、以前のライブラリ設定も元に戻せませんでした。設定は引き続き次を参照しています:
+{1}
+
+そのライブラリを使うには Automation Portal を開き直すか、設定で元に戻してください。</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>ライブラリのコピーが次の場所に残りました:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal は既に {1} にライブラリを
+{0}
+へコピーしています。
+
+Automation Portal はその古いコピーを使用します。現在のショートカットは元の場所に残ります。そのライブラリのオートメーションを先に確認できるよう、オートメーションは「オートメーション」で再びオンにするまで一時停止されます。開くために Automation Portal を再起動します。</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>現在のライブラリ フォルダーが見つかりませんでした:
+{0}
+
+再接続してからもう一度お試しください。何も変更されていません。</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive が見つかりませんでした</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>テスト実行では許可されていません</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>この実行ではテスト用データ ルートを使用しているため、ライブラリはその中のフォルダーにのみ移動できます。</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>スニペット「{0}」を削除しますか？</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>デスクトップに追加できませんでした</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>スタート メニューに追加できませんでした</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>そのショートカットが見つかりませんでした</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal には「{0}」というショートカットがありません。名前が変更されたか削除された可能性があります。</value></data>
 </root>

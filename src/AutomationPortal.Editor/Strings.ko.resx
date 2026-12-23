@@ -992,4 +992,10 @@
 
 그래도 닫고 최근 변경 사항을 버릴까요?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows를 종료하는 동안 "{0}"을(를) 저장하지 못했습니다. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>기록 검토를 마칠까요?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>"{0}"에 기록된 단계가 검토 창에서 대기 중입니다. 이 창을 닫으면 단계가 추가되고 저장됩니다.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>추가하고 닫기</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>닫기</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1단계 기록됨</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0}단계 기록됨</value></data>
 </root>

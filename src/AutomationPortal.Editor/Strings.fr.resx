@@ -992,4 +992,10 @@
 
 Fermer quand même et perdre vos dernières modifications ?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>« {0} » n'a pas pu être enregistré lors de l'arrêt de Windows. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Terminer la révision de l’enregistrement ?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Les étapes enregistrées pour « {0} » attendent dans la fenêtre de révision. Fermer cette fenêtre les ajoute et les enregistre.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Ajouter et fermer</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Fermer</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 étape enregistrée</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} étapes enregistrées</value></data>
 </root>

@@ -992,4 +992,10 @@
 
 ปิดต่อไปและละทิ้งการเปลี่ยนแปลงล่าสุดของคุณหรือไม่?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>ไม่สามารถบันทึก "{0}" ขณะ Windows กำลังปิดเครื่องได้ {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>เสร็จสิ้นการตรวจสอบการบันทึกหรือไม่</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>ขั้นตอนที่บันทึกไว้สำหรับ "{0}" กำลังรออยู่ในหน้าต่างตรวจสอบ การปิดหน้าต่างนี้จะเพิ่มและบันทึกขั้นตอนเหล่านั้น</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>เพิ่มและปิด</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>ปิด</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>บันทึกแล้ว 1 ขั้นตอน</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>บันทึกแล้ว {0} ขั้นตอน</value></data>
 </root>

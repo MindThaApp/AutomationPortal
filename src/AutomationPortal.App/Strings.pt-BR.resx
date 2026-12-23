@@ -3879,4 +3879,58 @@ e passará a usar essa pasta. Sua cópia atual fica onde está como backup. O Au
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Sua biblioteca não foi alterada. O Automation Portal continua usando sua biblioteca atual.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" não contém mais uma biblioteca do Automation Portal, portanto sua biblioteca não foi alterada.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" não está mais vazia, portanto nada foi copiado e sua biblioteca não foi alterada.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+A gravação em "{0}" também está ativa e será interrompida se você sair.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Também há gravações ativas que serão interrompidas se você sair:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+As etapas gravadas para "{0}" estão aguardando na janela de revisão.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Há etapas gravadas aguardando na janela de revisão:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Parar a gravação e sair?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>A gravação em "{0}" ainda está ativa. Sair a interrompe e salva as etapas gravadas.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Há gravações ainda ativas. Sair as interrompe e salva as etapas gravadas:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Salvar as etapas gravadas e sair?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>As etapas gravadas para "{0}" estão aguardando na janela de revisão. Sair as adiciona e salva.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Há etapas gravadas aguardando na janela de revisão. Sair as adiciona e salva:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Salvar e sair</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+O Automation Portal não conseguiu restaurar a configuração anterior da biblioteca, portanto as configurações ainda apontam para:
+{1}
+
+Reabra o Automation Portal para usar essa biblioteca ou altere-a de volta em Configurações.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>O Automation Portal não conseguiu reiniciar ({0}) nem restaurar a configuração anterior da biblioteca. As configurações ainda apontam para:
+{1}
+
+Reabra o Automation Portal para usar essa biblioteca ou altere-a de volta em Configurações.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Uma cópia da sua biblioteca foi deixada em:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>O Automation Portal já copiou sua biblioteca para
+{0}
+em {1}.
+
+O Automation Portal usará essa cópia mais antiga. Seus atalhos atuais continuam onde estão. As automações ficam pausadas até você reativá-las em Automações, para que você possa verificar primeiro as automações dessa biblioteca. O Automation Portal será reiniciado para abri-la.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>A pasta atual da sua biblioteca não foi encontrada:
+{0}
+
+Reconecte-a e tente novamente. Nada foi alterado.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive não encontrado</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Não permitido em uma execução de teste</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Esta execução usa uma raiz de dados de teste, portanto a biblioteca só pode ser movida para uma pasta dentro dela.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Excluir o snippet "{0}"?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Excluir</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Não foi possível adicioná-lo à área de trabalho</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Não foi possível adicioná-lo ao menu Iniciar</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Não foi possível encontrar esse atalho</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>O Automation Portal não tem um atalho chamado "{0}". Ele pode ter sido renomeado ou excluído.</value></data>
 </root>

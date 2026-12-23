@@ -803,4 +803,305 @@ public sealed class UnsavedAndHandlerSafetyTests : IDisposable
         Assert.False(store.Current.AutomationsPaused);
         Assert.Equal(oldLib, new JsonSettingsStore(paths).Current.LibraryFolder);
     }
+
+    [Fact]
+    public async Task Quit_coordinator_with_recording_and_review_says_recording_and_saves_to_old_and_copied_library()
+    {
+        var oldLib = Path.Combine(_root, "OldRecLib");
+        var newLib = Path.Combine(_root, "NewRecLib");
+        var appPaths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "RecAppData")).WithLibrary(oldLib);
+        var settings = new JsonSettingsStore(appPaths);
+        settings.Update(s => s.LibraryFolder = oldLib);
+        using var lib = new JsonShortcutLibrary(appPaths, ActionRegistry.CreateWithBuiltIns(), watch: false);
+        var shortcut = new Shortcut { Name = "Daily Clicks" };
+        lib.Save(shortcut);
+
+        var working = lib.GetById(shortcut.Id)!.Clone();
+        var hasUnsaved = false;
+        var isRecording = true;
+        var recorded = new[] { ActionInstance.Create("content.text", ("text", "recorded step")).WithUid("rec-quit-1") };
+
+        // 1. Locked file keeps app open and never copies to NewLib
+        using (new FileStream(appPaths.ShortcutFile(shortcut.Id), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            string? saveErr = null;
+            var failedOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+                getUnsavedItems: () => hasUnsaved ? new[] { new ExitWorkItem("ed:" + shortcut.Id, working.Name) } : Array.Empty<ExitWorkItem>(),
+                getRunningItems: () => Array.Empty<ExitWorkItem>(),
+                getRecordingItems: () => isRecording ? new[] { new ExitWorkItem("rec:" + shortcut.Id, working.Name) } : Array.Empty<ExitWorkItem>(),
+                getRecordingReviewItems: () => Array.Empty<ExitWorkItem>(),
+                promptAsync: plan =>
+                {
+                    Assert.False(plan.HasUnsavedWork);
+                    Assert.True(plan.HasRecording);
+                    Assert.Contains("recording", plan.Message, StringComparison.OrdinalIgnoreCase);
+                    Assert.DoesNotContain("is still running", plan.Message, StringComparison.OrdinalIgnoreCase);
+                    return Task.FromResult(ExitPromptChoice.Save);
+                },
+                stopRecordingsAndInsert: () =>
+                {
+                    if (!isRecording) return;
+                    isRecording = false;
+                    working.Actions.AddRange(recorded.Select(a => a.Clone()));
+                    hasUnsaved = true;
+                },
+                trySaveAll: _ =>
+                {
+                    if (!hasUnsaved) return (true, Array.Empty<(string, string)>());
+                    try { lib.Save(working); hasUnsaved = false; return (true, Array.Empty<(string, string)>()); }
+                    catch (LibraryException ex) { return (false, new[] { (working.Name, ex.Message) }); }
+                },
+                discardAll: () => hasUnsaved = false,
+                showSaveFailedAsync: msg => { saveErr = msg; return Task.CompletedTask; },
+                commitConfirmedExitAsync: () =>
+                {
+                    AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, newLib, expectedExistingLibrary: false, settings);
+                    return Task.FromResult(true);
+                });
+
+            Assert.Equal(ExitConfirmOutcome.SaveFailed, failedOutcome);
+            Assert.NotNull(saveErr);
+            Assert.False(Directory.Exists(newLib));
+            Assert.False(isRecording);
+            Assert.True(hasUnsaved);
+        }
+
+        // 2. Restart recording and confirm quit with library change: steps save to OldLib BEFORE copy, so NewLib receives them
+        isRecording = true;
+        var secondStep = new[] { ActionInstance.Create("content.text", ("text", "after unlock")).WithUid("rec-quit-2") };
+        var okOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+            getUnsavedItems: () => hasUnsaved ? new[] { new ExitWorkItem("ed:" + shortcut.Id, working.Name) } : Array.Empty<ExitWorkItem>(),
+            getRunningItems: () => Array.Empty<ExitWorkItem>(),
+            getRecordingItems: () => isRecording ? new[] { new ExitWorkItem("rec:" + shortcut.Id, working.Name) } : Array.Empty<ExitWorkItem>(),
+            getRecordingReviewItems: () => Array.Empty<ExitWorkItem>(),
+            promptAsync: plan =>
+            {
+                Assert.True(plan.HasRecording);
+                Assert.Contains("recording", plan.Message, StringComparison.OrdinalIgnoreCase);
+                return Task.FromResult(ExitPromptChoice.Save);
+            },
+            stopRecordingsAndInsert: () =>
+            {
+                if (!isRecording) return;
+                isRecording = false;
+                working.Actions.AddRange(secondStep.Select(a => a.Clone()));
+                hasUnsaved = true;
+            },
+            trySaveAll: _ =>
+            {
+                if (!hasUnsaved) return (true, Array.Empty<(string, string)>());
+                try { lib.Save(working); hasUnsaved = false; return (true, Array.Empty<(string, string)>()); }
+                catch (LibraryException ex) { return (false, new[] { (working.Name, ex.Message) }); }
+            },
+            discardAll: () => hasUnsaved = false,
+            showSaveFailedAsync: _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, newLib, expectedExistingLibrary: false, settings);
+                return Task.FromResult(true);
+            });
+
+        Assert.Equal(ExitConfirmOutcome.Proceed, okOutcome);
+        Assert.Contains(lib.GetById(shortcut.Id)!.Actions, a => a.Uid == "rec-quit-2");
+        using var copiedLib = new JsonShortcutLibrary(appPaths.WithLibrary(newLib), ActionRegistry.CreateWithBuiltIns(), watch: false);
+        Assert.Contains(copiedLib.GetById(shortcut.Id)!.Actions, a => a.Uid == "rec-quit-2");
+
+        // 3. Review-waiting state uses its own review text and also saves before copy
+        var waitingReview = true;
+        var newLib2 = Path.Combine(_root, "NewRecLib2");
+        var reviewStep = new[] { ActionInstance.Create("content.text", ("text", "from review")).WithUid("rec-rev-1") };
+        var revOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+            getUnsavedItems: () => Array.Empty<ExitWorkItem>(),
+            getRunningItems: () => Array.Empty<ExitWorkItem>(),
+            getRecordingItems: () => Array.Empty<ExitWorkItem>(),
+            getRecordingReviewItems: () => waitingReview ? new[] { new ExitWorkItem("rec:" + shortcut.Id, working.Name) } : Array.Empty<ExitWorkItem>(),
+            promptAsync: plan =>
+            {
+                Assert.True(plan.HasRecording);
+                Assert.Equal(Strings.Get("AppExit_RecordingReviewTitle"), plan.Title);
+                Assert.Contains("review window", plan.Message, StringComparison.OrdinalIgnoreCase);
+                return Task.FromResult(ExitPromptChoice.Save);
+            },
+            stopRecordingsAndInsert: () =>
+            {
+                if (!waitingReview) return;
+                waitingReview = false;
+                working.Actions.AddRange(reviewStep.Select(a => a.Clone()));
+                hasUnsaved = true;
+            },
+            trySaveAll: _ =>
+            {
+                if (!hasUnsaved) return (true, Array.Empty<(string, string)>());
+                try { lib.Save(working); hasUnsaved = false; return (true, Array.Empty<(string, string)>()); }
+                catch (LibraryException ex) { return (false, new[] { (working.Name, ex.Message) }); }
+            },
+            discardAll: () => hasUnsaved = false,
+            showSaveFailedAsync: _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(newLib, newLib2, expectedExistingLibrary: false, settings);
+                return Task.FromResult(true);
+            });
+
+        Assert.Equal(ExitConfirmOutcome.Proceed, revOutcome);
+        using var copiedLib2 = new JsonShortcutLibrary(appPaths.WithLibrary(newLib2), ActionRegistry.CreateWithBuiltIns(), watch: false);
+        Assert.Contains(copiedLib2.GetById(shortcut.Id)!.Actions, a => a.Uid == "rec-rev-1");
+    }
+
+    [Fact]
+    public void ExitConfirmationModel_uses_ids_and_shows_count_for_duplicate_names()
+    {
+        var d1 = new ExitWorkItem("id-1", "New Shortcut");
+        var d2 = new ExitWorkItem("id-2", "New Shortcut");
+
+        var plan = ExitConfirmationModel.Evaluate(
+            new[] { d1, d2 },
+            Array.Empty<ExitWorkItem>(),
+            Array.Empty<ExitWorkItem>(),
+            Array.Empty<ExitWorkItem>());
+
+        Assert.True(plan.NeedsPrompt);
+        Assert.True(plan.HasUnsavedWork);
+        Assert.Contains("New Shortcut (2)", plan.Message);
+    }
+
+    [Fact]
+    public async Task AppExitCoordinator_forgets_save_acknowledgement_when_saved_item_is_edited_again()
+    {
+        var unsaved = new List<ExitWorkItem> { new("id-a", "A") };
+        var running = new List<ExitWorkItem> { new("run-1", "Long Run") };
+        var prompts = 0;
+
+        var outcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+            getUnsavedItems: () => unsaved,
+            getRunningItems: () => running,
+            getRecordingItems: () => Array.Empty<ExitWorkItem>(),
+            getRecordingReviewItems: () => Array.Empty<ExitWorkItem>(),
+            promptAsync: plan =>
+            {
+                prompts++;
+                if (prompts == 1)
+                {
+                    Assert.True(plan.HasUnsavedWork);
+                    return Task.FromResult(ExitPromptChoice.Save);
+                }
+                if (prompts == 2)
+                {
+                    // Simulate A getting a new unsaved edit while the second prompt (or run stop) happens
+                    unsaved.Add(new ExitWorkItem("id-a", "A"));
+                    running.Clear();
+                    return Task.FromResult(ExitPromptChoice.CloseWithoutSaving);
+                }
+                // A MUST be asked again instead of being skipped because it was saved in prompt 1
+                Assert.True(plan.HasUnsavedWork);
+                Assert.Contains("A", plan.Message);
+                return Task.FromResult(ExitPromptChoice.Cancel);
+            },
+            stopRecordingsAndInsert: () => { },
+            trySaveAll: _ => { unsaved.Clear(); return (true, Array.Empty<(string, string)>()); },
+            discardAll: () => { },
+            showSaveFailedAsync: _ => Task.CompletedTask);
+
+        Assert.Equal(ExitConfirmOutcome.Cancelled, outcome);
+        Assert.Equal(3, prompts);
+    }
+
+    [Fact]
+    public async Task Failed_settings_write_or_restart_notes_leftover_copy_and_records_copy_date()
+    {
+        var oldLib = Path.Combine(_root, "OldCopyLib");
+        var newLib = Path.Combine(_root, "NewCopyLib");
+        var paths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "CopySettingsRoot")).WithLibrary(oldLib);
+        Directory.CreateDirectory(Path.Combine(oldLib, "shortcuts"));
+        File.WriteAllText(Path.Combine(oldLib, "shortcuts", "s1.json"), "{}");
+        var store = new JsonSettingsStore(paths);
+        store.Update(s => s.LibraryFolder = oldLib);
+        var ui = new AutomationPortal.App.Services.LocalUiSettings(paths);
+
+        string? copied = null;
+        string? errBody = null;
+        var (ok, _) = await RestartCommitHelper.CommitAndStartAsync(
+            store,
+            commit: () => AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, newLib, expectedExistingLibrary: false, store, () => copied = newLib),
+            commitErrorTitle: "Couldn't change",
+            restartInfo: new System.Diagnostics.ProcessStartInfo("cmd.exe"),
+            startProcess: _ => throw new System.ComponentModel.Win32Exception("Blocked"),
+            log: _ => { },
+            showError: (_, m) => { errBody = m; return Task.CompletedTask; },
+            getLeftoverCopyFolder: () => copied,
+            onLeftoverCopy: folder => ui.RecordLeftoverLibraryCopy(folder, new DateTimeOffset(2026, 12, 23, 10, 0, 0, TimeSpan.Zero)));
+
+        Assert.False(ok);
+        Assert.NotNull(errBody);
+        Assert.Contains(newLib, errBody);
+        Assert.NotNull(ui.FindLeftoverLibraryCopy(newLib));
+    }
+
+    [Fact]
+    public async Task Exception_from_Settings_Changed_rolls_back_and_failed_rollback_reports_actual_folder()
+    {
+        var oldLib = Path.Combine(_root, "OldChangedLib");
+        var newLib = Path.Combine(_root, "NewChangedLib");
+        var paths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "ChangedRoot")).WithLibrary(oldLib);
+        var store = new JsonSettingsStore(paths);
+        store.Update(s => s.LibraryFolder = oldLib);
+
+        var throwOnNextChange = true;
+        store.Changed += (_, _) =>
+        {
+            if (throwOnNextChange)
+            {
+                throwOnNextChange = false;
+                throw new InvalidOperationException("Changed handler failed");
+            }
+        };
+
+        string? shown = null;
+        var (ok, _) = await RestartCommitHelper.CommitAndStartAsync(
+            store,
+            commit: () => store.Update(s => s.LibraryFolder = newLib),
+            commitErrorTitle: "Couldn't change",
+            restartInfo: null,
+            startProcess: _ => null,
+            log: _ => { },
+            showError: (_, m) => { shown = m; return Task.CompletedTask; });
+
+        Assert.False(ok);
+        Assert.Equal(oldLib, store.Current.LibraryFolder);
+        Assert.Contains("Changed handler failed", shown);
+
+        // Failed rollback during restart reports that settings still point to newLib
+        store.Changed += (_, s) => { if (s.LibraryFolder == oldLib) throw new IOException("rollback blocked"); };
+        string? rbMsg = null;
+        var (ok2, _) = await RestartCommitHelper.CommitAndStartAsync(
+            store,
+            commit: () => store.Update(s => s.LibraryFolder = newLib),
+            commitErrorTitle: "Couldn't change",
+            restartInfo: new System.Diagnostics.ProcessStartInfo("cmd.exe"),
+            startProcess: _ => throw new System.ComponentModel.Win32Exception("No restart"),
+            log: _ => { },
+            showError: (_, m) => { rbMsg = m; return Task.CompletedTask; });
+
+        Assert.False(ok2);
+        Assert.NotNull(rbMsg);
+        Assert.Contains(newLib, rbMsg);
+        Assert.DoesNotContain("Your current library stays open", rbMsg);
+    }
+
+    [Fact]
+    public void CommitLibraryChange_throws_when_current_library_disappeared_and_Snippets_guards_clean_shutdown()
+    {
+        var missingCurrent = Path.Combine(_root, "MissingCurrent");
+        var target = Path.Combine(_root, "EmptyTarget");
+        var paths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "MissingRoot"));
+        var store = new JsonSettingsStore(paths);
+
+        Assert.Throws<LibraryException>(() =>
+            AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(missingCurrent, target, expectedExistingLibrary: false, store));
+        Assert.False(Directory.Exists(target));
+
+        Assert.False(AutomationPortal.App.Pages.SnippetsPage.ShouldFlushOnShutdown(timerRunning: false, hasUnsavedWork: false));
+        Assert.True(AutomationPortal.App.Pages.SnippetsPage.ShouldFlushOnShutdown(timerRunning: true, hasUnsavedWork: false));
+        Assert.True(AutomationPortal.App.Pages.SnippetsPage.ShouldFlushOnShutdown(timerRunning: false, hasUnsavedWork: true));
+    }
 }

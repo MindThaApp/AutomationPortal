@@ -1643,4 +1643,58 @@ and use that folder from now on. Your current copy stays where it is as a backup
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Your library wasn't changed. Automation Portal keeps using your current library.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" no longer holds an Automation Portal library, so your library wasn't changed.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" is no longer empty, so nothing was copied and your library wasn't changed.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Recording into "{0}" is also active and will stop if you quit.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Recordings are also active and will stop if you quit:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Recorded steps for "{0}" are waiting in the review window.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Recorded steps are waiting in the review window:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Stop recording and quit?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Recording into "{0}" is still active. Quitting stops it and saves any recorded steps.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Recordings are still active. Quitting stops them and saves any recorded steps:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Save recorded steps and quit?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Recorded steps for "{0}" are waiting in the review window. Quitting adds and saves them.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Recorded steps are waiting in the review window. Quitting adds and saves them:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Save and quit</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal couldn't restore the previous library setting, so settings still point to:
+{1}
+
+Reopen Automation Portal to use that library, or change it back in Settings.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal couldn't restart ({0}) and couldn't restore the previous library setting. Settings still point to:
+{1}
+
+Reopen Automation Portal to use that library, or change it back in Settings.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>A copy of your library was left in:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal already copied your library to
+{0}
+on {1}.
+
+Automation Portal will use that older copy. Your current shortcuts stay where they are. Automations are paused until you turn them back on in Automations, so you can check that library's automations first. Automation Portal will restart to open it.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Your current library folder wasn't found:
+{0}
+
+Reconnect it and try again. Nothing was changed.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive wasn't found</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Not allowed in a test run</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>This run uses a test data root, so the library can only be moved to a folder inside it.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Delete the snippet "{0}"?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Couldn't add it to the desktop</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Couldn't add it to the Start menu</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Couldn't find that shortcut</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal doesn't have a shortcut called "{0}". It may have been renamed or deleted.</value></data>
 </root>

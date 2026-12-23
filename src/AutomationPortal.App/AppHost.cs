@@ -498,6 +498,9 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     private string? _pendingRestartErrorTitle;
     private string? _pendingRestartNote;
     private Action? _pendingRestartCancelled;
+    private Func<string?>? _pendingRestartLeftoverCopy;
+    private Action<string>? _pendingRestartOnLeftoverCopy;
+    private Action? _pendingRestartSucceeded;
     private bool _restartStarted;
 
     internal Func<System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process?> StartRestartProcess { get; set; } = System.Diagnostics.Process.Start;
@@ -526,7 +529,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         if (Dispatcher.CheckAccess())
         {
             MainWindow?.GetPage<SnippetsPage>()?.FlushSaveSafe();
-            ExecuteExit();
+            ExecuteExit(isShuttingDown: true);
         }
         else
         {
@@ -535,7 +538,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
                 Dispatcher.Invoke(() =>
                 {
                     MainWindow?.GetPage<SnippetsPage>()?.FlushSaveSafe();
-                    ExecuteExit();
+                    ExecuteExit(isShuttingDown: true);
                 }, DispatcherPriority.Send, CancellationToken.None, TimeSpan.FromSeconds(2));
             }
             catch { Dispose(); }
@@ -549,6 +552,9 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         _pendingRestartErrorTitle = null;
         _pendingRestartNote = null;
         _pendingRestartCancelled = null;
+        _pendingRestartLeftoverCopy = null;
+        _pendingRestartOnLeftoverCopy = null;
+        _pendingRestartSucceeded = null;
         _restartStarted = false;
     }
 
@@ -561,8 +567,10 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
             var snippets = MainWindow?.GetPage<SnippetsPage>();
             var cancelled = false;
             var proceed = await AppExitCoordinator.ConfirmExitAsync(
-                getUnsavedNames: () => CollectUnsavedNames(snippets),
-                getRunningNames: CollectRunningNames,
+                getUnsavedItems: () => CollectUnsavedItems(snippets),
+                getRunningItems: CollectRunningItems,
+                getRecordingItems: () => CollectRecordingItems(waitingForReview: false),
+                getRecordingReviewItems: () => CollectRecordingItems(waitingForReview: true),
                 promptAsync: async plan =>
                 {
                     var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
@@ -574,7 +582,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
                         _ => ExitPromptChoice.Cancel,
                     };
                 },
-                trySaveAll: () => TrySaveAllUnsaved(snippets),
+                stopRecordingsAndInsert: () => AutomationPortal.Editor.ShortcutEditor.StopAndInsertAllRecordings(),
+                trySaveAll: skipIds => TrySaveAllUnsaved(snippets, skipIds),
                 discardAll: () =>
                 {
                     AutomationPortal.Editor.ShortcutEditor.DiscardAllUnsavedEditors();
@@ -634,7 +643,10 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
             {
                 var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
                 return Dialogs.Prompts.MessageAsync(owner, title, msg);
-            });
+            },
+            _pendingRestartLeftoverCopy,
+            _pendingRestartOnLeftoverCopy,
+            _pendingRestartSucceeded);
 
         if (!ok)
         {
@@ -647,40 +659,65 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         _pendingRestartErrorTitle = null;
         _pendingRestartNote = null;
         _pendingRestartCancelled = null;
+        _pendingRestartLeftoverCopy = null;
+        _pendingRestartOnLeftoverCopy = null;
+        _pendingRestartSucceeded = null;
         return true;
     }
 
     private static async Task<ExitPromptChoice> ConfirmStopAndQuitAsync(Window? owner, ExitConfirmationPlan plan) =>
-        await Dialogs.Prompts.ConfirmAsync(owner, plan.Title, plan.Message, plan.PrimaryText, danger: true, cancelText: plan.CancelText, cancelIsDefault: true)
-            ? ExitPromptChoice.CloseWithoutSaving
+        await Dialogs.Prompts.ConfirmAsync(owner, plan.Title, plan.Message, plan.PrimaryText, danger: !plan.HasRecording, cancelText: plan.CancelText, cancelIsDefault: true)
+            ? (plan.HasRecording ? ExitPromptChoice.Save : ExitPromptChoice.CloseWithoutSaving)
             : ExitPromptChoice.Cancel;
 
-    private IReadOnlyList<string> CollectUnsavedNames(SnippetsPage? snippets)
+    private IReadOnlyList<ExitWorkItem> CollectUnsavedItems(SnippetsPage? snippets)
     {
-        var list = AutomationPortal.Editor.ShortcutEditor.GetUnsavedEditors().Select(e => e.Name).ToList();
-        if (snippets?.UnsavedItemName is { Length: > 0 } snippetName) list.Add(snippetName);
+        var list = AutomationPortal.Editor.ShortcutEditor.GetUnsavedEditors()
+            .Select(e => new ExitWorkItem("editor:" + e.ShortcutId.ToString("N"), e.Name))
+            .ToList();
+        if (snippets?.UnsavedItem is { } snippetItem)
+            list.Add(new ExitWorkItem("snippet:" + snippetItem.Id.ToString("N"), snippetItem.Name));
         return list;
     }
 
-    private IReadOnlyList<string> CollectRunningNames()
+    private IReadOnlyList<ExitWorkItem> CollectRunningItems()
     {
-        var list = new List<string>();
-        list.AddRange(Runs.RunningNames());
-        list.AddRange(TriggerHost.Automations.RunningShortcutNames());
-        list.AddRange(AutomationPortal.Editor.ShortcutEditor.GetRunningEditorNames());
+        var list = new List<ExitWorkItem>();
+        foreach (var (id, name) in Runs.RunningItems())
+            list.Add(new ExitWorkItem("run:" + id.ToString("N"), name));
+        foreach (var (id, name) in TriggerHost.Automations.RunningShortcutItems())
+            list.Add(new ExitWorkItem("auto:" + id.ToString("N"), name));
+        foreach (var r in AutomationPortal.Editor.ShortcutEditor.GetRunningEditorItems())
+            list.Add(new ExitWorkItem("edrun:" + r.ShortcutId.ToString("N"), r.Name));
         return list;
     }
 
-    private static (bool Success, IReadOnlyList<(string Name, string Error)> Failures) TrySaveAllUnsaved(SnippetsPage? snippets)
+    private static IReadOnlyList<ExitWorkItem> CollectRecordingItems(bool waitingForReview) =>
+        AutomationPortal.Editor.ShortcutEditor.GetRecordingEditors()
+            .Where(e => e.WaitingForReview == waitingForReview)
+            .Select(e => new ExitWorkItem("rec:" + e.ShortcutId.ToString("N"), e.Name))
+            .ToList();
+
+    private static (bool Success, IReadOnlyList<(string Name, string Error)> Failures) TrySaveAllUnsaved(SnippetsPage? snippets, IReadOnlySet<string> skipIds)
     {
-        AutomationPortal.Editor.ShortcutEditor.TrySaveAllEditors(out var editorFailures);
+        HashSet<Guid>? skipEditors = null;
+        if (skipIds.Count > 0)
+        {
+            skipEditors = new HashSet<Guid>();
+            foreach (var raw in skipIds)
+                if (raw.StartsWith("editor:", StringComparison.Ordinal) && Guid.TryParse(raw["editor:".Length..], out var g))
+                    skipEditors.Add(g);
+        }
+        AutomationPortal.Editor.ShortcutEditor.TrySaveAllEditors(out var editorFailures, skipEditors);
         var failures = editorFailures.ToList();
-        if (snippets is { UnsavedItemName: { Length: > 0 } snippetName } && !snippets.TrySaveUnsaved(out var snippetError))
-            failures.Add((snippetName, snippetError ?? Strings.Get("AppExit_CouldntSaveTitle")));
+        if (snippets?.UnsavedItem is { } snippetItem
+            && !skipIds.Contains("snippet:" + snippetItem.Id.ToString("N"))
+            && !snippets.TrySaveUnsaved(out var snippetError))
+            failures.Add((snippetItem.Name, snippetError ?? Strings.Get("AppExit_CouldntSaveTitle")));
         return (failures.Count == 0, failures);
     }
 
-    private void ExecuteExit()
+    private void ExecuteExit(bool isShuttingDown = false)
     {
         if (!_restartStarted && Interlocked.Exchange(ref _pendingRestart, null) is { } restartInfo)
         {
@@ -697,7 +734,12 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
         try { Portal.Shell.Flyouts.FlyoutInstanceRegistry.Shared.DismissAll(Portal.Shell.Flyouts.FlyoutDismissReason.ProgrammaticHide); } catch { }
         try { _quickRun?.QuitFlyout(); _quickPanel?.QuitFlyout(); } catch { }
-        try { AutomationPortal.Editor.ShortcutEditor.CloseAllForExit(); } catch { }
+        try
+        {
+            if (isShuttingDown) AutomationPortal.Editor.ShortcutEditor.CloseAllForExit(isShuttingDown: true);
+            else AutomationPortal.Editor.ShortcutEditor.CloseAllForExit();
+        }
+        catch { }
         try { _whatsNew?.Close(); _whatsNew = null; } catch { }
         try { _tour?.Close(); _tour = null; } catch { }
         try

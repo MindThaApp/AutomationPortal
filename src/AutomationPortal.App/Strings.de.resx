@@ -3879,4 +3879,58 @@ und verwendet ab sofort diesen Ordner. Ihre aktuelle Kopie bleibt als Sicherung 
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Ihre Bibliothek wurde nicht geändert. Automation Portal verwendet weiterhin Ihre aktuelle Bibliothek.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>„{0}“ enthält keine Automation Portal-Bibliothek mehr, daher wurde Ihre Bibliothek nicht geändert.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>„{0}“ ist nicht mehr leer, daher wurde nichts kopiert und Ihre Bibliothek wurde nicht geändert.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Die Aufnahme in „{0}“ ist ebenfalls aktiv und wird beim Beenden gestoppt.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Folgende Aufnahmen sind ebenfalls aktiv und werden beim Beenden gestoppt:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Aufgezeichnete Schritte für „{0}“ warten im Überprüfungsfenster.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Aufgezeichnete Schritte warten im Überprüfungsfenster:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Aufnahme stoppen und beenden?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Die Aufnahme in „{0}“ ist noch aktiv. Durch das Beenden wird sie gestoppt und aufgezeichnete Schritte werden gespeichert.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Aufnahmen sind noch aktiv. Durch das Beenden werden sie gestoppt und aufgezeichnete Schritte werden gespeichert:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Aufgezeichnete Schritte speichern und beenden?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Aufgezeichnete Schritte für „{0}“ warten im Überprüfungsfenster. Durch das Beenden werden sie hinzugefügt und gespeichert.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Aufgezeichnete Schritte warten im Überprüfungsfenster. Durch das Beenden werden sie hinzugefügt und gespeichert:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Speichern und beenden</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal konnte die vorherige Bibliothekseinstellung nicht wiederherstellen, daher verweisen die Einstellungen weiterhin auf:
+{1}
+
+Öffnen Sie Automation Portal erneut, um diese Bibliothek zu verwenden, oder ändern Sie sie in den Einstellungen zurück.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal konnte nicht neu gestartet werden ({0}) und die vorherige Bibliothekseinstellung nicht wiederherstellen. Die Einstellungen verweisen weiterhin auf:
+{1}
+
+Öffnen Sie Automation Portal erneut, um diese Bibliothek zu verwenden, oder ändern Sie sie in den Einstellungen zurück.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Eine Kopie Ihrer Bibliothek blieb in:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal hat Ihre Bibliothek bereits am {1} nach
+{0}
+kopiert.
+
+Automation Portal verwendet diese ältere Kopie. Ihre aktuellen Kurzbefehle bleiben dort, wo sie sind. Automationen sind pausiert, bis Sie sie unter Automationen wieder einschalten, damit Sie die Automationen dieser Bibliothek zuerst prüfen können. Automation Portal wird zum Öffnen neu gestartet.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Ihr aktueller Bibliotheksordner wurde nicht gefunden:
+{0}
+
+Verbinden Sie ihn erneut und versuchen Sie es noch einmal. Es wurde nichts geändert.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive wurde nicht gefunden</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>In einem Testlauf nicht zulässig</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Dieser Lauf verwendet ein Testdatenverzeichnis, daher kann die Bibliothek nur in einen Ordner darin verschoben werden.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Textbaustein „{0}“ löschen?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Konnte nicht zum Desktop hinzugefügt werden</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Konnte nicht zum Startmenü hinzugefügt werden</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Dieser Kurzbefehl wurde nicht gefunden</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal hat keinen Kurzbefehl namens „{0}“. Er wurde möglicherweise umbenannt oder gelöscht.</value></data>
 </root>

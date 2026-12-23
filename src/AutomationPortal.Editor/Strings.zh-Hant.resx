@@ -992,4 +992,10 @@
 
 仍要關閉並遺失最近的變更嗎？</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows 關機時無法儲存「{0}」。{1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>要完成錄製檢查嗎？</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>「{0}」的已錄製步驟正在檢查視窗中等待。關閉此視窗將會新增並儲存它們。</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>新增並關閉</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>關閉</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>已錄製 1 個步驟</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>已錄製 {0} 個步驟</value></data>
 </root>

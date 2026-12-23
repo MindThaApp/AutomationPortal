@@ -992,4 +992,10 @@
 
 Stänga ändå och förlora dina senaste ändringar?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" kunde inte sparas medan Windows stängdes av. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Slutföra granskningen av inspelningen?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Inspelade steg för "{0}" väntar i granskningsfönstret. Om du stänger det här fönstret läggs de till och sparas.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Lägg till och stäng</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Stäng</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 steg inspelat</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} steg inspelade</value></data>
 </root>

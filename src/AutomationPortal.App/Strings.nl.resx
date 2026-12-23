@@ -3879,4 +3879,57 @@ en gebruikt voortaan die map. Je huidige kopie blijft als back-up staan. Automat
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Je bibliotheek is niet gewijzigd. Automation Portal blijft je huidige bibliotheek gebruiken.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" bevat geen Automation Portal-bibliotheek meer, dus je bibliotheek is niet gewijzigd.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" is niet meer leeg, dus er is niets gekopieerd en je bibliotheek is niet gewijzigd.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Opnemen in "{0}" is ook actief en stopt als u afsluit.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Er zijn ook opnamen actief die stoppen als u afsluit:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Opgenomen stappen voor "{0}" wachten in het beoordelingsvenster.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Opgenomen stappen wachten in het beoordelingsvenster:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Opname stoppen en afsluiten?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Opnemen in "{0}" is nog actief. Afsluiten stopt het en slaat opgenomen stappen op.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Er zijn nog opnamen actief. Afsluiten stopt ze en slaat opgenomen stappen op:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Opgenomen stappen opslaan en afsluiten?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Opgenomen stappen voor "{0}" wachten in het beoordelingsvenster. Afsluiten voegt ze toe en slaat ze op.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Opgenomen stappen wachten in het beoordelingsvenster. Afsluiten voegt ze toe en slaat ze op:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Opslaan en afsluiten</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal kon de vorige bibliotheekinstelling niet herstellen, dus de instellingen verwijzen nog steeds naar:
+{1}
+
+Open Automation Portal opnieuw om die bibliotheek te gebruiken of wijzig dit terug in Instellingen.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal kon niet opnieuw opstarten ({0}) en kon de vorige bibliotheekinstelling niet herstellen. Instellingen verwijzen nog steeds naar:
+{1}
+
+Open Automation Portal opnieuw om die bibliotheek te gebruiken of wijzig dit terug in Instellingen.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Er is een kopie van uw bibliotheek achtergebleven in:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal heeft uw bibliotheek op {1} al gekopieerd naar
+{0}.
+
+Automation Portal gebruikt die oudere kopie. Uw huidige snelkoppelingen blijven waar ze zijn. Automatiseringen zijn gepauzeerd totdat u ze weer inschakelt in Automatiseringen, zodat u eerst de automatiseringen van die bibliotheek kunt controleren. Automation Portal wordt opnieuw opgestart om deze te openen.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Uw huidige bibliotheekmap is niet gevonden:
+{0}
+
+Sluit deze opnieuw aan en probeer het nog eens. Er is niets gewijzigd.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive is niet gevonden</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Niet toegestaan in een testuitvoering</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Deze uitvoering gebruikt een hoofdmap voor testgegevens, dus de bibliotheek kan alleen naar een map daarbinnen worden verplaatst.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Fragment "{0}" verwijderen?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Kon niet aan het bureaublad worden toegevoegd</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Kon niet aan het startmenu worden toegevoegd</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Die snelkoppeling is niet gevonden</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal heeft geen snelkoppeling met de naam "{0}". Mogelijk is deze hernoemd of verwijderd.</value></data>
 </root>

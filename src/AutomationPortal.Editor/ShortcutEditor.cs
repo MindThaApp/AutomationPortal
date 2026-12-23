@@ -89,15 +89,30 @@ public static class ShortcutEditor
     /// <summary>An open editor window that has unsaved changes or an unkept draft.</summary>
     public sealed record OpenEditorUnsaved(Guid ShortcutId, string Name, bool IsUnkeptDraft);
 
+    /// <summary>An open editor window currently running a shortcut.</summary>
+    public sealed record OpenEditorRunning(Guid ShortcutId, string Name);
+
+    /// <summary>An open editor window with an active recording or a finished recording waiting in the review sheet.</summary>
+    public sealed record OpenEditorRecording(Guid ShortcutId, string Name, bool WaitingForReview);
+
     /// <summary>Commits pending inline names and returns open editor windows with unsaved work.</summary>
     public static IReadOnlyList<OpenEditorUnsaved> GetUnsavedEditors() => ShortcutEditorWindow.GetUnsavedEditors();
 
-    /// <summary>Names of open editor windows currently running or recording.</summary>
+    /// <summary>Names of open editor windows currently running.</summary>
     public static IReadOnlyList<string> GetRunningEditorNames() => ShortcutEditorWindow.GetRunningEditorNames();
 
+    /// <summary>Open editor windows currently running a shortcut.</summary>
+    public static IReadOnlyList<OpenEditorRunning> GetRunningEditorItems() => ShortcutEditorWindow.GetRunningEditorItems();
+
+    /// <summary>Open editor windows currently recording or waiting for recording review.</summary>
+    public static IReadOnlyList<OpenEditorRecording> GetRecordingEditors() => ShortcutEditorWindow.GetRecordingEditors();
+
+    /// <summary>Stops active or pending-review recordings across open editors and inserts their steps into each editor before saving.</summary>
+    public static void StopAndInsertAllRecordings() => ShortcutEditorWindow.StopAndInsertAllRecordings();
+
     /// <summary>Tries to save all open editors that have unsaved work. Returns false with per-shortcut reasons on any failure.</summary>
-    public static bool TrySaveAllEditors(out IReadOnlyList<(string Name, string Error)> failures) =>
-        ShortcutEditorWindow.TrySaveAllEditors(out failures);
+    public static bool TrySaveAllEditors(out IReadOnlyList<(string Name, string Error)> failures, IReadOnlySet<Guid>? skipIds = null) =>
+        ShortcutEditorWindow.TrySaveAllEditors(out failures, skipIds);
 
     /// <summary>Discards unsaved edits and unkept drafts across all open editor windows.</summary>
     public static void DiscardAllUnsavedEditors() => ShortcutEditorWindow.DiscardAllUnsavedEditors();
@@ -105,8 +120,8 @@ public static class ShortcutEditor
     /// <summary>Returns the first visible open editor window, if any.</summary>
     public static Window? FirstVisibleEditorWindow() => ShortcutEditorWindow.FirstVisibleEditorWindow();
 
-    /// <summary>Closes all open editor windows when the host application is exiting.</summary>
-    public static void CloseAllForExit() => ShortcutEditorWindow.CloseAllForExit();
+    /// <summary>Closes all open editor windows when the host application is exiting or Windows is shutting down.</summary>
+    public static void CloseAllForExit(bool isShuttingDown = false) => ShortcutEditorWindow.CloseAllForExit(isShuttingDown);
 
     private static void Bring(Window w)
     {

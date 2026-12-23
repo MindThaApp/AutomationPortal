@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>आपकी लाइब्रेरी नहीं बदली गई। Automation Portal आपकी वर्तमान लाइब्रेरी का उपयोग जारी रखता है।</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" में अब Automation Portal लाइब्रेरी नहीं है, इसलिए आपकी लाइब्रेरी नहीं बदली गई।</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" अब खाली नहीं है, इसलिए कुछ भी कॉपी नहीं किया गया और आपकी लाइब्रेरी नहीं बदली गई।</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+"{0}" में रिकॉर्डिंग भी सक्रिय है और बाहर निकलने पर रुक जाएगी।</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+रिकॉर्डिंग भी सक्रिय हैं और बाहर निकलने पर रुक जाएँगी:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+"{0}" के रिकॉर्ड किए गए चरण समीक्षा विंडो में प्रतीक्षा कर रहे हैं।</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+रिकॉर्ड किए गए चरण समीक्षा विंडो में प्रतीक्षा कर रहे हैं:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>रिकॉर्डिंग रोककर बाहर निकलें?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>"{0}" में रिकॉर्डिंग अभी सक्रिय है। बाहर निकलने पर यह रुक जाएगी और रिकॉर्ड किए गए चरण सहेजे जाएँगे।</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>रिकॉर्डिंग अभी सक्रिय हैं। बाहर निकलने पर वे रुक जाएँगी और रिकॉर्ड किए गए चरण सहेजे जाएँगे:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>रिकॉर्ड किए गए चरण सहेजकर बाहर निकलें?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>"{0}" के रिकॉर्ड किए गए चरण समीक्षा विंडो में प्रतीक्षा कर रहे हैं। बाहर निकलने पर वे जुड़ जाएँगे और सहेजे जाएँगे।</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>रिकॉर्ड किए गए चरण समीक्षा विंडो में प्रतीक्षा कर रहे हैं। बाहर निकलने पर वे जुड़ जाएँगे और सहेजे जाएँगे:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>सहेजें और बाहर निकलें</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal पिछली लाइब्रेरी सेटिंग वापस नहीं ला सका, इसलिए सेटिंग्स अभी भी इस ओर संकेत करती हैं:
+{1}
+
+उस लाइब्रेरी का उपयोग करने के लिए Automation Portal को फिर से खोलें, या सेटिंग्स में इसे वापस बदलें।</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal पुनः प्रारंभ नहीं हो सका ({0}) और पिछली लाइब्रेरी सेटिंग वापस नहीं ला सका। सेटिंग्स अभी भी इस ओर संकेत करती हैं:
+{1}
+
+उस लाइब्रेरी का उपयोग करने के लिए Automation Portal को फिर से खोलें, या सेटिंग्स में इसे वापस बदलें।</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>आपकी लाइब्रेरी की एक प्रति यहाँ रह गई है:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal ने पहले ही {1} को आपकी लाइब्रेरी
+{0}
+में कॉपी की थी।
+
+Automation Portal उसी पुरानी प्रति का उपयोग करेगा। आपके मौजूदा शॉर्टकट अपनी जगह पर ही रहेंगे। जब तक आप उन्हें स्वचालन में वापस चालू नहीं करते, तब तक स्वचालन रुके रहेंगे ताकि आप पहले उस लाइब्रेरी के स्वचालन जाँच सकें। इसे खोलने के लिए Automation Portal पुनः प्रारंभ होगा।</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>आपका वर्तमान लाइब्रेरी फ़ोल्डर नहीं मिला:
+{0}
+
+इसे फिर से कनेक्ट करें और पुनः प्रयास करें। कुछ भी बदला नहीं गया।</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive नहीं मिला</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>परीक्षण रन में अनुमति नहीं है</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>यह रन परीक्षण डेटा रूट का उपयोग करता है, इसलिए लाइब्रेरी को केवल इसके भीतर के किसी फ़ोल्डर में ही ले जाया जा सकता है।</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>स्निपेट "{0}" हटाएँ?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>इसे डेस्कटॉप पर नहीं जोड़ा जा सका</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>इसे प्रारंभ मेनू में नहीं जोड़ा जा सका</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>वह शॉर्टकट नहीं मिला</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal में "{0}" नाम का कोई शॉर्टकट नहीं है। हो सकता है उसका नाम बदल दिया गया हो या उसे हटा दिया गया हो।</value></data>
 </root>

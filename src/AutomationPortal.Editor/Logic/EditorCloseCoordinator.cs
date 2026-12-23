@@ -65,20 +65,20 @@ internal static class EditorCloseCoordinator
         commitName();
         var unkeptDraft = hasUnkeptDraft();
         var unsavedChanges = hasUnsavedChanges();
-        if (forceClosing || isShuttingDown)
+        if (isShuttingDown)
         {
             stopRun();
             var recorded = isRecording() && stopRecording is not null ? stopRecording() : Array.Empty<ActionInstance>();
-            if (forceClosing)
-            {
-                if (unkeptDraft) discardUnsaved();
-                if (unsavedChanges && !unkeptDraft && !saveNow()) onShutdownSaveFailed?.Invoke();
-            }
-            else
-            {
-                if (recorded.Count > 0) insertRecorded?.Invoke(recorded);
-                if ((unkeptDraft || unsavedChanges || recorded.Count > 0) && !saveNow()) onShutdownSaveFailed?.Invoke();
-            }
+            if (recorded.Count > 0) insertRecorded?.Invoke(recorded);
+            if ((unkeptDraft || unsavedChanges || recorded.Count > 0) && !saveNow()) onShutdownSaveFailed?.Invoke();
+            return false;
+        }
+        if (forceClosing)
+        {
+            stopRun();
+            if (isRecording()) _ = stopRecording?.Invoke();
+            if (unkeptDraft) discardUnsaved();
+            if (unsavedChanges && !unkeptDraft && !saveNow()) onShutdownSaveFailed?.Invoke();
             return false;
         }
 

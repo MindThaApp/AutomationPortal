@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>你的库未更改。Automation Portal 继续使用你当前的库。</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>“{0}”不再包含 Automation Portal 库，因此你的库未更改。</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>“{0}”已不再为空，因此未复制任何内容，你的库也未更改。</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+正在向“{0}”录制，退出时将停止录制。</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+以下录制也处于活动状态，退出时将停止:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+“{0}”的已录制步骤正在检查窗口中等待。</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+以下已录制步骤正在检查窗口中等待:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>停止录制并退出吗？</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>正在向“{0}”录制。退出将停止录制并保存已录制的步骤。</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>以下录制仍处于活动状态。退出将停止录制并保存已录制的步骤:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>保存已录制的步骤并退出吗？</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>“{0}”的已录制步骤正在检查窗口中等待。退出将添加并保存它们。</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>已录制步骤正在检查窗口中等待。退出将添加并保存它们:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>保存并退出</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal 无法恢复先前的库设置，因此设置仍指向:
+{1}
+
+请重新打开 Automation Portal 以使用该库，或在“设置”中改回。</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal 无法重新启动 ({0})，也无法恢复先前的库设置。设置仍指向:
+{1}
+
+请重新打开 Automation Portal 以使用该库，或在“设置”中改回。</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>您的库的一个副本仍留在:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal 已于 {1} 将您的库复制到
+{0}
+。
+
+Automation Portal 将使用该较早的副本。您当前的快捷方式将保持在原位。在“自动化”中重新开启之前，自动化将保持暂停，以便您先检查该库中的自动化。Automation Portal 将重新启动以打开它。</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>找不到您当前的库文件夹:
+{0}
+
+请重新连接后再试。未更改任何内容。</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>找不到 OneDrive</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>测试运行中不允许</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>此运行使用测试数据根目录，因此只能将库移至其中的文件夹。</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>删除片段“{0}”吗？</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>无法将其添加到桌面</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>无法将其添加到“开始”菜单</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>找不到该快捷方式</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal 中没有名为“{0}”的快捷方式。它可能已被重命名或删除。</value></data>
 </root>

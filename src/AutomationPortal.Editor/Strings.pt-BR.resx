@@ -992,4 +992,10 @@
 
 Fechar mesmo assim e perder suas alterações mais recentes?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Não foi possível salvar "{0}" enquanto o Windows estava desligando. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Concluir a revisão da gravação?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>As etapas gravadas para "{0}" estão aguardando na janela de revisão. Fechar esta janela as adiciona e salva.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Adicionar e fechar</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Dispensar</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 etapa gravada</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} etapas gravadas</value></data>
 </root>

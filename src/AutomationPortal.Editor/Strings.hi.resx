@@ -992,4 +992,10 @@
 
 फिर भी बंद करें और अपने नवीनतम बदलाव खो दें?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows बंद होते समय "{0}" सहेजा नहीं जा सका। {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>रिकॉर्डिंग समीक्षा पूरी करें?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>"{0}" के रिकॉर्ड किए गए चरण समीक्षा विंडो में प्रतीक्षा कर रहे हैं। इस विंडो को बंद करने से वे जुड़ जाएँगे और सहेजे जाएँगे।</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>जोड़ें और बंद करें</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>खारिज करें</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 चरण रिकॉर्ड हुआ</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} चरण रिकॉर्ड हुए</value></data>
 </root>

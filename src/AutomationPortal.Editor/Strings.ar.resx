@@ -992,4 +992,10 @@
 
 هل تريد الإغلاق على أي حال وفقدان أحدث تغييراتك؟</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>تعذر حفظ "{0}" أثناء إيقاف تشغيل Windows. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>هل تريد إنهاء مراجعة التسجيل؟</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>الخطوات المسجلة لـ "{0}" بانتظار المراجعة في نافذة المراجعة. سيؤدي إغلاق هذه النافذة إلى إضافتها وحفظها.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>إضافة وإغلاق</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>تجاهل</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>تم تسجيل خطوة واحدة</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>تم تسجيل {0} من الخطوات</value></data>
 </root>

@@ -72,14 +72,18 @@ public sealed class ShortcutRunService
     public int RunningCount => _running.Count;
 
     /// <summary>Names of shortcuts currently running through this service.</summary>
-    public IReadOnlyList<string> RunningNames()
+    public IReadOnlyList<string> RunningNames() =>
+        RunningItems().Select(x => x.Name).ToList();
+
+    /// <summary>Shortcuts currently running through this service as (shortcut id, name).</summary>
+    public IReadOnlyList<(Guid Id, string Name)> RunningItems()
     {
         var ids = _running.Keys.ToList();
-        if (ids.Count == 0) return Array.Empty<string>();
-        var names = new List<string>(ids.Count);
+        if (ids.Count == 0) return Array.Empty<(Guid, string)>();
+        var items = new List<(Guid, string)>(ids.Count);
         foreach (var id in ids)
-            names.Add(_library.GetById(id)?.Name ?? Strings.Get("ShortcutRunService_DefaultName"));
-        return names;
+            items.Add((id, _library.GetById(id)?.Name ?? Strings.Get("ShortcutRunService_DefaultName")));
+        return items;
     }
 
     public void CancelAll()

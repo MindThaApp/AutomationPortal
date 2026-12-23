@@ -992,4 +992,10 @@
 
 このまま閉じて最新の変更を破棄しますか？</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows のシャットダウン中に「{0}」を保存できませんでした。{1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>記録の確認を完了しますか？</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>「{0}」の記録された手順が確認ウィンドウで待機しています。このウィンドウを閉じると追加して保存されます。</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>追加して閉じる</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>閉じる</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 つの手順を記録しました</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} 個の手順を記録しました</value></data>
 </root>

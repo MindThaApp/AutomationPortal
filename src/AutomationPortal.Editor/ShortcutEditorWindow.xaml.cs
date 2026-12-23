@@ -29,6 +29,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
     private bool _describing;
     private bool _unwired;
     private bool _forceClosing;
+    private bool _forceShutdown;
 
     public ShortcutEditorWindow(EditorViewModel vm)
     {
@@ -684,15 +685,47 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
     {
         var list = new List<string>();
         foreach (var win in OpenWindows.Values.ToList())
-            if (win._vm.IsRunning || win._recording) list.Add(win._vm.Name);
+            if (win._vm.IsRunning) list.Add(win._vm.Name);
         return list;
     }
 
-    internal static bool TrySaveAllEditors(out IReadOnlyList<(string Name, string Error)> failures)
+    internal static IReadOnlyList<ShortcutEditor.OpenEditorRunning> GetRunningEditorItems()
+    {
+        var list = new List<ShortcutEditor.OpenEditorRunning>();
+        foreach (var win in OpenWindows.Values.ToList())
+            if (win._vm.IsRunning) list.Add(new ShortcutEditor.OpenEditorRunning(win._vm.Shortcut.Id, win._vm.Name));
+        return list;
+    }
+
+    internal static IReadOnlyList<ShortcutEditor.OpenEditorRecording> GetRecordingEditors()
+    {
+        var list = new List<ShortcutEditor.OpenEditorRecording>();
+        foreach (var win in OpenWindows.Values.ToList())
+            if (win._recording)
+                list.Add(new ShortcutEditor.OpenEditorRecording(win._vm.Shortcut.Id, win._vm.Name, win._vm.Context.Host.IsRecordingReviewOpen(win)));
+        return list;
+    }
+
+    internal static void StopAndInsertAllRecordings()
+    {
+        foreach (var win in OpenWindows.Values.ToList())
+        {
+            if (!win._recording) continue;
+            var steps = win.StopRecordingFromClose();
+            if (steps.Count > 0)
+            {
+                win._startedBlank = true;
+                win._vm.InsertRecorded(steps);
+            }
+        }
+    }
+
+    internal static bool TrySaveAllEditors(out IReadOnlyList<(string Name, string Error)> failures, IReadOnlySet<Guid>? skipIds = null)
     {
         var list = new List<(string Name, string Error)>();
         foreach (var win in OpenWindows.Values.ToList())
         {
+            if (skipIds is not null && skipIds.Contains(win._vm.Shortcut.Id)) continue;
             win.CommitName();
             if (!win._vm.HasUnsavedWork) continue;
             if (!win._vm.SaveNow())
@@ -705,20 +738,24 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
     internal static void DiscardAllUnsavedEditors()
     {
         foreach (var win in OpenWindows.Values.ToList())
+        {
+            if (win._recording) _ = win.StopRecordingFromClose();
             win._vm.DiscardUnsavedChanges();
+        }
     }
 
     internal static Window? FirstVisibleEditorWindow() =>
         OpenWindows.Values.FirstOrDefault(w => w.IsVisible);
 
     /// <summary>Closes all open editor windows during confirmed application exit or system shutdown without showing modal prompts.</summary>
-    internal static void CloseAllForExit()
+    internal static void CloseAllForExit(bool isShuttingDown = false)
     {
         foreach (var win in OpenWindows.Values.ToList())
         {
             try
             {
                 win._forceClosing = true;
+                win._forceShutdown = isShuttingDown;
                 win.Close();
             }
             catch { }
@@ -727,7 +764,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     private void OnClosing(object? sender, CancelEventArgs e)
     {
-        var shuttingDown = Dispatcher.HasShutdownStarted || (Application.Current?.Dispatcher.HasShutdownStarted ?? false);
+        var shuttingDown = _forceShutdown || Dispatcher.HasShutdownStarted || (Application.Current?.Dispatcher.HasShutdownStarted ?? false);
         if (HandleClosing(shuttingDown))
         {
             e.Cancel = true;
@@ -799,8 +836,19 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             ? EditorUnsavedAction.CloseWithoutSaving
             : EditorUnsavedAction.Cancel;
 
-    private bool AskStopRunningOnClose() =>
-        EditorDialog.Ask(
+    private bool AskStopRunningOnClose()
+    {
+        if (_recording && _vm.Context.Host.IsRecordingReviewOpen(this))
+            return EditorDialog.Ask(
+                this,
+                Strings.Get("ShortcutEditorWindow_ReviewRecordingTitle"),
+                Strings.Format("ShortcutEditorWindow_ReviewRecordingBody", _vm.Name),
+                Strings.Get("ShortcutEditorWindow_AddAndClose"),
+                Strings.Get("ShortcutEditorWindow_KeepOpen"),
+                danger: false,
+                enter: DialogChoice.Secondary) == DialogChoice.Primary;
+
+        return EditorDialog.Ask(
             this,
             Strings.Get("ShortcutEditorWindow_StopRunningTitle"),
             Strings.Format(_recording ? "ShortcutEditorWindow_StopRecordingBody" : "ShortcutEditorWindow_StopRunningBody", _vm.Name),
@@ -808,6 +856,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             Strings.Get("ShortcutEditorWindow_KeepOpen"),
             danger: true,
             enter: DialogChoice.Secondary) == DialogChoice.Primary;
+    }
 
     private void UnwireHandlers()
     {

@@ -68,7 +68,7 @@ public static class RecordAppPicker
 /// </summary>
 public static class RecordingReviewDialog
 {
-    public static async Task<IReadOnlyList<ActionInstance>?> ShowAsync(Window? owner, RecordingReview review, string appName, TimeSpan took)
+    public static async Task<IReadOnlyList<ActionInstance>?> ShowAsync(Window? owner, RecordingReview review, string appName, TimeSpan took, CancellationToken ct = default)
     {
         var body = new StackPanel();
         var head = Ui.Text("", size: 15, weight: FontWeights.SemiBold);
@@ -100,7 +100,7 @@ public static class RecordingReviewDialog
         Rebuild();
         dlg = new FlowDialog(Strings.Get("RecordDialogs_ReviewTheRecording"), body, Strings.Get("RecordDialogs_AddSteps"), "Discard", width: 760);
         dlg.SetPrimaryEnabled(review.Result().Count > 0);
-        return await dlg.ShowTopmostAsync(default, owner) ? review.Result() : null;
+        return await dlg.ShowTopmostAsync(ct, owner) ? review.Result() : null;
     }
 
     private static FrameworkElement Row(RecordingReview review, int i, Action rebuild)

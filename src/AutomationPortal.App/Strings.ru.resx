@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Ваша библиотека не изменилась. Automation Portal продолжает использовать текущую библиотеку.</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>Папка «{0}» больше не содержит библиотеку Automation Portal, поэтому ваша библиотека не была изменена.</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>Папка «{0}» больше не пуста, поэтому ничего не скопировано и ваша библиотека не изменена.</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+Запись в «{0}» также активна и остановится при выходе.</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+Также активны записи, которые остановятся при выходе:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+Записанные шаги для «{0}» ожидают в окне проверки.</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+Записанные шаги ожидают в окне проверки:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>Остановить запись и выйти?</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>Запись в «{0}» ещё активна. Выход остановит её и сохранит записанные шаги.</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>Записи ещё активны. Выход остановит их и сохранит записанные шаги:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>Сохранить записанные шаги и выйти?</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>Записанные шаги для «{0}» ожидают в окне проверки. Выход добавит и сохранит их.</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>Записанные шаги ожидают в окне проверки. Выход добавит и сохранит их:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>Сохранить и выйти</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal не удалось восстановить прежнюю настройку библиотеки, поэтому настройки по-прежнему указывают на:
+{1}
+
+Откройте Automation Portal заново, чтобы использовать эту библиотеку, или верните прежнюю в Параметрах.</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal не удалось перезапуститься ({0}) и восстановить прежнюю настройку библиотеки. Настройки по-прежнему указывают на:
+{1}
+
+Откройте Automation Portal заново, чтобы использовать эту библиотеку, или верните прежнюю в Параметрах.</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>Копия вашей библиотеки осталась в:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal уже скопировал вашу библиотеку в
+{0}
+{1}.
+
+Automation Portal будет использовать ту старую копию. Текущие быстрые команды останутся на месте. Автоматизации приостановлены, пока вы не включите их снова в разделе «Автоматизации», чтобы сначала проверить автоматизации этой библиотеки. Automation Portal перезапустится, чтобы открыть её.</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>Текущая папка библиотеки не найдена:
+{0}
+
+Подключите её снова и повторите попытку. Ничего не изменено.</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>OneDrive не найден</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>Недопустимо в тестовом запуске</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>Этот запуск использует корневую папку тестовых данных, поэтому библиотеку можно переместить только в папку внутри неё.</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>Удалить фрагмент «{0}»?</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>Не удалось добавить на рабочий стол</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>Не удалось добавить в меню «Пуск»</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>Не удалось найти эту быструю команду</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>В Automation Portal нет быстрой команды «{0}». Возможно, она была переименована или удалена.</value></data>
 </root>

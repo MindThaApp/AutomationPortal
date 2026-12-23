@@ -992,4 +992,10 @@
 
 Всё равно закрыть и потерять последние изменения?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Не удалось сохранить «{0}» при завершении работы Windows. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Завершить проверку записи?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Записанные шаги для «{0}» ожидают в окне проверки. Закрытие этого окна добавит и сохранит их.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Добавить и закрыть</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Скрыть</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>Записан 1 шаг</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>Записано шагов: {0}</value></data>
 </root>

@@ -681,4 +681,196 @@ public sealed class EditorCloseTests : IDisposable
             try { Directory.Delete(root, true); } catch (IOException) { }
         }
     }
+
+    private sealed class StubRecordingHost : IEditorHost
+    {
+        private readonly Dictionary<Window, TaskCompletionSource<IReadOnlyList<ActionInstance>?>> _pending = new();
+        public IReadOnlyList<ActionInstance> StepsToReturn { get; set; } = Array.Empty<ActionInstance>();
+        public bool ReviewOpen { get; set; }
+        public int StopCalls { get; private set; }
+
+        public IReadOnlyList<AutomationSummary> GetAutomationsFor(Guid shortcutId) => Array.Empty<AutomationSummary>();
+        public void AddTrigger(Guid shortcutId) { }
+        public void EditAutomation(Guid id) { }
+        public void AddToDesktop(Shortcut shortcut) { }
+        public void AddToStartMenu(Shortcut shortcut) { }
+        public void Export(Shortcut shortcut) { }
+        public bool CanDescribeWithAi => false;
+        public Task<AiDraftResult> DescribeWithAiAsync(string description, Shortcut? current, CancellationToken ct = default) =>
+            Task.FromResult(AiDraftResult.Failed("Not available"));
+        public void ShowRunDetails(string runId) { }
+        public bool CanRecord => true;
+        public bool IsRecordingReviewOpen(Window editor) => _pending.ContainsKey(editor) && ReviewOpen;
+
+        public Task<IReadOnlyList<ActionInstance>?> RecordMacroAsync(Window editor)
+        {
+            var tcs = new TaskCompletionSource<IReadOnlyList<ActionInstance>?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _pending[editor] = tcs;
+            return tcs.Task;
+        }
+
+        public IReadOnlyList<ActionInstance> StopRecording(Window editor)
+        {
+            StopCalls++;
+            if (_pending.Remove(editor, out var tcs))
+                tcs.TrySetResult(null);
+            return StepsToReturn;
+        }
+    }
+
+    private static void PrepareOffscreenForClose(ShortcutEditorWindow win)
+    {
+        win.WindowStartupLocation = WindowStartupLocation.Manual;
+        win.Left = -32000;
+        win.Top = -32000;
+        win.ShowActivated = false;
+        win.ShowInTaskbar = false;
+        win.Register();
+        win.Show();
+    }
+
+    [Fact]
+    public void CloseAllForExit_with_isShuttingDown_true_saves_unkept_draft_and_recorded_steps() => RunOnUi(() =>
+    {
+        var (root, lib, saved, _) = RealLibraryWithShortcut("Shutdown Recording");
+        var prevSuppressed = WindowActivation.Suppressed;
+        WindowActivation.Set(true);
+        try
+        {
+            _ = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            EditorResources.Ensure();
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var stubHost = new StubRecordingHost
+                {
+                    StepsToReturn = new[] { ActionInstance.Create("content.text", ("text", "captured at shutdown")).WithUid("shutrec1") },
+                };
+                var ctx = new EditorContext(th.Services, _registry, stubHost);
+
+                var draft = new Shortcut { Name = "Shutdown Unkept Draft" };
+                var draftVm = new EditorViewModel(ctx, draft, isNew: true);
+                draftVm.ApplyAiResult(Draft("Shutdown Unkept Draft"), isChange: false);
+                var draftWin = new ShortcutEditorWindow(draftVm);
+                PrepareOffscreenForClose(draftWin);
+
+                var recVm = new EditorViewModel(ctx, saved, isNew: false);
+                var recWin = new ShortcutEditorWindow(recVm);
+                PrepareOffscreenForClose(recWin);
+                var recordTask = recWin.RecordAsync();
+
+                try
+                {
+                    Assert.Single(ShortcutEditor.GetRecordingEditors());
+
+                    ShortcutEditor.CloseAllForExit(isShuttingDown: true);
+
+                    Assert.NotNull(lib.GetById(draft.Id));
+                    var savedAfter = lib.GetById(saved.Id)!;
+                    Assert.Contains(savedAfter.Actions, a => a.Uid == "shutrec1");
+                    Assert.Equal(1, stubHost.StopCalls);
+                    Assert.Empty(ShortcutEditor.GetRecordingEditors());
+                }
+                finally
+                {
+                    ShortcutEditor.CloseAllForExit();
+                    _ = recordTask;
+                }
+            }
+        }
+        finally
+        {
+            WindowActivation.Set(prevSuppressed);
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    });
+
+    [Fact]
+    public void Stop_during_recording_review_reports_review_state_keeps_steps_and_saves_them() => RunOnUi(() =>
+    {
+        var (root, lib, saved, _) = RealLibraryWithShortcut("Review Target");
+        try
+        {
+            _ = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            EditorResources.Ensure();
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var stubHost = new StubRecordingHost
+                {
+                    ReviewOpen = true,
+                    StepsToReturn = new[] { ActionInstance.Create("content.text", ("text", "reviewed step")).WithUid("rev1") },
+                };
+                var ctx = new EditorContext(th.Services, _registry, stubHost);
+                var vm = new EditorViewModel(ctx, saved, isNew: false);
+                var win = new ShortcutEditorWindow(vm);
+                win.Register();
+                var recordTask = win.RecordAsync();
+
+                try
+                {
+                    Assert.Empty(ShortcutEditor.GetRunningEditorItems());
+                    var recEntry = Assert.Single(ShortcutEditor.GetRecordingEditors());
+                    Assert.Equal(saved.Id, recEntry.ShortcutId);
+                    Assert.True(recEntry.WaitingForReview);
+
+                    ShortcutEditor.StopAndInsertAllRecordings();
+                    Assert.Equal(1, stubHost.StopCalls);
+                    Assert.Empty(ShortcutEditor.GetRecordingEditors());
+                    Assert.True(ShortcutEditor.TrySaveAllEditors(out var failures));
+                    Assert.Empty(failures);
+
+                    var reloaded = lib.GetById(saved.Id)!;
+                    Assert.Contains(reloaded.Actions, a => a.Uid == "rev1");
+                }
+                finally
+                {
+                    ShortcutEditor.CloseAllForExit();
+                    _ = recordTask;
+                }
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    });
+
+    [Fact]
+    public void Shutdown_branch_wins_over_forceClosing_in_EditorCloseCoordinator()
+    {
+        var (root, lib, saved, _) = RealLibraryWithShortcut("Force Shutdown");
+        try
+        {
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var draft = new Shortcut { Name = "Draft With ForceClosing" };
+                var draftVm = new EditorViewModel(new EditorContext(th.Services, _registry), draft, isNew: true);
+                _vms.Add(draftVm);
+                draftVm.ApplyAiResult(Draft("Draft With ForceClosing"), isChange: false);
+
+                var cancel = EditorCloseCoordinator.ShouldCancelClose(
+                    forceClosing: true, isShuttingDown: true, commitName: () => { },
+                    hasUnkeptDraft: () => draftVm.HasUnkeptDraft, hasUnsavedChanges: () => draftVm.HasUnsavedChanges,
+                    isRunning: () => false, isRecording: () => false,
+                    saveNow: draftVm.SaveNow, discardUnsaved: draftVm.DiscardUnsavedChanges, stopRun: draftVm.Stop,
+                    stopRecording: null, insertRecorded: null,
+                    askDraft: () => throw new InvalidOperationException("shutdown must not prompt"),
+                    askSaveFailed: () => throw new InvalidOperationException("shutdown must not prompt"),
+                    tellSaveFailed: () => throw new InvalidOperationException("shutdown must not prompt"),
+                    askStopRunning: () => throw new InvalidOperationException("shutdown must not prompt"));
+
+                Assert.False(cancel);
+                Assert.NotNull(lib.GetById(draft.Id));
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
 }

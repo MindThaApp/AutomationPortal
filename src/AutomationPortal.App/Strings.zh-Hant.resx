@@ -3879,4 +3879,58 @@
   <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>您的資料庫未變更。Automation Portal 繼續使用您目前的資料庫。</value></data>
   <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>「{0}」不再包含 Automation Portal 資料庫，因此您的資料庫未變更。</value></data>
   <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>「{0}」已不再為空，因此未複製任何內容，您的資料庫也未變更。</value></data>
+  <data name="AppExit_DuplicateItemCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="AppExit_RecordingNoteSingle" xml:space="preserve"><value>
+
+正在錄製到「{0}」，結束時將會停止錄製。</value></data>
+  <data name="AppExit_RecordingNoteMultiple" xml:space="preserve"><value>
+
+以下錄製也處於活動狀態，結束時將會停止:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewNoteSingle" xml:space="preserve"><value>
+
+「{0}」的已錄製步驟正在檢查視窗中等待。</value></data>
+  <data name="AppExit_RecordingReviewNoteMultiple" xml:space="preserve"><value>
+
+以下已錄製步驟正在檢查視窗中等待:
+{0}</value></data>
+  <data name="AppExit_RecordingTitle" xml:space="preserve"><value>要停止錄製並結束嗎？</value></data>
+  <data name="AppExit_RecordingSingle" xml:space="preserve"><value>正在錄製到「{0}」。結束將會停止錄製並儲存已錄製的步驟。</value></data>
+  <data name="AppExit_RecordingMultiple" xml:space="preserve"><value>以下錄製仍處於活動狀態。結束將會停止錄製並儲存已錄製的步驟:
+{0}</value></data>
+  <data name="AppExit_RecordingReviewTitle" xml:space="preserve"><value>要儲存已錄製的步驟並結束嗎？</value></data>
+  <data name="AppExit_RecordingReviewSingle" xml:space="preserve"><value>「{0}」的已錄製步驟正在檢查視窗中等待。結束將會新增並儲存它們。</value></data>
+  <data name="AppExit_RecordingReviewMultiple" xml:space="preserve"><value>已錄製步驟正在檢查視窗中等待。結束將會新增並儲存它們:
+{0}</value></data>
+  <data name="AppExit_SaveAndQuit" xml:space="preserve"><value>儲存並結束</value></data>
+  <data name="AppExit_CommitRollbackFailedBody" xml:space="preserve"><value>{0}
+
+Automation Portal 無法還原先前的程式庫設定，因此設定仍指向:
+{1}
+
+請重新開啟 Automation Portal 以使用該程式庫，或在「設定」中改回。</value></data>
+  <data name="AppExit_CouldntRestartRollbackFailedBody" xml:space="preserve"><value>Automation Portal 無法重新啟動 ({0})，也無法還原先前的程式庫設定。設定仍指向:
+{1}
+
+請重新開啟 Automation Portal 以使用該程式庫，或在「設定」中改回。</value></data>
+  <data name="SettingsPage_LeftoverCopyNote" xml:space="preserve"><value>您的程式庫複本仍留在:
+{0}</value></data>
+  <data name="SettingsPage_AdoptOlderCopyMessage" xml:space="preserve"><value>Automation Portal 已於 {1} 將您的程式庫複製到
+{0}
+。
+
+Automation Portal 將使用該較早的複本。您目前的捷徑會留在原地。在「自動化」中重新開啟之前，自動化會保持暫停，以便您先檢查該程式庫中的自動化。Automation Portal 將會重新啟動以開啟它。</value></data>
+  <data name="SettingsPage_CurrentLibraryMissing" xml:space="preserve"><value>找不到您目前的程式庫資料夾:
+{0}
+
+請重新連線後再試一次。未變更任何內容。</value></data>
+  <data name="SettingsPage_OneDriveWasntFound" xml:space="preserve"><value>找不到 OneDrive</value></data>
+  <data name="SettingsPage_TestRootNotAllowedTitle" xml:space="preserve"><value>測試執行中不允許</value></data>
+  <data name="SettingsPage_TestRootNotAllowedBody" xml:space="preserve"><value>此執行使用測試資料根目錄，因此只能將程式庫移至其中的資料夾。</value></data>
+  <data name="SnippetsPage_DeleteSnippetConfirm" xml:space="preserve"><value>要刪除片段「{0}」嗎？</value></data>
+  <data name="SnippetsPage_Delete" xml:space="preserve"><value>刪除</value></data>
+  <data name="EditorIntegration_CouldntAddToDesktop" xml:space="preserve"><value>無法將其新增至桌面</value></data>
+  <data name="EditorIntegration_CouldntAddToStartMenu" xml:space="preserve"><value>無法將其新增至「開始」功能表</value></data>
+  <data name="AppHost_CouldntFindShortcutTitle" xml:space="preserve"><value>找不到該捷徑</value></data>
+  <data name="AppHost_CouldntFindShortcutBody" xml:space="preserve"><value>Automation Portal 中沒有名為「{0}」的捷徑。它可能已被重新命名或刪除。</value></data>
 </root>

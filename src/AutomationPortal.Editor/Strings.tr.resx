@@ -992,4 +992,10 @@
 
 Yine de kapatılsın ve son değişiklikleriniz kaybolsun mu?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows kapatılırken "{0}" kaydedilemedi. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Kayıt incelemesi tamamlansın mı?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>"{0}" için kaydedilen adımlar inceleme penceresinde bekliyor. Bu pencereyi kapatmak onları ekler ve kaydeder.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Ekle ve kapat</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Kapat</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 adım kaydedildi</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} adım kaydedildi</value></data>
 </root>

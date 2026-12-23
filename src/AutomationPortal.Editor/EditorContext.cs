@@ -60,6 +60,8 @@ public interface IEditorHost
     Task<IReadOnlyList<ActionInstance>?> RecordMacroAsync(Window editor) => Task.FromResult<IReadOnlyList<ActionInstance>?>(null);
     /// <summary>Stops an active recording for <paramref name="editor"/> and returns any steps captured so far so closing never loses them.</summary>
     IReadOnlyList<ActionInstance> StopRecording(Window editor) => Array.Empty<ActionInstance>();
+    /// <summary>True when a finished recording for <paramref name="editor"/> is waiting in the review sheet.</summary>
+    bool IsRecordingReviewOpen(Window editor) => false;
     /// <summary>Opens the run details (Run History) for a run started from the editor. <paramref name="runId"/> is <c>RunResult.RunId</c> (Core uses a 12-character string, not a Guid).</summary>
     void ShowRunDetails(string runId);
     /// <summary>True when the run changed files that "Undo file changes" can put back.</summary>

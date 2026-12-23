@@ -992,4 +992,10 @@
 
 Toch sluiten en je laatste wijzigingen verliezen?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" kon niet worden opgeslagen tijdens het afsluiten van Windows. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Opnamebeoordeling voltooien?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Opgenomen stappen voor "{0}" wachten in het beoordelingsvenster. Als u dit venster sluit, worden ze toegevoegd en opgeslagen.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Toevoegen en sluiten</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 stap opgenomen</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} stappen opgenomen</value></data>
 </root>

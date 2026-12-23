@@ -992,4 +992,10 @@
 
 Trotzdem schließen und Ihre letzten Änderungen verwerfen?</value></data>
   <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>„{0}“ konnte beim Herunterfahren von Windows nicht gespeichert werden. {1}</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingTitle" xml:space="preserve"><value>Aufnahmeprüfung abschließen?</value></data>
+  <data name="ShortcutEditorWindow_ReviewRecordingBody" xml:space="preserve"><value>Aufgezeichnete Schritte für „{0}“ warten im Überprüfungsfenster. Durch das Schließen dieses Fensters werden sie hinzugefügt und gespeichert.</value></data>
+  <data name="ShortcutEditorWindow_AddAndClose" xml:space="preserve"><value>Hinzufügen und schließen</value></data>
+  <data name="ShortcutEditorWindow_Dismiss" xml:space="preserve"><value>Schließen</value></data>
+  <data name="ShortcutEditorWindow_RecordedOneStep" xml:space="preserve"><value>1 Schritt aufgezeichnet</value></data>
+  <data name="ShortcutEditorWindow_RecordedManySteps" xml:space="preserve"><value>{0} Schritte aufgezeichnet</value></data>
 </root>
