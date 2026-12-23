@@ -43,12 +43,36 @@ public sealed class LocalUiSettings
     private readonly string _file;
     private readonly object _gate = new();
     private LocalUiSettingsData _data = new();
+    private enum FileState { Usable, CantOpen, NotCopied }
+    /// <summary>Unless it is Usable, app-ui.json must not be written: it can't be opened, or is damaged and has no copy yet.</summary>
+    private FileState _state;
 
     public LocalUiSettings(AutomationPortalPaths paths)
     {
         _file = Path.Combine(paths.RoamingRoot, "app-ui.json");
-        try { if (File.Exists(_file)) _data = AutomationPortalJson.Deserialize<LocalUiSettingsData>(File.ReadAllText(_file)) ?? new(); }
-        catch (Exception ex) when (ex is System.Text.Json.JsonException or IOException) { }
+        var r = StoreFile.ReadText(_file);
+        if (r.Status == StoreReadStatus.Unreadable) { _state = FileState.CantOpen; AppLog.Write("app-ui.json can't be opened, so it isn't written until it can: " + r.Error); }
+        else if (r.Status == StoreReadStatus.Ok) Take(r.Text!);
+    }
+
+    /// <summary>Uses what the file holds. A damaged one is copied first; what is in memory stays then.</summary>
+    private void Take(string text)
+    {
+        _state = FileState.Usable;
+        try { _data = AutomationPortalJson.Deserialize<LocalUiSettingsData>(text) ?? new(); }
+        catch (Exception ex) when (ex is System.Text.Json.JsonException or InvalidOperationException)
+        {
+            if (!StoreFile.Quarantine(_file)) _state = FileState.NotCopied;
+            AppLog.Write("app-ui.json is damaged. " + (_state == FileState.Usable ? "A copy was kept next to it: " : "It couldn't be copied, so it isn't written: ") + ex.Message);
+        }
+    }
+
+    /// <summary>Tries once, without waiting, because this comes with every change. What the file holds then replaces what is in memory.</summary>
+    private void TryAgain()
+    {
+        try { Take(File.ReadAllText(_file)); }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { _state = FileState.Usable; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>
@@ -87,8 +111,9 @@ public sealed class LocalUiSettings
     {
         lock (_gate)
         {
+            if (_state != FileState.Usable) TryAgain();
             change(_data);
-            try { AtomicFile.WriteAllText(_file, AutomationPortalJson.Serialize(_data, indented: true)); }
+            if (_state == FileState.Usable) try { AtomicFile.WriteAllText(_file, AutomationPortalJson.Serialize(_data, indented: true)); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
         Changed?.Invoke(this, EventArgs.Empty);
