@@ -67,6 +67,46 @@ public sealed class CrashReportsStateTests : IDisposable
         Assert.Equal(new CrashReportsState(on, true, null, null, true), CrashReportsState.For(store.Current));
     }
 
+    [Theory]
+    [InlineData("damaged", true)]
+    [InlineData("damaged", false)]
+    [InlineData("missing", true)]
+    [InlineData("bad byte", true)]
+    [InlineData("gone while locked", true)]
+    public void A_lost_choice_stays_explained_after_restarts_until_the_user_chooses(string how, bool on)
+    {
+        AppSettings Restarted() => new JsonSettingsStore(Paths).Current;
+        void AssertLost(AppSettings s)
+        {
+            Assert.False(s.SendCrashReports);
+            Assert.Equal(CrashReportsState.For(CrashChoiceProblem.DamagedOrMissing, false), CrashReportsState.For(s));   // so the welcome doesn't tick it either
+        }
+
+        JsonSettingsStore store;
+        switch (how)
+        {
+            case "damaged": File.WriteAllText(Paths.SettingsFile, "{\"crashReportsChoice\":fal"); store = new(Paths); break;
+            case "missing": File.WriteAllText(Paths.SettingsFile + ".bak", "{}"); store = new(Paths); break;
+            case "bad byte": File.WriteAllBytes(Paths.SettingsFile, [.. "{\"crashReports"u8, 0xFF, .. "Choice\":false}"u8]); store = new(Paths); break;
+            default:
+                File.WriteAllText(Paths.SettingsFile, "{\"crashReportsChoice\":false}");
+                using (new FileStream(Paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None)) store = new(Paths);
+                File.Delete(Paths.SettingsFile);
+                break;
+        }
+
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        AssertLost(Restarted());
+        store = new(Paths);
+        store.Update(s => { s.ResetAppearance(); s.WelcomeShown = true; });
+        AssertLost(store.Current);
+        AssertLost(Restarted());
+
+        store.Update(s => s.SendCrashReports = on);
+        Assert.Equal(new CrashReportsState(on, true, null, null, true), CrashReportsState.For(store.Current));
+        Assert.Equal(new CrashReportsState(on, true, null, null, true), CrashReportsState.For(Restarted()));
+    }
+
     [Fact]
     public void A_file_that_was_locked_at_start_stays_explained_after_it_became_readable()
     {
