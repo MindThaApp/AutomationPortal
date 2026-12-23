@@ -1,0 +1,179 @@
+using System.Text;
+using AutomationPortal.Core;
+using Xunit;
+
+namespace AutomationPortal.Core.Tests;
+
+/// <summary>A stored choice for crash reports that can't be read counts as off; a real first start and a file without the key keep the default (on).</summary>
+public sealed class CrashChoiceUnreadableTests : IDisposable
+{
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+    private AutomationPortalPaths Paths => AutomationPortalPaths.ForRoot(_root);
+    private string SettingsFile => Paths.SettingsFile;
+
+    public CrashChoiceUnreadableTests() => Directory.CreateDirectory(Paths.RoamingRoot);
+    public void Dispose() { try { Directory.Delete(_root, true); } catch { } }
+
+    // One byte per character, so \u00FF in a test text is the single byte 0xFF, which is never valid UTF-8.
+    private static byte[] Raw(string text) => Encoding.Latin1.GetBytes(text);
+    private void Write(string text) => File.WriteAllBytes(SettingsFile, Raw(text));
+    private static FileStream Lock(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.None);
+
+    private void AssertBytesAreKept(byte[] original) =>
+        Assert.Contains(Directory.EnumerateFiles(Paths.RoamingRoot), f => File.ReadAllBytes(f).SequenceEqual(original));
+
+    [Theory]
+    [InlineData("{\"welcomeShown\":true,\"crashReportsChoice\":false")]                    // cut off
+    [InlineData("{\"welcomeShown\":true,\"crashReportsCho")]
+    [InlineData("")]
+    [InlineData("null")]
+    [InlineData("{\"crashReportsChoice\":false,\"homeCity\":\"\\uD800\"}")]                // half an escaped character in a value
+    [InlineData("{\"crashReportsChoice\":false,\"\\uD800\":1}")]                          // and in a name
+    [InlineData("{\"crashReports\\uD800Choice\":false}")]
+    [InlineData("{\"crashReportsChoice\":\"no\"}")]                                       // wrong type
+    [InlineData("{\"crashReportsChoice\":fal\u00FFe}")]                                   // a byte that isn't UTF-8 in the value
+    [InlineData("{\"welcomeShown\":true,\"crashReports\u00FFChoice\":false}")]            // and in the name
+    [InlineData("{\"welcomeShown\":true,\"crashReportsChoice\":true")]                    // even when it said "on"
+    public void A_damaged_file_means_off_now_and_after_another_setting_was_saved(string text)
+    {
+        Write(text);
+        var store = new JsonSettingsStore(Paths);
+        Assert.False(store.Current.SendCrashReports);
+        AssertBytesAreKept(Raw(text));
+
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        store.Update(s => s.KeepRunningInTray = false);
+        Assert.False(store.Current.SendCrashReports);
+
+        var next = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(ThemeSetting.Dark, next.Theme);
+        Assert.False(next.SendCrashReports);
+        Assert.False(next.CrashReportsChoice);
+        AssertBytesAreKept(Raw(text));
+    }
+
+    [Fact]
+    public void Turning_reports_on_after_damage_counts_at_once_and_on_the_next_start()
+    {
+        Write("{\"crashReportsChoice\":fal");
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.SendCrashReports = true);
+        Assert.True(store.Current.SendCrashReports);
+        Assert.True(new JsonSettingsStore(Paths).Current.SendCrashReports);
+        AssertBytesAreKept(Raw("{\"crashReportsChoice\":fal"));
+    }
+
+    [Fact]
+    public void A_bad_byte_elsewhere_keeps_the_choice_and_the_other_settings()
+    {
+        Write("{\"crashReportsChoice\":true,\"homeCity\":\"M\u00FFnchen\",\"theme\":\"dark\"}");
+        var s = new JsonSettingsStore(Paths).Current;
+        Assert.True(s.SendCrashReports);
+        Assert.Equal(ThemeSetting.Dark, s.Theme);
+    }
+
+    [Theory]
+    [InlineData("{\"crashReportsChoice\":false}", false)]
+    [InlineData("{\"crashReportsChoice\":true}", true)]
+    [InlineData("{\"welcomeShown\":true}", true)]
+    [InlineData("{\"crashReportsChoice\":null}", true)]
+    public void A_readable_file_decides_as_before(string text, bool on)
+    {
+        Write(text);
+        Assert.Equal(on, new JsonSettingsStore(Paths).Current.SendCrashReports);
+    }
+
+    [Fact]
+    public void A_first_start_keeps_the_default()
+    {
+        var store = new JsonSettingsStore(Paths);
+        Assert.True(store.Current.SendCrashReports);
+        Assert.Null(store.Current.CrashReportsChoice);
+        store.Update(s => s.WelcomeShown = true);
+        Assert.Null(new JsonSettingsStore(Paths).Current.CrashReportsChoice);
+        Assert.True(new JsonSettingsStore(AutomationPortalPaths.ForRoot(Path.Combine(_root, "no-folder-yet"))).Current.SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData(".bak", "{\"crashReportsChoice\":false}")]
+    [InlineData(".bak", "{\"crashReportsChoice\":true,\"theme\":\"light\"}")]
+    [InlineData(".bak", "{\"cut")]
+    [InlineData(".corrupt-20260102-030405", "{\"cut")]
+    public void A_missing_file_with_an_earlier_one_next_to_it_is_no_first_start(string suffix, string text)
+    {
+        File.WriteAllBytes(SettingsFile + suffix, Raw(text));
+        var store = new JsonSettingsStore(Paths);
+        Assert.False(store.Current.SendCrashReports);
+        Assert.Equal(ThemeSetting.System, store.Current.Theme);   // nothing else is taken from the backup
+
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        Assert.False(new JsonSettingsStore(Paths).Current.SendCrashReports);
+        Assert.Equal(Raw(text), File.ReadAllBytes(SettingsFile + suffix));
+    }
+
+    [Fact]
+    public void A_missing_file_with_a_locked_backup_is_no_first_start()
+    {
+        File.WriteAllBytes(SettingsFile + ".bak", Raw("{\"crashReportsChoice\":true}"));
+        using (Lock(SettingsFile + ".bak"))
+            Assert.False(new JsonSettingsStore(Paths).Current.SendCrashReports);
+    }
+
+    [Fact]
+    public async Task A_short_lock_is_waited_out()
+    {
+        Write("{\"crashReportsChoice\":true,\"theme\":\"dark\"}");
+        var held = Lock(SettingsFile);
+        try
+        {
+            var release = Task.Run(async () => { await Task.Delay(60); held.Dispose(); });
+            var store = new JsonSettingsStore(Paths);
+            await release;
+            Assert.Null(store.LoadError);
+            Assert.True(store.Current.SendCrashReports);
+            Assert.Equal(ThemeSetting.Dark, store.Current.Theme);
+        }
+        finally { held.Dispose(); }
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("false")]
+    public void A_locked_file_means_off_for_this_run_and_the_stored_choice_is_never_changed(string stored)
+    {
+        var text = "{\"crashReportsChoice\":" + stored + ",\"libraryFolder\":\"D:\\\\MyLibrary\",\"settingsVersion\":99}";
+        Write(text);
+        JsonSettingsStore store;
+        using (Lock(SettingsFile))
+        {
+            store = new JsonSettingsStore(Paths);
+            Assert.False(store.Current.SendCrashReports);
+            store.Update(s => s.SendCrashReports = true);
+            Assert.False(store.Current.SendCrashReports);
+        }
+        Assert.Equal(Raw(text), File.ReadAllBytes(SettingsFile));
+
+        // Readable again: the real settings come back, the choice in the file stays as it was, and this run stays off.
+        store.Update(s => { s.Theme = ThemeSetting.Dark; s.SendCrashReports = stored != "true"; });
+        Assert.Equal(@"D:\MyLibrary", store.Current.LibraryFolder);
+        Assert.False(store.Current.SendCrashReports);
+
+        var next = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(@"D:\MyLibrary", next.LibraryFolder);
+        Assert.Equal(ThemeSetting.Dark, next.Theme);
+        Assert.Equal(stored == "true", next.SendCrashReports);
+        AssertBytesAreKept(Raw(text));
+    }
+
+    [Fact]
+    public void A_file_that_was_locked_and_then_disappeared_is_no_first_start()
+    {
+        Write("{\"crashReportsChoice\":false}");
+        JsonSettingsStore store;
+        using (Lock(SettingsFile)) store = new JsonSettingsStore(Paths);
+        File.Delete(SettingsFile);
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        Assert.False(store.Current.SendCrashReports);
+        Assert.False(new JsonSettingsStore(Paths).Current.SendCrashReports);
+    }
+}
