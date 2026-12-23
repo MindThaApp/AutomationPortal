@@ -34,6 +34,8 @@ Tests use `UserFolders.Scope(root)` to apply a root to the current test only.
 
 Every test project runs with `AUTOMATIONPORTAL_NO_REAL_DATA=1` and its own folder under `%TEMP%\automationportal-tests`. Any use of the real data folders, user folders, shell registration, colour settings, wallpaper or Recycle Bin then throws, and so does locking the PC, turning off its screen, sleep, hibernate, shut down, restart and sign out. A refusal that no test expected fails the run at its end; a test that expects one uses `Refusals.Throws`.
 
+Items a test recycles go to a folder inside the run's own folder instead; that stand-in refuses anything outside the temp folder.
+
 Some tests are skipped unless switched on by hand:
 
 - `AUTOMATIONPORTAL_TEST_REAL_BIN=1`: tests that use the real Recycle Bin, or make a drive letter for a moment.
