@@ -2509,7 +2509,7 @@
     <value>Los informes de errores están desactivados en esta sesión porque el archivo de ajustes no se pudo abrir al iniciar la app. Para cambiarlo, reinicia la app cuando el archivo se pueda leer.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Los informes de errores están desactivados porque el archivo de ajustes estaba dañado o no existía al iniciar la app. Puedes volver a activarlos aquí.</value>
+    <value>Los informes de errores están desactivados porque el archivo de ajustes estaba dañado o no existía. Puedes volver a activarlos aquí.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>No se pudo guardar el ajuste de informes de errores</value>

@@ -2509,7 +2509,7 @@
     <value>Os relatórios de falhas estão desativados nesta sessão porque não foi possível abrir o arquivo de configurações ao iniciar o app. Para mudar isso, reinicie o app quando o arquivo puder ser lido.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Os relatórios de falhas estão desativados porque o arquivo de configurações estava danificado ou ausente ao iniciar o app. Você pode ativá-los novamente aqui.</value>
+    <value>Os relatórios de falhas estão desativados porque o arquivo de configurações estava danificado ou ausente. Você pode ativá-los novamente aqui.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Não foi possível salvar a configuração de relatórios de falhas</value>

@@ -2509,7 +2509,7 @@
     <value>I rapporti di arresto anomalo sono disattivati per questa sessione perché il file delle impostazioni non si è potuto aprire all’avvio dell’app. Per cambiare, riavvia l’app quando il file sarà leggibile.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>I rapporti di arresto anomalo sono disattivati perché il file delle impostazioni era danneggiato o mancante all’avvio dell’app. Puoi riattivarli qui.</value>
+    <value>I rapporti di arresto anomalo sono disattivati perché il file delle impostazioni era danneggiato o mancante. Puoi riattivarli qui.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Impossibile salvare l’impostazione dei rapporti di arresto anomalo</value>

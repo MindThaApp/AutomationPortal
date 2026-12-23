@@ -2509,7 +2509,7 @@
     <value>Kraschrapporter är avstängda under den här sessionen eftersom inställningsfilen inte kunde öppnas när appen startade. Starta om appen när filen går att läsa för att ändra detta.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Kraschrapporter är avstängda eftersom inställningsfilen var skadad eller saknades när appen startade. Du kan slå på dem igen här.</value>
+    <value>Kraschrapporter är avstängda eftersom inställningsfilen var skadad eller saknades. Du kan slå på dem igen här.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Det gick inte att spara inställningen för kraschrapporter</value>

@@ -2509,7 +2509,7 @@
     <value>Raporty o awariach są wyłączone w tej sesji, ponieważ przy uruchomieniu aplikacji nie udało się otworzyć pliku ustawień. Aby to zmienić, uruchom aplikację ponownie, gdy plik będzie można odczytać.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Raporty o awariach są wyłączone, ponieważ przy uruchomieniu aplikacji plik ustawień był uszkodzony lub go brakowało. Możesz je tutaj ponownie włączyć.</value>
+    <value>Raporty o awariach są wyłączone, ponieważ plik ustawień był uszkodzony lub go brakowało. Możesz je tutaj ponownie włączyć.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Nie udało się zapisać ustawienia raportów o awariach</value>

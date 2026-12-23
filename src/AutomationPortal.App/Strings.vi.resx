@@ -2509,7 +2509,7 @@
     <value>Báo cáo sự cố đang tắt trong phiên này vì không mở được tệp cài đặt khi khởi động ứng dụng. Để thay đổi, hãy khởi động lại ứng dụng khi tệp đọc được.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Báo cáo sự cố đang tắt vì tệp cài đặt bị hỏng hoặc bị thiếu khi khởi động ứng dụng. Bạn có thể bật lại tại đây.</value>
+    <value>Báo cáo sự cố đang tắt vì tệp cài đặt đã bị hỏng hoặc bị thiếu. Bạn có thể bật lại tại đây.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Không thể lưu cài đặt báo cáo sự cố</value>

@@ -2509,7 +2509,7 @@
     <value>Absturzberichte sind für diese Sitzung aus, weil die Einstellungsdatei beim Start der App nicht geöffnet werden konnte. Um das zu ändern, starten Sie die App neu, sobald die Datei lesbar ist.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Absturzberichte sind aus, weil die Einstellungsdatei beim Start der App beschädigt war oder fehlte. Sie können sie hier wieder einschalten.</value>
+    <value>Absturzberichte sind aus, weil die Einstellungsdatei beschädigt war oder fehlte. Sie können sie hier wieder einschalten.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Einstellung für Absturzberichte konnte nicht gespeichert werden</value>

@@ -2509,7 +2509,7 @@
     <value>Uygulama başlatılırken ayar dosyası açılamadığı için çökme raporları bu oturumda kapalı. Bunu değiştirmek için dosya okunabilir olduğunda uygulamayı yeniden başlatın.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Uygulama başlatılırken ayar dosyası bozuk veya eksik olduğu için çökme raporları kapalı. Raporları buradan yeniden açabilirsiniz.</value>
+    <value>Ayar dosyası daha önce bozuk veya eksik olduğu için çökme raporları kapalı. Raporları buradan yeniden açabilirsiniz.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Çökme raporu ayarı kaydedilemedi</value>

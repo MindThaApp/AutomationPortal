@@ -2509,7 +2509,7 @@
     <value>Laporan kerusakan nonaktif selama sesi ini karena berkas pengaturan tidak bisa dibuka saat app dimulai. Untuk mengubahnya, mulai ulang app setelah berkas bisa dibaca.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Laporan kerusakan nonaktif karena berkas pengaturan rusak atau tidak ada saat app dimulai. Anda bisa mengaktifkannya lagi di sini.</value>
+    <value>Laporan kerusakan nonaktif karena berkas pengaturan sebelumnya rusak atau tidak ada. Anda bisa mengaktifkannya lagi di sini.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Tidak dapat menyimpan pengaturan laporan kerusakan</value>

@@ -2509,7 +2509,7 @@
     <value>由於應用程式啟動時無法開啟設定檔，當機報告在本次工作階段中已關閉。若要變更，請在檔案可讀取後重新啟動應用程式。</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>由於應用程式啟動時設定檔已損毀或遺失，當機報告已關閉。您可以在此處重新開啟。</value>
+    <value>由於設定檔曾損毀或遺失，當機報告已關閉。您可以在此處重新開啟。</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>無法儲存當機報告設定</value>

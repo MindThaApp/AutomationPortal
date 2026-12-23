@@ -2509,7 +2509,7 @@
     <value>Les rapports de plantage sont désactivés pour cette session car le fichier de paramètres n’a pas pu être ouvert au démarrage de l’app. Pour changer cela, redémarrez l’app dès que le fichier sera lisible.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Les rapports de plantage sont désactivés car le fichier de paramètres était endommagé ou absent au démarrage de l’app. Vous pouvez les réactiver ici.</value>
+    <value>Les rapports de plantage sont désactivés car le fichier de paramètres était endommagé ou absent. Vous pouvez les réactiver ici.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Impossible d’enregistrer le paramètre des rapports de plantage</value>

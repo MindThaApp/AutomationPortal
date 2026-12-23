@@ -2509,7 +2509,7 @@
     <value>تقارير الأعطال متوقفة طوال هذه الجلسة لتعذّر فتح ملف الإعدادات عند بدء التطبيق. لتغيير ذلك، أعد تشغيل التطبيق عندما يصبح الملف قابلاً للقراءة.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>تقارير الأعطال متوقفة لأن ملف الإعدادات كان تالفاً أو مفقوداً عند بدء التطبيق. يمكنك تشغيلها مجدداً هنا.</value>
+    <value>تقارير الأعطال متوقفة لأن ملف الإعدادات كان تالفاً أو مفقوداً. يمكنك تشغيلها مجدداً هنا.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>تعذّر حفظ إعداد تقارير الأعطال</value>

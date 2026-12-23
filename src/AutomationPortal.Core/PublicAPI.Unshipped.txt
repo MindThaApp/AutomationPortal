@@ -446,6 +446,7 @@ const AutomationPortal.Core.BuildStamp.CommitKey = "AutomationPortalBuildCommit"
 const AutomationPortal.Core.BuildStamp.DateKey = "AutomationPortalBuildDate" -> string!
 static AutomationPortal.Core.BuildStamp.Describe(string? commit, string? date) -> string!
 static AutomationPortal.Core.BuildStamp.AboutLine(string! versionLine, bool isPersonal, string! personalNotice, string? commit, string? date) -> string!
+AutomationPortal.Core.AppSettings.CrashChoiceLost.get -> bool
 AutomationPortal.Core.AppSettings.CrashChoiceProblem.get -> AutomationPortal.Core.CrashChoiceProblem
 AutomationPortal.Core.CrashChoiceProblem
 AutomationPortal.Core.CrashChoiceProblem.None = 0 -> AutomationPortal.Core.CrashChoiceProblem

@@ -12,7 +12,7 @@ public enum CrashChoiceProblem
     None,
     /// <summary>settings.json couldn't be opened at start: off for this run, and the choice in the file is never changed.</summary>
     CantOpen,
-    /// <summary>settings.json was damaged, or gone although an earlier one had been there: off until the user chooses again.</summary>
+    /// <summary>settings.json was damaged, or gone although an earlier one had been there, at this start or an earlier one: off until the user chooses again.</summary>
     DamagedOrMissing,
 }
 
@@ -48,14 +48,22 @@ public sealed class AppSettings
     [JsonIgnore]
     public bool SendCrashReports
     {
-        get => CrashChoiceProblem != CrashChoiceProblem.CantOpen && (CrashReportsChoice ?? true);
+        get => CrashChoiceProblem == CrashChoiceProblem.None && (CrashReportsChoice ?? true);
         set
         {
             if (CrashChoiceProblem == CrashChoiceProblem.CantOpen) return;
             CrashReportsChoice = value;
+            CrashChoiceLost = false;
             CrashChoiceProblem = CrashChoiceProblem.None;
         }
     }
+    /// <summary>
+    /// The choice was lost with a damaged or missing settings file and the user hasn't chosen again, so later starts still know why reports are off.
+    /// Only a new choice (<see cref="SendCrashReports"/>) clears it. It is in the file only while true; versions that don't know it ignore it and
+    /// find reports turned off.
+    /// </summary>
+    [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool CrashChoiceLost { get; internal set; }
     /// <summary>Set by <see cref="JsonSettingsStore"/>; never saved.</summary>
     [JsonIgnore]
     public CrashChoiceProblem CrashChoiceProblem { get; internal set; }

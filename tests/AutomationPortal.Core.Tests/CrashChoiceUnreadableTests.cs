@@ -83,6 +83,47 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
         Assert.Equal(on, new JsonSettingsStore(Paths).Current.SendCrashReports);
     }
 
+    [Theory]
+    [InlineData("{\"crashChoiceLost\":true}")]
+    [InlineData("{\"crashChoiceLost\":true,\"crashReportsChoice\":false}")]
+    [InlineData("{\"crashChoiceLost\":true,\"crashReportsChoice\":true}")]
+    public void A_choice_marked_as_lost_means_off_until_a_new_one(string text)
+    {
+        Write(text);
+        var store = new JsonSettingsStore(Paths);
+        Assert.False(store.Current.SendCrashReports);
+        Assert.Equal(CrashChoiceProblem.DamagedOrMissing, store.Current.CrashChoiceProblem);
+        store.Update(s => s.SendCrashReports = true);
+        Assert.True(new JsonSettingsStore(Paths).Current.SendCrashReports);
+        Assert.DoesNotContain("crashChoiceLost", File.ReadAllText(SettingsFile));
+    }
+
+    [Fact]
+    public void A_lock_neither_sets_nor_clears_the_mark()
+    {
+        foreach (var lost in new[] { true, false })
+        {
+            Write(lost ? "{\"crashReportsChoice\":false,\"crashChoiceLost\":true}" : "{\"crashReportsChoice\":false}");
+            JsonSettingsStore store;
+            using (Lock(SettingsFile)) store = new JsonSettingsStore(Paths);
+            store.Update(s => { s.Theme = ThemeSetting.Dark; s.SendCrashReports = true; });
+            Assert.Equal(CrashChoiceProblem.CantOpen, store.Current.CrashChoiceProblem);
+            var next = new JsonSettingsStore(Paths).Current;
+            Assert.Equal(ThemeSetting.Dark, next.Theme);
+            Assert.Equal(lost, next.CrashChoiceLost);
+            Assert.False(next.SendCrashReports);
+        }
+    }
+
+    [Fact]
+    public void A_file_without_a_lost_choice_never_mentions_it()
+    {
+        var store = new JsonSettingsStore(Paths);
+        store.Update(s => s.SendCrashReports = false);
+        Assert.DoesNotContain("crashChoiceLost", File.ReadAllText(SettingsFile));
+        Assert.Equal(CrashChoiceProblem.None, new JsonSettingsStore(Paths).Current.CrashChoiceProblem);
+    }
+
     [Fact]
     public void A_first_start_keeps_the_default()
     {

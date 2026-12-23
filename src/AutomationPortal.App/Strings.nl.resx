@@ -2509,7 +2509,7 @@
     <value>Crashrapporten staan deze sessie uit omdat het instellingenbestand bij het starten van de app niet kon worden geopend. Start de app opnieuw zodra het bestand leesbaar is om dit te wijzigen.</value>
   </data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
-    <value>Crashrapporten staan uit omdat het instellingenbestand bij het starten van de app beschadigd was of ontbrak. Je kunt ze hier weer inschakelen.</value>
+    <value>Crashrapporten staan uit omdat het instellingenbestand beschadigd was of ontbrak. Je kunt ze hier weer inschakelen.</value>
   </data>
   <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
     <value>Kan de instelling voor crashrapporten niet opslaan</value>

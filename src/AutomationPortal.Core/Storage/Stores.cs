@@ -55,6 +55,10 @@ public sealed class JsonSettingsStore : ISettingsStore
                     {
                         // Bytes that aren't text may have been the name of the choice, so "never chose" can't be trusted. The rest is used as read.
                         StoreFile.Quarantine(_paths.SettingsFile);
+                        loaded.CrashChoiceLost = true;
+                    }
+                    if (loaded.CrashChoiceLost)
+                    {
                         loaded.CrashReportsChoice = false;
                         loaded.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
                     }
@@ -79,7 +83,7 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     /// <summary>Defaults, but with crash reports explicitly off, so that a later save doesn't turn a lost "off" into "never chose".</summary>
     private static AppSettings ChoiceUnknown(CrashChoiceProblem problem) =>
-        new() { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem };
+        new() { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem, CrashChoiceLost = problem == CrashChoiceProblem.DamagedOrMissing };
 
     /// <summary>Whether a backup or a kept damaged copy says that a missing settings.json is no first start.</summary>
     private bool HadEarlierFile()
