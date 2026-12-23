@@ -64,6 +64,19 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
     }
 
     [Fact]
+    public void A_bad_byte_that_costs_the_choice_is_logged_without_what_the_file_holds()
+    {
+        Write("{\"crashReports\u00FFChoice\":false,\"homeCity\":\"Zzyzx\"}");
+        var said = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        void Listen(string message, Exception? ex) => said.Enqueue(message + ex);
+        StoreDiagnostics.Error += Listen;
+        try { Assert.Equal("Zzyzx", new JsonSettingsStore(Paths).Current.HomeCity); }
+        finally { StoreDiagnostics.Error -= Listen; }
+        Assert.Contains(said, m => m.Contains("aren't UTF-8"));   // other tests may report at the same time
+        Assert.DoesNotContain(said, m => m.Contains("Zzyzx"));
+    }
+
+    [Fact]
     public void A_bad_byte_elsewhere_keeps_the_choice_and_the_other_settings()
     {
         Write("{\"crashReportsChoice\":true,\"homeCity\":\"M\u00FFnchen\",\"theme\":\"dark\"}");

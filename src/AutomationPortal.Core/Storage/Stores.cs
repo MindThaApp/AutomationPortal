@@ -55,6 +55,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                     {
                         // Bytes that aren't text may have been the name of the choice, so "never chose" can't be trusted. The rest is used as read.
                         StoreFile.Quarantine(_paths.SettingsFile);
+                        StoreDiagnostics.Report("settings.json is damaged (it holds bytes that aren't UTF-8 text). A copy was kept next to it, the settings that could be read are used, and crash reports are off.");
                         loaded.CrashChoiceLost = true;
                     }
                     if (loaded.CrashChoiceLost)
