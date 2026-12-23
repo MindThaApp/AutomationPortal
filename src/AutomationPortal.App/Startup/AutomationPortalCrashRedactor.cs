@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using CrashPrivacy;
@@ -18,7 +19,10 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
     public new const string SecretToken = "<secret>";
 
     private static readonly SearchValues<char> QuoteOpeners =
-        SearchValues.Create("'\"\u2018\u201C\u201E\u201A\u201D\u00AB\u2039\u300C\u300E");
+        SearchValues.Create("'\"\u2018\u2019\u201C\u201D\u201E\u201A\u00AB\u00BB\u2039\u203A\u300C\u300E");
+
+    private static readonly SearchValues<char> AllQuotes =
+        SearchValues.Create("'\"\u2018\u2019\u201A\u201C\u201D\u201E\u00AB\u00BB\u2039\u203A\u300C\u300D\u300E\u300F");
 
     // Bare extensions the app deals with that the shared document list does not include.
     private static readonly HashSet<string> ExtraExtensions = new(["ps1", "bat", "cmd", "autoportal", "flowmate", "py", "vbs", "psm1"], StringComparer.OrdinalIgnoreCase);
@@ -89,59 +93,8 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
         for (var i = 0; i < text.Length; i++)
         {
             var c = text[i];
-            char close;
-            var altClose = '\0';
-            if (c == '\'')
-            {
-                if (i > 0 && IsQuoteBarrier(text[i - 1], includeSingleQuote: true)) continue;
-                close = '\'';
-            }
-            else if (c == '"')
-            {
-                if (i > 0 && IsQuoteBarrier(text[i - 1], includeSingleQuote: false)) continue;
-                close = '"';
-            }
-            else if (c == '\u2018')
-            {
-                close = '\u2019';
-            }
-            else if (c == '\u201C')
-            {
-                close = '\u201D';
-            }
-            else if (c == '\u201E')
-            {
-                close = '\u201C';
-                altClose = '\u201D';
-            }
-            else if (c == '\u201A')
-            {
-                close = '\u2018';
-            }
-            else if (c == '\u201D')
-            {
-                close = '\u201D';
-            }
-            else if (c == '\u00AB')
-            {
-                close = '\u00BB';
-            }
-            else if (c == '\u2039')
-            {
-                close = '\u203A';
-            }
-            else if (c == '\u300C')
-            {
-                close = '\u300D';
-            }
-            else if (c == '\u300E')
-            {
-                close = '\u300F';
-            }
-            else
-            {
-                continue;
-            }
+            if (!TryGetQuotePair(c, out var close, out var altClose)) continue;
+            if (!CanOpenAtOuter(text, i, c, close, altClose)) continue;
 
             var isApostropheOrAsciiDouble = close is '\'' or '\u2019' or '"';
             var isLowQuote = c is '\u201E' or '\u201A';
@@ -156,21 +109,18 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
                     depth++;
                     continue;
                 }
-                if (c == '"' && ch == '"' && !IsQuoteBarrier(text[j - 1], includeSingleQuote: false) && j + 1 < text.Length && IsWordChar(text[j + 1]))
+                if (IsNestedOpener(text, j, c, close, altClose, isLowQuote, ch))
                 {
                     depth++;
                     continue;
                 }
-                if ((ch == '\u201D' || (isLowQuote && (ch == close || ch == altClose)))
-                    && !IsWordChar(text[j - 1])
-                    && j + 1 < text.Length
-                    && (IsWordChar(text[j + 1]) || (isLowQuote && char.IsWhiteSpace(text[j + 1]))))
+                if (ch != close && !(altClose != '\0' && ch == altClose)) continue;
+                if (j + 1 < text.Length && ((isApostropheOrAsciiDouble && IsApostropheWordChar(text[j + 1])) || text[j + 1] == ch)) continue;
+                if (depth == 1 && isApostropheOrAsciiDouble && IsWordChar(text[j - 1])
+                    && HasFollowingUnmatchedClose(text, j, c, close, altClose, isApostropheOrAsciiDouble))
                 {
-                    if (isLowQuote || c == '\u201D') depth++;
                     continue;
                 }
-                if (ch != close && !(altClose != '\0' && ch == altClose)) continue;
-                if (j + 1 < text.Length && ((isApostropheOrAsciiDouble && IsWordChar(text[j + 1])) || text[j + 1] == ch)) continue;
                 if (--depth > 0) continue;
                 end = j + 1;
                 break;
@@ -185,9 +135,102 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
         sb.Append(text, copied, text.Length - copied);
         return sb.ToString();
 
+        static bool TryGetQuotePair(char c, out char close, out char altClose)
+        {
+            altClose = '\0';
+            switch (c)
+            {
+                case '\'': close = '\''; return true;
+                case '"': close = '"'; return true;
+                case '\u2018': close = '\u2019'; return true;
+                case '\u2019': close = '\u2019'; return true;
+                case '\u201C': close = '\u201D'; return true;
+                case '\u201D': close = '\u201D'; return true;
+                case '\u201E': close = '\u201C'; altClose = '\u201D'; return true;
+                case '\u201A': close = '\u2018'; altClose = '\u2019'; return true;
+                case '\u00AB': close = '\u00BB'; return true;
+                case '\u00BB': close = '\u00AB'; return true;
+                case '\u2039': close = '\u203A'; return true;
+                case '\u203A': close = '\u2039'; return true;
+                case '\u300C': close = '\u300D'; return true;
+                case '\u300E': close = '\u300F'; return true;
+                default: close = '\0'; return false;
+            }
+        }
+
+        static bool CanOpenAtOuter(string s, int pos, char c, char close, char altClose)
+        {
+            if (c is '\u300C' or '\u300E') return true;
+            if (pos > 0 && (IsApostropheWordChar(s[pos - 1]) || AllQuotes.Contains(s[pos - 1]))) return false;
+            if (pos + 1 >= s.Length) return false;
+            var next = s[pos + 1];
+            if (c is '\u00AB' or '\u2039')
+                return next is not ('\r' or '\n') && !IsClosingPunctuation(s, pos + 1) && next != close && next != altClose && !AllQuotes.Contains(next);
+            return !char.IsWhiteSpace(next) && !IsClosingPunctuation(s, pos + 1) && !AllQuotes.Contains(next);
+        }
+
+        static bool IsNestedOpener(string s, int pos, char outer, char close, char altClose, bool isLowQuote, char ch)
+        {
+            var canNest = (outer == '"' && ch == '"')
+                || (outer == '\'' && ch == '\'')
+                || (ch == '\u201D' && outer is '\u201C' or '\u201D' or '\u201E')
+                || (ch == '\u2019' && outer is '\u2018' or '\u2019' or '\u201A')
+                || (isLowQuote && (ch == close || (altClose != '\0' && ch == altClose)))
+                || (outer == '\u00BB' && ch == '\u00AB')
+                || (outer == '\u00AB' && ch == '\u00BB')
+                || (outer == '\u203A' && ch == '\u2039')
+                || (outer == '\u2039' && ch == '\u203A');
+            if (!canNest || pos + 1 >= s.Length) return false;
+            var prev = s[pos - 1];
+            var next = s[pos + 1];
+            if (AllQuotes.Contains(prev)) return false;
+            if (IsWordChar(prev) && !(IsNoSpaceScript(prev) && !IsNoSpaceScript(next))) return false;
+            if ((outer == '\u00BB' && ch == '\u00AB') || (outer == '\u203A' && ch == '\u2039'))
+                return next is not ('\r' or '\n') && !IsClosingPunctuation(s, pos + 1) && !AllQuotes.Contains(next);
+            if (isLowQuote && ch == close && char.IsWhiteSpace(prev) && char.IsWhiteSpace(next))
+                return true;
+            return !char.IsWhiteSpace(next) && !IsClosingPunctuation(s, pos + 1) && !AllQuotes.Contains(next);
+        }
+
+        static bool HasFollowingUnmatchedClose(string s, int pos, char outer, char close, char altClose, bool isApostropheOrAsciiDouble)
+        {
+            for (var k = pos + 1; k < s.Length; k++)
+            {
+                var q = s[k];
+                if (q != outer && q != close && !(altClose != '\0' && q == altClose)) continue;
+                if (k + 1 < s.Length && ((isApostropheOrAsciiDouble && IsApostropheWordChar(s[k + 1])) || s[k + 1] == q)) continue;
+                if (TryGetQuotePair(q, out var qClose, out var qAlt) && CanOpenAtOuter(s, k, q, qClose, qAlt)) return false;
+                return true;
+            }
+            return false;
+        }
+
+        static bool IsClosingPunctuation(string s, int pos)
+        {
+            var ch = s[pos];
+            if (ch == '.')
+                return pos + 1 >= s.Length || !IsWordChar(s[pos + 1]);
+            return ch is ')' or ']' or '}' or ',' or ';' or ':' or '!' or '?' or '\u2026'
+                or '\u3001' or '\u3002' or '\uFF0C' or '\uFF0E' or '\uFF1B' or '\uFF1A' or '\uFF01' or '\uFF1F'
+                || char.GetUnicodeCategory(ch) == UnicodeCategory.ClosePunctuation;
+        }
+
         static bool IsWordChar(char ch) => char.IsLetterOrDigit(ch) || ch == '_';
-        static bool IsQuoteBarrier(char prev, bool includeSingleQuote) =>
-            IsWordChar(prev) || prev == '"' || (includeSingleQuote && prev == '\'');
+
+        static bool IsApostropheWordChar(char ch) => IsWordChar(ch) && !IsNoSpaceScript(ch);
+
+        static bool IsNoSpaceScript(char ch) => ch is
+            (>= '\u0E00' and <= '\u0EFF') or
+            (>= '\u0F00' and <= '\u0FFF') or
+            (>= '\u1000' and <= '\u109F') or
+            (>= '\u1780' and <= '\u17FF') or
+            (>= '\u2E80' and <= '\u2FDF') or
+            (>= '\u3040' and <= '\u312F') or
+            (>= '\u31A0' and <= '\u31FF') or
+            (>= '\u3400' and <= '\u4DBF') or
+            (>= '\u4E00' and <= '\u9FFF') or
+            (>= '\uF900' and <= '\uFAFF') or
+            (>= '\uFF65' and <= '\uFF9F');
     }
 
     private static string? ReadEnv(Func<string> reader)

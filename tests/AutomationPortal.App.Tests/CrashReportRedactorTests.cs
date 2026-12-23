@@ -1,9 +1,11 @@
+using System.Diagnostics;
 using AutomationPortal.App.Startup;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace AutomationPortal.App.Tests;
 
-public sealed class CrashReportRedactorTests
+public sealed class CrashReportRedactorTests(ITestOutputHelper output)
 {
     private static AutomationPortalCrashRedactor Redactor() =>
         new("Bob", "BOBS-PC", "CONTOSO", @"C:\Users\Bob");
@@ -204,8 +206,20 @@ public sealed class CrashReportRedactorTests
     [Theory]
     [InlineData("The string is missing the terminator: \".\nThe shortcut \"Anna Taxes\" failed.", "Anna|Taxes")]
     [InlineData("The string is missing the terminator: \". The shortcut \"Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: \".\nThe shortcut \"\U0001F4F7 Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: \".\nThe shortcut \"(Anna) Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: \".\nThe shortcut \"#Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: \".\nThe shortcut \"123 Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: '.\nThe shortcut '\U0001F4F7 Anna Taxes' failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: '.\nThe shortcut '(Anna) Taxes' failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: '.\nThe shortcut '#Anna Taxes' failed.", "Anna|Taxes")]
     [InlineData("The shortcut \"The \"Anna\" folder\" failed.", "Anna|folder")]
     [InlineData("The shortcut \"The\n\"Anna\" folder\" failed.", "Anna|folder")]
+    [InlineData("The shortcut \"Print 5\" Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The shortcut 'My parents' photos' failed.", "parents|photos")]
+    [InlineData("\"(Anna) Taxes\"", "Anna|Taxes")]
+    [InlineData("'#Anna Taxes'", "Anna|Taxes")]
+    [InlineData("\"\U0001F4F7 Anna Taxes\"", "Anna|Taxes")]
     public void Stray_and_nested_ascii_quotes_never_expose_quoted_names(string input, string secrets)
     {
         var text = Redactor().Redact(input);
@@ -219,10 +233,18 @@ public sealed class CrashReportRedactorTests
     [InlineData("Shortcut \u201Eunclosed\nShortcut \u201CAnna Taxes\u201D failed.", "Anna|Taxes")]
     [InlineData("Shortcut \u201Eunclosed. Shortcut \u201CAnna Taxes\u201D failed.", "Anna|Taxes")]
     [InlineData("Shortcut \u201Eunclosed\nShortcut \u201C Anna Taxes \u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Eunclosed\nShortcut \u201C\U0001F4F7 Anna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Eunclosed\nShortcut \u201C(Anna) Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Eunclosed\nShortcut \u201C#Anna Taxes\u201D failed.", "Anna|Taxes")]
     [InlineData("Shortcut \u201Aunclosed\nShortcut \u2018Anna Taxes\u2019 failed.", "Anna|Taxes")]
     [InlineData("Shortcut \u201Aunclosed. Shortcut \u2018Anna Taxes\u2019 failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Aunclosed\nShortcut \u2018#Anna Taxes\u2019 failed.", "Anna|Taxes")]
     [InlineData("Shortcut \u201Dunclosed\nShortcut \u201DAnna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Dunclosed\nShortcut \u201D(Anna) Taxes\u201D failed.", "Anna|Taxes")]
     [InlineData("Shortcut \u201Cunclosed\nShortcut \u201DAnna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Cunclosed\nShortcut \u201D\U0001F4F7 Anna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u2019unclosed\nShortcut \u2019#Anna Taxes\u2019 failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u2018unclosed\nShortcut \u2019(Anna) Taxes\u2019 failed.", "Anna|Taxes")]
     public void Unclosed_low_and_curly_quotes_do_not_close_at_following_opening_quote(string input, string secrets)
     {
         var text = Redactor().Redact(input);
@@ -230,6 +252,67 @@ public sealed class CrashReportRedactorTests
             Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(AutomationPortalCrashRedactor.NameToken, text);
         Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("\u30D5\u30A9\u30EB\u30C0'Anna Taxes'\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093", "Anna|Taxes", "\u30D5\u30A9\u30EB\u30C0<name>\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093")]
+    [InlineData("\u30D5\u30A9\u30EB\u30C0\"Anna Taxes\"\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093", "Anna|Taxes", "\u30D5\u30A9\u30EB\u30C0<name>\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093")]
+    [InlineData("\u30D5\u30A9\u30EB\u30C0\u201CAnna Taxes\u201D\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093", "Anna|Taxes", "\u30D5\u30A9\u30EB\u30C0<name>\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093")]
+    [InlineData("\u30D5\u30A9\u30EB\u30C0\"\u7530\u4E2D\"\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093", "\u7530\u4E2D", "\u30D5\u30A9\u30EB\u30C0<name>\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093")]
+    [InlineData("Ordner \u00BBAnna Taxes\u00AB fehlt", "Anna|Taxes", "Ordner <name> fehlt")]
+    [InlineData("Ordner \u203AAnna Taxes\u2039 fehlt", "Anna|Taxes", "Ordner <name> fehlt")]
+    public void Quotes_without_spaces_and_reverse_guillemets_are_redacted(string input, string secrets, string expected)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(expected, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData(@"Could not find file 'C:\Users\Someone\Documents\Bob's review.docx'", "Someone|Bob|review|docx")]
+    [InlineData("Could not replace 'Bob's review.docx'", "Bob|review|docx")]
+    [InlineData("Could not replace 'Plain review.docx'.", "Plain|review|docx")]
+    [InlineData("Could not replace 'Bob's and Alice's review.docx'.", "Bob|Alice|review|docx")]
+    [InlineData("Could not replace 'Bob\u2019s review.docx'.", "Bob|review|docx")]
+    [InlineData("Could not replace \u2018Bob\u2019s review.docx\u2019.", "Bob|review|docx")]
+    [InlineData("Could not open 'Bob's Quarterly Review'", "Bob|Quarterly|Review")]
+    public void Quoted_names_with_apostrophes_and_extensions_are_redacted(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("Could not replace item because the target is read-only.")]
+    [InlineData("The operation timed out after 30 seconds; please try again.")]
+    [InlineData("It couldn't finish because the service isn't ready yet.")]
+    public void Ordinary_error_texts_stay_readable(string input)
+    {
+        Assert.Equal(input, Redactor().Redact(input));
+    }
+
+    [Theory]
+    [InlineData("Could not load file or assembly 'Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'. The system cannot find the file specified.", "Could not load file or assembly <name>. The system cannot find the file specified.")]
+    [InlineData("App version 1.4.2.0 installed, Newtonsoft.Json 13.0.3, SomeLib 3.0.0.0", "App version 1.4.2.0 installed, Newtonsoft.Json 13.0.3, SomeLib 3.0.0.0")]
+    [InlineData("Method not found: 'Void Newtonsoft.Json.JsonConvert.Foo()'.", "Method not found: <name>.")]
+    [InlineData("System.Text.Json.JsonException: The JSON value could not be converted to System.Int32. Path: $.a | LineNumber: 0 | BytePositionInLine: 12.", "System.Text.Json.JsonException: The JSON value could not be converted to System.Int32. Path: $.a | LineNumber: 0 | BytePositionInLine: 12.")]
+    [InlineData("See https://example.com and http://example.org.", "See <url> and <url>")]
+    [InlineData("He said \"Stop\" and 'Pause'; it doesn't work and/or crashes, 24/7, since 12/22/2026 at 12:30:45.", "He said <name> and <name>; it doesn't work and/or crashes, 24/7, since 12/22/2026 at 12:30:45.")]
+    [InlineData("HRESULT: 0x8007000E, code 80070005 (E_ACCESSDENIED), Error -2147024891 at line 42:17", "HRESULT: 0x8007000E, code 80070005 (E_ACCESSDENIED), Error -2147024891 at line 42:17")]
+    [InlineData("Connected over TCP/IP at 12 MB/s, true/false", "Connected over TCP/IP at 12 MB/s, true/false")]
+    [InlineData("OneDrive is not signed in", "OneDrive is not signed in")]
+    [InlineData("std::vector, Foo::Bar, List`1[[System.String]] and MainWindow+<>c__DisplayClass12_0.<Open>b__0()", "std::vector, Foo::Bar, List`1[[System.String]] and MainWindow+<>c__DisplayClass12_0.<Open>b__0()")]
+    [InlineData("deskpal@1.3.6 started, serial port COM3 is open, the label is wrong", "deskpal@1.3.6 started, serial port COM3 is open, the label is wrong")]
+    [InlineData(@"Loaded C:\Windows\System32\ntdll.dll and ""C:\Program Files (x86)\Tool\Tool.exe"", then C:\Program Files\WindowsApps\App_1.0.0.0_x64__abc\App.dll.", @"Loaded C:\Windows\System32\ntdll.dll and <name>, then C:\Program Files\WindowsApps\App_1.0.0.0_x64__abc\App.dll.")]
+    [InlineData("   at MyApp.Core.Store.Save[T](String path, T value) in /_/src/MyApp.Core/Store.cs:line 214", "   at MyApp.Core.Store.Save[T](String path, T value) in /_/src/MyApp.Core/Store.cs:line 214")]
+    [InlineData("at Foo() in /_/src/A/B.cs:line 12 --- at Bar() in /_/src/C.cs:line 9", "at Foo() in /_/src/A/B.cs:line 12 --- at Bar() in /_/src/C.cs:line 9")]
+    public void Ordinary_dotnet_messages_keep_expected_output(string input, string expected)
+    {
+        Assert.Equal(expected, Redactor().Redact(input));
     }
 
     [Fact]
@@ -242,6 +325,7 @@ public sealed class CrashReportRedactorTests
             ("\"", "\""),
             ("'", "'"),
             ("\u2018", "\u2019"),
+            ("\u2019", "\u2019"),
             ("\u201C", "\u201D"),
             ("\u201E", "\u201C"),
             ("\u201E", "\u201D"),
@@ -249,8 +333,10 @@ public sealed class CrashReportRedactorTests
             ("\u201D", "\u201D"),
             ("\u00AB", "\u00BB"),
             ("\u00AB ", " \u00BB"),
+            ("\u00BB", "\u00AB"),
             ("\u2039", "\u203A"),
             ("\u2039 ", " \u203A"),
+            ("\u203A", "\u2039"),
             ("\u300C", "\u300D"),
             ("\u300E", "\u300F"),
         ];
@@ -265,13 +351,24 @@ public sealed class CrashReportRedactorTests
             '\u300C', '\u300D',
             '\u300E', '\u300F',
         ];
+        (string Name, string Secret)[] sampleNames =
+        [
+            ("Anna Taxes", "Anna"),
+            ("\U0001F4F7 Anna Taxes", "Anna"),
+            ("(Anna) Taxes", "Anna"),
+            ("#Anna Taxes", "Anna"),
+            ("123 Anna Taxes", "Anna"),
+            ("\u0410\u043D\u043D\u0430 Taxes", "\u0410\u043D\u043D\u0430"),
+            ("\u7530\u4E2D Taxes", "\u7530\u4E2D"),
+        ];
         string[] words = ["error", "step", "line", "missing", "failed", "check", "value", "item", "next", "done"];
         string[] gaps = [" ", "\n", "\r\n", ": ", ". ", " - "];
 
-        for (var i = 0; i < 250; i++)
+        for (var i = 0; i < 2000; i++)
         {
             var (open, close) = wrappers[rng.Next(wrappers.Length)];
-            var quotedName = $"{open}Anna Taxes{close}";
+            var (name, secret) = sampleNames[rng.Next(sampleNames.Length)];
+            var quotedName = $"{open}{name}{close}";
             var sb = new System.Text.StringBuilder();
 
             var beforeStrays = rng.Next(4); // 0 to 3 stray quotes
@@ -283,7 +380,7 @@ public sealed class CrashReportRedactorTests
             AppendChunk(sb, rng, words, gaps, strayChars, afterStrays);
 
             var redacted = r.Redact(sb.ToString());
-            Assert.DoesNotContain("Anna", redacted, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(secret, redacted, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("Taxes", redacted, StringComparison.OrdinalIgnoreCase);
             Assert.Equal(redacted, r.Redact(redacted));
         }
@@ -306,6 +403,33 @@ public sealed class CrashReportRedactorTests
                 }
             }
         }
+    }
+
+    [Fact]
+    public void One_million_characters_redacts_under_100_ms()
+    {
+        var open = new AutomationPortalCrashRedactor("Bob", "BOBS-PC", "CONTOSO", @"C:\Users\Bob", maxTextLength: int.MaxValue)
+        {
+            TimeLimit = TimeSpan.FromMinutes(1),
+        };
+        const int targetLength = 1_000_000;
+        const string sampleLine = "Step failed on 'My parents' photos' and \"Print 5\" ok\" with 'Bob's file' and \".\n";
+        var sb = new System.Text.StringBuilder(targetLength + sampleLine.Length);
+        while (sb.Length < targetLength)
+            sb.Append(sampleLine);
+        var payload = sb.ToString(0, targetLength);
+
+        // Warm up JIT and regexes before timing.
+        _ = open.Redact("Warmup 'a' \"b\" https://example.com");
+
+        var sw = Stopwatch.StartNew();
+        var redacted = open.Redact(payload);
+        sw.Stop();
+        output.WriteLine($"TIME 1M={sw.ElapsedMilliseconds} ms");
+
+        Assert.DoesNotContain("parents", redacted, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("photos", redacted, StringComparison.OrdinalIgnoreCase);
+        Assert.True(sw.ElapsedMilliseconds < 100, $"Expected < 100 ms for 1M chars, took {sw.ElapsedMilliseconds} ms");
     }
 
     [Fact]
