@@ -24,6 +24,9 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// <summary>What the last <see cref="Load"/> came upon.</summary>
     private Found _found;
     private enum Found { Usable, Locked, Damaged }
+    /// <summary>settings.json holds settings that were read, or written and read back. Only then may it take the place of the backup.</summary>
+    private bool _mainIsGood = true;
+    private string BackupFile => _paths.SettingsFile + ".bak";
 
     public JsonSettingsStore(AutomationPortalPaths paths) : this(paths, wait: null) { }
 
@@ -46,18 +49,93 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         var r = Read(_paths.SettingsFile, atStart);
         LoadError = null;
-        if (r.Status == StoreReadStatus.Unreadable)
+        if (r.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json", r);
+        if (r.Status == StoreReadStatus.Missing)
         {
-            _unreadable = true;
-            _found = Found.Locked;
-            LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
-            StoreDiagnostics.Report(LoadError);
-            return ChoiceUnknown(CrashChoiceProblem.CantOpen);
+            var bak = Read(BackupFile, atStart);
+            if (bak.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json is missing and settings.json.bak", bak);
+            if (bak.Status == StoreReadStatus.Ok)
+            {
+                var last = FromBackup(bak);
+                _found = Found.Usable;
+                _mainIsGood = false;
+                _unreadable = false;
+                return last;
+            }
         }
         _found = Found.Usable;
+        _mainIsGood = r.Status == StoreReadStatus.Ok;
         var settings = Interpret(r, atStart);
         _unreadable = settings.FileNotice == SettingsFileNotice.NotSaved;   // only now: had anything above failed, the next save would write the defaults over the real file
         return settings;
+    }
+
+    private AppSettings CantOpen(string what, StoreRead r)
+    {
+        _unreadable = true;
+        _found = Found.Locked;
+        LoadError = $"{what} can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
+        StoreDiagnostics.Report(LoadError);
+        return ChoiceUnknown(CrashChoiceProblem.CantOpen);
+    }
+
+    /// <summary>
+    /// settings.json is gone, but its .bak says this isn't a first run: go on from the settings before the last change. That change may have
+    /// been the choice for crash reports, so they are off until the user chooses again.
+    /// </summary>
+    private AppSettings FromBackup(StoreRead bak)
+    {
+        if (Parse(bak.Text!) is not { } last)
+        {
+            LoadError = "settings.json is missing and settings.json.bak is damaged. Defaults are used.";
+            StoreDiagnostics.Report(LoadError);
+            return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
+        }
+        Migrate(last);
+        last.CrashReportsChoice = false;
+        last.CrashChoiceLost = true;
+        last.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
+        last.FileNotice = SettingsFileNotice.FromBackup;
+        return last;
+    }
+
+    /// <summary>Null when the text holds no settings.</summary>
+    private static AppSettings? Parse(string text)
+    {
+        try { return AutomationPortalJson.Deserialize<AppSettings>(text); }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException) { return null; }
+    }
+
+    /// <summary>
+    /// Whether a save may put the present settings.json in the place of settings.json.bak. Never over one from a newer version, and over a
+    /// damaged one only once that has been copied. Tries the file once, without waiting: when in doubt the backup stays.
+    /// </summary>
+    private bool BackupMayBeReplaced()
+    {
+        var bak = StoreFile.ReadText(BackupFile, 1);
+        if (bak.Status != StoreReadStatus.Ok) return bak.Status == StoreReadStatus.Missing;
+        if (IsNewer(bak.Text!)) return false;
+        return Parse(bak.Text!) is not null && System.Text.Unicode.Utf8.IsValid(bak.Bytes) || _keepCopy(_paths.SettingsFile, bak.Bytes!);
+    }
+
+    /// <summary>Saved by a version with newer settings, even if this one can't make sense of the rest.</summary>
+    private static bool IsNewer(string text)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(text, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+            return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("settingsVersion", out var v)
+                && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out var version) && version > AppSettings.CurrentVersion;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException) { return false; }
+    }
+
+    private void Save(AppSettings settings)
+    {
+        var text = AutomationPortalJson.Serialize(settings, indented: true);
+        StoreFile.WriteText(_paths.SettingsFile, text, backup: _mainIsGood && BackupMayBeReplaced());
+        // After a damaged or missing file the backup waits for the save after this one, and only if this one can be read back.
+        if (!_mainIsGood) _mainIsGood = StoreFile.ReadText(_paths.SettingsFile, 1).Text == text;
     }
 
     /// <summary>Update comes here on every call while the file can't be opened, so it waits less than the start does, and not every time.</summary>
@@ -75,6 +153,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     private string KeepDamaged(StoreRead r, AppSettings settings)
     {
         _found = Found.Damaged;
+        _mainIsGood = false;
         var kept = _keepCopy(_paths.SettingsFile, r.Bytes!);
         settings.FileNotice = kept ? SettingsFileNotice.None : SettingsFileNotice.NotSaved;
         return StoreFile.CopyText(kept);
@@ -105,7 +184,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                     if (Migrate(loaded) && loaded.FileNotice != SettingsFileNotice.NotSaved)
                     {
                         // Not saved now is fine: the next save takes it along. A file that others are reading gives the second error.
-                        try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); }
+                        try { Save(loaded); }
                         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
                     }
                     return loaded;
@@ -125,14 +204,14 @@ public sealed class JsonSettingsStore : ISettingsStore
     private static AppSettings ChoiceUnknown(CrashChoiceProblem problem) =>
         new() { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem, CrashChoiceLost = problem == CrashChoiceProblem.DamagedOrMissing };
 
-    /// <summary>Whether a backup or a kept damaged copy says that a missing settings.json is no first start.</summary>
+    /// <summary>Whether a kept damaged copy says that a missing settings.json is no first start (a backup was looked at before).</summary>
     private bool HadEarlierFile()
     {
         var name = Path.GetFileName(_paths.SettingsFile);
         try
         {
             return Directory.EnumerateFiles(_paths.RoamingRoot, name + ".*").Select(Path.GetFileName).Any(f =>
-                string.Equals(f, name + ".bak", StringComparison.OrdinalIgnoreCase) || f!.StartsWith(name + ".corrupt-", StringComparison.OrdinalIgnoreCase));
+                f!.StartsWith(name + ".corrupt-", StringComparison.OrdinalIgnoreCase));
         }
         catch (DirectoryNotFoundException) { return false; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
@@ -166,7 +245,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                 }
             }
             change(_current);
-            if (!_unreadable) StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(_current, indented: true));
+            if (!_unreadable) Save(_current);
             snapshot = _current;
         }
         Changed?.Invoke(this, snapshot);

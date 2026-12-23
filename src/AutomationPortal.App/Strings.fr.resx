@@ -2523,6 +2523,9 @@
   <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
     <value>le fichier de paramètres est endommagé et n’a pas pu être copié</value>
   </data>
+  <data name="SettingsPage_File_FromBackup" xml:space="preserve">
+    <value>Le fichier de paramètres était absent ; vos paramètres proviennent donc de la sauvegarde. Votre dernière modification peut manquer.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Bonjour ! Laissez-nous faire les tâches ennuyeuses.</value>
   </data>

@@ -205,7 +205,6 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
         File.WriteAllBytes(SettingsFile + suffix, Raw(text));
         var store = new JsonSettingsStore(Paths);
         Assert.False(store.Current.SendCrashReports);
-        Assert.Equal(ThemeSetting.System, store.Current.Theme);   // nothing else is taken from the backup
 
         store.Update(s => s.Theme = ThemeSetting.Dark);
         Assert.False(new JsonSettingsStore(Paths).Current.SendCrashReports);
@@ -213,11 +212,83 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
     }
 
     [Fact]
-    public void A_missing_file_with_a_locked_backup_is_no_first_start()
+    public void A_missing_file_with_a_locked_backup_writes_nothing_until_the_backup_can_be_read()
     {
-        File.WriteAllBytes(SettingsFile + ".bak", Raw("{\"crashReportsChoice\":true}"));
+        File.WriteAllBytes(SettingsFile + ".bak", Raw("{\"crashReportsChoice\":true,\"homeCity\":\"Zzyzx\"}"));
+        JsonSettingsStore store;
         using (Lock(SettingsFile + ".bak"))
-            Assert.False(new JsonSettingsStore(Paths).Current.SendCrashReports);
+        {
+            store = new JsonSettingsStore(Paths, _ => { });
+            Assert.Equal(CrashChoiceProblem.CantOpen, store.Current.CrashChoiceProblem);
+            store.Update(s => s.Theme = ThemeSetting.Dark);
+            Assert.False(File.Exists(SettingsFile));
+        }
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        Assert.False(store.Current.SendCrashReports);
+        var next = new JsonSettingsStore(Paths).Current;
+        Assert.Equal("Zzyzx", next.HomeCity);
+        Assert.Equal(ThemeSetting.Dark, next.Theme);
+        Assert.Equal(CrashChoiceProblem.DamagedOrMissing, next.CrashChoiceProblem);
+        Assert.False(next.SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("false")]
+    [InlineData("null")]
+    public void A_missing_file_goes_on_from_its_backup_with_reports_off(string stored)
+    {
+        var text = "{\"crashReportsChoice\":" + stored + ",\"homeCity\":\"Zzyzx\",\"libraryFolder\":\"X:\\\\MyLibrary\",\"settingsVersion\":1}";
+        File.WriteAllBytes(SettingsFile + ".bak", Raw(text));
+        var store = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsFileNotice.FromBackup, store.Current.FileNotice);
+        Assert.Equal(CrashChoiceProblem.DamagedOrMissing, store.Current.CrashChoiceProblem);
+
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        Assert.Equal(Raw(text), File.ReadAllBytes(SettingsFile + ".bak"));   // the first save leaves the backup alone
+        store.Update(s => s.KeepRunningInTray = false);
+        Assert.Contains("Zzyzx", File.ReadAllText(SettingsFile + ".bak"));   // the second one has a good file to put there
+        Assert.Contains("dark", File.ReadAllText(SettingsFile + ".bak"), StringComparison.OrdinalIgnoreCase);
+
+        var again = new JsonSettingsStore(Paths);
+        Assert.Equal("Zzyzx", again.Current.HomeCity);
+        Assert.Equal(@"X:\MyLibrary", again.Current.LibraryFolder);
+        Assert.Equal(ThemeSetting.Dark, again.Current.Theme);
+        Assert.False(again.Current.KeepRunningInTray);
+        Assert.False(again.Current.SendCrashReports);
+        Assert.Equal(SettingsFileNotice.None, again.Current.FileNotice);
+        again.Update(s => s.SendCrashReports = true);
+        Assert.True(new JsonSettingsStore(Paths).Current.SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData("{\"homeCity\":\"Zzyzx\",\"settingsVersion\":99}")]
+    [InlineData("{\"theme\":{\"new\":1},\"settingsVersion\":99}")]   // this version can't read it
+    public void A_backup_from_a_newer_version_is_never_overwritten(string text)
+    {
+        File.WriteAllBytes(SettingsFile + ".bak", Raw(text));
+        for (var start = 0; start < 2; start++)
+        {
+            var store = new JsonSettingsStore(Paths);
+            Assert.False(store.Current.SendCrashReports);
+            store.Update(s => s.KeepRunningInTray = false);
+            store.Update(s => s.HideStartHere = true);
+        }
+        Assert.Equal(Raw(text), File.ReadAllBytes(SettingsFile + ".bak"));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_damaged_backup_is_replaced_only_after_it_was_copied(bool canCopy)
+    {
+        var text = Raw("{\"homeCity\":\"Zzy");
+        File.WriteAllBytes(SettingsFile + ".bak", text);
+        var store = new JsonSettingsStore(Paths, null, null, (path, bytes) => canCopy && StoreFile.KeepCopy(path, bytes));
+        for (var i = 0; i < 3; i++) store.Update(s => s.HomeCity = "x");
+        AssertBytesAreKept(text);
+        Assert.Equal(!canCopy, File.ReadAllBytes(SettingsFile + ".bak").SequenceEqual(text));
+        Assert.Equal("x", new JsonSettingsStore(Paths).Current.HomeCity);
     }
 
     [Fact]

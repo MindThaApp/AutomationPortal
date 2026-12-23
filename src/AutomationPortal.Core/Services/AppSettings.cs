@@ -22,6 +22,8 @@ public enum SettingsFileNotice
     None,
     /// <summary>settings.json is damaged and couldn't be copied: it is left as it is, and changes stay in memory until a copy could be made.</summary>
     NotSaved,
+    /// <summary>settings.json was missing, and the settings come from its backup.</summary>
+    FromBackup,
 }
 
 /// <summary>Persisted app settings (settings.json). The AI key lives in <see cref="ISecretStore"/> as "ai.apiKey", not here.</summary>

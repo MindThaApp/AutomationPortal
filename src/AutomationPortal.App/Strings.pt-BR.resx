@@ -2523,6 +2523,9 @@
   <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
     <value>o arquivo de configurações está danificado e não pôde ser copiado</value>
   </data>
+  <data name="SettingsPage_File_FromBackup" xml:space="preserve">
+    <value>O arquivo de configurações estava ausente, por isso suas configurações vêm do backup. Sua última alteração pode estar faltando.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Olá! Vamos cuidar das partes chatas para você.</value>
   </data>

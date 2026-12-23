@@ -2523,6 +2523,9 @@
   <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
     <value>el archivo de ajustes está dañado y no se pudo copiar</value>
   </data>
+  <data name="SettingsPage_File_FromBackup" xml:space="preserve">
+    <value>El archivo de ajustes no existía, así que tus ajustes vienen de la copia de seguridad. Puede que falte tu último cambio.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>¡Hola! Nos encargamos de lo aburrido por usted.</value>
   </data>

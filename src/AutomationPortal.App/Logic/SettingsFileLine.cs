@@ -8,6 +8,7 @@ public static class SettingsFileLine
     public static string? For(SettingsFileNotice notice) => notice switch
     {
         SettingsFileNotice.NotSaved => Strings.Get("SettingsPage_File_NotSaved"),
+        SettingsFileNotice.FromBackup => Strings.Get("SettingsPage_File_FromBackup"),
         _ => null,
     };
 }

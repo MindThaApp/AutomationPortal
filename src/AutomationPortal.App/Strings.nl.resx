@@ -2523,6 +2523,9 @@
   <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
     <value>het instellingenbestand is beschadigd en kon niet worden gekopieerd</value>
   </data>
+  <data name="SettingsPage_File_FromBackup" xml:space="preserve">
+    <value>Het instellingenbestand ontbrak, dus je instellingen komen uit de back-up. Je laatste wijziging ontbreekt mogelijk.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Laten we de saaie dingen voor je doen.</value>
   </data>

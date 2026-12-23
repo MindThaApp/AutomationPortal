@@ -2523,6 +2523,9 @@
   <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
     <value>tệp cài đặt bị hỏng và không sao chép được</value>
   </data>
+  <data name="SettingsPage_File_FromBackup" xml:space="preserve">
+    <value>Tệp cài đặt bị thiếu nên cài đặt của bạn được lấy từ bản sao lưu. Thay đổi gần nhất của bạn có thể không có.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Xin chào! Hãy để chúng tôi lo những việc nhàm chán cho bạn.</value>
   </data>

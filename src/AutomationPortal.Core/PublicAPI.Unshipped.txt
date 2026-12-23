@@ -464,3 +464,4 @@ AutomationPortal.Core.AppSettings.FileNotice.get -> AutomationPortal.Core.Settin
 AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.SettingsFileNotice.None = 0 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.SettingsFileNotice.NotSaved = 1 -> AutomationPortal.Core.SettingsFileNotice
+AutomationPortal.Core.SettingsFileNotice.FromBackup = 2 -> AutomationPortal.Core.SettingsFileNotice
