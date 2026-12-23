@@ -39,7 +39,9 @@ public sealed class AutomationPortalServices
     public IKeyValueStore? KeyValuesOrNull => _keyValues;
 
     /// <summary>Folders on disk (temp folders per run live under <c>Paths.TempRoot</c>).</summary>
-    public AutomationPortalPaths Paths { get; set; } = AutomationPortalPaths.Default;
+    /// <remarks>The default is worked out on first use, so code that sets its own paths never opens the real folders.</remarks>
+    public AutomationPortalPaths Paths { get => _paths ??= AutomationPortalPaths.Default; set => _paths = value; }
+    private AutomationPortalPaths? _paths;
 
     /// <summary>Shared client, User-Agent "AutomationPortal/1.0", 100 s timeout. Don't dispose.</summary>
     public HttpClient Http
