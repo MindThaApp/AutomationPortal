@@ -203,14 +203,16 @@ public sealed class CallerConsent
         {
             s.AllowedCallerShortcuts ??= new();
             s.TrustedStepHashes ??= new();
-            foreach (var caller in callers ?? new())
+            s.AllowedCallers ??= new();
+            // Only callers that are on the list: this may be made again on a settings file that couldn't be used before and has another one.
+            foreach (var caller in (callers ?? new()).Where(c => s.AllowedCallers.Contains(c, StringComparer.Ordinal)))
                 foreach (var (id, hash) in all)
                 {
                     var key = PairKey(caller, id);
                     if (!s.AllowedCallerShortcuts.Contains(key, StringComparer.Ordinal)) s.AllowedCallerShortcuts.Add(key);
                     s.TrustedStepHashes[key] = hash;
                 }
-            s.AllowedCallers!.Clear();
+            s.AllowedCallers.RemoveAll(c => !Callers.IsValidId(c) || callers?.Contains(c, StringComparer.Ordinal) == true);
         });
         return callers?.Count ?? 0;
     }

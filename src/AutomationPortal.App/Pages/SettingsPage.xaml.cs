@@ -256,6 +256,8 @@ public partial class SettingsPage : UserControl, IAppPage
         ShowHomeProblem(problem);
         var city = HomeCityBox.Text.Trim();
         if (problem is not null) return;   // keep the saved location until the boxes are valid
+        var now = _host.Settings.Current;
+        if (city == (now.HomeCity ?? "") && lat == now.HomeLatitude && lon == now.HomeLongitude) return;   // only looked at: the boxes may be empty because the settings file can't be opened
         _host.Settings.Update(x => { x.HomeCity = city.Length == 0 ? null : city; x.HomeLatitude = lat; x.HomeLongitude = lon; });
     }
 
@@ -551,10 +553,10 @@ public partial class SettingsPage : UserControl, IAppPage
             onError: ex => _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message));
     }
 
-    private void OnAskFileToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.AskBeforeFileChangingRuns = AskFileToggle.IsChecked == true); }
+    private void OnAskFileToggle(object sender, RoutedEventArgs e) { if (_loading) return; var on = AskFileToggle.IsChecked == true; _host.Settings.Update(s => s.AskBeforeFileChangingRuns = on); }
     private void OnShowKeys(object sender, RoutedEventArgs e) => AutomationPortal.Editor.UI.KeySheet.Show(Owner);
 
-    private void OnTrayToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.KeepRunningInTray = TrayToggle.IsChecked == true); }
+    private void OnTrayToggle(object sender, RoutedEventArgs e) { if (_loading) return; var on = TrayToggle.IsChecked == true; _host.Settings.Update(s => s.KeepRunningInTray = on); }
 
     private void OnThemeChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -602,20 +604,29 @@ public partial class SettingsPage : UserControl, IAppPage
         var motion = Pick(MotionBox, MotionSetting.FollowWindows);
         var tiles = Pick(TileLookBox, TileLook.Cards);
         var text = int.TryParse(TagOf(TextSizeBox), out var pct) ? AppearanceMath.ClampTextScale(pct) : AppearanceMath.DefaultTextScale;
+        // Only what was changed: the other boxes may show defaults because the settings file can't be opened.
+        var was = AppearanceTags(_host.Settings.Current);
+        bool newAccent = accent != was.Accent, newMaterial = TagOf(MaterialBox) != was.Material, newCorners = TagOf(CornerBox) != was.Corners, newDensity = TagOf(DensityBox) != was.Density,
+            newText = TagOf(TextSizeBox) != was.TextSize, newMotion = TagOf(MotionBox) != was.Motion, newTiles = TagOf(TileLookBox) != was.Tiles;
         _host.Settings.Update(s =>
         {
-            s.AccentMode = preset ? AccentMode.Preset : AccentMode.Windows;
-            if (preset) s.AccentPreset = accent!;
-            s.Material = material; s.CornerStyle = corners; s.Density = density; s.TextScale = text; s.MotionMode = motion; s.TileLook = tiles;
+            if (newAccent) s.AccentMode = preset ? AccentMode.Preset : AccentMode.Windows;
+            if (newAccent && preset) s.AccentPreset = accent!;
+            if (newMaterial) s.Material = material;
+            if (newCorners) s.CornerStyle = corners;
+            if (newDensity) s.Density = density;
+            if (newText) s.TextScale = text;
+            if (newMotion) s.MotionMode = motion;
+            if (newTiles) s.TileLook = tiles;
         });   // Settings.Changed applies it live
     }
 
     private void OnResetAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => s.ResetAppearance());
     // ---- keyboard --------------------------------------------------------------------------
 
-    private void OnQuickRunKey(object? sender, EventArgs e) { if (!_loading) _host.Settings.Update(s => s.QuickRunHotkey = QuickRunKey.Value); }
-    private void OnSelectionKey(object? sender, EventArgs e) { if (!_loading) _host.Settings.Update(x => x.RunOnSelectionHotkey = SelectionKey.Value); }
-    private void OnPanelKey(object? sender, EventArgs e) { if (!_loading) _host.Settings.Update(x => x.QuickPanelHotkey = PanelKey.Value); }
+    private void OnQuickRunKey(object? sender, EventArgs e) { if (_loading) return; var key = QuickRunKey.Value; _host.Settings.Update(s => s.QuickRunHotkey = key); }
+    private void OnSelectionKey(object? sender, EventArgs e) { if (_loading) return; var key = SelectionKey.Value; _host.Settings.Update(x => x.RunOnSelectionHotkey = key); }
+    private void OnPanelKey(object? sender, EventArgs e) { if (_loading) return; var key = PanelKey.Value; _host.Settings.Update(x => x.QuickPanelHotkey = key); }
 
     // ---- library ---------------------------------------------------------------------------
 
@@ -773,7 +784,7 @@ public partial class SettingsPage : UserControl, IAppPage
 
     // ---- actions / AI ----------------------------------------------------------------------
 
-    private void OnAdvancedToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.ShowAdvancedActions = AdvancedToggle.IsChecked == true); }
+    private void OnAdvancedToggle(object sender, RoutedEventArgs e) { if (_loading) return; var on = AdvancedToggle.IsChecked == true; _host.Settings.Update(s => s.ShowAdvancedActions = on); }
 
     private void OnModelChanged(object sender, RoutedEventArgs e)
     {
@@ -869,7 +880,7 @@ public partial class SettingsPage : UserControl, IAppPage
         CrashReportsReasonText.Visibility = state.Reason is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    private void OnPortalToolsToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.ShareWithPortalApps = PortalToolsToggle.IsChecked == true); }
+    private void OnPortalToolsToggle(object sender, RoutedEventArgs e) { if (_loading) return; var on = PortalToolsToggle.IsChecked == true; _host.Settings.Update(s => s.ShareWithPortalApps = on); }
     private void OnCrashReportsToggle(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
@@ -878,7 +889,7 @@ public partial class SettingsPage : UserControl, IAppPage
         ShowCrashReports(_host.Settings.Current);   // a failed save raises no Changed
     }
 
-    private void OnNotifyToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.NotifyOnHotkeyRuns = NotifyToggle.IsChecked == true); }
+    private void OnNotifyToggle(object sender, RoutedEventArgs e) { if (_loading) return; var on = NotifyToggle.IsChecked == true; _host.Settings.Update(s => s.NotifyOnHotkeyRuns = on); }
     private void OnLinksModeChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_loading || LinksModeBox.SelectedIndex < 0) return;

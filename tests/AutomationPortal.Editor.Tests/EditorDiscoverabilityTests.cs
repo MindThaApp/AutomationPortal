@@ -27,6 +27,34 @@ public class EditorDiscoverabilityTests
         return r;
     }
 
+    /// <summary>Keeps the last change, so a test can make it again.</summary>
+    private sealed class LastChange : ISettingsStore
+    {
+        public Action<AppSettings>? Change { get; private set; }
+        public AppSettings Current { get; } = new();
+        public event EventHandler<AppSettings>? Changed;
+        public void Update(Action<AppSettings> change) { Change = change; change(Current); Changed?.Invoke(this, Current); }
+    }
+
+    [Fact]
+    public void A_favourite_change_made_again_on_other_settings_never_does_the_opposite()
+    {
+        var store = new LastChange();
+        var prefs = new ActionPrefs(new AutomationPortalServices { Settings = store });
+        var other = new AppSettings { FavoriteActionIds = { "a", "b" } };
+
+        prefs.ToggleFavourite("a");
+        Assert.Equal(new[] { "a" }, store.Current.FavoriteActionIds);
+        store.Change!(other);
+        Assert.Equal(new[] { "a", "b" }, other.FavoriteActionIds);
+
+        prefs.ToggleFavourite("a");
+        Assert.Empty(store.Current.FavoriteActionIds);
+        store.Change!(other);
+        store.Change!(other);
+        Assert.Equal(new[] { "b" }, other.FavoriteActionIds);
+    }
+
     [Fact]
     public void ActionPanel_filtered_empty_state_exposes_reveal_advanced_when_only_advanced_matches()
     {

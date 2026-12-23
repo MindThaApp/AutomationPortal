@@ -101,7 +101,8 @@ internal sealed class ActionPrefs
 
     public void ToggleFavourite(string id)
     {
-        void Apply(List<string> list) { if (!list.Remove(id)) list.Add(id); }
+        var add = !Favorites.Contains(id);   // decided once: the change may be made again on a settings file that has it already
+        void Apply(List<string> list) { if (!add) list.Remove(id); else if (!list.Contains(id)) list.Add(id); }
         if (Settings is not null) { try { _services!.Settings.Update(s => Apply(s.FavoriteActionIds)); return; } catch { } }
         Apply(_favourites);
     }
