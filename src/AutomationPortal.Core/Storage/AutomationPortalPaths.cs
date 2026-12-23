@@ -109,8 +109,25 @@ public static class AtomicFile
 
     public static void WriteAllBytes(string path, byte[] contents) => Write(path, file => file.Write(contents));
 
+    /// <summary>
+    /// Has Windows put what was written on the disk before the file takes its place. Some network and virtual drives can't do that: there the
+    /// content is written all the same, so only those two answers are no error.
+    /// </summary>
+    /// <param name="flush">Instead of the real one (tests).</param>
+    internal static void ToDisk(FileStream file, Action<FileStream>? flush = null)
+    {
+        file.Flush();   // hands over what is still in memory; an error in here is a failed write, whatever its number
+        try
+        {
+            if (flush is null) file.Flush(flushToDisk: true);
+            else flush(file);
+        }
+        catch (IOException ex) when (ex.HResult is unchecked((int)0x80070001) or unchecked((int)0x80070032)) { }   // ERROR_INVALID_FUNCTION, ERROR_NOT_SUPPORTED
+    }
+
     /// <param name="fill">Writes the content (tests let it fail half-way).</param>
-    internal static void Write(string path, Action<Stream> fill)
+    /// <param name="flush">See <see cref="ToDisk"/> (tests).</param>
+    internal static void Write(string path, Action<Stream> fill, Action<FileStream>? flush = null)
     {
         var dir = Path.GetDirectoryName(path)!;
         Directory.CreateDirectory(dir);
@@ -122,7 +139,7 @@ public static class AtomicFile
             {
                 created = true;
                 fill(fs);
-                fs.Flush(flushToDisk: true);
+                ToDisk(fs, flush);
             }
             File.Move(tmp, path, overwrite: true);
         }
@@ -235,7 +252,7 @@ public static class StoreFile
                 {
                     created = true;
                     fs.Write(bytes);
-                    fs.Flush(flushToDisk: true);
+                    AtomicFile.ToDisk(fs);
                 }
                 if (File.ReadAllBytes(target).AsSpan().SequenceEqual(bytes)) return true;
             }

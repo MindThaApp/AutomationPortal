@@ -35,6 +35,22 @@ public sealed class AtomicFileTests : IDisposable
         Assert.Equal(new[] { "data.json", "data.json.12345678.tmp" }, Names());
     }
 
+    [Theory]
+    [InlineData(1, true)]       // ERROR_INVALID_FUNCTION
+    [InlineData(50, true)]      // ERROR_NOT_SUPPORTED
+    [InlineData(5, false)]      // ERROR_ACCESS_DENIED
+    [InlineData(112, false)]    // ERROR_DISK_FULL
+    [InlineData(1117, false)]   // ERROR_IO_DEVICE
+    public void Only_a_drive_that_cannot_flush_saves_without_it(int code, bool saves)
+    {
+        File.WriteAllText(Main, "old");
+        var error = Record.Exception(() => AtomicFile.Write(Main, file => file.Write("new"u8), _ => throw new IOException("flush", unchecked((int)0x80070000) | code)));
+        if (saves) Assert.Null(error);
+        else Assert.Equal("flush", Assert.IsType<IOException>(error).Message);
+        Assert.Equal(saves ? "new" : "old", File.ReadAllText(Main));
+        Assert.Equal(new[] { "data.json" }, Names());
+    }
+
     [Fact]
     public void A_file_that_cannot_be_replaced_throws_and_leaves_no_temp_file()
     {

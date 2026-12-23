@@ -243,7 +243,7 @@ public sealed partial class AppHost : IDisposable
         try
         {
             _settingsRetry?.Stop();
-            if (!Logic.WaitingSettings.Save(Settings, _dataRemoved))
+            if (!Logic.WaitingSettings.Save(Settings, _dataRemoved || _removingData))
                 AppLog.Write("Settings: changes made in this run are lost, because the settings file still couldn't be opened or written at exit.");
         }
         catch (Exception ex) { AppLog.Write("Settings: the last save at exit: " + ex.Message); }

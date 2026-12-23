@@ -229,7 +229,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         using (var fs = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
         {
             fs.Write(bytes);
-            fs.Flush(flushToDisk: true);
+            AtomicFile.ToDisk(fs);
         }
         try { File.Move(temp, path, overwrite: false); }
         catch
