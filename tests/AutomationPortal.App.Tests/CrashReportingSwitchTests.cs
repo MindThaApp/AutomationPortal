@@ -7,18 +7,15 @@ using Xunit;
 
 namespace AutomationPortal.App.Tests;
 
-/// <summary>The crash report SDK is one per process, so tests that start it never run next to others.</summary>
-[CollectionDefinition("crash-sdk", DisableParallelization = true)]
-public class CrashSdkCollection { }
-
 /// <summary>Switching crash reports on and off with the real SDK and a stand-in for the network. The address is made up and nothing is ever sent.</summary>
-[Collection("crash-sdk")]
+[Collection(SentrySdkCollection.Name)]
 public sealed class CrashReportingSwitchTests
 {
     private static CrashReporting Reporter(HttpMessageHandler network, Action? whileStarting = null) => new(blocked: false, options =>
     {
         options.CreateHttpMessageHandler = () => network;
         options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
+        options.DisableFileWrite = true;
         whileStarting?.Invoke();
     });
 
@@ -92,6 +89,7 @@ public sealed class CrashReportingSwitchTests
             var network = starts == 0 ? first : second;
             options.CreateHttpMessageHandler = () => network;
             options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
+            options.DisableFileWrite = true;
             if (starts++ > 0) return;
             reporter!.SetWanted(false);
             reporter.SetWanted(true);
@@ -113,6 +111,7 @@ public sealed class CrashReportingSwitchTests
         using var reporter = new CrashReporting(blocked: false, options =>
         {
             options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
+            options.DisableFileWrite = true;
             options.CreateHttpMessageHandler = () => _latest = new FakeSender();
         });
         reporter.Update(true);
@@ -126,6 +125,63 @@ public sealed class CrashReportingSwitchTests
     }
 
     private FakeSender? _latest;
+
+    /// <summary>A stop that lasts until it is released, and then really stops.</summary>
+    private sealed class SlowStop(IDisposable sdk) : IDisposable
+    {
+        public ManualResetEventSlim Entered { get; } = new();
+        public ManualResetEventSlim Release { get; } = new();
+
+        public void Dispose()
+        {
+            Entered.Set();
+            Release.Wait(TimeSpan.FromSeconds(60));
+            sdk.Dispose();
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Switching_while_the_old_stop_still_runs_ends_with_the_last_choice(bool endsOff)
+    {
+        var networks = new List<FakeSender>();   // one for each start
+        using var reporter = new CrashReporting(blocked: false, options =>
+        {
+            var network = new FakeSender();
+            networks.Add(network);
+            options.CreateHttpMessageHandler = () => network;
+            options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
+            options.DisableFileWrite = true;
+        });
+        reporter.Update(true);
+        await Ready(reporter);
+        var sdk = typeof(CrashReporting).GetField("_sdk", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        var stop = new SlowStop((IDisposable)sdk.GetValue(reporter)!);
+        sdk.SetValue(reporter, stop);
+
+        var applied = new List<Task>();
+        void Switch(bool on)
+        {
+            reporter.Update(on);   // returns at once, stop or no stop
+            applied.Add(reporter.WhenReadyAsync());
+        }
+        try
+        {
+            Switch(false);
+            Assert.True(stop.Entered.Wait(TimeSpan.FromSeconds(20)));
+            Switch(true);
+            if (endsOff) Switch(false);
+        }
+        finally { stop.Release.Set(); }
+        await Task.WhenAll(applied).WaitAsync(TimeSpan.FromSeconds(20));
+
+        Assert.Equal(!endsOff, reporter.IsRunning);
+        Assert.Equal(endsOff ? 1 : 2, networks.Count);
+        Capture(reporter, 1);
+        if (!endsOff) await networks[1].WaitForStarted(1);   // the old stop left the newer start alone
+        Assert.Equal(0, networks[0].Started);
+    }
 
     private sealed class FailsToStop : IDisposable { public void Dispose() => throw new InvalidOperationException("can't stop"); }
 
