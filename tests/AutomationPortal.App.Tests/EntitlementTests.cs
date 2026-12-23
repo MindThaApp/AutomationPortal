@@ -2,6 +2,7 @@ using System.IO;
 using AutomationPortal.App.Dialogs;
 using AutomationPortal.App.Logic;
 using AutomationPortal.App.Services;
+using AutomationPortal.TestSupport;
 using Xunit;
 
 namespace AutomationPortal.App.Tests;
@@ -107,7 +108,7 @@ public class EntitlementModelTests
 public class EntitlementServiceTests
 {
     // Store trouble is logged; keep the log in the temp folder, away from the real one.
-    public EntitlementServiceTests() => AppLog.FilePath = Path.Combine(Path.GetTempPath(), "AutomationPortal.App.Tests", "app.log");
+    public EntitlementServiceTests() => AppLog.FilePath = Path.Combine(TestDataRoot.Folder, "app.log");
 
     private sealed class FakeStore : IStoreLicensing
     {
