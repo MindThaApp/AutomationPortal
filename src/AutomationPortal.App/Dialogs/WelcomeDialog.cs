@@ -16,7 +16,7 @@ public static class WelcomeDialog
         var window = new WelcomeWindow(host);
 
         // Remembered as soon as it opens, so a crash or a forced close never brings it back.
-        if (!s.WelcomeShown) host.Settings.Update(x => x.WelcomeShown = true);
+        if (!s.WelcomeShown) Logic.WaitingSettings.Note(host.Settings, x => x.WelcomeShown = true);
 
         var accepted = await window.ShowAsync(owner);
         if (!accepted) return;

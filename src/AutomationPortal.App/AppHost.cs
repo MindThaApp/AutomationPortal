@@ -273,7 +273,7 @@ public sealed partial class AppHost : IDisposable
         var s = Settings.Current;
         var plan = Logic.WhatsNew.Plan(s.WhatsNewSeenVersion, CurrentVersion(), s.WelcomeShown, welcomeShowing, StartInBackground, _customDataRoot, Logic.WhatsNew.HasContent);
         if (plan.ContentMissing) AppLog.Write("What's new: no content for version " + CurrentVersion() + "; not shown");
-        if (plan.RecordVersion is { } v) Settings.Update(x => x.WhatsNewSeenVersion = v);
+        if (plan.RecordVersion is { } v) Logic.WaitingSettings.Note(Settings, x => x.WhatsNewSeenVersion = v);
         if (plan.Show) Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowWhatsNew);
     }
 

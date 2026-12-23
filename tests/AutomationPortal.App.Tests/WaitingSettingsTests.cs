@@ -31,4 +31,47 @@ public sealed class WaitingSettingsTests : IDisposable
         Assert.True(WaitingSettings.Save(store, dataRemoved: false));
         Assert.True(new JsonSettingsStore(paths).Current.HideStartHere);
     }
+
+    private AutomationPortalPaths WithSettings()
+    {
+        var paths = AutomationPortalPaths.ForRoot(_root);
+        Directory.CreateDirectory(paths.RoamingRoot);
+        File.WriteAllText(paths.SettingsFile, "{\"homeCity\":\"Zzyzx\",\"settingsVersion\":" + AppSettings.CurrentVersion + "}");
+        return paths;
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]   // others have it open and it can't be replaced
+    public void A_settings_file_that_cannot_be_written_does_not_stop_what_is_noted_at_the_start(bool readOnly)
+    {
+        var paths = WithSettings();
+        var before = File.ReadAllText(paths.SettingsFile);
+        var store = new JsonSettingsStore(paths);
+        if (readOnly) File.SetAttributes(paths.SettingsFile, FileAttributes.ReadOnly);
+        try
+        {
+            using (readOnly ? null : new FileStream(paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                WaitingSettings.Note(store, s => s.WhatsNewSeenVersion = "1.0.15.0");
+                WaitingSettings.Note(store, s => s.WelcomeShown = true);
+            }
+        }
+        finally { File.SetAttributes(paths.SettingsFile, FileAttributes.Normal); }
+        Assert.Equal(before, File.ReadAllText(paths.SettingsFile));
+        Assert.Equal("1.0.15.0", store.Current.WhatsNewSeenVersion);
+
+        Assert.True(WaitingSettings.Save(store, dataRemoved: false));
+        var next = new JsonSettingsStore(paths).Current;
+        Assert.Equal("1.0.15.0", next.WhatsNewSeenVersion);
+        Assert.True(next.WelcomeShown);
+        Assert.Equal("Zzyzx", next.HomeCity);
+    }
+
+    [Fact]
+    public void Another_error_in_what_is_noted_at_the_start_is_not_hidden()
+    {
+        var store = new JsonSettingsStore(WithSettings());
+        Assert.Throws<InvalidOperationException>(() => WaitingSettings.Note(store, _ => throw new InvalidOperationException()));
+    }
 }
