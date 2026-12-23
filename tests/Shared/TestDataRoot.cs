@@ -12,21 +12,65 @@ namespace AutomationPortal.TestSupport;
 /// </summary>
 internal static class TestDataRoot
 {
-    /// <summary>This run's own folder. Made when something is first written to it.</summary>
+    /// <summary>This run's own folder.</summary>
     internal static readonly string Folder = Path.Combine(Path.GetTempPath(), "automationportal-tests", "run-" + Guid.NewGuid().ToString("N"));
+
+    /// <summary>Held open for the whole run: a folder whose lock is held belongs to a run that is still going.</summary>
+    internal const string LockName = "run.lock";
+
+    private static FileStream? _lock;
 
     [ModuleInitializer]
     internal static void Use()
     {
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA", "1");
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT", Folder);
-        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG")))
-            Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_LOG", Path.Combine(Folder, "app.log"));
+        Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_LOG", Path.Combine(Folder, "app.log"));
+        Directory.CreateDirectory(Folder);
+        _lock = HoldLock(Folder);
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
+            _lock.Dispose();
             try { if (Directory.Exists(Folder)) Directory.Delete(Folder, recursive: true); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         };
+        RemoveOldRunFolders(Path.GetDirectoryName(Folder)!);
+    }
+
+    internal static FileStream HoldLock(string folder) => new(Path.Combine(folder, LockName), FileMode.CreateNew, FileAccess.Write, FileShare.None);
+
+    /// <summary>
+    /// Removes folders an earlier run couldn't remove (a font still in use, a stopped run): only folders named run-&lt;guid&gt; directly under
+    /// <paramref name="parent"/>, only a day after their last change, and never one whose run still holds its lock. Links are left alone,
+    /// and a link inside a removed folder goes without what it leads to.
+    /// </summary>
+    internal static void RemoveOldRunFolders(string parent, TimeSpan? minAge = null)
+    {
+        try
+        {
+            var root = new DirectoryInfo(parent);
+            if (!root.Exists || (root.Attributes & FileAttributes.ReparsePoint) != 0) return;
+            foreach (var old in root.GetDirectories("run-*"))
+            {
+                if (!Guid.TryParseExact(old.Name[4..], "N", out _) || (old.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                if (DateTime.UtcNow - old.LastWriteTimeUtc < (minAge ?? TimeSpan.FromDays(1))) continue;
+                try
+                {
+                    if (IsLocked(Path.Combine(old.FullName, LockName))) continue;
+                    old.Delete(recursive: true);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    /// <summary>True when another run holds the lock, or that can't be told. A folder without a lock file is from before there was one.</summary>
+    private static bool IsLocked(string file)
+    {
+        if (!File.Exists(file)) return false;
+        try { using var _ = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None); return false; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
     }
 }
 
@@ -38,6 +82,7 @@ public class TestDataRootTests
         Assert.Equal("1", Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA"));
         Assert.Equal(TestDataRoot.Folder, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT"));
         Assert.StartsWith(Path.GetTempPath(), TestDataRoot.Folder);
-        Assert.False(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG")));
+        Assert.Equal(Path.Combine(TestDataRoot.Folder, "app.log"), Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG"));
+        Assert.Throws<IOException>(() => File.OpenRead(Path.Combine(TestDataRoot.Folder, TestDataRoot.LockName)).Dispose());   // held for the whole run
     }
 }
