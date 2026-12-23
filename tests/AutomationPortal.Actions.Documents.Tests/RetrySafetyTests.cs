@@ -27,6 +27,9 @@ public sealed class RetrySafetyTests : IDisposable
         try { if (Directory.Exists(_root)) Directory.Delete(_root, recursive: true); } catch { }
     }
 
+    /// <summary>Services whose data folders are inside this test's own temp folder.</summary>
+    private AutomationPortalServices NewServices() => new() { Paths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "data")) };
+
     private RunFileJournal NewJournal() => new(new FileJournal(_journalDir), "run-" + Guid.NewGuid().ToString("N"));
 
     [Fact]
@@ -279,7 +282,7 @@ public sealed class RetrySafetyTests : IDisposable
             shortcutId: Guid.NewGuid(),
             shortcutName: "RetryTest",
             shortcutInput: ContentValue.Empty,
-            services: new AutomationPortalServices(),
+            services: NewServices(),
             options: new RunOptions());
         scope.Journal.Deleted(goneFile);
         var ctx = new ActionContext(scope, step, action.Descriptor, ContentValue.Files(new[] { goneFile }), attempt: 2);
@@ -302,7 +305,7 @@ public sealed class RetrySafetyTests : IDisposable
             shortcutId: Guid.NewGuid(),
             shortcutName: "RetryTest",
             shortcutInput: ContentValue.Empty,
-            services: new AutomationPortalServices(),
+            services: NewServices(),
             options: new RunOptions());
         var ctx = new ActionContext(scope, step, action.Descriptor, ContentValue.Files(new[] { neverDeleted }), attempt: 2);
 
