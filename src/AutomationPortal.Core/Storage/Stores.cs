@@ -26,8 +26,8 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     private AppSettings Load(bool atStart)
     {
-        // A short lock is only waited out at start; Update comes here on every call while the file can't be opened.
-        var r = atStart ? StoreFile.ReadText(_paths.SettingsFile) : StoreFile.ReadTextOnce(_paths.SettingsFile);
+        // Update comes here on every call while the file can't be opened, so it waits less than the start does.
+        var r = atStart ? StoreFile.ReadText(_paths.SettingsFile) : StoreFile.ReadTextBriefly(_paths.SettingsFile);
         LoadError = null;
         if (r.Status == StoreReadStatus.Unreadable)
         {

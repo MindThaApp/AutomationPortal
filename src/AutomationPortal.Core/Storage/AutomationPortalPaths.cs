@@ -156,8 +156,8 @@ public static class StoreFile
 
     public static StoreRead ReadText(string path) => ReadText(path, Attempts);
 
-    /// <summary>One attempt, for a file that already couldn't be read: the caller comes back later and must not wait each time.</summary>
-    internal static StoreRead ReadTextOnce(string path) => ReadText(path, 1);
+    /// <summary>Three attempts, 120 ms in all, for a file that already couldn't be read: long enough for a virus scanner's lock, short enough to do on every save.</summary>
+    internal static StoreRead ReadTextBriefly(string path) => ReadText(path, 3);
 
     private static StoreRead ReadText(string path, int attempts)
     {
