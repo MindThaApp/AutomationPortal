@@ -73,6 +73,36 @@ public class WelcomeFlowTests
     }
 
     [Fact]
+    public async Task Off_reaches_the_reporter_while_another_setting_is_still_being_saved()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+        using var saving = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        var store = new JsonSettingsStore(AutomationPortalPaths.ForRoot(root));
+        var told = new List<bool>();
+        var first = new TaskCompletionSource<bool>();
+        // The store is busy: reading or changing it waits until this save is through.
+        var save = Task.Run(() => store.Update(_ => { saving.Set(); release.Wait(TimeSpan.FromSeconds(60)); }));
+        Task? off = null;
+        try
+        {
+            Assert.True(saving.Wait(TimeSpan.FromSeconds(20)));
+            off = Task.Run(() => WelcomeFlow.SaveCrashChoice(store, false, v => { told.Add(v); first.TrySetResult(v); }, null));
+            Assert.False(await first.Task.WaitAsync(TimeSpan.FromSeconds(10)));
+            Assert.False(off.IsCompleted);
+        }
+        finally
+        {
+            release.Set();
+            await save;
+            if (off is not null) await off;
+            try { Directory.Delete(root, true); } catch { }
+        }
+        Assert.Equal(new[] { false }, told);   // once
+        Assert.False(store.Current.SendCrashReports);
+    }
+
+    [Fact]
     public void Try_sample_is_one_text_step_with_only_typed_text_and_a_case_choice()
     {
         var s = TrySample.Create("hello there");
