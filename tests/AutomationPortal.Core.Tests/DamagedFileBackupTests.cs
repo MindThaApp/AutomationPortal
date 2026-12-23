@@ -85,6 +85,56 @@ public sealed class DamagedFileBackupTests : IDisposable
         Assert.NotEmpty(FilesWith(kind, Damaged));
     }
 
+    // Valid JSON, but a value in it is incomplete or not what it says it is.
+    [Theory]
+    [InlineData("automations", "[{\"trigger\":{\"triggerId\":\"x\",\"parameters\":{\"a\":{\"t\":\"num\"}}}}]")]
+    [InlineData("automations", "[{\"trigger\":{\"triggerId\":\"x\",\"parameters\":{\"a\":{\"t\":\"date\",\"v\":\"secret-text\"}}}}]")]
+    [InlineData("automations", "[{\"trigger\":{\"triggerId\":\"x\",\"parameters\":{\"a\":{\"t\":\"date\"}}}}]")]
+    [InlineData("automations", "[{\"trigger\":{\"triggerId\":\"x\",\"parameters\":{\"a\":{\"t\":\"var\",\"ref\":{}}}}}]")]
+    [InlineData("values", "{\"a\":[{\"kind\":\"Date\",\"v\":\"secret-text\"}]}")]
+    [InlineData("values", "{\"a\":[{\"kind\":\"Boolean\"}]}")]
+    [InlineData("folders", "[{\"name\":\"\\uD800\"}]")]
+    [InlineData("snippets", "[{\"text\":\"\\uD800\"}]")]
+    public void A_damaged_value_in_a_file_does_not_stop_the_start(string kind, string damaged)
+    {
+        var file = FileOf(kind);
+        var good = DamageWithGoodBackup(kind);
+        File.WriteAllText(file, damaged);
+        var bytes = File.ReadAllBytes(file);
+
+        using var store = Open(kind);
+        Assert.Equal(bytes, File.ReadAllBytes(file));
+        store.Save("first");
+        store.Save("second");
+        Assert.Equal(good, File.ReadAllBytes(Assert.Single(KeptBackups(kind))));
+        Assert.NotEmpty(FilesWith(kind, bytes));
+    }
+
+    [Theory]
+    [InlineData("{\"t\":\"num\"}")]
+    [InlineData("{\"t\":\"date\",\"v\":\"secret-text\"}")]
+    [InlineData("{\"t\":\"list\",\"items\":[{\"t\":\"time\",\"v\":\"secret-text\"}]}")]
+    [InlineData("{\"t\":\"var\",\"ref\":{}}")]
+    [InlineData("{\"t\":\"text\",\"parts\":[{}]}")]
+    public void A_damaged_value_in_a_shortcut_file_does_not_stop_the_start(string value)
+    {
+        var fine = new Shortcut { Name = "Fine" };
+        using (var library = new JsonShortcutLibrary(Paths, null, watch: false)) library.Save(fine);
+        var id = Guid.NewGuid();
+        var file = Paths.ShortcutFile(id);
+        File.WriteAllText(file, $"{{\"id\":\"{id}\",\"name\":\"Broken\",\"actions\":[{{\"actionId\":\"x\",\"parameters\":{{\"a\":{value}}}}}]}}");
+        File.WriteAllText(file + ".bak", "the last good one");
+        var bytes = File.ReadAllBytes(file);
+
+        using var again = new JsonShortcutLibrary(Paths, null, watch: false);
+        Assert.Equal(fine.Id, Assert.Single(again.All).Id);
+        var problem = Assert.Single(again.LoadErrors);
+        Assert.Contains(Path.GetFileName(file), problem);
+        Assert.DoesNotContain("secret-text", problem);   // the message goes to the log
+        Assert.Equal(bytes, File.ReadAllBytes(file));
+        Assert.Equal("the last good one", File.ReadAllText(file + ".bak"));
+    }
+
     private string[] KeptBackups(string kind) =>
         Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!, Path.GetFileName(FileOf(kind)) + ".kept-backup-*");
 
