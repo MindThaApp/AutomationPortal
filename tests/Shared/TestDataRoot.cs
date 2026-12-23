@@ -20,8 +20,7 @@ internal static class TestDataRoot
     {
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA", "1");
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT", Folder);
-        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG")))
-            Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_LOG", Path.Combine(Folder, "app.log"));
+        Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_LOG", Path.Combine(Folder, "app.log"));
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
             try { if (Directory.Exists(Folder)) Directory.Delete(Folder, recursive: true); }
@@ -38,6 +37,6 @@ public class TestDataRootTests
         Assert.Equal("1", Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA"));
         Assert.Equal(TestDataRoot.Folder, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT"));
         Assert.StartsWith(Path.GetTempPath(), TestDataRoot.Folder);
-        Assert.False(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG")));
+        Assert.Equal(Path.Combine(TestDataRoot.Folder, "app.log"), Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG"));
     }
 }
