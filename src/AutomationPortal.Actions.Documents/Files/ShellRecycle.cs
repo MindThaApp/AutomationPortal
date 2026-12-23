@@ -36,6 +36,7 @@ internal static class ShellRecycle
     /// </summary>
     public static Outcome Send(string path, CancellationToken ct = default, TimeSpan? waitLimit = null)
     {
+        if (!TestAllowRealBin.Value) RealDataGuard.Check("the real Recycle Bin");
         var outcome = Outcome.Failed;
         var sink = new Sink();
         var done = new ManualResetEventSlim(false);   // not disposed: the shell thread may still set it after the wait ends
@@ -54,6 +55,9 @@ internal static class ShellRecycle
         sink.Stop();
         return Outcome.Unfinished;
     }
+
+    /// <summary>Set by the few tests that are switched on by hand to use the real shell. Only matters in a test run.</summary>
+    internal static readonly AsyncLocal<bool> TestAllowRealBin = new();
 
     private static Outcome SendOnThisThread(string path, Sink sink)
     {

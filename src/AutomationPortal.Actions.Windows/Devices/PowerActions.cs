@@ -270,6 +270,7 @@ public sealed class EmptyRecycleBinAction : ShortcutAction
         await Confirm.AskFirstAsync(ctx, Strings.Get("EmptyRecycleBinAction_Confirm_Title"), Strings.Get("EmptyRecycleBinAction_Confirm_Body"));
         var removed = await Task.Run(() =>
         {
+            RealDataGuard.Check("the real Recycle Bin");
             var info = new SHQUERYRBINFO { cbSize = (uint)System.Runtime.InteropServices.Marshal.SizeOf<SHQUERYRBINFO>() };
             var count = Win32.SHQueryRecycleBinW(null, ref info) == 0 ? info.i64NumItems : -1;
             if (count == 0) return 0L;

@@ -80,7 +80,7 @@ internal sealed class ClipboardWatcher : SharedMonitor
 {
     private readonly SystemEventHub _hub;
     private CancellationTokenSource? _pending;
-    private readonly string _imageFolder = Path.Combine(Path.GetTempPath(), "AutomationPortal", "clipboard");
+    private readonly string _imageFolder = Path.Combine(AutomationPortal.Core.RealDataGuard.IsOn ? AutomationPortal.Core.UserFolders.TempPath() : Path.GetTempPath(), "AutomationPortal", "clipboard");
     private readonly object _gate = new();
 
     public ClipboardWatcher(SystemEventHub hub) { _hub = hub; }

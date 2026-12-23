@@ -27,6 +27,7 @@ public sealed class SetThemeAction : ShortcutAction
 
     public override async Task<ContentValue> RunAsync(ActionContext ctx)
     {
+        RealDataGuard.Check("the real Windows colour settings");
         // The Microsoft Store package can't change the real Windows colour settings (its registry writes stay private), so don't pretend.
         if (!PackageCapabilities.UnvirtualizedWritesAllowed)
         {
@@ -76,6 +77,7 @@ public sealed class SetWallpaperAction : ShortcutAction
     public override async Task<ContentValue> RunAsync(ActionContext ctx)
     {
         TestRootGuard.BlockSystemChange("changing the wallpaper");
+        RealDataGuard.Check("the real wallpaper");
         var files = await ctx.GetFilesAsync("image");
         var file = files.FirstOrDefault() ?? throw new ActionException(Strings.Get("SetWallpaperAction_Error_Choose_A_Picture_To_Use"));
         if (!file.Exists) throw new ActionException(Strings.Format("SetWallpaperAction_Error_Couldn_T_Find_The_Picture_0", file.FullName));

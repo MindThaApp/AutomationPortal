@@ -56,19 +56,27 @@ public static class UserFolders
         return path;
     }
 
-    public static string Desktop() => Map("desktop") ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-    public static string Documents() => Map("documents") ?? Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-    public static string Pictures() => Map("pictures") ?? Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
-    public static string Music() => Map("music") ?? Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
-    public static string Videos() => Map("videos") ?? Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
-    public static string Home() => Map("home") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-    public static string RoamingAppData() => Map("roaming") ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+    public static string Desktop() => Map("desktop") ?? Real(Environment.SpecialFolder.DesktopDirectory);
+    public static string Documents() => Map("documents") ?? Real(Environment.SpecialFolder.MyDocuments);
+    public static string Pictures() => Map("pictures") ?? Real(Environment.SpecialFolder.MyPictures);
+    public static string Music() => Map("music") ?? Real(Environment.SpecialFolder.MyMusic);
+    public static string Videos() => Map("videos") ?? Real(Environment.SpecialFolder.MyVideos);
+    public static string Home() => Map("home") ?? Real(Environment.SpecialFolder.UserProfile);
+    public static string RoamingAppData() => Map("roaming") ?? Real(Environment.SpecialFolder.ApplicationData);
+    /// <summary>Not refused in test runs: it is only used to look for another app's discovery file.</summary>
     public static string LocalAppData() => Map("local") ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-    /// <summary>The system temp folder, or <c>&lt;root&gt;\temp</c> under a custom root.</summary>
+    private static string Real(Environment.SpecialFolder folder)
+    {
+        RealDataGuard.Check($"the real {folder} folder");
+        return Environment.GetFolderPath(folder);
+    }
+
+    /// <summary>The system temp folder, or <c>&lt;root&gt;\temp</c> under a custom root. A test run uses its own temp data root, so it never shares files with the installed app.</summary>
     public static string TempPath()
     {
-        if (Current is not { } root) return Path.GetTempPath();
+        var root = Current ?? (RealDataGuard.IsOn ? Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT") : null);
+        if (string.IsNullOrWhiteSpace(root)) return Path.GetTempPath();
         var path = Path.Combine(root, "temp");
         Directory.CreateDirectory(path);
         return path;

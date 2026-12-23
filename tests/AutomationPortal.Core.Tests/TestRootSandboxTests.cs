@@ -42,11 +42,12 @@ public sealed class TestRootSandboxTests : IDisposable
     }
 
     [Fact]
-    public void Without_a_root_nothing_is_mapped_and_real_folders_are_used()
+    public void Without_a_root_nothing_is_mapped_and_a_test_run_may_not_use_the_real_folders()
     {
         Assert.Null(UserFolders.Map("documents"));
-        Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), UserFolders.Documents());
-        Assert.Equal(Path.GetTempPath(), UserFolders.TempPath());
+        foreach (var folder in new Func<string>[] { UserFolders.Desktop, UserFolders.Documents, UserFolders.Pictures, UserFolders.Music, UserFolders.Videos, UserFolders.Home, UserFolders.RoamingAppData })
+            Assert.Throws<RealDataAccessException>(() => folder());
+        Assert.Equal(Path.Combine(Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT")!, "temp"), UserFolders.TempPath());
         Assert.True(UserFolders.IsInsideRoot(@"C:\anywhere"));
     }
 

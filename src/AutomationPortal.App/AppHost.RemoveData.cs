@@ -58,6 +58,7 @@ public sealed partial class AppHost
         DataRemovalResult result;
         try
         {
+            RealDataGuard.Check("the real Documents folder");
             var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             if (string.IsNullOrWhiteSpace(docs))
             {

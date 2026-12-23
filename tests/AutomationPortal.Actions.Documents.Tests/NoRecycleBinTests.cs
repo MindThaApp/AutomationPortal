@@ -329,6 +329,7 @@ public class RealShellRecycleTests
         Assert.True(File.Exists(unc), unc);
         RecycleBin.TestDriveHasBin.Value = _ => true;
         RecycleBin.TestBinSettings.Value = _ => new RecycleBin.BinSettings(false, 100 * MB);
+        using var real = RealShell.Use();
         try
         {
             Assert.Equal(ShellRecycle.Outcome.WouldBePermanent, ShellRecycle.Send(RecycleBin.ShellPath(unc)));
@@ -352,6 +353,7 @@ public class RealShellRecycleTests
         using var d = new TempDir();
         var local = AdminShareFact.LongPath(d.File("real-shell-wait.txt", "keep"));
         var unc = RecycleBin.ShellPath(AdminShareFact.ToUnc(local));
+        using var real = RealShell.Use();
         using var cts = new CancellationTokenSource();
         cts.Cancel();
         Assert.Equal(ShellRecycle.Outcome.Unfinished, ShellRecycle.Send(unc, cts.Token));
@@ -365,11 +367,16 @@ public class RealShellRecycleTests
     }
 }
 
-/// <summary>A fact that runs only when the temp folder is on C: and the C: admin share is reachable on this machine.</summary>
+/// <summary>A fact that runs only when it is switched on (<see cref="RealShell"/>), the temp folder is on C: and the C: admin share is reachable on this machine.</summary>
 public sealed class AdminShareFact : FactAttribute
 {
     public AdminShareFact()
     {
+        if (!RealShell.IsSwitchedOn)
+        {
+            Skip = $"Asks the real shell to recycle a small test file. Set {RealShell.OptIn}=1 to run it.";
+            return;
+        }
         string? reason;
         try
         {

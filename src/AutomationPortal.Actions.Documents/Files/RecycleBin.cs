@@ -99,11 +99,17 @@ internal static class RecycleBin
 
     private static string Name(string path) => Path.GetFileName(path.TrimEnd('\\', '/'));
 
-    /// <summary>Sends the item to the bin with no window, refusing any delete the shell says wouldn't go to the bin. Tests stand in for it.</summary>
+    /// <summary>
+    /// Sends the item to the bin with no window, refusing any delete the shell says wouldn't go to the bin. Tests stand in for it; without
+    /// a stand-in, <see cref="ShellRecycle.Send"/> refuses in a test run.
+    /// </summary>
     private static ShellRecycle.Outcome SendGuarded(string path, CancellationToken ct) =>
-        TestSendGuarded.Value is { } standIn ? standIn(ShellPath(path)) : ShellRecycle.Send(ShellPath(path), ct);
+        (TestSendGuarded.Value ?? TestRunBin) is { } standIn ? standIn(ShellPath(path)) : ShellRecycle.Send(ShellPath(path), ct);
 
     internal static readonly AsyncLocal<Func<string, ShellRecycle.Outcome>?> TestSendGuarded = new();
+
+    /// <summary>The bin of a whole test run, used where a test doesn't set <see cref="TestSendGuarded"/>. Null in the app.</summary>
+    internal static Func<string, ShellRecycle.Outcome>? TestRunBin;
 
     // ---- Will it certainly go to the Recycle Bin? ----
 

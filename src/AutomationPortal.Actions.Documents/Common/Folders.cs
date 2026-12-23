@@ -13,6 +13,7 @@ public static class Folders
     public static string Downloads()
     {
         if (UserFolders.Map("downloads") is { } sandboxed) return sandboxed;
+        RealDataGuard.Check("the real Downloads folder");
         try
         {
             if (SHGetKnownFolderPath(DownloadsId, 0, IntPtr.Zero, out var p) == 0)
@@ -30,6 +31,7 @@ public static class Folders
     public static string OneDrive()
     {
         if (UserFolders.Map("onedrive") is { } sandboxed) return sandboxed;
+        RealDataGuard.Check("the real OneDrive folder");
         var env = Environment.GetEnvironmentVariable("OneDrive") ?? Environment.GetEnvironmentVariable("OneDriveConsumer");
         if (!string.IsNullOrWhiteSpace(env) && Directory.Exists(env)) return env;
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
