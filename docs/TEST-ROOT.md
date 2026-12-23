@@ -32,7 +32,7 @@ Junctions and symbolic links: a path is treated as outside the root when any exi
 
 Tests use `UserFolders.Scope(root)` to apply a root to the current test only.
 
-Every test project runs with `AUTOMATIONPORTAL_NO_REAL_DATA=1` and its own folder under `%TEMP%\automationportal-tests`. Any use of the real data folders, user folders, shell registration, colour settings, wallpaper or Recycle Bin then throws. A refusal that no test expected fails the run at its end; a test that expects one uses `Refusals.Throws`.
+Every test project runs with `AUTOMATIONPORTAL_NO_REAL_DATA=1` and its own folder under `%TEMP%\automationportal-tests`. Any use of the real data folders, user folders, shell registration, colour settings, wallpaper or Recycle Bin then throws, and so does locking the PC, turning off its screen, sleep, hibernate, shut down, restart and sign out. A refusal that no test expected fails the run at its end; a test that expects one uses `Refusals.Throws`.
 
 Some tests are skipped unless switched on by hand:
 

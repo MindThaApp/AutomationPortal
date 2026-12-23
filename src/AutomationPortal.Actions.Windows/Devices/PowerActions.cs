@@ -129,6 +129,7 @@ public sealed class LockPcAction : ShortcutAction
 
     public override Task<ContentValue> RunAsync(ActionContext ctx)
     {
+        RealDataGuard.Check("the lock of the real PC");
         if (!Win32.LockWorkStation()) throw new ActionException(Strings.Get("LockPcAction_Error_Windows_Wouldn_T_Lock_The_PC"));
         return Task.FromResult(ContentValue.Empty);
     }
@@ -150,6 +151,7 @@ public sealed class SleepAction : ShortcutAction
     public override async Task<ContentValue> RunAsync(ActionContext ctx)
     {
         await Confirm.AskFirstAsync(ctx, Strings.Get("SleepAction_Confirm_Title"), Strings.Get("SleepAction_Confirm_Body"));
+        RealDataGuard.Check("the sleep of the real PC");
         var task = Task.Run(() => Win32.SetSuspendState(false, false, false));
         var first = await Task.WhenAny(task, Task.Delay(1500, ctx.CancellationToken)).ConfigureAwait(false);
         if (first == task && !task.Result)
@@ -192,6 +194,7 @@ public sealed class PowerAction : ShortcutAction
         };
         await Confirm.AskFirstAsync(ctx, title, Strings.Format("PowerAction_Confirm_Body", title));
         if (force && action != "hibernate") args += " /f";
+        RealDataGuard.Check($"the {action} of the real PC");
         var result = await ProcessRunner.RunAsync("shutdown.exe", args, TimeSpan.FromSeconds(15), ctx.CancellationToken).ConfigureAwait(false);
         if (result.ExitCode != 0)
         {
@@ -218,6 +221,7 @@ public sealed class TurnOffScreenAction : ShortcutAction
     {
         // Give the user a moment to let go of the keys that started this shortcut, or the screen wakes straight away.
         await Task.Delay(700, ctx.CancellationToken).ConfigureAwait(false);
+        RealDataGuard.Check("the screen of the real PC");   // turning it off can put the PC to sleep
         Win32.SendMessageTimeoutW(Win32.HWND_BROADCAST, Win32.WM_SYSCOMMAND, new IntPtr(Win32.SC_MONITORPOWER), new IntPtr(2), Win32.SMTO_ABORTIFHUNG, 2000, out _);
         return ContentValue.Empty;
     }
