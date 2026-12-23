@@ -28,14 +28,23 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         // A short lock is only waited out at start; Update comes here on every call while the file can't be opened.
         var r = atStart ? StoreFile.ReadText(_paths.SettingsFile) : StoreFile.ReadTextOnce(_paths.SettingsFile);
-        _unreadable = false; LoadError = null;
+        LoadError = null;
+        if (r.Status == StoreReadStatus.Unreadable)
+        {
+            _unreadable = true;
+            LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
+            StoreDiagnostics.Report(LoadError);
+            return ChoiceUnknown(CrashChoiceProblem.CantOpen);
+        }
+        var settings = Interpret(r, atStart);
+        _unreadable = false;   // only now: had anything above failed, the next save would write the defaults over the real file
+        return settings;
+    }
+
+    private AppSettings Interpret(StoreRead r, bool atStart)
+    {
         switch (r.Status)
         {
-            case StoreReadStatus.Unreadable:
-                _unreadable = true;
-                LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
-                StoreDiagnostics.Report(LoadError);
-                return ChoiceUnknown(CrashChoiceProblem.CantOpen);
             case StoreReadStatus.Missing when !atStart || HadEarlierFile():
                 return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
             case StoreReadStatus.Ok:
@@ -49,7 +58,12 @@ public sealed class JsonSettingsStore : ISettingsStore
                         loaded.CrashReportsChoice = false;
                         loaded.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
                     }
-                    if (Migrate(loaded)) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
+                    if (Migrate(loaded))
+                    {
+                        // Not saved now is fine: the next save takes it along. A file that others are reading gives the second error.
+                        try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+                    }
                     return loaded;
                 }
                 catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
