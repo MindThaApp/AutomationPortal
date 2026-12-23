@@ -52,6 +52,26 @@ public class WelcomeFlowTests
         Assert.True(settings.SendCrashReports);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Crash_choice_reaches_the_reporter_before_it_is_saved(bool on)
+    {
+        var calls = new List<string>();
+        WelcomeFlow.SaveCrashChoice(on, v => calls.Add("save " + v), v => calls.Add("reporter " + v));
+        Assert.Equal(new[] { "reporter " + on, "save " + on }, calls);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Crash_choice_counts_for_this_run_even_when_it_cannot_be_saved(bool noAccess)
+    {
+        bool? applied = null;
+        WelcomeFlow.SaveCrashChoice(false, _ => throw (noAccess ? (Exception)new UnauthorizedAccessException("no access") : new IOException("disk full")), v => applied = v);
+        Assert.False(applied);
+    }
+
     [Fact]
     public void Try_sample_is_one_text_step_with_only_typed_text_and_a_case_choice()
     {
