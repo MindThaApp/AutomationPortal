@@ -48,7 +48,7 @@ public sealed class AppSettings
     [JsonIgnore]
     public bool SendCrashReports
     {
-        get => CrashChoiceProblem == CrashChoiceProblem.None && (CrashReportsChoice ?? true);
+        get => CrashChoiceProblem == CrashChoiceProblem.None && !CrashChoiceLost && (CrashReportsChoice ?? true);
         set
         {
             if (CrashChoiceProblem == CrashChoiceProblem.CantOpen) return;

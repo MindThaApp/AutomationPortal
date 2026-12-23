@@ -112,6 +112,15 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
     }
 
     [Fact]
+    public void The_mark_alone_means_off()
+    {
+        var s = new AppSettings { CrashReportsChoice = true, CrashChoiceLost = true };
+        Assert.False(s.SendCrashReports);
+        s.SendCrashReports = true;
+        Assert.True(s.SendCrashReports);
+    }
+
+    [Fact]
     public void A_lock_neither_sets_nor_clears_the_mark()
     {
         foreach (var lost in new[] { true, false })
