@@ -1,0 +1,13 @@
+using AutomationPortal.Core;
+
+namespace AutomationPortal.App.Logic;
+
+/// <summary>The line at the top of Settings about the settings file itself; null when there is nothing to say.</summary>
+public static class SettingsFileLine
+{
+    public static string? For(SettingsFileNotice notice) => notice switch
+    {
+        SettingsFileNotice.NotSaved => Strings.Get("SettingsPage_File_NotSaved"),
+        _ => null,
+    };
+}

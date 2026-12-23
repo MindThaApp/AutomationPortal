@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>你的选择在关闭应用前有效，但无法保存 ({0})。应用将在下次保存设置时重试。</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>设置文件已损坏且无法复制，因此保持原样。你的更改在关闭应用前有效，但不会保存。每次更改时应用都会重试。</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>设置文件已损坏且无法复制</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！枯燥的事交给我们来做。</value>
   </data>

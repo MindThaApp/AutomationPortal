@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Tu elección vale hasta que cierres la app, pero no se pudo guardar ({0}). La app lo intentará de nuevo la próxima vez que se guarde un ajuste.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>El archivo de ajustes está dañado y no se pudo copiar, así que se dejó como está. Tus cambios valen hasta que cierres la app, pero no se guardan. La app lo intenta de nuevo con cada cambio.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>el archivo de ajustes está dañado y no se pudo copiar</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>¡Hola! Nos encargamos de lo aburrido por usted.</value>
   </data>

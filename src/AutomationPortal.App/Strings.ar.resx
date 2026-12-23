@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>يسري اختيارك حتى تغلق التطبيق، لكن تعذّر حفظه ({0}). سيحاول التطبيق مرة أخرى عند حفظ أي إعداد في المرة القادمة.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>ملف الإعدادات تالف وتعذّر نسخه، لذلك تُرك كما هو. تسري تغييراتك حتى تغلق التطبيق، لكنها لا تُحفظ. يحاول التطبيق مرة أخرى مع كل تغيير.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>ملف الإعدادات تالف وتعذّر نسخه</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>مرحبًا! دعنا نتولى الأعمال المملة عنك.</value>
   </data>

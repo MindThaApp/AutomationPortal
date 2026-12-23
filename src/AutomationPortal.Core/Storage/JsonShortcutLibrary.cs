@@ -187,7 +187,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         catch (JsonException ex)
         {
             snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}");
-            if (first) { StoreFile.Quarantine(file); return new(); }
+            if (first && StoreFile.Quarantine(file)) return new();   // without a copy the file stays as it is
             snap.Unsafe.Add(file);
             return null;
         }

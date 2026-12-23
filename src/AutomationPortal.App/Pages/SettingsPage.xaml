@@ -32,6 +32,7 @@
             <ItemsControl x:Name="SectionJump" Margin="0,0,0,4" AutomationProperties.Name="{local:Str SettingsPage_JumpToASection_Name}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
             </ItemsControl>
+            <TextBox x:Name="SettingsFileText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" Margin="0,4,0,8" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" Visibility="Collapsed" AutomationProperties.Name="{local:Str SettingsPage_Settings}" AutomationProperties.LiveSetting="Polite" />
             <Border x:Name="SettingsStatusBanner" Visibility="Collapsed" Margin="0,4,0,8" Padding="14,10"
                     CornerRadius="8" Background="{DynamicResource DsCardBrush}" BorderBrush="{DynamicResource DsStrokeBrush}" BorderThickness="1">
                 <Grid>

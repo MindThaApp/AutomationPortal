@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>選択はアプリを閉じるまで有効ですが、保存できませんでした ({0})。次に設定を保存するときにアプリが再試行します。</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>設定ファイルが破損していてコピーできなかったため、そのまま残しています。変更はアプリを閉じるまで有効ですが、保存されません。変更のたびにアプリが再試行します。</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>設定ファイルが破損していてコピーできませんでした</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>こんにちは! 面倒な作業はおまかせください。</value>
   </data>

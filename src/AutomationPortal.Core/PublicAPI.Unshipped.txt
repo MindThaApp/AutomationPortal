@@ -458,3 +458,9 @@ AutomationPortal.Core.CrashChoiceProblem
 AutomationPortal.Core.CrashChoiceProblem.None = 0 -> AutomationPortal.Core.CrashChoiceProblem
 AutomationPortal.Core.CrashChoiceProblem.CantOpen = 1 -> AutomationPortal.Core.CrashChoiceProblem
 AutomationPortal.Core.CrashChoiceProblem.DamagedOrMissing = 2 -> AutomationPortal.Core.CrashChoiceProblem
+*REMOVED*static AutomationPortal.Core.StoreFile.Quarantine(string path) -> void
+static AutomationPortal.Core.StoreFile.Quarantine(string! path) -> bool
+AutomationPortal.Core.AppSettings.FileNotice.get -> AutomationPortal.Core.SettingsFileNotice
+AutomationPortal.Core.SettingsFileNotice
+AutomationPortal.Core.SettingsFileNotice.None = 0 -> AutomationPortal.Core.SettingsFileNotice
+AutomationPortal.Core.SettingsFileNotice.NotSaved = 1 -> AutomationPortal.Core.SettingsFileNotice

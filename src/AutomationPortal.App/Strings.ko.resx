@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>선택한 내용은 앱을 닫을 때까지 적용되지만 저장할 수 없었습니다({0}). 다음에 설정을 저장할 때 앱이 다시 시도합니다.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>설정 파일이 손상되었고 복사할 수 없어서 그대로 두었습니다. 변경한 내용은 앱을 닫을 때까지 적용되지만 저장되지 않습니다. 변경할 때마다 앱이 다시 시도합니다.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>설정 파일이 손상되었고 복사할 수 없음</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>안녕하세요! 번거로운 일은 저희가 대신할게요.</value>
   </data>

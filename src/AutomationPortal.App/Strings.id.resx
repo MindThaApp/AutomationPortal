@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Pilihan Anda berlaku sampai app ditutup, tetapi tidak dapat disimpan ({0}). App akan mencoba lagi saat pengaturan berikutnya disimpan.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Berkas pengaturan rusak dan tidak dapat disalin, jadi dibiarkan apa adanya. Perubahan Anda berlaku sampai app ditutup, tetapi tidak disimpan. App mencoba lagi pada setiap perubahan.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>berkas pengaturan rusak dan tidak dapat disalin</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Halo! Biar kami urus bagian yang membosankan untuk Anda.</value>
   </data>

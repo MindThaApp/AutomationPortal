@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Votre choix s’applique jusqu’à la fermeture de l’app, mais il n’a pas pu être enregistré ({0}). L’app réessaiera au prochain enregistrement d’un paramètre.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Le fichier de paramètres est endommagé et n’a pas pu être copié ; il a donc été laissé tel quel. Vos modifications s’appliquent jusqu’à la fermeture de l’app, mais elles ne sont pas enregistrées. L’app réessaie à chaque modification.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>le fichier de paramètres est endommagé et n’a pas pu être copié</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Bonjour ! Laissez-nous faire les tâches ennuyeuses.</value>
   </data>

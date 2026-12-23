@@ -52,6 +52,44 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
         AssertBytesAreKept(Raw(text));
     }
 
+    [Theory]
+    [InlineData("{\"homeCity\":\"Zzyzx\",\"crashReportsChoice\":fal")]
+    [InlineData("{\"homeCity\":\"Zzyzx\",\"crashReports\u00FFChoice\":false}")]   // readable apart from one byte, and old enough to be moved forward at once
+    public void Without_a_copy_a_damaged_file_is_never_written_and_changes_wait_in_memory(string text)
+    {
+        Write(text);
+        var canCopy = false;
+        var store = new JsonSettingsStore(Paths, null, null, (path, bytes) => canCopy && StoreFile.KeepCopy(path, bytes));
+        Assert.Equal(SettingsFileNotice.NotSaved, store.Current.FileNotice);
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        store.Update(s => s.KeepRunningInTray = false);
+        Assert.Equal(Raw(text), File.ReadAllBytes(SettingsFile));
+        Assert.Single(Directory.GetFiles(Paths.RoamingRoot));
+        Assert.Equal(ThemeSetting.Dark, store.Current.Theme);
+        Assert.False(store.Current.SendCrashReports);
+
+        canCopy = true;
+        store.Update(s => s.ShowAdvancedActions = true);
+        store.Update(s => s.HideStartHere = true);
+        Assert.Equal(SettingsFileNotice.None, store.Current.FileNotice);
+        AssertBytesAreKept(Raw(text));
+        var next = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(ThemeSetting.Dark, next.Theme);
+        Assert.False(next.KeepRunningInTray);
+        Assert.True(next.ShowAdvancedActions);
+        Assert.Equal(CrashChoiceProblem.DamagedOrMissing, next.CrashChoiceProblem);
+        Assert.False(next.SendCrashReports);
+    }
+
+    [Fact]
+    public void Two_damaged_files_in_one_second_are_both_kept()
+    {
+        for (var i = 0; i < 3; i++) Assert.True(StoreFile.KeepCopy(SettingsFile, [(byte)(i % 2)]));
+        Assert.Equal(2, Directory.GetFiles(Paths.RoamingRoot, "settings.json.corrupt-*").Length);
+        AssertBytesAreKept([0]);
+        AssertBytesAreKept([1]);
+    }
+
     [Fact]
     public void Turning_reports_on_after_damage_counts_at_once_and_on_the_next_start()
     {

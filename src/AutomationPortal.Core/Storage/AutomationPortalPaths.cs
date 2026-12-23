@@ -188,9 +188,50 @@ public static class StoreFile
         try { if (File.Exists(path)) File.Copy(path, path + ".bak", true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
-    /// <summary>Copies an unparseable file aside (<c>file.corrupt-yyyyMMdd-HHmmss</c>) so a later save can't destroy the only copy.</summary>
-    public static void Quarantine(string path)
+    /// <summary>
+    /// Copies an unparseable file aside (<c>file.corrupt-yyyyMMdd-HHmmss</c>) so a later save can't destroy the only copy.
+    /// False when there is no copy: then the file must not be written.
+    /// </summary>
+    public static bool Quarantine(string path) => ReadBytes(path) is { Status: StoreReadStatus.Ok } r && KeepCopy(path, r.Bytes!);
+
+    /// <summary>What a message about a damaged file says about its copy.</summary>
+    internal static string CopyText(bool kept) =>
+        kept ? "A copy was kept next to it." : "A copy couldn't be made, so the file is left untouched and changes to it aren't saved.";
+
+    /// <summary>
+    /// Writes <paramref name="bytes"/> next to <paramref name="path"/> as <c>file.corrupt-yyyyMMdd-HHmmss</c> (then <c> (2)</c>, <c> (3)</c> ...),
+    /// never over an existing file, and checks the copy by reading it back. An earlier copy with the same bytes is enough.
+    /// </summary>
+    internal static bool KeepCopy(string path, byte[] bytes)
     {
-        try { File.Copy(path, path + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"), true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        try
+        {
+            foreach (var old in Directory.EnumerateFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + ".corrupt-*"))
+                if (new FileInfo(old).Length == bytes.Length && File.ReadAllBytes(old).AsSpan().SequenceEqual(bytes)) return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* make a new one */ }
+        var stem = path + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
+        for (var n = 1; n < 1000; n++)
+        {
+            var target = n == 1 ? stem : stem + " (" + n + ")";
+            if (File.Exists(target) || Directory.Exists(target)) continue;
+            var created = false;
+            try
+            {
+                using (var fs = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    created = true;
+                    fs.Write(bytes);
+                    fs.Flush(flushToDisk: true);
+                }
+                if (File.ReadAllBytes(target).AsSpan().SequenceEqual(bytes)) return true;
+            }
+            catch (IOException) when (!created && File.Exists(target)) { continue; /* lost a race for the name */ }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            // Only the incomplete copy this call made (CreateNew) is removed.
+            if (created) { try { File.Delete(target); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { } }
+            return false;
+        }
+        return false;
     }
 }

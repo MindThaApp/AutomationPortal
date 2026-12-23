@@ -68,7 +68,11 @@ public sealed class WelcomeFlow
             applyToReporter = null;   // told already
         }
         if (settings.Current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) return;
-        SaveCrashChoice(on, v => settings.Update(s => s.SendCrashReports = v), applyToReporter, saveFailed);
+        SaveCrashChoice(on, v =>
+        {
+            settings.Update(s => s.SendCrashReports = v);
+            if (settings.Current.FileNotice == SettingsFileNotice.NotSaved) throw new IOException(Strings.Get("SettingsPage_File_CopyFailed"));
+        }, applyToReporter, saveFailed);
     }
 
     /// <summary>Explicit Controls-rule state snapshot for each step and runtime state of the start-up wizard.</summary>

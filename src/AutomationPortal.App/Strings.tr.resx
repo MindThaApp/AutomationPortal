@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Seçiminiz uygulamayı kapatana kadar geçerli, ancak kaydedilemedi ({0}). Uygulama, bir sonraki ayar kaydedildiğinde yeniden deneyecek.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Ayar dosyası bozuk ve kopyalanamadı, bu yüzden olduğu gibi bırakıldı. Değişiklikleriniz uygulamayı kapatana kadar geçerli, ancak kaydedilmiyor. Uygulama her değişiklikte yeniden dener.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>ayar dosyası bozuk ve kopyalanamadı</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Merhaba! Sıkıcı kısımları sizin yerinize yapalım.</value>
   </data>

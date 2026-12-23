@@ -20,16 +20,22 @@ public sealed class JsonSettingsStore : ISettingsStore
     private readonly Action<int>? _wait;
     private readonly Func<long> _clock;
     private long? _waitedAt;
+    private readonly Func<string, byte[], bool> _keepCopy;
+    /// <summary>What the last <see cref="Load"/> came upon.</summary>
+    private Found _found;
+    private enum Found { Usable, Locked, Damaged }
 
     public JsonSettingsStore(AutomationPortalPaths paths) : this(paths, wait: null) { }
 
     /// <param name="wait">Waits between two tries to open a locked file (tests).</param>
     /// <param name="clock">Milliseconds that only go up (tests).</param>
-    internal JsonSettingsStore(AutomationPortalPaths paths, Action<int>? wait, Func<long>? clock = null)
+    /// <param name="keepCopy">Keeps the bytes of a damaged file next to it and says whether that worked (tests).</param>
+    internal JsonSettingsStore(AutomationPortalPaths paths, Action<int>? wait, Func<long>? clock = null, Func<string, byte[], bool>? keepCopy = null)
     {
         _paths = paths;
         _wait = wait;
         _clock = clock ?? (() => Environment.TickCount64);
+        _keepCopy = keepCopy ?? StoreFile.KeepCopy;
         _current = Load(atStart: true);
     }
 
@@ -43,12 +49,14 @@ public sealed class JsonSettingsStore : ISettingsStore
         if (r.Status == StoreReadStatus.Unreadable)
         {
             _unreadable = true;
+            _found = Found.Locked;
             LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
             StoreDiagnostics.Report(LoadError);
             return ChoiceUnknown(CrashChoiceProblem.CantOpen);
         }
+        _found = Found.Usable;
         var settings = Interpret(r, atStart);
-        _unreadable = false;   // only now: had anything above failed, the next save would write the defaults over the real file
+        _unreadable = settings.FileNotice == SettingsFileNotice.NotSaved;   // only now: had anything above failed, the next save would write the defaults over the real file
         return settings;
     }
 
@@ -61,6 +69,15 @@ public sealed class JsonSettingsStore : ISettingsStore
         if (r.Status != StoreReadStatus.Unreadable) _waitedAt = null;
         else if (waits) _waitedAt = _clock();
         return r;
+    }
+
+    /// <summary>Keeps a copy of a damaged settings.json. Without one nothing is written to the file; <see cref="Update"/> tries again.</summary>
+    private string KeepDamaged(StoreRead r, AppSettings settings)
+    {
+        _found = Found.Damaged;
+        var kept = _keepCopy(_paths.SettingsFile, r.Bytes!);
+        settings.FileNotice = kept ? SettingsFileNotice.None : SettingsFileNotice.NotSaved;
+        return StoreFile.CopyText(kept);
     }
 
     private AppSettings Interpret(StoreRead r, bool atStart)
@@ -76,8 +93,8 @@ public sealed class JsonSettingsStore : ISettingsStore
                     if (loaded.CrashReportsChoice is null && !System.Text.Unicode.Utf8.IsValid(r.Bytes))
                     {
                         // Bytes that aren't text may have been the name of the choice, so "never chose" can't be trusted. The rest is used as read.
-                        StoreFile.Quarantine(_paths.SettingsFile);
-                        StoreDiagnostics.Report("settings.json is damaged (it holds bytes that aren't UTF-8 text). A copy was kept next to it, the settings that could be read are used, and crash reports are off.");
+                        var copy = KeepDamaged(r, loaded);
+                        StoreDiagnostics.Report("settings.json is damaged (it holds bytes that aren't UTF-8 text). The settings that could be read are used, and crash reports are off. " + copy);
                         loaded.CrashChoiceLost = true;
                     }
                     if (loaded.CrashChoiceLost)
@@ -85,7 +102,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                         loaded.CrashReportsChoice = false;
                         loaded.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
                     }
-                    if (Migrate(loaded))
+                    if (Migrate(loaded) && loaded.FileNotice != SettingsFileNotice.NotSaved)
                     {
                         // Not saved now is fine: the next save takes it along. A file that others are reading gives the second error.
                         try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); }
@@ -95,10 +112,10 @@ public sealed class JsonSettingsStore : ISettingsStore
                 }
                 catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
                 {
-                    StoreFile.Quarantine(_paths.SettingsFile);
-                    LoadError = $"settings.json is damaged ({ex.Message}). A copy was kept next to it and defaults are used.";
+                    var defaults = ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
+                    LoadError = $"settings.json is damaged ({ex.Message}). Defaults are used. " + KeepDamaged(r, defaults);
                     StoreDiagnostics.Report(LoadError, ex);
-                    return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
+                    return defaults;
                 }
         }
         return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
@@ -139,8 +156,10 @@ public sealed class JsonSettingsStore : ISettingsStore
             if (_unreadable)
             {
                 // The real file may hold the library location and more; only write once we have actually read it.
+                var noCopy = _current.FileNotice == SettingsFileNotice.NotSaved;
                 var again = Load(atStart: false);
-                if (!_unreadable)
+                if (noCopy && _found == Found.Damaged) _current.FileNotice = again.FileNotice;   // the same damaged file: what was changed since the start stays
+                else if (_found != Found.Locked)
                 {
                     again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;   // reports stay off until the next start
                     _current = again;
@@ -178,9 +197,9 @@ public sealed class DpapiSecretStore : ISecretStore
         }
         catch (Exception ex) when (ex is CryptographicException or JsonException)
         {
-            StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("secrets.dat couldn't be decrypted (a different Windows account?). A copy was kept next to it.", ex);
-            return new();
+            var kept = StoreFile.Quarantine(_file);
+            StoreDiagnostics.Report("secrets.dat couldn't be decrypted (a different Windows account?). " + StoreFile.CopyText(kept), ex);
+            return kept ? new() : null;
         }
     }
 
@@ -227,8 +246,8 @@ public sealed class JsonKeyValueStore : IKeyValueStore
         }
         catch (JsonException ex)
         {
-            StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("saved-values.json is damaged. A copy was kept next to it.", ex);
+            _unreadable = !StoreFile.Quarantine(_file);   // without a copy nothing is written, and the next change tries again
+            StoreDiagnostics.Report("saved-values.json is damaged. " + StoreFile.CopyText(!_unreadable), ex);
         }
     }
     public ContentValue? Get(string key) { lock (_gate) return _data.TryGetValue(key, out var v) ? v : null; }
@@ -358,8 +377,8 @@ public sealed class ReminderStore : IReminderService, IDisposable
         try { _items = AutomationPortalJson.Deserialize<List<Reminder>>(r.Text!) ?? new(); }
         catch (JsonException ex)
         {
-            StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("reminders.json is damaged. A copy was kept next to it.", ex);
+            _unreadable = !StoreFile.Quarantine(_file);   // without a copy nothing is written, and the next change tries again
+            StoreDiagnostics.Report("reminders.json is damaged. " + StoreFile.CopyText(!_unreadable), ex);
         }
     }
 

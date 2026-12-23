@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Ваш выбор действует до закрытия приложения, но сохранить его не удалось ({0}). Приложение повторит попытку при следующем сохранении настроек.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Файл настроек повреждён, и его не удалось скопировать, поэтому он оставлен без изменений. Ваши изменения действуют до закрытия приложения, но не сохраняются. Приложение повторяет попытку при каждом изменении.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>файл настроек повреждён, и его не удалось скопировать</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Здравствуйте! Давайте возьмём на себя рутину.</value>
   </data>

@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Sua escolha vale até você fechar o app, mas não foi possível salvá-la ({0}). O app tentará novamente na próxima vez que uma configuração for salva.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>O arquivo de configurações está danificado e não pôde ser copiado, por isso foi deixado como está. Suas alterações valem até você fechar o app, mas não são salvas. O app tenta novamente a cada alteração.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>o arquivo de configurações está danificado e não pôde ser copiado</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Olá! Vamos cuidar das partes chatas para você.</value>
   </data>

@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Je keuze geldt totdat je de app sluit, maar kon niet worden opgeslagen ({0}). De app probeert het opnieuw wanneer er weer een instelling wordt opgeslagen.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Het instellingenbestand is beschadigd en kon niet worden gekopieerd, dus het is ongewijzigd gelaten. Je wijzigingen gelden totdat je de app sluit, maar worden niet opgeslagen. De app probeert het bij elke wijziging opnieuw.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>het instellingenbestand is beschadigd en kon niet worden gekopieerd</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Laten we de saaie dingen voor je doen.</value>
   </data>

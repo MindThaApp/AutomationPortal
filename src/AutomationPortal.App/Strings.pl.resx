@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Twój wybór obowiązuje do zamknięcia aplikacji, ale nie udało się go zapisać ({0}). Aplikacja spróbuje ponownie przy następnym zapisie ustawienia.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Plik ustawień jest uszkodzony i nie udało się go skopiować, więc pozostał bez zmian. Twoje zmiany obowiązują do zamknięcia aplikacji, ale nie są zapisywane. Aplikacja próbuje ponownie przy każdej zmianie.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>plik ustawień jest uszkodzony i nie udało się go skopiować</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Witaj! Zajmiemy się za Ciebie nudnymi sprawami.</value>
   </data>

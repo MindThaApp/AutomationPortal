@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>Ditt val gäller tills du stänger appen, men det kunde inte sparas ({0}). Appen försöker igen nästa gång en inställning sparas.</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>Inställningsfilen är skadad och kunde inte kopieras, så den har lämnats som den är. Dina ändringar gäller tills du stänger appen, men de sparas inte. Appen försöker igen vid varje ändring.</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>inställningsfilen är skadad och kunde inte kopieras</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hej! Låt oss ta hand om de tråkiga delarna åt dig.</value>
   </data>

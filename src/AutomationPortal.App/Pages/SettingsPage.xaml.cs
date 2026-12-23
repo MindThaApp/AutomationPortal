@@ -308,6 +308,8 @@ public partial class SettingsPage : UserControl, IAppPage
         PanelKey.Value = s.QuickPanelHotkey;
         LibraryPathText.Text = _host.Paths.LibraryFolder;
         AdvancedToggle.IsChecked = s.ShowAdvancedActions;
+        SettingsFileText.Text = SettingsFileLine.For(s.FileNotice) ?? "";
+        SettingsFileText.Visibility = SettingsFileText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         ShowCrashReports(s);
         PortalToolsToggle.IsChecked = s.ShareWithPortalApps;
         if (TopicBox.Text.Trim() != (s.NtfyTopic ?? "")) TopicBox.Text = s.NtfyTopic ?? "";

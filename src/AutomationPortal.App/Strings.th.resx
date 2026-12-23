@@ -2517,6 +2517,12 @@
   <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
     <value>ตัวเลือกของคุณมีผลจนกว่าคุณจะปิดแอป แต่บันทึกไม่ได้ ({0}) แอปจะลองอีกครั้งเมื่อบันทึกการตั้งค่าครั้งถัดไป</value>
   </data>
+  <data name="SettingsPage_File_NotSaved" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าเสียหายและคัดลอกไม่ได้ จึงปล่อยไว้ตามเดิม การเปลี่ยนแปลงของคุณมีผลจนกว่าคุณจะปิดแอป แต่จะไม่ถูกบันทึก แอปจะลองอีกครั้งทุกครั้งที่มีการเปลี่ยนแปลง</value>
+  </data>
+  <data name="SettingsPage_File_CopyFailed" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าเสียหายและคัดลอกไม่ได้</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>สวัสดี! มาจัดการเรื่องน่าเบื่อให้คุณกันเถอะ</value>
   </data>

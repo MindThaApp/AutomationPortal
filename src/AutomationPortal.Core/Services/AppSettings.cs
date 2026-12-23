@@ -16,6 +16,14 @@ public enum CrashChoiceProblem
     DamagedOrMissing,
 }
 
+/// <summary>What the user should know about settings.json in this run, apart from crash reports.</summary>
+public enum SettingsFileNotice
+{
+    None,
+    /// <summary>settings.json is damaged and couldn't be copied: it is left as it is, and changes stay in memory until a copy could be made.</summary>
+    NotSaved,
+}
+
 /// <summary>Persisted app settings (settings.json). The AI key lives in <see cref="ISecretStore"/> as "ai.apiKey", not here.</summary>
 public sealed class AppSettings
 {
@@ -67,6 +75,9 @@ public sealed class AppSettings
     /// <summary>Set by <see cref="JsonSettingsStore"/>; never saved.</summary>
     [JsonIgnore]
     public CrashChoiceProblem CrashChoiceProblem { get; internal set; }
+    /// <summary>Set by <see cref="JsonSettingsStore"/>; never saved.</summary>
+    [JsonIgnore]
+    public SettingsFileNotice FileNotice { get; internal set; }
     /// <summary>Whether AI Portal on this PC may list, run (after approval) and look up the history of my automations. Off by default (turn it on in Settings); every run is still asked first.</summary>
     public bool ShareWithPortalApps { get; set; } = false;
     public ThemeSetting Theme { get; set; } = ThemeSetting.System;
