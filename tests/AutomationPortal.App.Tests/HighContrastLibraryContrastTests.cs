@@ -216,7 +216,10 @@ public class HighContrastLibraryContrastTests
 
     /// <summary>Library controls the app never shows (their fixed palette colours are left alone).</summary>
     private static readonly string[] NotUsed = { "Snackbar", "Badge", "StatusBar", "ToolBar", "ToolBarTray", "TreeGrid", "DataGrid", "LoadingScreen", "GridViewColumnHeader",
-        "Anchor", "InfoBadge", "TreeView", "TreeViewItem", "CalendarDatePicker", "DropDownButton", "SplitButton", "TimePicker", "CardColor" };
+        "Anchor", "InfoBadge", "TreeView", "TreeViewItem", "DropDownButton", "SplitButton", "CardColor" };
+
+    /// <summary>Looks with fixed palette colours. The app gives them to buttons only, which have a high contrast look of their own; the date picker always has the standard look.</summary>
+    private static readonly string[] ColouredLooks = { "Info", "Dark", "Light", "Danger", "Success", "Caution" };
 
     private static List<string> ProblemsOf(Application app, Style style, Color window, ref int pairs)
     {
@@ -234,6 +237,11 @@ public class HighContrastLibraryContrastTests
             try { root = template.LoadContent(); } catch (Exception) { continue; }   // a template that only loads inside its control
             var states = Read(template.Triggers);
             var looks = states.Where(s => s.Name.StartsWith("Appearance=")).Prepend(new State()).ToList();
+            if (style.TargetType == typeof(CalendarDatePicker))
+            {
+                states.RemoveAll(s => ColouredLooks.Any(c => s.Name == "Appearance=" + c));
+                looks.RemoveAll(s => ColouredLooks.Any(c => s.Name == "Appearance=" + c));
+            }
             foreach (var look in looks)
                 foreach (var other in states.Except(looks).Prepend(new State()))
                 {
