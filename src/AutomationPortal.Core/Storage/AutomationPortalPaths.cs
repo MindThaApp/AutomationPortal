@@ -22,6 +22,10 @@ public sealed class AutomationPortalPaths
     /// <param name="legacyLocalRoot">Same for the local root.</param>
     internal AutomationPortalPaths(string? roamingRoot, string? localRoot, string? libraryFolder, string? legacyRoamingRoot, string? legacyLocalRoot)
     {
+        // First of all: with the guard on, a real folder is never looked at, copied from, made or cleaned up.
+        if (roamingRoot is null || localRoot is null) RealDataGuard.Check("the real data folders");
+        foreach (var path in new[] { roamingRoot, localRoot, libraryFolder, legacyRoamingRoot, legacyLocalRoot }) RealDataGuard.CheckPath(path);
+
         var lines = new List<string>();
         var newRoaming = roamingRoot ?? DefaultRoamingRoot();
         var newLocal = localRoot ?? DefaultLocalRoot();
