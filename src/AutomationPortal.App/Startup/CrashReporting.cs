@@ -66,6 +66,13 @@ internal sealed class CrashReporting : IDisposable
         close?.Close();
     }
 
+    /// <summary>Follows what the settings say from now on, also when settings.json is read again later in the run, starting with what they say now.</summary>
+    public void Follow(ISettingsStore settings)
+    {
+        if (settings is JsonSettingsStore store) store.CrashReportsDecided += Update;
+        Update(settings.Current.SendCrashReports);
+    }
+
     /// <summary>Sets the choice, then starts or stops the SDK on the pool (stopping can take a moment).</summary>
     public void Update(bool wanted)
     {

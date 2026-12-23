@@ -24,6 +24,142 @@ public sealed class SettingsChangesKeptTests : IDisposable
         new(Paths, null, null, (path, bytes) => canCopy?.Invoke() == true && StoreFile.KeepCopy(path, bytes));
 
     [Theory]
+    [InlineData(true)]    // the next change finds the file open again
+    [InlineData(false)]   // or the try in between, or at exit
+    public void Changes_made_during_a_lock_are_saved_in_order_on_top_of_the_file(bool byAChange)
+    {
+        File.WriteAllText(SettingsFile, Good);
+        JsonSettingsStore store;
+        using (Lock(SettingsFile))
+        {
+            store = new JsonSettingsStore(Paths, _ => { });
+            Assert.Equal(SettingsFileNotice.CantOpen, store.Current.FileNotice);
+            store.Update(s => s.Theme = ThemeSetting.Light);
+            store.Update(s => s.FavoriteActionIds.Add("b"));
+            store.Update(s => s.KeepRunningInTray = false);
+            store.Update(s => s.Theme = ThemeSetting.Dark);
+            Assert.Equal(ThemeSetting.Dark, store.Current.Theme);
+            Assert.False(store.SaveWaiting());
+            Assert.False(store.ChangesAreSaved);
+        }
+        Assert.Equal(Good, File.ReadAllText(SettingsFile));
+
+        if (byAChange) store.Update(s => s.HideStartHere = true);
+        else Assert.True(store.SaveWaiting());
+
+        Assert.True(store.ChangesAreSaved);
+        Assert.Equal(SettingsFileNotice.None, store.Current.FileNotice);
+        foreach (var s in new[] { store.Current, Restarted().Current })
+        {
+            Assert.Equal(ThemeSetting.Dark, s.Theme);
+            Assert.Equal(new[] { "a", "b" }, s.FavoriteActionIds);   // once
+            Assert.False(s.KeepRunningInTray);
+            Assert.Equal(byAChange, s.HideStartHere);
+            Assert.Equal("Zzyzx", s.HomeCity);
+            Assert.Equal(@"X:\MyLibrary", s.LibraryFolder);
+        }
+        Assert.False(store.Current.SendCrashReports);
+        Assert.True(Restarted().Current.SendCrashReports);
+
+        store.Update(s => s.FavoriteActionIds.Remove("b"));   // what was made again isn't made a third time
+        store.Update(s => s.ShowAdvancedActions = true);
+        Assert.Equal(new[] { "a" }, Restarted().Current.FavoriteActionIds);
+    }
+
+    [Fact]
+    public void A_lock_without_changes_ends_with_the_file_as_it_was_and_its_settings_in_use()
+    {
+        File.WriteAllText(SettingsFile, Good);
+        JsonSettingsStore store;
+        using (Lock(SettingsFile)) store = new JsonSettingsStore(Paths, _ => { });
+        var changed = 0;
+        store.Changed += (_, _) => changed++;
+        Assert.True(store.SaveWaiting());
+        Assert.Equal(1, changed);
+        Assert.Equal("Zzyzx", store.Current.HomeCity);
+        Assert.Equal(SettingsFileNotice.None, store.Current.FileNotice);
+        Assert.Equal(Good, File.ReadAllText(SettingsFile));
+        Assert.True(store.SaveWaiting());   // nothing left to do
+        Assert.Equal(1, changed);
+    }
+
+    [Fact]
+    public void The_try_at_exit_does_not_wait()
+    {
+        File.WriteAllText(SettingsFile, Good);
+        var waits = 0;
+        using var held = Lock(SettingsFile);
+        var store = new JsonSettingsStore(Paths, _ => waits++);
+        store.Update(s => s.HideStartHere = true);
+        waits = 0;
+        Assert.False(store.SaveWaiting());
+        Assert.Equal(0, waits);
+    }
+
+    [Theory]
+    [InlineData(true, "true")]
+    [InlineData(true, "false")]
+    [InlineData(true, null)]
+    [InlineData(false, "true")]
+    [InlineData(false, "false")]
+    [InlineData(false, null)]
+    [InlineData(null, "true")]
+    [InlineData(null, "false")]
+    [InlineData(null, null)]
+    public void After_a_repair_the_choice_of_this_run_counts_or_else_the_stored_one(bool? user, string? stored)
+    {
+        File.WriteAllText(SettingsFile, Damaged);
+        var store = WithoutCopies();
+        var decided = new List<bool>();
+        store.CrashReportsDecided += decided.Add;
+        store.Update(s => s.HideStartHere = true);
+        if (user is { } on)
+        {
+            store.Update(s => s.SendCrashReports = !on);
+            store.Update(s => s.SendCrashReports = on);
+            Assert.Equal(on, store.Current.SendCrashReports);
+        }
+        Assert.Equal(Damaged, File.ReadAllText(SettingsFile));
+
+        File.WriteAllText(SettingsFile, "{\"homeCity\":\"Zzyzx\"," + (stored is null ? "" : "\"crashReportsChoice\":" + stored + ",") + "\"settingsVersion\":1}");
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+
+        bool? kept = stored is null ? null : stored == "true";
+        Assert.Equal(user ?? kept ?? false, store.Current.SendCrashReports);   // "never chose" doesn't turn reports on in the middle of a run
+        Assert.Equal(store.Current.SendCrashReports, decided[^1]);
+        var next = Restarted().Current;
+        Assert.Equal(user ?? kept, next.CrashReportsChoice);
+        Assert.Equal(user ?? kept ?? true, next.SendCrashReports);
+        Assert.Equal("Zzyzx", next.HomeCity);
+        Assert.True(next.HideStartHere);
+        Assert.Equal(ThemeSetting.Dark, next.Theme);
+    }
+
+    [Fact]
+    public void When_the_file_is_back_but_cannot_be_written_everyone_still_hears_what_counts_now()
+    {
+        File.WriteAllText(SettingsFile, Damaged);
+        var store = WithoutCopies();
+        store.Update(s => s.HideStartHere = true);
+        File.WriteAllText(SettingsFile, "{\"crashReportsChoice\":true,\"homeCity\":\"Zzyzx\",\"settingsVersion\":1}");
+        var decided = new List<bool>();
+        AppSettings? heard = null;
+        store.CrashReportsDecided += decided.Add;
+        store.Changed += (_, s) => heard = s;
+        using (new FileStream(SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.NotNull(Record.Exception(() => store.Update(s => s.SendCrashReports = false)));
+            Assert.Equal(new[] { false }, decided);   // never on in between
+            Assert.Equal("Zzyzx", heard?.HomeCity);
+            Assert.False(store.SaveWaiting());
+        }
+        Assert.True(store.SaveWaiting());
+        var next = Restarted().Current;
+        Assert.False(next.SendCrashReports);
+        Assert.True(next.HideStartHere);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public void A_good_file_put_there_during_the_run_is_kept_before_the_next_save(bool newerBackup)
@@ -60,8 +196,9 @@ public sealed class SettingsChangesKeptTests : IDisposable
         {
             Assert.IsType<IOException>(error);
             Assert.Equal(Damaged, File.ReadAllText(SettingsFile));
+            Assert.False(store.SaveWaiting());
             canCopy = true;
-            store.Update(s => s.ShowAdvancedActions = true);
+            Assert.True(store.SaveWaiting());
         }
         else Assert.Null(error);
         Assert.Equal(Damaged, File.ReadAllText(Assert.Single(Copies())));
@@ -89,6 +226,43 @@ public sealed class SettingsChangesKeptTests : IDisposable
             Assert.Equal(4, waits);
         }
         Assert.Equal(Good, File.ReadAllText(BackupFile));
+    }
+
+    [Theory]
+    [InlineData(Damaged, null)]
+    [InlineData(Damaged, Damaged)]
+    [InlineData(null, Damaged)]
+    public void Defaults_after_damage_are_a_notice_for_the_app_and_no_raw_message_for_the_user(string? main, string? backup)
+    {
+        if (main is not null) File.WriteAllText(SettingsFile, main);
+        if (backup is not null) File.WriteAllText(BackupFile, backup);
+        var said = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        void Listen(string message, Exception? ex) => said.Enqueue(message);
+        StoreDiagnostics.Error += Listen;
+        JsonSettingsStore store;
+        try { store = Restarted(); }
+        finally { StoreDiagnostics.Error -= Listen; }
+        Assert.Equal(SettingsFileNotice.Defaults, store.Current.FileNotice);
+        Assert.NotNull(store.LoadError);
+        Assert.DoesNotContain(said, m => m.StartsWith("settings.json", StringComparison.Ordinal) && m.Contains("Defaults are used"));
+        store.Update(s => s.HideStartHere = true);
+        Assert.Equal(SettingsFileNotice.None, Restarted().Current.FileNotice);
+    }
+
+    [Fact]
+    public void Turning_over_allowed_apps_made_again_leaves_the_list_of_the_repaired_file_alone()
+    {
+        File.WriteAllText(SettingsFile, Damaged);
+        File.WriteAllText(BackupFile, "{\"allowedCallers\":[\"filesportal\"],\"settingsVersion\":1}");
+        var store = WithoutCopies();
+        Assert.Equal(1, CallerConsent.MigrateWholeCallers(store, new[] { new Shortcut { Name = "One" } }));
+        Assert.Single(store.Current.AllowedCallerShortcuts);
+        Assert.Empty(store.Current.AllowedCallers);
+
+        File.WriteAllText(SettingsFile, "{\"allowedCallers\":[\"otherapp\"],\"settingsVersion\":1}");
+        Assert.True(store.SaveWaiting());
+        Assert.Equal(new[] { "otherapp" }, store.Current.AllowedCallers);
+        Assert.Empty(store.Current.AllowedCallerShortcuts);   // nobody is allowed anything the file doesn't say
     }
 
     [Fact]

@@ -71,7 +71,7 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
         canCopy = true;
         store.Update(s => s.ShowAdvancedActions = true);
         store.Update(s => s.HideStartHere = true);
-        Assert.Equal(SettingsFileNotice.None, store.Current.FileNotice);
+        Assert.Equal(text.EndsWith("fal", StringComparison.Ordinal) ? SettingsFileNotice.Defaults : SettingsFileNotice.None, store.Current.FileNotice);
         AssertBytesAreKept(Raw(text));
         var next = new JsonSettingsStore(Paths).Current;
         Assert.Equal(ThemeSetting.Dark, next.Theme);

@@ -12,7 +12,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     private AppSettings _current;
     private bool _unreadable;
 
-    /// <summary>Set when settings.json exists but couldn't be read: defaults are used in memory and the file is left untouched.</summary>
+    /// <summary>Set when settings.json couldn't be used as it is: what was wrong and what is used instead. For the log; the user gets <see cref="AppSettings.FileNotice"/>.</summary>
     public string? LoadError { get; private set; }
 
     /// <summary>How long after a wait for a locked file the next changes only try it once, so a series of changes doesn't hold up the window.</summary>
@@ -29,6 +29,13 @@ public sealed class JsonSettingsStore : ISettingsStore
     private string BackupFile => _paths.SettingsFile + ".bak";
     /// <summary>What settings.json held when it was last read or written here; null when there was none.</summary>
     private byte[]? _seen;
+    /// <summary>The changes made while settings.json couldn't be written, oldest first. They are made again on what the file holds once it can be used.</summary>
+    private readonly List<Action<AppSettings>> _waiting = new();
+    /// <summary>A change was made that no save has taken along yet.</summary>
+    private bool _unsaved;
+
+    /// <summary>How a locked file is tried again: patiently at the start, briefly with a change, and without any wait in between and at exit.</summary>
+    private enum Reading { AtStart, WithChange, Once }
 
     public JsonSettingsStore(AutomationPortalPaths paths) : this(paths, wait: null) { }
 
@@ -41,7 +48,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         _wait = wait;
         _clock = clock ?? (() => Environment.TickCount64);
         _keepCopy = keepCopy ?? StoreFile.KeepCopy;
-        _current = Load(atStart: true);
+        _current = Load(Reading.AtStart);
     }
 
     public AppSettings Current { get { lock (_gate) return _current; } }
@@ -49,32 +56,36 @@ public sealed class JsonSettingsStore : ISettingsStore
     public bool ChangesAreSaved { get { lock (_gate) return !_unreadable; } }
     public event EventHandler<AppSettings>? Changed;
 
-    private AppSettings Load(bool atStart)
+    /// <summary>
+    /// Whether crash reports are on, each time that may have become different: after a change of it, and after settings.json could be read
+    /// again. Comes before anything is saved, in the order of the changes. It is raised inside the store's lock, so handlers must be quick.
+    /// </summary>
+    public event Action<bool>? CrashReportsDecided;
+
+    private AppSettings Load(Reading how)
     {
-        var settings = LoadFile(atStart);
+        var settings = LoadFile(how);
         if (_found != Found.Locked) _waitedAt = null;
         return settings;
     }
 
-    private AppSettings LoadFile(bool atStart)
+    private AppSettings LoadFile(Reading how)
     {
-        var r = Read(_paths.SettingsFile, atStart);
+        var r = Read(_paths.SettingsFile, how);
         LoadError = null;
         _seen = r.Bytes;
         if (r.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json", r);
         if (r.Status == StoreReadStatus.Missing)
         {
-            var bak = Read(BackupFile, atStart);
+            var bak = Read(BackupFile, how);
             if (bak.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json is missing and settings.json.bak", bak);
             if (bak.Status == StoreReadStatus.Ok)
             {
                 var last = FromBackup(bak);
-                if (last is null)
-                {
-                    LoadError = "settings.json is missing and settings.json.bak is damaged. Defaults are used.";
-                    StoreDiagnostics.Report(LoadError);
-                    last = ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
-                }
+                LoadError = last is null
+                    ? "settings.json is missing and settings.json.bak is damaged. Defaults are used."
+                    : "settings.json is missing. The settings come from settings.json.bak.";
+                last ??= ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
                 _found = Found.Usable;
                 _mainIsGood = false;
                 _unreadable = false;
@@ -83,7 +94,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         }
         _found = Found.Usable;
         _mainIsGood = r.Status == StoreReadStatus.Ok;
-        var settings = Interpret(r, atStart);
+        var settings = Interpret(r, how);
         _unreadable = _found == Found.Locked || HasNoCopy(settings);   // only now: had anything above failed, the next save would write the defaults over the real file
         return settings;
     }
@@ -93,7 +104,6 @@ public sealed class JsonSettingsStore : ISettingsStore
         _unreadable = true;
         _found = Found.Locked;
         LoadError = $"{what} can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
-        StoreDiagnostics.Report(LoadError);
         return ChoiceUnknown(CrashChoiceProblem.CantOpen);
     }
 
@@ -184,10 +194,10 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// Update comes here on every call while the file can't be opened, so it waits less than the start does, and not every time. The wait
     /// counts for settings.json and its backup together: only a <see cref="Load"/> that found neither locked ends it.
     /// </summary>
-    private StoreRead Read(string file, bool atStart)
+    private StoreRead Read(string file, Reading how)
     {
-        if (atStart) return StoreFile.ReadText(file, 5, _wait);
-        var waits = _waitedAt is not { } at || _clock() - at >= WaitAgainAfterMs;
+        if (how == Reading.AtStart) return StoreFile.ReadText(file, 5, _wait);
+        var waits = how == Reading.WithChange && (_waitedAt is not { } at || _clock() - at >= WaitAgainAfterMs);
         var r = StoreFile.ReadText(file, waits ? 3 : 1, _wait);
         if (waits && r.Status == StoreReadStatus.Unreadable) _waitedAt = _clock();
         return r;
@@ -203,11 +213,12 @@ public sealed class JsonSettingsStore : ISettingsStore
         return StoreFile.CopyText(kept);
     }
 
-    private AppSettings Interpret(StoreRead r, bool atStart)
+    private AppSettings Interpret(StoreRead r, Reading how)
     {
         switch (r.Status)
         {
-            case StoreReadStatus.Missing when !atStart || HadEarlierFile():
+            case StoreReadStatus.Missing when how != Reading.AtStart || HadEarlierFile():
+                LoadError = "settings.json is missing although there was one before, and there is no settings.json.bak. Defaults are used.";
                 return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
             case StoreReadStatus.Ok:
                 try
@@ -235,18 +246,17 @@ public sealed class JsonSettingsStore : ISettingsStore
                 }
                 catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
                 {
-                    var bak = Read(BackupFile, atStart);
+                    var bak = Read(BackupFile, how);
                     if (bak.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json is damaged and settings.json.bak", bak);
                     if (bak.Status == StoreReadStatus.Ok && FromBackup(bak) is { } last)
                     {
-                        // Not reported here: the app tells the user in one line, from FileNotice.
                         LoadError = $"settings.json is damaged ({ex.Message}). The settings come from settings.json.bak. " + KeepDamaged(r, last);
                         last.FileNotice = HasNoCopy(last) ? SettingsFileNotice.NotSavedFromBackup : SettingsFileNotice.DamagedFromBackup;
                         return last;
                     }
                     var defaults = ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
                     LoadError = $"settings.json is damaged ({ex.Message}). Defaults are used. " + KeepDamaged(r, defaults);
-                    StoreDiagnostics.Report(LoadError, ex);
+                    if (!HasNoCopy(defaults)) defaults.FileNotice = SettingsFileNotice.Defaults;
                     return defaults;
                 }
         }
@@ -255,7 +265,11 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     /// <summary>Defaults, but with crash reports explicitly off, so that a later save doesn't turn a lost "off" into "never chose".</summary>
     private static AppSettings ChoiceUnknown(CrashChoiceProblem problem) =>
-        new() { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem, CrashChoiceLost = problem == CrashChoiceProblem.DamagedOrMissing };
+        new()
+        {
+            SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem, CrashChoiceLost = problem == CrashChoiceProblem.DamagedOrMissing,
+            FileNotice = problem == CrashChoiceProblem.CantOpen ? SettingsFileNotice.CantOpen : SettingsFileNotice.Defaults,
+        };
 
     /// <summary>Whether a kept damaged copy says that a missing settings.json is no first start (a backup was looked at before).</summary>
     private bool HadEarlierFile()
@@ -280,32 +294,76 @@ public sealed class JsonSettingsStore : ISettingsStore
         return true;
     }
 
-    public void Update(Action<AppSettings> change)
+    /// <summary>
+    /// Makes a change and saves it. While settings.json can't be written the change is kept, and made once more on what the file holds as soon
+    /// as it can be used. So <paramref name="change"/> may run several times, later, and on any thread: it has to set values (not switch
+    /// them over), and must not read controls.
+    /// </summary>
+    public void Update(Action<AppSettings> change) => Apply(change);
+
+    /// <summary>
+    /// Tries once, without waiting, to save what couldn't be saved so far, also when nothing new was changed. False when changes are still
+    /// only in memory.
+    /// </summary>
+    public bool SaveWaiting()
     {
-        AppSettings snapshot;
-        lock (_gate)
+        lock (_gate) if (!_unreadable && !_unsaved) return true;
+        try { Apply(null); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        lock (_gate) return !_unsaved;
+    }
+
+    private void Apply(Action<AppSettings>? change)
+    {
+        AppSettings? tell = null;
+        try
         {
-            if (_unreadable)
+            lock (_gate)
             {
+                var reportsWere = _current.SendCrashReports;
                 // The real file may hold the library location and more; only write once we have actually read it.
-                var noCopy = HasNoCopy(_current);
-                var again = Load(atStart: false);
-                if (noCopy && _found == Found.Damaged)
+                var readAgain = _unreadable && ReadAgain(change is null ? Reading.Once : Reading.WithChange);
+                if (readAgain) tell = _current;   // even when the save fails: everything on screen has to follow
+                try
                 {
-                    // The same damaged file: what was changed since the start stays.
-                    if (!_unreadable) _current.FileNotice = _current.FileNotice == SettingsFileNotice.NotSavedFromBackup ? SettingsFileNotice.DamagedFromBackup : SettingsFileNotice.None;
+                    if (change is not null)
+                    {
+                        change(_current);
+                        _unsaved = true;
+                        if (_unreadable) _waiting.Add(change);
+                    }
                 }
-                else if (_found != Found.Locked)
+                finally { if (readAgain || _current.SendCrashReports != reportsWere) CrashReportsDecided?.Invoke(_current.SendCrashReports); }
+                if (_unsaved && !_unreadable)
                 {
-                    again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;   // reports stay off until the next start
-                    _current = again;
+                    Save(_current);
+                    _unsaved = false;
                 }
+                if (change is not null) tell = _current;
             }
-            change(_current);
-            if (!_unreadable) Save(_current);
-            snapshot = _current;
         }
-        Changed?.Invoke(this, snapshot);
+        finally { if (tell is not null) Changed?.Invoke(this, tell); }
+    }
+
+    /// <summary>
+    /// Loads settings.json again and makes the waiting changes on what it holds. False when it is still locked: then everything stays as it is.
+    /// The user's own choice for crash reports is among those changes; without one the stored choice counts, and "never chose" leaves reports
+    /// off for this run. After a start with a locked file they stay off until the next start.
+    /// </summary>
+    private bool ReadAgain(Reading how)
+    {
+        var again = Load(how);
+        if (_found == Found.Locked) return false;
+        if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
+        else if (again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: null }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
+        foreach (var change in _waiting)
+        {
+            try { change(again); }
+            catch (Exception ex) { StoreDiagnostics.Report("A settings change couldn't be made again.", ex); }   // the others still count
+        }
+        _current = again;
+        if (!_unreadable) _waiting.Clear();
+        return true;
     }
 }
 
