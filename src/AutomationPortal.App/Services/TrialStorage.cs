@@ -32,20 +32,27 @@ public sealed class FileTrialStorage(string path) : ITrialStorage
 /// The second copy under HKCU, so deleting the data folder alone doesn't restart the trial. Only its own key is touched. In the Store
 /// package Windows keeps it in the package's private registry. Never used with a custom data root (tests, demos).
 /// </summary>
-public sealed class RegistryTrialMarker(string keyPath = RegistryTrialMarker.DefaultKeyPath) : ITrialStorage
+public sealed class RegistryTrialMarker : ITrialStorage
 {
     public const string DefaultKeyPath = @"Software\Automation Portal\Trial";
     private const string ValueName = "Record";
+    private readonly string _keyPath;
+
+    public RegistryTrialMarker(string keyPath = DefaultKeyPath)
+    {
+        if (keyPath == DefaultKeyPath) RealDataGuard.Check("the real trial record");
+        _keyPath = keyPath;
+    }
 
     public string? Read()
     {
-        using var key = Registry.CurrentUser.OpenSubKey(keyPath);
+        using var key = Registry.CurrentUser.OpenSubKey(_keyPath);
         return key?.GetValue(ValueName) as string;
     }
 
     public void Write(string text)
     {
-        using var key = Registry.CurrentUser.CreateSubKey(keyPath);
+        using var key = Registry.CurrentUser.CreateSubKey(_keyPath);
         key.SetValue(ValueName, text, RegistryValueKind.String);
     }
 }

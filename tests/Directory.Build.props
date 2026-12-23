@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <!-- Every test project gets the guard that keeps its run away from the user's own data. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\TestDataRoot.cs" Link="Shared\TestDataRoot.cs" />
+  </ItemGroup>
+</Project>

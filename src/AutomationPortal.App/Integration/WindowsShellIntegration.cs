@@ -45,6 +45,8 @@ public sealed class WindowsShellIntegration : IShellIntegration
 
     public WindowsShellIntegration(ShellOptions options, Func<IReadOnlyList<Shortcut>> allShortcuts)
     {
+        if (options.Enabled && (options.ClassesKey == ShellOptions.RealClassesKey || options.RunKey == ShellOptions.RealRunKey))
+            RealDataGuard.Check("the real shell registration");
         _o = options;
         _icons = new ShortcutIcons(options.IconsFolder);
         _all = allShortcuts;

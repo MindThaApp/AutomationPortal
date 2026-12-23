@@ -26,6 +26,12 @@ const AutomationPortal.Core.LibraryBackup.ImportEntryFolder = "Shortcuts to impo
 const AutomationPortal.Core.LibraryBackup.LibraryEntryFolder = "Library" -> string
 static AutomationPortal.Core.LibraryBackup.Create(AutomationPortal.Core.AutomationPortalPaths paths, string targetFolder, System.DateTime now) -> string
 static AutomationPortal.Core.LibraryBackup.DefaultFolder.get -> string
+AutomationPortal.Core.RealDataAccessException
+AutomationPortal.Core.RealDataAccessException.RealDataAccessException(string! what) -> void
+AutomationPortal.Core.RealDataGuard
+const AutomationPortal.Core.RealDataGuard.EnvVar = "AUTOMATIONPORTAL_NO_REAL_DATA" -> string!
+static AutomationPortal.Core.RealDataGuard.Check(string! what) -> void
+static AutomationPortal.Core.RealDataGuard.IsOn.get -> bool
 static readonly AutomationPortal.Core.RecentlyDeleted.KeepFor -> System.TimeSpan
 AutomationPortal.Core.LaunchCommand.Open.get -> bool
 AutomationPortal.Core.LaunchCommand.Open.init -> void
