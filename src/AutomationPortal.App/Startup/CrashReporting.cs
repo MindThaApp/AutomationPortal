@@ -88,8 +88,7 @@ internal sealed class CrashReporting : IDisposable
         {
             if (!(_wanted && !_blocked && IsAvailable))
             {
-                _sdk?.Dispose();
-                _sdk = null;
+                StopSdk();
                 return;
             }
 
@@ -102,8 +101,7 @@ internal sealed class CrashReporting : IDisposable
             }
 
             // Off and on again: the running SDK's block is closed for good, so it could never send again.
-            _sdk?.Dispose();
-            _sdk = null;
+            StopSdk();
             try { _sdk = Start(gate); }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
@@ -112,8 +110,16 @@ internal sealed class CrashReporting : IDisposable
             }
 
             // Turned off while it was starting.
-            if (!_wanted) { _sdk?.Dispose(); _sdk = null; }
+            if (!_wanted) StopSdk();
         }
+    }
+
+    /// <summary>Stops the running SDK, if any. An error in there must not keep the next one from starting. Call with <see cref="_gate"/> held.</summary>
+    private void StopSdk()
+    {
+        try { _sdk?.Dispose(); }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { AppLog.Write("Crash reporting didn't stop cleanly: " + ex.Message); }
+        _sdk = null;
     }
 
     // Kept apart so that a run with reporting off never loads the SDK.
@@ -202,8 +208,7 @@ internal sealed class CrashReporting : IDisposable
         {
             // Not SetWanted: with reports on, what is waiting may still go out at exit. With reports off the block is closed already.
             _wanted = false;
-            try { _sdk?.Dispose(); } catch { }
-            _sdk = null;
+            StopSdk();
         }
     }
 

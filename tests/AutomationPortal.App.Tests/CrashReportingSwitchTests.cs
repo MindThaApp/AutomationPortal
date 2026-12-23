@@ -121,6 +121,34 @@ public sealed class CrashReportingSwitchTests
 
     private FakeSender? _latest;
 
+    private sealed class FailsToStop : IDisposable { public void Dispose() => throw new InvalidOperationException("can't stop"); }
+
+    private static void PretendRunning(CrashReporting reporter) =>
+        typeof(CrashReporting).GetField("_sdk", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(reporter, new FailsToStop());
+
+    [Fact]
+    public async Task On_again_works_even_when_the_old_sdk_fails_to_stop()
+    {
+        var network = new FakeSender();
+        using var reporter = Reporter(network);
+        PretendRunning(reporter);
+        reporter.Update(true);
+        await Ready(reporter);
+        Assert.True(reporter.IsRunning);
+        Capture(reporter, 1);
+        await network.WaitForStarted(1);
+    }
+
+    [Fact]
+    public async Task Off_counts_even_when_the_sdk_fails_to_stop()
+    {
+        using var reporter = Reporter(new FakeSender());
+        PretendRunning(reporter);
+        reporter.Update(false);
+        await Ready(reporter);
+        Assert.False(reporter.IsRunning);
+    }
+
     [Fact]
     public async Task Leaving_the_app_with_reports_on_still_sends_what_waits()
     {
