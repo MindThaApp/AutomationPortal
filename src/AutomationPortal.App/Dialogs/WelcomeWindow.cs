@@ -37,6 +37,7 @@ public sealed class WelcomeWindow : FluentWindow
     private System.Windows.Controls.Primitives.ToggleButton? _crash;
     /// <summary>False when the stored crash-report choice couldn't be read: then only a click on the switch changes it.</summary>
     private bool _decidesCrash = true;
+    private bool _saidNotSaved;
     private UIElement? _tryInput;
     private bool _finished, _accepted;
 
@@ -204,7 +205,12 @@ public sealed class WelcomeWindow : FluentWindow
     {
         if (_crash is null) return;
         var on = _crash.IsChecked == true;
-        WelcomeFlow.SaveCrashChoice(on, v => _host.Settings.Update(x => x.SendCrashReports = v), _ => Startup.CrashReporting.Current?.Update(_host.Settings.Current.SendCrashReports));
+        WelcomeFlow.SaveCrashChoice(_host.Settings, on, v => Startup.CrashReporting.Current?.Update(v), ex =>
+        {
+            if (_saidNotSaved) return;   // closing the window saves once more
+            _saidNotSaved = true;
+            _ = Prompts.CrashChoiceNotSavedAsync(Owner, ex);   // not owned by this window, which may be closing
+        });
     }
 
     // Text sizes follow the in-app text size setting, on top of Windows text scaling ---------------------------------

@@ -860,6 +860,8 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve"><value>What's sent</value></data>
   <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve"><value>Crash reports are off for this session because the settings file couldn't be opened when the app started. To change this, restart the app once the file can be read.</value></data>
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve"><value>Crash reports are off because the settings file was damaged or missing when the app started. You can turn them on again here.</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve"><value>Couldn't save the crash report setting</value></data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve"><value>Your choice counts until you close the app, but it couldn't be saved ({0}). The app tries again the next time a setting is saved.</value></data>
   <data name="Welcome2_HelloTitle" xml:space="preserve"><value>Hello! Let's do the boring bits for you.</value></data>
   <data name="Welcome2_HelloBody" xml:space="preserve"><value>Automation Portal turns small jobs into one click or one hotkey: tidy a folder, check the weather, jot a note, rename a batch of files.</value></data>
   <data name="Welcome2_HelloHint" xml:space="preserve"><value>It takes about a minute. Skip any time.</value></data>

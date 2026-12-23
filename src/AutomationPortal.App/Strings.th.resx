@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>รายงานข้อขัดข้องปิดอยู่เพราะไฟล์การตั้งค่าเสียหายหรือหายไปตอนเปิดแอป คุณเปิดรายงานอีกครั้งได้ที่นี่</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>ไม่สามารถบันทึกการตั้งค่ารายงานข้อขัดข้องได้</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>ตัวเลือกของคุณมีผลจนกว่าคุณจะปิดแอป แต่บันทึกไม่ได้ ({0}) แอปจะลองอีกครั้งเมื่อบันทึกการตั้งค่าครั้งถัดไป</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>สวัสดี! มาจัดการเรื่องน่าเบื่อให้คุณกันเถอะ</value>
   </data>

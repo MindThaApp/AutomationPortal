@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Kraschrapporter är avstängda eftersom inställningsfilen var skadad eller saknades när appen startade. Du kan slå på dem igen här.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Det gick inte att spara inställningen för kraschrapporter</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Ditt val gäller tills du stänger appen, men det kunde inte sparas ({0}). Appen försöker igen nästa gång en inställning sparas.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hej! Låt oss ta hand om de tråkiga delarna åt dig.</value>
   </data>

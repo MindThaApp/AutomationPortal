@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Les rapports de plantage sont désactivés car le fichier de paramètres était endommagé ou absent au démarrage de l’app. Vous pouvez les réactiver ici.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Impossible d’enregistrer le paramètre des rapports de plantage</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Votre choix s’applique jusqu’à la fermeture de l’app, mais il n’a pas pu être enregistré ({0}). L’app réessaiera au prochain enregistrement d’un paramètre.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Bonjour ! Laissez-nous faire les tâches ennuyeuses.</value>
   </data>

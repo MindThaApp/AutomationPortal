@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Reflection;
 using AutomationPortal.Core;
 using Sentry;
@@ -19,11 +20,23 @@ internal sealed class CrashReporting : IDisposable
     private readonly object _gate = new();
     private readonly CrashReportRedactor _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
     private readonly bool _blocked;
+    private readonly Func<HttpMessageHandler> _network;
+    private readonly Action<SentryOptions>? _adjust;
     private IDisposable? _sdk;
-    private Task _applyTask = Task.CompletedTask;
+    // Only held for a moment, unlike _gate, which Apply holds while the SDK starts or stops. Guards the three fields below.
+    private readonly object _choice = new();
     private volatile bool _wanted;
+    private CrashSendGate? _open;   // the send block of the SDK that is starting or running; null once reports were switched off
+    private Task _applyTask = Task.CompletedTask;
 
-    private CrashReporting(bool blocked) => _blocked = blocked;
+    /// <param name="network">What really sends; tests put a stand-in here.</param>
+    /// <param name="adjust">Changes the SDK options last; for tests.</param>
+    internal CrashReporting(bool blocked, Func<HttpMessageHandler>? network = null, Action<SentryOptions>? adjust = null)
+    {
+        _blocked = blocked;
+        _network = network ?? (static () => new HttpClientHandler());
+        _adjust = adjust;
+    }
 
     public static CrashReporting? Current { get; private set; }
 
@@ -44,19 +57,28 @@ internal sealed class CrashReporting : IDisposable
     private const bool DebugBuild = false;
 #endif
 
-    /// <summary>The user's choice. Takes effect at once: nothing is sent after this returns false, even while the SDK is still shutting down.</summary>
-    public void SetWanted(bool wanted) => _wanted = wanted;
+    /// <summary>The user's choice. Off takes effect at once: nothing is sent from then on, not even what was already waiting, while the SDK is still starting or shutting down.</summary>
+    public void SetWanted(bool wanted)
+    {
+        CrashSendGate? close = null;
+        lock (_choice)
+        {
+            _wanted = wanted;
+            if (!wanted) (close, _open) = (_open, null);
+        }
+        close?.Close();
+    }
 
     /// <summary>Sets the choice, then starts or stops the SDK on the pool (stopping can take a moment).</summary>
     public void Update(bool wanted)
     {
         SetWanted(wanted);
-        lock (_gate) _applyTask = Task.Run(Apply);
+        lock (_choice) _applyTask = Task.Run(Apply);
     }
 
     public Task WhenReadyAsync()
     {
-        lock (_gate) return _applyTask;
+        lock (_choice) return _applyTask;
     }
 
     /// <summary>Starts or stops the SDK to match <see cref="SetWanted"/>. Call off the UI thread.</summary>
@@ -71,8 +93,18 @@ internal sealed class CrashReporting : IDisposable
                 return;
             }
 
-            if (_sdk is not null) return;
-            try { _sdk = Start(); }
+            CrashSendGate gate;
+            lock (_choice)
+            {
+                if (!_wanted) return;   // switched off just now; the Apply that follows it stops the SDK
+                if (_sdk is not null && _open is not null) return;
+                gate = _open = new CrashSendGate(_network());   // known before the SDK starts, so switching off meanwhile closes it too
+            }
+
+            // Off and on again: the running SDK's block is closed for good, so it could never send again.
+            _sdk?.Dispose();
+            _sdk = null;
+            try { _sdk = Start(gate); }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
                 AppLog.Write("Crash reporting couldn't start: " + ex.Message);
@@ -86,7 +118,12 @@ internal sealed class CrashReporting : IDisposable
 
     // Kept apart so that a run with reporting off never loads the SDK.
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private IDisposable Start() => SentrySdk.Init(Configure);
+    private IDisposable Start(CrashSendGate gate) => SentrySdk.Init(options =>
+    {
+        Configure(options);
+        options.CreateHttpMessageHandler = () => gate;
+        _adjust?.Invoke(options);
+    });
 
     internal void Configure(SentryOptions options)
     {
@@ -163,6 +200,7 @@ internal sealed class CrashReporting : IDisposable
     {
         lock (_gate)
         {
+            // Not SetWanted: with reports on, what is waiting may still go out at exit. With reports off the block is closed already.
             _wanted = false;
             try { _sdk?.Dispose(); } catch { }
             _sdk = null;

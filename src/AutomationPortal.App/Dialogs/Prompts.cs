@@ -127,6 +127,20 @@ public static class Prompts
         return (ok, ok && offerRemember && remember.IsChecked == true);
     }
 
+    /// <summary>Says that the crash report choice counts for this run but couldn't be saved, and why. The text can be selected and copied.</summary>
+    public static Task CrashChoiceNotSavedAsync(Window? owner, Exception reason)
+    {
+        var title = Strings.Get("SettingsPage_CrashReports_SaveFailedTitle");
+        var text = new TextBox
+        {
+            Text = Strings.Format("SettingsPage_CrashReports_SaveFailed", reason.Message), IsReadOnly = true, TextWrapping = TextWrapping.Wrap,
+            BorderThickness = new Thickness(0), Background = System.Windows.Media.Brushes.Transparent, Padding = new Thickness(0), FontSize = 14,
+        };
+        text.SetResourceReference(Control.ForegroundProperty, "DsTextPrimaryBrush");
+        System.Windows.Automation.AutomationProperties.SetName(text, title);
+        return new FlowDialog(title, text, "OK", null, width: 440).ShowTopmostAsync(default, owner);
+    }
+
     public static Task MessageAsync(Window? owner, string title, string message, string okText = "OK")
     {
         var body = new StackPanel();

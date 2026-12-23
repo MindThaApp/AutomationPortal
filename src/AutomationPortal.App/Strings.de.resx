@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Absturzberichte sind aus, weil die Einstellungsdatei beim Start der App beschädigt war oder fehlte. Sie können sie hier wieder einschalten.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Einstellung für Absturzberichte konnte nicht gespeichert werden</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Ihre Wahl gilt, bis Sie die App schließen, konnte aber nicht gespeichert werden ({0}). Die App versucht es beim nächsten Speichern einer Einstellung erneut.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Wir übernehmen die langweiligen Teile für Sie.</value>
   </data>

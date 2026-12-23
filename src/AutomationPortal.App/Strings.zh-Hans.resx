@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>由于应用启动时设置文件已损坏或缺失，崩溃报告已关闭。你可以在此处重新开启。</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>无法保存崩溃报告设置</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>你的选择在关闭应用前有效，但无法保存 ({0})。应用将在下次保存设置时重试。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！枯燥的事交给我们来做。</value>
   </data>

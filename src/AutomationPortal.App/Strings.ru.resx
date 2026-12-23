@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Отчёты о сбоях отключены, так как при запуске приложения файл настроек был повреждён или отсутствовал. Здесь их можно снова включить.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Не удалось сохранить настройку отчётов о сбоях</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Ваш выбор действует до закрытия приложения, но сохранить его не удалось ({0}). Приложение повторит попытку при следующем сохранении настроек.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Здравствуйте! Давайте возьмём на себя рутину.</value>
   </data>

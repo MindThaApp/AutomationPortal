@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Crashrapporten staan uit omdat het instellingenbestand bij het starten van de app beschadigd was of ontbrak. Je kunt ze hier weer inschakelen.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Kan de instelling voor crashrapporten niet opslaan</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Je keuze geldt totdat je de app sluit, maar kon niet worden opgeslagen ({0}). De app probeert het opnieuw wanneer er weer een instelling wordt opgeslagen.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Laten we de saaie dingen voor je doen.</value>
   </data>

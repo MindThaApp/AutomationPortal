@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Báo cáo sự cố đang tắt vì tệp cài đặt bị hỏng hoặc bị thiếu khi khởi động ứng dụng. Bạn có thể bật lại tại đây.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Không thể lưu cài đặt báo cáo sự cố</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Lựa chọn của bạn có hiệu lực cho đến khi bạn đóng ứng dụng, nhưng không lưu được ({0}). Ứng dụng sẽ thử lại vào lần lưu cài đặt tiếp theo.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Xin chào! Hãy để chúng tôi lo những việc nhàm chán cho bạn.</value>
   </data>

@@ -1,3 +1,4 @@
+using System.IO;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Logic;
@@ -41,13 +42,25 @@ public sealed class WelcomeFlow
     public static bool CrashReportsDefault(AppSettings settings) => settings.SendCrashReports;
 
     /// <summary>
-    /// Remembers the crash-report choice as soon as it is made: saves it, then lets the reporter start or stop.
-    /// The same call runs again when the window closes, however it closes.
+    /// Applies the crash-report choice as soon as it is made: the reporter starts or stops first, then the choice is saved, so it counts for
+    /// this run even when it can't be saved. <paramref name="saveFailed"/> then gets the reason. The welcome calls this again when it closes.
     /// </summary>
-    public static void SaveCrashChoice(bool on, Action<bool> saveSetting, Action<bool>? applyToReporter)
+    public static void SaveCrashChoice(bool on, Action<bool> saveSetting, Action<bool>? applyToReporter, Action<Exception>? saveFailed = null)
     {
-        saveSetting(on);
         applyToReporter?.Invoke(on);
+        try { saveSetting(on); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Write("The crash report choice couldn't be saved: " + ex.Message);
+            saveFailed?.Invoke(ex);
+        }
+    }
+
+    /// <summary>The same for the app's settings. Does nothing while the stored choice sits in a file that couldn't be opened.</summary>
+    public static void SaveCrashChoice(ISettingsStore settings, bool on, Action<bool>? applyToReporter, Action<Exception>? saveFailed)
+    {
+        if (settings.Current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) return;
+        SaveCrashChoice(on, v => settings.Update(s => s.SendCrashReports = v), applyToReporter, saveFailed);
     }
 
     /// <summary>Explicit Controls-rule state snapshot for each step and runtime state of the start-up wizard.</summary>

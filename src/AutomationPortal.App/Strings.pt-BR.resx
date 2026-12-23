@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Os relatórios de falhas estão desativados porque o arquivo de configurações estava danificado ou ausente ao iniciar o app. Você pode ativá-los novamente aqui.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>Não foi possível salvar a configuração de relatórios de falhas</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Sua escolha vale até você fechar o app, mas não foi possível salvá-la ({0}). O app tentará novamente na próxima vez que uma configuração for salva.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Olá! Vamos cuidar das partes chatas para você.</value>
   </data>

@@ -2511,6 +2511,12 @@
   <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
     <value>Los informes de errores están desactivados porque el archivo de ajustes estaba dañado o no existía al iniciar la app. Puedes volver a activarlos aquí.</value>
   </data>
+  <data name="SettingsPage_CrashReports_SaveFailedTitle" xml:space="preserve">
+    <value>No se pudo guardar el ajuste de informes de errores</value>
+  </data>
+  <data name="SettingsPage_CrashReports_SaveFailed" xml:space="preserve">
+    <value>Tu elección vale hasta que cierres la app, pero no se pudo guardar ({0}). La app lo intentará de nuevo la próxima vez que se guarde un ajuste.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>¡Hola! Nos encargamos de lo aburrido por usted.</value>
   </data>
