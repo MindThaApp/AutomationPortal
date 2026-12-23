@@ -472,4 +472,5 @@ AutomationPortal.Core.SettingsFileNotice.CantOpen = 5 -> AutomationPortal.Core.S
 AutomationPortal.Core.SettingsFileNotice.Defaults = 6 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.SettingsFileNotice.DamagedInPart = 7 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.JsonSettingsStore.CrashReportsDecided -> System.Action<bool>
+AutomationPortal.Core.JsonSettingsStore.SaveFailed -> System.Action
 AutomationPortal.Core.JsonSettingsStore.SaveWaiting() -> bool

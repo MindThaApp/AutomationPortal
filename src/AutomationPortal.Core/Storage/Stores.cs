@@ -21,6 +21,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     private readonly Func<long> _clock;
     private long? _waitedAt;
     private readonly Func<string, byte[], bool> _keepCopy;
+    private readonly Action<string, string, bool> _write;
     /// <summary>What the last <see cref="Load"/> came upon.</summary>
     private Found _found;
     private enum Found { Usable, Locked, Damaged }
@@ -44,12 +45,15 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// <param name="wait">Waits between two tries to open a locked file (tests).</param>
     /// <param name="clock">Milliseconds that only go up (tests).</param>
     /// <param name="keepCopy">Keeps the bytes of a damaged file next to it and says whether that worked (tests).</param>
-    internal JsonSettingsStore(AutomationPortalPaths paths, Action<int>? wait, Func<long>? clock = null, Func<string, byte[], bool>? keepCopy = null)
+    /// <param name="write">Writes the text to the file, with or without a backup of the old one (tests: a full disk).</param>
+    internal JsonSettingsStore(AutomationPortalPaths paths, Action<int>? wait, Func<long>? clock = null, Func<string, byte[], bool>? keepCopy = null,
+        Action<string, string, bool>? write = null)
     {
         _paths = paths;
         _wait = wait;
         _clock = clock ?? (() => Environment.TickCount64);
         _keepCopy = keepCopy ?? StoreFile.KeepCopy;
+        _write = write ?? StoreFile.WriteText;
         _current = Load(Reading.AtStart);
     }
 
@@ -186,7 +190,7 @@ public sealed class JsonSettingsStore : ISettingsStore
             }
         }
         else KeepForeign(onDisk);
-        StoreFile.WriteText(_paths.SettingsFile, text, backup);
+        _write(_paths.SettingsFile, text, backup);
         _seen = new UTF8Encoding(false).GetBytes(text);
         _written = true;
         // After a damaged, missing or foreign file the backup waits for the save after this one, and only if this one can be read back.

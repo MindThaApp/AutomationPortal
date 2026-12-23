@@ -34,6 +34,7 @@ public sealed partial class AppHost : IDisposable
     public IShortcutLibrary Library => LibraryStore;
     public IRunHistory History { get; private set; } = null!;
     public ISettingsStore Settings { get; private set; } = null!;
+    internal Logic.StartNotes StartNotes { get; private set; } = null!;
     public ISecretStore Secrets { get; private set; } = null!;
     public ReminderStore Reminders { get; private set; } = null!;
     public TriggerHost TriggerHost { get; private set; } = null!;
@@ -112,6 +113,7 @@ public sealed partial class AppHost : IDisposable
         var store = new JsonSettingsStore(basePaths);
         store.SaveFailed += StartSettingsRetry;
         Settings = store;
+        StartNotes = new Logic.StartNotes(store, message => StoreDiagnostics.Report(message));
         if (LogSettingsProblem() && Logic.SettingsFileLine.For(Settings.Current.FileNotice) is { } line) StoreDiagnostics.Report(line);
         if (Settings.Current.FileNotice == SettingsFileNotice.CantOpen) StartSettingsRetry();
         Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
@@ -286,10 +288,7 @@ public sealed partial class AppHost : IDisposable
     /// <summary>After an update, opens What's new once. Runs after the main window and tray are up, at background priority.</summary>
     private void ScheduleWhatsNew(bool welcomeShowing)
     {
-        var s = Settings.Current;
-        var plan = Logic.WhatsNew.Plan(s.WhatsNewSeenVersion, CurrentVersion(), s.WelcomeShown, welcomeShowing, StartInBackground, _customDataRoot, Logic.WhatsNew.HasContent);
-        if (plan.ContentMissing) AppLog.Write("What's new: no content for version " + CurrentVersion() + "; not shown");
-        if (plan.RecordVersion is { } v) Logic.WaitingSettings.Note(Settings, x => x.WhatsNewSeenVersion = v);
+        var plan = StartNotes.AfterUpdate(CurrentVersion(), welcomeShowing, StartInBackground, _customDataRoot, Logic.WhatsNew.HasContent);
         if (plan.Show) Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowWhatsNew);
     }
 
