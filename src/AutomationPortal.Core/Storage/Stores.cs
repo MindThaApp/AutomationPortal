@@ -15,9 +15,21 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// <summary>Set when settings.json exists but couldn't be read: defaults are used in memory and the file is left untouched.</summary>
     public string? LoadError { get; private set; }
 
-    public JsonSettingsStore(AutomationPortalPaths paths)
+    /// <summary>How long after a wait for a locked file the next changes only try it once, so a series of changes doesn't hold up the window.</summary>
+    internal const int WaitAgainAfterMs = 5000;
+    private readonly Action<int>? _wait;
+    private readonly Func<long> _clock;
+    private long? _waitedAt;
+
+    public JsonSettingsStore(AutomationPortalPaths paths) : this(paths, wait: null) { }
+
+    /// <param name="wait">Waits between two tries to open a locked file (tests).</param>
+    /// <param name="clock">Milliseconds that only go up (tests).</param>
+    internal JsonSettingsStore(AutomationPortalPaths paths, Action<int>? wait, Func<long>? clock = null)
     {
         _paths = paths;
+        _wait = wait;
+        _clock = clock ?? (() => Environment.TickCount64);
         _current = Load(atStart: true);
     }
 
@@ -26,8 +38,7 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     private AppSettings Load(bool atStart)
     {
-        // Update comes here on every call while the file can't be opened, so it waits less than the start does.
-        var r = atStart ? StoreFile.ReadText(_paths.SettingsFile) : StoreFile.ReadTextBriefly(_paths.SettingsFile);
+        var r = Read(_paths.SettingsFile, atStart);
         LoadError = null;
         if (r.Status == StoreReadStatus.Unreadable)
         {
@@ -39,6 +50,17 @@ public sealed class JsonSettingsStore : ISettingsStore
         var settings = Interpret(r, atStart);
         _unreadable = false;   // only now: had anything above failed, the next save would write the defaults over the real file
         return settings;
+    }
+
+    /// <summary>Update comes here on every call while the file can't be opened, so it waits less than the start does, and not every time.</summary>
+    private StoreRead Read(string file, bool atStart)
+    {
+        if (atStart) return StoreFile.ReadText(file, 5, _wait);
+        var waits = _waitedAt is not { } at || _clock() - at >= WaitAgainAfterMs;
+        var r = StoreFile.ReadText(file, waits ? 3 : 1, _wait);
+        if (r.Status != StoreReadStatus.Unreadable) _waitedAt = null;
+        else if (waits) _waitedAt = _clock();
+        return r;
     }
 
     private AppSettings Interpret(StoreRead r, bool atStart)

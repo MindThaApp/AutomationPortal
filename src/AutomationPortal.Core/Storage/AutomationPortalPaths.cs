@@ -144,28 +144,27 @@ public static class StoreFile
 {
     private const int Attempts = 5;
 
-    public static StoreRead ReadBytes(string path) => ReadBytes(path, Attempts);
+    public static StoreRead ReadBytes(string path) => ReadBytes(path, Attempts, null);
 
-    private static StoreRead ReadBytes(string path, int attempts)
+    private static StoreRead ReadBytes(string path, int attempts, Action<int>? wait)
     {
+        wait ??= Thread.Sleep;
         string? error = null;
         for (var i = 0; i < attempts; i++)
         {
             try { return new(StoreReadStatus.Ok, null, File.ReadAllBytes(path), null); }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return new(StoreReadStatus.Missing, null, null, null); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error = ex.Message; if (i < attempts - 1) Thread.Sleep(40 << i); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error = ex.Message; if (i < attempts - 1) wait(40 << i); }
         }
         return new(StoreReadStatus.Unreadable, null, null, error);
     }
 
     public static StoreRead ReadText(string path) => ReadText(path, Attempts);
 
-    /// <summary>Three attempts, 120 ms in all, for a file that already couldn't be read: long enough for a virus scanner's lock, short enough to do on every save.</summary>
-    internal static StoreRead ReadTextBriefly(string path) => ReadText(path, 3);
-
-    private static StoreRead ReadText(string path, int attempts)
+    /// <summary>With another number of tries (three wait 120 ms in all, one doesn't wait) and, for tests, another way to wait between them.</summary>
+    internal static StoreRead ReadText(string path, int attempts, Action<int>? wait = null)
     {
-        var r = ReadBytes(path, attempts);
+        var r = ReadBytes(path, attempts, wait);
         return r.Status == StoreReadStatus.Ok ? r with { Text = new System.Text.UTF8Encoding(false).GetString(StripBom(r.Bytes!)) } : r;
     }
 

@@ -61,17 +61,38 @@ public sealed class SettingsFileInUseTests : IDisposable
     [Fact]
     public void A_change_made_during_a_short_lock_is_kept()
     {
-        JsonSettingsStore store;
-        using (Closed()) store = new JsonSettingsStore(Paths);
-
         var held = Closed();
-        var release = new Thread(() => { Thread.Sleep(50); held.Dispose(); });
-        release.Start();
-        try { store.Update(s => s.Theme = ThemeSetting.Dark); }
-        finally { release.Join(); }
+        var release = false;
+        JsonSettingsStore store;
+        try
+        {
+            store = new JsonSettingsStore(Paths, _ => { if (release) held.Dispose(); });
+            Assert.NotNull(store.LoadError);
+            release = true;   // the other program lets go while the change waits
+            store.Update(s => s.Theme = ThemeSetting.Dark);
+        }
+        finally { held.Dispose(); }
 
         var next = new JsonSettingsStore(Paths).Current;
         Assert.Equal(ThemeSetting.Dark, next.Theme);
         Assert.Equal(@"X:\MyLibrary", next.LibraryFolder);
+    }
+
+    [Fact]
+    public void A_series_of_changes_waits_for_a_locked_file_only_once_in_a_while()
+    {
+        var waits = 0;
+        var now = 1000L;
+        using (Closed())
+        {
+            var store = new JsonSettingsStore(Paths, _ => waits++, () => now);
+            waits = 0;
+            for (var i = 0; i < 20; i++) store.Update(s => s.HomeCity = "x");
+            Assert.Equal(2, waits);   // three tries, once
+            now += JsonSettingsStore.WaitAgainAfterMs;
+            store.Update(s => s.HomeCity = "y");
+            Assert.Equal(4, waits);
+        }
+        Assert.Equal(OldFile, File.ReadAllText(SettingsFile));
     }
 }
