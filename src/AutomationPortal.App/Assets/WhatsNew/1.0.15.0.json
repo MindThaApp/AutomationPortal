@@ -4,7 +4,8 @@
     "If the settings file is missing or damaged, your settings now come back from the backup.",
     "A damaged settings file is always copied before anything new is saved.",
     "Crash reports stay off when your choice can't be read, and Settings says why.",
-    "Turning crash reports off now stops reports that were still waiting to be sent."
+    "Turning crash reports off now stops reports that were still waiting to be sent.",
+    "\"Start with recommended settings\" in the welcome no longer turns crash reports back on after you turned them off."
   ],
   "cards": []
 }
