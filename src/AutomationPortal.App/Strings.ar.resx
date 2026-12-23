@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>كان ملف الإعدادات تالفاً أو مفقوداً ولم تتوفر نسخة احتياطية صالحة، لذلك بدأ التطبيق بالإعدادات الافتراضية.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>كان ملف الإعدادات تالفاً جزئياً. تم الاحتفاظ بنسخة منه، وتُستخدم الإعدادات التي أمكنت قراءتها.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>مرحبًا! دعنا نتولى الأعمال المملة عنك.</value>
   </data>

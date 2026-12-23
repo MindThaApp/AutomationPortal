@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>ไฟล์การตั้งค่าเสียหายหรือหายไป และไม่มีข้อมูลสำรองที่ใช้ได้ แอปจึงเริ่มต้นด้วยการตั้งค่าเริ่มต้น</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าเสียหายบางส่วน ระบบเก็บสำเนาไว้แล้ว และใช้การตั้งค่าที่อ่านได้</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>สวัสดี! มาจัดการเรื่องน่าเบื่อให้คุณกันเถอะ</value>
   </data>

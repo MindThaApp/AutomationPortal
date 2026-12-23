@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Berkas pengaturan rusak atau tidak ada dan tidak ada cadangan yang bisa dipakai, jadi app dimulai dengan pengaturan bawaan.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Berkas pengaturan rusak sebagian. Salinannya disimpan, dan pengaturan yang dapat dibaca digunakan.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Halo! Biar kami urus bagian yang membosankan untuk Anda.</value>
   </data>

@@ -71,7 +71,7 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
         canCopy = true;
         store.Update(s => s.ShowAdvancedActions = true);
         store.Update(s => s.HideStartHere = true);
-        Assert.Equal(text.EndsWith("fal", StringComparison.Ordinal) ? SettingsFileNotice.Defaults : SettingsFileNotice.None, store.Current.FileNotice);
+        Assert.Equal(text.EndsWith("fal", StringComparison.Ordinal) ? SettingsFileNotice.Defaults : SettingsFileNotice.DamagedInPart, store.Current.FileNotice);
         AssertBytesAreKept(Raw(text));
         var next = new JsonSettingsStore(Paths).Current;
         Assert.Equal(ThemeSetting.Dark, next.Theme);
@@ -108,10 +108,71 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
         var said = new System.Collections.Concurrent.ConcurrentQueue<string>();
         void Listen(string message, Exception? ex) => said.Enqueue(message + ex);
         StoreDiagnostics.Error += Listen;
-        try { Assert.Equal("Zzyzx", new JsonSettingsStore(Paths).Current.HomeCity); }
+        JsonSettingsStore store;
+        try { store = new JsonSettingsStore(Paths); }
         finally { StoreDiagnostics.Error -= Listen; }
-        Assert.Contains(said, m => m.Contains("aren't UTF-8"));   // other tests may report at the same time
-        Assert.DoesNotContain(said, m => m.Contains("Zzyzx"));
+        Assert.Equal("Zzyzx", store.Current.HomeCity);
+        Assert.Equal(SettingsFileNotice.DamagedInPart, store.Current.FileNotice);   // the user's line, in their language
+        Assert.Contains("aren't UTF-8", store.LoadError);
+        Assert.Contains("Crash reports are off", store.LoadError);
+        Assert.DoesNotContain("Zzyzx", store.LoadError);
+        Assert.DoesNotContain(said, m => m.Contains("Zzyzx") || m.Contains("aren't UTF-8"));   // the English detail is for the log only
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("false")]
+    public void A_bad_byte_elsewhere_is_damage_too_and_never_reaches_the_backup(string stored)
+    {
+        var damaged = Raw("{\"crashReportsChoice\":" + stored + ",\"homeCity\":\"M\u00FFnchen\",\"theme\":\"dark\",\"settingsVersion\":1}");
+        var good = Raw("{\"crashReportsChoice\":true,\"homeCity\":\"Zzyzx\",\"settingsVersion\":1}");
+        File.WriteAllBytes(SettingsFile, damaged);
+        File.WriteAllBytes(SettingsFile + ".bak", good);
+        var store = new JsonSettingsStore(Paths);
+        Assert.Equal(SettingsFileNotice.DamagedInPart, store.Current.FileNotice);
+        Assert.Contains("aren't UTF-8", store.LoadError);
+        Assert.DoesNotContain("reports are off", store.LoadError);
+
+        store.Update(s => s.HideStartHere = true);
+        Assert.Equal(good, File.ReadAllBytes(SettingsFile + ".bak"));   // the first save leaves the backup alone
+        var first = File.ReadAllBytes(SettingsFile);
+        store.Update(s => s.KeepRunningInTray = false);
+        Assert.Equal(first, File.ReadAllBytes(SettingsFile + ".bak"));   // the second one puts the file that was written and read back there
+        Assert.Equal(damaged, File.ReadAllBytes(Assert.Single(Directory.GetFiles(Paths.RoamingRoot, "settings.json.corrupt-*"))));
+        foreach (var s in new[] { store.Current, new JsonSettingsStore(Paths).Current })
+        {
+            Assert.Equal(stored == "true", s.CrashReportsChoice);
+            Assert.Equal(stored == "true", s.SendCrashReports);
+            Assert.False(s.CrashChoiceLost);
+            Assert.Equal(ThemeSetting.Dark, s.Theme);
+            Assert.True(s.HideStartHere);
+        }
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("false")]
+    public void A_bad_byte_elsewhere_without_a_copy_writes_nothing_and_keeps_the_choice(string stored)
+    {
+        var damaged = Raw("{\"crashReportsChoice\":" + stored + ",\"homeCity\":\"M\u00FFnchen\",\"settingsVersion\":1}");
+        File.WriteAllBytes(SettingsFile, damaged);
+        var canCopy = false;
+        var store = new JsonSettingsStore(Paths, null, null, (path, bytes) => canCopy && StoreFile.KeepCopy(path, bytes));
+        Assert.Equal(SettingsFileNotice.NotSaved, store.Current.FileNotice);
+        var decided = new List<bool>();
+        store.CrashReportsDecided += decided.Add;
+        store.Update(s => s.HideStartHere = true);
+        Assert.Equal(damaged, File.ReadAllBytes(SettingsFile));
+        canCopy = true;
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+
+        Assert.All(decided, on => Assert.Equal(stored == "true", on));   // reading the file again changes nothing about reports
+        Assert.Equal(stored == "true", store.Current.SendCrashReports);
+        AssertBytesAreKept(damaged);
+        var next = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(stored == "true", next.SendCrashReports);
+        Assert.True(next.HideStartHere);
+        Assert.Equal(ThemeSetting.Dark, next.Theme);
     }
 
     [Fact]

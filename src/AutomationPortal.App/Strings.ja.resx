@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>設定ファイルが破損しているか見つからず、使用できるバックアップもなかったため、アプリは既定の設定で起動しました。</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>設定ファイルの一部が破損していました。コピーを保管し、読み取れた設定を使用しています。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>こんにちは! 面倒な作業はおまかせください。</value>
   </data>

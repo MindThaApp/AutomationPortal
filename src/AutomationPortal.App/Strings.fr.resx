@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Le fichier de paramètres était endommagé ou absent et il n’y avait pas de sauvegarde utilisable ; l’app a donc démarré avec les paramètres par défaut.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Le fichier de paramètres était en partie endommagé. Une copie a été conservée et les paramètres lisibles sont utilisés.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Bonjour ! Laissez-nous faire les tâches ennuyeuses.</value>
   </data>

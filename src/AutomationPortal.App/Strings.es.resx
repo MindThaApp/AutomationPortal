@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>El archivo de ajustes estaba dañado o no existía y no había una copia de seguridad utilizable, así que la app se inició con los ajustes predeterminados.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>El archivo de ajustes estaba dañado en parte. Se guardó una copia y se usan los ajustes que se pudieron leer.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>¡Hola! Nos encargamos de lo aburrido por usted.</value>
   </data>

@@ -470,5 +470,6 @@ AutomationPortal.Core.SettingsFileNotice.DamagedFromBackup = 3 -> AutomationPort
 AutomationPortal.Core.SettingsFileNotice.NotSavedFromBackup = 4 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.SettingsFileNotice.CantOpen = 5 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.SettingsFileNotice.Defaults = 6 -> AutomationPortal.Core.SettingsFileNotice
+AutomationPortal.Core.SettingsFileNotice.DamagedInPart = 7 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.JsonSettingsStore.CrashReportsDecided -> System.Action<bool>
 AutomationPortal.Core.JsonSettingsStore.SaveWaiting() -> bool

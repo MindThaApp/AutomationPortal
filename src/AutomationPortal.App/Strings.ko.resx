@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>설정 파일이 손상되었거나 없고 사용할 수 있는 백업도 없어서 앱이 기본 설정으로 시작되었습니다.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>설정 파일의 일부가 손상되었습니다. 사본을 보관했으며 읽을 수 있는 설정을 사용합니다.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>안녕하세요! 번거로운 일은 저희가 대신할게요.</value>
   </data>

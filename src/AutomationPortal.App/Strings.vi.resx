@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Tệp cài đặt bị hỏng hoặc bị thiếu và không có bản sao lưu dùng được nên ứng dụng đã khởi động với cài đặt mặc định.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Tệp cài đặt bị hỏng một phần. Một bản sao đã được giữ lại và các cài đặt đọc được đang được sử dụng.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Xin chào! Hãy để chúng tôi lo những việc nhàm chán cho bạn.</value>
   </data>

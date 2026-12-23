@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>设置文件已损坏或缺失，且没有可用的备份，因此应用以默认设置启动。</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>设置文件部分损坏。已保留其副本，并使用能够读取的设置。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！枯燥的事交给我们来做。</value>
   </data>

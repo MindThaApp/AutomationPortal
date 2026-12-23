@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Het instellingenbestand was beschadigd of ontbrak en er was geen bruikbare back-up, dus de app is met de standaardinstellingen gestart.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Het instellingenbestand was gedeeltelijk beschadigd. Er is een kopie bewaard en de leesbare instellingen worden gebruikt.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Laten we de saaie dingen voor je doen.</value>
   </data>

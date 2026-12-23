@@ -13,6 +13,7 @@ public static class SettingsFileLine
         SettingsFileNotice.NotSavedFromBackup => Strings.Get("SettingsPage_File_NotSavedFromBackup"),
         SettingsFileNotice.CantOpen => Strings.Get("SettingsPage_File_CantOpen"),
         SettingsFileNotice.Defaults => Strings.Get("SettingsPage_File_Defaults"),
+        SettingsFileNotice.DamagedInPart => Strings.Get("SettingsPage_File_DamagedInPart"),
         _ => null,
     };
 }

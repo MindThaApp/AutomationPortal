@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Ayar dosyası bozuk veya eksikti ve kullanılabilir bir yedek yoktu, bu yüzden uygulama varsayılan ayarlarla başlatıldı.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Ayar dosyası kısmen bozuktu. Bir kopyası saklandı ve okunabilen ayarlar kullanılıyor.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Merhaba! Sıkıcı kısımları sizin yerinize yapalım.</value>
   </data>

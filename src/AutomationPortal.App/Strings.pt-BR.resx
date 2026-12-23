@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>O arquivo de configurações estava danificado ou ausente e não havia um backup utilizável, por isso o app foi iniciado com as configurações padrão.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>O arquivo de configurações estava parcialmente danificado. Uma cópia foi mantida, e as configurações que puderam ser lidas estão em uso.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Olá! Vamos cuidar das partes chatas para você.</value>
   </data>

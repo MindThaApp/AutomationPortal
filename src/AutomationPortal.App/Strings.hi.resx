@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल क्षतिग्रस्त थी या मौजूद नहीं थी और कोई उपयोगी बैकअप नहीं था, इसलिए ऐप डिफ़ॉल्ट सेटिंग्स के साथ शुरू हुआ।</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>सेटिंग्स फ़ाइल आंशिक रूप से क्षतिग्रस्त थी। उसकी एक कॉपी रख ली गई है और जो सेटिंग्स पढ़ी जा सकीं, वे इस्तेमाल हो रही हैं।</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>नमस्ते! उबाऊ हिस्से आपके लिए हम करते हैं।</value>
   </data>

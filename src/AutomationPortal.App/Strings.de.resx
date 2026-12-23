@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Die Einstellungsdatei war beschädigt oder fehlte und es gab keine brauchbare Sicherung, deshalb ist die App mit Standardeinstellungen gestartet.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Die Einstellungsdatei war teilweise beschädigt. Eine Kopie wurde aufbewahrt, und die lesbaren Einstellungen werden verwendet.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Wir übernehmen die langweiligen Teile für Sie.</value>
   </data>

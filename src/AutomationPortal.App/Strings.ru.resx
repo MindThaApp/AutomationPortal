@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Файл настроек был повреждён или отсутствовал, а пригодной резервной копии не было, поэтому приложение запустилось с настройками по умолчанию.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Файл настроек был частично повреждён. Его копия сохранена, и используются настройки, которые удалось прочитать.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Здравствуйте! Давайте возьмём на себя рутину.</value>
   </data>

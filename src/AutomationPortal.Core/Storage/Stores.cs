@@ -247,12 +247,15 @@ public sealed class JsonSettingsStore : ISettingsStore
                 try
                 {
                     var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? throw new JsonException("The file holds no settings.");
-                    if (loaded.CrashReportsChoice is null && !System.Text.Unicode.Utf8.IsValid(r.Bytes))
+                    if (!System.Text.Unicode.Utf8.IsValid(r.Bytes))
                     {
-                        // Bytes that aren't text may have been the name of the choice, so "never chose" can't be trusted. The rest is used as read.
+                        // Damaged, although the rest can be used as read. Bytes that aren't text may have been the name of the choice for crash
+                        // reports, so "never chose" can't be trusted; a choice that is there counts.
                         var copy = KeepDamaged(r, loaded);
-                        StoreDiagnostics.Report("settings.json is damaged (it holds bytes that aren't UTF-8 text). The settings that could be read are used, and crash reports are off. " + copy);
-                        loaded.CrashChoiceLost = true;
+                        if (!HasNoCopy(loaded)) loaded.FileNotice = SettingsFileNotice.DamagedInPart;
+                        if (loaded.CrashReportsChoice is null) loaded.CrashChoiceLost = true;
+                        LoadError = "settings.json is damaged (it holds bytes that aren't UTF-8 text). The settings that could be read are used. "
+                            + (loaded.CrashChoiceLost ? "Crash reports are off until the user chooses again. " : "The choice for crash reports could be read and still counts. ") + copy;
                     }
                     if (loaded.CrashChoiceLost)
                     {
@@ -372,14 +375,15 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// Loads settings.json again and makes the waiting changes on what it holds. False when it is still locked: then everything stays as it is.
     /// The choice couldn't be read before, so reading it now doesn't turn crash reports on: only the user's own choice, which is then among
     /// those changes, does that in this run. A stored "off" is a plain off. A stored "on" stays in the file and counts from the next start.
-    /// After a start with a locked file they stay off until the next start.
+    /// After a start with a locked file they stay off until the next start. Reports that are on already, because the choice in a damaged file
+    /// could be read, stay on.
     /// </summary>
     private bool ReadAgain(Reading how)
     {
         var again = Load(how);
         if (_found == Found.Locked) return false;
         if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
-        else if (again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: not false }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
+        else if (!_current.SendCrashReports && again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: not false }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
         foreach (var change in _waiting)
         {
             try { change(again); }

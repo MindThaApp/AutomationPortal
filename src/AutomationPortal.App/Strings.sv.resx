@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Inställningsfilen var skadad eller saknades och det fanns ingen användbar säkerhetskopia, så appen startade med standardinställningar.</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>Inställningsfilen var delvis skadad. En kopia har sparats och de inställningar som gick att läsa används.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hej! Låt oss ta hand om de tråkiga delarna åt dig.</value>
   </data>

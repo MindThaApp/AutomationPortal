@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>設定檔已損毀或遺失，且沒有可用的備份，因此應用程式以預設設定啟動。</value>
   </data>
+  <data name="SettingsPage_File_DamagedInPart" xml:space="preserve">
+    <value>設定檔部分損毀。已保留其副本，並使用能夠讀取的設定。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！讓我們替你處理那些無聊的事。</value>
   </data>

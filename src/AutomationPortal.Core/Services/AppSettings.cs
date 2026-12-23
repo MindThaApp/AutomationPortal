@@ -32,6 +32,8 @@ public enum SettingsFileNotice
     CantOpen,
     /// <summary>settings.json was damaged (a copy was kept) or missing, and there was no usable backup: the run began with defaults.</summary>
     Defaults,
+    /// <summary>settings.json held bytes that aren't text (a copy was kept), and the settings that could be read are used.</summary>
+    DamagedInPart,
 }
 
 /// <summary>Persisted app settings (settings.json). The AI key lives in <see cref="ISecretStore"/> as "ai.apiKey", not here.</summary>
