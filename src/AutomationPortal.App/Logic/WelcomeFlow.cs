@@ -56,9 +56,17 @@ public sealed class WelcomeFlow
         }
     }
 
-    /// <summary>The same for the app's settings. Does nothing while the stored choice sits in a file that couldn't be opened.</summary>
+    /// <summary>
+    /// The same for the app's settings. Off reaches the reporter before the settings are touched, because even reading them waits while a save
+    /// is running. Otherwise it does nothing while the stored choice sits in a file that couldn't be opened.
+    /// </summary>
     public static void SaveCrashChoice(ISettingsStore settings, bool on, Action<bool>? applyToReporter, Action<Exception>? saveFailed)
     {
+        if (!on)
+        {
+            applyToReporter?.Invoke(false);
+            applyToReporter = null;   // told already
+        }
         if (settings.Current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) return;
         SaveCrashChoice(on, v => settings.Update(s => s.SendCrashReports = v), applyToReporter, saveFailed);
     }
