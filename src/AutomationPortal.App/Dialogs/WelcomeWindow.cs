@@ -163,7 +163,11 @@ public sealed class WelcomeWindow : FluentWindow
 
         // Esc always means Skip, even while a text box has the focus.
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Finish(false); e.Handled = true; } };
-        Closed += (_, _) => { if (_decidesCrash) SaveCrashChoice(); _closed.TrySetResult(_finished && _accepted); };
+        Closed += (_, _) =>
+        {
+            try { if (_decidesCrash) SaveCrashChoice(); }
+            finally { _closed.TrySetResult(_finished && _accepted); }   // whoever waits for the welcome goes on whatever happens above
+        };
         Loaded += (_, _) => ShowStep(null);
         DialogMotion.Attach(this);
     }
