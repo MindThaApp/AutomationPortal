@@ -9,6 +9,14 @@ namespace AutomationPortal.Actions.Documents.Tests;
 /// </summary>
 public class RealRecycleTests
 {
+    /// <summary>Goes to the real shell instead of the test run's own bin.</summary>
+    private static ShellRecycle.Outcome RealTry(string path)
+    {
+        RecycleBin.TestSendGuarded.Value = p => ShellRecycle.Send(p);
+        try { return RecycleBin.Try(path).Outcome; }
+        finally { RecycleBin.TestSendGuarded.Value = null; }
+    }
+
     [RealBinFact]
     public void AFileAReadOnlyFileAndAFolderAreConfirmedInTheBin()
     {
@@ -20,7 +28,7 @@ public class RealRecycleTests
         File.SetAttributes(inner, FileAttributes.ReadOnly);
         foreach (var path in new[] { file, readOnly, Path.Combine(d.Path, "folder") })
         {
-            Assert.Equal(ShellRecycle.Outcome.Recycled, RecycleBin.Try(path).Outcome);
+            Assert.Equal(ShellRecycle.Outcome.Recycled, RealTry(path));
             Assert.False(File.Exists(path) || Directory.Exists(path));
         }
     }
@@ -33,14 +41,14 @@ public class RealRecycleTests
         var other = d.File("folder/other.txt", "y");
         using (new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            Assert.Equal(ShellRecycle.Outcome.Failed, RecycleBin.Try(file).Outcome);
-            Assert.Equal(ShellRecycle.Outcome.Failed, RecycleBin.Try(Path.Combine(d.Path, "folder")).Outcome);
+            Assert.Equal(ShellRecycle.Outcome.Failed, RealTry(file));
+            Assert.Equal(ShellRecycle.Outcome.Failed, RealTry(Path.Combine(d.Path, "folder")));
         }
         Assert.Equal("x", File.ReadAllText(file));
         Assert.Equal("y", File.ReadAllText(other));
     }
 
-    [RealBinFact]
+    [RealBinFact(changesThePc: false)]
     public void ThisPcsOwnDriveCountsAndANetworkPathDoesNot()
     {
         using var d = new TempDir();
@@ -83,8 +91,16 @@ public class RealRecycleTests
 /// <summary>A fact that runs only when Windows says the temp folder's drive has a Recycle Bin that takes a small file.</summary>
 public sealed class RealBinFact : FactAttribute
 {
-    public RealBinFact()
+    /// <summary>Set to 1 to run the tests that put small files in the real Recycle Bin or make a drive letter for a moment.</summary>
+    public const string OptIn = "AUTOMATIONPORTAL_TEST_REAL_BIN";
+
+    public RealBinFact(bool changesThePc = true)
     {
+        if (changesThePc && Environment.GetEnvironmentVariable(OptIn) != "1")
+        {
+            Skip = $"Changes the real Recycle Bin or drive letters. Set {OptIn}=1 to run it.";
+            return;
+        }
         var why = RecycleBin.Reason(RecycleBin.CheckItem(Path.Combine(Path.GetTempPath(), "automationportal-bin-check.txt")));
         if (why is not null) Skip = $"Needs a Recycle Bin on the temp folder's drive, but {why}.";
     }

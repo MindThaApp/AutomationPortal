@@ -38,6 +38,7 @@ public sealed class SetThemeAction : ShortcutAction
         var apply = await ctx.GetChoiceAsync("apply", "both");
         var light = await Task.Run(() =>
         {
+            RealDataGuard.Check("the real Windows colour settings");
             using var key = Registry.CurrentUser.OpenSubKey(PersonalizeKey, writable: true)
                             ?? throw new ActionException(Strings.Get("SetThemeAction_Error_Couldn_T_Open_The_Windows_Colour"));
             var appsLight = Convert.ToInt32(key.GetValue("AppsUseLightTheme", 1)) != 0;
@@ -76,6 +77,7 @@ public sealed class SetWallpaperAction : ShortcutAction
     public override async Task<ContentValue> RunAsync(ActionContext ctx)
     {
         TestRootGuard.BlockSystemChange("changing the wallpaper");
+        RealDataGuard.Check("the real wallpaper");
         var files = await ctx.GetFilesAsync("image");
         var file = files.FirstOrDefault() ?? throw new ActionException(Strings.Get("SetWallpaperAction_Error_Choose_A_Picture_To_Use"));
         if (!file.Exists) throw new ActionException(Strings.Format("SetWallpaperAction_Error_Couldn_T_Find_The_Picture_0", file.FullName));

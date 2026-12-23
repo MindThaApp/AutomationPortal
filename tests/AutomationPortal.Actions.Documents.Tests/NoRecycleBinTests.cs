@@ -329,6 +329,7 @@ public class RealShellRecycleTests
         Assert.True(File.Exists(unc), unc);
         RecycleBin.TestDriveHasBin.Value = _ => true;
         RecycleBin.TestBinSettings.Value = _ => new RecycleBin.BinSettings(false, 100 * MB);
+        RecycleBin.TestSendGuarded.Value = p => ShellRecycle.Send(p);   // the real shell, which refuses this one
         try
         {
             Assert.Equal(ShellRecycle.Outcome.WouldBePermanent, ShellRecycle.Send(RecycleBin.ShellPath(unc)));
@@ -343,6 +344,7 @@ public class RealShellRecycleTests
         {
             RecycleBin.TestDriveHasBin.Value = null;
             RecycleBin.TestBinSettings.Value = null;
+            RecycleBin.TestSendGuarded.Value = null;
         }
     }
 

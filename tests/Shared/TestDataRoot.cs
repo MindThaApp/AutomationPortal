@@ -26,6 +26,25 @@ internal static class TestDataRoot
             try { if (Directory.Exists(Folder)) Directory.Delete(Folder, recursive: true); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         };
+        RemoveOldRunFolders();
+    }
+
+    /// <summary>Folders an earlier run couldn't remove (a font still in use, a read-only file): only this class's own names, and only after a day.</summary>
+    private static void RemoveOldRunFolders()
+    {
+        try
+        {
+            var parent = new DirectoryInfo(Path.GetDirectoryName(Folder)!);
+            if (!parent.Exists) return;
+            foreach (var old in parent.GetDirectories("run-*"))
+            {
+                if (!Guid.TryParseExact(old.Name[4..], "N", out _) || (old.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                if (DateTime.UtcNow - old.LastWriteTimeUtc < TimeSpan.FromDays(1)) continue;
+                try { old.Delete(recursive: true); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 }
 
