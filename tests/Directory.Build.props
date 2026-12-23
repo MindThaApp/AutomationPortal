@@ -4,5 +4,11 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Shared\TestDataRoot.cs" Link="Shared\TestDataRoot.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared\RealSessionFact.cs" Link="Shared\RealSessionFact.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\Refusals.cs" Link="Shared\Refusals.cs" />
+    <!-- Fails the run when the guard refused something no test expected. -->
+    <AssemblyAttribute Include="Xunit.TestFrameworkAttribute">
+      <_Parameter1>AutomationPortal.TestSupport.GuardedTestFramework</_Parameter1>
+      <_Parameter2>$(AssemblyName)</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 </Project>

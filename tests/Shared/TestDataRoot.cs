@@ -26,6 +26,7 @@ internal static class TestDataRoot
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA", "1");
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT", Folder);
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_LOG", Path.Combine(Folder, "app.log"));
+        Refusals.Watch();
         Directory.CreateDirectory(Folder);
         _lock = HoldLock(Folder);
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
@@ -76,6 +77,9 @@ internal static class TestDataRoot
 
 public class TestDataRootTests
 {
+    [Fact]
+    public void A_refusal_that_no_test_expected_fails_this_run() => Assert.True(GuardedTestFramework.IsRunning);
+
     [Fact]
     public void This_test_project_runs_with_a_temp_data_root_and_the_guard_on()
     {

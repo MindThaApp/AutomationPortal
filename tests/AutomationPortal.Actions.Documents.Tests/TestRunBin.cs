@@ -39,15 +39,15 @@ public class TestRunBinTests
     {
         using var d = new TempDir();
         var file = d.File("stays.txt", "x");
-        Assert.Throws<RealDataAccessException>(() => ShellRecycle.Send(file));
+        Refusals.Throws<RealDataAccessException>(() => ShellRecycle.Send(file));
         Assert.True(File.Exists(file));
     }
 
     [Fact]
     public void The_real_user_folders_throw_without_a_test_root()
     {
-        Assert.Throws<RealDataAccessException>(() => Folders.Downloads());
-        Assert.Throws<RealDataAccessException>(() => Folders.OneDrive());
-        Assert.Throws<RealDataAccessException>(() => Folders.NotesFolder());
+        Refusals.Throws<RealDataAccessException>(() => Folders.Downloads());
+        Refusals.Throws<RealDataAccessException>(() => Folders.OneDrive());
+        Refusals.Throws<RealDataAccessException>(() => Folders.NotesFolder());
     }
 }

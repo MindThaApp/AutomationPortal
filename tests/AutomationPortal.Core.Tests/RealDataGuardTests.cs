@@ -1,6 +1,7 @@
 using AutomationPortal.Core;
 using AutomationPortal.Core.Testing;
 using Xunit;
+using AutomationPortal.TestSupport;
 
 namespace AutomationPortal.Core.Tests;
 
@@ -17,18 +18,18 @@ public sealed class RealDataGuardTests : IDisposable
     public void The_real_folders_throw_and_say_what_to_do()
     {
         Assert.True(RealDataGuard.IsOn);   // checked first: without the guard the next line would open the real folders
-        var ex = Assert.Throws<RealDataAccessException>(() => AutomationPortalPaths.Default);
+        var ex = Refusals.Throws<RealDataAccessException>(() => AutomationPortalPaths.Default);
         Assert.Contains(RealDataGuard.EnvVar, ex.Message);
         Assert.Contains("ForRoot", ex.Message);
-        Assert.Throws<RealDataAccessException>(() => AutomationPortalPaths.Default);   // the refusal is not cached as a success
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths());
+        Refusals.Throws<RealDataAccessException>(() => AutomationPortalPaths.Default);   // the refusal is not cached as a success
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths());
     }
 
     [Fact]
     public void One_missing_root_is_enough_to_throw()
     {
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(roamingRoot: Path.Combine(_root, "r")));
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(localRoot: Path.Combine(_root, "l")));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(roamingRoot: Path.Combine(_root, "r")));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(localRoot: Path.Combine(_root, "l")));
         Assert.False(Directory.Exists(_root));
     }
 
@@ -41,10 +42,10 @@ public sealed class RealDataGuardTests : IDisposable
         var temp = Path.Combine(_root, "x");
         var roaming = Real(Environment.SpecialFolder.ApplicationData, name);
         var local = Real(Environment.SpecialFolder.LocalApplicationData, name);
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(roaming, temp));
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, local));
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, temp, null, roaming, null));
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, temp, roaming));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(roaming, temp));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, local));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, temp, null, roaming, null));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, temp, roaming));
     }
 
     [Fact]
@@ -58,7 +59,7 @@ public sealed class RealDataGuardTests : IDisposable
         File.WriteAllText(Path.Combine(oldRoaming, "settings.json"), "{}");
         Directory.SetLastWriteTimeUtc(leftover, DateTime.UtcNow.AddDays(-2));
 
-        Assert.Throws<RealDataAccessException>(() => new AutomationPortalPaths(newRoaming, null, null, oldRoaming, null));
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(newRoaming, null, null, oldRoaming, null));
 
         Assert.False(Directory.Exists(newRoaming));
         Assert.True(Directory.Exists(leftover));
@@ -68,7 +69,7 @@ public sealed class RealDataGuardTests : IDisposable
     public void Services_only_ask_for_the_real_folders_when_no_paths_were_given()
     {
         var services = new AutomationPortalServices();
-        Assert.Throws<RealDataAccessException>(() => services.Paths);
+        Refusals.Throws<RealDataAccessException>(() => services.Paths);
 
         services.Paths = AutomationPortalPaths.ForRoot(_root);
         Assert.StartsWith(_root, services.Paths.LocalRoot);

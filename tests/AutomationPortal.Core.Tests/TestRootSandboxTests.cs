@@ -1,5 +1,6 @@
 using AutomationPortal.Core;
 using Xunit;
+using AutomationPortal.TestSupport;
 
 namespace AutomationPortal.Core.Tests;
 
@@ -46,7 +47,7 @@ public sealed class TestRootSandboxTests : IDisposable
     {
         Assert.Null(UserFolders.Map("documents"));
         foreach (var folder in new Func<string>[] { UserFolders.Desktop, UserFolders.Documents, UserFolders.Pictures, UserFolders.Music, UserFolders.Videos, UserFolders.Home, UserFolders.RoamingAppData })
-            Assert.Throws<RealDataAccessException>(() => folder());
+            Refusals.Throws<RealDataAccessException>(() => folder());
         Assert.Equal(Path.Combine(Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT")!, "temp"), UserFolders.TempPath());
         Assert.True(UserFolders.IsInsideRoot(@"C:\anywhere"));
     }

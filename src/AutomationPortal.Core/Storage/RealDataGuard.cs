@@ -14,10 +14,19 @@ public static class RealDataGuard
 
     internal static bool IsSet(string? value) => value == "1";
 
+    /// <summary>AppDomain data slot for an <see cref="Action{T}"/> that is told about every refusal, also one the caller then swallows. Test runs count them there.</summary>
+    internal const string RefusedSlot = "AutomationPortal.RealDataRefused";
+
+    private static RealDataAccessException Refuse(string what)
+    {
+        (AppDomain.CurrentDomain.GetData(RefusedSlot) as Action<string>)?.Invoke(what);
+        return new RealDataAccessException(what);
+    }
+
     /// <summary>Throws when the guard is on. <paramref name="what"/> completes "This run may not use …".</summary>
     public static void Check(string what)
     {
-        if (IsOn) throw new RealDataAccessException(what);
+        if (IsOn) throw Refuse(what);
     }
 
     /// <summary>Throws when the guard is on and <paramref name="path"/> is one of the real data folders (current or from before the rename), or inside one.</summary>
@@ -35,7 +44,7 @@ public static class RealDataGuard
             {
                 var real = Path.Combine(folder, name);
                 if (full.Equals(real, StringComparison.OrdinalIgnoreCase) || full.StartsWith(real + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-                    throw new RealDataAccessException($"the real data folder \"{real}\"");
+                    throw Refuse($"the real data folder \"{real}\"");
             }
         }
     }
