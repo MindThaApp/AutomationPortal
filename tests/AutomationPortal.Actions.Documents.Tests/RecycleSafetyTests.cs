@@ -154,6 +154,54 @@ public class RecycleSafetyTests
         Assert.Equal("keep", File.ReadAllText(file));
     }
 
+    private const long GB = 1024 * MB;
+
+    // policy off, policy percent, key exists, NukeOnDelete, MaxCapacity (MB), volume size -> deletes right away, capacity
+    [Theory]
+    [InlineData(null, null, false, null, null, 200 * GB, false, 10 * GB)]        // nothing saved yet: on, with a twentieth of the volume
+    [InlineData(0, null, false, null, null, 200 * GB, false, 10 * GB)]
+    [InlineData(null, null, true, 0, 3000, 200 * GB, false, 3000 * MB)]         // saved: on
+    [InlineData(null, null, true, 0, null, 200 * GB, false, null)]
+    [InlineData(null, null, true, 1, 3000, 200 * GB, true, null)]               // saved: "Don't move files to the Recycle Bin"
+    [InlineData(null, null, true, null, 3000, 200 * GB, null, null)]            // saved, but not in a way that can be read
+    [InlineData(null, null, false, null, null, null, false, null)]              // nothing saved and the size isn't known
+    [InlineData(1, null, false, null, null, 200 * GB, true, null)]              // the policy wins over both
+    [InlineData(1, null, true, 0, 3000, 200 * GB, true, null)]
+    [InlineData(null, 1, false, null, null, 200 * GB, false, 2 * GB)]
+    [InlineData(null, 1, true, 0, 3000, 200 * GB, false, 2 * GB)]
+    [InlineData(null, 50, false, null, null, 200 * GB, false, 10 * GB)]         // a policy never makes it bigger
+    [InlineData(null, 1, true, 0, 3000, null, false, null)]                     // a share of an unknown size
+    public void TheBinSettingsFollowThePolicyThenWhatIsSavedThenTheWindowsDefault(int? policyOff, int? policyPercent, bool exists, int? nuke, int? maxMb,
+        long? volumeBytes, bool? rightAway, long? capacity)
+    {
+        var settings = RecycleBin.Decide(policyOff, policyPercent, new RecycleBin.SavedBin(exists, nuke, maxMb), volumeBytes);
+        Assert.Equal(rightAway, settings.DeletesRightAway);
+        // The percentages are rounded down to whole hundredths of the volume.
+        if (capacity is { } bytes) Assert.InRange(settings.CapacityBytes!.Value, bytes - 100, bytes); else Assert.Null(settings.CapacityBytes);
+    }
+
+    [Fact]
+    public void AVolumeWithoutSavedSettingsTakesASmallFileAndRefusesABigOne()
+    {
+        var settings = RecycleBin.Decide(null, null, RecycleBin.ReadSaved(() => null), 200 * GB);
+        Assert.Equal(RecycleBin.BinCheck.Fits, RecycleBin.Check(true, settings, 1 * GB));
+        Assert.Equal(RecycleBin.BinCheck.TooBig, RecycleBin.Check(true, settings, 11 * GB));
+    }
+
+    [Fact]
+    public void SettingsThatCantBeReadAndAnUnknownVolumeStayUnknown()
+    {
+        foreach (var error in new Exception[] { new System.Security.SecurityException(), new UnauthorizedAccessException(), new IOException() })
+        {
+            var saved = RecycleBin.ReadSaved(() => throw error);
+            Assert.Null(saved);
+            Assert.Equal(RecycleBin.BinCheck.Unknown, RecycleBin.Check(true, RecycleBin.Decide(null, 10, saved, 200 * GB), 1));
+        }
+        // no volume: nothing is known about it but the policy
+        Assert.Equal(RecycleBin.BinCheck.Unknown, RecycleBin.Check(true, RecycleBin.Decide(null, null, null, null), 1));
+        Assert.Equal(RecycleBin.BinCheck.DeletesRightAway, RecycleBin.Check(true, RecycleBin.Decide(1, null, null, null), 1));
+    }
+
     [Theory]
     [InlineData(259, false, true)]
     [InlineData(260, false, false)]

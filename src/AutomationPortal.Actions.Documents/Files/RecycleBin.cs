@@ -246,27 +246,62 @@ internal static class RecycleBin
 
     /// <summary>
     /// The bin settings Windows keeps per volume (Recycle Bin properties: "Custom size" and "Don't move files to the Recycle
-    /// Bin"), with the group policies that override them. A volume without saved settings counts as unknown.
+    /// Bin"), with the group policies that override them. See <see cref="Decide"/>.
     /// </summary>
     internal static BinSettings ReadBinSettings(string path)
     {
         try
         {
-            if (PolicyNumber("NoRecycleFiles") is 1) return new BinSettings(true, null);
-            if (RealVolume(path) is not { } name) return default;   // \\?\Volume{guid}\
-            var open = name.IndexOf('{');
-            var close = name.IndexOf('}');
-            if (open < 0 || close < open) return default;
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(VolumesKey + name[open..(close + 1)]);
-            if (key?.GetValue("NukeOnDelete") is not int nuke) return default;
-            if (nuke != 0) return new BinSettings(true, null);
-            long? capacity = key.GetValue("MaxCapacity") is int mb ? (uint)mb * MegaByte : null;
-            if (PolicyNumber("RecycleBinSize") is >= 0 and <= 100 and var percent
-                && GetDiskFreeSpaceExW(name, out _, out var total, out _))
-                capacity = Math.Min(capacity ?? long.MaxValue, (long)(total / 100 * (ulong)percent));
-            return new BinSettings(false, capacity);
+            var policyOff = PolicyNumber("NoRecycleFiles");
+            var volume = RealVolume(path);   // \\?\Volume{guid}\
+            var open = volume?.IndexOf('{') ?? -1;
+            var close = volume?.IndexOf('}') ?? -1;
+            if (volume is null || open < 0 || close < open) return Decide(policyOff, null, null, null);
+            var saved = ReadSaved(() => Microsoft.Win32.Registry.CurrentUser.OpenSubKey(VolumesKey + volume[open..(close + 1)]));
+            return Decide(policyOff, PolicyNumber("RecycleBinSize"), saved,
+                GetDiskFreeSpaceExW(volume, out _, out var total, out _) ? (long)Math.Min(total, long.MaxValue) : null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException) { return default; }
+    }
+
+    /// <summary>What Windows has saved for the bin of one volume; <see cref="Exists"/> is false when it has saved nothing yet.</summary>
+    internal readonly record struct SavedBin(bool Exists, int? NukeOnDelete = null, int? MaxCapacityMb = null);
+
+    /// <summary>
+    /// Until Windows saves settings for a volume (a new Windows profile, a new drive), its bin works with the Windows defaults: it is
+    /// on, and takes between a tenth (small volumes) and a twentieth (big ones). The lowest share is used here for all of them.
+    /// </summary>
+    internal const int DefaultPercent = 5;
+
+    /// <summary>Reads the saved settings of a volume. Null when they are there but can't be read; a missing key is a certain answer.</summary>
+    /// <param name="open">Opens the key of the volume; null when there is none.</param>
+    internal static SavedBin? ReadSaved(Func<Microsoft.Win32.RegistryKey?> open)
+    {
+        try
+        {
+            using var key = open();
+            return key is null ? new SavedBin(false) : new SavedBin(true, key.GetValue("NukeOnDelete") as int?, key.GetValue("MaxCapacity") as int?);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { return null; }
+    }
+
+    /// <summary>
+    /// Policies win over what is saved, and what is saved wins over the Windows defaults. A null anywhere it matters (an unknown
+    /// volume, settings that are there but can't be read) gives an unknown, which is refused.
+    /// </summary>
+    /// <param name="policyOff">The policy "Do not move deleted files to the Recycle Bin".</param>
+    /// <param name="policyPercent">The policy "Maximum allowed Recycle Bin size", in percent of the volume.</param>
+    /// <param name="saved">Null when the volume is unknown or its settings can't be read.</param>
+    internal static BinSettings Decide(int? policyOff, int? policyPercent, SavedBin? saved, long? volumeBytes)
+    {
+        if (policyOff is not (null or 0)) return new BinSettings(true, null);
+        if (saved is not { } bin) return default;
+        if (bin.Exists && bin.NukeOnDelete is null) return default;
+        if (bin.NukeOnDelete is not (null or 0)) return new BinSettings(true, null);
+        long? capacity = bin.Exists ? (bin.MaxCapacityMb is { } mb ? (uint)mb * MegaByte : null) : volumeBytes / 100 * DefaultPercent;
+        if (policyPercent is >= 0 and <= 100 and var percent)
+            capacity = volumeBytes is { } total ? Math.Min(capacity ?? long.MaxValue, total / 100 * percent) : null;
+        return new BinSettings(false, capacity);
     }
 
     /// <summary>A Recycle Bin group policy number; the machine policy wins over the user's.</summary>
