@@ -1,12 +1,14 @@
+using System.IO;
 using System.Text.Json;
 using CrashPrivacy;
 using Sentry;
 using Sentry.Extensibility;
 using Sentry.Protocol;
 using Sentry.Protocol.Envelopes;
+using Xunit;
 using static CrashPrivacy.Tests.PlantedCrashEvent;
 
-namespace FilesPortal.App.Logic.Tests.Startup;
+namespace AutomationPortal.App.Tests.CrashLists;
 
 /// <summary>
 /// The shared report filter as another app uses it: it gives only its lists, and nothing of the user is in the finished report,

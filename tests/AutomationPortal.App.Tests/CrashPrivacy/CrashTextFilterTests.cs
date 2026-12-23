@@ -1,11 +1,13 @@
+using System.IO;
 using System.Text.RegularExpressions;
 using CrashPrivacy;
-using FilesPortal.Core.Hosting;
+using AutomationPortal.App.Startup;
+using Xunit;
 
-namespace FilesPortal.Core.Tests.Hosting;
+namespace AutomationPortal.App.Tests.CrashLists;
 
 /// <summary>
-/// The shared crash-text filter: what is on its lists, and what another app gets from it with its own profile. The checks on the lists
+/// The shared crash-text filter: what is on its lists, and what this app gets from it with its own profile. The checks on the lists
 /// fail as soon as a text is added that could carry something of the user.
 /// </summary>
 public sealed partial class CrashTextFilterTests
@@ -17,10 +19,15 @@ public sealed partial class CrashTextFilterTests
     private static readonly Dictionary<string, string> Exceptions = new(StringComparer.Ordinal)
     {
         ["The I/O operation has been aborted because of either a thread exit or an application request."] = "I/O is the word itself",
+        ["Couldn't create the share helper window."] = "apostrophe in a fixed English word",
+        ["Windows wouldn't switch the power plan."] = "apostrophe in a fixed English word",
+        ["The copy didn't match."] = "apostrophe in a fixed English word",
+        ["The trimmed run history didn't verify, so the existing history was left as it was."] = "apostrophe in a fixed English word",
+        ["Automation Portal's trigger system isn't running yet."] = "apostrophes in fixed English words",
+        ["Automation Portal couldn't start listening for system events."] = "apostrophe in a fixed English word",
+        ["Automation Portal's keyboard and system listener isn't running."] = "apostrophes in fixed English words",
+        ["Automation Portal's keyboard listener didn't respond."] = "apostrophes in fixed English words",
     };
-
-    // Patterns kept so that Files Portal sends exactly what it sent, though no code writes them any more.
-    private static readonly string[] NoLongerWritten = ["UI hang: not responding"];
 
     private static readonly CrashTextProfile OtherApp = new(
         roots: ["AutomationPortal"],
@@ -34,8 +41,10 @@ public sealed partial class CrashTextFilterTests
 
     private static readonly CrashTextFilter Other = new(OtherApp, "jdoe", "DESKTOP-7Q2X");
 
+    private static CrashTextFilter App() => new(AutomationCrashTexts.Profile, "jdoe");
+
     private static IEnumerable<string> FixedTexts =>
-        CrashSharedTexts.Framework.Keys.Concat(CrashSharedTexts.WinUi.Keys).Concat(CrashTextAllowList.Profile.Texts);
+        CrashSharedTexts.Framework.Keys.Concat(CrashSharedTexts.WinUi.Keys).Concat(AutomationCrashTexts.Profile.Texts);
 
     [Fact]
     public void No_fixed_text_has_a_placeholder_a_quote_or_a_path_character()
@@ -121,27 +130,27 @@ public sealed partial class CrashTextFilterTests
     [Fact]
     public void User_data_in_any_place_of_a_listed_text_withholds_it()
     {
-        var files = new CrashTextAllowList("jdoe");
+        var app = App();
         foreach (var name in Names)
         {
             foreach (var text in FixedTexts)
             {
                 foreach (var changed in Places(text, name))
                 {
-                    Assert.False(files.IsAllowed(changed), changed);
+                    Assert.False(app.IsAllowed(changed), changed);
                     Assert.False(Other.IsAllowed(changed), changed);
                 }
             }
 
-            foreach (var pattern in CrashTextAllowList.Profile.Patterns.Concat(OtherApp.Patterns))
+            foreach (var pattern in AutomationCrashTexts.Profile.Patterns.Concat(OtherApp.Patterns))
             {
                 var parts = VariablePart().Matches(pattern.Template);
                 var plain = VariablePart().Replace(pattern.Template, m => Sample(m.Value, pattern));
-                Assert.True(files.IsAllowed(plain) || Other.IsAllowed(plain), plain);
+                Assert.True(app.IsAllowed(plain) || Other.IsAllowed(plain), plain);
                 foreach (var changed in Places(plain, name).Concat(parts.Select(part =>
                     VariablePart().Replace(pattern.Template, m => m.Index == part.Index ? name : Sample(m.Value, pattern)))))
                 {
-                    Assert.False(files.IsAllowed(changed), changed);
+                    Assert.False(app.IsAllowed(changed), changed);
                     Assert.False(Other.IsAllowed(changed), changed);
                 }
             }
@@ -172,19 +181,16 @@ public sealed partial class CrashTextFilterTests
     [Fact]
     public void Every_own_text_is_still_in_the_apps_source()
     {
-        var source = Source().Where(static f => !Path.GetFileName(f.Path).StartsWith("CrashTextAllowList", StringComparison.Ordinal)).ToList();
-        foreach (var text in CrashTextAllowList.Profile.Texts)
+        var source = Source().Where(static f => !Path.GetFileName(f.Path).StartsWith("AutomationCrashTexts", StringComparison.Ordinal)).ToList();
+        foreach (var text in AutomationCrashTexts.Profile.Texts)
         {
             Assert.Contains(source, f => f.Text.Contains("\"" + text + "\"", StringComparison.Ordinal));
         }
 
-        foreach (var pattern in CrashTextAllowList.Profile.Patterns)
+        foreach (var pattern in AutomationCrashTexts.Profile.Patterns)
         {
             var start = pattern.Template[..pattern.Template.IndexOf('{')].Replace("0x", string.Empty, StringComparison.Ordinal);
-            if (!NoLongerWritten.Any(start.StartsWith))
-            {
-                Assert.Contains(source, f => f.Text.Contains(start, StringComparison.Ordinal));
-            }
+            Assert.Contains(source, f => f.Text.Contains(start, StringComparison.Ordinal));
         }
     }
 
@@ -192,7 +198,7 @@ public sealed partial class CrashTextFilterTests
     [Fact]
     public void No_exception_the_app_throws_carries_a_name_out()
     {
-        var allow = new CrashTextAllowList("jdoe");
+        var allow = App();
         var count = 0;
         foreach (var (path, text) in Source())
         {
@@ -206,7 +212,7 @@ public sealed partial class CrashTextFilterTests
 
                 count++;
                 Assert.False(allow.IsAllowed(message), path + ": " + message);
-                Assert.DoesNotContain("Nora", CrashTextAllowList.WithheldFor("System.IO.IOException", 5) + allow.Filter(message), StringComparison.Ordinal);
+                Assert.DoesNotContain("Nora", allow.WithheldFor("System.IO.IOException", 5) + allow.Filter(message), StringComparison.Ordinal);
             }
         }
 
@@ -238,7 +244,7 @@ public sealed partial class CrashTextFilterTests
     [InlineData("Nora Carter.gguf failed")]
     public void Names_in_and_out_of_quotes_are_withheld_in_every_app(string text)
     {
-        foreach (var sent in new[] { new CrashTextAllowList("jdoe").Filter(text), Other.Filter(text), Other.FilterLines(text) })
+        foreach (var sent in new[] { App().Filter(text), Other.Filter(text), Other.FilterLines(text) })
         {
             Assert.Equal(CrashTextFilter.Withheld, sent);
         }
@@ -265,7 +271,8 @@ public sealed partial class CrashTextFilterTests
         Assert.False(Other.IsKnownTypeName("FilesPortal.Core.Io.CopyException"));
         Assert.False(Other.IsKnownTypeName("Portal.Pdf.Reading"));
         Assert.False(Other.IsModuleName("FilesPortal.exe"));
-        Assert.False(CrashTextAllowList.IsKnownTypeName("AutomationPortal.Core.ActionException"));
+        Assert.True(App().IsKnownTypeName("AutomationPortal.Core.ActionException"));
+        Assert.False(App().IsKnownTypeName("FilesPortal.Core.Io.CopyException"));
         Assert.False(Other.IsAllowed("Diagnostics report"));
         Assert.True(Other.IsAllowed("Access is denied."));
     }
@@ -282,7 +289,8 @@ public sealed partial class CrashTextFilterTests
     public void An_app_sends_its_own_patterns_and_the_shared_texts_it_takes_in(string text, bool goes)
     {
         Assert.Equal(goes, Other.IsAllowed(text));
-        Assert.False(new CrashTextAllowList("jdoe").IsAllowed(text));
+        // Of these, only the Store text with the listed word is also on this app's own list.
+        Assert.Equal(goes && text.StartsWith("Previous Microsoft Store", StringComparison.Ordinal), App().IsAllowed(text));
     }
 
     [Fact]
@@ -315,24 +323,21 @@ public sealed partial class CrashTextFilterTests
         }
     }
 
-    // The source files of the Files app and its libraries.
+    // The source files of the app and its libraries.
     private static IEnumerable<(string Path, string Text)> Source()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "FilesPortal.slnx")))
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "AutomationPortal.sln")))
         {
             root = root.Parent;
         }
 
         Assert.NotNull(root);
-        foreach (var project in new[] { "FilesPortal.App", "FilesPortal.Core", "FilesPortal.Platform" })
+        foreach (var path in Directory.EnumerateFiles(Path.Combine(root.FullName, "src"), "*.cs", SearchOption.AllDirectories))
         {
-            foreach (var path in Directory.EnumerateFiles(Path.Combine(root.FullName, "src", project), "*.cs", SearchOption.AllDirectories))
+            if (!path.Contains(@"\obj\", StringComparison.OrdinalIgnoreCase) && !path.Contains(@"\bin\", StringComparison.OrdinalIgnoreCase))
             {
-                if (!path.Contains(@"\obj\", StringComparison.OrdinalIgnoreCase) && !path.Contains(@"\bin\", StringComparison.OrdinalIgnoreCase))
-                {
-                    yield return (path, File.ReadAllText(path));
-                }
+                yield return (path, File.ReadAllText(path));
             }
         }
     }

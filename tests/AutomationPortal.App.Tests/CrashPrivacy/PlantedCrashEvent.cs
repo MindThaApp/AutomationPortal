@@ -1,3 +1,4 @@
+using System.IO;
 using System.Text;
 using System.Text.Json;
 using CrashPrivacy;
@@ -20,8 +21,6 @@ internal static class PlantedCrashEvent
         "Jane", "jdoe", "jane@example.test", "example.test", "TESTPC-01", "TESTPC", "10.1.2.3", "Taxes 2026", "JaneDoe.Plugin",
         "jane-device-0001",
     ];
-
-    public static CrashReportRedactor Redactor() => new("Jane Doe", "TESTPC-01", "EXAMPLE", Profile);
 
     public static SentryEvent PlantedEvent()
     {
