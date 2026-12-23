@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Les conditions ne peuvent être utilisées que là où une comparaison est attendue.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>le fichier de paramètres a été modifié en dehors de l’app et n’a pas pu être copié ; rien n’a donc été écrit</value>
+  </data>
 </root>

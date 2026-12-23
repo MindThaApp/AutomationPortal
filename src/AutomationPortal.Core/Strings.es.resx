@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Las condiciones solo se pueden usar donde se espera una comparación.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>el archivo de ajustes se cambió fuera de la app y no se pudo copiar, así que no se escribió nada</value>
+  </data>
 </root>

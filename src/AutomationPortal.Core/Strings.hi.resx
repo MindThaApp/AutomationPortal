@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>शर्तों का उपयोग केवल वहीं हो सकता है जहाँ तुलना अपेक्षित हो।</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>सेटिंग्स फ़ाइल ऐप के बाहर बदली गई और उसकी कॉपी नहीं बन सकी, इसलिए कुछ भी नहीं लिखा गया</value>
+  </data>
 </root>

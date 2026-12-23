@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Điều kiện chỉ có thể dùng ở nơi cần một phép so sánh.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>tệp cài đặt đã bị thay đổi bên ngoài ứng dụng và không sao chép được nên không có gì được ghi</value>
+  </data>
 </root>

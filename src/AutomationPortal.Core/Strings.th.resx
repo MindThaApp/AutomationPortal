@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>เงื่อนไขใช้ได้เฉพาะในตำแหน่งที่ต้องใช้การเปรียบเทียบเท่านั้น</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าถูกเปลี่ยนจากภายนอกแอปและคัดลอกไม่ได้ จึงไม่มีการเขียนข้อมูลใด ๆ</value>
+  </data>
 </root>

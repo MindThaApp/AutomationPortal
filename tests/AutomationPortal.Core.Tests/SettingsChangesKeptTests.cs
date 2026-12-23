@@ -23,6 +23,52 @@ public sealed class SettingsChangesKeptTests : IDisposable
     private JsonSettingsStore WithoutCopies(Func<bool>? canCopy = null) =>
         new(Paths, null, null, (path, bytes) => canCopy?.Invoke() == true && StoreFile.KeepCopy(path, bytes));
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_good_file_put_there_during_the_run_is_kept_before_the_next_save(bool newerBackup)
+    {
+        const string newer = "{\"homeCity\":\"New\",\"settingsVersion\":99}";
+        var store = Restarted();
+        store.Update(s => s.HomeCity = "Mine");
+        store.Update(s => s.HideStartHere = true);
+        if (newerBackup) File.WriteAllText(BackupFile, newer);
+        File.WriteAllText(SettingsFile, Good);
+
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        Assert.Equal(newerBackup ? newer : Good, File.ReadAllText(BackupFile));
+        if (newerBackup) Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+        else Assert.Empty(Copies());
+        Assert.Equal("Mine", Restarted().Current.HomeCity);
+        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_file_damaged_from_outside_is_copied_first_and_never_becomes_the_backup(bool canCopy)
+    {
+        var store = WithoutCopies(() => canCopy);
+        store.Update(s => s.HomeCity = "Mine");
+        store.Update(s => s.HideStartHere = true);
+        var backup = File.ReadAllText(BackupFile);
+        File.WriteAllText(SettingsFile, Damaged);
+
+        var error = Record.Exception(() => store.Update(s => s.Theme = ThemeSetting.Dark));
+        Assert.Equal(backup, File.ReadAllText(BackupFile));
+        if (!canCopy)
+        {
+            Assert.IsType<IOException>(error);
+            Assert.Equal(Damaged, File.ReadAllText(SettingsFile));
+            canCopy = true;
+            store.Update(s => s.ShowAdvancedActions = true);
+        }
+        else Assert.Null(error);
+        Assert.Equal(Damaged, File.ReadAllText(Assert.Single(Copies())));
+        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+        Assert.Equal("Mine", Restarted().Current.HomeCity);
+    }
+
     [Fact]
     public void Half_an_escaped_character_in_the_other_files_does_not_stop_the_start()
     {

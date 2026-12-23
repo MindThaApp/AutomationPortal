@@ -36,4 +36,5 @@
   <data name="ActionContext_CanTPreviewIt" xml:space="preserve"><value>Can't preview {0}: it is a web item and isn't downloaded in a preview.</value></data>
   <data name="ActionContext_CouldnTDownloadCheck" xml:space="preserve"><value>Couldn't download {0}. Check your internet connection and the link. ({1})</value></data>
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve"><value>Conditions can only be used where a comparison is expected.</value></data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve"><value>the settings file was changed outside the app and couldn't be copied, so nothing was written</value></data>
 </root>

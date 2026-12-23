@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>لا يمكن استخدام الشروط إلا حيث تُتوقع مقارنة.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>تغيّر ملف الإعدادات من خارج التطبيق وتعذّر نسخه، لذلك لم يُكتب أي شيء</value>
+  </data>
 </root>

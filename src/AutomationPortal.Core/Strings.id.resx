@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Kondisi hanya bisa dipakai di tempat yang membutuhkan perbandingan.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>berkas pengaturan diubah dari luar app dan tidak dapat disalin, jadi tidak ada yang ditulis</value>
+  </data>
 </root>

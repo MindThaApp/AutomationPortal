@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>조건은 비교가 필요한 곳에서만 사용할 수 있습니다.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>설정 파일이 앱 외부에서 변경되었고 복사할 수 없어 아무것도 기록하지 않음</value>
+  </data>
 </root>

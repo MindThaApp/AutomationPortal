@@ -108,4 +108,7 @@
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve">
     <value>Условия можно использовать только там, где ожидается сравнение.</value>
   </data>
+  <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
+    <value>файл настроек был изменён вне приложения, и его не удалось скопировать, поэтому ничего не записано</value>
+  </data>
 </root>
