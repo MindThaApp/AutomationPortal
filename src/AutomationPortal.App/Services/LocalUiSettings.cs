@@ -51,17 +51,31 @@ public sealed class LocalUiSettings
         catch (Exception ex) when (ex is System.Text.Json.JsonException or IOException) { }
     }
 
-    /// <summary>One-time move of the hotkeys D1 kept here into Core's AppSettings.</summary>
+    /// <summary>
+    /// One-time move of the hotkeys D1 kept here into Core's AppSettings. They leave this file only once settings.json really holds them;
+    /// otherwise the next start tries again. A failure never stops the start.
+    /// </summary>
     public void MigrateHotkeys(ISettingsStore settings)
     {
         var d = Current;
         if (d.QuickPanelHotkey is null && d.RunOnSelectionHotkey is null) return;
         var panel = d.QuickPanelHotkey; var selection = d.RunOnSelectionHotkey;
-        settings.Update(s =>
+        var defaults = new AppSettings();
+        try
         {
-            if (panel is not null) s.QuickPanelHotkey = panel;
-            if (selection is not null) s.RunOnSelectionHotkey = selection;
-        });
+            settings.Update(s =>
+            {
+                // On a second try the user may have chosen another key meanwhile: that one stays.
+                if (panel is not null && s.QuickPanelHotkey == defaults.QuickPanelHotkey) s.QuickPanelHotkey = panel;
+                if (selection is not null && s.RunOnSelectionHotkey == defaults.RunOnSelectionHotkey) s.RunOnSelectionHotkey = selection;
+            });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Write("The hotkeys couldn't be moved to settings.json, the next start tries again: " + ex.Message);
+            return;
+        }
+        if (settings is JsonSettingsStore { ChangesAreSaved: false }) return;
         Update(x => { x.QuickPanelHotkey = null; x.RunOnSelectionHotkey = null; });
     }
 
@@ -75,7 +89,7 @@ public sealed class LocalUiSettings
         {
             change(_data);
             try { AtomicFile.WriteAllText(_file, AutomationPortalJson.Serialize(_data, indented: true)); }
-            catch (IOException) { }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
         Changed?.Invoke(this, EventArgs.Empty);
     }

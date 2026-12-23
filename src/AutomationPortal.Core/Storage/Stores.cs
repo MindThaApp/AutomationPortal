@@ -43,6 +43,8 @@ public sealed class JsonSettingsStore : ISettingsStore
     }
 
     public AppSettings Current { get { lock (_gate) return _current; } }
+    /// <summary>False while changes stay in memory because settings.json can't be read, or is damaged and couldn't be copied.</summary>
+    public bool ChangesAreSaved { get { lock (_gate) return !_unreadable; } }
     public event EventHandler<AppSettings>? Changed;
 
     private AppSettings Load(bool atStart)
