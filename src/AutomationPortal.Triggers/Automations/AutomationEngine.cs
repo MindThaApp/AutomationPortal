@@ -619,6 +619,7 @@ public sealed class AutomationEngine : IDisposable
                     case FileChangeKind.Created or FileChangeKind.Replaced or FileChangeKind.Changed:
                         _recorded[NormalizePath(path)] = true; break;
                     case FileChangeKind.Moved or FileChangeKind.Renamed:
+                    case FileChangeKind.RecycleUnfinished when from is not null:   // renamed first, and maybe still there
                         if (from is not null) _recorded[NormalizePath(from)] = false;
                         _recorded[NormalizePath(path)] = true; break;
                     case FileChangeKind.Recycled or FileChangeKind.Deleted or FileChangeKind.GoneUnconfirmed or FileChangeKind.RecycleUnfinished:

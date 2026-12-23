@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>{1} の '{0}' はなくなりましたが、ごみ箱に移動したことを Windows が確認できませんでした。ごみ箱の中を探してください。</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>実行が待機をやめたとき、{1} の '{0}' はごみ箱に移動している途中でした。両方の場所を探してください。</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1} の '{0}' はその場で変更され、コピーは保管されていないため、そのままになります。</value>
   </data>

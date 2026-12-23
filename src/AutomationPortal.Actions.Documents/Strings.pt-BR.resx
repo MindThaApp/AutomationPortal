@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' de {1} sumiu, mas o Windows não confirmou que foi para a Lixeira. Procure lá.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' de {1} estava a caminho da Lixeira quando a execução parou de esperar. Procure nos dois lugares.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' em {1} foi alterado no próprio lugar e nenhuma cópia foi mantida, então permanece como está.</value>
   </data>

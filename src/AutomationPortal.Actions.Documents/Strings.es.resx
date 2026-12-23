@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' de {1} ya no está, pero Windows no ha confirmado que fuera a la Papelera de reciclaje. Búscalo allí.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' de {1} iba camino de la Papelera de reciclaje cuando la ejecución dejó de esperar. Búscalo en los dos sitios.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' en {1} se modificó en su sitio y no se conservó ninguna copia, así que se queda como está.</value>
   </data>

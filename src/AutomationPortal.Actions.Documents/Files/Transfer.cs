@@ -202,7 +202,9 @@ public static class Transfer
             }
             if (aside is not null)
             {
-                var old = DiscardAside(aside, destDir, recycle ?? (p => RecycleBin.TryRecycle(p, ct)));
+                var old = DiscardAside(aside, destDir, recycle is null
+                    ? p => RecycleBin.Try(p, ct).Outcome
+                    : p => recycle(p) ? ShellRecycle.Outcome.Recycled : ShellRecycle.Outcome.Failed);
                 if (OldItemNote(target, old) is { } oldNote) notes.Add(oldNote);
                 if (!RecordOld(journal, target, backup, old)) aside = null;
             }
@@ -257,22 +259,27 @@ public static class Transfer
     }
 
     /// <summary>What became of a replaced item: in the Recycle Bin, or still there at <see cref="KeptAt"/>; neither when it is gone without Windows confirming it.</summary>
-    internal readonly record struct OldItem(bool Recycled, string? KeptAt);
+    /// <param name="Unfinished">The run stopped waiting while Windows was sending it to the Recycle Bin: it may be at <paramref name="KeptAt"/> or, by now, in the bin.</param>
+    internal readonly record struct OldItem(bool Recycled, string? KeptAt, bool Unfinished = false);
 
     /// <summary>The new item is in place; the old one goes to the Recycle Bin, or stays next to it when that isn't possible.</summary>
-    internal static OldItem DiscardAside(string aside, string destDir, Func<string, bool>? recycle = null)
+    internal static OldItem DiscardAside(string aside, string destDir, Func<string, ShellRecycle.Outcome>? recycle = null)
     {
-        try { if ((recycle ?? (p => RecycleBin.TryRecycle(p)))(aside)) return new(true, null); } catch (ActionException) { }
-        try { return new(false, KeepAside(aside, destDir)); }
+        var outcome = ShellRecycle.Outcome.Failed;
+        try { outcome = (recycle ?? (p => RecycleBin.Try(p).Outcome))(aside); } catch (ActionException) { }
+        if (outcome == ShellRecycle.Outcome.Recycled) return new(true, null);
+        var unfinished = outcome == ShellRecycle.Outcome.Unfinished;
+        try { return new(false, KeepAside(aside, destDir), unfinished); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return new(false, File.Exists(aside) || Directory.Exists(aside) ? aside : null);
+            return new(false, File.Exists(aside) || Directory.Exists(aside) ? aside : null, unfinished);
         }
     }
 
     /// <summary>What the user should know about the replaced item, or null when it is in the Recycle Bin.</summary>
     internal static string? OldItemNote(string target, OldItem old) =>
         old.Recycled ? null
+        : old is { Unfinished: true, KeptAt: { } last } ? Strings.Format("FileUndo_Message_RecycleUnfinished", Path.GetFileName(last), Path.GetDirectoryName(last))
         : old.KeptAt is { } kept ? Strings.Format("Transfer_Message_TheOldOneWasKept", Path.GetFileName(target), Path.GetFileName(kept))
         : RecycleBin.Problem(target, ShellRecycle.Outcome.GoneUnconfirmed, CancellationToken.None);
 
@@ -282,6 +289,7 @@ public static class Transfer
     /// </summary>
     internal static bool RecordOld(RunFileJournal? journal, string target, string? backup, OldItem old)
     {
+        if (old is { Unfinished: true, KeptAt: { } last }) { journal?.RecycleUnfinished(last, target); return false; }
         if (old.KeptAt is { } kept) { journal?.Renamed(target, kept); return false; }
         if (!old.Recycled && backup is null) { journal?.GoneUnconfirmed(target); return false; }
         journal?.Replaced(target, backup);
@@ -292,7 +300,7 @@ public static class Transfer
     /// Replaces the file <paramref name="target"/> with a copy of <paramref name="src"/>. The copy is made first, then the
     /// old file is moved aside and sent to the Recycle Bin (or kept as "name (replaced)" when it can't go there).
     /// </summary>
-    internal static OldItem ReplaceWithCopy(string src, string target, Func<string, bool>? recycle = null)
+    internal static OldItem ReplaceWithCopy(string src, string target, Func<string, ShellRecycle.Outcome>? recycle = null)
     {
         var destDir = Path.GetDirectoryName(Path.GetFullPath(target))!;
         var temp = target + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8];

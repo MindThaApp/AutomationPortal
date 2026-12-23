@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>„{0}” z {1} zniknął, ale system Windows nie potwierdził, że trafił do Kosza. Poszukaj go tam.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>„{0}” z {1} był w drodze do Kosza, gdy uruchomienie przestało czekać. Poszukaj go w obu miejscach.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>„{0}” w {1} został zmieniony w miejscu i nie zachowano kopii, więc pozostaje tak, jak jest.</value>
   </data>

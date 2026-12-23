@@ -285,7 +285,6 @@ public class RecycleSafetyTests
     [InlineData("NoBin", false)]
     [InlineData("WouldBePermanent", false)]
     [InlineData("Failed", false)]
-    [InlineData("Unfinished", false)]
     [InlineData("NoBin", true)]
     public async Task AReplacedFileThatCantGoToTheBinIsKeptAndUndoPutsItBack(string outcome, bool save)
     {
@@ -313,6 +312,49 @@ public class RecycleSafetyTests
         Assert.Equal("old", File.ReadAllText(target));
         Assert.False(File.Exists(kept));
         Assert.Equal("new", File.ReadAllText(src));
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task AReplacedFileThatMayStillBeMovingToTheBinIsNeverCalledKept(bool save, bool reachesTheBin)
+    {
+        using var d = new TempDir();
+        var src = d.File("in/a.txt", "new");
+        var target = d.File("out/a.txt", "old");
+        var last = target + " (replaced)";
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        string? note = null;
+        await WithBin(true, Roomy, _ => ShellRecycle.Outcome.Unfinished, () =>
+        {
+            note = save ? SaveFileAction.CopyTo(src, target, replace: true, j)
+                : Assert.Single(Transfer.Run(new[] { src }, Path.Combine(d.Path, "out"), "", ConflictMode.Replace, move: false, journal: j).Notes);
+            return Task.CompletedTask;
+        });
+        if (reachesTheBin) File.Move(last, d.File("bin/a.txt"));   // Windows finishes after the run stopped waiting
+        j.Seal();
+
+        Assert.Contains("'a.txt (replaced)'", note);
+        Assert.Contains("when the run stopped waiting. Look for it in both places", note);
+        Assert.DoesNotContain("kept as", note);
+        var run = store.Read("run1")!;
+        Assert.Equal(new[] { FileChangeKind.RecycleUnfinished, FileChangeKind.Created }, run.Changes.Select(c => c.Kind));
+
+        // Undo puts it back when it is still there, and otherwise says where to look.
+        await WithBin(true, Roomy, p => { Remove(p); return ShellRecycle.Outcome.Recycled; }, () =>
+        {
+            var old = FileUndo.Execute(run, store)[1];
+            Assert.Equal(!reachesTheBin, old.Step.Automatic);
+            Assert.Equal(!reachesTheBin, old.Done);
+            if (reachesTheBin) Assert.Contains("Look for it in both places", old.Step.Description);
+            return Task.CompletedTask;
+        });
+        Assert.Equal(!reachesTheBin, File.Exists(target));
+        if (!reachesTheBin) Assert.Equal("old", File.ReadAllText(target));
+        Assert.False(File.Exists(last));
     }
 
     [Fact]

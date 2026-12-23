@@ -27,7 +27,10 @@ public enum FileChangeKind
     MoveLeftSource,
     /// <summary>Gone after it was sent to the Recycle Bin, but Windows didn't confirm that it is there.</summary>
     GoneUnconfirmed,
-    /// <summary>On its way to the Recycle Bin when the run stopped waiting; it may be there or still in its place.</summary>
+    /// <summary>
+    /// On its way to the Recycle Bin when the run stopped waiting; it may be there or still at <see cref="FileChange.Path"/>. For an
+    /// item that was being replaced, <see cref="FileChange.From"/> is the name it had.
+    /// </summary>
     RecycleUnfinished,
 }
 
@@ -598,7 +601,8 @@ public sealed class RunFileJournal
     public void Deleted(string path) => Add(FileChangeKind.Deleted, path);
     public void Changed(string path) => Add(FileChangeKind.Changed, path);
     public void GoneUnconfirmed(string path) => Add(FileChangeKind.GoneUnconfirmed, path);
-    public void RecycleUnfinished(string path) => Add(FileChangeKind.RecycleUnfinished, path);
+    /// <param name="from">The name a replaced item had, when it is now at <paramref name="path"/> to make room.</param>
+    public void RecycleUnfinished(string path, string? from = null) => Add(FileChangeKind.RecycleUnfinished, path, from);
     /// <param name="inBinAs">The path the replaced item had when it went to the Recycle Bin; its name there is the last part.</param>
     public void Replaced(string path, string? backup, string? inBinAs = null) => Add(FileChangeKind.Replaced, path, from: inBinAs, backup: backup);
 
@@ -718,7 +722,7 @@ public sealed class RunFileJournal
         {
             first = !_ended;
             _ended = true;
-            paths = _changes.Where(c => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced)
+            paths = _changes.Where(c => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced or FileChangeKind.RecycleUnfinished)
                 .Select(c => c.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (_changes.Count == 0)
             {

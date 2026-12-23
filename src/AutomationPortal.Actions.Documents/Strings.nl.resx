@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' uit {1} is weg, maar Windows heeft niet bevestigd dat het in de prullenbak staat. Zoek het daar.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' uit {1} was onderweg naar de prullenbak toen de run stopte met wachten. Zoek het op beide plekken.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' in {1} is ter plaatse gewijzigd en er is geen kopie bewaard, dus het blijft zoals het is.</value>
   </data>

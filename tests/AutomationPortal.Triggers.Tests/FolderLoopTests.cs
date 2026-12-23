@@ -48,6 +48,8 @@ public class FolderLoopTests
         public Action? DuringRun { get; set; }
         /// <summary>Also writes a new file next to each input without giving it back, as a command would ("magick x.pdf x.pdf.jpg").</summary>
         public bool WritesUnreportedCopies { get; set; }
+        /// <summary>Replaces each input; the old one gets another name and is still on its way to the Recycle Bin when the run stops waiting.</summary>
+        public bool LeavesTheOldOneUnfinished { get; set; }
         /// <summary>For this many runs the shortcut leaves its input alone and says so (a file that is still being written, say).</summary>
         public int LeaveAloneRuns { get; set; }
         /// <summary>What the engine answered each time a file was left alone: true when the folder watch offers it again.</summary>
@@ -69,6 +71,14 @@ public class FolderLoopTests
             }
             foreach (var p in paths)
             {
+                if (LeavesTheOldOneUnfinished)
+                {
+                    var old = p + " (replaced)";
+                    _probe.Sizes[old] = 100;
+                    Handler!.OnCreated(old);
+                    options?.Observer?.OnFileRecorded(FileChangeKind.RecycleUnfinished, old, p);
+                    continue;
+                }
                 if (WritesUnreportedCopies)
                 {
                     _probe.Sizes[p + ".jpg"] = 100;
@@ -157,6 +167,20 @@ public class FolderLoopTests
         Assert.Equal(new[] { Folder + "y.pdf" }, r.Runner.Runs[1]);
         r.Pass(120);
         Assert.Equal(2, r.Runner.Runs.Count);
+    }
+
+    [Theory]
+    [InlineData(3)]
+    [InlineData(10)]
+    public void A_replaced_file_still_on_its_way_to_the_Recycle_Bin_does_not_trigger_the_automation_again(int waitSeconds)
+    {
+        using var r = new Rig(waitSeconds);
+        r.Runner.LeavesTheOldOneUnfinished = true;
+        r.Drop("x.pdf");
+        r.Pass(20);
+        r.Handler.OnChanged(Folder + "x.pdf (replaced)");
+        r.Pass(120);
+        Assert.Single(r.Runner.Runs);
     }
 
     [Theory]

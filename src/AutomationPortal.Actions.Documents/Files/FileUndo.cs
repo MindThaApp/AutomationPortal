@@ -35,6 +35,10 @@ public static class FileUndo
     /// <summary>Undoing it would send what is at its path to the Recycle Bin.</summary>
     private static bool SendsAway(FileChange c) => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced;
 
+    /// <summary>Undoing it gives the item its earlier place or name back. An item that was on its way to the Recycle Bin may still be there.</summary>
+    private static bool GoesBack(FileChange c) =>
+        c.Kind is FileChangeKind.Moved or FileChangeKind.Renamed || (c.Kind == FileChangeKind.RecycleUnfinished && c.From is not null && Exists(c.Path));
+
     /// <summary>True when one of the items is at <paramref name="path"/> or, at any depth, inside it. "Sorted" doesn't hold "Sorted2\a.txt".</summary>
     private static bool HoldsAny(string path, IEnumerable<string> items)
     {
@@ -49,7 +53,7 @@ public static class FileUndo
         if (!WellFormed(c)) return new UndoStep(c, DamagedEntry, false);
         if (c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced && check(c.Path) is not RecycleBin.BinCheck.Fits and var no)
             return new UndoStep(c, CantRecycle(c, no), false);
-        var automatic = c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced;
+        var automatic = SendsAway(c) || GoesBack(c);
         var description = Describe(c);
         if (automatic && run.Final is { } final && final.TryGetValue(c.Path, out var fp) && fp.Sha256 is null)
             description += Strings.Get("FileUndo_Message_ItIsLargeSo");
@@ -78,6 +82,8 @@ public static class FileUndo
             FileChangeKind.Created or FileChangeKind.MoveLeftSource => Strings.Format("FileUndo_Message_SendInToThe", name, dir),
             FileChangeKind.Moved => Strings.Format("FileUndo_Message_MoveBackToIf", name, Dir(c.From!)),
             FileChangeKind.Renamed => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir),
+            FileChangeKind.RecycleUnfinished when GoesBack(c) => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir),
+            FileChangeKind.RecycleUnfinished => Strings.Format("FileUndo_Message_RecycleUnfinished", name, dir),
             FileChangeKind.Replaced when c.Backup is not null => Strings.Format("FileUndo_Message_PutBackTheEarlier", name, dir),
             FileChangeKind.Replaced => Strings.Format("FileUndo_Message_SendTheNewIn", name, dir),
             FileChangeKind.Recycled => Strings.Format("FileUndo_Message_FromWentToThe", name, dir),
@@ -116,7 +122,7 @@ public static class FileUndo
                     problem = ex.Message;
                 }
                 // Something moved here and not moved back may be the only one there is: neither it nor a folder around it is sent away after that.
-                if (change.Kind is FileChangeKind.Moved or FileChangeKind.Renamed)
+                if (change.Kind is FileChangeKind.Moved or FileChangeKind.Renamed || (change.Kind == FileChangeKind.RecycleUnfinished && change.From is not null))
                 {
                     if (problem is null) movedBack.Add(change.Path);
                     else if (Exists(change.Path)) stuck.Add(change.Path);
@@ -149,6 +155,7 @@ public static class FileUndo
             }
             case FileChangeKind.Moved:
             case FileChangeKind.Renamed:
+            case FileChangeKind.RecycleUnfinished when c.From is not null:
             {
                 var from = c.From!;
                 ProtectedPaths.Ensure(c.Path, FileVerb.Move);
@@ -282,6 +289,7 @@ public static class FileUndo
     private static bool WellFormed(FileChange c) =>
         SafePath(c.Path)
         && (c.Kind is not (FileChangeKind.Moved or FileChangeKind.Renamed) || SafePath(c.From))
+        && (c.Kind != FileChangeKind.RecycleUnfinished || c.From is null || SafePath(c.From))
         && (c.Backup is null || SafePath(c.Backup));
 
     /// <summary>A plain full path exactly as the journal writes it: no device or \\?\ paths, nothing relative, nothing left to normalise.</summary>

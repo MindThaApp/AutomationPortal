@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>來自 {1} 的 '{0}' 已不在原處，但 Windows 未確認它已移到資源回收筒。請在那裡尋找。</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>執行停止等待時，來自 {1} 的 '{0}' 正在移到資源回收筒。請在兩個位置尋找。</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1} 中的 '{0}' 已就地變更且未保留複本，因此維持原樣。</value>
   </data>

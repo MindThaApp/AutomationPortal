@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' จาก {1} หายไปแล้ว แต่ Windows ไม่ได้ยืนยันว่าไปที่ถังขยะ โปรดหาที่นั่น</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' จาก {1} กำลังไปที่ถังขยะตอนที่การทำงานหยุดรอ โปรดหาทั้งสองที่</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' ใน {1} ถูกแก้ไขในที่เดิมและไม่ได้เก็บสำเนาไว้ จึงคงไว้ตามเดิม</value>
   </data>

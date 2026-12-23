@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>'{0}' từ {1} không còn nữa, nhưng Windows không xác nhận rằng nó đã vào Thùng rác. Hãy tìm nó ở đó.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>'{0}' từ {1} đang được chuyển vào Thùng rác khi lần chạy ngừng chờ. Hãy tìm ở cả hai nơi.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' trong {1} đã bị thay đổi tại chỗ và không giữ bản sao nào, nên nó được giữ nguyên.</value>
   </data>

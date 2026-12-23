@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>„{0}“ aus {1} ist weg, aber Windows hat nicht bestätigt, dass es im Papierkorb ist. Suchen Sie dort danach.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>„{0}“ aus {1} war auf dem Weg in den Papierkorb, als der Durchlauf nicht länger wartete. Suchen Sie an beiden Orten danach.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>„{0}“ in {1} wurde direkt geändert und es wurde keine Kopie aufbewahrt, daher bleibt es, wie es ist.</value>
   </data>

@@ -456,7 +456,7 @@ public sealed class SaveFileAction : ShortcutAction
             {
                 ProtectedPaths.Ensure(target, FileVerb.Replace);
                 var backup = journal?.BackUp(target);
-                var old = Transfer.ReplaceWithCopy(src, target, p => RecycleBin.TryRecycle(p, ct));
+                var old = Transfer.ReplaceWithCopy(src, target, p => RecycleBin.Try(p, ct).Outcome);
                 if (!Transfer.RecordOld(journal, target, backup, old)) journal?.Copied(src, target);
                 return Transfer.OldItemNote(target, old);
             }

@@ -1266,6 +1266,9 @@
   <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
     <value>« {0} » de {1} a disparu, mais Windows n'a pas confirmé son envoi dans la Corbeille. Cherchez-le là.</value>
   </data>
+  <data name="FileUndo_Message_RecycleUnfinished" xml:space="preserve">
+    <value>« {0} » de {1} était en route vers la Corbeille quand l'exécution a cessé d'attendre. Cherchez-le aux deux endroits.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>« {0} » dans {1} a été modifié sur place et aucune copie n'a été conservée : il reste donc tel quel.</value>
   </data>
