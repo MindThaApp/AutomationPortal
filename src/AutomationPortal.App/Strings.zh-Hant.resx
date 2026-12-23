@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>傳送的內容</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>由於應用程式啟動時無法開啟設定檔，當機報告在本次工作階段中已關閉。若要變更，請在檔案可讀取後重新啟動應用程式。</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>由於應用程式啟動時設定檔已損毀或遺失，當機報告已關閉。您可以在此處重新開啟。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！讓我們替你處理那些無聊的事。</value>
   </data>

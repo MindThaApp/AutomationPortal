@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>Wat er wordt verstuurd</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>Crashrapporten staan deze sessie uit omdat het instellingenbestand bij het starten van de app niet kon worden geopend. Start de app opnieuw zodra het bestand leesbaar is om dit te wijzigen.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>Crashrapporten staan uit omdat het instellingenbestand bij het starten van de app beschadigd was of ontbrak. Je kunt ze hier weer inschakelen.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Laten we de saaie dingen voor je doen.</value>
   </data>

@@ -140,21 +140,28 @@ public static class StoreFile
 {
     private const int Attempts = 5;
 
-    public static StoreRead ReadBytes(string path)
+    public static StoreRead ReadBytes(string path) => ReadBytes(path, Attempts);
+
+    private static StoreRead ReadBytes(string path, int attempts)
     {
         string? error = null;
-        for (var i = 0; i < Attempts; i++)
+        for (var i = 0; i < attempts; i++)
         {
             try { return new(StoreReadStatus.Ok, null, File.ReadAllBytes(path), null); }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return new(StoreReadStatus.Missing, null, null, null); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error = ex.Message; if (i < Attempts - 1) Thread.Sleep(40 << i); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error = ex.Message; if (i < attempts - 1) Thread.Sleep(40 << i); }
         }
         return new(StoreReadStatus.Unreadable, null, null, error);
     }
 
-    public static StoreRead ReadText(string path)
+    public static StoreRead ReadText(string path) => ReadText(path, Attempts);
+
+    /// <summary>One attempt, for a file that already couldn't be read: the caller comes back later and must not wait each time.</summary>
+    internal static StoreRead ReadTextOnce(string path) => ReadText(path, 1);
+
+    private static StoreRead ReadText(string path, int attempts)
     {
-        var r = ReadBytes(path);
+        var r = ReadBytes(path, attempts);
         return r.Status == StoreReadStatus.Ok ? r with { Text = new System.Text.UTF8Encoding(false).GetString(StripBom(r.Bytes!)) } : r;
     }
 

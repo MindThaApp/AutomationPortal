@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>Cosa viene inviato</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>I rapporti di arresto anomalo sono disattivati per questa sessione perché il file delle impostazioni non si è potuto aprire all’avvio dell’app. Per cambiare, riavvia l’app quando il file sarà leggibile.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>I rapporti di arresto anomalo sono disattivati perché il file delle impostazioni era danneggiato o mancante all’avvio dell’app. Puoi riattivarli qui.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Ciao! Ci pensiamo noi alle cose noiose.</value>
   </data>

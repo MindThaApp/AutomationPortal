@@ -423,6 +423,7 @@
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_CrashReportsTitle}" Style="{StaticResource CardTitle}" />
                         <TextBlock Text="{local:Str SettingsPage_CrashReportsDescription}" Style="{StaticResource CardDescription}" />
+                        <TextBox x:Name="CrashReportsReasonText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" Margin="0,4,0,0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Visibility="Collapsed" AutomationProperties.Name="{local:Str SettingsPage_CrashReportsTitle}" AutomationProperties.LiveSetting="Polite" />
                         <ui:HyperlinkButton Content="{local:Str SettingsPage_CrashReportsWhatsSent}" AutomationProperties.Name="{local:Str SettingsPage_CrashReportsWhatsSent}" NavigateUri="https://mindthaapp.github.io/automation-portal/privacy.html#crash-reports" Padding="0" Margin="0,4,0,0" />
                     </StackPanel>
                 </ui:CardControl.Header>

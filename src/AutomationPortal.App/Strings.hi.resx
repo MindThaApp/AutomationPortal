@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>क्या भेजा जाता है</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>इस सत्र में क्रैश रिपोर्ट बंद हैं क्योंकि ऐप शुरू होते समय सेटिंग्स फ़ाइल खोली नहीं जा सकी। इसे बदलने के लिए, फ़ाइल पढ़े जाने योग्य होने पर ऐप को फिर से शुरू करें।</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>क्रैश रिपोर्ट बंद हैं क्योंकि ऐप शुरू होते समय सेटिंग्स फ़ाइल क्षतिग्रस्त थी या मौजूद नहीं थी। आप उन्हें यहाँ फिर से चालू कर सकते हैं।</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>नमस्ते! उबाऊ हिस्से आपके लिए हम करते हैं।</value>
   </data>

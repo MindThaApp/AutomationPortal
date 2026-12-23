@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>สิ่งที่ถูกส่ง</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>รายงานข้อขัดข้องปิดอยู่ในเซสชันนี้เพราะเปิดไฟล์การตั้งค่าไม่ได้ตอนเปิดแอป หากต้องการเปลี่ยน โปรดรีสตาร์ตแอปเมื่ออ่านไฟล์ได้แล้ว</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>รายงานข้อขัดข้องปิดอยู่เพราะไฟล์การตั้งค่าเสียหายหรือหายไปตอนเปิดแอป คุณเปิดรายงานอีกครั้งได้ที่นี่</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>สวัสดี! มาจัดการเรื่องน่าเบื่อให้คุณกันเถอะ</value>
   </data>

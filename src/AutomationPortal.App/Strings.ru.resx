@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>Что отправляется</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>Отчёты о сбоях отключены в этом сеансе, так как при запуске приложения не удалось открыть файл настроек. Чтобы изменить это, перезапустите приложение, когда файл станет доступен.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>Отчёты о сбоях отключены, так как при запуске приложения файл настроек был повреждён или отсутствовал. Здесь их можно снова включить.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Здравствуйте! Давайте возьмём на себя рутину.</value>
   </data>

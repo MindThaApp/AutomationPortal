@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>ما الذي يُرسَل</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>تقارير الأعطال متوقفة طوال هذه الجلسة لتعذّر فتح ملف الإعدادات عند بدء التطبيق. لتغيير ذلك، أعد تشغيل التطبيق عندما يصبح الملف قابلاً للقراءة.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>تقارير الأعطال متوقفة لأن ملف الإعدادات كان تالفاً أو مفقوداً عند بدء التطبيق. يمكنك تشغيلها مجدداً هنا.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>مرحبًا! دعنا نتولى الأعمال المملة عنك.</value>
   </data>

@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>Qué se envía</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>Los informes de errores están desactivados en esta sesión porque el archivo de ajustes no se pudo abrir al iniciar la app. Para cambiarlo, reinicia la app cuando el archivo se pueda leer.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>Los informes de errores están desactivados porque el archivo de ajustes estaba dañado o no existía al iniciar la app. Puedes volver a activarlos aquí.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>¡Hola! Nos encargamos de lo aburrido por usted.</value>
   </data>

@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>送信される内容</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>アプリの起動時に設定ファイルを開けなかったため、このセッションではクラッシュ レポートはオフです。変更するには、ファイルを読み取れるようになってからアプリを再起動してください。</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>アプリの起動時に設定ファイルが破損していたか見つからなかったため、クラッシュ レポートはオフです。ここで再びオンにできます。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>こんにちは! 面倒な作業はおまかせください。</value>
   </data>

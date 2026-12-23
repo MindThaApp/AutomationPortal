@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>전송되는 내용</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>앱을 시작할 때 설정 파일을 열 수 없어 이번 세션에서는 충돌 보고서가 꺼져 있습니다. 변경하려면 파일을 읽을 수 있게 된 후 앱을 다시 시작하세요.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>앱을 시작할 때 설정 파일이 손상되었거나 없어서 충돌 보고서가 꺼져 있습니다. 여기에서 다시 켤 수 있습니다.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>안녕하세요! 번거로운 일은 저희가 대신할게요.</value>
   </data>

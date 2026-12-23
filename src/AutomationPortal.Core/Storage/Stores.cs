@@ -18,15 +18,16 @@ public sealed class JsonSettingsStore : ISettingsStore
     public JsonSettingsStore(AutomationPortalPaths paths)
     {
         _paths = paths;
-        _current = Load();
+        _current = Load(atStart: true);
     }
 
     public AppSettings Current { get { lock (_gate) return _current; } }
     public event EventHandler<AppSettings>? Changed;
 
-    private AppSettings Load()
+    private AppSettings Load(bool atStart)
     {
-        var r = StoreFile.ReadText(_paths.SettingsFile);
+        // A short lock is only waited out at start; Update comes here on every call while the file can't be opened.
+        var r = atStart ? StoreFile.ReadText(_paths.SettingsFile) : StoreFile.ReadTextOnce(_paths.SettingsFile);
         _unreadable = false; LoadError = null;
         switch (r.Status)
         {
@@ -34,24 +35,51 @@ public sealed class JsonSettingsStore : ISettingsStore
                 _unreadable = true;
                 LoadError = $"settings.json can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
                 StoreDiagnostics.Report(LoadError);
-                return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
+                return ChoiceUnknown(CrashChoiceProblem.CantOpen);
+            case StoreReadStatus.Missing when !atStart || HadEarlierFile():
+                return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
             case StoreReadStatus.Ok:
                 try
                 {
-                    var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? new AppSettings();
+                    var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? throw new JsonException("The file holds no settings.");
+                    if (loaded.CrashReportsChoice is null && !System.Text.Unicode.Utf8.IsValid(r.Bytes))
+                    {
+                        // Bytes that aren't text may have been the name of the choice, so "never chose" can't be trusted. The rest is used as read.
+                        StoreFile.Quarantine(_paths.SettingsFile);
+                        loaded.CrashReportsChoice = false;
+                        loaded.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
+                    }
                     if (Migrate(loaded)) { try { StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(loaded, indented: true)); } catch (IOException) { } }
                     return loaded;
                 }
-                catch (JsonException ex)
+                catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
                 {
                     StoreFile.Quarantine(_paths.SettingsFile);
                     LoadError = $"settings.json is damaged ({ex.Message}). A copy was kept next to it and defaults are used.";
                     StoreDiagnostics.Report(LoadError, ex);
-                    break;
+                    return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
                 }
         }
         return new AppSettings { SettingsVersion = AppSettings.CurrentVersion };
     }
+
+    /// <summary>Defaults, but with crash reports explicitly off, so that a later save doesn't turn a lost "off" into "never chose".</summary>
+    private static AppSettings ChoiceUnknown(CrashChoiceProblem problem) =>
+        new() { SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem };
+
+    /// <summary>Whether a backup or a kept damaged copy says that a missing settings.json is no first start.</summary>
+    private bool HadEarlierFile()
+    {
+        var name = Path.GetFileName(_paths.SettingsFile);
+        try
+        {
+            return Directory.EnumerateFiles(_paths.RoamingRoot, name + ".*").Select(Path.GetFileName).Any(f =>
+                string.Equals(f, name + ".bak", StringComparison.OrdinalIgnoreCase) || f!.StartsWith(name + ".corrupt-", StringComparison.OrdinalIgnoreCase));
+        }
+        catch (DirectoryNotFoundException) { return false; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+    }
+
     /// <summary>Moves defaults forward, but only for people still on the old default. Returns true when something changed.</summary>
     private static bool Migrate(AppSettings s)
     {
@@ -70,8 +98,12 @@ public sealed class JsonSettingsStore : ISettingsStore
             if (_unreadable)
             {
                 // The real file may hold the library location and more; only write once we have actually read it.
-                var again = Load();
-                if (!_unreadable) _current = again;
+                var again = Load(atStart: false);
+                if (!_unreadable)
+                {
+                    again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;   // reports stay off until the next start
+                    _current = again;
+                }
             }
             change(_current);
             if (!_unreadable) StoreFile.WriteText(_paths.SettingsFile, AutomationPortalJson.Serialize(_current, indented: true));

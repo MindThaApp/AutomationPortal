@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>发送的内容</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>由于应用启动时无法打开设置文件，崩溃报告在本次会话中已关闭。如需更改，请在文件可读后重启应用。</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>由于应用启动时设置文件已损坏或缺失，崩溃报告已关闭。你可以在此处重新开启。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！枯燥的事交给我们来做。</value>
   </data>

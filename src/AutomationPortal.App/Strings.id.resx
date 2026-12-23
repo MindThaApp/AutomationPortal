@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>Yang dikirim</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>Laporan kerusakan nonaktif selama sesi ini karena berkas pengaturan tidak bisa dibuka saat app dimulai. Untuk mengubahnya, mulai ulang app setelah berkas bisa dibaca.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>Laporan kerusakan nonaktif karena berkas pengaturan rusak atau tidak ada saat app dimulai. Anda bisa mengaktifkannya lagi di sini.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Halo! Biar kami urus bagian yang membosankan untuk Anda.</value>
   </data>

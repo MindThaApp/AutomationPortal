@@ -6,6 +6,15 @@ public enum ThemeSetting { System, Light, Dark }
 /// <summary>How shortcut tiles look: a neutral card with a coloured icon chip, or the full-colour gradient.</summary>
 public enum TileStyleSetting { Neutral, Gradients }
 public enum AiModelTier { Fast, Smart, Best }
+/// <summary>Why the stored choice for crash reports isn't known in this run. Reports are off then.</summary>
+public enum CrashChoiceProblem
+{
+    None,
+    /// <summary>settings.json couldn't be opened at start: off for this run, and the choice in the file is never changed.</summary>
+    CantOpen,
+    /// <summary>settings.json was damaged, or gone although an earlier one had been there: off until the user chooses again.</summary>
+    DamagedOrMissing,
+}
 
 /// <summary>Persisted app settings (settings.json). The AI key lives in <see cref="ISecretStore"/> as "ai.apiKey", not here.</summary>
 public sealed class AppSettings
@@ -31,9 +40,25 @@ public sealed class AppSettings
     /// and the build that wrote it was never released.
     /// </summary>
     public bool? CrashReportsChoice { get; set; }
-    /// <summary>Crash reports are on unless the user turned them off.</summary>
+    /// <summary>
+    /// Crash reports are on unless the user turned them off or the stored choice couldn't be read (<see cref="CrashChoiceProblem"/>).
+    /// Setting it is a new choice, which ends <see cref="CrashChoiceProblem.DamagedOrMissing"/>. With <see cref="CrashChoiceProblem.CantOpen"/>
+    /// it does nothing: the real choice is still in the file.
+    /// </summary>
     [JsonIgnore]
-    public bool SendCrashReports { get => CrashReportsChoice ?? true; set => CrashReportsChoice = value; }
+    public bool SendCrashReports
+    {
+        get => CrashChoiceProblem != CrashChoiceProblem.CantOpen && (CrashReportsChoice ?? true);
+        set
+        {
+            if (CrashChoiceProblem == CrashChoiceProblem.CantOpen) return;
+            CrashReportsChoice = value;
+            CrashChoiceProblem = CrashChoiceProblem.None;
+        }
+    }
+    /// <summary>Set by <see cref="JsonSettingsStore"/>; never saved.</summary>
+    [JsonIgnore]
+    public CrashChoiceProblem CrashChoiceProblem { get; internal set; }
     /// <summary>Whether AI Portal on this PC may list, run (after approval) and look up the history of my automations. Off by default (turn it on in Settings); every run is still asked first.</summary>
     public bool ShareWithPortalApps { get; set; } = false;
     public ThemeSetting Theme { get; set; } = ThemeSetting.System;

@@ -308,7 +308,7 @@ public partial class SettingsPage : UserControl, IAppPage
         PanelKey.Value = s.QuickPanelHotkey;
         LibraryPathText.Text = _host.Paths.LibraryFolder;
         AdvancedToggle.IsChecked = s.ShowAdvancedActions;
-        CrashReportsToggle.IsChecked = s.SendCrashReports;
+        ShowCrashReports(s);
         PortalToolsToggle.IsChecked = s.ShareWithPortalApps;
         if (TopicBox.Text.Trim() != (s.NtfyTopic ?? "")) TopicBox.Text = s.NtfyTopic ?? "";
         NotifyToggle.IsChecked = s.NotifyOnHotkeyRuns;
@@ -829,13 +829,22 @@ public partial class SettingsPage : UserControl, IAppPage
         if (r.Completed) _host.ExitWithoutSaving();
     }
 
+    private void ShowCrashReports(AppSettings s)
+    {
+        var state = CrashReportsState.For(s);
+        CrashReportsToggle.IsChecked = state.IsOn;
+        ApplyControlState(CrashReportsToggle, state.IsEnabled, state.DisabledReason, null);
+        CrashReportsReasonText.Text = state.Reason ?? "";
+        CrashReportsReasonText.Visibility = state.Reason is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     private void OnPortalToolsToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.ShareWithPortalApps = PortalToolsToggle.IsChecked == true); }
     private void OnCrashReportsToggle(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
         var on = CrashReportsToggle.IsChecked == true;
         _host.Settings.Update(s => s.SendCrashReports = on);
-        Startup.CrashReporting.Current?.Update(on);
+        Startup.CrashReporting.Current?.Update(_host.Settings.Current.SendCrashReports);
     }
 
     private void OnNotifyToggle(object sender, RoutedEventArgs e) { if (!_loading) _host.Settings.Update(s => s.NotifyOnHotkeyRuns = NotifyToggle.IsChecked == true); }

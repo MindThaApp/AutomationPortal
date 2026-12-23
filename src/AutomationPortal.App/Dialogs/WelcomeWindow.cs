@@ -35,6 +35,8 @@ public sealed class WelcomeWindow : FluentWindow
     private readonly Wpf.Ui.Controls.Button _next = new(), _back = new(), _skip = new(), _recommended = new(), _tour = new();
     private readonly ScrollViewer _scroll = new();
     private System.Windows.Controls.Primitives.ToggleButton? _crash;
+    /// <summary>False when the stored crash-report choice couldn't be read: then only a click on the switch changes it.</summary>
+    private bool _decidesCrash = true;
     private UIElement? _tryInput;
     private bool _finished, _accepted;
 
@@ -159,7 +161,7 @@ public sealed class WelcomeWindow : FluentWindow
 
         // Esc always means Skip, even while a text box has the focus.
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Finish(false); e.Handled = true; } };
-        Closed += (_, _) => { SaveCrashChoice(); _closed.TrySetResult(_finished && _accepted); };
+        Closed += (_, _) => { if (_decidesCrash) SaveCrashChoice(); _closed.TrySetResult(_finished && _accepted); };
         Loaded += (_, _) => ShowStep(null);
         DialogMotion.Attach(this);
     }
@@ -189,12 +191,12 @@ public sealed class WelcomeWindow : FluentWindow
         Close();
     }
 
-    /// <summary>Ticks the recommended starters, turns crash reports on and finishes.</summary>
+    /// <summary>Ticks the recommended starters, turns crash reports on (unless the stored choice couldn't be read) and finishes.</summary>
     private void StartRecommended()
     {
         var picks = FirstRun.RecommendedIndexes(_starters.Select(s => s.Item.FilePath).ToList());
         for (var i = 0; i < _starters.Count; i++) _starters[i].Box.IsChecked = picks.Contains(i);
-        if (_crash is not null) _crash.IsChecked = true;
+        if (_crash is not null && _decidesCrash) _crash.IsChecked = true;
         Finish(true);
     }
 
@@ -202,7 +204,7 @@ public sealed class WelcomeWindow : FluentWindow
     {
         if (_crash is null) return;
         var on = _crash.IsChecked == true;
-        WelcomeFlow.SaveCrashChoice(on, v => _host.Settings.Update(x => x.SendCrashReports = v), v => Startup.CrashReporting.Current?.Update(v));
+        WelcomeFlow.SaveCrashChoice(on, v => _host.Settings.Update(x => x.SendCrashReports = v), _ => Startup.CrashReporting.Current?.Update(_host.Settings.Current.SendCrashReports));
     }
 
     // Text sizes follow the in-app text size setting, on top of Windows text scaling ---------------------------------
@@ -608,7 +610,15 @@ public sealed class WelcomeWindow : FluentWindow
             text.Children.Add(whatsSent);
             Grid.SetColumn(text, 1);
             row.Children.Add(text);
-            _crash = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = WelcomeFlow.CrashReportsDefault(_host.Settings.Current), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            var crashState = CrashReportsState.For(_host.Settings.Current);
+            _decidesCrash = crashState.WelcomeDecides;
+            _crash = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = WelcomeFlow.CrashReportsDefault(_host.Settings.Current), IsEnabled = crashState.IsEnabled, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            if (crashState.DisabledReason is { } why)
+            {
+                _crash.ToolTip = why;
+                ToolTipService.SetShowOnDisabled(_crash, true);
+                AutomationProperties.SetHelpText(_crash, why);
+            }
             AutomationProperties.SetName(_crash, Strings.Get("Welcome2_CrashTitle"));
             AutomationProperties.SetAutomationId(_crash, "WelcomeCrashReports");
             _crash.Checked += (_, _) => SaveCrashChoice();

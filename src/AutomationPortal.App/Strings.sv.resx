@@ -2505,6 +2505,12 @@
   <data name="SettingsPage_CrashReportsWhatsSent" xml:space="preserve">
     <value>Vad som skickas</value>
   </data>
+  <data name="SettingsPage_CrashReports_Reason_CantOpen" xml:space="preserve">
+    <value>Kraschrapporter är avstängda under den här sessionen eftersom inställningsfilen inte kunde öppnas när appen startade. Starta om appen när filen går att läsa för att ändra detta.</value>
+  </data>
+  <data name="SettingsPage_CrashReports_Reason_Damaged" xml:space="preserve">
+    <value>Kraschrapporter är avstängda eftersom inställningsfilen var skadad eller saknades när appen startade. Du kan slå på dem igen här.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hej! Låt oss ta hand om de tråkiga delarna åt dig.</value>
   </data>
