@@ -141,6 +141,24 @@ public class WhatsNewTests
     }
 
     [Fact]
+    public void The_1_0_15_release_file_is_embedded_and_parses()
+    {
+        var v1015 = new Version(1, 0, 15, 0);
+        Assert.True(WhatsNew.HasContent(v1015));
+        var c = WhatsNew.Load(v1015);
+        Assert.NotNull(c);
+        Assert.Equal("Thank you for your feedback and reports. They make every release better.", c!.Thanks);
+        Assert.Equal(new[]
+        {
+            "If the settings file is missing or damaged, your settings now come back from the backup.",
+            "A damaged settings file is always copied before anything new is saved.",
+            "Crash reports stay off when your choice can't be read, and Settings says why.",
+            "Turning crash reports off now stops reports that were still waiting to be sent.",
+        }, c.Fixes);
+        Assert.Empty(c.Cards);
+    }
+
+    [Fact]
     public void No_file_for_an_unknown_version()
     {
         Assert.False(WhatsNew.HasContent(new Version(9, 9, 9, 0)));

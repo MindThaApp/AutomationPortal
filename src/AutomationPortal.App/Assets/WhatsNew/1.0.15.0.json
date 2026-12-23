@@ -1,0 +1,10 @@
+{
+  "thanks": "Thank you for your feedback and reports. They make every release better.",
+  "fixes": [
+    "If the settings file is missing or damaged, your settings now come back from the backup.",
+    "A damaged settings file is always copied before anything new is saved.",
+    "Crash reports stay off when your choice can't be read, and Settings says why.",
+    "Turning crash reports off now stops reports that were still waiting to be sent."
+  ],
+  "cards": []
+}
