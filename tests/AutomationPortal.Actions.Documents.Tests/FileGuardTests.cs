@@ -26,7 +26,12 @@ public class FileGuardTests
     {
         Assert.Equal(@"E:\", RecycleBin.ShellPath(@"E:\"));
         Assert.Equal(@"E:\Photos", RecycleBin.ShellPath(@"E:\Photos\"));
-        Assert.Throws<ActionException>(() => RecycleBin.Send(@"E:\"));
+        // Nothing real is ever sent: a stand-in takes the place of the shell.
+        var asked = 0;
+        RecycleBin.TestSendGuarded.Value = _ => { asked++; return ShellRecycle.Outcome.Failed; };
+        try { Assert.Throws<ActionException>(() => RecycleBin.Send(Path.GetPathRoot(Environment.SystemDirectory)!)); }
+        finally { RecycleBin.TestSendGuarded.Value = null; }
+        Assert.Equal(0, asked);
     }
 
     [Fact]

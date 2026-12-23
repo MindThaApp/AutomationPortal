@@ -257,7 +257,7 @@ internal static class RecycleBin
             var open = volume?.IndexOf('{') ?? -1;
             var close = volume?.IndexOf('}') ?? -1;
             if (volume is null || open < 0 || close < open) return Decide(policyOff, null, null, null);
-            var saved = ReadSaved(() => Microsoft.Win32.Registry.CurrentUser.OpenSubKey(VolumesKey + volume[open..(close + 1)]));
+            var saved = ReadSaved(() => OpenKey(Microsoft.Win32.RegistryHive.CurrentUser, VolumesKey + volume[open..(close + 1)]));
             return Decide(policyOff, PolicyNumber("RecycleBinSize"), saved,
                 GetDiskFreeSpaceExW(volume, out _, out var total, out _) ? (long)Math.Min(total, long.MaxValue) : null);
         }
@@ -272,6 +272,27 @@ internal static class RecycleBin
     /// on, and takes between a tenth (small volumes) and a twentieth (big ones). The lowest share is used here for all of them.
     /// </summary>
     internal const int DefaultPercent = 5;
+
+    /// <summary>
+    /// Opens a key for reading. Null only when Windows says there is no such key; every other error throws. (OpenSubKey also gives
+    /// null for errors such as a damaged key, and that must never pass for "nothing saved".)
+    /// </summary>
+    internal static Microsoft.Win32.RegistryKey? OpenKey(Microsoft.Win32.RegistryHive hive, string name)
+    {
+        // The hive's own fixed handle: RegistryKey.Handle would ask for write access, which a standard user doesn't have to HKLM.
+        using var root = new Microsoft.Win32.SafeHandles.SafeRegistryHandle(new IntPtr((int)hive), ownsHandle: false);
+        var error = RegOpenKeyExW(root, name, 0, KeyRead, out var handle);
+        if (error == 0) return Microsoft.Win32.RegistryKey.FromHandle(handle);
+        handle?.Dispose();
+        return error is ErrorFileNotFound or ErrorPathNotFound ? null
+            : throw new IOException($"The registry key couldn't be opened (error {error}).", unchecked((int)0x80070000) | error);
+    }
+
+    private const int KeyRead = 0x20019, ErrorFileNotFound = 2, ErrorPathNotFound = 3;
+
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
+    private static extern int RegOpenKeyExW(Microsoft.Win32.SafeHandles.SafeRegistryHandle hKey, string lpSubKey, int ulOptions, int samDesired,
+        out Microsoft.Win32.SafeHandles.SafeRegistryHandle phkResult);
 
     /// <summary>Reads the saved settings of a volume. Null when they are there but can't be read; a missing key is a certain answer.</summary>
     /// <param name="open">Opens the key of the volume; null when there is none.</param>
@@ -307,9 +328,9 @@ internal static class RecycleBin
     /// <summary>A Recycle Bin group policy number; the machine policy wins over the user's.</summary>
     private static int? PolicyNumber(string name)
     {
-        foreach (var hive in new[] { Microsoft.Win32.Registry.LocalMachine, Microsoft.Win32.Registry.CurrentUser })
+        foreach (var hive in new[] { Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryHive.CurrentUser })
         {
-            using var key = hive.OpenSubKey(PoliciesKey);
+            using var key = OpenKey(hive, PoliciesKey);
             if (key?.GetValue(name) is int value) return value;
         }
         return null;

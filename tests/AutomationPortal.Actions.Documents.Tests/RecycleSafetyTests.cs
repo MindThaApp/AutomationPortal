@@ -202,6 +202,23 @@ public class RecycleSafetyTests
         Assert.Equal(RecycleBin.BinCheck.DeletesRightAway, RecycleBin.Check(true, RecycleBin.Decide(1, null, null, null), 1));
     }
 
+    [Fact]
+    public void OnlyAKeyThatIsNotThereCountsAsNothingSaved()
+    {
+        const Microsoft.Win32.RegistryHive user = Microsoft.Win32.RegistryHive.CurrentUser;
+        using (var machine = RecycleBin.OpenKey(Microsoft.Win32.RegistryHive.LocalMachine, "Software")) Assert.NotEmpty(machine!.GetSubKeyNames());
+        using (var there = RecycleBin.OpenKey(user, "Software")) Assert.NotEmpty(there!.GetSubKeyNames());
+        Assert.Null(RecycleBin.OpenKey(user, @"Software\not-there-" + Guid.NewGuid().ToString("N") + @"\inner"));
+
+        // Windows answers this name with an error of its own (161), for which OpenSubKey gives null as well.
+        const string broken = @"\Software";
+        Assert.Null(Microsoft.Win32.Registry.CurrentUser.OpenSubKey(broken));
+        Assert.Throws<IOException>(() => RecycleBin.OpenKey(user, broken));
+        var saved = RecycleBin.ReadSaved(() => RecycleBin.OpenKey(user, broken));
+        Assert.Null(saved);
+        Assert.Equal(RecycleBin.BinCheck.Unknown, RecycleBin.Check(true, RecycleBin.Decide(null, null, saved, 200 * GB), 1));
+    }
+
     [Theory]
     [InlineData(259, false, true)]
     [InlineData(260, false, false)]
