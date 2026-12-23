@@ -45,15 +45,18 @@ public sealed partial class AppHost
     {
         // Nothing may put links back or write files while this runs.
         if (Shell is WindowsShellIntegration w) w.Suspended = true;
+        _settingsRetry?.Stop();
         // Nothing may start while the data is being taken away. The previous state is put back if this does not complete.
         var wasPaused = (Settings.Current.AutomationsPaused, Settings.Current.AutomationsPausedUntil);
         void Undo()
         {
             if (Shell is WindowsShellIntegration wu) wu.Suspended = Settings.Current.ShellLinksOff;
-            try { Settings.Update(s => { s.AutomationsPaused = wasPaused.AutomationsPaused; s.AutomationsPausedUntil = wasPaused.AutomationsPausedUntil; }); }
+            try { Settings.Update(s => (s.AutomationsPaused, s.AutomationsPausedUntil) = wasPaused); }
             catch (Exception ex) { AppLog.Write("Remove data: couldn't restore the automation pause: " + ex.Message); }
+            _settingsRetry?.Start();   // stops by itself when there is nothing left to try
         }
-        try { Settings.Update(s => { s.AutomationsPaused = true; s.AutomationsPausedUntil = null; }); }
+        // The state to go back to is noted in here, so it is the one in the file if this is made again on a file that couldn't be opened before.
+        try { Settings.Update(s => { wasPaused = (s.AutomationsPaused, s.AutomationsPausedUntil); s.AutomationsPaused = true; s.AutomationsPausedUntil = null; }); }
         catch (Exception ex) { Undo(); return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Couldn't pause your automations first ({ex.Message}). Nothing was removed." }); }
         DataRemovalResult result;
         try

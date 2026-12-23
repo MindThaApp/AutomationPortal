@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>Plik ustawień jest uszkodzony, więc ustawienia pochodzą z kopii zapasowej. Uszkodzonego pliku nie udało się skopiować i pozostał bez zmian: Twoje zmiany obowiązują do zamknięcia aplikacji, ale nie są zapisywane. Aplikacja próbuje ponownie przy każdej zmianie.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>Pliku ustawień nie można teraz otworzyć, więc aplikacja używa ustawień domyślnych. Twoje zmiany obowiązują w tej sesji i zostaną zapisane, gdy plik będzie można otworzyć.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>Plik ustawień był uszkodzony lub go brakowało i nie było kopii zapasowej, której można użyć, więc aplikacja uruchomiła się z ustawieniami domyślnymi.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Witaj! Zajmiemy się za Ciebie nudnymi sprawami.</value>
   </data>

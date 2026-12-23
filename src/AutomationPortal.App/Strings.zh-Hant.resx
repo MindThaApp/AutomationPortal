@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>設定檔已損毀，因此您的設定來自備份。損毀的檔案無法複製，因此保持原狀：您的變更在關閉應用程式前有效，但不會儲存。每次變更時應用程式都會重試。</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>目前無法開啟設定檔，因此應用程式使用預設設定。您的變更在本次工作階段中有效，並會在檔案可以開啟後儲存。</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>設定檔已損毀或遺失，且沒有可用的備份，因此應用程式以預設設定啟動。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！讓我們替你處理那些無聊的事。</value>
   </data>

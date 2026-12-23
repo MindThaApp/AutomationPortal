@@ -11,6 +11,8 @@ public static class SettingsFileLine
         SettingsFileNotice.FromBackup => Strings.Get("SettingsPage_File_FromBackup"),
         SettingsFileNotice.DamagedFromBackup => Strings.Get("SettingsPage_File_DamagedFromBackup"),
         SettingsFileNotice.NotSavedFromBackup => Strings.Get("SettingsPage_File_NotSavedFromBackup"),
+        SettingsFileNotice.CantOpen => Strings.Get("SettingsPage_File_CantOpen"),
+        SettingsFileNotice.Defaults => Strings.Get("SettingsPage_File_Defaults"),
         _ => null,
     };
 }

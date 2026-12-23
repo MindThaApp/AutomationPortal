@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>Ayar dosyası bozuk olduğu için ayarlarınız yedekten alındı. Bozuk dosya kopyalanamadı ve olduğu gibi bırakıldı: değişiklikleriniz uygulamayı kapatana kadar geçerli, ancak kaydedilmiyor. Uygulama her değişiklikte yeniden dener.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>Ayar dosyası şu anda açılamıyor, bu yüzden uygulama varsayılan ayarları kullanıyor. Değişiklikleriniz bu oturumda geçerli ve dosya açılabildiğinde kaydedilecek.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>Ayar dosyası bozuk veya eksikti ve kullanılabilir bir yedek yoktu, bu yüzden uygulama varsayılan ayarlarla başlatıldı.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Merhaba! Sıkıcı kısımları sizin yerinize yapalım.</value>
   </data>

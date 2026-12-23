@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>Berkas pengaturan rusak, jadi pengaturan Anda diambil dari cadangan. Berkas yang rusak tidak dapat disalin dan dibiarkan apa adanya: perubahan Anda berlaku sampai app ditutup, tetapi tidak disimpan. App mencoba lagi pada setiap perubahan.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>Berkas pengaturan tidak bisa dibuka saat ini, jadi app memakai pengaturan bawaan. Perubahan Anda berlaku untuk sesi ini dan disimpan setelah berkas bisa dibuka.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>Berkas pengaturan rusak atau tidak ada dan tidak ada cadangan yang bisa dipakai, jadi app dimulai dengan pengaturan bawaan.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Halo! Biar kami urus bagian yang membosankan untuk Anda.</value>
   </data>

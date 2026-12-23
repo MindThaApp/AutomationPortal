@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>ملف الإعدادات تالف، لذلك أُخذت إعداداتك من النسخة الاحتياطية. تعذّر نسخ الملف التالف وتُرك كما هو: تسري تغييراتك حتى تغلق التطبيق، لكنها لا تُحفظ. يحاول التطبيق مرة أخرى مع كل تغيير.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>يتعذّر فتح ملف الإعدادات الآن، لذلك يستخدم التطبيق الإعدادات الافتراضية. تسري تغييراتك في هذه الجلسة، وتُحفظ عندما يصبح فتح الملف ممكناً.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>كان ملف الإعدادات تالفاً أو مفقوداً ولم تتوفر نسخة احتياطية صالحة، لذلك بدأ التطبيق بالإعدادات الافتراضية.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>مرحبًا! دعنا نتولى الأعمال المملة عنك.</value>
   </data>

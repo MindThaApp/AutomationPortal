@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>설정 파일이 손상되어 백업에서 설정을 가져왔습니다. 손상된 파일은 복사할 수 없어서 그대로 두었습니다. 변경한 내용은 앱을 닫을 때까지 적용되지만 저장되지 않습니다. 변경할 때마다 앱이 다시 시도합니다.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>지금은 설정 파일을 열 수 없어 앱이 기본 설정을 사용합니다. 변경한 내용은 이번 세션에 적용되며 파일을 열 수 있게 되면 저장됩니다.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>설정 파일이 손상되었거나 없고 사용할 수 있는 백업도 없어서 앱이 기본 설정으로 시작되었습니다.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>안녕하세요! 번거로운 일은 저희가 대신할게요.</value>
   </data>

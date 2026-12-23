@@ -110,11 +110,9 @@ public sealed partial class AppHost : IDisposable
 
         UiThread = new DispatcherUiThread(Dispatcher);
         Settings = new JsonSettingsStore(basePaths);
-        if (Settings.Current.FileNotice is SettingsFileNotice.FromBackup or SettingsFileNotice.DamagedFromBackup or SettingsFileNotice.NotSavedFromBackup)
-        {
-            if (Settings is JsonSettingsStore { LoadError: { } detail }) AppLog.Write("Storage: " + detail);
-            StoreDiagnostics.Report(Logic.SettingsFileLine.For(Settings.Current.FileNotice)!);
-        }
+        if (LogSettingsProblem() && Logic.SettingsFileLine.For(Settings.Current.FileNotice) is { } line) StoreDiagnostics.Report(line);
+        if (Settings.Current.FileNotice == SettingsFileNotice.CantOpen)
+            _settingsRetry = new DispatcherTimer(TimeSpan.FromSeconds(10), DispatcherPriority.Background, (_, _) => RetrySettings(), Dispatcher);
         Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);
@@ -195,9 +193,41 @@ public sealed partial class AppHost : IDisposable
 
         Settings.Changed += (_, s) =>
         {
+            LogSettingsProblem();
             Dispatcher.BeginInvoke(() => Theme.Apply(s));
             if (_started) Task.Run(ApplyAppHotkeys);
         };
+    }
+
+    private DispatcherTimer? _settingsRetry;
+    private string? _loggedSettingsProblem;
+
+    /// <summary>Writes what was wrong with settings.json to the log, once each. True when there was something new.</summary>
+    private bool LogSettingsProblem()
+    {
+        if (Settings is not JsonSettingsStore { LoadError: { } detail } || detail == _loggedSettingsProblem) return false;
+        _loggedSettingsProblem = detail;
+        AppLog.Write("Storage: " + detail);
+        return true;
+    }
+
+    /// <summary>Runs only while settings.json can't be opened, so what was changed meanwhile is saved, and the line in Settings goes, soon after it can be.</summary>
+    private void RetrySettings()
+    {
+        if (Settings is JsonSettingsStore store) store.SaveWaiting();
+        if (Settings.Current.FileNotice != SettingsFileNotice.CantOpen) _settingsRetry?.Stop();
+    }
+
+    /// <summary>The last try at exit for changes that couldn't be saved.</summary>
+    private void SaveSettingsAtExit()
+    {
+        try
+        {
+            _settingsRetry?.Stop();
+            if (Settings is JsonSettingsStore store && !store.SaveWaiting())
+                AppLog.Write("Settings: changes made in this run are lost, because the settings file still couldn't be opened or written at exit.");
+        }
+        catch (Exception ex) { AppLog.Write("Settings: the last save at exit: " + ex.Message); }
     }
 
     private bool _customDataRoot, _noGlobalInput;
@@ -477,6 +507,7 @@ public sealed partial class AppHost : IDisposable
         try { _portalTools?.Dispose(); } catch { }
         try { TriggerHost.Dispose(); } catch { }
         try { LibraryStore.Dispose(); } catch { }
+        SaveSettingsAtExit();
     }
 
     // ---- windows ---------------------------------------------------------------------------
@@ -607,8 +638,11 @@ public sealed partial class AppHost : IDisposable
         });
     }
 
-    public void ToggleAutomationsPaused() =>
-        Settings.Update(s => { s.AutomationsPaused = !s.AutomationsPaused; s.AutomationsPausedUntil = null; });
+    public void ToggleAutomationsPaused()
+    {
+        var pause = !Settings.Current.AutomationsPaused;
+        Settings.Update(s => { s.AutomationsPaused = pause; s.AutomationsPausedUntil = null; });
+    }
 
     /// <summary>Pauses automations until the given time, or until resumed when null.</summary>
     public void PauseAutomations(DateTimeOffset? until) =>

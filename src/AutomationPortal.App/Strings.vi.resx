@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>Tệp cài đặt bị hỏng nên cài đặt của bạn được lấy từ bản sao lưu. Tệp hỏng không sao chép được nên được giữ nguyên: các thay đổi của bạn có hiệu lực cho đến khi bạn đóng ứng dụng, nhưng không được lưu. Ứng dụng thử lại mỗi khi có thay đổi.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>Hiện không mở được tệp cài đặt nên ứng dụng dùng cài đặt mặc định. Các thay đổi của bạn có hiệu lực trong phiên này và sẽ được lưu khi mở được tệp.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>Tệp cài đặt bị hỏng hoặc bị thiếu và không có bản sao lưu dùng được nên ứng dụng đã khởi động với cài đặt mặc định.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Xin chào! Hãy để chúng tôi lo những việc nhàm chán cho bạn.</value>
   </data>

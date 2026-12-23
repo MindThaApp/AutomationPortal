@@ -220,6 +220,56 @@ public sealed class CrashReportingSwitchTests
         finally { try { Directory.Delete(root, true); } catch { } }
     }
 
+    [Theory]
+    [InlineData(true, "true")]
+    [InlineData(true, "false")]
+    [InlineData(false, "true")]
+    [InlineData(null, "true")]
+    [InlineData(null, "false")]
+    [InlineData(null, "null")]
+    public async Task After_a_damaged_file_was_repaired_reporter_switch_and_settings_agree(bool? user, string stored)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            Directory.CreateDirectory(paths.RoamingRoot);
+            File.WriteAllText(paths.SettingsFile, "{\"cut");
+            Func<string, byte[], bool> noCopy = (_, _) => false;
+            var settings = (JsonSettingsStore)Activator.CreateInstance(typeof(JsonSettingsStore),
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null, [paths, null, null, noCopy], null)!;
+            using var reporter = Reporter(new FakeSender());
+            reporter.Follow(settings);
+            var told = 0;
+            if (user is { } on) WelcomeFlow.SaveCrashChoice(settings, on, reporter.Update, _ => told++);
+            await Ready(reporter);
+            Assert.Equal(user == true, reporter.IsRunning);
+            Assert.Equal(user is null ? 0 : 1, told);   // it couldn't be saved then
+
+            File.WriteAllText(paths.SettingsFile, "{\"crashReportsChoice\":" + stored + ",\"settingsVersion\":1}");
+            settings.Update(s => s.Theme = ThemeSetting.Dark);
+            await Ready(reporter);
+
+            var expected = user ?? (stored == "true");
+            Assert.Equal(expected, settings.Current.SendCrashReports);
+            Assert.Equal(expected, reporter.IsRunning);
+            var state = CrashReportsState.For(settings.Current);
+            Assert.Equal(expected, state.IsOn);
+            Assert.True(state.IsEnabled);
+            Assert.Equal(user ?? (stored == "null" ? (bool?)null : stored == "true"), new JsonSettingsStore(paths).Current.CrashReportsChoice);
+        }
+        finally { try { Directory.Delete(root, true); } catch { } }
+    }
+
+    [Fact]
+    public void Every_state_of_the_settings_file_has_its_own_line()
+    {
+        Assert.Null(SettingsFileLine.For(SettingsFileNotice.None));
+        var lines = Enum.GetValues<SettingsFileNotice>().Where(n => n != SettingsFileNotice.None).Select(SettingsFileLine.For).ToList();
+        Assert.All(lines, l => Assert.False(string.IsNullOrEmpty(l) || l.StartsWith("SettingsPage_", StringComparison.Ordinal)));
+        Assert.Equal(lines.Count, lines.Distinct().Count());
+    }
+
     [Fact]
     public void The_message_texts_exist_and_take_the_reason()
     {

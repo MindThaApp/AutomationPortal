@@ -2532,6 +2532,12 @@
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
     <value>Die Einstellungsdatei ist beschädigt, deshalb stammen Ihre Einstellungen aus der Sicherung. Die beschädigte Datei konnte nicht kopiert werden und bleibt unverändert: Ihre Änderungen gelten, bis Sie die App schließen, werden aber nicht gespeichert. Die App versucht es bei jeder Änderung erneut.</value>
   </data>
+  <data name="SettingsPage_File_CantOpen" xml:space="preserve">
+    <value>Die Einstellungsdatei kann gerade nicht geöffnet werden, deshalb verwendet die App Standardeinstellungen. Ihre Änderungen gelten für diese Sitzung und werden gespeichert, sobald sich die Datei öffnen lässt.</value>
+  </data>
+  <data name="SettingsPage_File_Defaults" xml:space="preserve">
+    <value>Die Einstellungsdatei war beschädigt oder fehlte und es gab keine brauchbare Sicherung, deshalb ist die App mit Standardeinstellungen gestartet.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Wir übernehmen die langweiligen Teile für Sie.</value>
   </data>
