@@ -53,7 +53,12 @@ internal sealed class VarRefConverter : JsonConverter<VarRef>
     public override VarRef Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         using var doc = JsonDocument.ParseValue(ref reader);
-        var e = doc.RootElement;
+        try { return Parse(doc.RootElement); }
+        catch (Exception ex) when (DamagedValue.Is(ex)) { throw DamagedValue.Error(ex); }
+    }
+
+    private static VarRef Parse(JsonElement e)
+    {
         var kindText = e.GetProperty("kind").GetString() ?? "";
         var idx = Array.FindIndex(KindNames, k => string.Equals(k, kindText, StringComparison.OrdinalIgnoreCase));
         if (idx < 0) throw new JsonException($"Unknown variable kind '{kindText}'.");

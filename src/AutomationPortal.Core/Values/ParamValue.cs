@@ -224,12 +224,23 @@ internal sealed class ParamValueConverterFactory : JsonConverterFactory
     }
 }
 
+/// <summary>
+/// What the converters here run into when a value is incomplete or isn't what it says it is. The readers of the data files expect a
+/// <see cref="JsonException"/> for a damaged file. Neither the value nor the original message goes along, because this ends up in the log.
+/// </summary>
+internal static class DamagedValue
+{
+    public static bool Is(Exception ex) => ex is KeyNotFoundException or FormatException or ArgumentException or InvalidOperationException;
+    public static JsonException Error(Exception ex) => new($"A value is incomplete or can't be read ({ex.GetType().Name}).");
+}
+
 internal sealed class ParamValueConverter : JsonConverter<ParamValue>
 {
     public override ParamValue Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         using var doc = JsonDocument.ParseValue(ref reader);
-        return Parse(doc.RootElement, options);
+        try { return Parse(doc.RootElement, options); }
+        catch (Exception ex) when (DamagedValue.Is(ex)) { throw DamagedValue.Error(ex); }
     }
 
     private static string? Str(JsonElement e, string name) =>

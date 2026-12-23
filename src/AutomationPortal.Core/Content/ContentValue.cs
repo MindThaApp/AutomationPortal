@@ -424,9 +424,13 @@ internal sealed class ContentValueJsonConverter : JsonConverter<ContentValue>
     public override ContentValue Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         using var doc = JsonDocument.ParseValue(ref reader);
-        var items = new List<ContentItem>();
-        foreach (var e in doc.RootElement.EnumerateArray()) items.Add(ReadItem(e, options));
-        return new ContentValue(items);
+        try
+        {
+            var items = new List<ContentItem>();
+            foreach (var e in doc.RootElement.EnumerateArray()) items.Add(ReadItem(e, options));
+            return new ContentValue(items);
+        }
+        catch (Exception ex) when (DamagedValue.Is(ex)) { throw DamagedValue.Error(ex); }
     }
 
     private static ContentItem ReadItem(JsonElement e, JsonSerializerOptions options)
