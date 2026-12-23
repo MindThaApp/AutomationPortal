@@ -99,6 +99,22 @@ public sealed class AppearanceSettingsTests : IDisposable
         Assert.Equal("Ctrl+Alt+Q", s.QuickRunHotkey);
     }
 
+    [Theory]
+    [InlineData("{ \"crashReportsChoice\": false, \"theme\": \"dark\" }")]
+    [InlineData("{ \"crashReportsChoice\": false, \"theme\": \"da")]   // damaged: off because the choice is lost
+    public void Reset_appearance_keeps_crash_reports_off(string file)
+    {
+        WriteSettings(file);
+        var store = new JsonSettingsStore(Paths);
+        Assert.False(store.Current.SendCrashReports);
+        store.Update(s => s.ResetAppearance());
+        Assert.False(store.Current.SendCrashReports);
+        var again = new JsonSettingsStore(Paths).Current;
+        Assert.Equal(ThemeSetting.System, again.Theme);
+        Assert.False(again.SendCrashReports);
+        Assert.False(again.CrashReportsChoice);
+    }
+
     [Fact]
     public void Corner_density_and_text_scale_math()
     {
