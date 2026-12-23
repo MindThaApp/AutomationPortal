@@ -3813,4 +3813,15 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>đã xóa</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>đã thay thế trong {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>đã thay đổi trong {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Vẽ bằng phần cứng</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Thử vẽ bằng phần cứng lại</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Vẽ bằng phần cứng hiện đang bật.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Vẽ bằng phần cứng đã bật rồi.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Vẽ bằng phần mềm đang bật vì vẽ bằng phần cứng đã hiển thị cửa sổ trống hai lần liên tiếp. Automation Portal sẽ tự động thử lại vẽ bằng phần cứng sau khi cập nhật ứng dụng hoặc trình điều khiển đồ họa.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Xóa cài đặt vẽ bằng phần mềm và khởi động lại Automation Portal bằng vẽ bằng phần cứng.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Vẽ bằng phần mềm đang bật cho phiên này vì vẽ bằng phần cứng đã hiển thị cửa sổ trống.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Khởi động lại Automation Portal bằng vẽ bằng phần cứng.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Vẽ bằng phần mềm đang bật do tệp software-render tùy chỉnh trong thư mục dữ liệu cục bộ.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Hãy xóa tệp software-render tùy chỉnh trong thư mục dữ liệu cục bộ để dùng vẽ bằng phần cứng.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Không thể chuyển lại sang vẽ bằng phần cứng</value></data>
 </root>

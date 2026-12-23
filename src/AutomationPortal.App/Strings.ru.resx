@@ -3813,4 +3813,15 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>удалён</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>заменён в {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>изменён в {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Аппаратная отрисовка</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Попробовать аппаратную отрисовку снова</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Сейчас активна аппаратная отрисовка.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Аппаратная отрисовка уже активна.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Программная отрисовка включена, потому что аппаратная отрисовка два раза подряд показала пустое окно. Automation Portal автоматически повторит попытку аппаратной отрисовки после обновления приложения или видеодрайвера.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Удаляет настройку программной отрисовки и перезапускает Automation Portal с аппаратной отрисовкой.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Программная отрисовка включена для этого сеанса, потому что аппаратная отрисовка показала пустое окно.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Перезапускает Automation Portal с аппаратной отрисовкой.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Программная отрисовка включена пользовательским файлом software-render в локальной папке данных.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Удалите пользовательский файл software-render из локальной папки данных, чтобы использовать аппаратную отрисовку.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Не удалось вернуться к аппаратной отрисовке</value></data>
 </root>

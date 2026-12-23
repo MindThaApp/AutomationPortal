@@ -3813,4 +3813,15 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>हटाया गया</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} में नए से बदला गया</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} में बदलाव किया गया</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग फिर से आज़माएँ</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग अभी सक्रिय है।</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग पहले से सक्रिय है।</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>सॉफ़्टवेयर ड्रॉइंग चालू है क्योंकि हार्डवेयर ड्रॉइंग ने लगातार दो बार खाली विंडो दिखाई। ऐप या ग्राफ़िक्स ड्राइवर अपडेट के बाद Automation Portal अपने-आप हार्डवेयर ड्रॉइंग फिर आज़माता है।</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>सॉफ़्टवेयर-ड्रॉइंग सेटिंग हटाता है और हार्डवेयर ड्रॉइंग के साथ Automation Portal को दोबारा शुरू करता है।</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>इस सत्र के लिए सॉफ़्टवेयर ड्रॉइंग चालू है क्योंकि हार्डवेयर ड्रॉइंग ने खाली विंडो दिखाई।</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग के साथ Automation Portal को दोबारा शुरू करता है।</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>स्थानीय डेटा फ़ोल्डर में कस्टम software-render फ़ाइल के कारण सॉफ़्टवेयर ड्रॉइंग चालू है।</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग उपयोग करने के लिए स्थानीय डेटा फ़ोल्डर से कस्टम software-render फ़ाइल हटाएँ।</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग पर वापस नहीं जा सके</value></data>
 </root>

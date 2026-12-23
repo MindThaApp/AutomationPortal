@@ -3813,4 +3813,15 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminato</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>sostituito in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificato in {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Rendering hardware</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Riprova il rendering hardware</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Il rendering hardware è attualmente attivo.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Il rendering hardware è già attivo.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Il rendering software è attivo perché il rendering hardware ha mostrato una finestra vuota due volte di fila. Automation Portal riprova automaticamente il rendering hardware dopo un aggiornamento dell'app o del driver grafico.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Rimuove l'impostazione di rendering software e riavvia Automation Portal usando il rendering hardware.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Il rendering software è attivo per questa sessione perché il rendering hardware ha mostrato una finestra vuota.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Riavvia Automation Portal usando il rendering hardware.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Il rendering software è attivato da un file software-render personalizzato nella cartella dati locale.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Rimuovi il file software-render personalizzato nella cartella dati locale per usare il rendering hardware.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Impossibile tornare al rendering hardware</value></data>
 </root>

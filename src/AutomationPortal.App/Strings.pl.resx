@@ -3813,4 +3813,15 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Rysowanie sprzętowe</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Spróbuj ponownie rysowania sprzętowego</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Rysowanie sprzętowe jest obecnie aktywne.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Rysowanie sprzętowe jest już aktywne.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Rysowanie programowe jest włączone, ponieważ rysowanie sprzętowe dwa razy z rzędu pokazało puste okno. Automation Portal automatycznie ponawia próbę rysowania sprzętowego po aktualizacji aplikacji lub sterownika graficznego.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Usuwa ustawienie rysowania programowego i ponownie uruchamia Automation Portal z rysowaniem sprzętowym.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Rysowanie programowe jest włączone dla tej sesji, ponieważ rysowanie sprzętowe pokazało puste okno.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Ponownie uruchamia Automation Portal z rysowaniem sprzętowym.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Rysowanie programowe jest włączone przez niestandardowy plik software-render w lokalnym folderze danych.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Usuń niestandardowy plik software-render z lokalnego folderu danych, aby użyć rysowania sprzętowego.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Nie można wrócić do rysowania sprzętowego</value></data>
 </root>

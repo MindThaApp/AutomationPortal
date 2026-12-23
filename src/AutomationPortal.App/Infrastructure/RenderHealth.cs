@@ -8,224 +8,644 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
+using Microsoft.Win32;
 
 namespace AutomationPortal.App.Infrastructure;
 
+internal enum RenderMarkerWriteResult
+{
+    None,
+    Written,
+    SkippedExternal,
+    Failed,
+}
+
+internal enum RenderMarkerRemoveResult
+{
+    None,
+    Removed,
+    NotPresentOrExternal,
+    Failed,
+}
+
+internal sealed record RenderStateReadResult(
+    bool Unreadable,
+    bool Damaged,
+    RenderHealthState State,
+    string? Error);
+
+internal sealed record RenderPersistenceResult(
+    bool StateWriteAttempted,
+    bool StateWriteSucceeded,
+    string? StateWriteError,
+    RenderMarkerWriteResult MarkerWrite,
+    string? MarkerWriteError,
+    RenderMarkerRemoveResult MarkerRemove,
+    string? MarkerRemoveError);
+
+internal sealed record RenderResetResult(bool Succeeded, string? Error);
+
+internal delegate bool BlankCaptureProbe(out bool isBlank);
+
+/// <summary>
+/// Watches one main window's render health, re-arming skipped/inconclusive checks until a check is judged,
+/// and applies persistence and software fallback cleanly.
+/// </summary>
+internal sealed class RenderHealthWatcher
+{
+    private readonly AutomationPortalPaths _paths;
+    private readonly Func<bool> _isWindowReadyForCheck;
+    private readonly Func<RenderCheckEnvironment> _captureEnvironment;
+    private readonly BlankCaptureProbe _tryIsBlank;
+    private readonly Func<TimeSpan, Action, IDisposable> _startTimer;
+    private readonly Func<bool> _isFallbackAllowed;
+    private readonly bool _isPostFallbackRecreatedWindow;
+    private readonly Action _onFallbackToSoftware;
+    private readonly Func<string?> _getAppVersion;
+    private readonly Func<string?> _getGraphicsDriverVersion;
+    private readonly Action<string> _log;
+    private readonly TimeSpan _initialDelay;
+    private readonly TimeSpan _repeatDelay;
+    private readonly Action? _onJudged;
+
+    private IDisposable? _activeTimer;
+    private bool _inFlight;
+    private bool _closed;
+
+    public bool IsJudged { get; private set; }
+
+    public RenderHealthWatcher(
+        AutomationPortalPaths paths,
+        Func<bool> isWindowReadyForCheck,
+        Func<RenderCheckEnvironment> captureEnvironment,
+        BlankCaptureProbe tryIsBlank,
+        Func<TimeSpan, Action, IDisposable> startTimer,
+        Func<bool> isFallbackAllowed,
+        bool isPostFallbackRecreatedWindow,
+        Action onFallbackToSoftware,
+        Func<string?> getAppVersion,
+        Func<string?> getGraphicsDriverVersion,
+        Action<string> log,
+        TimeSpan? initialDelay = null,
+        TimeSpan? repeatDelay = null,
+        Action? onJudged = null)
+    {
+        _paths = paths;
+        _isWindowReadyForCheck = isWindowReadyForCheck;
+        _captureEnvironment = captureEnvironment;
+        _tryIsBlank = tryIsBlank;
+        _startTimer = startTimer;
+        _isFallbackAllowed = isFallbackAllowed;
+        _isPostFallbackRecreatedWindow = isPostFallbackRecreatedWindow;
+        _onFallbackToSoftware = onFallbackToSoftware;
+        _getAppVersion = getAppVersion;
+        _getGraphicsDriverVersion = getGraphicsDriverVersion;
+        _log = log;
+        _initialDelay = initialDelay ?? RenderHealth.InitialCheckDelay;
+        _repeatDelay = repeatDelay ?? RenderHealth.RepeatCaptureDelay;
+        _onJudged = onJudged;
+    }
+
+    public void Start() => ScheduleInitialCheckIfNeeded();
+
+    public void NotifyMaybeReady()
+    {
+        if (_closed || IsJudged || _inFlight) return;
+        if (!_isWindowReadyForCheck()) return;
+        ScheduleInitialCheckIfNeeded();
+    }
+
+    public void Close()
+    {
+        _closed = true;
+        _inFlight = false;
+        _activeTimer?.Dispose();
+        _activeTimer = null;
+    }
+
+    private void ScheduleInitialCheckIfNeeded()
+    {
+        if (_closed || IsJudged || _inFlight) return;
+        _inFlight = true;
+        _activeTimer = _startTimer(_initialDelay, OnInitialTimerTick);
+    }
+
+    private void OnInitialTimerTick()
+    {
+        _activeTimer?.Dispose();
+        _activeTimer = null;
+        if (_closed || IsJudged)
+        {
+            _inFlight = false;
+            return;
+        }
+
+        try
+        {
+            var firstEnv = _captureEnvironment();
+            if (!firstEnv.CanTrustCapture)
+            {
+                _inFlight = false;
+                _log("Render self-check skipped (" + RenderHealth.DescribeUntrustedEnvironment(firstEnv) + "); will retry when window is visible.");
+                return;
+            }
+
+            if (!_tryIsBlank(out var firstBlank))
+            {
+                _inFlight = false;
+                _log("Render self-check inconclusive (capture unavailable); will retry when window is visible.");
+                return;
+            }
+
+            if (RenderHealthPolicy.DecideAfterFirstCapture(firstEnv, firstBlank) == FirstCaptureAction.GoodStart)
+            {
+                CompleteWithDecision(firstEnv, firstBlank, secondEnv: null, secondBlank: null);
+                return;
+            }
+
+            _activeTimer = _startTimer(_repeatDelay, () => OnRepeatTimerTick(firstEnv, firstBlank));
+        }
+        catch (Exception ex)
+        {
+            _inFlight = false;
+            _log("Render self-check failed: " + ex.Message);
+        }
+    }
+
+    private void OnRepeatTimerTick(RenderCheckEnvironment firstEnv, bool firstBlank)
+    {
+        _activeTimer?.Dispose();
+        _activeTimer = null;
+        if (_closed || IsJudged)
+        {
+            _inFlight = false;
+            return;
+        }
+
+        try
+        {
+            var secondEnv = _captureEnvironment();
+            if (!secondEnv.CanTrustCapture)
+            {
+                _inFlight = false;
+                _log("Render self-check repeat skipped (" + RenderHealth.DescribeUntrustedEnvironment(secondEnv) + "); will retry when window is visible.");
+                return;
+            }
+
+            if (!_tryIsBlank(out var secondBlank))
+            {
+                _inFlight = false;
+                _log("Render self-check repeat inconclusive (capture unavailable); will retry when window is visible.");
+                return;
+            }
+
+            CompleteWithDecision(firstEnv, firstBlank, secondEnv, secondBlank);
+        }
+        catch (Exception ex)
+        {
+            _inFlight = false;
+            _log("Render self-check failed: " + ex.Message);
+        }
+    }
+
+    private void CompleteWithDecision(
+        RenderCheckEnvironment firstEnv,
+        bool firstBlank,
+        RenderCheckEnvironment? secondEnv,
+        bool? secondBlank)
+    {
+        var appVersion = _getAppVersion();
+        var driverVersion = _getGraphicsDriverVersion();
+        var read = RenderHealth.ReadState(_paths, _log);
+        var effectivePending = RenderHealthPolicy.EffectivePendingFailures(read.State, appVersion, driverVersion);
+        var fallbackAllowed = _isFallbackAllowed();
+        var decision = RenderHealthPolicy.Evaluate(
+            firstEnv,
+            firstBlank,
+            secondEnv,
+            secondBlank,
+            effectivePending,
+            fallbackAllowed,
+            RenderHealth.InspectMarker(_paths, _log),
+            _isPostFallbackRecreatedWindow);
+
+        var persistence = RenderHealth.ApplyPersistence(_paths, decision, appVersion, driverVersion, _log);
+        RenderHealth.LogDecisionOutcome(decision, persistence, _initialDelay, fallbackAllowed, _log);
+
+        IsJudged = true;
+        _inFlight = false;
+        _onJudged?.Invoke();
+
+        if (decision.Outcome == RenderCheckOutcome.FailedStart && decision.SwitchToSoftwareInSession && decision.RecreateWindow)
+            _onFallbackToSoftware();
+    }
+}
+
 /// <summary>
 /// Detects a main window that is shown but paints nothing (a GPU driver that fails WPF's hardware path leaves only the backdrop color)
-/// and falls back to software rendering, remembering that after two consecutive failed starts and self-healing after a good start.
+/// and falls back to software rendering, remembering that after two consecutive failed starts until the app or graphics driver updates
+/// or the user retries from Settings.
 /// </summary>
 internal static class RenderHealth
 {
-    private static readonly TimeSpan InitialCheckDelay = TimeSpan.FromSeconds(3);
-    private static readonly TimeSpan RepeatCaptureDelay = TimeSpan.FromSeconds(1);
+    internal static readonly TimeSpan InitialCheckDelay = TimeSpan.FromSeconds(3);
+    internal static readonly TimeSpan RepeatCaptureDelay = TimeSpan.FromSeconds(1);
     private static bool _fellBackThisSession;
+
+    internal static bool FellBackThisSession => _fellBackThisSession;
+    internal static bool IsSoftwareModeActive => RenderOptions.ProcessRenderMode == RenderMode.SoftwareOnly;
 
     internal static string MarkerFile(AutomationPortalPaths paths) => Path.Combine(paths.LocalRoot, "software-render");
     internal static string StateFile(AutomationPortalPaths paths) => Path.Combine(paths.LocalRoot, "render-health.json");
 
-    public static void ApplyRememberedMode(AutomationPortalPaths paths)
+    public static void ApplyRememberedMode(AutomationPortalPaths paths) =>
+        ApplyRememberedMode(
+            paths,
+            GetAppVersion,
+            GetGraphicsDriverVersion,
+            () => RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly,
+            AppLog.Write);
+
+    internal static void ApplyRememberedMode(
+        AutomationPortalPaths paths,
+        Func<string?> getAppVersion,
+        Func<string?> getGraphicsDriverVersion,
+        Action setSoftwareMode,
+        Action<string> log)
     {
-        if (!File.Exists(MarkerFile(paths))) return;
-        RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
-        AppLog.Write("Software rendering is on (hardware rendering produced a blank window earlier). Delete " + MarkerFile(paths) + " to retry hardware rendering.");
+        var (markerKind, markerContent, markerReadError) = InspectMarkerWithContent(paths, log);
+        if (markerKind == RenderMarkerKind.None) return;
+
+        if (markerReadError is not null)
+        {
+            setSoftwareMode();
+            log("Software rendering is on (software-render marker file could not be read: " + markerReadError + ").");
+            return;
+        }
+
+        var stateRead = ReadState(paths, log);
+        var currentAppVersion = getAppVersion();
+        var currentDriverVersion = getGraphicsDriverVersion();
+
+        var decision = RenderHealthPolicy.DecideStartupMode(
+            markerKind,
+            markerContent,
+            stateRead.Unreadable,
+            stateRead.State,
+            currentAppVersion,
+            currentDriverVersion);
+
+        if (decision.MarkerAction == StartupMarkerAction.ClearAppMarkerAndTryHardware)
+        {
+            var marker = MarkerFile(paths);
+            try
+            {
+                if (File.Exists(marker) && InspectMarker(paths, log) == RenderMarkerKind.AppOwned)
+                    File.Delete(marker);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                log("Failed to remove software-rendering marker (" + ex.Message + "); staying on software rendering.");
+                setSoftwareMode();
+                return;
+            }
+
+            var resetWrite = WriteState(paths, new RenderHealthState(0, currentAppVersion, currentDriverVersion), log);
+            var reasonText = decision.Reason switch
+            {
+                "app-version-changed" => $"app version changed from {stateRead.State.AppVersion} to {currentAppVersion}",
+                "driver-version-changed" => $"graphics driver version changed from {stateRead.State.GraphicsDriverVersion} to {currentDriverVersion}",
+                "legacy-marker-upgraded" => "upgraded from an earlier version",
+                _ => "environment changed",
+            };
+            var stateNote = resetWrite.Succeeded ? "" : $" (failed to update render-health state: {resetWrite.Error})";
+            log($"Cleared automatic software-rendering marker to retry hardware rendering ({reasonText}).{stateNote}");
+            return;
+        }
+
+        if (!decision.UseSoftwareMode) return;
+
+        setSoftwareMode();
+        var message = decision.Reason switch
+        {
+            "external-marker" => "Software rendering is on (custom software-render marker file is present).",
+            "state-unreadable" => "Software rendering is on (render-health state file could not be read).",
+            _ => "Software rendering is on (hardware rendering produced a blank window earlier). Use Settings > Advanced > Try hardware drawing again to retry.",
+        };
+        log(message);
+    }
+
+    public static HardwareDrawingUiState GetHardwareDrawingUiState(AutomationPortalPaths paths) =>
+        RenderHealthPolicy.EvaluateHardwareDrawingUi(
+            InspectMarker(paths),
+            _fellBackThisSession,
+            IsSoftwareModeActive);
+
+    public static RenderResetResult TryResetToHardware(AutomationPortalPaths paths)
+    {
+        var result = TryResetToHardware(paths, GetAppVersion, GetGraphicsDriverVersion, AppLog.Write);
+        if (result.Succeeded) _fellBackThisSession = false;
+        return result;
+    }
+
+    internal static RenderResetResult TryResetToHardware(
+        AutomationPortalPaths paths,
+        Func<string?> getAppVersion,
+        Func<string?> getGraphicsDriverVersion,
+        Action<string> log)
+    {
+        var marker = MarkerFile(paths);
+        var (kind, _, readError) = InspectMarkerWithContent(paths, log);
+        if (readError is not null)
+        {
+            return new RenderResetResult(false, readError);
+        }
+        if (kind == RenderMarkerKind.External)
+        {
+            log("Cannot clear custom software-render marker from Settings.");
+            return new RenderResetResult(false, Strings.Get("SettingsPage_SoftwareDrawingExternalMarker_Tip"));
+        }
+
+        var markerDeleted = false;
+        if (kind == RenderMarkerKind.AppOwned)
+        {
+            try
+            {
+                if (File.Exists(marker))
+                {
+                    File.Delete(marker);
+                    markerDeleted = true;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                log("Failed to remove software-rendering marker: " + ex.Message);
+                return new RenderResetResult(false, ex.Message);
+            }
+        }
+
+        var stateWrite = WriteState(paths, new RenderHealthState(0, getAppVersion(), getGraphicsDriverVersion()), log);
+        if (!stateWrite.Succeeded && !markerDeleted && File.Exists(StateFile(paths)))
+            return new RenderResetResult(false, stateWrite.Error);
+
+        var detail = markerDeleted
+            ? "User requested retrying hardware rendering from Settings; removed software-rendering marker."
+            : "User requested retrying hardware rendering from Settings; reset session fallback state.";
+        if (!stateWrite.Succeeded) detail += $" (Failed to save render-health state: {stateWrite.Error})";
+        log(detail);
+        return new RenderResetResult(true, null);
     }
 
     public static void Watch(Window window, AutomationPortalPaths paths, Action recreate)
     {
         var loadedAt = DateTime.UtcNow;
         var isPostFallbackRecreatedWindow = _fellBackThisSession;
+        SessionSwitchEventHandler? sessionSwitchHandler = null;
+        void DetachSessionSwitch()
+        {
+            if (sessionSwitchHandler is null) return;
+            SystemEvents.SessionSwitch -= sessionSwitchHandler;
+            sessionSwitchHandler = null;
+        }
+
+        var watcher = new RenderHealthWatcher(
+            paths,
+            isWindowReadyForCheck: () => window.IsVisible && window.WindowState != WindowState.Minimized,
+            captureEnvironment: () => CaptureEnvironment(window),
+            tryIsBlank: (out bool isBlank) => TryIsBlank(window, out isBlank),
+            startTimer: (interval, tick) => StartDispatcherTimer(window.Dispatcher, interval, tick),
+            isFallbackAllowed: () => RenderOptions.ProcessRenderMode != RenderMode.SoftwareOnly,
+            isPostFallbackRecreatedWindow: isPostFallbackRecreatedWindow,
+            onFallbackToSoftware: () =>
+            {
+                _fellBackThisSession = true;
+                RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
+                recreate();
+            },
+            getAppVersion: GetAppVersion,
+            getGraphicsDriverVersion: GetGraphicsDriverVersion,
+            log: AppLog.Write,
+            onJudged: DetachSessionSwitch);
+
+        sessionSwitchHandler = (_, e) =>
+        {
+            if (e.Reason is not (SessionSwitchReason.SessionUnlock
+                or SessionSwitchReason.SessionLogon
+                or SessionSwitchReason.RemoteConnect
+                or SessionSwitchReason.ConsoleConnect))
+            {
+                return;
+            }
+            if (!window.Dispatcher.HasShutdownStarted && !window.Dispatcher.HasShutdownFinished)
+                window.Dispatcher.BeginInvoke(() => watcher.NotifyMaybeReady());
+        };
+        SystemEvents.SessionSwitch += sessionSwitchHandler;
+
+        window.Activated += (_, _) => watcher.NotifyMaybeReady();
+        window.StateChanged += (_, _) => watcher.NotifyMaybeReady();
+        window.IsVisibleChanged += (_, _) => watcher.NotifyMaybeReady();
+        window.Closed += (_, _) =>
+        {
+            watcher.Close();
+            DetachSessionSwitch();
+        };
         window.ContentRendered += (_, _) =>
         {
             AppLog.Write($"Main window content rendered {(DateTime.UtcNow - loadedAt).TotalMilliseconds:N0} ms after it was created; render tier {RenderCapability.Tier >> 16}.");
-            Check(
-                window,
-                paths,
-                InitialCheckDelay,
-                RepeatCaptureDelay,
-                RenderOptions.ProcessRenderMode != RenderMode.SoftwareOnly,
-                isPostFallbackRecreatedWindow,
-                recreate);
+            watcher.Start();
         };
         // ContentRendered never fires if the window is never shown, so a start-up in the tray costs nothing.
     }
 
-    private static void Check(
-        Window window,
-        AutomationPortalPaths paths,
-        TimeSpan delay,
-        TimeSpan repeatPause,
-        bool fallbackAllowed,
-        bool isPostFallbackRecreatedWindow,
-        Action recreate)
+    private static IDisposable StartDispatcherTimer(Dispatcher dispatcher, TimeSpan interval, Action onTick)
     {
-        var initialTimer = new DispatcherTimer(DispatcherPriority.Background, window.Dispatcher) { Interval = delay };
-        DispatcherTimer? repeatTimer = null;
-        var closed = false;
-
-        void StopTimers()
+        var timer = new DispatcherTimer(DispatcherPriority.Background, dispatcher) { Interval = interval };
+        timer.Tick += (_, _) =>
         {
-            closed = true;
-            initialTimer.Stop();
-            repeatTimer?.Stop();
-        }
-
-        window.Closed += (_, _) => StopTimers();
-
-        initialTimer.Tick += (_, _) =>
-        {
-            initialTimer.Stop();
-            if (closed) return;
-            try
-            {
-                var firstEnv = CaptureEnvironment(window);
-                if (!firstEnv.CanTrustCapture)
-                {
-                    AppLog.Write("Render self-check skipped (" + DescribeUntrustedEnvironment(firstEnv) + ").");
-                    return;
-                }
-
-                if (!TryIsBlank(window, out var firstBlank))
-                {
-                    AppLog.Write("Render self-check inconclusive (capture unavailable).");
-                    return;
-                }
-
-                if (RenderHealthPolicy.DecideAfterFirstCapture(firstEnv, firstBlank) == FirstCaptureAction.GoodStart)
-                {
-                    var decision = RenderHealthPolicy.Evaluate(
-                        firstEnv,
-                        firstBlank,
-                        secondEnv: null,
-                        secondCaptureBlank: null,
-                        ReadPendingFailures(paths),
-                        fallbackAllowed,
-                        InspectMarker(paths),
-                        isPostFallbackRecreatedWindow);
-                    ApplyDecision(paths, decision, delay, recreate);
-                    return;
-                }
-
-                repeatTimer = new DispatcherTimer(DispatcherPriority.Background, window.Dispatcher) { Interval = repeatPause };
-                repeatTimer.Tick += (_, _) =>
-                {
-                    repeatTimer.Stop();
-                    if (closed) return;
-                    try
-                    {
-                        var secondEnv = CaptureEnvironment(window);
-                        if (!secondEnv.CanTrustCapture)
-                        {
-                            AppLog.Write("Render self-check repeat skipped (" + DescribeUntrustedEnvironment(secondEnv) + ").");
-                            return;
-                        }
-
-                        if (!TryIsBlank(window, out var secondBlank))
-                        {
-                            AppLog.Write("Render self-check repeat inconclusive (capture unavailable).");
-                            return;
-                        }
-
-                        var decision = RenderHealthPolicy.Evaluate(
-                            firstEnv,
-                            firstBlank,
-                            secondEnv,
-                            secondBlank,
-                            ReadPendingFailures(paths),
-                            fallbackAllowed,
-                            InspectMarker(paths),
-                            isPostFallbackRecreatedWindow);
-                        ApplyDecision(paths, decision, delay, recreate);
-                    }
-                    catch (Exception ex) { AppLog.Write("Render self-check failed: " + ex.Message); }
-                };
-                repeatTimer.Start();
-            }
-            catch (Exception ex) { AppLog.Write("Render self-check failed: " + ex.Message); }
+            timer.Stop();
+            onTick();
         };
-        initialTimer.Start();
+        timer.Start();
+        return new TimerSubscription(timer);
     }
 
-    internal static RenderMarkerKind InspectMarker(AutomationPortalPaths paths)
+    private sealed class TimerSubscription(DispatcherTimer timer) : IDisposable
+    {
+        public void Dispose() => timer.Stop();
+    }
+
+    internal static RenderMarkerKind InspectMarker(AutomationPortalPaths paths, Action<string>? log = null) =>
+        InspectMarkerWithContent(paths, log).Kind;
+
+    private static (RenderMarkerKind Kind, string? Content, string? ReadError) InspectMarkerWithContent(AutomationPortalPaths paths, Action<string>? log = null)
     {
         var file = MarkerFile(paths);
-        if (!File.Exists(file)) return RenderMarkerKind.None;
+        if (!File.Exists(file)) return (RenderMarkerKind.None, null, null);
         try
         {
-            return RenderHealthPolicy.ClassifyMarker(exists: true, File.ReadAllText(file));
+            var text = File.ReadAllText(file);
+            return (RenderHealthPolicy.ClassifyMarker(exists: true, text), text, null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return RenderMarkerKind.External;
+            log?.Invoke("Render marker could not be read: " + ex.Message);
+            return (RenderMarkerKind.External, null, ex.Message);
         }
     }
 
-    internal static int ReadPendingFailures(AutomationPortalPaths paths)
+    internal static RenderStateReadResult ReadState(AutomationPortalPaths paths, Action<string>? log = null)
     {
         try
         {
             var file = StateFile(paths);
-            if (!File.Exists(file)) return 0;
-            return RenderHealthPolicy.ParsePendingFailures(File.ReadAllText(file));
+            if (!File.Exists(file)) return new RenderStateReadResult(false, false, new RenderHealthState(0), null);
+            var text = File.ReadAllText(file);
+            if (!RenderHealthPolicy.TryParseState(text, out var parsed))
+            {
+                log?.Invoke("Render health state file is damaged and will be reset.");
+                return new RenderStateReadResult(false, true, parsed, null);
+            }
+            return new RenderStateReadResult(false, false, parsed, null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return 0;
+            log?.Invoke("Render health state could not be read: " + ex.Message);
+            return new RenderStateReadResult(true, false, new RenderHealthState(0), ex.Message);
         }
     }
 
-    internal static void WritePendingFailures(AutomationPortalPaths paths, int count)
+    internal static int ReadPendingFailures(AutomationPortalPaths paths) =>
+        ReadState(paths).State.ConsecutiveBlankStarts;
+
+    private static (bool Attempted, bool Succeeded, string? Error) WriteState(
+        AutomationPortalPaths paths,
+        RenderHealthState state,
+        Action<string>? log = null)
     {
         try
         {
             var file = StateFile(paths);
-            if (count <= 0 && !File.Exists(file)) return;
-            AtomicFile.WriteAllText(file, RenderHealthPolicy.SerializePendingFailures(count));
+            var hasMetadata = !string.IsNullOrWhiteSpace(state.AppVersion) || !string.IsNullOrWhiteSpace(state.GraphicsDriverVersion);
+            if (state.ConsecutiveBlankStarts <= 0 && !hasMetadata && !File.Exists(file))
+                return (false, true, null);
+            AtomicFile.WriteAllText(file, RenderHealthPolicy.SerializeState(state));
+            return (true, true, null);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            log?.Invoke("Failed to save render-health state: " + ex.Message);
+            return (true, false, ex.Message);
+        }
     }
 
-    internal static void ApplyPersistence(AutomationPortalPaths paths, RenderCheckDecision decision)
+    internal static RenderPersistenceResult ApplyPersistence(
+        AutomationPortalPaths paths,
+        RenderCheckDecision decision,
+        string? appVersion = null,
+        string? graphicsDriverVersion = null,
+        Action<string>? log = null)
     {
-        if (decision.Outcome == RenderCheckOutcome.Inconclusive) return;
+        if (decision.Outcome == RenderCheckOutcome.Inconclusive)
+        {
+            return new RenderPersistenceResult(
+                false, true, null,
+                RenderMarkerWriteResult.None, null,
+                RenderMarkerRemoveResult.None, null);
+        }
 
-        WritePendingFailures(paths, decision.NextPendingFailures);
+        // Software-mode / post-fallback GoodStart preserves existing state rather than overwriting stored versions.
+        var shouldWriteState = decision.Outcome == RenderCheckOutcome.FailedStart
+            ? decision.SwitchToSoftwareInSession
+            : (decision.NextPendingFailures == 0 && File.Exists(StateFile(paths)) && !decision.WriteAppMarker);
 
+        var (stateAttempted, stateSucceeded, stateError) = shouldWriteState
+            ? WriteState(paths, new RenderHealthState(decision.NextPendingFailures, appVersion, graphicsDriverVersion), log)
+            : (false, true, null);
+
+        var markerWrite = RenderMarkerWriteResult.None;
+        string? markerWriteError = null;
         if (decision.WriteAppMarker)
         {
-            try
+            var existing = InspectMarker(paths, log);
+            if (existing == RenderMarkerKind.External)
             {
-                if (InspectMarker(paths) != RenderMarkerKind.External)
-                    AtomicFile.WriteAllText(MarkerFile(paths), RenderHealthPolicy.AppMarkerContent);
+                markerWrite = RenderMarkerWriteResult.SkippedExternal;
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            else
+            {
+                try
+                {
+                    AtomicFile.WriteAllText(MarkerFile(paths), RenderHealthPolicy.AppMarkerContent);
+                    markerWrite = RenderMarkerWriteResult.Written;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    log?.Invoke("Failed to write software-rendering marker: " + ex.Message);
+                    markerWrite = RenderMarkerWriteResult.Failed;
+                    markerWriteError = ex.Message;
+                }
+            }
         }
 
+        var markerRemove = RenderMarkerRemoveResult.None;
+        string? markerRemoveError = null;
         if (decision.RemoveAppMarker)
         {
             try
             {
                 var marker = MarkerFile(paths);
-                if (File.Exists(marker) && InspectMarker(paths) == RenderMarkerKind.AppOwned)
+                if (File.Exists(marker) && InspectMarker(paths, log) == RenderMarkerKind.AppOwned)
+                {
                     File.Delete(marker);
+                    markerRemove = RenderMarkerRemoveResult.Removed;
+                }
+                else
+                {
+                    markerRemove = RenderMarkerRemoveResult.NotPresentOrExternal;
+                }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                log?.Invoke("Failed to remove software-rendering marker: " + ex.Message);
+                markerRemove = RenderMarkerRemoveResult.Failed;
+                markerRemoveError = ex.Message;
+            }
         }
+
+        return new RenderPersistenceResult(
+            stateAttempted,
+            stateSucceeded,
+            stateError,
+            markerWrite,
+            markerWriteError,
+            markerRemove,
+            markerRemoveError);
     }
 
-    private static void ApplyDecision(AutomationPortalPaths paths, RenderCheckDecision decision, TimeSpan delay, Action recreate)
+    internal static void LogDecisionOutcome(
+        RenderCheckDecision decision,
+        RenderPersistenceResult persistence,
+        TimeSpan delay,
+        bool fallbackAllowed,
+        Action<string> log)
     {
-        ApplyPersistence(paths, decision);
-
         if (decision.Outcome == RenderCheckOutcome.GoodStart)
         {
-            if (decision.RemoveAppMarker)
+            if (decision.RemoveAppMarker && persistence.MarkerRemove == RenderMarkerRemoveResult.Removed)
             {
-                AppLog.Write("Main window paints correctly; removed automatic software-rendering marker so hardware rendering can be tried on the next start.");
+                log("Main window paints correctly; removed automatic software-rendering marker so hardware rendering can be tried on the next start.");
             }
-            else if (RenderOptions.ProcessRenderMode == RenderMode.SoftwareOnly)
+            else if (decision.RemoveAppMarker && persistence.MarkerRemove == RenderMarkerRemoveResult.Failed)
             {
-                AppLog.Write("Main window paints correctly with software rendering.");
+                log("Main window paints correctly, but removing software-rendering marker failed: " + persistence.MarkerRemoveError);
+            }
+            else if (!fallbackAllowed)
+            {
+                log("Main window paints correctly with software rendering.");
+            }
+            else if (persistence.StateWriteAttempted && !persistence.StateWriteSucceeded)
+            {
+                log("Main window paints correctly, but resetting render-health state failed: " + persistence.StateWriteError);
             }
             return;
         }
@@ -234,18 +654,101 @@ internal static class RenderHealth
 
         if (!decision.SwitchToSoftwareInSession)
         {
-            AppLog.Write("ERROR: main window is still blank with software rendering.");
+            log("ERROR: main window is still blank with software rendering.");
             return;
         }
 
-        var markerNote = decision.WriteAppMarker
-            ? " Wrote software-rendering marker after consecutive failed starts."
-            : $" Recorded failed start ({decision.NextPendingFailures}/{RenderHealthPolicy.FailuresBeforeMarker} before saving permanent software-rendering marker).";
-        AppLog.Write("ERROR: main window painted no content (one flat color) after " + delay.TotalSeconds + " s with hardware rendering; the graphics driver is likely failing. Switching to software rendering and reopening the window." + markerNote);
+        string markerNote;
+        if (decision.WriteAppMarker)
+        {
+            markerNote = persistence.MarkerWrite switch
+            {
+                RenderMarkerWriteResult.Written => " Wrote software-rendering marker after consecutive failed starts.",
+                RenderMarkerWriteResult.SkippedExternal => " Preserved existing custom software-rendering marker.",
+                RenderMarkerWriteResult.Failed => $" Failed to write software-rendering marker: {persistence.MarkerWriteError}.",
+                _ => "",
+            };
+            if (persistence.StateWriteAttempted && !persistence.StateWriteSucceeded)
+                markerNote += $" Failed to save render-health state: {persistence.StateWriteError}.";
+        }
+        else
+        {
+            markerNote = persistence.StateWriteSucceeded
+                ? $" Recorded failed start ({decision.NextPendingFailures}/{RenderHealthPolicy.FailuresBeforeMarker} before saving permanent software-rendering marker)."
+                : $" Failed to save failed-start count ({decision.NextPendingFailures}/{RenderHealthPolicy.FailuresBeforeMarker}): {persistence.StateWriteError}.";
+        }
 
-        _fellBackThisSession = true;
-        RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
-        if (decision.RecreateWindow) recreate();
+        log("ERROR: main window painted no content (one flat color) after " + delay.TotalSeconds + " s with hardware rendering; the graphics driver is likely failing. Switching to software rendering and reopening the window." + markerNote);
+    }
+
+    internal static string GetAppVersion()
+    {
+        if (PackageIdentity.IsPackaged)
+        {
+            try
+            {
+                var v = Windows.ApplicationModel.Package.Current.Id.Version;
+                return $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}";
+            }
+            catch (Exception) { }
+        }
+        return typeof(RenderHealth).Assembly.GetName().Version?.ToString() ?? "1.0.0";
+    }
+
+    internal static string? GetGraphicsDriverVersion()
+    {
+        try
+        {
+            var iidFactory1 = new Guid("770aae78-f26f-4dba-a829-253c83d1b387");
+            var iidDxgiDevice = new Guid("54ec77fa-1377-44e6-8c32-88fd5f44c84c");
+            if (CreateDXGIFactory1(ref iidFactory1, out var factory) != 0 || factory == IntPtr.Zero)
+                return null;
+
+            try
+            {
+                var vtblF = Marshal.ReadIntPtr(factory);
+                var enumAdapters1 = Marshal.GetDelegateForFunctionPointer<EnumAdapters1Delegate>(Marshal.ReadIntPtr(vtblF, 12 * IntPtr.Size));
+
+                var hardware = new List<string>();
+                var software = new List<string>();
+
+                for (uint i = 0; enumAdapters1(factory, i, out var adapter) == 0; i++)
+                {
+                    try
+                    {
+                        var vtblA = Marshal.ReadIntPtr(adapter);
+                        var checkInterface = Marshal.GetDelegateForFunctionPointer<CheckInterfaceSupportDelegate>(Marshal.ReadIntPtr(vtblA, 9 * IntPtr.Size));
+                        var getDesc1 = Marshal.GetDelegateForFunctionPointer<GetDesc1Delegate>(Marshal.ReadIntPtr(vtblA, 10 * IntPtr.Size));
+
+                        if (getDesc1(adapter, out var desc) != 0) continue;
+                        if (checkInterface(adapter, ref iidDxgiDevice, out var umd) != 0) continue;
+
+                        var ver = $"{(umd >> 48) & 0xFFFF}.{(umd >> 32) & 0xFFFF}.{(umd >> 16) & 0xFFFF}.{umd & 0xFFFF}";
+                        var entry = $"{desc.VendorId:X4}:{desc.DeviceId:X4}={ver}";
+                        if ((desc.Flags & DxgiAdapterFlagSoftware) == 0)
+                            hardware.Add(entry);
+                        else
+                            software.Add(entry);
+                    }
+                    finally
+                    {
+                        Marshal.Release(adapter);
+                    }
+                }
+
+                var selected = hardware.Count > 0 ? hardware : software;
+                if (selected.Count == 0) return null;
+                return string.Join(";", selected.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x, StringComparer.OrdinalIgnoreCase));
+            }
+            finally
+            {
+                Marshal.Release(factory);
+            }
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     private static RenderCheckEnvironment CaptureEnvironment(Window window)
@@ -265,7 +768,7 @@ internal static class RenderHealth
             WindowCloaked: cloaked);
     }
 
-    private static string DescribeUntrustedEnvironment(RenderCheckEnvironment env)
+    internal static string DescribeUntrustedEnvironment(RenderCheckEnvironment env)
     {
         if (!env.HasWindowHandle) return "no window handle";
         if (!env.SessionConnected) return "session disconnected";
@@ -378,8 +881,35 @@ internal static class RenderHealth
     private const uint DesktopReadObjects = 0x0001;
     private const int UoiName = 2;
     private const int DwmwaCloaked = 14;
+    private const uint DxgiAdapterFlagSoftware = 2;
+
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate int EnumAdapters1Delegate(IntPtr self, uint index, out IntPtr ppAdapter);
+
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate int GetDesc1Delegate(IntPtr self, out DxgiAdapterDesc1 desc);
+
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate int CheckInterfaceSupportDelegate(IntPtr self, ref Guid interfaceName, out long pUmdVersion);
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct DxgiAdapterDesc1
+    {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
+        public string Description;
+        public uint VendorId;
+        public uint DeviceId;
+        public uint SubSysId;
+        public uint Revision;
+        public UIntPtr DedicatedVideoMemory;
+        public UIntPtr DedicatedSystemMemory;
+        public UIntPtr SharedSystemMemory;
+        public long AdapterLuid;
+        public uint Flags;
+    }
 
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
+    [DllImport("dxgi.dll")] private static extern int CreateDXGIFactory1(ref Guid riid, out IntPtr ppFactory);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out Rect rect);
     [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);

@@ -3813,4 +3813,15 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>gelöscht</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersetzt in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>geändert in {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Hardware-Darstellung</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Hardware-Darstellung erneut versuchen</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Die Hardware-Darstellung ist derzeit aktiv.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Die Hardware-Darstellung ist bereits aktiv.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Die Software-Darstellung ist aktiv, weil die Hardware-Darstellung zweimal hintereinander ein leeres Fenster gezeigt hat. Automation Portal versucht nach einem App- oder Grafiktreiber-Update automatisch wieder die Hardware-Darstellung.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Entfernt die Einstellung für Software-Darstellung und startet Automation Portal mit Hardware-Darstellung neu.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Die Software-Darstellung ist für diese Sitzung aktiv, weil die Hardware-Darstellung ein leeres Fenster gezeigt hat.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Startet Automation Portal mit Hardware-Darstellung neu.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Die Software-Darstellung ist durch eine benutzerdefinierte Datei software-render im lokalen Datenordner aktiviert.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Entferne die benutzerdefinierte Datei software-render im lokalen Datenordner, um die Hardware-Darstellung zu nutzen.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Wechsel zur Hardware-Darstellung fehlgeschlagen</value></data>
 </root>

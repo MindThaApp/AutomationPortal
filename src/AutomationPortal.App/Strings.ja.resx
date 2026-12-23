@@ -3813,4 +3813,15 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>削除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} で置き換え</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} で変更</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>ハードウェア描画</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>ハードウェア描画をもう一度試す</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>現在、ハードウェア描画が有効です。</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>ハードウェア描画はすでに有効です。</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>ハードウェア描画で 2 回続けて空白のウィンドウが表示されたため、ソフトウェア描画がオンになっています。アプリまたはグラフィックス ドライバーの更新後、Automation Portal は自動的にハードウェア描画を再試行します。</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>ソフトウェア描画設定を削除し、ハードウェア描画で Automation Portal を再起動します。</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>ハードウェア描画で空白のウィンドウが表示されたため、このセッションではソフトウェア描画がオンになっています。</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>ハードウェア描画で Automation Portal を再起動します。</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>ローカル データ フォルダー内のカスタム software-render ファイルによってソフトウェア描画が有効になっています。</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>ハードウェア描画を使用するには、ローカル データ フォルダーからカスタム software-render ファイルを削除してください。</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>ハードウェア描画に戻せませんでした</value></data>
 </root>

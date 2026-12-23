@@ -456,6 +456,16 @@
                 </ui:CardControl.Header>
                 <TextBlock Text="ap run &quot;Name&quot;" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center" ToolTip="{local:Str SettingsPage_CommandLineTip}" AutomationProperties.Name="{local:Str SettingsPage_CommandLineTitle}" AutomationProperties.HelpText="{local:Str SettingsPage_CommandLineTip}" />
             </ui:CardControl>
+            <ui:CardControl x:Name="HardwareDrawingCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon Desktop24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{local:Str SettingsPage_HardwareDrawingTitle}" Style="{StaticResource CardTitle}" />
+                        <TextBox x:Name="HardwareDrawingStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" Margin="-2,0,0,0" TextWrapping="Wrap"
+                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:Button x:Name="TryHardwareDrawingButton" Content="{local:Str SettingsPage_TryHardwareDrawingAgain}" Click="OnTryHardwareDrawingAgain" AutomationProperties.Name="{local:Str SettingsPage_TryHardwareDrawingAgain}" />
+            </ui:CardControl>
             <!-- Privacy -->
             <TextBlock Text="{local:Str SettingsPage_Privacy}" x:Name="SecPrivacy" Style="{StaticResource SectionTitle}" />
             <ui:CardControl x:Name="CrashReportsCard" Style="{StaticResource SettingCard}" Icon="{ui:SymbolIcon ShieldError24}">

@@ -3813,4 +3813,15 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已刪除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被取代</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被變更</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>硬體繪圖</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>再次嘗試硬體繪圖</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>硬體繪圖目前為啟用狀態。</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>硬體繪圖已經處於啟用狀態。</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>由於硬體繪圖連續兩次顯示空白視窗，目前已啟用軟體繪圖。在應用程式或顯示卡驅動程式更新後，Automation Portal 會自動重試硬體繪圖。</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>移除軟體繪圖設定並使用硬體繪圖重新啟動 Automation Portal。</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>由於硬體繪圖顯示了空白視窗，此工作階段已啟用軟體繪圖。</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>使用硬體繪圖重新啟動 Automation Portal。</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>本機資料資料夾中的自訂 software-render 檔案已啟用軟體繪圖。</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>請移除本機資料資料夾中的自訂 software-render 檔案以使用硬體繪圖。</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>無法切換回硬體繪圖</value></data>
 </root>

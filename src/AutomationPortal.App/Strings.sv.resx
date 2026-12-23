@@ -3813,4 +3813,15 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="RunHistory_Deleted" xml:space="preserve"><value>borttagen</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersatt i {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>ändrad i {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Hårdvaruritning</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Försök med hårdvaruritning igen</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Hårdvaruritning är aktiv just nu.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Hårdvaruritning är redan aktiv.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Mjukvaruritning är på eftersom hårdvaruritning gav ett tomt fönster två gånger i rad. Automation Portal försöker med hårdvaruritning automatiskt igen efter en uppdatering av appen eller grafikdrivrutinen.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Tar bort inställningen för mjukvaruritning och startar om Automation Portal med hårdvaruritning.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Mjukvaruritning är på för den här sessionen eftersom hårdvaruritning gav ett tomt fönster.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Startar om Automation Portal med hårdvaruritning.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Mjukvaruritning är aktiverad av en anpassad software-render-fil i den lokala datamappen.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Ta bort den anpassade software-render-filen i den lokala datamappen för att använda hårdvaruritning.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Det gick inte att byta tillbaka till hårdvaruritning</value></data>
 </root>

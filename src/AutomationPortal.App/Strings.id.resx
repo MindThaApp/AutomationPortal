@@ -3813,4 +3813,15 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="RunHistory_Deleted" xml:space="preserve"><value>dihapus</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ditimpa di {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>diubah di {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Gambar perangkat keras</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Coba gambar perangkat keras lagi</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Gambar perangkat keras saat ini aktif.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Gambar perangkat keras sudah aktif.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Gambar perangkat lunak aktif karena gambar perangkat keras menampilkan jendela kosong dua kali berturut-turut. Automation Portal mencoba ulang gambar perangkat keras secara otomatis setelah pembaruan aplikasi atau driver grafis.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Menghapus pengaturan gambar perangkat lunak dan memulai ulang Automation Portal menggunakan gambar perangkat keras.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Gambar perangkat lunak aktif untuk sesi ini karena gambar perangkat keras menampilkan jendela kosong.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Memulai ulang Automation Portal menggunakan gambar perangkat keras.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Gambar perangkat lunak diaktifkan oleh file software-render kustom di folder data lokal.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Hapus file software-render kustom di folder data lokal untuk menggunakan gambar perangkat keras.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Tidak dapat beralih kembali ke gambar perangkat keras</value></data>
 </root>

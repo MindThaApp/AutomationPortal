@@ -3813,4 +3813,15 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminado</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>reemplazado en {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificado en {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Dibujo por hardware</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Volver a intentar el dibujo por hardware</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>El dibujo por hardware está activo actualmente.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>El dibujo por hardware ya está activo.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>El dibujo por software está activado porque el dibujo por hardware mostró una ventana en blanco dos veces seguidas. Automation Portal vuelve a intentar el dibujo por hardware automáticamente tras actualizar la aplicación o el controlador gráfico.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Quita la configuración de dibujo por software y reinicia Automation Portal usando el dibujo por hardware.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>El dibujo por software está activado para esta sesión porque el dibujo por hardware mostró una ventana en blanco.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Reinicia Automation Portal usando el dibujo por hardware.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>El dibujo por software está activado por un archivo software-render personalizado en la carpeta de datos local.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Elimina el archivo software-render personalizado de la carpeta de datos local para usar el dibujo por hardware.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>No se pudo volver al dibujo por hardware</value></data>
 </root>

@@ -3813,4 +3813,15 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="RunHistory_Deleted" xml:space="preserve"><value>supprimé</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>remplacé dans {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modifié dans {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Rendu matériel</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Réessayer le rendu matériel</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Le rendu matériel est actuellement actif.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Le rendu matériel est déjà actif.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Le rendu logiciel est activé car le rendu matériel a affiché une fenêtre vide deux fois de suite. Automation Portal réessaie automatiquement le rendu matériel après une mise à jour de l'application ou du pilote graphique.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Supprime le paramètre de rendu logiciel et redémarre Automation Portal avec le rendu matériel.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Le rendu logiciel est activé pour cette session car le rendu matériel a affiché une fenêtre vide.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Redémarre Automation Portal avec le rendu matériel.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Le rendu logiciel est activé par un fichier software-render personnalisé dans le dossier de données local.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Supprime le fichier software-render personnalisé dans le dossier de données local pour utiliser le rendu matériel.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Impossible de revenir au rendu matériel</value></data>
 </root>

@@ -3813,4 +3813,15 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>การวาดด้วยฮาร์ดแวร์</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>ลองการวาดด้วยฮาร์ดแวร์อีกครั้ง</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>การวาดด้วยฮาร์ดแวร์เปิดใช้งานอยู่ในขณะนี้</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>การวาดด้วยฮาร์ดแวร์เปิดใช้งานอยู่แล้ว</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>การวาดด้วยซอฟต์แวร์เปิดอยู่เนื่องจากการวาดด้วยฮาร์ดแวร์แสดงหน้าต่างว่างสองครั้งติดต่อกัน Automation Portal จะลองใช้การวาดด้วยฮาร์ดแวร์อีกครั้งโดยอัตโนมัติหลังอัปเดตแอปหรือไดรเวอร์กราฟิก</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>ลบการตั้งค่าการวาดด้วยซอฟต์แวร์และรีสตาร์ต Automation Portal โดยใช้การวาดด้วยฮาร์ดแวร์</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>การวาดด้วยซอฟต์แวร์เปิดอยู่สำหรับเซสชันนี้เนื่องจากการวาดด้วยฮาร์ดแวร์แสดงหน้าต่างว่าง</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>รีสตาร์ต Automation Portal โดยใช้การวาดด้วยฮาร์ดแวร์</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>การวาดด้วยซอฟต์แวร์เปิดใช้งานโดยไฟล์ software-render แบบกำหนดเองในโฟลเดอร์ข้อมูลภายในเครื่อง</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>ลบไฟล์ software-render แบบกำหนดเองในโฟลเดอร์ข้อมูลภายในเครื่องเพื่อใช้การวาดด้วยฮาร์ดแวร์</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>ไม่สามารถสลับกลับไปใช้การวาดด้วยฮาร์ดแวร์ได้</value></data>
 </root>

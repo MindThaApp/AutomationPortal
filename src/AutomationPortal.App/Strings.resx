@@ -1577,4 +1577,15 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="RunHistory_Deleted" xml:space="preserve"><value>deleted</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>replaced in {0}</value><comment>Run History file row. {0} = folder</comment></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>changed in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Hardware drawing</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Try hardware drawing again</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Hardware drawing is currently active.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Hardware drawing is already active.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Software drawing is on because hardware drawing gave a blank window twice in a row. Automation Portal retries hardware drawing automatically after an app or graphics driver update.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Removes the software-drawing setting and restarts Automation Portal using hardware drawing.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Software drawing is on for this session because hardware drawing gave a blank window.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Restarts Automation Portal using hardware drawing.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Software drawing is turned on by a custom software-render file in the local data folder.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Remove the custom software-render file in the local data folder to use hardware drawing.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Couldn't switch back to hardware drawing</value></data>
 </root>

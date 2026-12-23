@@ -3813,4 +3813,15 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="RunHistory_Deleted" xml:space="preserve"><value>silindi</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} içinde yenisiyle değiştirildi</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde düzenlendi</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Donanım çizimi</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Donanım çizimini yeniden dene</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Donanım çizimi şu anda etkin.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Donanım çizimi zaten etkin.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Donanım çizimi arka arkaya iki kez boş bir pencere verdiği için yazılım çizimi açık. Automation Portal, uygulama veya grafik sürücüsü güncellemesinden sonra donanım çizimini otomatik olarak yeniden dener.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Yazılım çizimi ayarını kaldırır ve Automation Portal'ı donanım çizimi ile yeniden başlatır.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Donanım çizimi boş bir pencere verdiği için bu oturumda yazılım çizimi açık.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Automation Portal'ı donanım çizimi ile yeniden başlatır.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Yerel veri klasöründeki özel bir software-render dosyası nedeniyle yazılım çizimi açık.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Donanım çizimini kullanmak için yerel veri klasöründeki özel software-render dosyasını kaldırın.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Donanım çizimine geri dönülemedi</value></data>
 </root>

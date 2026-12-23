@@ -177,6 +177,9 @@ public partial class SettingsPage : UserControl, IAppPage
                 case TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text):
                     sb.Append(tb.Text).Append(' ');
                     break;
+                case TextBox tb when tb.IsReadOnly && !string.IsNullOrWhiteSpace(tb.Text):
+                    sb.Append(tb.Text).Append(' ');
+                    break;
                 case ContentControl cc:
                     if (cc is Wpf.Ui.Controls.CardControl card)
                     {
@@ -413,6 +416,30 @@ public partial class SettingsPage : UserControl, IAppPage
         ApplyControlState(BackUpLibraryButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_BackUpLibraryNow_Tip"));
         ApplyControlState(RestoreBackupButton, state.BackupAndRestoreEnabled, state.BackupAndRestoreDisabledReason, Strings.Get("SettingsPage_AddsTheShortcutsIn_Tip"));
         ApplyControlState(ChangeLibraryButton, state.ChangeLibraryEnabled, state.ChangeLibraryDisabledReason, null);
+        UpdateHardwareDrawingState();
+    }
+
+    private void UpdateHardwareDrawingState()
+    {
+        var hwState = RenderHealth.GetHardwareDrawingUiState(_host.Paths);
+        HardwareDrawingStatusText.Text = hwState.StatusText;
+        ApplyControlState(
+            TryHardwareDrawingButton,
+            hwState.CanRetryHardware,
+            hwState.CanRetryHardware ? null : hwState.ButtonTooltip,
+            hwState.ButtonTooltip);
+    }
+
+    private async void OnTryHardwareDrawingAgain(object sender, RoutedEventArgs e)
+    {
+        var result = RenderHealth.TryResetToHardware(_host.Paths);
+        if (!result.Succeeded)
+        {
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_TryHardwareDrawingAgainErrorTitle"), result.Error ?? Strings.Get("SettingsPage_SoftwareDrawingExternalMarker_Tip"));
+            UpdateHardwareDrawingState();
+            return;
+        }
+        _host.Restart();
     }
 
     private static void ApplyControlState(FrameworkElement control, bool enabled, string? disabledReason, string? enabledTooltip)

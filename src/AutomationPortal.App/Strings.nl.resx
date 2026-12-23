@@ -3813,4 +3813,15 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="RunHistory_Deleted" xml:space="preserve"><value>verwijderd</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>vervangen in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>gewijzigd in {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>Hardwaretekenen</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>Hardwaretekenen opnieuw proberen</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>Hardwaretekenen is momenteel actief.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>Hardwaretekenen is al actief.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>Softwaretekenen staat aan omdat hardwaretekenen twee keer achter elkaar een leeg venster gaf. Automation Portal probeert hardwaretekenen automatisch opnieuw na een app- of grafische driverupdate.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>Verwijdert de instelling voor softwaretekenen en start Automation Portal opnieuw met hardwaretekenen.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Softwaretekenen staat aan voor deze sessie omdat hardwaretekenen een leeg venster gaf.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Start Automation Portal opnieuw met hardwaretekenen.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Softwaretekenen is ingeschakeld door een aangepast software-render-bestand in de lokale gegevensmap.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Verwijder het aangepaste software-render-bestand in de lokale gegevensmap om hardwaretekenen te gebruiken.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Kan niet terugschakelen naar hardwaretekenen</value></data>
 </root>

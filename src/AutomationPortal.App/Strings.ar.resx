@@ -3813,4 +3813,15 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>حُذف</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>استُبدل في {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>غُيّر في {0}</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>الرسم بالأجهزة</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>جرّب الرسم بالأجهزة مرة أخرى</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>الرسم بالأجهزة نشط حاليًا.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>الرسم بالأجهزة نشط بالفعل.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>تم تشغيل الرسم بالبرمجيات لأن الرسم بالأجهزة أظهر نافذة فارغة مرتين متتاليتين. يعيد Automation Portal تجربة الرسم بالأجهزة تلقائيًا بعد تحديث التطبيق أو برنامج تشغيل الرسومات.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>يزيل إعداد الرسم بالبرمجيات ويعيد تشغيل Automation Portal باستخدام الرسم بالأجهزة.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>تم تشغيل الرسم بالبرمجيات لهذه الجلسة لأن الرسم بالأجهزة أظهر نافذة فارغة.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>يعيد تشغيل Automation Portal باستخدام الرسم بالأجهزة.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>تم تشغيل الرسم بالبرمجيات بواسطة ملف software-render مخصص في مجلد البيانات المحلي.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>أزل ملف software-render المخصص من مجلد البيانات المحلي لاستخدام الرسم بالأجهزة.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>تعذر الرجوع إلى الرسم بالأجهزة</value></data>
 </root>

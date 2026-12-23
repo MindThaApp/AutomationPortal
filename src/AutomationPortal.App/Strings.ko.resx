@@ -3813,4 +3813,15 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>삭제됨</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0}에서 대체됨</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0}에서 변경됨</value></data>
+  <data name="SettingsPage_HardwareDrawingTitle" xml:space="preserve"><value>하드웨어 그리기</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain" xml:space="preserve"><value>하드웨어 그리기 다시 시도</value></data>
+  <data name="SettingsPage_HardwareDrawingActive" xml:space="preserve"><value>현재 하드웨어 그리기가 활성화되어 있습니다.</value></data>
+  <data name="SettingsPage_HardwareDrawingActive_Tip" xml:space="preserve"><value>하드웨어 그리기가 이미 활성화되어 있습니다.</value></data>
+  <data name="SettingsPage_SoftwareDrawingFromMarker" xml:space="preserve"><value>하드웨어 그리기에서 두 번 연속 빈 창이 표시되어 소프트웨어 그리기가 켜져 있습니다. 앱 또는 그래픽 드라이버 업데이트 후 Automation Portal이 자동으로 하드웨어 그리기를 다시 시도합니다.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgain_Tip" xml:space="preserve"><value>소프트웨어 그리기 설정을 제거하고 하드웨어 그리기를 사용하여 Automation Portal을 다시 시작합니다.</value></data>
+  <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>하드웨어 그리기에서 빈 창이 표시되어 이 세션에서는 소프트웨어 그리기가 켜져 있습니다.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>하드웨어 그리기를 사용하여 Automation Portal을 다시 시작합니다.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>로컬 데이터 폴더의 사용자 지정 software-render 파일로 인해 소프트웨어 그리기가 켜져 있습니다.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>하드웨어 그리기를 사용하려면 로컬 데이터 폴더에서 사용자 지정 software-render 파일을 제거하세요.</value></data>
+  <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>하드웨어 그리기로 전환할 수 없습니다</value></data>
 </root>
