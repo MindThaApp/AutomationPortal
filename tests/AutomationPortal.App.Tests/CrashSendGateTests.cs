@@ -5,6 +5,7 @@ using CrashPrivacy;
 using Sentry;
 using Sentry.Extensibility;
 using Sentry.Protocol.Envelopes;
+using Xunit;
 
 namespace AutomationPortal.App.Tests;
 
