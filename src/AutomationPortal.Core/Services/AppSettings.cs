@@ -12,7 +12,7 @@ public enum CrashChoiceProblem
     None,
     /// <summary>settings.json couldn't be opened at start: off for this run, and the choice in the file is never changed.</summary>
     CantOpen,
-    /// <summary>settings.json was damaged, or gone although an earlier one had been there, at this start or an earlier one: off until the user chooses again.</summary>
+    /// <summary>settings.json was damaged, or gone although an earlier one had been there, at this start or an earlier one: off until the user chooses again. When the file can be read again later in the run and holds "on" or no choice, off for the rest of that run.</summary>
     DamagedOrMissing,
 }
 

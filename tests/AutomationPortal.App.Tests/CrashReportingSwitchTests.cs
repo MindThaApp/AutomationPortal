@@ -250,7 +250,7 @@ public sealed class CrashReportingSwitchTests
             settings.Update(s => s.Theme = ThemeSetting.Dark);
             await Ready(reporter);
 
-            var expected = user ?? (stored == "true");
+            var expected = user ?? false;   // a stored "on" counts from the next start
             Assert.Equal(expected, settings.Current.SendCrashReports);
             Assert.Equal(expected, reporter.IsRunning);
             var state = CrashReportsState.For(settings.Current);

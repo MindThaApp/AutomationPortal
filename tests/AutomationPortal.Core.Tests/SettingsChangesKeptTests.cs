@@ -106,7 +106,7 @@ public sealed class SettingsChangesKeptTests : IDisposable
     [InlineData(null, "true")]
     [InlineData(null, "false")]
     [InlineData(null, null)]
-    public void After_a_repair_the_choice_of_this_run_counts_or_else_the_stored_one(bool? user, string? stored)
+    public void After_a_repair_only_a_choice_of_this_run_turns_reports_on(bool? user, string? stored)
     {
         File.WriteAllText(SettingsFile, Damaged);
         var store = WithoutCopies();
@@ -125,7 +125,8 @@ public sealed class SettingsChangesKeptTests : IDisposable
         store.Update(s => s.Theme = ThemeSetting.Dark);
 
         bool? kept = stored is null ? null : stored == "true";
-        Assert.Equal(user ?? kept ?? false, store.Current.SendCrashReports);   // "never chose" doesn't turn reports on in the middle of a run
+        Assert.Equal(user ?? false, store.Current.SendCrashReports);   // nothing read from the file turns reports on in the middle of a run
+        Assert.Equal(user is null && kept != false ? CrashChoiceProblem.DamagedOrMissing : CrashChoiceProblem.None, store.Current.CrashChoiceProblem);
         Assert.Equal(store.Current.SendCrashReports, decided[^1]);
         var next = Restarted().Current;
         Assert.Equal(user ?? kept, next.CrashReportsChoice);

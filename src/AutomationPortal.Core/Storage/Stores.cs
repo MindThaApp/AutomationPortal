@@ -347,15 +347,16 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     /// <summary>
     /// Loads settings.json again and makes the waiting changes on what it holds. False when it is still locked: then everything stays as it is.
-    /// The user's own choice for crash reports is among those changes; without one the stored choice counts, and "never chose" leaves reports
-    /// off for this run. After a start with a locked file they stay off until the next start.
+    /// The choice couldn't be read before, so reading it now doesn't turn crash reports on: only the user's own choice, which is then among
+    /// those changes, does that in this run. A stored "off" is a plain off. A stored "on" stays in the file and counts from the next start.
+    /// After a start with a locked file they stay off until the next start.
     /// </summary>
     private bool ReadAgain(Reading how)
     {
         var again = Load(how);
         if (_found == Found.Locked) return false;
         if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
-        else if (again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: null }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
+        else if (again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: not false }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
         foreach (var change in _waiting)
         {
             try { change(again); }
