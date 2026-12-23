@@ -126,6 +126,17 @@ public class WhatsNewTests
     }
 
     [Fact]
+    public void The_1_0_14_release_file_is_embedded_and_parses()
+    {
+        var v1014 = new Version(1, 0, 14, 0);
+        Assert.True(WhatsNew.HasContent(v1014));
+        var c = WhatsNew.Load(v1014);
+        Assert.NotNull(c);
+        Assert.Equal(new[] { "Starts correctly when Windows High Contrast is on." }, c!.Fixes);
+        Assert.Empty(c.Cards);
+    }
+
+    [Fact]
     public void No_file_for_an_unknown_version()
     {
         Assert.False(WhatsNew.HasContent(new Version(9, 9, 9, 0)));
