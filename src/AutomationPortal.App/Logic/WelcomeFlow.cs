@@ -42,8 +42,19 @@ public sealed class WelcomeFlow
     public static bool CrashReportsDefault(AppSettings settings) => settings.SendCrashReports;
 
     /// <summary>
+    /// What closing the welcome still has to save; null for nothing. The switch counts only while no choice is stored (a first run left
+    /// untouched). After a failed save the choice the app has now is tried once more, which may be a newer one made in Settings.
+    /// </summary>
+    public static bool? CrashChoiceAtClose(AppSettings settings, bool switchIsOn, bool saveFailed)
+    {
+        if (!CrashReportsState.For(settings).WelcomeDecides) return null;
+        if (settings.CrashReportsChoice is null) return switchIsOn;
+        return saveFailed ? settings.SendCrashReports : null;
+    }
+
+    /// <summary>
     /// Applies the crash-report choice as soon as it is made: the reporter starts or stops first, then the choice is saved, so it counts for
-    /// this run even when it can't be saved. <paramref name="saveFailed"/> then gets the reason. The welcome calls this again when it closes.
+    /// this run even when it can't be saved. <paramref name="saveFailed"/> then gets the reason. The welcome tries once more when it closes.
     /// </summary>
     public static void SaveCrashChoice(bool on, Action<bool> saveSetting, Action<bool>? applyToReporter, Action<Exception>? saveFailed = null)
     {

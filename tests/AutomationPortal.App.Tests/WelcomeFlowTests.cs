@@ -53,6 +53,30 @@ public class WelcomeFlowTests
     }
 
     [Theory]
+    [InlineData(null, true, false, true)]     // first run, switch untouched
+    [InlineData(null, false, false, false)]
+    [InlineData(false, true, false, null)]    // turned off in Settings since: a stale switch says nothing
+    [InlineData(true, false, false, null)]
+    [InlineData(false, true, true, false)]    // a failed save is tried again with the newest choice
+    [InlineData(true, true, true, true)]
+    public void Closing_the_welcome_never_undoes_a_newer_choice(bool? stored, bool switchIsOn, bool saveFailed, bool? saves) =>
+        Assert.Equal(saves, WelcomeFlow.CrashChoiceAtClose(new AppSettings { CrashReportsChoice = stored }, switchIsOn, saveFailed));
+
+    [Fact]
+    public void Closing_the_welcome_saves_nothing_while_the_choice_is_lost()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+        var paths = AutomationPortalPaths.ForRoot(root);
+        Directory.CreateDirectory(paths.RoamingRoot);
+        try
+        {
+            File.WriteAllText(paths.SettingsFile, "{\"cut");
+            Assert.Null(WelcomeFlow.CrashChoiceAtClose(new JsonSettingsStore(paths).Current, switchIsOn: true, saveFailed: true));
+        }
+        finally { try { Directory.Delete(root, true); } catch { } }
+    }
+
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public void Crash_choice_reaches_the_reporter_before_it_is_saved(bool on)

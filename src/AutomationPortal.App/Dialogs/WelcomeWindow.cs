@@ -35,8 +35,9 @@ public sealed class WelcomeWindow : FluentWindow
     private readonly Wpf.Ui.Controls.Button _next = new(), _back = new(), _skip = new(), _recommended = new(), _tour = new();
     private readonly ScrollViewer _scroll = new();
     private System.Windows.Controls.Primitives.ToggleButton? _crash;
-    /// <summary>False when the stored crash-report choice couldn't be read: then only a click on the switch changes it.</summary>
-    private bool _decidesCrash = true;
+    /// <summary>The switch is being set to what the settings say, which is no choice of the user.</summary>
+    private bool _followingSettings;
+    private bool _crashSaveFailed;
     private bool _saidNotSaved;
     private System.Windows.Controls.TextBox? _crashReason;
     private UIElement? _tryInput;
@@ -165,9 +166,14 @@ public sealed class WelcomeWindow : FluentWindow
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Finish(false); e.Handled = true; } };
         Closed += (_, _) =>
         {
-            try { if (_decidesCrash) SaveCrashChoice(); }
+            _host.Settings.Changed -= OnSettingsChanged;
+            try
+            {
+                if (_crash is not null && WelcomeFlow.CrashChoiceAtClose(_host.Settings.Current, _crash.IsChecked == true, _crashSaveFailed) is { } on) SaveCrashChoice(on);
+            }
             finally { _closed.TrySetResult(_finished && _accepted); }   // whoever waits for the welcome goes on whatever happens above
         };
+        _host.Settings.Changed += OnSettingsChanged;
         Loaded += (_, _) => ShowStep(null);
         DialogMotion.Attach(this);
     }
@@ -197,21 +203,43 @@ public sealed class WelcomeWindow : FluentWindow
         Close();
     }
 
-    /// <summary>Ticks the recommended starters, turns crash reports on (unless the stored choice couldn't be read) and finishes.</summary>
+    /// <summary>Ticks the recommended starters and finishes. The crash report switch stays where it is: on by default, off once the user said so.</summary>
     private void StartRecommended()
     {
         var picks = FirstRun.RecommendedIndexes(_starters.Select(s => s.Item.FilePath).ToList());
         for (var i = 0; i < _starters.Count; i++) _starters[i].Box.IsChecked = picks.Contains(i);
-        if (_crash is not null && _decidesCrash) _crash.IsChecked = true;
         Finish(true);
     }
 
-    private void SaveCrashChoice()
+    private void OnCrashSwitch()
+    {
+        if (!_followingSettings && _crash is not null) SaveCrashChoice(_crash.IsChecked == true);
+    }
+
+    // Any thread may save a setting.
+    private void OnSettingsChanged(object? sender, AppSettings e) => Dispatcher.BeginInvoke(ShowCrashChoice);
+
+    /// <summary>Puts the switch and its line on what the settings say now, also after a change made in Settings while this window is open.</summary>
+    private void ShowCrashChoice()
     {
         if (_crash is null) return;
-        var on = _crash.IsChecked == true;
+        var state = CrashReportsState.For(_host.Settings.Current);
+        _followingSettings = true;
+        try { _crash.IsChecked = state.IsOn; }
+        finally { _followingSettings = false; }
+        _crash.IsEnabled = state.IsEnabled;
+        _crash.ToolTip = state.DisabledReason;
+        ToolTipService.SetShowOnDisabled(_crash, true);
+        AutomationProperties.SetHelpText(_crash, state.DisabledReason ?? "");
+        ShowCrashReason(state);
+    }
+
+    private void SaveCrashChoice(bool on)
+    {
+        _crashSaveFailed = false;
         WelcomeFlow.SaveCrashChoice(_host.Settings, on, v => Startup.CrashReporting.Current?.Update(v), ex =>
         {
+            _crashSaveFailed = true;
             if (_saidNotSaved) return;   // closing the window saves once more
             _saidNotSaved = true;
             _ = Prompts.CrashChoiceNotSavedAsync(Owner, ex);   // not owned by this window, which may be closing
@@ -642,20 +670,13 @@ public sealed class WelcomeWindow : FluentWindow
             Grid.SetColumn(text, 1);
             row.Children.Add(text);
             var crashState = CrashReportsState.For(_host.Settings.Current);
-            _decidesCrash = crashState.WelcomeDecides;
             canChangeAllLater = crashState.IsEnabled;
-            ShowCrashReason(crashState);
-            _crash = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = WelcomeFlow.CrashReportsDefault(_host.Settings.Current), IsEnabled = crashState.IsEnabled, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
-            if (crashState.DisabledReason is { } why)
-            {
-                _crash.ToolTip = why;
-                ToolTipService.SetShowOnDisabled(_crash, true);
-                AutomationProperties.SetHelpText(_crash, why);
-            }
+            _crash = new Wpf.Ui.Controls.ToggleSwitch { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            ShowCrashChoice();
             AutomationProperties.SetName(_crash, Strings.Get("Welcome2_CrashTitle"));
             AutomationProperties.SetAutomationId(_crash, "WelcomeCrashReports");
-            _crash.Checked += (_, _) => SaveCrashChoice();
-            _crash.Unchecked += (_, _) => SaveCrashChoice();
+            _crash.Checked += (_, _) => OnCrashSwitch();
+            _crash.Unchecked += (_, _) => OnCrashSwitch();
             Grid.SetColumn(_crash, 2);
             row.Children.Add(_crash);
             panel.Children.Add(Card(row, new Thickness(0, 12, 0, 0)));
