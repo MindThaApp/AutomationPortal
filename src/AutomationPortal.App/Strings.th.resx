@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>ขณะนี้เปิดไฟล์การตั้งค่าไม่ได้ แอปจึงใช้การตั้งค่าเริ่มต้น การเปลี่ยนแปลงของคุณมีผลในเซสชันนี้ และจะถูกบันทึกเมื่อเปิดไฟล์ได้</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>ขณะนี้บันทึกการตั้งค่าไม่ได้ การเปลี่ยนแปลงของคุณมีผลในเซสชันนี้ และแอปจะพยายามบันทึกต่อไป</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>ไฟล์การตั้งค่าเสียหายหรือหายไป และไม่มีข้อมูลสำรองที่ใช้ได้ แอปจึงเริ่มต้นด้วยการตั้งค่าเริ่มต้น</value>
   </data>

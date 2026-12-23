@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>目前無法開啟設定檔，因此應用程式使用預設設定。您的變更在本次工作階段中有效，並會在檔案可以開啟後儲存。</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>目前無法儲存設定。您的變更在本次工作階段中有效，應用程式會繼續嘗試儲存。</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>設定檔已損毀或遺失，且沒有可用的備份，因此應用程式以預設設定啟動。</value>
   </data>

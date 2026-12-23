@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>Pliku ustawień nie można teraz otworzyć, więc aplikacja używa ustawień domyślnych. Twoje zmiany obowiązują w tej sesji i zostaną zapisane, gdy plik będzie można otworzyć.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>Ustawień nie można teraz zapisać. Twoje zmiany obowiązują w tej sesji, a aplikacja nadal próbuje je zapisać.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Plik ustawień był uszkodzony lub go brakowało i nie było kopii zapasowej, której można użyć, więc aplikacja uruchomiła się z ustawieniami domyślnymi.</value>
   </data>

@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>現在、設定ファイルを開けないため、アプリは既定の設定を使用しています。変更はこのセッションで有効で、ファイルを開けるようになると保存されます。</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>現在、設定を保存できません。変更はこのセッションで有効で、アプリは引き続き保存を試みます。</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>設定ファイルが破損しているか見つからず、使用できるバックアップもなかったため、アプリは既定の設定で起動しました。</value>
   </data>

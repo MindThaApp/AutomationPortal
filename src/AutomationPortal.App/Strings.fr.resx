@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>Le fichier de paramètres ne peut pas être ouvert pour le moment ; l’app utilise donc les paramètres par défaut. Vos modifications s’appliquent à cette session et seront enregistrées dès que le fichier pourra être ouvert.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>Les paramètres ne peuvent pas être enregistrés pour le moment. Vos modifications s’appliquent à cette session et l’app continue d’essayer de les enregistrer.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Le fichier de paramètres était endommagé ou absent et il n’y avait pas de sauvegarde utilisable ; l’app a donc démarré avec les paramètres par défaut.</value>
   </data>

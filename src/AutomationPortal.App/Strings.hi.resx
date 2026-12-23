@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल अभी खोली नहीं जा सकती, इसलिए ऐप डिफ़ॉल्ट सेटिंग्स का उपयोग कर रहा है। आपके बदलाव इस सत्र में लागू रहेंगे और फ़ाइल खुल पाने पर सहेज लिए जाएँगे।</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>सेटिंग्स अभी सहेजी नहीं जा सकतीं। आपके बदलाव इस सत्र में लागू रहेंगे और ऐप उन्हें सहेजने की कोशिश करता रहेगा।</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल क्षतिग्रस्त थी या मौजूद नहीं थी और कोई उपयोगी बैकअप नहीं था, इसलिए ऐप डिफ़ॉल्ट सेटिंग्स के साथ शुरू हुआ।</value>
   </data>

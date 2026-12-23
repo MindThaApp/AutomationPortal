@@ -35,14 +35,15 @@ public static class WaitingSettings
 
     /// <summary>
     /// For what the app notes by itself while it starts: a settings.json that can't be written must not stop that. The change counts for this
-    /// run and stays in memory until a later save takes it along.
+    /// run and stays in memory until a later save takes it along. False when it couldn't be saved.
     /// </summary>
-    public static void Note(ISettingsStore settings, Action<AppSettings> change)
+    public static bool Note(ISettingsStore settings, Action<AppSettings> change)
     {
-        try { settings.Update(change); }
+        try { settings.Update(change); return true; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             AppLog.Write("Settings: a change made at the start couldn't be saved yet: " + ex.Message);
+            return false;
         }
     }
 }

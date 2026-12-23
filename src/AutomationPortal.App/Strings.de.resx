@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>Die Einstellungsdatei kann gerade nicht geöffnet werden, deshalb verwendet die App Standardeinstellungen. Ihre Änderungen gelten für diese Sitzung und werden gespeichert, sobald sich die Datei öffnen lässt.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>Die Einstellungen können gerade nicht gespeichert werden. Ihre Änderungen gelten für diese Sitzung, und die App versucht weiter, sie zu speichern.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Die Einstellungsdatei war beschädigt oder fehlte und es gab keine brauchbare Sicherung, deshalb ist die App mit Standardeinstellungen gestartet.</value>
   </data>

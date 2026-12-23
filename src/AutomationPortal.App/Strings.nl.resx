@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>Het instellingenbestand kan nu niet worden geopend, dus de app gebruikt de standaardinstellingen. Je wijzigingen gelden voor deze sessie en worden opgeslagen zodra het bestand kan worden geopend.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>De instellingen kunnen nu niet worden opgeslagen. Je wijzigingen gelden voor deze sessie en de app blijft proberen ze op te slaan.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Het instellingenbestand was beschadigd of ontbrak en er was geen bruikbare back-up, dus de app is met de standaardinstellingen gestart.</value>
   </data>

@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>Al momento non è possibile aprire il file delle impostazioni, quindi l’app usa le impostazioni predefinite. Le tue modifiche valgono per questa sessione e verranno salvate quando sarà possibile aprire il file.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>Al momento non è possibile salvare le impostazioni. Le tue modifiche valgono per questa sessione e l’app continua a provare a salvarle.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Il file delle impostazioni era danneggiato o mancante e non c’era un backup utilizzabile, quindi l’app è stata avviata con le impostazioni predefinite.</value>
   </data>

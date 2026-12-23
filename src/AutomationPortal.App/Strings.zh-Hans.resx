@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>目前无法打开设置文件，因此应用使用默认设置。你的更改在本次会话中有效，并会在文件可以打开后保存。</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>目前无法保存设置。你的更改在本次会话中有效，应用会继续尝试保存。</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>设置文件已损坏或缺失，且没有可用的备份，因此应用以默认设置启动。</value>
   </data>

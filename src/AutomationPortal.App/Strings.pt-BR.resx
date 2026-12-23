@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>Não é possível abrir o arquivo de configurações agora, por isso o app usa as configurações padrão. Suas alterações valem para esta sessão e serão salvas quando for possível abrir o arquivo.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>Não é possível salvar as configurações agora. Suas alterações valem para esta sessão, e o app continua tentando salvá-las.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>O arquivo de configurações estava danificado ou ausente e não havia um backup utilizável, por isso o app foi iniciado com as configurações padrão.</value>
   </data>

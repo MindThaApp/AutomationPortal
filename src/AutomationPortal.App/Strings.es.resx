@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>El archivo de ajustes no se puede abrir ahora mismo, así que la app usa los ajustes predeterminados. Tus cambios valen para esta sesión y se guardarán cuando se pueda abrir el archivo.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>Los ajustes no se pueden guardar ahora mismo. Tus cambios valen para esta sesión y la app sigue intentando guardarlos.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>El archivo de ajustes estaba dañado o no existía y no había una copia de seguridad utilizable, así que la app se inició con los ajustes predeterminados.</value>
   </data>

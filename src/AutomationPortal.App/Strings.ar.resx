@@ -2535,6 +2535,9 @@
   <data name="SettingsPage_File_CantOpen" xml:space="preserve">
     <value>يتعذّر فتح ملف الإعدادات الآن، لذلك يستخدم التطبيق الإعدادات الافتراضية. تسري تغييراتك في هذه الجلسة، وتُحفظ عندما يصبح فتح الملف ممكناً.</value>
   </data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve">
+    <value>يتعذّر حفظ الإعدادات الآن. تسري تغييراتك في هذه الجلسة، ويواصل التطبيق محاولة حفظها.</value>
+  </data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>كان ملف الإعدادات تالفاً أو مفقوداً ولم تتوفر نسخة احتياطية صالحة، لذلك بدأ التطبيق بالإعدادات الافتراضية.</value>
   </data>

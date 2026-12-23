@@ -868,6 +868,7 @@
   <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve"><value>The settings file was damaged, so your settings come from the backup. The last change you made may be missing.</value></data>
   <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve"><value>The settings file is damaged, so your settings come from the backup. The damaged file couldn't be copied and was left as it is: your changes count until you close the app, but they aren't saved. The app tries again with each change.</value></data>
   <data name="SettingsPage_File_CantOpen" xml:space="preserve"><value>The settings file can't be opened right now, so the app uses default settings. Your changes count for this session and are saved once the file can be opened.</value></data>
+  <data name="SettingsPage_File_CantSave" xml:space="preserve"><value>The settings can't be saved right now. Your changes count for this session, and the app keeps trying to save them.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve"><value>The settings file was damaged or missing and there was no usable backup, so the app started with default settings.</value></data>
   <data name="SettingsPage_File_DamagedInPart" xml:space="preserve"><value>The settings file was partly damaged. A copy of it was kept, and the settings that could be read are used.</value></data>
   <data name="Welcome2_HelloTitle" xml:space="preserve"><value>Hello! Let's do the boring bits for you.</value></data>
