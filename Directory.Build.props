@@ -24,12 +24,16 @@
     <PathMap>$(MSBuildThisFileDirectory)=/_/,C:\Dev\=/_/dev/</PathMap>
     <PathMap Condition="'$(NUGET_PACKAGES)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))=/_/nuget/</PathMap>
     <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\.nuget\packages\=/_/nuget/</PathMap>
+    <PathMap Condition="'$(TEMP)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(TEMP)'))=/_/temp/</PathMap>
     <PathMap Condition="'$(LOCALAPPDATA)' != ''">$(PathMap),$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))=/_/localappdata/</PathMap>
     <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)\=/_/user/</PathMap>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
     <DebugType>embedded</DebugType>
     <DebugSymbols>true</DebugSymbols>
+    <!-- No link to the source and no generated files in the debug data. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
     <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
   </PropertyGroup>
