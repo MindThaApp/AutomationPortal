@@ -24,7 +24,10 @@ internal sealed class Refusals
 
     internal static readonly Refusals OfThisRun = new();
 
-    private static readonly AsyncLocal<bool> Expecting = new();
+    /// <summary>One expected use. A timer or task started inside it keeps a reference, so it is switched off at the end.</summary>
+    private sealed class Expectation { internal volatile bool Open = true; }
+
+    private static readonly AsyncLocal<Expectation?> Expecting = new();
 
     private readonly object _gate = new();
     private readonly List<string> _kept = new();
@@ -39,7 +42,7 @@ internal sealed class Refusals
     {
         lock (_gate)
         {
-            if (Expecting.Value) { _expected++; return; }
+            if (Expecting.Value is { Open: true }) { _expected++; return; }
             _unexpected++;
             if (_kept.Count < MostKept) _kept.Add(what + Environment.NewLine + Environment.StackTrace);
         }
@@ -58,15 +61,16 @@ internal sealed class Refusals
 
     internal static T Throws<T>(Func<object?> use) where T : Exception
     {
-        Expecting.Value = true;
+        var expected = Expecting.Value = new Expectation();
         try { return Assert.Throws<T>(use); }
-        finally { Expecting.Value = false; }
+        finally { expected.Open = false; Expecting.Value = null; }
     }
 
     internal static async Task<T> ThrowsAsync<T>(Func<Task> use) where T : Exception
     {
-        Expecting.Value = true;   // an async method's own change: the caller never sees it
-        return await Assert.ThrowsAsync<T>(use);
+        var expected = Expecting.Value = new Expectation();   // an async method's own change: the caller never sees it
+        try { return await Assert.ThrowsAsync<T>(use); }
+        finally { expected.Open = false; }
     }
 }
 

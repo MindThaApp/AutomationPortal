@@ -29,6 +29,22 @@ public class RefusalsTests
     }
 
     [Fact]
+    public async Task A_task_started_inside_a_check_stops_expecting_when_the_check_ends()
+    {
+        var own = new Refusals();
+        var checkEnded = new TaskCompletionSource();
+        var later = Task.CompletedTask;
+        Refusals.Throws<InvalidOperationException>(() =>
+        {
+            later = Task.Run(async () => { await checkEnded.Task; own.Add("late"); });
+            throw new InvalidOperationException();
+        });
+        checkEnded.SetResult();
+        await later;
+        Assert.Equal((0, 1), (own.Expected, own.Unexpected));
+    }
+
+    [Fact]
     public void The_guard_tells_the_run_about_each_refusal()
     {
         Assert.Equal(RealDataGuard.RefusedSlot, Refusals.Slot);
