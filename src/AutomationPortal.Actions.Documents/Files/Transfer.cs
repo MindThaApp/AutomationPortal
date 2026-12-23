@@ -283,7 +283,7 @@ public static class Transfer
     internal static bool RecordOld(RunFileJournal? journal, string target, string? backup, OldItem old)
     {
         if (old.KeptAt is { } kept) { journal?.Renamed(target, kept); return false; }
-        if (!old.Recycled && backup is null) { journal?.Deleted(target); return false; }
+        if (!old.Recycled && backup is null) { journal?.GoneUnconfirmed(target); return false; }
         journal?.Replaced(target, backup);
         return true;
     }

@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' em {1} foi excluído permanentemente e não pode ser recuperado.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' de {1} sumiu, mas o Windows não confirmou que foi para a Lixeira. Procure lá.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' em {1} foi alterado no próprio lugar e nenhuma cópia foi mantida, então permanece como está.</value>
   </data>

@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} の '{0}' は完全に削除されたため、元に戻せません。</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1} の '{0}' はなくなりましたが、ごみ箱に移動したことを Windows が確認できませんでした。ごみ箱の中を探してください。</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1} の '{0}' はその場で変更され、コピーは保管されていないため、そのままになります。</value>
   </data>

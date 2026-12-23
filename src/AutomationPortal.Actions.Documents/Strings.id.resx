@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' di {1} telah dihapus permanen dan tidak dapat dikembalikan.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' dari {1} sudah tidak ada, tetapi Windows tidak memastikan bahwa file itu masuk ke Tong Sampah. Cari di sana.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' di {1} diubah langsung dan tidak ada salinan yang disimpan, jadi tetap seperti itu.</value>
   </data>

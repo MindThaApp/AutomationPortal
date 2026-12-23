@@ -207,6 +207,26 @@ public class RecycleSafetyTests
     }
 
     [Fact]
+    public async Task AReplacedFolderThatIsGoneUnconfirmedIsNotCalledDeletedForGood()
+    {
+        using var d = new TempDir();
+        using var host = T.Host();
+        var src = Path.GetDirectoryName(d.File("in/Album/new.jpg", "new"))!;
+        d.File("out/Album/old.jpg", "old");
+        var action = new MoveFilesAction();
+        var ctx = ActionTestHarness.CreateContext(host, action, ContentValue.FromItems(new ContentItem[] { new FolderItem(src) }),
+            ("folder", ParamValue.File(Path.Combine(d.Path, "out"))), ("ifExists", T.Choice("replace")));
+        await WithBin(true, Roomy, p => { Remove(p); return ShellRecycle.Outcome.GoneUnconfirmed; }, () => action.RunAsync(ctx));
+
+        Assert.Equal(new[] { FileChangeKind.GoneUnconfirmed, FileChangeKind.Moved }, Changes(ctx).Select(c => c.Kind));
+        var steps = FileUndo.Plan(ctx.Journal.Store.Read(ctx.Journal.RunId)!, _ => true);
+        var old = Assert.Single(steps, s => s.Change.Kind == FileChangeKind.GoneUnconfirmed);
+        Assert.False(old.Automatic);
+        Assert.Contains("didn't confirm that it went to the Recycle Bin. Look for it there", old.Description);
+        Assert.DoesNotContain("deleted permanently", old.Description);
+    }
+
+    [Fact]
     public async Task ARunCancelledWhileTheOldFileIsOnItsWayKeepsOneOfEach()
     {
         using var d = new TempDir();

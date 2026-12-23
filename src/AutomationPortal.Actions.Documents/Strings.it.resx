@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' in {1} è stato eliminato definitivamente e non può essere recuperato.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' da {1} non c'è più, ma Windows non ha confermato che sia nel Cestino. Cercalo lì.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' in {1} è stato modificato sul posto e non è stata conservata alcuna copia, quindi resta com'è.</value>
   </data>

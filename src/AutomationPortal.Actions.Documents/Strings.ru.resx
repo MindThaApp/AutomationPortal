@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>«{0}» в {1} удалён безвозвратно, и вернуть его нельзя.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>«{0}» из {1} исчез, но Windows не подтвердила, что он попал в корзину. Поищите его там.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>«{0}» в {1} был изменён на месте, и копия не сохранялась, поэтому он остаётся как есть.</value>
   </data>

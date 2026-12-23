@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>حُذف '{0}' في {1} نهائيًا ولا يمكن استعادته.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' من {1} لم يعد موجودًا، لكن Windows لم يؤكد أنه ذهب إلى سلة المحذوفات. ابحث عنه هناك.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>تم تغيير '{0}' في {1} في مكانه ولم يُحتفظ بنسخة، لذلك يبقى كما هو.</value>
   </data>

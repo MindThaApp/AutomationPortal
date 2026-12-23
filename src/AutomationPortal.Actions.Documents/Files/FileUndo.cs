@@ -82,6 +82,7 @@ public static class FileUndo
             FileChangeKind.Replaced => Strings.Format("FileUndo_Message_SendTheNewIn", name, dir),
             FileChangeKind.Recycled => Strings.Format("FileUndo_Message_FromWentToThe", name, dir),
             FileChangeKind.Deleted => Strings.Format("FileUndo_Message_InWasDeletedPermanently", name, dir),
+            FileChangeKind.GoneUnconfirmed => Strings.Format("FileUndo_Message_GoneUnconfirmed", name, dir),
             _ => Strings.Format("FileUndo_Message_InWasChangedIn", name, dir),
         };
     }

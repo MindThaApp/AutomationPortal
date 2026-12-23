@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} içindeki '{0}' kalıcı olarak silindi ve geri getirilemez.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1} içindeki '{0}' artık yok, ancak Windows Geri Dönüşüm Kutusu'na gittiğini doğrulamadı. Orada arayın.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1} içindeki '{0}' yerinde değiştirildi ve bir kopya tutulmadığı için olduğu gibi kalır.</value>
   </data>

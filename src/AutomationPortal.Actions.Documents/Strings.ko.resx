@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1}의 '{0}'은(는) 영구 삭제되어 되돌릴 수 없습니다.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1}의 '{0}'이(가) 사라졌지만 휴지통으로 이동했는지 Windows에서 확인하지 못했습니다. 휴지통에서 찾아보세요.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1}의 '{0}'은(는) 제자리에서 변경되었고 사본이 보관되지 않았으므로 그대로 둡니다.</value>
   </data>

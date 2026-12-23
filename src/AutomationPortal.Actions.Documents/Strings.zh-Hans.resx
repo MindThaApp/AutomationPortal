@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} 中的“{0}”已被永久删除，无法找回。</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1} 中的“{0}”已不在原处，但 Windows 未确认它已移到回收站。请在回收站中查找。</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1} 中的“{0}”已被就地更改且未保留副本，因此保持原样。</value>
   </data>

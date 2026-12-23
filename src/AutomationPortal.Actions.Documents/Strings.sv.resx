@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' i {1} togs bort permanent och kan inte återställas.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>'{0}' från {1} är borta, men Windows bekräftade inte att den hamnade i papperskorgen. Leta efter den där.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>'{0}' i {1} ändrades på plats och ingen kopia sparades, så den står kvar som den är.</value>
   </data>

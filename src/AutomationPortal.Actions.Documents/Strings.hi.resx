@@ -1255,6 +1255,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>{1} में '{0}' स्थायी रूप से हटा दी गई थी और वापस नहीं लाई जा सकती।</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>{1} से '{0}' अब नहीं है, लेकिन Windows ने पुष्टि नहीं की कि वह रीसायकल बिन में गई। उसे वहाँ देखें।</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>{1} में '{0}' को उसी जगह बदला गया था और कोई कॉपी नहीं रखी गई, इसलिए वह जैसी है वैसी रहती है।</value>
   </data>

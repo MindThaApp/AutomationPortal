@@ -1263,6 +1263,9 @@
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>„{0}“ in {1} wurde endgültig gelöscht und kann nicht zurückgeholt werden.</value>
   </data>
+  <data name="FileUndo_Message_GoneUnconfirmed" xml:space="preserve">
+    <value>„{0}“ aus {1} ist weg, aber Windows hat nicht bestätigt, dass es im Papierkorb ist. Suchen Sie dort danach.</value>
+  </data>
   <data name="FileUndo_Message_InWasChangedIn" xml:space="preserve">
     <value>„{0}“ in {1} wurde direkt geändert und es wurde keine Kopie aufbewahrt, daher bleibt es, wie es ist.</value>
   </data>
