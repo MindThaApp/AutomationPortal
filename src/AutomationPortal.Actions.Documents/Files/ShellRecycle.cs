@@ -42,8 +42,12 @@ internal static class ShellRecycle
         var thread = new Thread(() =>
         {
             try { outcome = SendOnThisThread(path, sink); }
-            catch (Exception) { outcome = Outcome.Failed; }   // never let a shell failure end the app; nothing is reported as recycled
-            finally { done.Set(); }
+            catch (Exception) { outcome = Outcome.Failed; }   // only before the delete was started (see Perform); never let a shell failure end the app
+            finally
+            {
+                if (outcome == Outcome.Failed && IsGone(path)) outcome = Outcome.GoneUnconfirmed;   // something else took it away first
+                done.Set();
+            }
         }) { IsBackground = true, Name = "Recycle Bin" };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
@@ -68,19 +72,40 @@ internal static class ShellRecycle
             op.SetOperationFlags(FOF_ALLOWUNDO | FOF_NO_UI | FOFX_RECYCLEONDELETE);
             op.Advise(sink, out cookie);
             op.DeleteItem(item, IntPtr.Zero);
-            try { op.PerformOperations(); }
-            catch (COMException) { /* a refused or failed delete; what happened is read below */ }
-            if (sink.Refused) return Outcome.WouldBePermanent;
-            if (File.Exists(path) || Directory.Exists(path)) return Outcome.Failed;
-            // Gone without the shell showing the item it made in the Recycle Bin: nothing says it is there, so don't claim it is.
-            return sink.Allowed && sink.InBin ? Outcome.Recycled : Outcome.GoneUnconfirmed;
+            return Perform(op.PerformOperations, path, () => sink.Refused, () => sink.Allowed && sink.InBin);
         }
         finally
         {
-            if (cookie != 0) try { op.Unadvise(cookie); } catch (COMException) { }
+            if (cookie != 0) try { op.Unadvise(cookie); } catch (Exception) { /* must not hide what happened to the item */ }
             if (item != IntPtr.Zero) Marshal.Release(item);
             Marshal.FinalReleaseComObject(op);
         }
+    }
+
+    /// <summary>
+    /// Runs the delete and tells what became of the item, also when the call fails. A failed call comes as the exception .NET has
+    /// for its error code: COMException for most, but UnauthorizedAccessException, FileNotFoundException, PathTooLongException,
+    /// ArgumentException, OutOfMemoryException, SEHException and others for some. The error says nothing certain about the item, so
+    /// none of them decides anything here.
+    /// </summary>
+    /// <param name="refused">Whether the shell was refused a delete for good.</param>
+    /// <param name="inBin">Whether the shell named the item it made in the Recycle Bin.</param>
+    internal static Outcome Perform(Action perform, string path, Func<bool> refused, Func<bool> inBin)
+    {
+        try { perform(); }
+        catch (Exception) { /* a refused or failed delete; what happened is read below */ }
+        if (refused()) return Outcome.WouldBePermanent;
+        if (!IsGone(path)) return Outcome.Failed;
+        // Gone without the shell showing the item it made in the Recycle Bin: nothing says it is there, so don't claim it is.
+        return inBin() ? Outcome.Recycled : Outcome.GoneUnconfirmed;
+    }
+
+    /// <summary>True only when Windows says nothing is there; an item that can't be looked at still counts as there.</summary>
+    private static bool IsGone(string path)
+    {
+        try { File.GetAttributes(path); return false; }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return true; }
+        catch (Exception) { return false; }
     }
 
     /// <summary>Lets a delete through only when the shell says it goes to the Recycle Bin.</summary>

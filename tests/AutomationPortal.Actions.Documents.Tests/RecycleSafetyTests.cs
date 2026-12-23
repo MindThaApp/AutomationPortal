@@ -239,6 +239,46 @@ public class RecycleSafetyTests
     public void APathIsMeasuredAsTheShellSeesIt(string path, bool folder, int expected) =>
         Assert.Equal(expected, RecycleBin.ShellLength(path, folder));
 
+    public static TheoryData<Exception?> ShellErrors() => new()
+    {
+        null,
+        new System.Runtime.InteropServices.COMException("failed", unchecked((int)0x80270000)),
+        new System.Runtime.InteropServices.SEHException(),
+        new System.ComponentModel.Win32Exception(5),
+        new UnauthorizedAccessException(),
+        new FileNotFoundException(),
+        new PathTooLongException(),
+        new IOException(),
+        new ArgumentException(),
+        new InvalidOperationException(),
+        new InvalidCastException(),
+        new NotImplementedException(),
+        new OutOfMemoryException(),
+    };
+
+    [Theory]
+    [MemberData(nameof(ShellErrors), DisableDiscoveryEnumeration = true)]
+    public void AShellErrorNeverDecidesWhatBecameOfTheItem(Exception? error)
+    {
+        using var d = new TempDir();
+        ShellRecycle.Outcome Outcome(bool gone, bool refused, bool inBin)
+        {
+            var file = d.File(Guid.NewGuid().ToString("N") + ".txt", "x");
+            return ShellRecycle.Perform(() => { if (gone) File.Delete(file); if (error is not null) throw error; }, file, () => refused, () => inBin);
+        }
+        Assert.Equal(ShellRecycle.Outcome.Failed, Outcome(gone: false, refused: false, inBin: false));
+        Assert.Equal(ShellRecycle.Outcome.WouldBePermanent, Outcome(gone: false, refused: true, inBin: false));
+        Assert.Equal(ShellRecycle.Outcome.Recycled, Outcome(gone: true, refused: false, inBin: true));
+        Assert.Equal(ShellRecycle.Outcome.GoneUnconfirmed, Outcome(gone: true, refused: false, inBin: false));
+    }
+
+    [Fact]
+    public void AnItemThatWasAlreadyGoneIsNotCalledStillThere()
+    {
+        using var d = new TempDir();
+        Assert.Equal(ShellRecycle.Outcome.GoneUnconfirmed, ShellRecycle.Send(Path.Combine(d.Path, "not-there.txt")));
+    }
+
     // ---- Replacing --------------------------------------------------------------------------
 
     [Theory]
