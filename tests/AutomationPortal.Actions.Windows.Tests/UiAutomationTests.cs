@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using AutomationPortal.Interop;
+using AutomationPortal.TestSupport;
 
 namespace AutomationPortal.Actions.Windows.Tests;
 
@@ -10,7 +11,7 @@ namespace AutomationPortal.Actions.Windows.Tests;
 [Trait("Category", "Live")]
 public class UiAutomationTests
 {
-    [Fact]
+    [RealSessionFact("Opens a small window and reads what has the focus")]
     public async Task Reads_a_text_box_value_and_selection_through_the_COM_client()
     {
         Dispatcher? dispatcher = null;

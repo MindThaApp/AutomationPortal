@@ -7,10 +7,11 @@ using AutomationPortal.Actions.Windows.Media;
 using AutomationPortal.Actions.Windows.Screen;
 using AutomationPortal.Core;
 using AutomationPortal.Core.Testing;
+using AutomationPortal.TestSupport;
 
 namespace AutomationPortal.Actions.Windows.Tests;
 
-/// <summary>Runs read-only actions against the real PC. Nothing is changed: no volume, display, clipboard, keys or clicks.</summary>
+/// <summary>Runs read-only actions against the real PC. Nothing is changed: no volume, display, clipboard, keys or clicks. Those that look at what the person has open, installed or saved only run when switched on.</summary>
 [Trait("Category", "Live")]
 public class LiveTests
 {
@@ -61,7 +62,7 @@ public class LiveTests
         Assert.Equal(Environment.MachineName, name.AsText());
     }
 
-    [Fact]
+    [RealSessionFact("Lists the apps installed on this PC")]
     public async Task Installed_apps_are_listed_with_names_and_ids()
     {
         var apps = await InstalledApps.GetInstalledAppsAsync(forceRefresh: true);
@@ -73,7 +74,7 @@ public class LiveTests
         Assert.Same(apps, cached);
     }
 
-    [Fact]
+    [RealSessionFact("Lists the apps installed on this PC")]
     public async Task App_choices_provider_returns_choices()
     {
         using var host = new TestHost();
@@ -82,7 +83,7 @@ public class LiveTests
         Assert.All(choices, c => Assert.False(string.IsNullOrEmpty(c.Id)));
     }
 
-    [Fact]
+    [RealSessionFact("Lists the apps installed on this PC")]
     public async Task An_installed_app_has_an_icon()
     {
         var apps = await InstalledApps.GetInstalledAppsAsync();
@@ -90,7 +91,7 @@ public class LiveTests
         Assert.True(withIcon > 0, "at least one of the first apps should have an icon");
     }
 
-    [Fact]
+    [RealSessionFact("Reads which apps are open")]
     public async Task Running_apps_include_explorer_and_the_front_app_is_known()
     {
         using var host = new TestHost();
@@ -111,7 +112,7 @@ public class LiveTests
         catch (ActionException ex) { Assert.Contains("no app window", ex.Message); }
     }
 
-    [Fact]
+    [RealSessionFact("Reads the titles of the open windows")]
     public async Task Window_list_gives_titles_and_apps()
     {
         using var host = new TestHost();
@@ -124,7 +125,7 @@ public class LiveTests
         });
     }
 
-    [Fact]
+    [RealSessionFact("Reads the open windows")]
     public async Task Saving_a_layout_records_the_open_windows_into_the_json_file()
     {
         using var host = new TestHost();
@@ -144,7 +145,7 @@ public class LiveTests
         Assert.True(info.AsDictionary()!.TryGet("Playing", out _));
     }
 
-    [Fact]
+    [RealSessionFact("Reads the page that is open in the browser")]
     public async Task Current_web_page_gives_a_link_or_a_friendly_message()
     {
         using var host = new TestHost();
@@ -158,7 +159,7 @@ public class LiveTests
 
     // ---- screen ------------------------------------------------------------------------------
 
-    [Fact]
+    [RealSessionFact("Takes screenshots of the real screen")]
     public async Task Screenshots_are_saved_as_png_in_the_temp_folder()
     {
         using var host = new TestHost();
@@ -179,7 +180,7 @@ public class LiveTests
         Assert.True(File.Exists(((ImageItem)main[0]).Path));
     }
 
-    [Fact]
+    [RealSessionFact("Takes a picture of the front window")]
     public async Task The_front_window_can_be_captured()
     {
         using var host = new TestHost();
@@ -199,7 +200,7 @@ public class LiveTests
         await Assert.ThrowsAsync<UserCancelledException>(() => ActionTestHarness.RunAsync(host, new TakeScreenshotAction(), ("area", ParamValue.Choice("select"))));
     }
 
-    [Fact]
+    [RealSessionFact("Reads pixels of the real screen")]
     public async Task Pick_color_reads_a_pixel_as_hex_or_rgb()
     {
         using var host = new TestHost();
@@ -325,10 +326,13 @@ public class LiveTests
         Assert.All(sounds, s => Assert.EndsWith(".wav", s.Id));
     }
 
-    [Fact]
-    public async Task Saved_wifi_names_and_ocr_languages_are_listed_without_error()
-    {
+    [RealSessionFact("Reads the names of the saved Wi-Fi networks")]
+    public async Task Saved_wifi_names_are_listed_without_error() =>
         _ = await NetworkService.GetSavedWifiNamesAsync(CancellationToken.None);
+
+    [Fact]
+    public async Task Ocr_language_choices_start_with_automatic()
+    {
         using var host = new TestHost();
         var langs = await new GetTextFromImageAction().Descriptor.FindParameter("language")!.ChoicesProvider!(host.Services, CancellationToken.None);
         Assert.Equal("auto", langs[0].Id);

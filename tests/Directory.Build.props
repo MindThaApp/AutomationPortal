@@ -3,5 +3,6 @@
   <!-- Every test project gets the guard that keeps its run away from the user's own data. -->
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Shared\TestDataRoot.cs" Link="Shared\TestDataRoot.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\RealSessionFact.cs" Link="Shared\RealSessionFact.cs" />
   </ItemGroup>
 </Project>

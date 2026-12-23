@@ -1,5 +1,6 @@
 using AutomationPortal.Core;
 using AutomationPortal.Core.Testing;
+using AutomationPortal.TestSupport;
 using AutomationPortal.Triggers;
 using AutomationPortal.Triggers.Platform;
 
@@ -131,7 +132,7 @@ public class SystemServiceSmokeTests
         Assert.False(hub.IsRunning);
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void A_hotkey_can_be_registered_reported_and_released()
     {
         using var hub = new SystemEventHub();
@@ -152,7 +153,7 @@ public class SystemServiceSmokeTests
         Assert.True(hotkeys.Register("test-b", RareHotkey, () => { }, "test B").Success);
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void A_shortcut_another_app_already_owns_is_reported_in_plain_English()
     {
         using var hubOne = new SystemEventHub();
@@ -178,7 +179,7 @@ public class SystemServiceSmokeTests
         Assert.False(hotkeys.IsRegistered("x"));
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void Registering_again_under_the_same_owner_replaces_the_old_shortcut()
     {
         using var hub = new SystemEventHub();
@@ -190,7 +191,7 @@ public class SystemServiceSmokeTests
         Assert.True(hotkeys.Register("other", RareHotkey, () => { }).Success);
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void Shortcuts_limited_to_different_apps_can_share_a_key_combination()
     {
         using var hub = new SystemEventHub();
@@ -202,7 +203,7 @@ public class SystemServiceSmokeTests
         Assert.False(hotkeys.Register("excel2", RareHotkey, () => { }, null, ParamValue.App("excel", "Excel") as AppValue).Success);
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void Disposing_the_service_releases_every_shortcut()
     {
         using var hub = new SystemEventHub();
@@ -214,7 +215,7 @@ public class SystemServiceSmokeTests
         Assert.True(second.Register("o", RareHotkey, () => { }).Success);
     }
 
-    [Fact]
+    [RealSessionFact("Installs a real keyboard hook for a moment")]
     public void The_typing_hook_only_exists_while_a_phrase_is_registered()
     {
         using var phrases = new TypedPhraseService();
@@ -225,7 +226,7 @@ public class SystemServiceSmokeTests
         Assert.False(phrases.IsHookInstalled);
     }
 
-    [Fact]
+    [RealSessionFact("Records real keys and clicks for a moment")]
     public void The_recorder_starts_and_stops_and_returns_its_steps()
     {
         using var recorder = new MacroRecorder();
@@ -259,7 +260,7 @@ public class ShortcutBindingTests
         return s;
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void Shortcut_keyboard_shortcuts_follow_the_library()
     {
         using var host = new TestHost();
@@ -283,7 +284,7 @@ public class ShortcutBindingTests
         Assert.Empty(hotkeys.Registrations);
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void A_clash_is_reported_for_the_shortcut_and_clears_when_fixed()
     {
         using var host = new TestHost();
@@ -325,7 +326,7 @@ public class ShortcutBindingTests
         Assert.Contains("isn't a keyboard shortcut", binder.ConflictFor(s.Id));
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void Disposing_the_binder_releases_its_shortcuts()
     {
         using var host = new TestHost();
@@ -340,7 +341,7 @@ public class ShortcutBindingTests
         Assert.Empty(hotkeys.Registrations);
     }
 
-    [Fact]
+    [RealSessionFact("Installs a real keyboard hook for a moment")]
     public async Task Snippets_register_the_typing_hook_only_while_some_snippet_is_enabled()
     {
         using var host = new TestHost();
@@ -362,7 +363,7 @@ public class ShortcutBindingTests
 [Collection("Hotkeys")]
 public class TriggerHostTests
 {
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void The_host_starts_and_stops_everything_cleanly_with_no_automations()
     {
         using var host = new TestHost();
@@ -382,7 +383,7 @@ public class TriggerHostTests
         th.Dispose();
     }
 
-    [Fact]
+    [RealSessionFact("Registers a real keyboard shortcut for a moment")]
     public void A_key_shortcut_automation_registers_through_the_host_and_reports_clashes()
     {
         using var host = new TestHost();
