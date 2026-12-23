@@ -38,6 +38,7 @@ public sealed class WelcomeWindow : FluentWindow
     /// <summary>False when the stored crash-report choice couldn't be read: then only a click on the switch changes it.</summary>
     private bool _decidesCrash = true;
     private bool _saidNotSaved;
+    private System.Windows.Controls.TextBox? _crashReason;
     private UIElement? _tryInput;
     private bool _finished, _accepted;
 
@@ -211,6 +212,15 @@ public sealed class WelcomeWindow : FluentWindow
             _saidNotSaved = true;
             _ = Prompts.CrashChoiceNotSavedAsync(Owner, ex);   // not owned by this window, which may be closing
         });
+        ShowCrashReason(CrashReportsState.For(_host.Settings.Current));   // a new choice ends the explanation
+    }
+
+    /// <summary>The line under the crash report choice that says why reports are off, the same one as in Settings.</summary>
+    private void ShowCrashReason(CrashReportsState state)
+    {
+        if (_crashReason is null) return;
+        _crashReason.Text = state.Reason ?? "";
+        _crashReason.Visibility = state.Reason is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // Text sizes follow the in-app text size setting, on top of Windows text scaling ---------------------------------
@@ -597,6 +607,7 @@ public sealed class WelcomeWindow : FluentWindow
         run.Click += async (_, _) => await RunAsync();
         input.KeyDown += async (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; await RunAsync(); } };
 
+        var canChangeAllLater = true;
         // The crash-report choice is a card row like the one above: icon, title and description on the left, one switch on the right.
         if (Startup.CrashReporting.IsAvailable)
         {
@@ -610,6 +621,16 @@ public sealed class WelcomeWindow : FluentWindow
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             text.Children.Add(T(Strings.Get("Welcome2_CrashTitle"), size: TypeRamp.Body, weight: FontWeights.SemiBold));
             text.Children.Add(T(Strings.Get("Welcome2_CrashDesc"), secondary: true, size: TypeRamp.Readable));
+            _crashReason = new System.Windows.Controls.TextBox
+            {
+                IsReadOnly = true, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(0), Background = Brushes.Transparent,
+                Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0), FontSize = Fs(TypeRamp.Readable),
+            };
+            _crashReason.SetResourceReference(ForegroundProperty, "DsTextPrimaryBrush");
+            AutomationProperties.SetName(_crashReason, Strings.Get("Welcome2_CrashTitle"));
+            AutomationProperties.SetAutomationId(_crashReason, "WelcomeCrashReason");
+            AutomationProperties.SetLiveSetting(_crashReason, AutomationLiveSetting.Polite);
+            text.Children.Add(_crashReason);
             var whatsSent = new Wpf.Ui.Controls.HyperlinkButton { Content = Strings.Get("WelcomeDialog_WhatsSent"), NavigateUri = WelcomeFlow.WhatsSentUrl, Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0), FontSize = Fs(TypeRamp.Readable) };
             AutomationProperties.SetName(whatsSent, Strings.Get("WelcomeDialog_WhatsSent"));
             AutomationProperties.SetAutomationId(whatsSent, "WelcomeWhatsSent");
@@ -618,6 +639,8 @@ public sealed class WelcomeWindow : FluentWindow
             row.Children.Add(text);
             var crashState = CrashReportsState.For(_host.Settings.Current);
             _decidesCrash = crashState.WelcomeDecides;
+            canChangeAllLater = crashState.IsEnabled;
+            ShowCrashReason(crashState);
             _crash = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = WelcomeFlow.CrashReportsDefault(_host.Settings.Current), IsEnabled = crashState.IsEnabled, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
             if (crashState.DisabledReason is { } why)
             {
@@ -634,12 +657,13 @@ public sealed class WelcomeWindow : FluentWindow
             panel.Children.Add(Card(row, new Thickness(0, 12, 0, 0)));
         }
 
-        // Plain footnotes: where the app lives, and that nothing here is final.
+        // Plain footnotes: where the app lives, and that nothing here is final. The second is left out while the crash report switch is locked:
+        // Settings can't change it then either, and the line under the switch says what to do.
         var notes = new StackPanel { Margin = new Thickness(2, 16, 0, 0) };
         notes.Children.Add(T(Strings.Get("Welcome2_TrayNote"), secondary: true, size: TypeRamp.Readable));
         var later = T(Strings.Get("Welcome2_ChangeLater"), secondary: true, size: TypeRamp.Readable);
         later.Margin = new Thickness(0, 4, 0, 0);
-        notes.Children.Add(later);
+        if (canChangeAllLater) notes.Children.Add(later);
         panel.Children.Add(notes);
         return Step(WelcomeFlow.TryItStep, panel, Strings.Get("Welcome2_TryTitle"));
     }
