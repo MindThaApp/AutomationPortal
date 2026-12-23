@@ -52,3 +52,19 @@ To change a format:
   `HighContrast.ApplyBackdrop` after it, or the window stays light under black cards.
 - `HighContrast.Override` lets tests treat high contrast as on or off; it does not change Windows' system colours, so the
   real look (and the chrome failure itself) can only be checked in a real high contrast session.
+
+## High contrast: library controls have colour keys of their own
+
+- WPF-UI controls read per-control brushes (`ButtonForeground`, `ComboBoxDropDownBackground`, `CardForeground` ...). Each one
+  copies a light or dark colour when the library's theme dictionary loads, so overriding `TextFillColorPrimaryBrush` does not
+  reach them. `HighContrastTheme` gives every key of the library theme a system colour in the high contrast token set;
+  a new library version is covered by name rules, and `HighContrastLibraryContrastTests` fails when a key or a state is not.
+- The library writes its accent keys straight into `Application.Resources`, which beats every merged dictionary. `DesignTokens`
+  takes them out while high contrast is on and puts them back afterwards.
+- The library changes a control's fill under the pointer but not its text. Buttons, menu items, drop-down rows and list rows
+  have their own high contrast looks in `HighContrastControls.xaml`. Use `DynamicResource` for a style that has a high contrast version (`ChoiceBox`).
+- Build colours in code from resource keys (`SetResourceReference`), never from `SystemColors` picked once: they stay behind
+  when high contrast is switched while the window is open.
+- `WindowBackdrop.RemoveBackground` sets the see-through background as a current value only; a late Windows theme message drops
+  it and the fixed light colour covers the material. `HighContrast.KeepMaterialVisible` makes it a real value.
+
