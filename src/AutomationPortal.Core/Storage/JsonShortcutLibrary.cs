@@ -140,7 +140,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                 if (r.Status == StoreReadStatus.Ok)
                 {
                     try { s = AutomationPortalJson.Deserialize<Shortcut>(r.Text!); }
-                    catch (JsonException ex) { snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}"); }
+                    catch (Exception ex) when (ex is JsonException or InvalidOperationException) { snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}"); }   // the second one: half an escaped character
                 }
                 else
                 {
@@ -192,7 +192,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                 return null;
         }
         try { return AutomationPortalJson.Deserialize<List<T>>(r.Text!) ?? new(); }
-        catch (JsonException ex)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
         {
             snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}");
             if (first || waiting)
