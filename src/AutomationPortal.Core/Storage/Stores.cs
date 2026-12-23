@@ -62,6 +62,10 @@ public sealed class JsonSettingsStore : ISettingsStore
     public AppSettings Current { get { lock (_gate) return _current; } }
     /// <summary>False while changes stay in memory because settings.json can't be read, or is damaged and couldn't be copied.</summary>
     public bool ChangesAreSaved { get { lock (_gate) return !_unreadable; } }
+    /// <summary>
+    /// Something in the settings is different now. Comes outside the store's lock, also for a change that couldn't be saved: it counts for this
+    /// run. Then it comes once, before the error reaches the caller, and not again for the tries to save it.
+    /// </summary>
     public event EventHandler<AppSettings>? Changed;
 
     /// <summary>
@@ -351,6 +355,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         AppSettings? tell = null;
         var othersWait = false;
+        var saved = false;
         try
         {
             lock (_gate)
@@ -369,13 +374,21 @@ public sealed class JsonSettingsStore : ISettingsStore
                 othersWait = false;
                 _unsaved = false;   // the others were in it
                 tell = _current = next;
+                saved = true;
             }
         }
         finally
         {
             if (othersWait) SaveFailed?.Invoke();
-            if (tell is not null) Changed?.Invoke(this, tell);
+            if (tell is not null) Tell(tell, failed: !saved);
         }
+    }
+
+    /// <summary>Raises <see cref="Changed"/>. While an error is on its way to the caller, one from a listener must not take its place.</summary>
+    private void Tell(AppSettings now, bool failed)
+    {
+        try { Changed?.Invoke(this, now); }
+        catch (Exception ex) when (failed) { StoreDiagnostics.Report("Something that follows a settings change failed.", ex); }
     }
 
     /// <summary>
@@ -409,6 +422,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                         change(_current);
                         _unsaved = true;
                         if (_unreadable) _waiting.Add(change);
+                        tell = _current;   // it counts from now on, saved or not
                     }
                 }
                 finally { if (readAgain || _current.SendCrashReports != reportsWere) CrashReportsDecided?.Invoke(_current.SendCrashReports); }
@@ -419,13 +433,12 @@ public sealed class JsonSettingsStore : ISettingsStore
                     failed = false;
                     _unsaved = false;
                 }
-                if (change is not null) tell = _current;
             }
         }
         finally
         {
             if (failed && change is not null) SaveFailed?.Invoke();
-            if (tell is not null) Changed?.Invoke(this, tell);
+            if (tell is not null) Tell(tell, failed);
         }
     }
 

@@ -97,12 +97,32 @@ public sealed class SettingsChangesKeptTests : IDisposable
             Assert.Equal(1, failed);
             for (var i = 0; i < 3; i++) Assert.False(store.SaveWaiting());
             Assert.Equal(1, failed);
-            Assert.Equal(0, changed);
+            Assert.Equal(1, changed);   // it counts for this run
         }
         Assert.True(store.SaveWaiting());
+        Assert.Equal(1, changed);
         store.Update(s => s.KeepRunningInTray = false);
         Assert.Equal(1, failed);
+        Assert.Equal(2, changed);
         Assert.True(Restarted().Current.HideStartHere);
+    }
+
+    [Fact]
+    public void A_theme_that_could_not_be_saved_is_announced_outside_the_lock_and_a_failing_listener_does_not_hide_why()
+    {
+        var store = new JsonSettingsStore(Paths, null, null, null, (_, _, _) => throw new IOException("disk full"));
+        var heard = new List<string>();
+        store.SaveFailed += () => heard.Add("not saved");
+        store.Changed += (_, s) =>
+        {
+            Assert.True(Task.Run(() => store.Current).Wait(TimeSpan.FromSeconds(10)));   // another thread can read the settings meanwhile
+            heard.Add(s.Theme.ToString());
+            throw new InvalidOperationException("the listener");
+        };
+        var error = Record.Exception(() => store.Update(s => s.Theme = ThemeSetting.Dark));
+        Assert.Equal("disk full", Assert.IsType<IOException>(error).Message);
+        Assert.Equal(new[] { "not saved", "Dark" }, heard);
+        Assert.Equal(ThemeSetting.Dark, store.Current.Theme);
     }
 
     private static void MoveLibrary(AppSettings s) { s.LibraryFolder = @"X:\New"; s.AutomationsPaused = true; }

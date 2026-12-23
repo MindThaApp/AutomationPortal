@@ -897,7 +897,7 @@ public partial class SettingsPage : UserControl, IAppPage
         if (_loading) return;
         var on = CrashReportsToggle.IsChecked == true;
         WelcomeFlow.SaveCrashChoice(_host.Settings, on, v => Startup.CrashReporting.Current?.Update(v), ex => _ = Prompts.CrashChoiceNotSavedAsync(Owner, ex));
-        ShowCrashReports(_host.Settings.Current);   // a failed save raises no Changed
+        ShowCrashReports(_host.Settings.Current);   // also when nothing was changed, because the file can't be opened
     }
 
     private void OnNotifyToggle(object sender, RoutedEventArgs e) { if (_loading) return; var on = NotifyToggle.IsChecked == true; _host.Settings.Update(s => s.NotifyOnHotkeyRuns = on); }
