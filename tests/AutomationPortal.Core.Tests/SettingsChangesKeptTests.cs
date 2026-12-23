@@ -163,21 +163,64 @@ public sealed class SettingsChangesKeptTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void A_good_file_put_there_during_the_run_is_kept_before_the_next_save(bool newerBackup)
+    public void A_good_file_put_there_during_the_run_is_kept_through_every_later_save(bool newerBackup)
     {
         const string newer = "{\"homeCity\":\"New\",\"settingsVersion\":99}";
         var store = Restarted();
         store.Update(s => s.HomeCity = "Mine");
         store.Update(s => s.HideStartHere = true);
         if (newerBackup) File.WriteAllText(BackupFile, newer);
+        var backup = File.ReadAllText(BackupFile);
         File.WriteAllText(SettingsFile, Good);
 
         store.Update(s => s.Theme = ThemeSetting.Dark);
-        Assert.Equal(newerBackup ? newer : Good, File.ReadAllText(BackupFile));
-        if (newerBackup) Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
-        else Assert.Empty(Copies());
+        Assert.Equal(backup, File.ReadAllText(BackupFile));   // this save leaves the backup alone
+        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+        store.Update(s => s.KeepRunningInTray = false);
+        store.Update(s => s.ShowAdvancedActions = true);
+        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+        if (newerBackup) Assert.Equal(newer, File.ReadAllText(BackupFile));
         Assert.Equal("Mine", Restarted().Current.HomeCity);
         Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+
+        File.WriteAllText(SettingsFile, Good);   // the same file once more needs no second copy
+        store.Update(s => s.HideStartHere = false);
+        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+    }
+
+    [Fact]
+    public void A_good_file_put_there_during_the_run_stays_when_it_cannot_be_copied()
+    {
+        var canCopy = false;
+        var store = WithoutCopies(() => canCopy);
+        store.Update(s => s.HomeCity = "Mine");
+        store.Update(s => s.HideStartHere = true);
+        var backup = File.ReadAllText(BackupFile);
+        File.WriteAllText(SettingsFile, Good);
+
+        Assert.IsType<IOException>(Record.Exception(() => store.Update(s => s.Theme = ThemeSetting.Dark)));
+        Assert.Equal(Good, File.ReadAllText(SettingsFile));
+        Assert.Equal(backup, File.ReadAllText(BackupFile));
+        canCopy = true;
+        Assert.True(store.SaveWaiting());
+        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+    }
+
+    [Fact]
+    public void Two_stores_that_save_by_turns_lose_nothing_of_each_other()
+    {
+        File.WriteAllText(SettingsFile, Good);
+        var stores = new[] { Restarted(), Restarted() };
+        var written = new List<string> { Good };
+        for (var i = 0; i < 6; i++)
+        {
+            stores[i % 2].Update(s => s.HomeCity = "City " + i);
+            written.Add(File.ReadAllText(SettingsFile));
+        }
+        var there = Directory.GetFiles(Paths.RoamingRoot, "settings.json*").Select(File.ReadAllText).ToList();
+        Assert.All(written, text => Assert.Contains(text, there));
+        Assert.Equal(5, Copies().Length);   // one for each file the other store had written
     }
 
     [Theory]

@@ -176,17 +176,13 @@ public sealed class JsonSettingsStore : ISettingsStore
     }
 
     /// <summary>
-    /// settings.json is not what was last read or written here: someone else put it there. A good one becomes the backup, if that may be
-    /// replaced; any other one is copied under its own name. When neither works nothing may be written, so this throws.
+    /// settings.json is not what was last read or written here: someone else put it there. It is copied under its own name, a good one too:
+    /// as the backup it would be gone with the save after this one. Without a copy nothing may be written, so this throws. The same bytes
+    /// are copied only once, so two programs that write by turns leave one copy for each different file.
     /// </summary>
     private void KeepForeign(StoreRead onDisk)
     {
         _mainIsGood = false;
-        if (IsGood(onDisk) && BackupMayBeReplaced())
-        {
-            StoreFile.Backup(_paths.SettingsFile);
-            if (Same(StoreFile.ReadText(BackupFile, 1).Bytes, onDisk.Bytes)) return;
-        }
         if (!_keepCopy(_paths.SettingsFile, onDisk.Bytes!)) throw new IOException(Strings.Get("SettingsStore_ForeignNotCopied"));
     }
 
