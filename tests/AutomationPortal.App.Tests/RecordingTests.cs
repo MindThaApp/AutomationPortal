@@ -158,6 +158,26 @@ public class RecordingSessionTests
     [InlineData(3723, "1:02:03")]
     public void Elapsed_is_formatted_like_a_stopwatch(int seconds, string text) =>
         Assert.Equal(text, RecordingSession.FormatElapsed(TimeSpan.FromSeconds(seconds)));
+
+    [Fact]
+    public async Task StopAndGetSteps_stops_source_synchronously_and_returns_steps()
+    {
+        var fake = new FakeRecorderSource();
+        var s = new RecordingSession(fake);
+        Assert.True(s.Start());
+        Assert.True(s.IsRunning);
+
+        var steps = s.StopAndGetSteps();
+        Assert.False(s.IsRunning);
+        Assert.Equal(3, steps.Count);
+        Assert.Equal(steps, s.StopAndGetSteps());
+
+        // Stopping before Start completes Finished cleanly with empty steps
+        var pre = new RecordingSession(new FakeRecorderSource());
+        Assert.Empty(pre.StopAndGetSteps());
+        Assert.True(pre.Finished.IsCompletedSuccessfully);
+        Assert.Empty(await pre.Finished);
+    }
 }
 
 public class AiSettingsTextTests

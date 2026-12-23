@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>A pausa ainda não pôde ser salva. A automação continua pausada até o Automation Portal ser fechado, e ele tenta salvar a pausa de novo na próxima vez que a automação tiver que ser executada.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>O atalho deste lembrete espera sua biblioteca por até uma hora.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>O atalho dele não foi executado, porque isso foi há mais de uma hora.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automação</value></data>
 </root>

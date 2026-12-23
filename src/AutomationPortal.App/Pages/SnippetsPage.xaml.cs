@@ -335,13 +335,14 @@ public partial class SnippetsPage : UserControl, IAppPage
         if (_loading) return;
         FlushSave();
         var row = SnippetList.SelectedItem as SnippetRow;
-        if (_session is { Unsaved: true } unsaved && row?.Id != unsaved.Id)
+        if (_session is { HasUnsavedWork: true } unsaved && row?.Id != unsaved.Id)
         {
-            // Leaving would drop what was typed: stay, and let the note say what can be done.
+            // Leaving would drop what was typed: stay, and let the note or short-code error say what can be done.
             _loading = true;
             SnippetList.SelectedItem = _rows.FirstOrDefault(r => r.Id == unsaved.Id);
             _loading = false;
-            EditNotice.BringIntoView();
+            if (AbbrError.Visibility == Visibility.Visible) AbbrBox.Focus();
+            else EditNotice.BringIntoView();
         }
         // The same snippet, not changed by anyone else: leave the editor (and the caret) alone.
         else if (row is null || _session is null || row.Id != _session.Id || !(_session.Unsaved || _session.IsBasedOn(row.Snippet))) ShowEditor(row?.Snippet);
@@ -430,11 +431,8 @@ public partial class SnippetsPage : UserControl, IAppPage
         if (_loading || _session is null) return;
         UpdatePreview();
         var abbr = AbbrBox.Text.Trim();
-        string? problem = null;
-        if (abbr.Length == 0) problem = "Type the short code you want to use, like ;sig.";
-        else if (abbr.Any(char.IsWhiteSpace)) problem = "A short code can't contain spaces.";
-        else if (_host.Library.Snippets.Any(x => x.Id != _session.Id && x.Abbreviation.Equals(abbr, StringComparison.CurrentCultureIgnoreCase)))
-            problem = $"You already have a snippet with the short code {abbr}. Pick a different one.";
+        var problem = SnippetEditSession.ValidateAbbreviation(abbr, _session.Id, _host.Library.Snippets);
+        _session.UpdateEditState(Typed(_session), problem);
         AbbrError.Text = problem ?? "";
         AbbrError.Visibility = problem is null ? Visibility.Collapsed : Visibility.Visible;
         if (problem is not null) { _saveTimer.Stop(); return; }
@@ -446,10 +444,8 @@ public partial class SnippetsPage : UserControl, IAppPage
     {
         get
         {
-            if (!_saveTimer.IsEnabled && _session is not { Unsaved: true }) return null;
-            var abbr = AbbrBox.Text.Trim();
-            if (string.IsNullOrWhiteSpace(abbr)) abbr = _session?.OriginalAbbreviation ?? "Snippet";
-            return abbr;
+            if (_session is null || (!_saveTimer.IsEnabled && !_session.HasUnsavedWork)) return null;
+            return _session.GetUnsavedDisplayName(AbbrBox.Text);
         }
     }
 
@@ -473,8 +469,15 @@ public partial class SnippetsPage : UserControl, IAppPage
     internal void FlushSaveSafe()
     {
         _saveTimer.Stop();
-        if (_session is null || AbbrError.Visibility == Visibility.Visible) return;
-        try { SaveEditing(); } catch { }
+        if (_session is not { } session) return;
+        try
+        {
+            if (!session.TryPrepareShutdownSave(Typed(session), _host.Library.Snippets, out var toSave)) return;
+            _selfSaving = true;
+            try { session.Save(_host.Library, toSave); }
+            finally { _selfSaving = false; }
+        }
+        catch (Exception ex) { AppLog.Write("Snippet shutdown save failed: " + ex); }
     }
 
     private void FlushSave()
@@ -519,7 +522,9 @@ public partial class SnippetsPage : UserControl, IAppPage
     /// <summary>True when the editor holds text that couldn't be saved: starting something else there would drop it.</summary>
     private bool KeepsUnsaved()
     {
-        if (_session is not { Unsaved: true }) return false;
+        if (_session is not { HasUnsavedWork: true }) return false;
+        if (AbbrError.Visibility == Visibility.Visible) { AbbrBox.Focus(); return true; }
+        if (!_session.Unsaved) return false;
         EditNotice.BringIntoView();
         EditNoticePrimary.Focus();
         return true;

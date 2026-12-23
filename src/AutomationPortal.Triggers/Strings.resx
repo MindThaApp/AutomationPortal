@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>The pause couldn't be saved yet. The automation stays paused until Automation Portal closes, and Automation Portal tries to save the pause again the next time the automation is due to run.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>The reminder's shortcut waits up to an hour for your library.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Its shortcut didn't run, because that is more than an hour ago.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automation</value></data>
 </root>

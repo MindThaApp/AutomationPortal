@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Jeda belum dapat disimpan. Otomasi tetap dijeda sampai Automation Portal ditutup, dan Automation Portal mencoba menyimpan jeda lagi saat otomasi berikutnya harus berjalan.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Pintasan untuk pengingat ini menunggu pustaka Anda paling lama satu jam.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Pintasannya tidak dijalankan, karena itu sudah lebih dari satu jam yang lalu.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Otomasi</value></data>
 </root>

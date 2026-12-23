@@ -348,8 +348,9 @@ public partial class AutomationsPage : UserControl, IAppPage
     private async void SetEnabled(Automation a, bool enabled)
     {
         try { AutomationToggle.SetEnabled(_host.Library, a, enabled); }
-        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            AppLog.Write("Automation toggle failed: " + ex);
             Reload();
             await Prompts.MessageAsync(Owner, Strings.Get("AutomationsPage_CouldntChangeAutomation"), ex.Message);
         }

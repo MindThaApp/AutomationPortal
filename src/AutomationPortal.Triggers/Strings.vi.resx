@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Chưa lưu được trạng thái tạm dừng. Tự động hóa vẫn tạm dừng cho đến khi Automation Portal đóng, và Automation Portal sẽ thử lưu lại vào lần tới tự động hóa cần chạy.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Phím tắt của lời nhắc này chờ thư viện của bạn tối đa một giờ.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Phím tắt của lời nhắc không chạy, vì đã qua hơn một giờ.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Tự động hóa</value></data>
 </root>

@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Opnemen in "{0}" is nog actief. Dit venster sluiten stopt dit.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stoppen en sluiten</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Open houden</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Toch sluiten en je laatste wijzigingen verliezen?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" kon niet worden opgeslagen tijdens het afsluiten van Windows. {1}</value></data>
 </root>

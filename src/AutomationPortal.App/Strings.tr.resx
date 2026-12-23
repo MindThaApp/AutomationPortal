@@ -3847,4 +3847,36 @@ Bunlar da hâlâ çalışıyor ve çıkarsanız duracak:
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Bazı değişiklikler kaydedilemedi:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>Kestirme</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>Parçacık</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>Kullanmak istediğiniz kısa kodu yazın, örneğin ;sig.</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>Kısa kod boşluk içeremez.</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>{0} kısa koduna sahip bir parçacığınız zaten var. Başka bir tane seçin.</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>Kayıt başlatılamadı</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>Kestirme düzenleyicisi açılamadı</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Bu kestirme çalıştırılamadı</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>"{0}" başlatılamadı: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>Dosya açılamadı</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal "{0}" dosyasını okuyamadı. {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>Kestirme kurulumu tamamlanamadı</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>Automation Portal kapatılamadı</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>Automation Portal yeniden başlatılamadı</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal yeniden başlatılamadı ({0}). Geçerli kitaplığınız açık kalır.</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal zaten kapatma onayı istiyor. Önce o pencereyi tamamlayın, sonra yeniden deneyin.</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal yeni kitaplığa geçmek için yeniden başlatılacak.</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+içinde zaten dosyalar var. Boş bir klasör veya içinde zaten bir Automation Portal kitaplığı bulunan bir klasör seçin.</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal şu konumda zaten bulunan kestirmeleri kullanacak:
+{0}
+
+Geçerli kestirmeleriniz olduğu yerde kalır. Otomasyonlar, bu kitaplığın otomasyonlarını önce kontrol edebilmeniz için Otomasyonlar'da yeniden açana kadar duraklatılır. Açmak için Automation Portal yeniden başlatılacak.</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal kestirmelerinizi şuraya kopyalayacak:
+{0}
+
+ve bundan sonra o klasörü kullanacak. Geçerli kopyanız yedek olarak olduğu yerde kalır. Açmak için Automation Portal yeniden başlatılacak.</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>Devam et</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Kitaplığınız değiştirilmedi. Automation Portal geçerli kitaplığınızı kullanmaya devam eder.</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" artık bir Automation Portal kitaplığı içermediğinden kitaplığınız değiştirilmedi.</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" artık boş olmadığı için hiçbir şey kopyalanmadı ve kitaplığınız değiştirilmedi.</value></data>
 </root>

@@ -6,19 +6,17 @@ namespace AutomationPortal.App.Logic;
 
 /// <summary>
 /// Edge guards for UI handlers that perform file or library operations:
-/// catches operational failures at the boundary, leaves controls usable, and reports the real cause.
+/// catches all exceptions at the boundary, logs them, leaves controls usable, and reports the real cause.
 /// </summary>
 internal static class PageActionGuards
 {
-    internal static bool IsOperationalFailure(Exception ex) =>
-        ex is LibraryException or IOException or UnauthorizedAccessException or ActionException or InvalidDataException or ExternalException;
-
     internal static async Task<bool> RunBackupAsync(
         Func<string?> pickFolder,
         Func<string, string> createBackup,
         Func<string, Task> showSuccess,
         Func<string, Task> showError,
-        Action<bool>? setBusy = null)
+        Action<bool>? setBusy = null,
+        Action<Exception>? log = null)
     {
         setBusy?.Invoke(true);
         try
@@ -28,8 +26,9 @@ internal static class PageActionGuards
             await showSuccess(zip);
             return true;
         }
-        catch (Exception ex) when (IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            (log ?? DefaultLog)(ex);
             await showError(ex.Message);
             return false;
         }
@@ -42,20 +41,23 @@ internal static class PageActionGuards
     internal static async Task ImportDroppedFilesAsync(
         Func<IReadOnlyList<string>> getFiles,
         Func<string, Task> importFileAsync,
-        Func<string, Task> reportError)
+        Func<string, Task> reportError,
+        Action<Exception>? log = null)
     {
         IReadOnlyList<string> files;
         try { files = getFiles(); }
-        catch (Exception ex) when (IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            (log ?? DefaultLog)(ex);
             await reportError(ex.Message);
             return;
         }
         foreach (var file in files)
         {
             try { await importFileAsync(file); }
-            catch (Exception ex) when (IsOperationalFailure(ex))
+            catch (Exception ex)
             {
+                (log ?? DefaultLog)(ex);
                 await reportError(ex.Message);
             }
         }
@@ -64,7 +66,8 @@ internal static class PageActionGuards
     internal static async Task<bool> DeleteAsync(
         Func<Task<bool>> confirmAsync,
         Action delete,
-        Func<string, Task> showError)
+        Func<string, Task> showError,
+        Action<Exception>? log = null)
     {
         if (!await confirmAsync()) return false;
         try
@@ -72,8 +75,9 @@ internal static class PageActionGuards
             delete();
             return true;
         }
-        catch (Exception ex) when (IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            (log ?? DefaultLog)(ex);
             await showError(ex.Message);
             return false;
         }
@@ -83,24 +87,39 @@ internal static class PageActionGuards
         Func<Task<bool>> confirmAsync,
         Action clear,
         Action reload,
-        Func<string, Task> showError)
+        Func<string, Task> showError,
+        Action<Exception>? log = null)
     {
         if (!await confirmAsync()) return false;
+        var cleared = false;
+        string? clearError = null;
         try
         {
             clear();
-            return true;
+            cleared = true;
         }
-        catch (Exception ex) when (IsOperationalFailure(ex))
+        catch (Exception ex)
         {
-            await showError(ex.Message);
-            return false;
+            (log ?? DefaultLog)(ex);
+            clearError = ex.Message;
         }
-        finally
+
+        string? reloadError = null;
+        try { reload(); }
+        catch (Exception ex)
         {
-            try { reload(); }
-            catch (Exception ex) when (IsOperationalFailure(ex)) { }
+            (log ?? DefaultLog)(ex);
+            reloadError = ex.Message;
         }
+
+        if (clearError is not null && reloadError is not null)
+            await showError(clearError + "\n\n" + reloadError);
+        else if (clearError is not null)
+            await showError(clearError);
+        else if (reloadError is not null)
+            await showError(reloadError);
+
+        return cleared;
     }
 
     internal static async Task ReportErrorAsync(Exception ex, Action<Exception> log, Func<string, Task> showError)
@@ -108,4 +127,6 @@ internal static class PageActionGuards
         log(ex);
         await showError(ex.Message);
     }
+
+    private static void DefaultLog(Exception ex) => AppLog.Write("Action failed: " + ex);
 }

@@ -39,6 +39,28 @@ internal static class Ui
         return t;
     }
 
+    public static System.Windows.Controls.TextBox SelectableText(string text, string fgKey = Primary, double size = 14, FontWeight? weight = null, bool wrap = true)
+    {
+        var t = new System.Windows.Controls.TextBox
+        {
+            Text = text,
+            IsReadOnly = true,
+            IsTabStop = false,
+            Style = null,
+            FocusVisualStyle = null,
+            BorderThickness = new Thickness(0),
+            Background = Brushes.Transparent,
+            Padding = new Thickness(0),
+            FontSize = size,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
+        };
+        if (weight is { } w) t.FontWeight = w;
+        t.SetResourceReference(Control.ForegroundProperty, fgKey);
+        System.Windows.Automation.AutomationProperties.SetName(t, text);
+        return t;
+    }
+
     public static SymbolIcon Icon(string name, double size = 16, string? fgKey = null)
     {
         var icon = new SymbolIcon { Symbol = IconNames.Resolve(name), FontSize = size, VerticalAlignment = VerticalAlignment.Center };

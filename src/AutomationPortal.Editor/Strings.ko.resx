@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>"{0}"에 대한 기록이 아직 진행 중입니다. 이 창을 닫으면 중지됩니다.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>중지 및 닫기</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>열어 두기</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+그래도 닫고 최근 변경 사항을 버릴까요?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows를 종료하는 동안 "{0}"을(를) 저장하지 못했습니다. {1}</value></data>
 </root>

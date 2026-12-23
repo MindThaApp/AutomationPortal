@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>一時停止をまだ保存できていません。Automation Portal を終了するまで、このオートメーションは一時停止のままです。次に実行されるタイミングで、もう一度保存を試みます。</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>このリマインダーのショートカットは、ライブラリが使えるようになるまで最長 1 時間待機します。</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>1 時間以上過ぎているため、このリマインダーのショートカットは実行されませんでした。</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>オートメーション</value></data>
 </root>

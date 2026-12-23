@@ -61,13 +61,70 @@ public sealed class UnsavedAndHandlerSafetyTests : IDisposable
     }
 
     [Fact]
-    public async Task Backup_handler_does_not_swallow_programming_errors()
+    public async Task Backup_handler_catches_unexpected_errors_logs_and_keeps_controls_usable()
     {
-        await Assert.ThrowsAsync<NullReferenceException>(() => PageActionGuards.RunBackupAsync(
+        string? shown = null;
+        var busyHistory = new List<bool>();
+        var ok = await PageActionGuards.RunBackupAsync(
             pickFolder: () => _root,
-            createBackup: _ => throw new NullReferenceException("bug"),
+            createBackup: _ => throw new InvalidOperationException("unexpected failure"),
             showSuccess: _ => Task.CompletedTask,
-            showError: _ => Task.CompletedTask));
+            showError: msg => { shown = msg; return Task.CompletedTask; },
+            setBusy: b => busyHistory.Add(b));
+
+        Assert.False(ok);
+        Assert.Equal("unexpected failure", shown);
+        Assert.Equal(new[] { true, false }, busyHistory);
+    }
+
+    [Fact]
+    public async Task ClearHistory_reports_reload_errors_instead_of_swallowing()
+    {
+        string? shown = null;
+        var cleared = await PageActionGuards.ClearHistoryAsync(
+            confirmAsync: () => Task.FromResult(true),
+            clear: () => { },
+            reload: () => throw new IOException("disk error during reload"),
+            showError: msg => { shown = msg; return Task.CompletedTask; });
+
+        Assert.True(cleared);
+        Assert.NotNull(shown);
+        Assert.Contains("disk error during reload", shown);
+    }
+
+    [Fact]
+    public async Task AppExitCoordinator_rechecks_after_answer_when_new_unsaved_work_appears()
+    {
+        var unsaved = new List<string>();
+        var running = new List<string> { "Long Run" };
+        var prompts = 0;
+
+        var proceed = await AppExitCoordinator.ConfirmExitAsync(
+            () => unsaved,
+            () => running,
+            plan =>
+            {
+                prompts++;
+                if (prompts == 1)
+                {
+                    Assert.False(plan.HasUnsavedWork);
+                    // Simulate editing another shortcut while the "X is running" prompt is open
+                    unsaved.Add("Late Edit");
+                }
+                else
+                {
+                    Assert.True(plan.HasUnsavedWork);
+                    Assert.Contains("Late Edit", plan.Message);
+                    return Task.FromResult(ExitPromptChoice.Cancel);
+                }
+                return Task.FromResult(ExitPromptChoice.CloseWithoutSaving);
+            },
+            () => (true, Array.Empty<(string, string)>()),
+            () => { },
+            _ => Task.CompletedTask);
+
+        Assert.False(proceed);
+        Assert.Equal(2, prompts);
     }
 
     [Fact]
@@ -198,7 +255,7 @@ public sealed class UnsavedAndHandlerSafetyTests : IDisposable
     }
 
     [Fact]
-    public void Locked_settings_file_throws_IOException_on_Update_which_operational_guard_catches()
+    public async Task Locked_settings_file_throws_IOException_on_Update_and_PageActionGuards_catches_it()
     {
         var paths = AutomationPortalPaths.ForRoot(_root);
         var store = new JsonSettingsStore(paths);
@@ -207,7 +264,14 @@ public sealed class UnsavedAndHandlerSafetyTests : IDisposable
         using (new FileStream(paths.SettingsFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
         {
             var ex = Assert.ThrowsAny<IOException>(() => store.Update(s => s.LibraryFolder = Path.Combine(_root, "Other")));
-            Assert.True(PageActionGuards.IsOperationalFailure(ex));
+            string? shown = null;
+            var ok = await PageActionGuards.RunBackupAsync(
+                pickFolder: () => _root,
+                createBackup: _ => throw ex,
+                showSuccess: _ => Task.CompletedTask,
+                showError: msg => { shown = msg; return Task.CompletedTask; });
+            Assert.False(ok);
+            Assert.Equal(ex.Message, shown);
         }
     }
 
@@ -534,5 +598,209 @@ public sealed class UnsavedAndHandlerSafetyTests : IDisposable
         Assert.False(pendingSaveTimerRunning);
         Assert.True(sessionCleared);
         Assert.Empty(lib.Snippets);
+    }
+
+    [Fact]
+    public async Task Library_change_saves_unsaved_work_before_copying_and_never_copies_on_cancel_or_save_failure()
+    {
+        var oldLib = Path.Combine(_root, "OldLib");
+        var newLib = Path.Combine(_root, "NewLib");
+        var appPaths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "AppData")).WithLibrary(oldLib);
+        var settings = new JsonSettingsStore(appPaths);
+        settings.Update(s => s.LibraryFolder = oldLib);
+        using var lib = new JsonShortcutLibrary(appPaths, ActionRegistry.CreateWithBuiltIns(), watch: false);
+        var s = new Shortcut { Name = "Work" };
+        lib.Save(s);
+        var edited = lib.GetById(s.Id)!.Clone();
+        edited.Description = "saved right before copy";
+
+        // 1. Cancel at quit prompt: nothing copied to NewLib, old library stays in settings, retry still sees EmptyOrNew
+        var cancelOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+            () => new[] { edited.Name },
+            () => Array.Empty<string>(),
+            plan =>
+            {
+                Assert.Contains("switch to the new library", plan.Message);
+                return Task.FromResult(ExitPromptChoice.Cancel);
+            },
+            () => (true, Array.Empty<(string, string)>()),
+            () => { },
+            _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, newLib, expectedExistingLibrary: false, settings);
+                return Task.FromResult(true);
+            },
+            restartNote: Strings.Get("AppExit_RestartForLibraryNote"));
+
+        Assert.Equal(ExitConfirmOutcome.Cancelled, cancelOutcome);
+        Assert.False(Directory.Exists(newLib));
+        Assert.Equal(oldLib, settings.Current.LibraryFolder);
+        Assert.Equal(AutomationPortal.App.Pages.SettingsPage.LibraryTarget.EmptyOrNew,
+            AutomationPortal.App.Pages.SettingsPage.ClassifyLibraryTarget(oldLib, newLib));
+
+        // 2. Save fails on locked shortcut: nothing copied to NewLib, old library stays
+        using (new FileStream(appPaths.ShortcutFile(s.Id), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var saveFailOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+                () => new[] { edited.Name },
+                () => Array.Empty<string>(),
+                _ => Task.FromResult(ExitPromptChoice.Save),
+                () =>
+                {
+                    try { lib.Save(edited); return (true, Array.Empty<(string, string)>()); }
+                    catch (LibraryException ex) { return (false, new[] { (edited.Name, ex.Message) }); }
+                },
+                () => { },
+                _ => Task.CompletedTask,
+                commitConfirmedExitAsync: () =>
+                {
+                    AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, newLib, expectedExistingLibrary: false, settings);
+                    return Task.FromResult(true);
+                },
+                restartNote: Strings.Get("AppExit_RestartForLibraryNote"));
+
+            Assert.Equal(ExitConfirmOutcome.SaveFailed, saveFailOutcome);
+            Assert.False(Directory.Exists(newLib));
+            Assert.Equal(oldLib, settings.Current.LibraryFolder);
+        }
+
+        // 3. Target folder becomes non-empty while prompts are open: CommitLibraryChange refuses without deleting or adopting
+        Directory.CreateDirectory(newLib);
+        var foreignFile = Path.Combine(newLib, "keep-me.txt");
+        File.WriteAllText(foreignFile, "do not delete");
+        string? commitError = null;
+        var changedTargetOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+            () => new[] { edited.Name },
+            () => Array.Empty<string>(),
+            _ => Task.FromResult(ExitPromptChoice.Save),
+            () => { lib.Save(edited); return (true, Array.Empty<(string, string)>()); },
+            () => { },
+            _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                try
+                {
+                    AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, newLib, expectedExistingLibrary: false, settings);
+                    return Task.FromResult(true);
+                }
+                catch (LibraryException ex) { commitError = ex.Message; return Task.FromResult(false); }
+            });
+        Assert.Equal(ExitConfirmOutcome.CommitFailed, changedTargetOutcome);
+        Assert.NotNull(commitError);
+        Assert.Equal("do not delete", File.ReadAllText(foreignFile));
+        Assert.Equal(oldLib, settings.Current.LibraryFolder);
+
+        // 4. Clean new folder + Save succeeds: save happens BEFORE copy, so NewLib receives the newly saved edit
+        var cleanNew = Path.Combine(_root, "CleanNew");
+        edited.Description = "freshly saved for copy";
+        var okOutcome = await AppExitCoordinator.ConfirmExitWithOutcomeAsync(
+            () => new[] { edited.Name },
+            () => Array.Empty<string>(),
+            _ => Task.FromResult(ExitPromptChoice.Save),
+            () => { lib.Save(edited); return (true, Array.Empty<(string, string)>()); },
+            () => { },
+            _ => Task.CompletedTask,
+            commitConfirmedExitAsync: () =>
+            {
+                AutomationPortal.App.Pages.SettingsPage.CommitLibraryChange(oldLib, cleanNew, expectedExistingLibrary: false, settings);
+                return Task.FromResult(true);
+            });
+        Assert.Equal(ExitConfirmOutcome.Proceed, okOutcome);
+        Assert.Equal(cleanNew, settings.Current.LibraryFolder);
+        using var newReader = new JsonShortcutLibrary(appPaths.WithLibrary(cleanNew), ActionRegistry.CreateWithBuiltIns(), watch: false);
+        Assert.Equal("freshly saved for copy", newReader.GetById(s.Id)!.Description);
+    }
+
+    [Fact]
+    public void SnippetEditSession_tracks_invalid_short_code_edits_for_exit_prompt_and_preserves_text_on_shutdown()
+    {
+        var paths = AutomationPortalPaths.ForRoot(_root);
+        using var lib = new JsonShortcutLibrary(paths, ActionRegistry.CreateWithBuiltIns(), watch: false);
+        var s1 = new Snippet { Abbreviation = ";first", Text = "One", Enabled = true };
+        var s2 = new Snippet { Abbreviation = ";second", Text = "Two", Enabled = true };
+        lib.SaveSnippet(s1);
+        lib.SaveSnippet(s2);
+
+        var session = new SnippetEditSession(s2);
+        var typedInvalid = session.With(";first", "Long unsaved body text", matchCase: false, folder: null);
+        var err = SnippetEditSession.ValidateAbbreviation(";first", session.Id, lib.Snippets);
+        Assert.NotNull(err);
+        session.UpdateEditState(typedInvalid, err);
+
+        // M2: Unsaved work is reported with the snippet name even when short code is invalid
+        Assert.True(session.HasUnsavedWork);
+        Assert.Equal(";first", session.GetUnsavedDisplayName(";first"));
+        Assert.Equal(";second", session.GetUnsavedDisplayName(""));
+
+        // Shutdown fallback saves the edited body under the valid original short code
+        Assert.True(session.TryPrepareShutdownSave(typedInvalid, lib.Snippets, out var shutdownCopy));
+        Assert.Equal(";second", shutdownCopy.Abbreviation);
+        Assert.True(session.Save(lib, shutdownCopy));
+        Assert.Equal("Long unsaved body text", lib.Snippets.Single(x => x.Id == s2.Id).Text);
+    }
+
+    [Fact]
+    public void Dialog_selectable_text_and_LibraryRecovery_defer_shortcuts_folder_creation()
+    {
+        SharedSta.Run(() =>
+        {
+            var tb = AutomationPortal.App.Infrastructure.Ui.SelectableText("Copyable error text");
+            Assert.IsType<System.Windows.Controls.TextBox>(tb);
+            Assert.True(tb.IsReadOnly);
+            Assert.Equal("Copyable error text", tb.Text);
+        });
+
+        var root = RepoRoot();
+        var recovery = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Services", "LibraryRecovery.cs"));
+        var useIdx = recovery.IndexOf("public static async Task UseFolderAsync", StringComparison.Ordinal);
+        var useEnd = recovery.IndexOf("public static async Task UseAnywayAsync", useIdx, StringComparison.Ordinal);
+        var useBody = recovery[useIdx..useEnd];
+        var restartIdx = useBody.IndexOf("host.Restart(", StringComparison.Ordinal);
+        Assert.DoesNotContain("Directory.CreateDirectory", useBody[..restartIdx]);
+        Assert.Contains("Directory.CreateDirectory", useBody[restartIdx..]);
+
+        // S9: Post-import follow-up failure title & RequestExitAsync general failure title
+        var launch = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.Launch.cs"));
+        var finishIdx = launch.IndexOf("private async Task FinishAndShowAsync", StringComparison.Ordinal);
+        var finishEnd = launch.IndexOf("private async Task<ImportResult?> ReviewImportAsync", finishIdx, StringComparison.Ordinal);
+        Assert.Contains("AppHost_CouldntFinishSetupTitle", launch[finishIdx..finishEnd]);
+
+        var host = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.cs"));
+        var reqIdx = host.IndexOf("private async Task RequestExitAsync", StringComparison.Ordinal);
+        var reqEnd = host.IndexOf("private async Task<bool> CommitConfirmedRestartAsync", reqIdx, StringComparison.Ordinal);
+        Assert.Contains("AppExit_CouldntQuitTitle", host[reqIdx..reqEnd]);
+    }
+
+    [Fact]
+    public async Task Failed_restart_process_rolls_back_library_setting_logs_and_shows_error()
+    {
+        var oldLib = Path.Combine(_root, "OldRestartLib");
+        var newLib = Path.Combine(_root, "NewRestartLib");
+        var paths = AutomationPortalPaths.ForRoot(Path.Combine(_root, "SettingsRoot")).WithLibrary(oldLib);
+        var store = new JsonSettingsStore(paths);
+        store.Update(s => s.LibraryFolder = oldLib);
+
+        var logged = new List<Exception>();
+        string? shownTitle = null;
+        string? shownBody = null;
+
+        var (ok, started) = await RestartCommitHelper.CommitAndStartAsync(
+            store,
+            commit: () => store.Update(s => { s.LibraryFolder = newLib; s.AutomationsPaused = true; }),
+            commitErrorTitle: "Couldn't change",
+            restartInfo: new System.Diagnostics.ProcessStartInfo("cmd.exe"),
+            startProcess: _ => throw new System.ComponentModel.Win32Exception("Blocked by policy"),
+            log: ex => logged.Add(ex),
+            showError: (t, m) => { shownTitle = t; shownBody = m; return Task.CompletedTask; });
+
+        Assert.False(ok);
+        Assert.False(started);
+        Assert.Single(logged);
+        Assert.Equal(Strings.Get("AppExit_CouldntRestartTitle"), shownTitle);
+        Assert.Contains("Blocked by policy", shownBody);
+        Assert.Equal(oldLib, store.Current.LibraryFolder);
+        Assert.False(store.Current.AutomationsPaused);
+        Assert.Equal(oldLib, new JsonSettingsStore(paths).Current.LibraryFolder);
     }
 }

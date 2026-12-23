@@ -3847,4 +3847,36 @@ Estos también siguen ejecutándose y se detendrán si sales:
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Algunos cambios no se pudieron guardar:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>Atajo</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>Fragmento</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>Escribe el código corto que quieres usar, como ;sig.</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>Un código corto no puede contener espacios.</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>Ya tienes un fragmento con el código corto {0}. Elige otro diferente.</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>No se pudo iniciar la grabación</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>No se pudo abrir el editor de atajos</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>No se pudo ejecutar ese atajo</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>"{0}" no se inició: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>No se pudo abrir el archivo</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal no pudo leer "{0}". {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>No se pudo terminar de configurar el atajo</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>No se pudo cerrar Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>No se pudo reiniciar Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal no pudo reiniciarse ({0}). Tu biblioteca actual sigue abierta.</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal ya está preguntando para cerrar. Termina primero ese aviso e inténtalo de nuevo.</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal se reiniciará para cambiar a la nueva biblioteca.</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+ya contiene archivos. Elige una carpeta vacía o una carpeta que ya contenga una biblioteca de Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal usará los atajos que ya están en
+{0}
+
+Tus atajos actuales siguen donde están. Las automatizaciones quedan en pausa hasta que las vuelvas a activar en Automatizaciones, para que puedas revisar primero las de esa biblioteca. Automation Portal se reiniciará para abrirla.</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal copiará tus atajos a
+{0}
+
+y usará esa carpeta a partir de ahora. Tu copia actual se queda donde está como respaldo. Automation Portal se reiniciará para abrirla.</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>Continuar</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Tu biblioteca no se ha cambiado. Automation Portal sigue usando tu biblioteca actual.</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" ya no contiene una biblioteca de Automation Portal, así que tu biblioteca no se ha cambiado.</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" ya no está vacía, así que no se copió nada y tu biblioteca no se ha cambiado.</value></data>
 </root>

@@ -446,4 +446,68 @@ public class ActivityLogTests
         await f.FireAsync(a);
         Assert.Contains("skip", f.Engine.Activity.Get(a.Id)[0].Text);
     }
+
+    [Fact]
+    public async Task RunningShortcutNames_does_not_throw_when_automations_json_has_duplicate_ids()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "ap-dupauto-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            var actions = ActionRegistry.CreateWithBuiltIns();
+            var dupId = Guid.NewGuid();
+            var s = new Shortcut { Name = "Duplicate Target" };
+            s.Actions.Add(ActionInstance.Create("content.text", ("text", "hi")));
+            var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            using var lib = new JsonShortcutLibrary(paths, actions, watch: false);
+            lib.Save(s);
+            var a1 = new Automation { Id = dupId, ShortcutId = s.Id, Trigger = new TriggerInstance { TriggerId = "test.fake" }, Enabled = true };
+            var a2 = new Automation { Id = dupId, ShortcutId = s.Id, Trigger = new TriggerInstance { TriggerId = "test.fake" }, Enabled = true };
+            File.WriteAllText(paths.AutomationsFile, AutomationPortalJson.Serialize(new[] { a1, a2 }, indented: true));
+            lib.Reload();
+            Assert.Equal(2, lib.Automations.Count);
+
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            th.Services.Runner = new BlockingRunner(tcs.Task);
+            var triggers = new TriggerRegistry();
+            triggers.Register(new FakeTrigger());
+            using var engine = new AutomationEngine(th.Services, triggers, new ConditionRegistry());
+            engine.Reload();
+
+            var fireTask = engine.HandleFireAsync(dupId, ContentValue.Empty, "dup");
+            await WaitForAsync(() => engine.RunningShortcutNames().Count > 0 || fireTask.IsCompleted);
+            var names = engine.RunningShortcutNames();
+            Assert.Single(names);
+            Assert.Equal("Duplicate Target", names[0]);
+            tcs.SetResult(true);
+            await fireTask;
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
+
+    private sealed class BlockingRunner : IShortcutRunner
+    {
+        private readonly Task _wait;
+        public BlockingRunner(Task wait) => _wait = wait;
+        public async Task<RunResult> RunAsync(Shortcut shortcut, ContentValue input, RunOptions? options = null)
+        {
+            await _wait;
+            return new RunResult { ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Status = RunStatus.Succeeded, Started = DateTimeOffset.Now };
+        }
+        public async Task<RunResult> RunAsync(Guid shortcutId, ContentValue input, RunOptions? options = null)
+        {
+            await _wait;
+            return new RunResult { ShortcutId = shortcutId, ShortcutName = "", Status = RunStatus.Succeeded, Started = DateTimeOffset.Now };
+        }
+    }
+
+    private static async Task WaitForAsync(Func<bool> condition)
+    {
+        for (var i = 0; i < 100 && !condition(); i++) await Task.Delay(15);
+    }
 }

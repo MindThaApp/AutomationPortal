@@ -94,8 +94,9 @@ public static class ImportRestore
                 await host.FinishImportAsync(result, owner, warningsShown: false);
                 added++;
             }
-            catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+            catch (Exception ex)
             {
+                AppLog.Write("Restore shortcut failed: " + ex);
                 failed++;
                 lastError = ex.Message;
                 await Prompts.MessageAsync(owner, "Couldn't add one", $"\"{shortcut.Name}\" wasn't added. {ex.Message}");

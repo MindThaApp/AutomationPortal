@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>「{0}」への記録がまだ進行中です。このウィンドウを閉じると停止します。</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>停止して閉じる</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>開いたままにする</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+このまま閉じて最新の変更を破棄しますか？</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows のシャットダウン中に「{0}」を保存できませんでした。{1}</value></data>
 </root>

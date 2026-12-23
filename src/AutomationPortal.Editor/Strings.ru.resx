@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Запись в «{0}» ещё идёт. Закрытие этого окна остановит её.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Остановить и закрыть</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Оставить открытым</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Всё равно закрыть и потерять последние изменения?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Не удалось сохранить «{0}» при завершении работы Windows. {1}</value></data>
 </root>

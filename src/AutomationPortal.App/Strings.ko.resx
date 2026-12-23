@@ -3847,4 +3847,36 @@
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>일부 변경 사항을 저장할 수 없습니다:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>단축어</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>스니펫</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>사용할 단축 코드를 입력하세요(예: ;sig).</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>단축 코드에는 공백을 포함할 수 없습니다.</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>단축 코드 {0}을(를) 사용하는 스니펫이 이미 있습니다. 다른 코드를 선택하세요.</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>기록을 시작하지 못했습니다</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>단축어 편집기를 열지 못했습니다</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>해당 단축어를 실행하지 못했습니다</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>"{0}"이(가) 시작되지 않았습니다: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>파일을 열지 못했습니다</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal에서 "{0}"을(를) 읽을 수 없습니다. {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>단축어 설정을 완료하지 못했습니다</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>Automation Portal을 닫지 못했습니다</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>Automation Portal을 다시 시작하지 못했습니다</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal을 다시 시작하지 못했습니다({0}). 현재 라이브러리가 열린 상태로 유지됩니다.</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal이 이미 닫기 확인을 표시하고 있습니다. 먼저 해당 창을 마친 후 다시 시도하세요.</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>새 라이브러리로 전환하기 위해 Automation Portal이 다시 시작됩니다.</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+에 이미 파일이 있습니다. 빈 폴더 또는 이미 Automation Portal 라이브러리가 있는 폴더를 선택하세요.</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal이 다음 위치에 이미 있는 단축어를 사용합니다:
+{0}
+
+현재 단축어는 그대로 유지됩니다. 이 라이브러리의 자동화를 먼저 확인할 수 있도록 자동화 화면에서 다시 켤 때까지 자동화가 일시 중지됩니다. 열기 위해 Automation Portal이 다시 시작됩니다.</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal이 단축어를 다음 위치에 복사하고 앞으로 해당 폴더를 사용합니다:
+{0}
+
+현재 복사본은 백업으로 그대로 남습니다. 열기 위해 Automation Portal이 다시 시작됩니다.</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>계속</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>라이브러리가 변경되지 않았습니다. Automation Portal이 현재 라이브러리를 계속 사용합니다.</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}"에 더 이상 Automation Portal 라이브러리가 없으므로 라이브러리가 변경되지 않았습니다.</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}"이(가) 더 이상 비어 있지 않으므로 아무것도 복사되지 않았고 라이브러리가 변경되지 않았습니다.</value></data>
 </root>

@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>لا يزال التسجيل في "{0}" نشطاً. سيؤدي إغلاق هذه النافذة إلى إيقافه.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>إيقاف وإغلاق</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>الإبقاء مفتوحة</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+هل تريد الإغلاق على أي حال وفقدان أحدث تغييراتك؟</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>تعذر حفظ "{0}" أثناء إيقاف تشغيل Windows. {1}</value></data>
 </root>

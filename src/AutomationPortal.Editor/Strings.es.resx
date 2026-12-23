@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>La grabación en "{0}" sigue activa. Si cierras esta ventana, se detendrá.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Detener y cerrar</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Mantener abierta</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+¿Cerrar de todos modos y perder tus últimos cambios?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" no se pudo guardar mientras Windows se apagaba. {1}</value></data>
 </root>

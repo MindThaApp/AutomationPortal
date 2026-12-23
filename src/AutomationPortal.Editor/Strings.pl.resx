@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Nagrywanie do „{0}” nadal trwa. Zamknięcie tego okna je zatrzyma.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Zatrzymaj i zamknij</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Pozostaw otwarte</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Zamknąć mimo to i utracić ostatnie zmiany?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Nie udało się zapisać „{0}” podczas zamykania systemu Windows. {1}</value></data>
 </root>

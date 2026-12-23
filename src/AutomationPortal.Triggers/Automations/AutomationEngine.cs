@@ -531,14 +531,16 @@ public sealed class AutomationEngine : IDisposable
         List<Guid> ids;
         lock (_gate) ids = _running.ToList();
         if (ids.Count == 0) return Array.Empty<string>();
-        var automations = _services.Library.Automations.ToDictionary(a => a.Id);
+        var automations = new Dictionary<Guid, Automation>();
+        foreach (var a in _services.Library.Automations)
+            automations.TryAdd(a.Id, a);
         var names = new List<string>(ids.Count);
         foreach (var id in ids)
         {
             var name = automations.TryGetValue(id, out var a)
                 ? _services.Library.GetById(a.ShortcutId)?.Name
                 : null;
-            names.Add(string.IsNullOrWhiteSpace(name) ? "Automation" : name);
+            names.Add(string.IsNullOrWhiteSpace(name) ? Strings.Get("AutomationEngine_DefaultName") : name);
         }
         return names;
     }

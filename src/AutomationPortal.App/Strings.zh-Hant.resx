@@ -3847,4 +3847,36 @@
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>部分變更無法儲存：
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>捷徑</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>片段</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>請輸入要使用的簡碼，例如 ;sig。</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>簡碼不能包含空格。</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>已經有使用簡碼 {0} 的片段。請選擇其他簡碼。</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>無法開始錄製</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>無法開啟捷徑編輯器</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>無法執行該捷徑</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>「{0}」無法啟動：{1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>無法開啟檔案</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal 無法讀取「{0}」。{1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>無法完成捷徑的設定</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>無法關閉 Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>無法重新啟動 Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal 無法重新啟動（{0}）。目前的資料庫會維持開啟。</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal 已在詢問是否關閉。請先完成該提示，然後再試一次。</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal 將重新啟動以切換至新資料庫。</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+中已包含檔案。請選擇空的資料夾，或已包含 Automation Portal 資料庫的資料夾。</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal 將使用已位於以下位置的捷徑：
+{0}
+
+目前的捷徑會留在原處。在您於「自動化」重新開啟之前，自動化會保持暫停，讓您先檢查該資料庫的自動化。Automation Portal 將重新啟動以開啟它。</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal 將把您的捷徑複製到
+{0}
+
+並在今後使用該資料夾。目前的複本會留在原處作為備份。Automation Portal 將重新啟動以開啟它。</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>繼續</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>您的資料庫未變更。Automation Portal 繼續使用您目前的資料庫。</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>「{0}」不再包含 Automation Portal 資料庫，因此您的資料庫未變更。</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>「{0}」已不再為空，因此未複製任何內容，您的資料庫也未變更。</value></data>
 </root>

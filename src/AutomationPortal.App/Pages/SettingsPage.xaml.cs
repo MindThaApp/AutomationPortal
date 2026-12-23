@@ -680,8 +680,9 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         var owner = Owner;
         try { await ImportRestore.RestoreAsync(_host, owner); }
-        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            AppLog.Write("Restore backup failed: " + ex);
             await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntRestoreBackup"), ex.Message);
         }
     }
@@ -694,8 +695,9 @@ public partial class SettingsPage : UserControl, IAppPage
             if (PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("SettingsPage_ChooseWhereToKeep"), Owner: owner)) is not { } folder) return;
             await ChangeLibraryAsync(folder);
         }
-        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            AppLog.Write("Change library failed: " + ex);
             await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), ex.Message);
         }
     }
@@ -713,8 +715,9 @@ public partial class SettingsPage : UserControl, IAppPage
             }
             await ChangeLibraryAsync(Path.Combine(oneDrive, "Automation Portal Library"));
         }
-        catch (Exception ex) when (PageActionGuards.IsOperationalFailure(ex))
+        catch (Exception ex)
         {
+            AppLog.Write("Move to OneDrive failed: " + ex);
             await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), ex.Message);
         }
     }
@@ -728,6 +731,11 @@ public partial class SettingsPage : UserControl, IAppPage
         }
         // There is nothing to copy from while the library is missing: only a folder that holds one can take its place.
         if (_host.LibraryStore.IsLibraryMissing) { await Services.LibraryRecovery.UseFolderAsync(_host, Owner, target); return; }
+        if (_host.Settings.LoadProblem is SettingsLoadProblem.CantRead or SettingsLoadProblem.NewerVersion)
+        {
+            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_CouldntChangeLibrary"), _host.Settings.LoadError ?? Strings.Get("SettingsPage_Status_SettingsUnreadable"));
+            return;
+        }
         var current = Path.GetFullPath(_host.Paths.LibraryFolder).TrimEnd('\\');
         var next = Path.GetFullPath(target).TrimEnd('\\');
         LibraryTarget kind;
@@ -746,33 +754,45 @@ public partial class SettingsPage : UserControl, IAppPage
             case LibraryTarget.NotEmpty:
                 // Copying into a folder that already holds other files could replace them. Only empty folders or existing libraries.
                 await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_ChooseAnEmptyFolder"),
-                    $"{next}\n\nalready has files in it. Choose an empty folder, or a folder that already holds an Automation Portal library.");
+                    Strings.Format("SettingsPage_FolderAlreadyHasFiles", next));
                 return;
         }
         var targetHasLibrary = kind == LibraryTarget.ExistingLibrary;
         var message = targetHasLibrary
-            ? $"Automation Portal will use the shortcuts already in\n{next}\n\nYour current shortcuts stay where they are. Automations are paused until you turn them back on in Automations, so you can check that library's automations first."
-            : $"Automation Portal will copy your shortcuts to\n{next}\n\nand use that folder from now on. Your current copy stays where it is as a backup.";
-        if (!await Prompts.ConfirmAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), message, "Continue")) return;
-        try
+            ? Strings.Format("SettingsPage_AdoptLibraryMessage", next)
+            : Strings.Format("SettingsPage_CopyLibraryMessage", next);
+        if (!await Prompts.ConfirmAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), message, Strings.Get("SettingsPage_Continue"))) return;
+        _host.Restart(
+            beforeRestart: () => CommitLibraryChange(_host.Paths.LibraryFolder, next, targetHasLibrary, _host.Settings),
+            commitErrorTitle: Strings.Get("SettingsPage_CouldntChangeLibrary"),
+            restartNote: Strings.Get("AppExit_RestartForLibraryNote"),
+            onCancelled: () => _ = Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), Strings.Get("SettingsPage_LibraryUnchanged")));
+    }
+
+    internal static void CommitLibraryChange(string current, string next, bool expectedExistingLibrary, ISettingsStore settings)
+    {
+        current = Path.GetFullPath(current).TrimEnd('\\');
+        next = Path.GetFullPath(next).TrimEnd('\\');
+        var actualKind = ClassifyLibraryTarget(current, next);
+        if (expectedExistingLibrary)
         {
-            if (!targetHasLibrary && Directory.Exists(current)) CopyDirectory(current, next);
+            if (actualKind != LibraryTarget.ExistingLibrary || !AutomationPortalPaths.HoldsLibrary(next))
+                throw new LibraryException(Strings.Format("SettingsPage_LibraryFolderChangedMissing", next));
+        }
+        else
+        {
+            if (actualKind != LibraryTarget.EmptyOrNew)
+                throw new LibraryException(Strings.Format("SettingsPage_LibraryFolderNoLongerEmpty", next));
+            if (Directory.Exists(current)) CopyDirectory(current, next);
             else Directory.CreateDirectory(next);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+
+        settings.Update(s =>
         {
-            await Prompts.MessageAsync(Owner, "Couldn't copy your shortcuts", $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
-            return;
-        }
-        await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_AutomationPortalWillRestart"), Strings.Get("SettingsPage_YourShortcutsAreReady"));
-        _host.Restart(
-            beforeRestart: () => _host.Settings.Update(s =>
-            {
-                s.LibraryFolder = next;
-                // An adopted library's automations never start on their own: the user turns them on after looking at them.
-                if (targetHasLibrary) s.AutomationsPaused = true;
-            }),
-            commitErrorTitle: Strings.Get("SettingsPage_CouldntChangeLibrary"));
+            s.LibraryFolder = next;
+            // An adopted library's automations never start on their own: the user turns them on after looking at them.
+            if (expectedExistingLibrary) s.AutomationsPaused = true;
+        });
     }
 
     internal enum LibraryTarget { Same, InsideCurrent, ExistingLibrary, NotEmpty, EmptyOrNew }

@@ -3847,4 +3847,36 @@ Automation Portal は再起動します。オートメーションは、「オ�
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>一部の変更を保存できませんでした:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>ショートカット</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>スニペット</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>使いたい短縮コード（例: ;sig）を入力してください。</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>短縮コードに空白を含めることはできません。</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>短縮コード {0} のスニペットは既にあります。別のコードを選んでください。</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>記録を開始できませんでした</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>ショートカット エディターを開けませんでした</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>そのショートカットを実行できませんでした</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>「{0}」を開始できませんでした: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>ファイルを開けませんでした</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal は「{0}」を読み取れませんでした。{1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>ショートカットの設定を完了できませんでした</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>Automation Portal を閉じられませんでした</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>Automation Portal を再起動できませんでした</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal を再起動できませんでした（{0}）。現在のライブラリは開いたままです。</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal はすでに終了確認を表示しています。先にその確認を完了してから、もう一度お試しください。</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>新しいライブラリに切り替えるため、Automation Portal が再起動します。</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+には既にファイルが入っています。空のフォルダー、または既に Automation Portal ライブラリがあるフォルダーを選択してください。</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal は次の場所にある既存のショートカットを使用します：
+{0}
+
+現在のショートカットはそのまま残ります。このライブラリのオートメーションを先に確認できるよう、「オートメーション」で再びオンにするまで一時停止されます。開くために Automation Portal が再起動します。</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal はショートカットを次の場所にコピーし、今後はそれを使用します：
+{0}
+
+現在のコピーはバックアップとして残ります。開くために Automation Portal が再起動します。</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>続行</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>ライブラリは変更されませんでした。Automation Portal は現在のライブラリを引き続き使用します。</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>「{0}」には Automation Portal ライブラリがなくなったため、ライブラリは変更されませんでした。</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>「{0}」は空ではなくなったため、何もコピーされずライブラリも変更されませんでした。</value></data>
 </root>

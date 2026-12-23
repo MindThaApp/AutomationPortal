@@ -286,7 +286,7 @@ public sealed partial class AppHost
             catch (Exception ex)
             {
                 AppLog.Write("New shortcut from link failed: " + ex);
-                Notifications.Show("Couldn't open the shortcut editor", ex.Message);
+                _ = Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntOpenShortcutEditor"), ex.Message);
             }
         }
         else if (first && Integration.CopilotKeyLaunch.ShouldOpenQuickRun(launch, Settings.Current.CopilotKeyOpensQuickRun)) ShowQuickRun();   // the Copilot key points at this app
@@ -310,7 +310,7 @@ public sealed partial class AppHost
         catch (Exception ex)
         {
             AppLog.Write("Pick from link failed: " + ex);
-            Notifications.Show("Couldn't run that shortcut", ex.Message);
+            await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntRunShortcut"), ex.Message);
         }
     }
 
@@ -330,7 +330,7 @@ public sealed partial class AppHost
         catch (Exception ex)
         {
             AppLog.Write("Share target failed: " + ex);
-            Notifications.Show(Strings.Get("Share_CouldntRun"), ex.Message);
+            await Prompts.MessageAsync(null, Strings.Get("Share_CouldntRun"), ex.Message);
         }
     }
 
@@ -411,7 +411,7 @@ public sealed partial class AppHost
         catch (Exception ex)
         {
             AppLog.Write("Run from launch failed: " + ex);
-            Notifications.Show("Couldn't run that shortcut", $"\"{target}\" didn't start: {ex.Message}");
+            await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntRunShortcut"), Strings.Format("AppHost_CouldntStartNamed", target, ex.Message));
         }
     }
 
@@ -456,7 +456,7 @@ public sealed partial class AppHost
                 catch (Exception ex)
                 {
                     AppLog.Write("Run from launch failed: " + ex);
-                    Notifications.Show("Couldn't run that shortcut", $"\"{shortcut.Name}\" didn't start: {ex.Message}");
+                    _ = Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntRunShortcut"), Strings.Format("AppHost_CouldntStartNamed", shortcut.Name, ex.Message));
                 }
             };
             _batches[shortcut.Id] = batch;
@@ -471,6 +471,7 @@ public sealed partial class AppHost
 
     internal async Task ImportFromFileAsync(string path, bool fromLink)
     {
+        var imported = false;
         try
         {
             if (fromLink)
@@ -478,7 +479,7 @@ public sealed partial class AppHost
                 // Nothing is opened before the user agrees: even looking at a file can reach out to another computer.
                 if (LaunchArguments.LinkImportProblem(path) is { } problem)
                 {
-                    await Prompts.MessageAsync(null, "Couldn't add the shortcut", problem);
+                    await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), problem);
                     return;
                 }
                 var open = await Prompts.ConfirmAsync(null, Strings.Get("AppHost_OpenThisShortcutFile"),
@@ -490,12 +491,13 @@ public sealed partial class AppHost
             try { text = await Task.Run(() => File.ReadAllText(path)); }   // a slow or network drive must not freeze the window
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                await Prompts.MessageAsync(null, "Couldn't open the file", $"Automation Portal couldn't read \"{path}\". {ex.Message}");
+                await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntOpenFile"), Strings.Format("AppHost_CouldntReadPath", path, ex.Message));
                 return;
             }
 
             var result = await ReviewImportAsync(text, fromLink ? Strings.Get("AppHost_ThisWasOpenedFrom") : null);
             if (result is null) return;
+            imported = true;
             await FinishImportAsync(result, null, warningsShown: true);
             ShowImported(result);
         }
@@ -504,7 +506,7 @@ public sealed partial class AppHost
             await Logic.PageActionGuards.ReportErrorAsync(
                 ex,
                 e => AppLog.Write("Import from file failed: " + e),
-                msg => Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), msg));
+                msg => Prompts.MessageAsync(null, Strings.Get(imported ? "AppHost_CouldntFinishSetupTitle" : "AppHost_CouldntAddShortcut"), msg));
         }
     }
 
@@ -520,7 +522,7 @@ public sealed partial class AppHost
                 : Strings.Get("AppHost_AnotherProgramOnThis");
             ImportResult? result;
             try { result = await ReviewImportAsync(text, origin); }
-            catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); throw; }
+            catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); throw; }
             if (result is null) return null;
             _ = FinishAndShowAsync(result);
             return result;
@@ -553,7 +555,7 @@ public sealed partial class AppHost
         catch (Exception ex)
         {
             AppLog.Write("Finishing an import failed: " + ex);
-            Notifications.Show(Strings.Get("AppHost_CouldntAddShortcut"), ex.Message);
+            await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntFinishSetupTitle"), ex.Message);
         }
     }
 
@@ -562,7 +564,7 @@ public sealed partial class AppHost
     {
         Shortcut preview;
         try { preview = await Task.Run(() => ShortcutPackage.Parse(text)); }
-        catch (LibraryException ex) { await Prompts.MessageAsync(null, "Couldn't add the shortcut", ex.Message); return null; }
+        catch (LibraryException ex) { await Prompts.MessageAsync(null, Strings.Get("AppHost_CouldntAddShortcut"), ex.Message); return null; }
         if (!AllowNewShortcut(null)) return null;   // at the plan's limit: nothing is added, the upgrade window says why
 
         var warnings = await Task.Run(() => ShortcutPackage.Inspect(preview, Actions).Select(w => w.Describe()).Distinct().ToList());
@@ -625,9 +627,20 @@ public sealed partial class AppHost
     /// <param name="automatic">True when nobody asked for it.</param>
     /// <param name="beforeRestart">Optional change (such as writing the new library folder) to store only after exit/restart is confirmed.</param>
     /// <param name="commitErrorTitle">Dialog title shown if storing <paramref name="beforeRestart"/> fails.</param>
-    public void Restart(bool automatic = false, Action? beforeRestart = null, string? commitErrorTitle = null)
+    /// <param name="restartNote">Optional explanation shown in the exit confirmation prompt.</param>
+    /// <param name="onCancelled">Optional callback run if the user cancels the exit confirmation prompt.</param>
+    public void Restart(bool automatic = false, Action? beforeRestart = null, string? commitErrorTitle = null, string? restartNote = null, Action? onCancelled = null)
     {
-        if (IsExiting || _exitPromptOpen) return;
+        if (IsExiting) return;
+        if (_exitPromptOpen)
+        {
+            if (!automatic)
+            {
+                var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
+                _ = Prompts.MessageAsync(owner, commitErrorTitle ?? Strings.Get("App_AutomationPortal"), Strings.Get("AppExit_PromptAlreadyOpen"));
+            }
+            return;
+        }
         var exe = Environment.ProcessPath;
         if (exe is not null)
         {
@@ -636,6 +649,9 @@ public sealed partial class AppHost
         }
         _pendingRestartCommit = beforeRestart;
         _pendingRestartErrorTitle = commitErrorTitle;
+        _pendingRestartNote = restartNote;
+        _pendingRestartCancelled = onCancelled;
+        _restartStarted = false;
         Exit();
     }
 

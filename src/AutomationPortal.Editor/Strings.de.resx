@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Die Aufnahme in „{0}“ ist noch aktiv. Durch das Schließen dieses Fensters wird sie gestoppt.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stoppen und schließen</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Geöffnet lassen</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Trotzdem schließen und Ihre letzten Änderungen verwerfen?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>„{0}“ konnte beim Herunterfahren von Windows nicht gespeichert werden. {1}</value></data>
 </root>

@@ -78,7 +78,7 @@ public sealed class ShortcutRunService
         if (ids.Count == 0) return Array.Empty<string>();
         var names = new List<string>(ids.Count);
         foreach (var id in ids)
-            names.Add(_library.GetById(id)?.Name ?? "Shortcut");
+            names.Add(_library.GetById(id)?.Name ?? Strings.Get("ShortcutRunService_DefaultName"));
         return names;
     }
 

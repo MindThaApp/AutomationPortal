@@ -496,6 +496,11 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     private System.Diagnostics.ProcessStartInfo? _pendingRestart;
     private Action? _pendingRestartCommit;
     private string? _pendingRestartErrorTitle;
+    private string? _pendingRestartNote;
+    private Action? _pendingRestartCancelled;
+    private bool _restartStarted;
+
+    internal Func<System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process?> StartRestartProcess { get; set; } = System.Diagnostics.Process.Start;
 
     public void Exit()
     {
@@ -511,9 +516,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
     internal void ExitOnSystemShutdown()
     {
-        _pendingRestart = null;
-        _pendingRestartCommit = null;
-        _pendingRestartErrorTitle = null;
+        ClearPendingRestart();
         if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
         if (Dispatcher.HasShutdownFinished)
         {
@@ -539,6 +542,16 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         }
     }
 
+    private void ClearPendingRestart()
+    {
+        _pendingRestart = null;
+        _pendingRestartCommit = null;
+        _pendingRestartErrorTitle = null;
+        _pendingRestartNote = null;
+        _pendingRestartCancelled = null;
+        _restartStarted = false;
+    }
+
     private async Task RequestExitAsync()
     {
         if (_exitPromptOpen || IsExiting) return;
@@ -546,6 +559,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         try
         {
             var snippets = MainWindow?.GetPage<SnippetsPage>();
+            var cancelled = false;
             var proceed = await AppExitCoordinator.ConfirmExitAsync(
                 getUnsavedNames: () => CollectUnsavedNames(snippets),
                 getRunningNames: CollectRunningNames,
@@ -571,39 +585,15 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
                     var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
                     return Dialogs.Prompts.MessageAsync(owner, Strings.Get("AppExit_CouldntSaveTitle"), msg);
                 },
-                commitConfirmedExitAsync: async () =>
-                {
-                    if (_pendingRestartCommit is not { } commit) return true;
-                    try
-                    {
-                        commit();
-                        _pendingRestartCommit = null;
-                        _pendingRestartErrorTitle = null;
-                        return true;
-                    }
-                    catch (Exception ex)
-                    {
-                        var title = _pendingRestartErrorTitle ?? Strings.Get("SettingsPage_CouldntChangeLibrary");
-                        _pendingRestart = null;
-                        _pendingRestartCommit = null;
-                        _pendingRestartErrorTitle = null;
-                        await Logic.PageActionGuards.ReportErrorAsync(
-                            ex,
-                            e => AppLog.Write("Commit before restart failed: " + e),
-                            msg =>
-                            {
-                                var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
-                                return Dialogs.Prompts.MessageAsync(owner, title, msg);
-                            });
-                        return false;
-                    }
-                });
+                commitConfirmedExitAsync: CommitConfirmedRestartAsync,
+                restartNote: _pendingRestartNote,
+                onCancelled: () => cancelled = true);
 
             if (!proceed)
             {
-                _pendingRestart = null;
-                _pendingRestartCommit = null;
-                _pendingRestartErrorTitle = null;
+                var onCancelled = _pendingRestartCancelled;
+                ClearPendingRestart();
+                if (cancelled) onCancelled?.Invoke();
                 return;
             }
             if (Interlocked.Exchange(ref _exiting, 1) == 1) return;
@@ -611,9 +601,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         }
         catch (Exception ex)
         {
-            _pendingRestart = null;
-            _pendingRestartCommit = null;
-            _pendingRestartErrorTitle = null;
+            ClearPendingRestart();
             try
             {
                 await Logic.PageActionGuards.ReportErrorAsync(
@@ -622,7 +610,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
                     msg =>
                     {
                         var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
-                        return Dialogs.Prompts.MessageAsync(owner, Strings.Get("AppExit_CouldntSaveTitle"), msg);
+                        return Dialogs.Prompts.MessageAsync(owner, Strings.Get("AppExit_CouldntQuitTitle"), msg);
                     });
             }
             catch (Exception showEx) { AppLog.Write("Exit error dialog failed: " + showEx); }
@@ -631,6 +619,35 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         {
             _exitPromptOpen = false;
         }
+    }
+
+    private async Task<bool> CommitConfirmedRestartAsync()
+    {
+        var (ok, started) = await Logic.RestartCommitHelper.CommitAndStartAsync(
+            Settings,
+            _pendingRestartCommit,
+            _pendingRestartErrorTitle ?? Strings.Get("SettingsPage_CouldntChangeLibrary"),
+            _pendingRestart,
+            StartRestartProcess,
+            ex => AppLog.Write("Commit/restart failed: " + ex),
+            (title, msg) =>
+            {
+                var owner = MainWindow is { IsVisible: true } mw ? mw : AutomationPortal.Editor.ShortcutEditor.FirstVisibleEditorWindow();
+                return Dialogs.Prompts.MessageAsync(owner, title, msg);
+            });
+
+        if (!ok)
+        {
+            ClearPendingRestart();
+            return false;
+        }
+
+        _restartStarted = started;
+        _pendingRestartCommit = null;
+        _pendingRestartErrorTitle = null;
+        _pendingRestartNote = null;
+        _pendingRestartCancelled = null;
+        return true;
     }
 
     private static async Task<ExitPromptChoice> ConfirmStopAndQuitAsync(Window? owner, ExitConfirmationPlan plan) =>
@@ -665,11 +682,12 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
     private void ExecuteExit()
     {
-        if (Interlocked.Exchange(ref _pendingRestart, null) is { } restartInfo)
+        if (!_restartStarted && Interlocked.Exchange(ref _pendingRestart, null) is { } restartInfo)
         {
-            try { System.Diagnostics.Process.Start(restartInfo); }
+            try { StartRestartProcess(restartInfo); _restartStarted = true; }
             catch (Exception ex) { AppLog.Write("Restart: " + ex.Message); }
         }
+        _pendingRestart = null;
         try { _trialTimer?.Stop(); } catch { }
         try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
         try { _settingsTimer?.Dispose(); _settingsTimer = null; } catch { }

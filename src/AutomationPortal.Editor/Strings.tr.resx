@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>"{0}" için kayıt hâlâ etkin. Bu pencereyi kapatmak onu durdurur.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Durdur ve kapat</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Açık tut</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Yine de kapatılsın ve son değişiklikleriniz kaybolsun mu?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows kapatılırken "{0}" kaydedilemedi. {1}</value></data>
 </root>

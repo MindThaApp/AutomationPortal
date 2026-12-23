@@ -3847,4 +3847,36 @@
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>ไม่สามารถบันทึกการเปลี่ยนแปลงบางอย่างได้:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>ทางลัด</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>ข้อความย่อ</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>พิมพ์รหัสย่อที่ต้องการใช้ เช่น ;sig</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>รหัสย่อต้องไม่มีช่องว่าง</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>คุณมีข้อความย่อที่ใช้รหัสย่อ {0} อยู่แล้ว กรุณาเลือกรหัสอื่น</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>ไม่สามารถเริ่มการบันทึกได้</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>ไม่สามารถเปิดตัวแก้ไขทางลัดได้</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>ไม่สามารถเรียกใช้ทางลัดนั้นได้</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>"{0}" ไม่สามารถเริ่มทำงานได้: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>ไม่สามารถเปิดไฟล์ได้</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal ไม่สามารถอ่าน "{0}" ได้ {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>ไม่สามารถตั้งค่าทางลัดให้เสร็จสมบูรณ์ได้</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>ไม่สามารถปิด Automation Portal ได้</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>ไม่สามารถเริ่มการทำงาน Automation Portal ใหม่ได้</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal ไม่สามารถเริ่มการทำงานใหม่ได้ ({0}) คลังปัจจุบันของคุณจะยังคงเปิดอยู่</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal กำลังถามเพื่อปิดอยู่แล้ว กรุณาดำเนินการหน้าต่างนั้นให้เสร็จก่อนแล้วลองอีกครั้ง</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal จะเริ่มการทำงานใหม่เพื่อสลับไปยังคลังใหม่</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+มีไฟล์อยู่แล้ว โปรดเลือกโฟลเดอร์ว่าง หรือโฟลเดอร์ที่มีคลัง Automation Portal อยู่แล้ว</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal จะใช้ทางลัดที่มีอยู่แล้วใน
+{0}
+
+ทางลัดปัจจุบันของคุณจะยังคงอยู่ที่เดิม ระบบอัตโนมัติจะหยุดชั่วคราวจนกว่าคุณจะเปิดอีกครั้งใน ระบบอัตโนมัติ เพื่อให้คุณตรวจสอบระบบอัตโนมัติของคลังนั้นก่อน Automation Portal จะเริ่มการทำงานใหม่เพื่อเปิดคลัง</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal จะคัดลอกทางลัดของคุณไปยัง
+{0}
+
+และใช้โฟลเดอร์นั้นนับจากนี้ สำเนาปัจจุบันของคุณจะยังคงอยู่ที่เดิมเพื่อสำรองข้อมูล Automation Portal จะเริ่มการทำงานใหม่เพื่อเปิดโฟลเดอร์นั้น</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>ดำเนินการต่อ</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>คลังของคุณไม่ได้เปลี่ยนแปลง Automation Portal ยังคงใช้คลังปัจจุบันของคุณต่อไป</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" ไม่มีคลัง Automation Portal อยู่แล้ว จึงไม่ได้เปลี่ยนคลังของคุณ</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" ไม่ว่างเปล่าอีกต่อไป จึงไม่ได้คัดลอกอะไรและไม่ได้เปลี่ยนคลังของคุณ</value></data>
 </root>

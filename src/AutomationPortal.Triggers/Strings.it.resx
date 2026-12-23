@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Non è stato ancora possibile salvare la pausa. L'automazione resta in pausa finché Automation Portal non si chiude. Automation Portal riproverà a salvare la pausa la prossima volta che l'automazione dovrà essere eseguita.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>La scorciatoia di questo promemoria aspetta la libreria per un'ora al massimo.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>La sua scorciatoia non è stata eseguita, perché è passata più di un'ora.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automazione</value></data>
 </root>

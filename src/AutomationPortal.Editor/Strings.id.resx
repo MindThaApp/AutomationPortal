@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Perekaman ke "{0}" masih aktif. Menutup jendela ini akan menghentikannya.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Hentikan dan tutup</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Biarkan terbuka</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Tetap tutup dan buang perubahan terbaru Anda?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" tidak dapat disimpan saat Windows dimatikan. {1}</value></data>
 </root>

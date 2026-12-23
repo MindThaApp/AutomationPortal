@@ -353,4 +353,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Recording into "{0}" is still active. Closing this window stops it.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stop and close</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Keep open</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Close anyway and lose your latest changes?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" couldn't be saved while Windows was shutting down. {1}</value></data>
 </root>

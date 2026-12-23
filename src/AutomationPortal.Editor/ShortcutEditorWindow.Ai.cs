@@ -404,9 +404,10 @@ internal sealed partial class ShortcutEditorWindow
         try
         {
             var steps = await _vm.Context.Host.RecordMacroAsync(this);
+            if (_unwired) return;
             if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
             Activate();
-            if (steps is null) return; // cancelled before recording, or the recording was discarded in the review
+            if (steps is null) return; // cancelled before recording, or the recording was discarded in the review, or window closed
             if (steps.Count == 0)
             {
                 ShowNote(new NoteSpec(SymbolRegular.Record24, Strings.Get("ShortcutEditorWindow_NothingWasRecorded"), Strings.Get("ShortcutEditorWindow_StartAgainClickButtons"),

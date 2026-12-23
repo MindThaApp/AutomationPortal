@@ -3847,4 +3847,36 @@
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>部分更改无法保存：
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>快捷指令</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>片段</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>请输入要使用的短代码，例如 ;sig。</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>短代码不能包含空格。</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>已存在使用短代码 {0} 的片段。请选择其他短代码。</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>无法开始录制</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>无法打开快捷指令编辑器</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>无法运行该快捷指令</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>“{0}”未能启动：{1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>无法打开文件</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal 无法读取“{0}”。{1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>无法完成快捷指令的设置</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>无法关闭 Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>无法重启 Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal 无法重启（{0}）。当前库保持打开状态。</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal 已在询问是否关闭。请先完成该提示，然后再试。</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal 将重启以切换到新库。</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+中已包含文件。请选择一个空文件夹，或已包含 Automation Portal 库的文件夹。</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal 将使用已位于以下位置中的快捷指令：
+{0}
+
+你当前的快捷指令会保留在原处。在你在“自动化”中重新打开它们之前，自动化将保持暂停，以便你先检查该库中的自动化。Automation Portal 将重启以打开它。</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal 将把你的快捷指令复制到
+{0}
+
+并在今后使用该文件夹。你当前的副本将留在原处作为备份。Automation Portal 将重启以打开它。</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>继续</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>你的库未更改。Automation Portal 继续使用你当前的库。</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>“{0}”不再包含 Automation Portal 库，因此你的库未更改。</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>“{0}”已不再为空，因此未复制任何内容，你的库也未更改。</value></data>
 </root>

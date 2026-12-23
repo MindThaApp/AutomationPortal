@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>تعذّر حفظ الإيقاف المؤقت حتى الآن. تبقى الأتمتة متوقفة مؤقتًا حتى إغلاق Automation Portal، وسيحاول حفظ الإيقاف مرة أخرى في المرة التالية التي يحين فيها تشغيل الأتمتة.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>ينتظر اختصار هذا التذكير مكتبتك لمدة ساعة على الأكثر.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>لم يعمل اختصاره، لأن ذلك كان قبل أكثر من ساعة.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>الأتمتة</value></data>
 </root>

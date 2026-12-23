@@ -98,11 +98,27 @@ public sealed class RecordingSession
     }
 
     /// <summary>Ends the recording (also what the bar's Stop button calls). Safe to call more than once.</summary>
-    public void Stop()
+    public void Stop() => _ = StopAndGetSteps();
+
+    /// <summary>Ends the recording synchronously and returns the recorded steps (or empty if stopped before starting).</summary>
+    public IReadOnlyList<ActionInstance> StopAndGetSteps()
     {
-        lock (_gate) { if (!_started || _stopped) return; }
+        lock (_gate)
+        {
+            if (_stopped)
+                return _finished.Task.IsCompletedSuccessfully ? _finished.Task.Result : Array.Empty<ActionInstance>();
+            if (!_started)
+            {
+                _stopped = true;
+                _source.Stopped -= OnStopped;
+                _source.StepRecorded -= OnStep;
+                _finished.TrySetResult(Array.Empty<ActionInstance>());
+                return Array.Empty<ActionInstance>();
+            }
+        }
         var steps = _source.Stop();
         Complete(steps);
+        return _finished.Task.IsCompletedSuccessfully ? _finished.Task.Result : steps;
     }
 
     private void OnStopped(object? sender, IReadOnlyList<ActionInstance> steps) => Complete(steps);

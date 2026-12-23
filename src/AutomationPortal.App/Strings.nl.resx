@@ -3847,4 +3847,36 @@ Deze worden ook nog uitgevoerd en stoppen als je afsluit:
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Sommige wijzigingen kunnen niet worden opgeslagen:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>Opdracht</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>Fragment</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>Typ de korte code die je wilt gebruiken, zoals ;sig.</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>Een korte code mag geen spaties bevatten.</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>Je hebt al een fragment met de korte code {0}. Kies een andere.</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>Kan opname niet starten</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>Kan de opdrachtbewerker niet openen</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Kan die opdracht niet uitvoeren</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>"{0}" is niet gestart: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>Kan het bestand niet openen</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal kan "{0}" niet lezen. {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>Kan de installatie van de opdracht niet voltooien</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>Kan Automation Portal niet sluiten</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>Kan Automation Portal niet opnieuw starten</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal kan niet opnieuw worden gestart ({0}). Je huidige bibliotheek blijft geopend.</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal vraagt al om te sluiten. Rond die vraag eerst af en probeer het opnieuw.</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal wordt opnieuw gestart om naar de nieuwe bibliotheek over te schakelen.</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+bevat al bestanden. Kies een lege map of een map die al een Automation Portal-bibliotheek bevat.</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal gebruikt de opdrachten die al in
+{0}
+
+staan. Je huidige opdrachten blijven staan waar ze zijn. Automatiseringen blijven gepauzeerd totdat je ze weer inschakelt in Automatiseringen, zodat je eerst de automatiseringen van die bibliotheek kunt controleren. Automation Portal wordt opnieuw gestart om deze te openen.</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal kopieert je opdrachten naar
+{0}
+
+en gebruikt voortaan die map. Je huidige kopie blijft als back-up staan. Automation Portal wordt opnieuw gestart om deze te openen.</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>Doorgaan</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Je bibliotheek is niet gewijzigd. Automation Portal blijft je huidige bibliotheek gebruiken.</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" bevat geen Automation Portal-bibliotheek meer, dus je bibliotheek is niet gewijzigd.</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" is niet meer leeg, dus er is niets gekopieerd en je bibliotheek is niet gewijzigd.</value></data>
 </root>

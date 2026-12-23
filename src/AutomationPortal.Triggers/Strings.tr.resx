@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Duraklatma henüz kaydedilemedi. Otomasyon, Automation Portal kapanana kadar duraklatılmış kalır. Otomasyonun bir sonraki çalışma zamanında Automation Portal duraklatmayı yeniden kaydetmeyi dener.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Bu anımsatıcının kısayolu kitaplığınızı en fazla bir saat bekler.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Üzerinden bir saatten fazla geçtiği için kısayolu çalışmadı.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Otomasyon</value></data>
 </root>

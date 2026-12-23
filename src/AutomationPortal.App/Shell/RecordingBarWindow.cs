@@ -166,15 +166,19 @@ public sealed class RecordingBarWindow : Window
         (paused ? "Paused" : "Recording") + (_appName.Length > 0 ? " " + _appName : "");
 
     /// <summary>Shows "Starting in 3…", "2…", "1…" before recording starts, so the user can get to the app.</summary>
-    public async Task CountdownAsync(int seconds)
+    public async Task<bool> CountdownAsync(int seconds, CancellationToken ct = default)
     {
         for (_countdown = seconds; _countdown > 0; _countdown--)
         {
+            if (ct.IsCancellationRequested) { _countdown = 0; return false; }
             Refresh();
-            await Task.Delay(1000);
+            try { await Task.Delay(1000, ct); }
+            catch (OperationCanceledException) { _countdown = 0; return false; }
         }
+        _countdown = 0;
         _label.Text = LabelText(false);
         Refresh();
+        return !ct.IsCancellationRequested;
     }
 
     private void Place()

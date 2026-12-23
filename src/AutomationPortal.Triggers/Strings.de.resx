@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Die Pause konnte noch nicht gespeichert werden. Die Automatisierung bleibt pausiert, bis Automation Portal beendet wird. Automation Portal versucht erneut, die Pause zu speichern, wenn die Automatisierung das nächste Mal laufen soll.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Die Verknüpfung dieser Erinnerung wartet bis zu einer Stunde auf Ihre Bibliothek.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Die zugehörige Verknüpfung wurde nicht ausgeführt, weil das mehr als eine Stunde her ist.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automatisierung</value></data>
 </root>

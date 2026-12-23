@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>การบันทึกลงใน "{0}" ยังทำงานอยู่ การปิดหน้าต่างนี้จะหยุดการทำงาน</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>หยุดและปิด</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>เปิดทิ้งไว้</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+ปิดต่อไปและละทิ้งการเปลี่ยนแปลงล่าสุดของคุณหรือไม่?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>ไม่สามารถบันทึก "{0}" ขณะ Windows กำลังปิดเครื่องได้ {1}</value></data>
 </root>

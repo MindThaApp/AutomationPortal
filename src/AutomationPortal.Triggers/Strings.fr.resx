@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>La pause n'a pas encore pu être enregistrée. L'automatisation reste en pause jusqu'à la fermeture d'Automation Portal, qui réessaiera d'enregistrer la pause la prochaine fois que l'automatisation devra s'exécuter.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Le raccourci de ce rappel attend votre bibliothèque pendant une heure au maximum.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Son raccourci ne s'est pas exécuté, car c'était il y a plus d'une heure.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automatisation</value></data>
 </root>

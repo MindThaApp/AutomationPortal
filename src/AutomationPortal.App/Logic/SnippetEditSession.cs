@@ -27,9 +27,54 @@ public sealed class SnippetEditSession
 
     public Guid Id => _basedOn.Id;
     public string OriginalAbbreviation => _basedOn.Abbreviation;
-    /// <summary>True while the editor holds text that isn't in the library.</summary>
+    /// <summary>True while the editor holds text that couldn't be saved to the library.</summary>
     public bool Unsaved { get; private set; }
+    /// <summary>True while the editor holds unpersisted edits (including when the short code is currently invalid).</summary>
+    public bool HasPendingEdit { get; private set; }
+    public string? InvalidAbbreviationError { get; private set; }
+    public bool HasUnsavedWork => Unsaved || HasPendingEdit;
     public SnippetNotice? Notice { get; private set; }
+
+    public static string? ValidateAbbreviation(string abbreviation, Guid currentId, IReadOnlyList<Snippet> existing)
+    {
+        var abbr = abbreviation.Trim();
+        if (abbr.Length == 0) return Strings.Get("SnippetsPage_AbbrEmpty");
+        if (abbr.Any(char.IsWhiteSpace)) return Strings.Get("SnippetsPage_AbbrNoSpaces");
+        if (existing.Any(x => x.Id != currentId && x.Abbreviation.Equals(abbr, StringComparison.CurrentCultureIgnoreCase)))
+            return Strings.Format("SnippetsPage_AbbrDuplicate", abbr);
+        return null;
+    }
+
+    public void UpdateEditState(Snippet typed, string? abbreviationError)
+    {
+        InvalidAbbreviationError = abbreviationError;
+        HasPendingEdit = abbreviationError is not null || !IsBasedOn(typed);
+    }
+
+    public string GetUnsavedDisplayName(string typedAbbreviation)
+    {
+        var abbr = typedAbbreviation.Trim();
+        if (string.IsNullOrWhiteSpace(abbr)) abbr = OriginalAbbreviation;
+        return string.IsNullOrWhiteSpace(abbr) ? Strings.Get("SnippetsPage_Snippet") : abbr;
+    }
+
+    public bool TryPrepareShutdownSave(Snippet typed, IReadOnlyList<Snippet> existing, out Snippet toSave)
+    {
+        if (ValidateAbbreviation(typed.Abbreviation, Id, existing) is null)
+        {
+            toSave = typed;
+            return true;
+        }
+        if (ValidateAbbreviation(OriginalAbbreviation, Id, existing) is null)
+        {
+            var fallback = typed.Clone();
+            fallback.Abbreviation = OriginalAbbreviation;
+            toSave = fallback;
+            return true;
+        }
+        toSave = typed;
+        return false;
+    }
 
     /// <summary>True when the library's snippet is the one this edit began from, so showing it again would change nothing.</summary>
     public bool IsBasedOn(Snippet snippet) => AutomationPortalJson.Serialize(snippet) == AutomationPortalJson.Serialize(_basedOn);
@@ -86,5 +131,5 @@ public sealed class SnippetEditSession
 
     public void CloseNotice() { if (!Unsaved) Notice = null; }
 
-    private void Saved(Snippet typed) { _basedOn = typed.Clone(); Unsaved = false; }
+    private void Saved(Snippet typed) { _basedOn = typed.Clone(); Unsaved = false; HasPendingEdit = false; InvalidAbbreviationError = null; }
 }

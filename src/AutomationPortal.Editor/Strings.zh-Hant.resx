@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>正在錄製到「{0}」。關閉此視窗將會停止錄製。</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>停止並關閉</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>保持開啟</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+仍要關閉並遺失最近的變更嗎？</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Windows 關機時無法儲存「{0}」。{1}</value></data>
 </root>

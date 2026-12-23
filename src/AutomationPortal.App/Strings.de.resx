@@ -3847,4 +3847,36 @@ Diese werden außerdem noch ausgeführt und beim Beenden gestoppt:
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Einige Änderungen konnten nicht gespeichert werden:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>Verknüpfung</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>Textbaustein</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>Geben Sie das gewünschte Kürzel ein, z. B. ;sig.</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>Ein Kürzel darf keine Leerzeichen enthalten.</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>Sie haben bereits einen Textbaustein mit dem Kürzel {0}. Wählen Sie ein anderes.</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>Aufnahme konnte nicht gestartet werden</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>Verknüpfungseditor konnte nicht geöffnet werden</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Diese Verknüpfung konnte nicht ausgeführt werden</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>„{0}“ wurde nicht gestartet: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>Datei konnte nicht geöffnet werden</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal konnte „{0}“ nicht lesen. {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>Einrichtung der Verknüpfung konnte nicht abgeschlossen werden</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>Automation Portal konnte nicht geschlossen werden</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>Automation Portal konnte nicht neu gestartet werden</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal konnte nicht neu gestartet werden ({0}). Ihre aktuelle Bibliothek bleibt geöffnet.</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal fragt bereits nach dem Schließen. Schließen Sie zuerst diese Abfrage ab und versuchen Sie es erneut.</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal wird neu gestartet, um zur neuen Bibliothek zu wechseln.</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+enthält bereits Dateien. Wählen Sie einen leeren Ordner oder einen Ordner, der bereits eine Automation Portal-Bibliothek enthält.</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal verwendet die Verknüpfungen, die bereits hier liegen:
+{0}
+
+Ihre aktuellen Verknüpfungen bleiben, wo sie sind. Automatisierungen bleiben pausiert, bis Sie sie unter Automatisierungen wieder einschalten, damit Sie die Automatisierungen dieser Bibliothek zuerst prüfen können. Automation Portal wird neu gestartet, um sie zu öffnen.</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal kopiert Ihre Verknüpfungen nach
+{0}
+
+und verwendet ab sofort diesen Ordner. Ihre aktuelle Kopie bleibt als Sicherung erhalten. Automation Portal wird neu gestartet, um ihn zu öffnen.</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>Weiter</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Ihre Bibliothek wurde nicht geändert. Automation Portal verwendet weiterhin Ihre aktuelle Bibliothek.</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>„{0}“ enthält keine Automation Portal-Bibliothek mehr, daher wurde Ihre Bibliothek nicht geändert.</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>„{0}“ ist nicht mehr leer, daher wurde nichts kopiert und Ihre Bibliothek wurde nicht geändert.</value></data>
 </root>

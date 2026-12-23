@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Việc ghi vào "{0}" vẫn đang hoạt động. Đóng cửa sổ này sẽ dừng lại.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Dừng và đóng</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Giữ mở</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Vẫn đóng và bỏ qua các thay đổi gần nhất?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>Không thể lưu "{0}" khi Windows đang tắt. {1}</value></data>
 </root>

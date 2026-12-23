@@ -20,6 +20,27 @@ public static class Ui
         return t;
     }
 
+    public static System.Windows.Controls.TextBox SelectableText(string text, bool secondary = false, double size = 14, FontWeight? weight = null, bool wrap = true)
+    {
+        var t = new System.Windows.Controls.TextBox
+        {
+            Text = text,
+            IsReadOnly = true,
+            IsTabStop = false,
+            Style = null,
+            FocusVisualStyle = null,
+            BorderThickness = new Thickness(0),
+            Background = Brushes.Transparent,
+            Padding = new Thickness(0),
+            FontSize = size,
+            FontWeight = weight ?? FontWeights.Normal,
+            TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
+        };
+        t.SetResourceReference(Control.ForegroundProperty, secondary ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush");
+        System.Windows.Automation.AutomationProperties.SetName(t, text);
+        return t;
+    }
+
     public static StackPanel Labeled(string label, FrameworkElement field, double bottom = 12)
     {
         var p = new StackPanel { Margin = new Thickness(0, 0, 0, bottom) };

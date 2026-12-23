@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>暫停狀態尚未儲存。在 Automation Portal 關閉之前，此自動化會保持暫停；下次該自動化應當執行時，Automation Portal 會再次嘗試儲存暫停狀態。</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>此提醒的捷徑最多等待您的資料庫一小時。</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>由於已超過一小時，其捷徑未執行。</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>自動化</value></data>
 </root>

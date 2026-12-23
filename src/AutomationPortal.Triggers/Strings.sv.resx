@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Pausen kunde inte sparas än. Automatiseringen är pausad tills Automation Portal stängs. Automation Portal försöker spara pausen igen nästa gång automatiseringen ska köras.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Genvägen för den här påminnelsen väntar på ditt bibliotek i högst en timme.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Dess genväg kördes inte, eftersom det är mer än en timme sedan.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automatisering</value></data>
 </root>

@@ -3847,4 +3847,36 @@ Các mục sau cũng vẫn đang chạy và sẽ dừng nếu bạn thoát:
 {1}</value></data>
   <data name="AppExit_CouldntSaveMultiple" xml:space="preserve"><value>Không thể lưu một số thay đổi:
 {0}</value></data>
+  <data name="ShortcutRunService_DefaultName" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="SnippetsPage_Snippet" xml:space="preserve"><value>Đoạn văn</value></data>
+  <data name="SnippetsPage_AbbrEmpty" xml:space="preserve"><value>Nhập mã ngắn bạn muốn dùng, ví dụ ;sig.</value></data>
+  <data name="SnippetsPage_AbbrNoSpaces" xml:space="preserve"><value>Mã ngắn không được chứa dấu cách.</value></data>
+  <data name="SnippetsPage_AbbrDuplicate" xml:space="preserve"><value>Bạn đã có đoạn văn với mã ngắn {0}. Hãy chọn mã khác.</value></data>
+  <data name="EditorIntegration_CouldntStartRecording" xml:space="preserve"><value>Không thể bắt đầu ghi</value></data>
+  <data name="AppHost_CouldntOpenShortcutEditor" xml:space="preserve"><value>Không thể mở trình chỉnh sửa phím tắt</value></data>
+  <data name="AppHost_CouldntRunShortcut" xml:space="preserve"><value>Không thể chạy phím tắt đó</value></data>
+  <data name="AppHost_CouldntStartNamed" xml:space="preserve"><value>"{0}" đã không khởi chạy: {1}</value></data>
+  <data name="AppHost_CouldntOpenFile" xml:space="preserve"><value>Không thể mở tệp</value></data>
+  <data name="AppHost_CouldntReadPath" xml:space="preserve"><value>Automation Portal không thể đọc "{0}". {1}</value></data>
+  <data name="AppHost_CouldntFinishSetupTitle" xml:space="preserve"><value>Không thể hoàn tất thiết lập phím tắt</value></data>
+  <data name="AppExit_CouldntQuitTitle" xml:space="preserve"><value>Không thể đóng Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartTitle" xml:space="preserve"><value>Không thể khởi động lại Automation Portal</value></data>
+  <data name="AppExit_CouldntRestartBody" xml:space="preserve"><value>Automation Portal không thể khởi động lại ({0}). Thư viện hiện tại của bạn vẫn mở.</value></data>
+  <data name="AppExit_PromptAlreadyOpen" xml:space="preserve"><value>Automation Portal đang hỏi xác nhận đóng. Hãy hoàn tất hộp thoại đó trước rồi thử lại.</value></data>
+  <data name="AppExit_RestartForLibraryNote" xml:space="preserve"><value>Automation Portal sẽ khởi động lại để chuyển sang thư viện mới.</value></data>
+  <data name="SettingsPage_FolderAlreadyHasFiles" xml:space="preserve"><value>{0}
+
+đã có tệp bên trong. Hãy chọn thư mục trống hoặc thư mục đã chứa thư viện Automation Portal.</value></data>
+  <data name="SettingsPage_AdoptLibraryMessage" xml:space="preserve"><value>Automation Portal sẽ dùng các phím tắt đã có trong
+{0}
+
+Các phím tắt hiện tại của bạn vẫn giữ nguyên. Tự động hóa sẽ tạm dừng cho đến khi bạn bật lại trong Tự động hóa để bạn có thể kiểm tra trước. Automation Portal sẽ khởi động lại để mở thư viện đó.</value></data>
+  <data name="SettingsPage_CopyLibraryMessage" xml:space="preserve"><value>Automation Portal sẽ sao chép các phím tắt của bạn sang
+{0}
+
+và dùng thư mục đó từ nay. Bản sao hiện tại của bạn vẫn giữ nguyên để dự phòng. Automation Portal sẽ khởi động lại để mở thư mục đó.</value></data>
+  <data name="SettingsPage_Continue" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="SettingsPage_LibraryUnchanged" xml:space="preserve"><value>Thư viện của bạn chưa thay đổi. Automation Portal vẫn tiếp tục dùng thư viện hiện tại.</value></data>
+  <data name="SettingsPage_LibraryFolderChangedMissing" xml:space="preserve"><value>"{0}" không còn chứa thư viện Automation Portal nữa nên thư viện của bạn không thay đổi.</value></data>
+  <data name="SettingsPage_LibraryFolderNoLongerEmpty" xml:space="preserve"><value>"{0}" không còn trống nữa nên không có gì được sao chép và thư viện của bạn không thay đổi.</value></data>
 </root>

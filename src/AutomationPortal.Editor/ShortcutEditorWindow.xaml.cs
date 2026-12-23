@@ -745,16 +745,32 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             commitName: CommitName,
             hasUnkeptDraft: () => _vm.HasUnkeptDraft,
             hasUnsavedChanges: () => _vm.HasUnsavedChanges,
-            isRunning: _vm.IsRunning,
-            isRecording: _recording,
+            isRunning: () => _vm.IsRunning,
+            isRecording: () => _recording,
             saveNow: _vm.SaveNow,
             discardUnsaved: _vm.DiscardUnsavedChanges,
             stopRun: _vm.Stop,
+            stopRecording: StopRecordingFromClose,
+            insertRecorded: steps =>
+            {
+                _startedBlank = true;
+                _vm.InsertRecorded(steps);
+            },
             askDraft: AskSaveDraftOnClose,
             askSaveFailed: AskSaveFailedOnClose,
             tellSaveFailed: () => EditorDialog.Tell(this, Strings.Get("ShortcutEditorWindow_CouldntSaveTitle"),
                 Strings.Format("ShortcutEditorWindow_CouldntSaveNamed", _vm.Name, _vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe"))),
-            askStopRunning: AskStopRunningOnClose);
+            askStopRunning: AskStopRunningOnClose,
+            onShutdownSaveFailed: () => StoreDiagnostics.Report(
+                Strings.Format("ShortcutEditorWindow_CouldntSaveOnShutdown", _vm.Name, _vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe"))));
+
+    private IReadOnlyList<ActionInstance> StopRecordingFromClose()
+    {
+        if (!_recording) return Array.Empty<ActionInstance>();
+        _recording = false;
+        RecordButton.IsEnabled = true;
+        return _vm.Context.Host.StopRecording(this);
+    }
 
     private EditorUnsavedAction AskSaveDraftOnClose() =>
         EditorDialog.Ask(
@@ -763,7 +779,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             Strings.Format("ShortcutEditorWindow_SaveDraftNamed", _vm.Name),
             Strings.Get("ShortcutEditorWindow_Save"),
             Strings.Get("ShortcutEditorWindow_CloseWithoutSaving"),
-            "Cancel",
+            Strings.Get("ShortcutEditorWindow_Cancel"),
             enter: DialogChoice.Primary) switch
         {
             DialogChoice.Primary => EditorUnsavedAction.Save,
@@ -775,7 +791,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         EditorDialog.Ask(
             this,
             Strings.Get("ShortcutEditorWindow_CouldntSaveTitle"),
-            (_vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")) + "\n\nClose anyway and lose your latest changes?",
+            Strings.Format("ShortcutEditorWindow_CouldntSaveCloseAnyway", _vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")),
             Strings.Get("ShortcutEditorWindow_CloseAndLoseThem"),
             Strings.Get("ShortcutEditorWindow_KeepEditing"),
             danger: true,

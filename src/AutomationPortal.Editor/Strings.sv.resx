@@ -987,4 +987,9 @@
   <data name="ShortcutEditorWindow_StopRecordingBody" xml:space="preserve"><value>Inspelning till "{0}" pågår fortfarande. Om du stänger det här fönstret stoppas den.</value></data>
   <data name="ShortcutEditorWindow_StopAndClose" xml:space="preserve"><value>Stoppa och stäng</value></data>
   <data name="ShortcutEditorWindow_KeepOpen" xml:space="preserve"><value>Behåll öppen</value></data>
+  <data name="ShortcutEditorWindow_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveCloseAnyway" xml:space="preserve"><value>{0}
+
+Stänga ändå och förlora dina senaste ändringar?</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveOnShutdown" xml:space="preserve"><value>"{0}" kunde inte sparas medan Windows stängdes av. {1}</value></data>
 </root>

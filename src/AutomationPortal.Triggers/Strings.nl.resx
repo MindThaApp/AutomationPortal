@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>De pauze kon nog niet worden opgeslagen. De automatisering blijft gepauzeerd tot Automation Portal wordt afgesloten. Automation Portal probeert de pauze opnieuw op te slaan wanneer de automatisering de volgende keer zou moeten starten.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>De snelkoppeling bij deze herinnering wacht maximaal een uur op je bibliotheek.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>De snelkoppeling is niet uitgevoerd, omdat dat meer dan een uur geleden is.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automatisering</value></data>
 </root>

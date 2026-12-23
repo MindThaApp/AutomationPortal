@@ -486,4 +486,199 @@ public sealed class EditorCloseTests : IDisposable
             try { Directory.Delete(root, true); } catch (IOException) { }
         }
     }
+
+    [Fact]
+    public void Shutdown_saves_unkept_draft_instead_of_discarding_without_prompting()
+    {
+        var (root, lib, _, _) = RealLibraryWithShortcut("Existing");
+        try
+        {
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var draft = new Shortcut { Name = "Shutdown Draft" };
+                var vm = new EditorViewModel(new EditorContext(th.Services, _registry), draft, isNew: true);
+                _vms.Add(vm);
+                vm.ApplyAiResult(Draft("Shutdown Draft"), isChange: false);
+                Assert.True(vm.HasUnkeptDraft);
+
+                var cancel = EditorCloseCoordinator.ShouldCancelClose(
+                    forceClosing: false, isShuttingDown: true, commitName: () => { },
+                    hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
+                    isRunning: false, isRecording: false,
+                    saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
+                    askDraft: () => throw new InvalidOperationException("shutdown must not prompt"),
+                    askSaveFailed: () => throw new InvalidOperationException("shutdown must not prompt"),
+                    tellSaveFailed: () => throw new InvalidOperationException("shutdown must not prompt"),
+                    askStopRunning: () => throw new InvalidOperationException("shutdown must not prompt"));
+
+                Assert.False(cancel);
+                Assert.NotNull(lib.GetById(draft.Id));
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
+    public void EditorDialog_body_uses_selectable_read_only_textbox() => RunOnUi(() =>
+    {
+        _ = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        EditorResources.Ensure();
+        var body = AutomationPortal.Editor.UI.EditorDialog.CreateSelectableBody("Selectable error text");
+        Assert.IsType<System.Windows.Controls.TextBox>(body);
+        var tb = (System.Windows.Controls.TextBox)body;
+        Assert.True(tb.IsReadOnly);
+        Assert.Equal("Selectable error text", tb.Text);
+    });
+
+    [Fact]
+    public void Stop_and_close_while_recording_stops_recorder_and_keeps_recorded_steps()
+    {
+        var (root, lib, saved, _) = RealLibraryWithShortcut("Recording Target");
+        try
+        {
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var vm = new EditorViewModel(new EditorContext(th.Services, _registry), saved, isNew: false);
+                _vms.Add(vm);
+                var isRecording = true;
+                var stopCalled = 0;
+                var recorded = new[] { ActionInstance.Create("content.text", ("text", "captured step")).WithUid("rec1") };
+
+                // Keep open leaves recording active
+                var keepOpen = EditorCloseCoordinator.ShouldCancelClose(
+                    forceClosing: false, isShuttingDown: false, commitName: () => { },
+                    hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
+                    isRunning: () => false, isRecording: () => isRecording,
+                    saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
+                    stopRecording: () => { stopCalled++; isRecording = false; return recorded; },
+                    insertRecorded: steps => vm.InsertRecorded(steps),
+                    askDraft: () => throw new InvalidOperationException("not a draft"),
+                    askSaveFailed: () => throw new InvalidOperationException("save not reached"),
+                    tellSaveFailed: () => throw new InvalidOperationException("not a draft"),
+                    askStopRunning: () => false);
+                Assert.True(keepOpen);
+                Assert.True(isRecording);
+                Assert.Equal(0, stopCalled);
+
+                // Stop and close stops recording, inserts steps, and saves them to the library
+                var closeAllowed = EditorCloseCoordinator.ShouldCancelClose(
+                    forceClosing: false, isShuttingDown: false, commitName: () => { },
+                    hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
+                    isRunning: () => false, isRecording: () => isRecording,
+                    saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
+                    stopRecording: () => { stopCalled++; isRecording = false; return recorded; },
+                    insertRecorded: steps => vm.InsertRecorded(steps),
+                    askDraft: () => throw new InvalidOperationException("not a draft"),
+                    askSaveFailed: () => throw new InvalidOperationException("save should succeed"),
+                    tellSaveFailed: () => throw new InvalidOperationException("not a draft"),
+                    askStopRunning: () => true);
+
+                Assert.False(closeAllowed);
+                Assert.False(isRecording);
+                Assert.Equal(1, stopCalled);
+                var reloaded = lib.GetById(saved.Id)!;
+                Assert.Contains(reloaded.Actions, a => a.Uid == "rec1");
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
+    public void Close_rechecks_dynamic_running_and_unsaved_state_after_prompts()
+    {
+        var running = false;
+        var hasDraft = false;
+        var stopAsked = 0;
+        var draftAsked = 0;
+
+        // Starts with draft only; while draft prompt is open, run starts; after stop prompt, keep open if another draft appears
+        var cancel = EditorCloseCoordinator.ShouldCancelClose(
+            forceClosing: false, isShuttingDown: false, commitName: () => { },
+            hasUnkeptDraft: () => hasDraft, hasUnsavedChanges: () => false,
+            isRunning: () => running, isRecording: () => false,
+            saveNow: () => true, discardUnsaved: () => hasDraft = false, stopRun: () => running = false,
+            stopRecording: null, insertRecorded: null,
+            askDraft: () =>
+            {
+                draftAsked++;
+                if (draftAsked == 1) { running = true; hasDraft = false; return EditorUnsavedAction.Save; }
+                return EditorUnsavedAction.Cancel;
+            },
+            askSaveFailed: () => EditorUnsavedAction.Cancel,
+            tellSaveFailed: () => { },
+            askStopRunning: () => { stopAsked++; hasDraft = true; return true; });
+
+        // First draft became true after stop prompt -> looped back and asked draft again -> user cancelled
+        hasDraft = true;
+        draftAsked = 0; stopAsked = 0; running = false;
+        var cancel2 = EditorCloseCoordinator.ShouldCancelClose(
+            forceClosing: false, isShuttingDown: false, commitName: () => { },
+            hasUnkeptDraft: () => hasDraft, hasUnsavedChanges: () => false,
+            isRunning: () => running, isRecording: () => false,
+            saveNow: () => true, discardUnsaved: () => hasDraft = false, stopRun: () => running = false,
+            stopRecording: null, insertRecorded: null,
+            askDraft: () =>
+            {
+                draftAsked++;
+                if (draftAsked == 1) { running = true; hasDraft = false; return EditorUnsavedAction.Save; }
+                return EditorUnsavedAction.Cancel;
+            },
+            askSaveFailed: () => EditorUnsavedAction.Cancel,
+            tellSaveFailed: () => { },
+            askStopRunning: () => { stopAsked++; hasDraft = true; return true; });
+
+        Assert.True(cancel2);
+        Assert.Equal(2, draftAsked);
+        Assert.Equal(1, stopAsked);
+    }
+
+    [Fact]
+    public void Shutdown_reports_failed_save_without_prompting()
+    {
+        var (root, lib, saved, file) = RealLibraryWithShortcut("Shutdown Fail");
+        try
+        {
+            using var th = new TestHost();
+            th.Services.Library = lib;
+            using (lib)
+            {
+                var vm = new EditorViewModel(new EditorContext(th.Services, _registry), saved, isNew: false);
+                _vms.Add(vm);
+                vm.AutosavePaused = true;
+                vm.Shortcut.Description = "locked shutdown edit";
+                vm.MetadataEdited();
+                var reported = 0;
+                using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                {
+                    var cancel = EditorCloseCoordinator.ShouldCancelClose(
+                        forceClosing: false, isShuttingDown: true, commitName: () => { },
+                        hasUnkeptDraft: () => vm.HasUnkeptDraft, hasUnsavedChanges: () => vm.HasUnsavedChanges,
+                        isRunning: () => false, isRecording: () => false,
+                        saveNow: vm.SaveNow, discardUnsaved: vm.DiscardUnsavedChanges, stopRun: vm.Stop,
+                        stopRecording: null, insertRecorded: null,
+                        askDraft: () => throw new InvalidOperationException("must not prompt"),
+                        askSaveFailed: () => throw new InvalidOperationException("must not prompt"),
+                        tellSaveFailed: () => throw new InvalidOperationException("must not prompt"),
+                        askStopRunning: () => throw new InvalidOperationException("must not prompt"),
+                        onShutdownSaveFailed: () => reported++);
+                    Assert.False(cancel);
+                    Assert.Equal(1, reported);
+                }
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
 }

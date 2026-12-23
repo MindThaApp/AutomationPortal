@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Паузу пока не удалось сохранить. Автоматизация остаётся на паузе до закрытия Automation Portal. Automation Portal снова попробует сохранить паузу, когда автоматизация должна будет запуститься в следующий раз.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Ярлык этого напоминания ждёт библиотеку не дольше часа.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Его ярлык не запущен, потому что с тех пор прошло больше часа.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Автоматизация</value></data>
 </root>

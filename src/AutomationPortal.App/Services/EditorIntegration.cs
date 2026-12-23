@@ -149,6 +149,17 @@ public sealed class EditorHost : IEditorHost
     public void AddSuggestedAutomation(Guid shortcutId, SuggestedAutomation suggestion) =>
         _ = AutomationWizardWindow.ShowAsync(_host, ActiveWindow(), shortcutId, null, suggestion.TriggerId, suggestion.Options);
 
+    private sealed class ActiveRecording
+    {
+        public required RecordingSession Session { get; init; }
+        public required RecordingBarWindow Bar { get; init; }
+        public required IMacroRecorderSource Source { get; init; }
+        public required CancellationTokenSource CountdownCts { get; init; }
+        public bool StoppedOnClose { get; set; }
+    }
+
+    private readonly Dictionary<Window, ActiveRecording> _activeRecordings = new();
+
     public bool CanRecord => true;
 
     /// <summary>
@@ -163,6 +174,9 @@ public sealed class EditorHost : IEditorHost
         var source = _host.RecorderSourceFactory(target);
         var session = new RecordingSession(source);
         var bar = new RecordingBarWindow(session, picked.AppName);
+        var countdownCts = new CancellationTokenSource();
+        var active = new ActiveRecording { Session = session, Bar = bar, Source = source, CountdownCts = countdownCts };
+        _activeRecordings[editor] = active;
         var previous = editor.WindowState;
         IReadOnlyList<ActionInstance> steps;
         try
@@ -170,25 +184,46 @@ public sealed class EditorHost : IEditorHost
             editor.WindowState = WindowState.Minimized;
             try { AutomationPortal.Actions.Windows.Apps.RecordableWindows.Activate(picked); } catch { }
             bar.Show();
-            await bar.CountdownAsync(3);
+            if (!await bar.CountdownAsync(3, countdownCts.Token) || active.StoppedOnClose)
+            {
+                if (bar.IsVisible) bar.Close();
+                return null;
+            }
             if (!session.Start())
             {
                 bar.Close();
-                await Prompts.MessageAsync(editor, "Couldn't start recording", session.StartError ?? Strings.Get("EditorIntegration_WindowsWouldntLetAutomation"));
+                await Prompts.MessageAsync(editor, Strings.Get("EditorIntegration_CouldntStartRecording"), session.StartError ?? Strings.Get("EditorIntegration_WindowsWouldntLetAutomation"));
                 return null;
             }
             steps = await session.Finished;
         }
         finally
         {
+            _activeRecordings.Remove(editor);
+            countdownCts.Dispose();
             if (bar.IsVisible) bar.Close();
-            if (editor.WindowState == WindowState.Minimized) editor.WindowState = previous == WindowState.Minimized ? WindowState.Normal : previous;
-            WindowActivation.Run(() => editor.Activate());
+            if (!active.StoppedOnClose)
+            {
+                if (editor.WindowState == WindowState.Minimized) editor.WindowState = previous == WindowState.Minimized ? WindowState.Normal : previous;
+                WindowActivation.Run(() => editor.Activate());
+            }
             (source as IDisposable)?.Dispose();
         }
+        if (active.StoppedOnClose) return null;
         if (steps.Count == 0 && session.LeftOut.Count == 0) return steps;
         var review = new AutomationPortal.Core.AppControl.RecordingReview(steps, session.LeftOut);
         return await RecordingReviewDialog.ShowAsync(editor, review, picked.AppName, session.Elapsed);
+    }
+
+    public IReadOnlyList<ActionInstance> StopRecording(Window editor)
+    {
+        if (!_activeRecordings.TryGetValue(editor, out var active)) return Array.Empty<ActionInstance>();
+        active.StoppedOnClose = true;
+        try { active.CountdownCts.Cancel(); } catch (ObjectDisposedException) { }
+        var steps = active.Session.StopAndGetSteps();
+        if (active.Bar.IsVisible) active.Bar.Close();
+        (active.Source as IDisposable)?.Dispose();
+        return steps;
     }
 
     public void ShowRunDetails(string runId) => _host.OpenRunHistory(runId);

@@ -18,4 +18,5 @@
   <data name="Runaway_NotSaved" xml:space="preserve"><value>Nie udało się jeszcze zapisać wstrzymania. Automatyzacja pozostaje wstrzymana do zamknięcia Automation Portal, który ponowi próbę zapisu, gdy automatyzacja następnym razem będzie miała się uruchomić.</value></data>
   <data name="ReminderService_WaitsForLibrary" xml:space="preserve"><value>Skrót tego przypomnienia czeka na bibliotekę najwyżej godzinę.</value></data>
   <data name="ReminderService_TooLate" xml:space="preserve"><value>Jego skrót nie został uruchomiony, ponieważ minęła już ponad godzina.</value></data>
+  <data name="AutomationEngine_DefaultName" xml:space="preserve"><value>Automatyzacja</value></data>
 </root>
