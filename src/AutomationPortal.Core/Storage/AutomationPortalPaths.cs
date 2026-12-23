@@ -220,27 +220,63 @@ public static class StoreFile
 
     /// <summary>
     /// Copies an unparseable file aside (<c>file.corrupt-yyyyMMdd-HHmmss</c>) so a later save can't destroy the only copy.
-    /// False when there is no copy: then the file must not be written.
+    /// The next saves replace <c>file.bak</c> too, so that one is kept as well, whatever it holds (<c>file.kept-backup-yyyyMMdd-HHmmss</c>).
+    /// False when either has no copy: then the file must not be written.
     /// </summary>
-    public static bool Quarantine(string path) => ReadBytes(path) is { Status: StoreReadStatus.Ok } r && KeepCopy(path, r.Bytes!);
+    public static bool Quarantine(string path) => Quarantine(path, out _);
 
-    /// <summary>What a message about a damaged file says about its copy.</summary>
-    internal static string CopyText(bool kept) =>
-        kept ? "A copy was kept next to it." : "A copy couldn't be made, so the file is left untouched and changes to it aren't saved.";
+    /// <param name="keptBackup">The file name of the kept backup. Null when there was none, or only one with the same bytes as a damaged file.</param>
+    internal static bool Quarantine(string path, out string? keptBackup)
+    {
+        keptBackup = null;
+        if (ReadBytes(path) is not { Status: StoreReadStatus.Ok } r || !KeepCopy(path, r.Bytes!)) return false;
+        var bak = ReadBytes(path + ".bak");
+        if (bak.Status == StoreReadStatus.Missing) return true;
+        if (bak.Status != StoreReadStatus.Ok || Keep(path, bak.Bytes!, KeptBackupMark) is not { } copy) return false;
+        if (copy.StartsWith(Path.GetFileName(path) + KeptBackupMark, StringComparison.OrdinalIgnoreCase)) keptBackup = copy;
+        return true;
+    }
+
+    /// <summary>What a message about a damaged file says about its copy, and about the backup that was kept with it.</summary>
+    internal static string CopyText(bool kept, string? keptBackup = null) =>
+        !kept ? "A copy couldn't be made, so the file is left untouched and changes to it aren't saved."
+        : keptBackup is null ? "A copy was kept next to it."
+        : $"A copy was kept next to it, and so was its last backup: {keptBackup}";
+
+    private const string DamagedMark = ".corrupt-";
+    // Neither name ends in .json, so the library and its watcher don't take such a file for one of theirs.
+    private const string KeptBackupMark = ".kept-backup-";
+
+    /// <summary>The backups <see cref="Quarantine(string)"/> kept for this file: only names made here, not others that begin the same.</summary>
+    internal static IReadOnlyList<string> KeptBackups(string path)
+    {
+        var folder = Path.GetDirectoryName(path)!;
+        if (!Directory.Exists(folder)) return [];
+        var start = Path.GetFileName(path) + KeptBackupMark;
+        return Directory.EnumerateFiles(folder, start + "*")
+            .Where(f => System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(f)[start.Length..], @"^[0-9]{8}-[0-9]{6}( \([0-9]+\))?\z"))
+            .Order(StringComparer.OrdinalIgnoreCase).ToList();
+    }
 
     /// <summary>
     /// Writes <paramref name="bytes"/> next to <paramref name="path"/> as <c>file.corrupt-yyyyMMdd-HHmmss</c> (then <c> (2)</c>, <c> (3)</c> ...),
     /// never over an existing file, and checks the copy by reading it back. An earlier copy with the same bytes is enough.
     /// </summary>
-    internal static bool KeepCopy(string path, byte[] bytes)
+    internal static bool KeepCopy(string path, byte[] bytes) => Keep(path, bytes, DamagedMark) is not null;
+
+    /// <summary>The file name of the copy, or of an earlier one of either kind with the same bytes. Null when there is none.</summary>
+    private static string? Keep(string path, byte[] bytes, string mark)
     {
-        try
+        foreach (var known in new[] { mark, mark == DamagedMark ? KeptBackupMark : DamagedMark })
         {
-            foreach (var old in Directory.EnumerateFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + ".corrupt-*"))
-                if (new FileInfo(old).Length == bytes.Length && File.ReadAllBytes(old).AsSpan().SequenceEqual(bytes)) return true;
+            try
+            {
+                foreach (var old in Directory.EnumerateFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + known + "*"))
+                    if (HasBytes(old, bytes)) return Path.GetFileName(old);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* make a new one */ }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* make a new one */ }
-        var stem = path + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
+        var stem = path + mark + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
         for (var n = 1; n < 1000; n++)
         {
             var target = n == 1 ? stem : stem + " (" + n + ")";
@@ -254,14 +290,21 @@ public static class StoreFile
                     fs.Write(bytes);
                     AtomicFile.ToDisk(fs);
                 }
-                if (File.ReadAllBytes(target).AsSpan().SequenceEqual(bytes)) return true;
+                if (File.ReadAllBytes(target).AsSpan().SequenceEqual(bytes)) return Path.GetFileName(target);
             }
             catch (IOException) when (!created && File.Exists(target)) { continue; /* lost a race for the name */ }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             // Only the incomplete copy this call made (CreateNew) is removed.
             if (created) { try { File.Delete(target); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { } }
-            return false;
+            return null;
         }
-        return false;
+        return null;
+    }
+
+    /// <summary>One that can't be read now counts as another file, and the search goes on.</summary>
+    private static bool HasBytes(string file, byte[] bytes)
+    {
+        try { return new FileInfo(file).Length == bytes.Length && File.ReadAllBytes(file).AsSpan().SequenceEqual(bytes); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 }

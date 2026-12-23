@@ -23,6 +23,8 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
     private long _rev;
     private bool _loadedOnce;
     private int _retries;
+    /// <summary>List files that were damaged at the start and couldn't be copied yet. Nothing of them is in memory, so a reload may try the copy again.</summary>
+    private readonly HashSet<string> _notCopied = new(StringComparer.OrdinalIgnoreCase);
     private FileSystemWatcher? _watcher;
     private Timer? _debounce;
     private bool _disposed;
@@ -57,6 +59,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         public readonly Dictionary<Guid, string> FileOf = new();
         public readonly Dictionary<Guid, List<string>> Dups = new();
         public readonly HashSet<string> Unsafe = new(StringComparer.OrdinalIgnoreCase);
+        public readonly HashSet<string> NotCopied = new(StringComparer.OrdinalIgnoreCase);
         public readonly List<string> Errors = new();
         public List<ShortcutFolder>? Folders;
         public List<Automation>? Automations;
@@ -73,8 +76,10 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             long start;
             Dictionary<string, Shortcut> prevByFile;
             bool first;
+            HashSet<string> notCopied;
             lock (Gate)
             {
+                notCopied = new(_notCopied, StringComparer.OrdinalIgnoreCase);
                 start = _rev;
                 first = !_loadedOnce;
                 prevByFile = new(StringComparer.OrdinalIgnoreCase);
@@ -82,7 +87,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                     if (_fileOf.TryGetValue(id, out var f)) prevByFile[f] = s;
             }
 
-            var snap = ReadAll(prevByFile, first);
+            var snap = ReadAll(prevByFile, first, notCopied);
 
             lock (Gate)
             {
@@ -97,6 +102,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
                 if (snap.Automations is not null) AutomationList = snap.Automations;
                 if (snap.Snippets is not null) SnippetList = snap.Snippets;
                 _unsafe.Clear(); foreach (var u in snap.Unsafe) _unsafe.Add(u);
+                _notCopied.Clear(); _notCopied.UnionWith(snap.NotCopied);
                 LoadErrors.Clear();
                 LoadErrors.AddRange(snap.Errors);
                 _loadedOnce = true;
@@ -109,7 +115,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
         return false;
     }
 
-    private Snapshot ReadAll(Dictionary<string, Shortcut> prevByFile, bool first)
+    private Snapshot ReadAll(Dictionary<string, Shortcut> prevByFile, bool first, HashSet<string> notCopied)
     {
         var snap = new Snapshot();
         List<string>? files = null;
@@ -165,15 +171,16 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             }
         }
 
-        snap.Folders = ReadList<ShortcutFolder>(_paths.FoldersFile, snap, first);
-        snap.Automations = ReadList<Automation>(_paths.AutomationsFile, snap, first);
-        snap.Snippets = ReadList<Snippet>(SnippetsFile, snap, first);
+        snap.Folders = ReadList<ShortcutFolder>(_paths.FoldersFile, snap, first, notCopied);
+        snap.Automations = ReadList<Automation>(_paths.AutomationsFile, snap, first, notCopied);
+        snap.Snippets = ReadList<Snippet>(SnippetsFile, snap, first, notCopied);
         return snap;
     }
 
     /// <summary>Null = keep what's in memory (unreadable, or damaged while the app was running).</summary>
-    private static List<T>? ReadList<T>(string file, Snapshot snap, bool first)
+    private static List<T>? ReadList<T>(string file, Snapshot snap, bool first, HashSet<string> notCopied)
     {
+        var waiting = notCopied.Contains(file);
         var r = StoreFile.ReadText(file);
         switch (r.Status)
         {
@@ -181,13 +188,22 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
             case StoreReadStatus.Unreadable:
                 snap.Errors.Add($"{Path.GetFileName(file)}: {r.Error}");
                 snap.Unsafe.Add(file);
+                if (waiting) snap.NotCopied.Add(file);
                 return null;
         }
         try { return AutomationPortalJson.Deserialize<List<T>>(r.Text!) ?? new(); }
         catch (JsonException ex)
         {
             snap.Errors.Add($"{Path.GetFileName(file)}: {ex.Message}");
-            if (first && StoreFile.Quarantine(file)) return new();   // without a copy the file stays as it is
+            if (first || waiting)
+            {
+                if (StoreFile.Quarantine(file, out var backup))
+                {
+                    StoreDiagnostics.Report($"{Path.GetFileName(file)} is damaged. {StoreFile.CopyText(true, backup)}", ex);
+                    return new();
+                }
+                snap.NotCopied.Add(file);   // without a copy the file stays as it is
+            }
             snap.Unsafe.Add(file);
             return null;
         }
@@ -197,6 +213,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IDisposable
 
     private void CheckWritable(string path)
     {
+        if (_notCopied.Contains(path)) ScheduleReload(400);   // tries the copy again, for the next change
         if (_unsafe.Contains(path))
             throw new LibraryException($"Automation Portal couldn't read '{Path.GetFileName(path)}' just now, so it won't change it (that could lose your data). Close anything that has it open and try again in a moment.");
     }

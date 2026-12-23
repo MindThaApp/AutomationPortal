@@ -84,4 +84,142 @@ public sealed class DamagedFileBackupTests : IDisposable
         Assert.NotEmpty(FilesWith(kind, good));
         Assert.NotEmpty(FilesWith(kind, Damaged));
     }
+
+    private string[] KeptBackups(string kind) =>
+        Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!, Path.GetFileName(FileOf(kind)) + ".kept-backup-*");
+
+    private static FileStream Lock(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.None);
+
+    [Theory]
+    [InlineData("secrets")]
+    [InlineData("values")]
+    [InlineData("reminders")]
+    [InlineData("folders")]
+    [InlineData("automations")]
+    [InlineData("snippets")]
+    public void While_the_backup_cannot_be_read_nothing_is_written_and_a_later_save_works(string kind)
+    {
+        var file = FileOf(kind);
+        var good = DamageWithGoodBackup(kind);
+        Opened store;
+        using (Lock(file + ".bak"))
+        {
+            store = Open(kind);
+            Assert.Throws<LibraryException>(() => store.Save("first"));
+            Assert.Equal(Damaged, File.ReadAllBytes(file));
+            Assert.Empty(KeptBackups(kind));
+        }
+        using (store)
+        {
+            Assert.Equal(good, File.ReadAllBytes(file + ".bak"));
+            // The library tries the copy again shortly after a refused change, the others with the change itself.
+            for (var tries = 1; ; tries++)
+            {
+                try { store.Save("second"); break; }
+                catch (LibraryException) when (tries < 10) { Thread.Sleep(1500); }
+            }
+            store.Save("third");
+        }
+        Assert.Equal(good, File.ReadAllBytes(Assert.Single(KeptBackups(kind))));
+        Assert.NotEqual(Damaged, File.ReadAllBytes(file));
+    }
+
+    [Theory]
+    [InlineData("secrets")]
+    [InlineData("values")]
+    [InlineData("reminders")]
+    [InlineData("folders")]
+    [InlineData("automations")]
+    [InlineData("snippets")]
+    public void Reading_the_damaged_file_again_makes_one_copy_only(string kind)
+    {
+        var good = DamageWithGoodBackup(kind);
+        for (var i = 0; i < 3; i++) Open(kind).Dispose();
+        var kept = Assert.Single(KeptBackups(kind));
+        Assert.Equal(good, File.ReadAllBytes(kept));
+        Assert.Single(FilesWith(kind, Damaged).Where(f => f != FileOf(kind)));
+        Assert.DoesNotContain(kept, Directory.GetFiles(Path.GetDirectoryName(kept)!, "*.json"));
+    }
+
+    [Fact]
+    public void Reloading_the_library_makes_no_more_copies()
+    {
+        DamageWithGoodBackup("folders");
+        using var library = new JsonShortcutLibrary(Paths, null, watch: false);
+        library.Reload();
+        library.Reload();
+        Assert.Single(KeptBackups("folders"));
+    }
+
+    [Theory]
+    [InlineData("secrets")]
+    [InlineData("reminders")]
+    [InlineData("folders")]
+    public void A_backup_that_is_the_damaged_file_itself_needs_no_copy_of_its_own(string kind)
+    {
+        DamageWithGoodBackup(kind);
+        File.WriteAllBytes(FileOf(kind) + ".bak", Damaged);
+        using var store = Open(kind);
+        store.Save("first");
+        Assert.Empty(KeptBackups(kind));
+    }
+
+    [Fact]
+    public void A_backup_of_the_keys_that_cannot_be_decrypted_here_is_kept_too()
+    {
+        DamageWithGoodBackup("secrets");
+        byte[] other = [9, 8, 7, 6];
+        File.WriteAllBytes(Paths.SecretsFile + ".bak", other);
+        using var store = Open("secrets");
+        store.Save("first");
+        store.Save("second");
+        Assert.Equal(other, File.ReadAllBytes(Assert.Single(KeptBackups("secrets"))));
+    }
+
+    [Theory]
+    [InlineData("secrets")]
+    [InlineData("values")]
+    [InlineData("reminders")]
+    [InlineData("folders")]
+    [InlineData("automations")]
+    [InlineData("snippets")]
+    public void The_message_names_the_kept_backup(string kind)
+    {
+        DamageWithGoodBackup(kind);
+        // Tests in other classes report here too, so only the lines about this kind of file count.
+        var said = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        void Listen(string message, Exception? ex) => said.Enqueue(message);
+        StoreDiagnostics.Error += Listen;
+        try { Open(kind).Dispose(); }
+        finally { StoreDiagnostics.Error -= Listen; }
+        var name = Path.GetFileName(Assert.Single(KeptBackups(kind)));
+        Assert.Contains(said, m => m.StartsWith(Path.GetFileName(FileOf(kind)), StringComparison.Ordinal) && m.EndsWith(name, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Removing_the_data_takes_the_kept_backups_along_and_leaves_the_keys_with_a_word_about_them()
+    {
+        string[] kinds = ["values", "reminders", "folders", "automations", "snippets"];
+        var good = kinds.ToDictionary(k => k, DamageWithGoodBackup);
+        var keys = DamageWithGoodBackup("secrets");
+        foreach (var kind in kinds.Append("secrets")) Open(kind).Dispose();
+        var names = kinds.ToDictionary(k => k, k => Path.GetFileName(Assert.Single(KeptBackups(k))));
+        var stranger = Paths.RemindersFile + ".kept-backup-mine";
+        File.WriteAllText(stranger, "not the app's");
+
+        var result = DataRemoval.BackupAndRemove(Paths, Path.Combine(_root, "docs"), new DateTime(2026, 12, 5));
+
+        Assert.True(result.Completed);
+        Assert.True(File.Exists(stranger));
+        foreach (var kind in kinds)
+        {
+            Assert.DoesNotContain(names[kind], Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!).Select(Path.GetFileName));
+            var copy = Assert.Single(Directory.GetFiles(result.BackupFolder!, names[kind], SearchOption.AllDirectories));
+            Assert.Equal(good[kind], File.ReadAllBytes(copy));
+        }
+        var left = Assert.Single(KeptBackups("secrets"));
+        Assert.Equal(keys, File.ReadAllBytes(left));
+        Assert.Contains(result.Kept, k => k.Contains(Path.GetFileName(left)));
+        Assert.Empty(Directory.GetFiles(result.BackupFolder!, "secrets.dat*", SearchOption.AllDirectories));
+    }
 }

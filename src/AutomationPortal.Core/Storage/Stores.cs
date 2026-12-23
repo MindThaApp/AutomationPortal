@@ -492,8 +492,8 @@ public sealed class DpapiSecretStore : ISecretStore
         }
         catch (Exception ex) when (ex is CryptographicException or JsonException)
         {
-            var kept = StoreFile.Quarantine(_file);
-            StoreDiagnostics.Report("secrets.dat couldn't be decrypted (a different Windows account?). " + StoreFile.CopyText(kept), ex);
+            var kept = StoreFile.Quarantine(_file, out var backup);
+            StoreDiagnostics.Report("secrets.dat couldn't be decrypted (a different Windows account?). " + StoreFile.CopyText(kept, backup), ex);
             return kept ? new() : null;
         }
     }
@@ -541,8 +541,8 @@ public sealed class JsonKeyValueStore : IKeyValueStore
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
         {
-            _unreadable = !StoreFile.Quarantine(_file);   // without a copy nothing is written, and the next change tries again
-            StoreDiagnostics.Report("saved-values.json is damaged. " + StoreFile.CopyText(!_unreadable), ex);
+            _unreadable = !StoreFile.Quarantine(_file, out var backup);   // without a copy nothing is written, and the next change tries again
+            StoreDiagnostics.Report("saved-values.json is damaged. " + StoreFile.CopyText(!_unreadable, backup), ex);
         }
     }
     public ContentValue? Get(string key) { lock (_gate) return _data.TryGetValue(key, out var v) ? v : null; }
@@ -672,8 +672,8 @@ public sealed class ReminderStore : IReminderService, IDisposable
         try { _items = AutomationPortalJson.Deserialize<List<Reminder>>(r.Text!) ?? new(); }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
         {
-            _unreadable = !StoreFile.Quarantine(_file);   // without a copy nothing is written, and the next change tries again
-            StoreDiagnostics.Report("reminders.json is damaged. " + StoreFile.CopyText(!_unreadable), ex);
+            _unreadable = !StoreFile.Quarantine(_file, out var backup);   // without a copy nothing is written, and the next change tries again
+            StoreDiagnostics.Report("reminders.json is damaged. " + StoreFile.CopyText(!_unreadable, backup), ex);
         }
     }
 

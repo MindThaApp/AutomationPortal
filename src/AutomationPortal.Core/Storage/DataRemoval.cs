@@ -212,7 +212,11 @@ public static class DataRemoval
         var legacy = LegacyFolders(paths, roamingParent ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), localParent ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         var targets = Targets(paths, legacy, kept);
         if (Directory.Exists(paths.LogsFolder)) kept.Add($"The log files in {paths.LogsFolder} were left in place because the app is writing to them. Delete that folder by hand if you want them gone.");
-        if (File.Exists(paths.SecretsFile)) kept.Add("Saved keys (secrets.dat) were not copied or removed. They are encrypted for this PC only; delete the file by hand if you want them gone.");
+        var keys = new List<string>();
+        if (File.Exists(paths.SecretsFile)) keys.Add(Path.GetFileName(paths.SecretsFile));
+        try { keys.AddRange(StoreFile.KeptBackups(paths.SecretsFile).Select(f => Path.GetFileName(f))); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problems.Add($"Couldn't list {paths.RoamingRoot}: {ex.Message}"); }
+        if (keys.Count > 0) kept.Add($"Saved keys ({string.Join(", ", keys)}) were not copied or removed. They are encrypted for this PC only; delete {(keys.Count == 1 ? "the file" : "these files")} by hand if you want them gone.");
 
         // 1. List what exists. Links and junctions are never followed or copied.
         var plan = new List<(string Source, string RelName)>();
@@ -257,7 +261,10 @@ public static class DataRemoval
             }
             else
             {
-                foreach (var (file, rel) in new[] { (path, name), (path + ".bak", name + ".bak") })
+                var files = new List<(string File, string Rel)> { (path, name), (path + ".bak", name + ".bak") };
+                try { files.AddRange(StoreFile.KeptBackups(path).Select(f => (f, Path.Combine(Path.GetDirectoryName(name)!, Path.GetFileName(f))))); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problems.Add($"Couldn't list {Path.GetDirectoryName(path)}: {ex.Message}"); }
+                foreach (var (file, rel) in files)
                 {
                     if (!File.Exists(file)) continue;
                     if (ChainHasLink(file, paths, legacy)) { kept.Add($"{file} is, or sits inside, a link or an unexpected location, so it was left alone."); continue; }
