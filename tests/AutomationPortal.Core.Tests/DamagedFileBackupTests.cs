@@ -85,6 +85,43 @@ public sealed class DamagedFileBackupTests : IDisposable
         Assert.NotEmpty(FilesWith(kind, Damaged));
     }
 
+    [Theory]
+    [InlineData("folders", "[{\"name\":\"\\uD800\"}]")]
+    [InlineData("automations", "[{\"pausedReason\":\"\\uD800\"}]")]
+    [InlineData("snippets", "[{\"text\":\"\\uD800\"}]")]
+    public void Half_an_escaped_character_in_a_library_list_does_not_stop_the_start(string kind, string damaged)
+    {
+        var file = FileOf(kind);
+        var good = DamageWithGoodBackup(kind);
+        File.WriteAllText(file, damaged);
+        var bytes = File.ReadAllBytes(file);
+
+        using var store = Open(kind);
+        Assert.Equal(bytes, File.ReadAllBytes(file));
+        store.Save("first");
+        store.Save("second");
+        Assert.Equal(good, File.ReadAllBytes(Assert.Single(KeptBackups(kind))));
+        Assert.NotEmpty(FilesWith(kind, bytes));
+    }
+
+    [Fact]
+    public void Half_an_escaped_character_in_a_shortcut_file_does_not_stop_the_start()
+    {
+        var fine = new Shortcut { Name = "Fine" };
+        using (var library = new JsonShortcutLibrary(Paths, null, watch: false)) library.Save(fine);
+        var id = Guid.NewGuid();
+        var file = Paths.ShortcutFile(id);
+        File.WriteAllText(file, $"{{\"id\":\"{id}\",\"name\":\"\\uD800\"}}");
+        File.WriteAllText(file + ".bak", "the last good one");
+        var bytes = File.ReadAllBytes(file);
+
+        using var again = new JsonShortcutLibrary(Paths, null, watch: false);
+        Assert.Equal(fine.Id, Assert.Single(again.All).Id);
+        Assert.Contains(Path.GetFileName(file), Assert.Single(again.LoadErrors));
+        Assert.Equal(bytes, File.ReadAllBytes(file));
+        Assert.Equal("the last good one", File.ReadAllText(file + ".bak"));
+    }
+
     private string[] KeptBackups(string kind) =>
         Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!, Path.GetFileName(FileOf(kind)) + ".kept-backup-*");
 
