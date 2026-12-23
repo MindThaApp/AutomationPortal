@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>jego ścieżka jest za długa dla Kosza</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>ścieżka jednego z elementów w środku jest za długa dla Kosza</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>jest zapisany tylko online lub zawiera takie pliki, więc nie może trafić do Kosza na tym komputerze</value>
   </data>

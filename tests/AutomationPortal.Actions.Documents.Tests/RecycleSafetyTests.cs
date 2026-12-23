@@ -154,6 +154,43 @@ public class RecycleSafetyTests
         Assert.Equal("keep", File.ReadAllText(file));
     }
 
+    [Theory]
+    [InlineData(259, false, true)]
+    [InlineData(260, false, false)]
+    [InlineData(257, true, true)]    // a folder is listed as "folder\*"
+    [InlineData(258, true, false)]
+    public async Task AFolderHoldingAPathTooLongForTheShellIsLeftAlone(int length, bool innerIsFolder, bool goes)
+    {
+        using var d = new TempDir();
+        using var host = T.Host();
+        var folder = Path.Combine(d.Path, "photos");
+        var parent = Path.Combine(folder, new string('a', 60));
+        Directory.CreateDirectory(parent);
+        while (parent.Length < 180) Directory.CreateDirectory(parent = Path.Combine(parent, "b"));
+        var inner = Path.Combine(parent, new string('c', length - parent.Length - 1));
+        Assert.Equal(length, inner.Length);
+        if (innerIsFolder) Directory.CreateDirectory(inner); else File.WriteAllText(inner, "keep");
+
+        var asked = 0;
+        await WithBin(true, Roomy, p => { asked++; Remove(p); return ShellRecycle.Outcome.Recycled; }, async () =>
+        {
+            var run = () => T.Run(host, new DeleteFilesAction(), ContentValue.FromItems(new ContentItem[] { new FolderItem(folder) }));
+            if (goes) await run();
+            else Assert.Contains("something in it has a path that is too long for the Recycle Bin", (await Assert.ThrowsAsync<ActionException>(run)).Message);
+        });
+        Assert.Equal(goes ? 1 : 0, asked);
+        Assert.Equal(!goes, File.Exists(inner) || Directory.Exists(inner));
+    }
+
+    [Theory]
+    [InlineData(@"C:\a\b.txt", false, 10)]
+    [InlineData(@"\\?\C:\a\b.txt", false, 10)]
+    [InlineData(@"\\?\UNC\pc\share\b.txt", false, 16)]   // \\pc\share\b.txt
+    [InlineData(@"C:\a\b\", true, 8)]                      // C:\a\b\*
+    [InlineData(@"\\?\C:\a\b", true, 8)]
+    public void APathIsMeasuredAsTheShellSeesIt(string path, bool folder, int expected) =>
+        Assert.Equal(expected, RecycleBin.ShellLength(path, folder));
+
     // ---- Replacing --------------------------------------------------------------------------
 
     [Theory]

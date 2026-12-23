@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>เส้นทางยาวเกินกว่าจะใส่ในถังขยะ</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>เส้นทางของรายการที่อยู่ข้างในยาวเกินกว่าจะใส่ในถังขยะ</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>จัดเก็บไว้ทางออนไลน์เท่านั้นหรือมีไฟล์แบบนั้นอยู่ข้างใน จึงไปที่ถังขยะของพีซีเครื่องนี้ไม่ได้</value>
   </data>

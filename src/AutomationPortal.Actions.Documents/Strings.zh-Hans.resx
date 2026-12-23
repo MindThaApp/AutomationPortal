@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>它的路径对回收站来说太长</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>其中某个项目的路径对回收站来说太长</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>它仅联机存储，或包含此类文件，因此无法移到这台电脑的回收站</value>
   </data>

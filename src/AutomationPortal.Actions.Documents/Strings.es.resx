@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>su ruta es demasiado larga para la Papelera de reciclaje</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>algo de lo que contiene tiene una ruta demasiado larga para la Papelera de reciclaje</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>está guardado solo en línea o contiene archivos que lo están, así que no puede ir a la Papelera de reciclaje de este PC</value>
   </data>

@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>dess sökväg är för lång för papperskorgen</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>sökvägen till något i den är för lång för papperskorgen</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>den finns bara online eller innehåller sådana filer, så den kan inte hamna i papperskorgen på den här datorn</value>
   </data>

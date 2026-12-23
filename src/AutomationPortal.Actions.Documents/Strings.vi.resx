@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>đường dẫn của nó quá dài đối với Thùng rác</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>đường dẫn của một mục bên trong nó quá dài đối với Thùng rác</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>nó chỉ được lưu trực tuyến hoặc chứa các tệp như vậy, nên không thể vào Thùng rác trên PC này</value>
   </data>

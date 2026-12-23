@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>его путь слишком длинный для корзины</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>путь к одному из вложенных элементов слишком длинный для корзины</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>он хранится только в сети или содержит такие файлы, поэтому не может попасть в корзину этого компьютера</value>
   </data>

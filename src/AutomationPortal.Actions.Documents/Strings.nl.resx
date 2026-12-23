@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>het pad is te lang voor de prullenbak</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>het pad van iets erin is te lang voor de prullenbak</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>het staat alleen online of bevat zulke bestanden, dus het kan niet naar de prullenbak op deze pc</value>
   </data>

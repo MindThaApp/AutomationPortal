@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>son chemin est trop long pour la Corbeille</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>un élément qu'il contient a un chemin trop long pour la Corbeille</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>il est stocké uniquement en ligne, ou contient des fichiers qui le sont, il ne peut donc pas aller dans la Corbeille de ce PC</value>
   </data>

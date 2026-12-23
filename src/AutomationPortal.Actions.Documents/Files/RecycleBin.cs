@@ -83,10 +83,21 @@ internal static class RecycleBin
 
     // ---- Will it certainly go to the Recycle Bin? ----
 
-    internal enum BinCheck { Fits, NoBin, DeletesRightAway, TooBig, Unknown, PathTooLong, OnlineOnly }
+    internal enum BinCheck { Fits, NoBin, DeletesRightAway, TooBig, Unknown, PathTooLong, PathInsideTooLong, OnlineOnly }
 
-    /// <summary>The longest path the shell can send to the Recycle Bin.</summary>
+    /// <summary>The longest path the shell can send to the Recycle Bin: MAX_PATH (260) without the closing null character.</summary>
     internal const int MaxShellPath = 259;
+
+    /// <summary>
+    /// How long a full path is for the shell: from the drive ("C:\") on, without a \\?\ in front. A folder counts with the "\*"
+    /// that is added to list what is in it.
+    /// </summary>
+    internal static int ShellLength(string fullPath, bool folder)
+    {
+        var length = ShellPath(fullPath).Length + (folder ? 2 : 0);
+        return fullPath.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase) ? length - 6
+            : fullPath.StartsWith(@"\\?\", StringComparison.Ordinal) ? length - 4 : length;
+    }
 
     /// <summary>The bin of one drive: whether it deletes right away, and how big it may grow. Null when it can't be told.</summary>
     internal readonly record struct BinSettings(bool? DeletesRightAway, long? CapacityBytes);
@@ -98,11 +109,11 @@ internal static class RecycleBin
         if (!DriveHasBin(path)) return BinCheck.NoBin;
         if (ShellPath(path).Length > MaxShellPath) return BinCheck.PathTooLong;
         var settings = (TestBinSettings.Value ?? ReadBinSettings)(path);
-        var onlineOnly = false;
+        BinCheck? refused = null;
         long? size = settings is not { DeletesRightAway: false, CapacityBytes: { } capacity } ? null
             : !File.Exists(path) && (!lookInside || !Directory.Exists(path)) ? 0
-            : ItemSize(path, capacity, out onlineOnly);
-        return onlineOnly ? BinCheck.OnlineOnly : Check(true, settings, size);
+            : ItemSize(path, capacity, out refused);
+        return refused ?? Check(true, settings, size);
     }
 
     /// <summary>Why the item must be left alone, as a phrase; null when it fits.</summary>
@@ -113,6 +124,7 @@ internal static class RecycleBin
         BinCheck.DeletesRightAway => Strings.Get("RecycleBin_Message_TheRecycleBinOn"),
         BinCheck.TooBig => Strings.Get("RecycleBin_Message_ItIsTooBig"),
         BinCheck.PathTooLong => Strings.Get("RecycleBin_Message_PathTooLong"),
+        BinCheck.PathInsideTooLong => Strings.Get("RecycleBin_Message_PathInsideTooLong"),
         BinCheck.OnlineOnly => Strings.Get("RecycleBin_Message_OnlineOnly"),
         _ => Strings.Get("RecycleBin_Message_AutomationPortalCouldnT"),
     };
@@ -137,36 +149,43 @@ internal static class RecycleBin
     /// junctions only as themselves (they go to the bin as they are). Stops early once past <paramref name="stopAbove"/>.
     /// Null when part of it can't be read.
     /// </summary>
-    /// <param name="onlineOnly">
-    /// True when it is, or holds, a file whose contents are only in the cloud (a OneDrive placeholder). Deleting one takes it off
-    /// this PC without anything to put in the bin here. It then stops counting.
+    /// <param name="refused">
+    /// Set when something found on the way rules out the bin; it then stops counting. <see cref="BinCheck.OnlineOnly"/>: it is, or
+    /// holds, a file whose contents are only in the cloud (a OneDrive placeholder), and deleting one takes it off this PC without
+    /// anything to put in the bin here. <see cref="BinCheck.PathTooLong"/> and <see cref="BinCheck.PathInsideTooLong"/>: the shell
+    /// can't handle its path, or that of something in it.
     /// </param>
-    internal static long? ItemSize(string path, long stopAbove, out bool onlineOnly)
+    internal static long? ItemSize(string path, long stopAbove, out BinCheck? refused)
     {
-        onlineOnly = false;
+        refused = null;
         try
         {
             var attributes = File.GetAttributes(path);   // throws when it is gone
             FileSystemInfo item = attributes.HasFlag(FileAttributes.Directory) ? new DirectoryInfo(path) : new FileInfo(path);
             long total = 0;
             var folders = new Stack<DirectoryInfo>();
-            if (!Add(item, ref onlineOnly)) return null;
+            if (!Add(item, ref refused)) return null;
             var options = new EnumerationOptions { RecurseSubdirectories = false, IgnoreInaccessible = false, AttributesToSkip = 0, ReturnSpecialDirectories = false };
             while (folders.Count > 0)
             {
                 foreach (var entry in folders.Pop().EnumerateFileSystemInfos("*", options))
                 {
-                    if (!Add(entry, ref onlineOnly)) return null;
+                    if (!Add(entry, ref refused)) return null;
                     if (total > stopAbove) return total;
                 }
             }
             return total;
 
-            bool Add(FileSystemInfo entry, ref bool online)
+            bool Add(FileSystemInfo entry, ref BinCheck? no)
             {
+                if (ShellLength(entry.FullName, entry is DirectoryInfo) > MaxShellPath)
+                {
+                    no = ReferenceEquals(entry, item) ? BinCheck.PathTooLong : BinCheck.PathInsideTooLong;
+                    return false;
+                }
                 // A OneDrive file on this PC is a reparse point too, but no link: it counts with its real size.
                 if (entry.Attributes.HasFlag(FileAttributes.ReparsePoint) && entry.LinkTarget is not null) { total += Cluster; return true; }
-                if ((entry.Attributes & NotOnThisPc) != 0) { online = true; return false; }
+                if ((entry.Attributes & NotOnThisPc) != 0) { no = BinCheck.OnlineOnly; return false; }
                 if (entry is DirectoryInfo dir) { total += Cluster; folders.Push(dir); }
                 else total += RoundUp(((FileInfo)entry).Length);
                 return true;

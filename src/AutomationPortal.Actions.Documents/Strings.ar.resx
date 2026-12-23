@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>مساره أطول من أن تقبله سلة المحذوفات</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>مسار أحد العناصر الموجودة بداخله أطول من أن تقبله سلة المحذوفات</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>مخزَّن على الإنترنت فقط أو يحتوي على ملفات كذلك، لذلك لا يمكن إرساله إلى سلة المحذوفات على هذا الكمبيوتر</value>
   </data>

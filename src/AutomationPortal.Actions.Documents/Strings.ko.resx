@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>경로가 너무 길어 휴지통에 넣을 수 없습니다</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>안에 있는 항목의 경로가 너무 길어 휴지통에 넣을 수 없습니다</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>온라인에만 저장되어 있거나 그런 파일이 들어 있어 이 PC의 휴지통에 넣을 수 없습니다</value>
   </data>

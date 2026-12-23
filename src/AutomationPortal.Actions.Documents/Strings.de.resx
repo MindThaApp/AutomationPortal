@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>der Pfad ist zu lang für den Papierkorb</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>etwas darin hat einen Pfad, der zu lang für den Papierkorb ist</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>es ist nur online gespeichert oder enthält solche Dateien, daher kann es nicht in den Papierkorb dieses PCs</value>
   </data>

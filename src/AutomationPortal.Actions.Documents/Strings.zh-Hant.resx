@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>它的路徑太長，放不進資源回收筒</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>其中某個項目的路徑太長，放不進資源回收筒</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>它只儲存在線上，或包含這類檔案，因此無法移到這台電腦的資源回收筒</value>
   </data>

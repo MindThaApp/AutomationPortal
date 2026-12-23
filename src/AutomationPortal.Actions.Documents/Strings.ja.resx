@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>パスが長すぎてごみ箱に入れられないため</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>中にある項目のパスが長すぎてごみ箱に入れられないため</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>オンラインにのみ保存されているか、そのようなファイルを含んでおり、この PC のごみ箱に入れられないため</value>
   </data>

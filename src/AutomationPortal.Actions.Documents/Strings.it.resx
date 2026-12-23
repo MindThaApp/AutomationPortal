@@ -1578,6 +1578,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>il percorso è troppo lungo per il Cestino</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>un elemento al suo interno ha un percorso troppo lungo per il Cestino</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>è archiviato solo online o contiene file che lo sono, quindi non può andare nel Cestino di questo PC</value>
   </data>

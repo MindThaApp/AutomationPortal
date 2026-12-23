@@ -1570,6 +1570,9 @@
   <data name="RecycleBin_Message_PathTooLong" xml:space="preserve">
     <value>इसका पथ रीसायकल बिन के लिए बहुत लंबा है</value>
   </data>
+  <data name="RecycleBin_Message_PathInsideTooLong" xml:space="preserve">
+    <value>इसके अंदर की किसी चीज़ का पथ रीसायकल बिन के लिए बहुत लंबा है</value>
+  </data>
   <data name="RecycleBin_Message_OnlineOnly" xml:space="preserve">
     <value>यह केवल ऑनलाइन रखी है या इसमें ऐसी फ़ाइलें हैं, इसलिए यह इस PC के रीसायकल बिन में नहीं जा सकती</value>
   </data>
