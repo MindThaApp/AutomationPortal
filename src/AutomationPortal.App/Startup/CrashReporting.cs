@@ -1,6 +1,6 @@
-using System.Net.Http;
 using System.Reflection;
 using AutomationPortal.Core;
+using CrashPrivacy;
 using Sentry;
 using Sentry.Protocol;
 
@@ -20,7 +20,6 @@ internal sealed class CrashReporting : IDisposable
     private readonly object _gate = new();
     private readonly CrashReportRedactor _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
     private readonly bool _blocked;
-    private readonly Func<HttpMessageHandler> _network;
     private readonly Action<SentryOptions>? _adjust;
     private IDisposable? _sdk;
     // Only held for a moment, unlike _gate, which Apply holds while the SDK starts or stops. Guards the three fields below.
@@ -29,12 +28,10 @@ internal sealed class CrashReporting : IDisposable
     private CrashSendGate? _open;   // the send block of the SDK that is starting or running; null once reports were switched off
     private Task _applyTask = Task.CompletedTask;
 
-    /// <param name="network">What really sends; tests put a stand-in here.</param>
-    /// <param name="adjust">Changes the SDK options last; for tests.</param>
-    internal CrashReporting(bool blocked, Func<HttpMessageHandler>? network = null, Action<SentryOptions>? adjust = null)
+    /// <param name="adjust">Changes the SDK options just before the send block goes in; tests put a stand-in for the network here.</param>
+    internal CrashReporting(bool blocked, Action<SentryOptions>? adjust = null)
     {
         _blocked = blocked;
-        _network = network ?? (static () => new HttpClientHandler());
         _adjust = adjust;
     }
 
@@ -97,7 +94,7 @@ internal sealed class CrashReporting : IDisposable
             {
                 if (!_wanted) return;   // switched off just now; the Apply that follows it stops the SDK
                 if (_sdk is not null && _open is not null) return;
-                gate = _open = new CrashSendGate(_network());   // known before the SDK starts, so switching off meanwhile closes it too
+                gate = _open = new CrashSendGate();   // known before the SDK starts, so switching off meanwhile closes it too
             }
 
             // Off and on again: the running SDK's block is closed for good, so it could never send again.
@@ -127,8 +124,8 @@ internal sealed class CrashReporting : IDisposable
     private IDisposable Start(CrashSendGate gate) => SentrySdk.Init(options =>
     {
         Configure(options);
-        options.CreateHttpMessageHandler = () => gate;
         _adjust?.Invoke(options);
+        gate.Attach(options);   // always last: it wraps what the options send with
     });
 
     internal void Configure(SentryOptions options)

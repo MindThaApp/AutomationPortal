@@ -15,8 +15,9 @@ public class CrashSdkCollection { }
 [Collection("crash-sdk")]
 public sealed class CrashReportingSwitchTests
 {
-    private static CrashReporting Reporter(HttpMessageHandler network, Action? whileStarting = null) => new(blocked: false, () => network, options =>
+    private static CrashReporting Reporter(HttpMessageHandler network, Action? whileStarting = null) => new(blocked: false, options =>
     {
+        options.CreateHttpMessageHandler = () => network;
         options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
         whileStarting?.Invoke();
     });
@@ -86,8 +87,10 @@ public sealed class CrashReportingSwitchTests
         var second = new FakeSender();
         var starts = 0;
         CrashReporting? reporter = null;
-        reporter = new CrashReporting(blocked: false, () => starts == 0 ? first : second, options =>
+        reporter = new CrashReporting(blocked: false, options =>
         {
+            var network = starts == 0 ? first : second;
+            options.CreateHttpMessageHandler = () => network;
             options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
             if (starts++ > 0) return;
             reporter!.SetWanted(false);
@@ -107,8 +110,11 @@ public sealed class CrashReportingSwitchTests
     [Fact]
     public async Task Off_and_quickly_on_again_sends_new_reports()
     {
-        using var reporter = new CrashReporting(blocked: false, () => _latest = new FakeSender(),
-            options => options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1");
+        using var reporter = new CrashReporting(blocked: false, options =>
+        {
+            options.Dsn = "https://0123456789abcdef0123456789abcdef@example.invalid/1";
+            options.CreateHttpMessageHandler = () => _latest = new FakeSender();
+        });
         reporter.Update(true);
         await Ready(reporter);
         reporter.Update(false);
