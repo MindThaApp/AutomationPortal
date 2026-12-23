@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Файл настроек отсутствовал, поэтому настройки взяты из резервной копии. Последнее изменение могло не сохраниться.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Файл настроек был повреждён, поэтому настройки взяты из резервной копии. Последнее изменение могло не сохраниться.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Файл настроек повреждён, поэтому настройки взяты из резервной копии. Повреждённый файл не удалось скопировать, и он оставлен без изменений: ваши изменения действуют до закрытия приложения, но не сохраняются. Приложение повторяет попытку при каждом изменении.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Здравствуйте! Давайте возьмём на себя рутину.</value>
   </data>

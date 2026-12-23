@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Het instellingenbestand ontbrak, dus je instellingen komen uit de back-up. Je laatste wijziging ontbreekt mogelijk.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Het instellingenbestand was beschadigd, dus je instellingen komen uit de back-up. Je laatste wijziging ontbreekt mogelijk.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Het instellingenbestand is beschadigd, dus je instellingen komen uit de back-up. Het beschadigde bestand kon niet worden gekopieerd en is ongewijzigd gelaten: je wijzigingen gelden totdat je de app sluit, maar worden niet opgeslagen. De app probeert het bij elke wijziging opnieuw.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hallo! Laten we de saaie dingen voor je doen.</value>
   </data>

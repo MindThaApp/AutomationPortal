@@ -865,6 +865,8 @@
   <data name="SettingsPage_File_NotSaved" xml:space="preserve"><value>The settings file is damaged and couldn't be copied, so it was left as it is. Your changes count until you close the app, but they aren't saved. The app tries again with each change.</value></data>
   <data name="SettingsPage_File_CopyFailed" xml:space="preserve"><value>the settings file is damaged and couldn't be copied</value></data>
   <data name="SettingsPage_File_FromBackup" xml:space="preserve"><value>The settings file was missing, so your settings come from the backup. The last change you made may be missing.</value></data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve"><value>The settings file was damaged, so your settings come from the backup. The last change you made may be missing.</value></data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve"><value>The settings file is damaged, so your settings come from the backup. The damaged file couldn't be copied and was left as it is: your changes count until you close the app, but they aren't saved. The app tries again with each change.</value></data>
   <data name="Welcome2_HelloTitle" xml:space="preserve"><value>Hello! Let's do the boring bits for you.</value></data>
   <data name="Welcome2_HelloBody" xml:space="preserve"><value>Automation Portal turns small jobs into one click or one hotkey: tidy a folder, check the weather, jot a note, rename a batch of files.</value></data>
   <data name="Welcome2_HelloHint" xml:space="preserve"><value>It takes about a minute. Skip any time.</value></data>

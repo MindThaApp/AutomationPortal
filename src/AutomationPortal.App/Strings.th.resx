@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>ไฟล์การตั้งค่าหายไป การตั้งค่าของคุณจึงมาจากข้อมูลสำรอง การเปลี่ยนแปลงล่าสุดของคุณอาจหายไป</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าเสียหาย การตั้งค่าของคุณจึงมาจากข้อมูลสำรอง การเปลี่ยนแปลงล่าสุดของคุณอาจหายไป</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าเสียหาย การตั้งค่าของคุณจึงมาจากข้อมูลสำรอง ไฟล์ที่เสียหายคัดลอกไม่ได้จึงปล่อยไว้ตามเดิม การเปลี่ยนแปลงของคุณมีผลจนกว่าคุณจะปิดแอป แต่จะไม่ถูกบันทึก แอปจะลองอีกครั้งทุกครั้งที่มีการเปลี่ยนแปลง</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>สวัสดี! มาจัดการเรื่องน่าเบื่อให้คุณกันเถอะ</value>
   </data>

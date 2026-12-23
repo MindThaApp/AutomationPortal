@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Brakowało pliku ustawień, więc ustawienia pochodzą z kopii zapasowej. Może brakować ostatniej zmiany.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Plik ustawień był uszkodzony, więc ustawienia pochodzą z kopii zapasowej. Może brakować ostatniej zmiany.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Plik ustawień jest uszkodzony, więc ustawienia pochodzą z kopii zapasowej. Uszkodzonego pliku nie udało się skopiować i pozostał bez zmian: Twoje zmiany obowiązują do zamknięcia aplikacji, ale nie są zapisywane. Aplikacja próbuje ponownie przy każdej zmianie.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Witaj! Zajmiemy się za Ciebie nudnymi sprawami.</value>
   </data>

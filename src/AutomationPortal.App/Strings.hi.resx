@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल मौजूद नहीं थी, इसलिए आपकी सेटिंग्स बैकअप से ली गई हैं। हो सकता है कि आपका आखिरी बदलाव शामिल न हो।</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>सेटिंग्स फ़ाइल क्षतिग्रस्त थी, इसलिए आपकी सेटिंग्स बैकअप से ली गई हैं। हो सकता है कि आपका आखिरी बदलाव शामिल न हो।</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>सेटिंग्स फ़ाइल क्षतिग्रस्त है, इसलिए आपकी सेटिंग्स बैकअप से ली गई हैं। क्षतिग्रस्त फ़ाइल की कॉपी नहीं बन सकी और उसे वैसा ही छोड़ दिया गया है: आपके बदलाव ऐप बंद करने तक लागू रहेंगे, लेकिन वे सहेजे नहीं जाते। हर बदलाव पर ऐप फिर कोशिश करता है।</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>नमस्ते! उबाऊ हिस्से आपके लिए हम करते हैं।</value>
   </data>

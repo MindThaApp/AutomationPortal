@@ -110,7 +110,11 @@ public sealed partial class AppHost : IDisposable
 
         UiThread = new DispatcherUiThread(Dispatcher);
         Settings = new JsonSettingsStore(basePaths);
-        if (Settings.Current.FileNotice == SettingsFileNotice.FromBackup) StoreDiagnostics.Report(Logic.SettingsFileLine.For(SettingsFileNotice.FromBackup)!);
+        if (Settings.Current.FileNotice is SettingsFileNotice.FromBackup or SettingsFileNotice.DamagedFromBackup or SettingsFileNotice.NotSavedFromBackup)
+        {
+            if (Settings is JsonSettingsStore { LoadError: { } detail }) AppLog.Write("Storage: " + detail);
+            StoreDiagnostics.Report(Logic.SettingsFileLine.For(Settings.Current.FileNotice)!);
+        }
         Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);

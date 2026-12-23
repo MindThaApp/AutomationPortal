@@ -9,6 +9,8 @@ public static class SettingsFileLine
     {
         SettingsFileNotice.NotSaved => Strings.Get("SettingsPage_File_NotSaved"),
         SettingsFileNotice.FromBackup => Strings.Get("SettingsPage_File_FromBackup"),
+        SettingsFileNotice.DamagedFromBackup => Strings.Get("SettingsPage_File_DamagedFromBackup"),
+        SettingsFileNotice.NotSavedFromBackup => Strings.Get("SettingsPage_File_NotSavedFromBackup"),
         _ => null,
     };
 }

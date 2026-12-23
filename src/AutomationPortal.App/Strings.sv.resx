@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Inställningsfilen saknades, så dina inställningar kommer från säkerhetskopian. Din senaste ändring kan saknas.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Inställningsfilen var skadad, så dina inställningar kommer från säkerhetskopian. Din senaste ändring kan saknas.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Inställningsfilen är skadad, så dina inställningar kommer från säkerhetskopian. Den skadade filen kunde inte kopieras och har lämnats som den är: dina ändringar gäller tills du stänger appen, men de sparas inte. Appen försöker igen vid varje ändring.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Hej! Låt oss ta hand om de tråkiga delarna åt dig.</value>
   </data>

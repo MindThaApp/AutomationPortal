@@ -466,3 +466,5 @@ AutomationPortal.Core.SettingsFileNotice.None = 0 -> AutomationPortal.Core.Setti
 AutomationPortal.Core.SettingsFileNotice.NotSaved = 1 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.SettingsFileNotice.FromBackup = 2 -> AutomationPortal.Core.SettingsFileNotice
 AutomationPortal.Core.JsonSettingsStore.ChangesAreSaved.get -> bool
+AutomationPortal.Core.SettingsFileNotice.DamagedFromBackup = 3 -> AutomationPortal.Core.SettingsFileNotice
+AutomationPortal.Core.SettingsFileNotice.NotSavedFromBackup = 4 -> AutomationPortal.Core.SettingsFileNotice

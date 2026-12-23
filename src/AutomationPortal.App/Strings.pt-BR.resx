@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>O arquivo de configurações estava ausente, por isso suas configurações vêm do backup. Sua última alteração pode estar faltando.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>O arquivo de configurações estava danificado, por isso suas configurações vêm do backup. Sua última alteração pode estar faltando.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>O arquivo de configurações está danificado, por isso suas configurações vêm do backup. O arquivo danificado não pôde ser copiado e foi deixado como está: suas alterações valem até você fechar o app, mas não são salvas. O app tenta novamente a cada alteração.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Olá! Vamos cuidar das partes chatas para você.</value>
   </data>

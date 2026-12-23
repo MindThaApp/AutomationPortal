@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>El archivo de ajustes no existía, así que tus ajustes vienen de la copia de seguridad. Puede que falte tu último cambio.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>El archivo de ajustes estaba dañado, así que tus ajustes vienen de la copia de seguridad. Puede que falte tu último cambio.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>El archivo de ajustes está dañado, así que tus ajustes vienen de la copia de seguridad. El archivo dañado no se pudo copiar y se dejó como está: tus cambios valen hasta que cierres la app, pero no se guardan. La app lo intenta de nuevo con cada cambio.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>¡Hola! Nos encargamos de lo aburrido por usted.</value>
   </data>

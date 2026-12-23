@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Tệp cài đặt bị thiếu nên cài đặt của bạn được lấy từ bản sao lưu. Thay đổi gần nhất của bạn có thể không có.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Tệp cài đặt bị hỏng nên cài đặt của bạn được lấy từ bản sao lưu. Thay đổi gần nhất của bạn có thể không có.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Tệp cài đặt bị hỏng nên cài đặt của bạn được lấy từ bản sao lưu. Tệp hỏng không sao chép được nên được giữ nguyên: các thay đổi của bạn có hiệu lực cho đến khi bạn đóng ứng dụng, nhưng không được lưu. Ứng dụng thử lại mỗi khi có thay đổi.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Xin chào! Hãy để chúng tôi lo những việc nhàm chán cho bạn.</value>
   </data>

@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>設定ファイルが見つからなかったため、設定はバックアップから読み込まれました。最後の変更が含まれていない可能性があります。</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>設定ファイルが破損していたため、設定はバックアップから読み込まれました。最後の変更が含まれていない可能性があります。</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>設定ファイルが破損しているため、設定はバックアップから読み込まれました。破損したファイルはコピーできなかったため、そのまま残しています。変更はアプリを閉じるまで有効ですが、保存されません。変更のたびにアプリが再試行します。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>こんにちは! 面倒な作業はおまかせください。</value>
   </data>

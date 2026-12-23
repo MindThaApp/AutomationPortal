@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Le fichier de paramètres était absent ; vos paramètres proviennent donc de la sauvegarde. Votre dernière modification peut manquer.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Le fichier de paramètres était endommagé ; vos paramètres proviennent donc de la sauvegarde. Votre dernière modification peut manquer.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Le fichier de paramètres est endommagé ; vos paramètres proviennent donc de la sauvegarde. Le fichier endommagé n’a pas pu être copié et a été laissé tel quel : vos modifications s’appliquent jusqu’à la fermeture de l’app, mais elles ne sont pas enregistrées. L’app réessaie à chaque modification.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Bonjour ! Laissez-nous faire les tâches ennuyeuses.</value>
   </data>

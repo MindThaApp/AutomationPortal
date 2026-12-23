@@ -82,7 +82,7 @@ public sealed class WelcomeFlow
         SaveCrashChoice(on, v =>
         {
             settings.Update(s => s.SendCrashReports = v);
-            if (settings.Current.FileNotice == SettingsFileNotice.NotSaved) throw new IOException(Strings.Get("SettingsPage_File_CopyFailed"));
+            if (settings.Current.FileNotice is SettingsFileNotice.NotSaved or SettingsFileNotice.NotSavedFromBackup) throw new IOException(Strings.Get("SettingsPage_File_CopyFailed"));
         }, applyToReporter, saveFailed);
     }
 

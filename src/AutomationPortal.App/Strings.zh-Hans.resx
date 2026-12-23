@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>设置文件缺失，因此你的设置来自备份。你最近一次的更改可能不在其中。</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>设置文件已损坏，因此你的设置来自备份。你最近一次的更改可能不在其中。</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>设置文件已损坏，因此你的设置来自备份。损坏的文件无法复制，因此保持原样：你的更改在关闭应用前有效，但不会保存。每次更改时应用都会重试。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！枯燥的事交给我们来做。</value>
   </data>

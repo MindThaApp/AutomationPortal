@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>設定檔遺失，因此您的設定來自備份。您最近一次的變更可能不在其中。</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>設定檔已損毀，因此您的設定來自備份。您最近一次的變更可能不在其中。</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>設定檔已損毀，因此您的設定來自備份。損毀的檔案無法複製，因此保持原狀：您的變更在關閉應用程式前有效，但不會儲存。每次變更時應用程式都會重試。</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>你好！讓我們替你處理那些無聊的事。</value>
   </data>

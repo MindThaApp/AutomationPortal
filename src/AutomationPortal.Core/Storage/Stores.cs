@@ -59,6 +59,12 @@ public sealed class JsonSettingsStore : ISettingsStore
             if (bak.Status == StoreReadStatus.Ok)
             {
                 var last = FromBackup(bak);
+                if (last is null)
+                {
+                    LoadError = "settings.json is missing and settings.json.bak is damaged. Defaults are used.";
+                    StoreDiagnostics.Report(LoadError);
+                    last = ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
+                }
                 _found = Found.Usable;
                 _mainIsGood = false;
                 _unreadable = false;
@@ -68,7 +74,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         _found = Found.Usable;
         _mainIsGood = r.Status == StoreReadStatus.Ok;
         var settings = Interpret(r, atStart);
-        _unreadable = settings.FileNotice == SettingsFileNotice.NotSaved;   // only now: had anything above failed, the next save would write the defaults over the real file
+        _unreadable = _found == Found.Locked || HasNoCopy(settings);   // only now: had anything above failed, the next save would write the defaults over the real file
         return settings;
     }
 
@@ -82,17 +88,12 @@ public sealed class JsonSettingsStore : ISettingsStore
     }
 
     /// <summary>
-    /// settings.json is gone, but its .bak says this isn't a first run: go on from the settings before the last change. That change may have
-    /// been the choice for crash reports, so they are off until the user chooses again.
+    /// settings.json is gone or damaged, but its .bak still has the settings before the last change: go on from those. That change may have
+    /// been the choice for crash reports, so they are off until the user chooses again. Null when the .bak is damaged too.
     /// </summary>
-    private AppSettings FromBackup(StoreRead bak)
+    private static AppSettings? FromBackup(StoreRead bak)
     {
-        if (Parse(bak.Text!) is not { } last)
-        {
-            LoadError = "settings.json is missing and settings.json.bak is damaged. Defaults are used.";
-            StoreDiagnostics.Report(LoadError);
-            return ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
-        }
+        if (Parse(bak.Text!) is not { } last) return null;
         Migrate(last);
         last.CrashReportsChoice = false;
         last.CrashChoiceLost = true;
@@ -100,6 +101,9 @@ public sealed class JsonSettingsStore : ISettingsStore
         last.FileNotice = SettingsFileNotice.FromBackup;
         return last;
     }
+
+    /// <summary>settings.json is damaged and there is no copy of it yet, so it must not be written.</summary>
+    private static bool HasNoCopy(AppSettings s) => s.FileNotice is SettingsFileNotice.NotSaved or SettingsFileNotice.NotSavedFromBackup;
 
     /// <summary>Null when the text holds no settings.</summary>
     private static AppSettings? Parse(string text)
@@ -183,7 +187,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                         loaded.CrashReportsChoice = false;
                         loaded.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
                     }
-                    if (Migrate(loaded) && loaded.FileNotice != SettingsFileNotice.NotSaved)
+                    if (Migrate(loaded) && !HasNoCopy(loaded))
                     {
                         // Not saved now is fine: the next save takes it along. A file that others are reading gives the second error.
                         try { Save(loaded); }
@@ -193,6 +197,15 @@ public sealed class JsonSettingsStore : ISettingsStore
                 }
                 catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
                 {
+                    var bak = Read(BackupFile, atStart);
+                    if (bak.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json is damaged and settings.json.bak", bak);
+                    if (bak.Status == StoreReadStatus.Ok && FromBackup(bak) is { } last)
+                    {
+                        // Not reported here: the app tells the user in one line, from FileNotice.
+                        LoadError = $"settings.json is damaged ({ex.Message}). The settings come from settings.json.bak. " + KeepDamaged(r, last);
+                        last.FileNotice = HasNoCopy(last) ? SettingsFileNotice.NotSavedFromBackup : SettingsFileNotice.DamagedFromBackup;
+                        return last;
+                    }
                     var defaults = ChoiceUnknown(CrashChoiceProblem.DamagedOrMissing);
                     LoadError = $"settings.json is damaged ({ex.Message}). Defaults are used. " + KeepDamaged(r, defaults);
                     StoreDiagnostics.Report(LoadError, ex);
@@ -237,9 +250,13 @@ public sealed class JsonSettingsStore : ISettingsStore
             if (_unreadable)
             {
                 // The real file may hold the library location and more; only write once we have actually read it.
-                var noCopy = _current.FileNotice == SettingsFileNotice.NotSaved;
+                var noCopy = HasNoCopy(_current);
                 var again = Load(atStart: false);
-                if (noCopy && _found == Found.Damaged) _current.FileNotice = again.FileNotice;   // the same damaged file: what was changed since the start stays
+                if (noCopy && _found == Found.Damaged)
+                {
+                    // The same damaged file: what was changed since the start stays.
+                    if (!_unreadable) _current.FileNotice = _current.FileNotice == SettingsFileNotice.NotSavedFromBackup ? SettingsFileNotice.DamagedFromBackup : SettingsFileNotice.None;
+                }
                 else if (_found != Found.Locked)
                 {
                     again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;   // reports stay off until the next start

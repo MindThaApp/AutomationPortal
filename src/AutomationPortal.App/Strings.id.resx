@@ -2526,6 +2526,12 @@
   <data name="SettingsPage_File_FromBackup" xml:space="preserve">
     <value>Berkas pengaturan tidak ada, jadi pengaturan Anda diambil dari cadangan. Perubahan terakhir Anda mungkin tidak ada.</value>
   </data>
+  <data name="SettingsPage_File_DamagedFromBackup" xml:space="preserve">
+    <value>Berkas pengaturan rusak, jadi pengaturan Anda diambil dari cadangan. Perubahan terakhir Anda mungkin tidak ada.</value>
+  </data>
+  <data name="SettingsPage_File_NotSavedFromBackup" xml:space="preserve">
+    <value>Berkas pengaturan rusak, jadi pengaturan Anda diambil dari cadangan. Berkas yang rusak tidak dapat disalin dan dibiarkan apa adanya: perubahan Anda berlaku sampai app ditutup, tetapi tidak disimpan. App mencoba lagi pada setiap perubahan.</value>
+  </data>
   <data name="Welcome2_HelloTitle" xml:space="preserve">
     <value>Halo! Biar kami urus bagian yang membosankan untuk Anda.</value>
   </data>
