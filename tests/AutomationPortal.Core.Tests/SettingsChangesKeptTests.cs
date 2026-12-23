@@ -69,6 +69,28 @@ public sealed class SettingsChangesKeptTests : IDisposable
         Assert.Equal("Mine", Restarted().Current.HomeCity);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_series_of_changes_waits_for_a_locked_backup_only_once_in_a_while(bool mainIsDamaged)
+    {
+        if (mainIsDamaged) File.WriteAllText(SettingsFile, Damaged);
+        File.WriteAllText(BackupFile, Good);
+        var waits = 0;
+        var now = 1000L;
+        using (Lock(BackupFile))
+        {
+            var store = new JsonSettingsStore(Paths, _ => waits++, () => now);
+            waits = 0;
+            for (var i = 0; i < 20; i++) store.Update(s => s.HomeCity = "x");
+            Assert.Equal(2, waits);   // three tries, once
+            now += JsonSettingsStore.WaitAgainAfterMs;
+            store.Update(s => s.HomeCity = "y");
+            Assert.Equal(4, waits);
+        }
+        Assert.Equal(Good, File.ReadAllText(BackupFile));
+    }
+
     [Fact]
     public void Half_an_escaped_character_in_the_other_files_does_not_stop_the_start()
     {

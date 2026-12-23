@@ -51,6 +51,13 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     private AppSettings Load(bool atStart)
     {
+        var settings = LoadFile(atStart);
+        if (_found != Found.Locked) _waitedAt = null;
+        return settings;
+    }
+
+    private AppSettings LoadFile(bool atStart)
+    {
         var r = Read(_paths.SettingsFile, atStart);
         LoadError = null;
         _seen = r.Bytes;
@@ -173,14 +180,16 @@ public sealed class JsonSettingsStore : ISettingsStore
         if (!_keepCopy(_paths.SettingsFile, onDisk.Bytes!)) throw new IOException(Strings.Get("SettingsStore_ForeignNotCopied"));
     }
 
-    /// <summary>Update comes here on every call while the file can't be opened, so it waits less than the start does, and not every time.</summary>
+    /// <summary>
+    /// Update comes here on every call while the file can't be opened, so it waits less than the start does, and not every time. The wait
+    /// counts for settings.json and its backup together: only a <see cref="Load"/> that found neither locked ends it.
+    /// </summary>
     private StoreRead Read(string file, bool atStart)
     {
         if (atStart) return StoreFile.ReadText(file, 5, _wait);
         var waits = _waitedAt is not { } at || _clock() - at >= WaitAgainAfterMs;
         var r = StoreFile.ReadText(file, waits ? 3 : 1, _wait);
-        if (r.Status != StoreReadStatus.Unreadable) _waitedAt = null;
-        else if (waits) _waitedAt = _clock();
+        if (waits && r.Status == StoreReadStatus.Unreadable) _waitedAt = _clock();
         return r;
     }
 
