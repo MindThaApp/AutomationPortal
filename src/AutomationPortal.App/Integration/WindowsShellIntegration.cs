@@ -47,6 +47,12 @@ public sealed class WindowsShellIntegration : IShellIntegration
     {
         if (options.Enabled && (options.ClassesKey == ShellOptions.RealClassesKey || options.RunKey == ShellOptions.RealRunKey))
             RealDataGuard.Check("the real shell registration");
+        if (options.Enabled)
+        {
+            RealDataGuard.CheckFolder(options.DesktopFolder, Environment.SpecialFolder.DesktopDirectory);
+            RealDataGuard.CheckFolder(options.SendToFolder, Environment.SpecialFolder.SendTo);
+            RealDataGuard.CheckFolder(options.ProgramsFolder, Environment.SpecialFolder.Programs);
+        }
         _o = options;
         _icons = new ShortcutIcons(options.IconsFolder);
         _all = allShortcuts;

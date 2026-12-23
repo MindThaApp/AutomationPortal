@@ -48,6 +48,20 @@ public sealed class RealDataGuardTests : IDisposable
         Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(temp, temp, roaming));
     }
 
+    [Theory]
+    [InlineData(@"\\?\")]
+    [InlineData(@"\\.\")]
+    [InlineData("//?/")]
+    public void The_long_form_of_a_real_folder_throws_too(string prefix)
+    {
+        var temp = Path.Combine(_root, "x");
+        var roaming = prefix + Real(Environment.SpecialFolder.ApplicationData, "Automation Portal");
+        Refusals.Throws<RealDataAccessException>(() => new AutomationPortalPaths(roaming, temp));
+        Refusals.Throws<RealDataAccessException>(() => { RealDataGuard.CheckFolder(prefix + Real(Environment.SpecialFolder.SendTo, "a.lnk"), Environment.SpecialFolder.SendTo); return null; });
+        RealDataGuard.CheckPath(prefix + temp);   // a temp folder is fine in either form
+        RealDataGuard.CheckPath(prefix + Real(Environment.SpecialFolder.ApplicationData, "Automation Portal 2"));
+    }
+
     [Fact]
     public void It_throws_before_an_old_folder_is_copied_or_a_leftover_copy_is_removed()
     {

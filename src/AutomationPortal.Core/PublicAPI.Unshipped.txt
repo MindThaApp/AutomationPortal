@@ -31,6 +31,7 @@ AutomationPortal.Core.RealDataAccessException.RealDataAccessException(string! wh
 AutomationPortal.Core.RealDataGuard
 const AutomationPortal.Core.RealDataGuard.EnvVar = "AUTOMATIONPORTAL_NO_REAL_DATA" -> string!
 static AutomationPortal.Core.RealDataGuard.Check(string! what) -> void
+static AutomationPortal.Core.RealDataGuard.CheckFolder(string? path, System.Environment.SpecialFolder folder) -> void
 static AutomationPortal.Core.RealDataGuard.IsOn.get -> bool
 static readonly AutomationPortal.Core.RecentlyDeleted.KeepFor -> System.TimeSpan
 AutomationPortal.Core.LaunchCommand.Open.get -> bool

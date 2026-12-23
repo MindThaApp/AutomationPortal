@@ -29,13 +29,33 @@ public static class RealDataGuard
         if (IsOn) throw Refuse(what);
     }
 
+    /// <summary>Throws when the guard is on and <paramref name="path"/> is the user's real <paramref name="folder"/> (Desktop, Send To …), or inside it.</summary>
+    public static void CheckFolder(string? path, Environment.SpecialFolder folder)
+    {
+        if (!IsOn || FullPath(path) is not { } full) return;
+        if (FullPath(Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify)) is { } real && IsAtOrIn(full, real))
+            throw Refuse($"the real {folder} folder \"{real}\"");
+    }
+
+    private static bool IsAtOrIn(string full, string folder) =>
+        full.Equals(folder, StringComparison.OrdinalIgnoreCase) || full.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The full path in its normal form: \\?\C:\x and \\.\C:\x name the same folder as C:\x. Null for no path or one that can't be read.</summary>
+    private static string? FullPath(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return null;
+        var plain = path.Replace('/', '\\');
+        if (plain.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase) || plain.StartsWith(@"\\.\UNC\", StringComparison.OrdinalIgnoreCase)) plain = @"\\" + plain[8..];
+        else if (plain.StartsWith(@"\\?\", StringComparison.Ordinal) || plain.StartsWith(@"\\.\", StringComparison.Ordinal) || plain.StartsWith(@"\??\", StringComparison.Ordinal)) plain = plain[4..];
+        if (plain.Length == 0) return null;
+        try { return Path.GetFullPath(plain).TrimEnd('\\'); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return null; }
+    }
+
     /// <summary>Throws when the guard is on and <paramref name="path"/> is one of the real data folders (current or from before the rename), or inside one.</summary>
     internal static void CheckPath(string? path)
     {
-        if (!IsOn || string.IsNullOrWhiteSpace(path)) return;
-        string full;
-        try { full = Path.GetFullPath(path).TrimEnd('\\', '/'); }
-        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return; }
+        if (!IsOn || FullPath(path) is not { } full) return;
         foreach (var parent in new[] { Environment.SpecialFolder.ApplicationData, Environment.SpecialFolder.LocalApplicationData })
         {
             var folder = Environment.GetFolderPath(parent, Environment.SpecialFolderOption.DoNotVerify);
@@ -43,7 +63,7 @@ public static class RealDataGuard
             foreach (var name in new[] { "Automation Portal", DataRootMigration.LegacyFolderName })
             {
                 var real = Path.Combine(folder, name);
-                if (full.Equals(real, StringComparison.OrdinalIgnoreCase) || full.StartsWith(real + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                if (IsAtOrIn(full, real))
                     throw Refuse($"the real data folder \"{real}\"");
             }
         }
