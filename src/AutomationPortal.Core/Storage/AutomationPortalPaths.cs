@@ -99,27 +99,39 @@ public sealed class AutomationPortalPaths
     public string HistoryFile(DateTimeOffset when) => Path.Combine(HistoryFolder, $"runs-{when:yyyy-MM}.jsonl");
 }
 
-/// <summary>Atomic file writes: temp file in the same folder, then replace.</summary>
+/// <summary>
+/// Atomic file writes: temp file in the same folder, then replace. The temp file is on the disk before it takes the place of the old one,
+/// so a power loss leaves one of the two whole.
+/// </summary>
 public static class AtomicFile
 {
-    public static void WriteAllText(string path, string contents)
-    {
-        var dir = Path.GetDirectoryName(path)!;
-        Directory.CreateDirectory(dir);
-        var tmp = Path.Combine(dir, Path.GetFileName(path) + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp");
-        File.WriteAllText(tmp, contents, new System.Text.UTF8Encoding(false));
-        try { File.Move(tmp, path, overwrite: true); }
-        catch { try { File.Delete(tmp); } catch { } throw; }
-    }
+    public static void WriteAllText(string path, string contents) => WriteAllBytes(path, new System.Text.UTF8Encoding(false).GetBytes(contents));
 
-    public static void WriteAllBytes(string path, byte[] contents)
+    public static void WriteAllBytes(string path, byte[] contents) => Write(path, file => file.Write(contents));
+
+    /// <param name="fill">Writes the content (tests let it fail half-way).</param>
+    internal static void Write(string path, Action<Stream> fill)
     {
         var dir = Path.GetDirectoryName(path)!;
         Directory.CreateDirectory(dir);
         var tmp = Path.Combine(dir, Path.GetFileName(path) + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp");
-        File.WriteAllBytes(tmp, contents);
-        try { File.Move(tmp, path, overwrite: true); }
-        catch { try { File.Delete(tmp); } catch { } throw; }
+        var created = false;
+        try
+        {
+            using (var fs = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                created = true;
+                fill(fs);
+                fs.Flush(flushToDisk: true);
+            }
+            File.Move(tmp, path, overwrite: true);
+        }
+        catch
+        {
+            // Only the temp file this call made (CreateNew) is removed.
+            if (created) { try { File.Delete(tmp); } catch { } }
+            throw;
+        }
     }
 }
 
@@ -183,9 +195,10 @@ public static class StoreFile
         AtomicFile.WriteAllBytes(path, bytes);
     }
 
+    /// <summary>Puts a copy in the place of <c>file.bak</c>. When that fails the old one stays whole, and the caller isn't told.</summary>
     public static void Backup(string path)
     {
-        try { if (File.Exists(path)) File.Copy(path, path + ".bak", true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        try { if (File.Exists(path)) AtomicFile.WriteAllBytes(path + ".bak", File.ReadAllBytes(path)); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>
