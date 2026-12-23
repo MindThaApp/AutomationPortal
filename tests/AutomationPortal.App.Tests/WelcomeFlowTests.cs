@@ -156,9 +156,9 @@ public class WelcomeFlowTests
     }
 
     [Fact]
-    public async Task TryStartRecommendedAsync_waits_for_error_and_does_not_finish_when_save_fails()
+    public async Task TryStartRecommendedAsync_waits_for_error_once_and_finishes_when_save_fails()
     {
-        var errorShown = false;
+        var errorCount = 0;
         var errorDismissed = new TaskCompletionSource<bool>();
         var task = WelcomeFlow.TryStartRecommendedAsync(
             canChangeCrashChoice: true,
@@ -166,17 +166,18 @@ public class WelcomeFlowTests
             applyToReporter: _ => { },
             showErrorAsync: async ex =>
             {
-                errorShown = true;
+                errorCount++;
                 Assert.Contains("locked", ex.Message);
                 await errorDismissed.Task;
             });
 
-        Assert.True(errorShown);
+        Assert.Equal(1, errorCount);
         Assert.False(task.IsCompleted);
 
         errorDismissed.SetResult(true);
         var shouldFinish = await task;
-        Assert.False(shouldFinish);
+        Assert.True(shouldFinish);
+        Assert.Equal(1, errorCount);
     }
 
     [Fact]

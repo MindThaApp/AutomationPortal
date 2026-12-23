@@ -201,6 +201,113 @@ public sealed class CrashReportRedactorTests
         Assert.Equal(text, Redactor().Redact(text));
     }
 
+    [Theory]
+    [InlineData("The string is missing the terminator: \".\nThe shortcut \"Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The string is missing the terminator: \". The shortcut \"Anna Taxes\" failed.", "Anna|Taxes")]
+    [InlineData("The shortcut \"The \"Anna\" folder\" failed.", "Anna|folder")]
+    [InlineData("The shortcut \"The\n\"Anna\" folder\" failed.", "Anna|folder")]
+    public void Stray_and_nested_ascii_quotes_never_expose_quoted_names(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.NameToken, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Theory]
+    [InlineData("Shortcut \u201Eunclosed\nShortcut \u201CAnna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Eunclosed. Shortcut \u201CAnna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Eunclosed\nShortcut \u201C Anna Taxes \u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Aunclosed\nShortcut \u2018Anna Taxes\u2019 failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Aunclosed. Shortcut \u2018Anna Taxes\u2019 failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Dunclosed\nShortcut \u201DAnna Taxes\u201D failed.", "Anna|Taxes")]
+    [InlineData("Shortcut \u201Cunclosed\nShortcut \u201DAnna Taxes\u201D failed.", "Anna|Taxes")]
+    public void Unclosed_low_and_curly_quotes_do_not_close_at_following_opening_quote(string input, string secrets)
+    {
+        var text = Redactor().Redact(input);
+        foreach (var secret in secrets.Split('|'))
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(AutomationPortalCrashRedactor.NameToken, text);
+        Assert.Equal(text, Redactor().Redact(text));
+    }
+
+    [Fact]
+    public void Random_stray_quotes_of_every_kind_around_quoted_name_never_leak_it()
+    {
+        var r = Redactor();
+        var rng = new Random(8705);
+        (string Open, string Close)[] wrappers =
+        [
+            ("\"", "\""),
+            ("'", "'"),
+            ("\u2018", "\u2019"),
+            ("\u201C", "\u201D"),
+            ("\u201E", "\u201C"),
+            ("\u201E", "\u201D"),
+            ("\u201A", "\u2018"),
+            ("\u201D", "\u201D"),
+            ("\u00AB", "\u00BB"),
+            ("\u00AB ", " \u00BB"),
+            ("\u2039", "\u203A"),
+            ("\u2039 ", " \u203A"),
+            ("\u300C", "\u300D"),
+            ("\u300E", "\u300F"),
+        ];
+        char[] strayChars =
+        [
+            '\'', '"',
+            '\u2018', '\u2019',
+            '\u201C', '\u201D',
+            '\u201E', '\u201A',
+            '\u00AB', '\u00BB',
+            '\u2039', '\u203A',
+            '\u300C', '\u300D',
+            '\u300E', '\u300F',
+        ];
+        string[] words = ["error", "step", "line", "missing", "failed", "check", "value", "item", "next", "done"];
+        string[] gaps = [" ", "\n", "\r\n", ": ", ". ", " - "];
+
+        for (var i = 0; i < 250; i++)
+        {
+            var (open, close) = wrappers[rng.Next(wrappers.Length)];
+            var quotedName = $"{open}Anna Taxes{close}";
+            var sb = new System.Text.StringBuilder();
+
+            var beforeStrays = rng.Next(4); // 0 to 3 stray quotes
+            var afterStrays = rng.Next(4);
+            AppendChunk(sb, rng, words, gaps, strayChars, beforeStrays);
+            sb.Append(gaps[rng.Next(gaps.Length)]);
+            sb.Append(quotedName);
+            sb.Append(gaps[rng.Next(gaps.Length)]);
+            AppendChunk(sb, rng, words, gaps, strayChars, afterStrays);
+
+            var redacted = r.Redact(sb.ToString());
+            Assert.DoesNotContain("Anna", redacted, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Taxes", redacted, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(redacted, r.Redact(redacted));
+        }
+
+        static void AppendChunk(System.Text.StringBuilder sb, Random rng, string[] words, string[] gaps, char[] strays, int strayCount)
+        {
+            var wordCount = rng.Next(1, 5);
+            var positions = Enumerable.Range(0, strayCount).Select(_ => rng.Next(wordCount + 1)).ToList();
+            for (var w = 0; w <= wordCount; w++)
+            {
+                foreach (var _ in positions.Where(p => p == w))
+                {
+                    sb.Append(strays[rng.Next(strays.Length)]);
+                    if (rng.Next(2) == 0) sb.Append(gaps[rng.Next(gaps.Length)]);
+                }
+                if (w < wordCount)
+                {
+                    sb.Append(words[rng.Next(words.Length)]);
+                    sb.Append(gaps[rng.Next(gaps.Length)]);
+                }
+            }
+        }
+    }
+
     [Fact]
     public void Plain_error_text_survives_apostrophes()
     {

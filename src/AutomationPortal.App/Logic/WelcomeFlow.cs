@@ -84,7 +84,7 @@ public sealed class WelcomeFlow
         TrySaveCrashChoice(true, saveSetting, applyToReporter, ex => saveError = ex);
         if (saveError is null) return true;
         await showErrorAsync(saveError);
-        return false;
+        return true;
     }
 
     /// <summary>Explicit Controls-rule state snapshot for each step and runtime state of the start-up wizard.</summary>

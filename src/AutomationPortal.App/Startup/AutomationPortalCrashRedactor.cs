@@ -77,7 +77,7 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
 
     /// <summary>
     /// Removes quoted text (shortcut names, values, script output). An apostrophe inside a word never opens a quote,
-    /// and an opening quote without a closing one runs to the end of the line.
+    /// and an opening quote without a closing one runs to the end of text.
     /// </summary>
     internal static string MaskQuoted(string text)
     {
@@ -143,13 +143,35 @@ internal sealed partial class AutomationPortalCrashRedactor : CrashReportRedacto
                 continue;
             }
 
-            var isApostropheClose = close is '\'' or '\u2019';
+            var isApostropheOrAsciiDouble = close is '\'' or '\u2019' or '"';
+            var isLowQuote = c is '\u201E' or '\u201A';
+            var hasDistinctOpener = c != close && c != altClose;
+            var depth = 1;
             var end = text.Length;
             for (var j = i + 1; j < text.Length; j++)
             {
                 var ch = text[j];
+                if (hasDistinctOpener && ch == c)
+                {
+                    depth++;
+                    continue;
+                }
+                if (c == '"' && ch == '"' && !IsQuoteBarrier(text[j - 1], includeSingleQuote: false) && j + 1 < text.Length && IsWordChar(text[j + 1]))
+                {
+                    depth++;
+                    continue;
+                }
+                if ((ch == '\u201D' || (isLowQuote && (ch == close || ch == altClose)))
+                    && !IsWordChar(text[j - 1])
+                    && j + 1 < text.Length
+                    && (IsWordChar(text[j + 1]) || (isLowQuote && char.IsWhiteSpace(text[j + 1]))))
+                {
+                    if (isLowQuote || c == '\u201D') depth++;
+                    continue;
+                }
                 if (ch != close && !(altClose != '\0' && ch == altClose)) continue;
-                if (j + 1 < text.Length && ((isApostropheClose && IsWordChar(text[j + 1])) || text[j + 1] == ch)) continue;
+                if (j + 1 < text.Length && ((isApostropheOrAsciiDouble && IsWordChar(text[j + 1])) || text[j + 1] == ch)) continue;
+                if (--depth > 0) continue;
                 end = j + 1;
                 break;
             }
