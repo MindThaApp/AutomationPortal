@@ -32,7 +32,7 @@ internal static class TestDataRoot
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
             _lock.Dispose();
-            try { if (Directory.Exists(Folder)) Directory.Delete(Folder, recursive: true); }
+            try { if (Directory.Exists(Folder)) Remove(new DirectoryInfo(Folder)); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         };
         RemoveOldRunFolders(Path.GetDirectoryName(Folder)!);
@@ -58,12 +58,28 @@ internal static class TestDataRoot
                 try
                 {
                     if (IsLocked(Path.Combine(old.FullName, LockName))) continue;
-                    old.Delete(recursive: true);
+                    Remove(old);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    /// <summary>Deletes a run folder. A read-only item would stop the delete, so that attribute goes first.</summary>
+    private static void Remove(DirectoryInfo folder)
+    {
+        ClearReadOnly(folder);
+        folder.Delete(recursive: true);
+    }
+
+    /// <summary>The item and what is in it. A link is skipped: neither it nor what it leads to is changed.</summary>
+    private static void ClearReadOnly(FileSystemInfo item)
+    {
+        if ((item.Attributes & FileAttributes.ReparsePoint) != 0) return;
+        if ((item.Attributes & FileAttributes.ReadOnly) != 0) item.Attributes &= ~FileAttributes.ReadOnly;
+        if (item is not DirectoryInfo folder) return;
+        foreach (var child in folder.GetFileSystemInfos()) ClearReadOnly(child);
     }
 
     /// <summary>True when another run holds the lock, or that can't be told. A folder without a lock file is from before there was one.</summary>
