@@ -8,11 +8,11 @@ public sealed partial class AppHost
 {
     /// <summary>
     /// Removes the shortcuts, Start menu entries, right-click items and file type this app added. Nothing of the user's is touched.
-    /// Keeps the app from putting them back while it keeps running.
+    /// Keeps the app from putting them back while it keeps running. Throws, and removes nothing, when that can't be saved.
     /// </summary>
     public void RemoveLinks()
     {
-        Settings.Update(s => s.ShellLinksOff = true);   // lasts across restarts until the user puts the links back
+        SaveLinksOff(true);   // lasts across restarts until the user puts the links back
         if (Shell is WindowsShellIntegration w) w.Suspended = true;
         // Start with Windows is not a link: keep it as the user had it.
         var startWithWindows = Shell.IsStartWithWindowsEnabled;
@@ -24,6 +24,12 @@ public sealed partial class AppHost
         }
     }
 
+    private void SaveLinksOff(bool off)
+    {
+        if (Logic.WaitingSettings.OnlyIfSaved(Settings, s => s.ShellLinksOff = off) is { } why)
+            throw new IOException(Strings.Format("SettingsPage_LinksNotChanged", why));
+    }
+
     /// <summary>"Remove links and data" has completed, so changes that still wait must not write a new settings.json. Ends when the user puts the links back.</summary>
     private volatile bool _dataRemoved;
 
@@ -33,11 +39,14 @@ public sealed partial class AppHost
     /// <summary>True after "Remove links", until the user puts them back.</summary>
     public bool LinksAreOff => Settings.Current.ShellLinksOff;
 
-    /// <summary>Turns links, the file type, the right-click menu and Send to back on, as if the app had just been installed.</summary>
+    /// <summary>
+    /// Turns links, the file type, the right-click menu and Send to back on, as if the app had just been installed. Throws, and changes nothing,
+    /// when that can't be saved.
+    /// </summary>
     public void RestoreLinks()
     {
+        SaveLinksOff(false);
         _dataRemoved = false;   // the app is in use again
-        Settings.Update(s => s.ShellLinksOff = false);
         if (Shell is WindowsShellIntegration w) w.Suspended = false;
         Shell.EnsureRegistered();
         Shell.Sync(Library.All);

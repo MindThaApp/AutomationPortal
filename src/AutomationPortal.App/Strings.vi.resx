@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Hiện không lưu được cài đặt. Các thay đổi của bạn có hiệu lực trong phiên này và ứng dụng vẫn tiếp tục thử lưu.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Không lưu được vị trí mới ({0}), nên thư viện chưa được chuyển. Thư viện vẫn ở trong thư mục này:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Bản sao trong thư mục mới vẫn ở đó:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Không lưu được thay đổi này ({0}), nên các liên kết được giữ nguyên. Hãy thử lại sau giây lát.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Tệp cài đặt bị hỏng hoặc bị thiếu và không có bản sao lưu dùng được nên ứng dụng đã khởi động với cài đặt mặc định.</value>
   </data>

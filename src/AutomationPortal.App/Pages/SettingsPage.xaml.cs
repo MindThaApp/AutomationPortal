@@ -548,7 +548,7 @@ public partial class SettingsPage : UserControl, IAppPage
             workAsync: async (value, _) =>
             {
                 await Task.Run(() => _host.Shell.SetStartWithWindows(value));
-                _host.Settings.Update(s => s.StartWithWindows = value);
+                WaitingSettings.Note(_host.Settings, s => s.StartWithWindows = value);   // Windows does it already, so a failed save is no failure
             },
             onError: ex => _ = Prompts.MessageAsync(Owner, "Couldn't change that", ex.Message));
     }
@@ -703,9 +703,10 @@ public partial class SettingsPage : UserControl, IAppPage
             ? $"Automation Portal will use the shortcuts already in\n{next}\n\nYour current shortcuts stay where they are. Automations are paused until you turn them back on in Automations, so you can check that library's automations first."
             : $"Automation Portal will copy your shortcuts to\n{next}\n\nand use that folder from now on. Your current copy stays where it is as a backup.";
         if (!await Prompts.ConfirmAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), message, "Continue")) return;
+        var copied = !targetHasLibrary && Directory.Exists(current);
         try
         {
-            if (!targetHasLibrary && Directory.Exists(current)) CopyDirectory(current, next);
+            if (copied) CopyDirectory(current, next);
             else Directory.CreateDirectory(next);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -713,15 +714,25 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(Owner, "Couldn't copy your shortcuts", $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
             return;
         }
-        _host.Settings.Update(s =>
+        var notSaved = WaitingSettings.OnlyIfSaved(_host.Settings, s =>
         {
             s.LibraryFolder = next;
             // An adopted library's automations never start on their own: the user turns them on after looking at them.
             if (targetHasLibrary) s.AutomationsPaused = true;
         });
+        if (notSaved is not null)
+        {
+            await Prompts.FailedAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), LibraryNotMoved(notSaved, current, copied ? next : null));
+            return;
+        }
         await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_AutomationPortalWillRestart"), Strings.Get("SettingsPage_YourShortcutsAreReady"));
         _host.Restart();
     }
+
+    /// <summary>What the user reads when the new location couldn't be saved. <paramref name="copy"/> is null when nothing was copied.</summary>
+    internal static string LibraryNotMoved(string reason, string current, string? copy) =>
+        Strings.Format("SettingsPage_LibraryNotMoved", reason) + "\n" + current
+        + (copy is null ? "" : "\n\n" + Strings.Get("SettingsPage_LibraryNotMoved_CopyStays") + "\n" + copy);
 
     internal enum LibraryTarget { Same, InsideCurrent, ExistingLibrary, NotEmpty, EmptyOrNew }
 
@@ -829,7 +840,7 @@ public partial class SettingsPage : UserControl, IAppPage
         var owner = Owner;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("SettingsPage_RemoveLinks"), Strings.Get("SettingsPage_RemoveLinksConfirm"), Strings.Get("SettingsPage_RemoveOk"), danger: true)) return;
         try { await Task.Run(() => _host.RemoveLinks()); }
-        catch (Exception ex) { await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), ex.Message); return; }
+        catch (Exception ex) { await Prompts.FailedAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), ex.Message); return; }
         ApplyState();
         await Prompts.MessageAsync(owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RemoveLinksDone"));
     }
@@ -837,7 +848,7 @@ public partial class SettingsPage : UserControl, IAppPage
     private async void OnRestoreLinks(object sender, RoutedEventArgs e)
     {
         try { await Task.Run(() => _host.RestoreLinks()); }
-        catch (Exception ex) { await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_RemoveTitle"), ex.Message); return; }
+        catch (Exception ex) { await Prompts.FailedAsync(Owner, Strings.Get("SettingsPage_RemoveTitle"), ex.Message); return; }
         ApplyState();
         await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_RemoveTitle"), Strings.Get("SettingsPage_RestoreLinksDone"));
     }

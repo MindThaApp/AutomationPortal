@@ -24,6 +24,17 @@ public sealed class LibraryLocationTests : IDisposable
     }
 
     [Fact]
+    public void A_location_that_could_not_be_saved_says_where_the_library_is_and_what_happens_to_the_copy()
+    {
+        var copied = SettingsPage.LibraryNotMoved("disk full", @"X:\Old", @"Y:\New");
+        Assert.Contains("disk full", copied);
+        Assert.Contains(@"X:\Old", copied);
+        Assert.EndsWith(@"Y:\New", copied);
+        var adopted = SettingsPage.LibraryNotMoved("disk full", @"X:\Old", null);   // nothing was copied, so nothing is said about a copy
+        Assert.EndsWith(@"X:\Old", adopted);
+    }
+
+    [Fact]
     public void A_folder_with_other_files_is_refused()
     {
         var target = Path.Combine(_root, "Documents");

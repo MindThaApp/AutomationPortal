@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>De instellingen kunnen nu niet worden opgeslagen. Je wijzigingen gelden voor deze sessie en de app blijft proberen ze op te slaan.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>De nieuwe locatie kon niet worden opgeslagen ({0}), dus de bibliotheek is niet verplaatst. Die staat nog steeds in deze map:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>De kopie in de nieuwe map blijft daar staan:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Dit kon niet worden opgeslagen ({0}), dus de koppelingen zijn gelaten zoals ze zijn. Probeer het zo meteen opnieuw.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Het instellingenbestand was beschadigd of ontbrak en er was geen bruikbare back-up, dus de app is met de standaardinstellingen gestart.</value>
   </data>

@@ -34,7 +34,23 @@ public static class WaitingSettings
     }
 
     /// <summary>
-    /// For what the app notes by itself while it starts: a settings.json that can't be written must not stop that. The change counts for this
+    /// For a change that something else follows at once, or that only counts after a restart: it is made only if it can be saved now, so it
+    /// can't come true later although the user was told that it failed. Returns null when it was saved, otherwise the reason why not.
+    /// </summary>
+    public static string? OnlyIfSaved(ISettingsStore settings, Action<AppSettings> change)
+    {
+        if (settings is not JsonSettingsStore store) { settings.Update(change); return null; }
+        try { store.UpdateIfSaved(change); return null; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Write("Settings: a change was not made, because it couldn't be saved: " + ex.Message);
+            return settings.Current.FileNotice is SettingsFileNotice.NotSaved or SettingsFileNotice.NotSavedFromBackup ? Strings.Get("SettingsPage_File_CopyFailed") : ex.Message;
+        }
+    }
+
+    /// <summary>
+    /// For what the app notes by itself while it starts, and for a setting that only follows what Windows does already: a settings.json that
+    /// can't be written must not stop that. The change counts for this
     /// run and stays in memory until a later save takes it along. False when it couldn't be saved.
     /// </summary>
     public static bool Note(ISettingsStore settings, Action<AppSettings> change)
@@ -42,7 +58,7 @@ public static class WaitingSettings
         try { settings.Update(change); return true; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            AppLog.Write("Settings: a change made at the start couldn't be saved yet: " + ex.Message);
+            AppLog.Write("Settings: a change couldn't be saved yet: " + ex.Message);
             return false;
         }
     }

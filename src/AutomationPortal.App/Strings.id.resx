@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Pengaturan tidak bisa disimpan saat ini. Perubahan Anda berlaku untuk sesi ini, dan app terus mencoba menyimpannya.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Lokasi baru tidak bisa disimpan ({0}), jadi pustaka tidak dipindahkan. Pustaka masih ada di folder ini:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Salinan di folder baru tetap ada di sana:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Ini tidak bisa disimpan ({0}), jadi tautan dibiarkan apa adanya. Coba lagi sebentar lagi.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Berkas pengaturan rusak atau tidak ada dan tidak ada cadangan yang bisa dipakai, jadi app dimulai dengan pengaturan bawaan.</value>
   </data>

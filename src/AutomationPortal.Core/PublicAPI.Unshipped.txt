@@ -474,3 +474,4 @@ AutomationPortal.Core.SettingsFileNotice.DamagedInPart = 7 -> AutomationPortal.C
 AutomationPortal.Core.JsonSettingsStore.CrashReportsDecided -> System.Action<bool>
 AutomationPortal.Core.JsonSettingsStore.SaveFailed -> System.Action
 AutomationPortal.Core.JsonSettingsStore.SaveWaiting() -> bool
+AutomationPortal.Core.JsonSettingsStore.UpdateIfSaved(System.Action<AutomationPortal.Core.AppSettings> change) -> void

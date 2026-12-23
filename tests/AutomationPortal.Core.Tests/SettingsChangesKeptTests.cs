@@ -105,6 +105,113 @@ public sealed class SettingsChangesKeptTests : IDisposable
         Assert.True(Restarted().Current.HideStartHere);
     }
 
+    private static void MoveLibrary(AppSettings s) { s.LibraryFolder = @"X:\New"; s.AutomationsPaused = true; }
+
+    [Theory]
+    [InlineData("in use", true)]
+    [InlineData("in use", false)]
+    [InlineData("disk full", true)]
+    [InlineData("disk full", false)]
+    public void A_change_that_only_counts_when_saved_is_gone_after_a_failed_save_and_the_others_still_wait(string why, bool othersWait)
+    {
+        File.WriteAllText(SettingsFile, Good);
+        var full = why == "disk full";
+        var store = new JsonSettingsStore(Paths, null, null, null, (path, text, backup) =>
+        {
+            if (full) throw new IOException("disk full");
+            StoreFile.WriteText(path, text, backup);
+        });
+        using (full ? null : new FileStream(SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            if (othersWait) Assert.NotNull(Record.Exception(() => store.Update(s => s.HideStartHere = true)));
+            int failed = 0, changed = 0;
+            var decided = new List<bool>();
+            store.SaveFailed += () => failed++;
+            store.Changed += (_, _) => changed++;
+            store.CrashReportsDecided += decided.Add;
+            Assert.True(Record.Exception(() => store.UpdateIfSaved(MoveLibrary)) is IOException or UnauthorizedAccessException);
+            Assert.Equal((othersWait ? 1 : 0, 0), (failed, changed));
+            Assert.Empty(decided);
+            Assert.Equal(@"X:\MyLibrary", store.Current.LibraryFolder);
+            Assert.False(store.Current.AutomationsPaused);
+            Assert.Equal(othersWait, store.Current.HideStartHere);
+            Assert.Equal(!othersWait, store.SaveWaiting());
+        }
+        full = false;
+        Assert.True(store.SaveWaiting());   // the timer, or the exit
+        store.Update(s => s.KeepRunningInTray = false);
+        var next = Restarted().Current;
+        Assert.Equal(@"X:\MyLibrary", next.LibraryFolder);
+        Assert.False(next.AutomationsPaused);
+        Assert.Equal(othersWait, next.HideStartHere);
+        Assert.True(next.SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData(true)]    // locked since the start
+    [InlineData(false)]   // damaged, and it can't be copied
+    public void A_change_that_only_counts_when_saved_does_not_wait_for_a_file_that_cannot_be_used(bool locked)
+    {
+        File.WriteAllText(SettingsFile, locked ? Good : Damaged);
+        var canCopy = locked;
+        JsonSettingsStore store;
+        var changed = 0;
+        using (locked ? Lock(SettingsFile) : null)
+        {
+            store = new JsonSettingsStore(Paths, _ => { }, null, (path, bytes) => canCopy && StoreFile.KeepCopy(path, bytes));
+            store.Update(s => s.HideStartHere = true);
+            store.Changed += (_, _) => changed++;
+            var before = store.Current;
+            Assert.NotEmpty(Assert.IsType<IOException>(Record.Exception(() => store.UpdateIfSaved(MoveLibrary))).Message);
+            Assert.Same(before, store.Current);
+            Assert.Null(store.Current.LibraryFolder);
+            Assert.False(store.Current.AutomationsPaused);
+            Assert.False(store.Current.SendCrashReports);
+            Assert.Equal(0, changed);
+        }
+        canCopy = true;
+        Assert.True(store.SaveWaiting());
+        var next = Restarted().Current;
+        Assert.Equal(locked ? @"X:\MyLibrary" : null, next.LibraryFolder);
+        Assert.False(next.AutomationsPaused);
+        Assert.True(next.HideStartHere);
+        Assert.Equal(locked, next.SendCrashReports);   // the choice in the file stays as it was
+    }
+
+    [Fact]
+    public void A_change_that_only_counts_when_saved_takes_along_what_waited_and_is_announced_once()
+    {
+        File.WriteAllText(SettingsFile, Good);
+        JsonSettingsStore store;
+        using (Lock(SettingsFile))
+        {
+            store = new JsonSettingsStore(Paths, _ => { });
+            store.Update(s => s.HideStartHere = true);
+        }
+        var changed = 0;
+        store.Changed += (_, _) => changed++;
+        store.UpdateIfSaved(MoveLibrary);
+        Assert.Equal(1, changed);
+        foreach (var s in new[] { store.Current, Restarted().Current })
+        {
+            Assert.Equal(@"X:\New", s.LibraryFolder);
+            Assert.True(s.AutomationsPaused);
+            Assert.True(s.HideStartHere);
+            Assert.Equal("Zzyzx", s.HomeCity);
+        }
+        Assert.True(Restarted().Current.SendCrashReports);
+    }
+
+    [Fact]
+    public void The_crash_report_choice_cannot_be_changed_on_the_way_that_may_be_taken_back()
+    {
+        File.WriteAllText(SettingsFile, Good);
+        var store = Restarted();
+        Assert.Throws<ArgumentException>(() => store.UpdateIfSaved(s => s.SendCrashReports = false));
+        Assert.True(store.Current.SendCrashReports);
+        Assert.Equal(Good, File.ReadAllText(SettingsFile));
+    }
+
     [Fact]
     public void Tries_on_a_damaged_file_that_still_has_no_copy_are_silent()
     {

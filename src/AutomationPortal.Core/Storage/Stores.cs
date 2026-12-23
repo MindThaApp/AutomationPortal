@@ -11,6 +11,8 @@ public sealed class JsonSettingsStore : ISettingsStore
     private readonly object _gate = new();
     private AppSettings _current;
     private bool _unreadable;
+    /// <summary>What Windows said when settings.json or its backup couldn't be opened the last time.</summary>
+    private string? _openError;
 
     /// <summary>Set when settings.json couldn't be used as it is: what was wrong and what is used instead. For the log; the user gets <see cref="AppSettings.FileNotice"/>.</summary>
     public string? LoadError { get; private set; }
@@ -70,7 +72,8 @@ public sealed class JsonSettingsStore : ISettingsStore
 
     /// <summary>
     /// A change couldn't be saved although settings.json could be read, so it waits in memory for <see cref="SaveWaiting"/>. Comes on the
-    /// thread that made the change, outside the store's lock, before the error reaches the caller.
+    /// thread that made the change, outside the store's lock, before the error reaches the caller. After a failed <see cref="UpdateIfSaved"/>
+    /// it comes only when other changes wait.
     /// </summary>
     public event Action? SaveFailed;
 
@@ -116,6 +119,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         _unreadable = true;
         _found = Found.Locked;
+        _openError = r.Error;
         LoadError = $"{what} can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
         return ChoiceUnknown(CrashChoiceProblem.CantOpen);
     }
@@ -336,6 +340,43 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// them over), and must not read controls.
     /// </summary>
     public void Update(Action<AppSettings> change) => Apply(change);
+
+    /// <summary>
+    /// Makes a change only if it can be saved now. Otherwise this throws an <see cref="IOException"/> or <see cref="UnauthorizedAccessException"/>,
+    /// and the change is gone: it doesn't count, isn't announced, and no later save takes it along. Other changes that wait go on waiting.
+    /// For a change that something else follows at once, such as a restart. Tries the file once, without waiting. <paramref name="change"/> may
+    /// only set whole values (not alter a list), and not the choice for crash reports.
+    /// </summary>
+    public void UpdateIfSaved(Action<AppSettings> change)
+    {
+        AppSettings? tell = null;
+        var othersWait = false;
+        try
+        {
+            lock (_gate)
+            {
+                if (_unreadable && ReadAgain(Reading.Once))
+                {
+                    tell = _current;   // what the file holds, with the changes that waited
+                    CrashReportsDecided?.Invoke(_current.SendCrashReports);
+                }
+                if (_unreadable) throw new IOException(_found == Found.Locked ? _openError : "settings.json is damaged and couldn't be copied.");
+                var next = _current.Copy();
+                change(next);
+                if (next.CrashReportsChoice != _current.CrashReportsChoice) throw new ArgumentException("The choice for crash reports has to go through Update.", nameof(change));
+                othersWait = _unsaved;
+                Save(next);
+                othersWait = false;
+                _unsaved = false;   // the others were in it
+                tell = _current = next;
+            }
+        }
+        finally
+        {
+            if (othersWait) SaveFailed?.Invoke();
+            if (tell is not null) Changed?.Invoke(this, tell);
+        }
+    }
 
     /// <summary>
     /// Tries once, without waiting, to save what couldn't be saved so far, also when nothing new was changed. False when changes are still

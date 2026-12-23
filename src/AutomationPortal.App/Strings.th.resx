@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>ขณะนี้บันทึกการตั้งค่าไม่ได้ การเปลี่ยนแปลงของคุณมีผลในเซสชันนี้ และแอปจะพยายามบันทึกต่อไป</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>บันทึกตำแหน่งใหม่ไม่ได้ ({0}) จึงไม่ได้ย้ายคลัง คลังยังอยู่ในโฟลเดอร์นี้:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>สำเนาในโฟลเดอร์ใหม่จะยังอยู่ที่นั่น:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>บันทึกไม่ได้ ({0}) จึงปล่อยลิงก์ไว้ตามเดิม ลองอีกครั้งในอีกสักครู่</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>ไฟล์การตั้งค่าเสียหายหรือหายไป และไม่มีข้อมูลสำรองที่ใช้ได้ แอปจึงเริ่มต้นด้วยการตั้งค่าเริ่มต้น</value>
   </data>

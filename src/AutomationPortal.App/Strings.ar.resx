@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>يتعذّر حفظ الإعدادات الآن. تسري تغييراتك في هذه الجلسة، ويواصل التطبيق محاولة حفظها.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>تعذّر حفظ الموقع الجديد ({0})، لذلك لم تُنقل المكتبة. ما زالت في هذا المجلد:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>تبقى النسخة الموجودة في المجلد الجديد في مكانها:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>تعذّر حفظ ذلك ({0})، لذلك بقيت الروابط كما هي. حاول مرة أخرى بعد قليل.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>كان ملف الإعدادات تالفاً أو مفقوداً ولم تتوفر نسخة احتياطية صالحة، لذلك بدأ التطبيق بالإعدادات الافتراضية.</value>
   </data>

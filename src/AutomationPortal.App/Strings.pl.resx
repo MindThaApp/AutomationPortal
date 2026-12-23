@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Ustawień nie można teraz zapisać. Twoje zmiany obowiązują w tej sesji, a aplikacja nadal próbuje je zapisać.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Nie udało się zapisać nowej lokalizacji ({0}), więc biblioteka nie została przeniesiona. Nadal jest w tym folderze:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Kopia w nowym folderze pozostaje na miejscu:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Nie udało się tego zapisać ({0}), więc łącza pozostawiono bez zmian. Spróbuj ponownie za chwilę.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Plik ustawień był uszkodzony lub go brakowało i nie było kopii zapasowej, której można użyć, więc aplikacja uruchomiła się z ustawieniami domyślnymi.</value>
   </data>

@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>지금은 설정을 저장할 수 없습니다. 변경한 내용은 이번 세션에 적용되며 앱이 계속 저장을 시도합니다.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>새 위치를 저장할 수 없어서({0}) 라이브러리를 옮기지 않았습니다. 라이브러리는 여전히 이 폴더에 있습니다:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>새 폴더의 복사본은 그대로 남아 있습니다:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>저장할 수 없어서({0}) 링크를 그대로 두었습니다. 잠시 후 다시 시도하세요.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>설정 파일이 손상되었거나 없고 사용할 수 있는 백업도 없어서 앱이 기본 설정으로 시작되었습니다.</value>
   </data>

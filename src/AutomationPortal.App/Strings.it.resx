@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Al momento non è possibile salvare le impostazioni. Le tue modifiche valgono per questa sessione e l’app continua a provare a salvarle.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Non è stato possibile salvare la nuova posizione ({0}), quindi la libreria non è stata spostata. È ancora in questa cartella:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>La copia nella nuova cartella resta lì:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Non è stato possibile salvare ({0}), quindi i collegamenti sono stati lasciati come sono. Riprova tra un momento.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Il file delle impostazioni era danneggiato o mancante e non c’era un backup utilizzabile, quindi l’app è stata avviata con le impostazioni predefinite.</value>
   </data>

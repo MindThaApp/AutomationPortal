@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Ayarlar şu anda kaydedilemiyor. Değişiklikleriniz bu oturumda geçerli ve uygulama bunları kaydetmeyi denemeye devam ediyor.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Yeni konum kaydedilemedi ({0}), bu yüzden kitaplık taşınmadı. Kitaplık hâlâ bu klasörde:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Yeni klasördeki kopya orada kalır:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Bu kaydedilemedi ({0}), bu yüzden bağlantılar olduğu gibi bırakıldı. Biraz sonra yeniden deneyin.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Ayar dosyası bozuk veya eksikti ve kullanılabilir bir yedek yoktu, bu yüzden uygulama varsayılan ayarlarla başlatıldı.</value>
   </data>

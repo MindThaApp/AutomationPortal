@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>目前无法保存设置。你的更改在本次会话中有效，应用会继续尝试保存。</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>无法保存新位置（{0}），因此库没有移动。它仍在此文件夹中：</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>新文件夹中的副本会保留在那里：</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>无法保存此更改（{0}），因此链接保持原样。请稍后重试。</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>设置文件已损坏或缺失，且没有可用的备份，因此应用以默认设置启动。</value>
   </data>

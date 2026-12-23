@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>सेटिंग्स अभी सहेजी नहीं जा सकतीं। आपके बदलाव इस सत्र में लागू रहेंगे और ऐप उन्हें सहेजने की कोशिश करता रहेगा।</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>नया स्थान सहेजा नहीं जा सका ({0}), इसलिए लाइब्रेरी नहीं हटाई गई। वह अब भी इसी फ़ोल्डर में है:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>नए फ़ोल्डर की कॉपी वहीं रहेगी:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>इसे सहेजा नहीं जा सका ({0}), इसलिए लिंक जैसे थे वैसे ही छोड़ दिए गए। थोड़ी देर बाद फिर कोशिश करें।</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल क्षतिग्रस्त थी या मौजूद नहीं थी और कोई उपयोगी बैकअप नहीं था, इसलिए ऐप डिफ़ॉल्ट सेटिंग्स के साथ शुरू हुआ।</value>
   </data>

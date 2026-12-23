@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Настройки сейчас не удаётся сохранить. Ваши изменения действуют в этом сеансе, и приложение продолжает попытки их сохранить.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Не удалось сохранить новое расположение ({0}), поэтому библиотека не перемещена. Она по-прежнему в этой папке:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Копия в новой папке остаётся там:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Не удалось это сохранить ({0}), поэтому ссылки оставлены как есть. Повторите попытку чуть позже.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Файл настроек был повреждён или отсутствовал, а пригодной резервной копии не было, поэтому приложение запустилось с настройками по умолчанию.</value>
   </data>

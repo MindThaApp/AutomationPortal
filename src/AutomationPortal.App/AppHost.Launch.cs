@@ -165,7 +165,7 @@ public sealed partial class AppHost
                     // The packaged build's startup entry begins switched off. Keep the user's choice and ask once.
                     if (!Settings.Current.StartWithWindowsNoticeShown)
                     {
-                        Settings.Update(s => s.StartWithWindowsNoticeShown = true);
+                        Logic.WaitingSettings.Note(Settings, s => s.StartWithWindowsNoticeShown = true);   // not saved now is no reason to stay silent
                         Notifications.Show(Strings.Get("AppHost_StartWithWindowsIs"), Strings.Get("AppHost_TurnStartWithWindows"));
                     }
                 }

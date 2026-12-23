@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Los ajustes no se pueden guardar ahora mismo. Tus cambios valen para esta sesión y la app sigue intentando guardarlos.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>No se pudo guardar la nueva ubicación ({0}), así que la biblioteca no se ha movido. Sigue en esta carpeta:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>La copia de la carpeta nueva se queda allí:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>No se pudo guardar ({0}), así que los vínculos se han dejado como estaban. Inténtalo de nuevo en un momento.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>El archivo de ajustes estaba dañado o no existía y no había una copia de seguridad utilizable, así que la app se inició con los ajustes predeterminados.</value>
   </data>

@@ -90,6 +90,8 @@ public sealed class AppSettings
     /// <summary>Set by <see cref="JsonSettingsStore"/>; never saved.</summary>
     [JsonIgnore]
     public SettingsFileNotice FileNotice { get; internal set; }
+    /// <summary>A copy to try a change on. Lists and dictionaries are shared with this one, so only whole values may be set on it.</summary>
+    internal AppSettings Copy() => (AppSettings)MemberwiseClone();
     /// <summary>Whether AI Portal on this PC may list, run (after approval) and look up the history of my automations. Off by default (turn it on in Settings); every run is still asked first.</summary>
     public bool ShareWithPortalApps { get; set; } = false;
     public ThemeSetting Theme { get; set; } = ThemeSetting.System;

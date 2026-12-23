@@ -32,6 +32,24 @@ public sealed class WaitingSettingsTests : IDisposable
         Assert.True(new JsonSettingsStore(paths).Current.HideStartHere);
     }
 
+    [Fact]
+    public void Links_that_could_not_be_turned_off_are_not_turned_off_later()
+    {
+        var paths = WithSettings();
+        var store = new JsonSettingsStore(paths);
+        using (new FileStream(paths.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.False(string.IsNullOrEmpty(WaitingSettings.OnlyIfSaved(store, s => s.ShellLinksOff = true)));
+            Assert.False(store.Current.ShellLinksOff);
+        }
+        Assert.True(WaitingSettings.Save(store, dataRemoved: false));
+        Assert.False(new JsonSettingsStore(paths).Current.ShellLinksOff);
+
+        Assert.Null(WaitingSettings.OnlyIfSaved(store, s => s.ShellLinksOff = true));
+        Assert.True(new JsonSettingsStore(paths).Current.ShellLinksOff);
+        Assert.Contains("disk full", Strings.Format("SettingsPage_LinksNotChanged", "disk full"));
+    }
+
     private AutomationPortalPaths WithSettings()
     {
         var paths = AutomationPortalPaths.ForRoot(_root);

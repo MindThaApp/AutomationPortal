@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Inställningarna kan inte sparas just nu. Dina ändringar gäller under den här sessionen, och appen fortsätter att försöka spara dem.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Den nya platsen kunde inte sparas ({0}), så biblioteket flyttades inte. Det finns kvar i den här mappen:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Kopian i den nya mappen ligger kvar där:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Det gick inte att spara ({0}), så länkarna lämnades som de är. Försök igen om en stund.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Inställningsfilen var skadad eller saknades och det fanns ingen användbar säkerhetskopia, så appen startade med standardinställningar.</value>
   </data>

@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>目前無法儲存設定。您的變更在本次工作階段中有效，應用程式會繼續嘗試儲存。</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>無法儲存新位置（{0}），因此資料庫沒有移動。它仍在此資料夾中：</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>新資料夾中的副本會保留在那裡：</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>無法儲存此變更（{0}），因此連結維持原狀。請稍後再試。</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>設定檔已損毀或遺失，且沒有可用的備份，因此應用程式以預設設定啟動。</value>
   </data>

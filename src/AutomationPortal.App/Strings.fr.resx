@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Les paramètres ne peuvent pas être enregistrés pour le moment. Vos modifications s’appliquent à cette session et l’app continue d’essayer de les enregistrer.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Le nouvel emplacement n’a pas pu être enregistré ({0}), la bibliothèque n’a donc pas été déplacée. Elle est toujours dans ce dossier :</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>La copie dans le nouveau dossier y reste :</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Cela n’a pas pu être enregistré ({0}), les liens ont donc été laissés tels quels. Réessayez dans un instant.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Le fichier de paramètres était endommagé ou absent et il n’y avait pas de sauvegarde utilisable ; l’app a donc démarré avec les paramètres par défaut.</value>
   </data>

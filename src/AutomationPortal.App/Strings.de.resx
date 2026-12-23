@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Die Einstellungen können gerade nicht gespeichert werden. Ihre Änderungen gelten für diese Sitzung, und die App versucht weiter, sie zu speichern.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Der neue Speicherort konnte nicht gespeichert werden ({0}), deshalb wurde die Bibliothek nicht verschoben. Sie ist weiterhin in diesem Ordner:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>Die Kopie im neuen Ordner bleibt dort:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Das konnte nicht gespeichert werden ({0}), deshalb wurden die Verknüpfungen so gelassen, wie sie sind. Versuchen Sie es gleich noch einmal.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>Die Einstellungsdatei war beschädigt oder fehlte und es gab keine brauchbare Sicherung, deshalb ist die App mit Standardeinstellungen gestartet.</value>
   </data>

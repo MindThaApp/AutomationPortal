@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>現在、設定を保存できません。変更はこのセッションで有効で、アプリは引き続き保存を試みます。</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>新しい場所を保存できなかったため ({0})、ライブラリは移動されませんでした。ライブラリは引き続きこのフォルダーにあります:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>新しいフォルダーのコピーはそのまま残ります:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>保存できなかったため ({0})、リンクは元のままです。しばらくしてからもう一度お試しください。</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>設定ファイルが破損しているか見つからず、使用できるバックアップもなかったため、アプリは既定の設定で起動しました。</value>
   </data>

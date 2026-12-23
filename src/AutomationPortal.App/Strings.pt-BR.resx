@@ -2538,6 +2538,9 @@
   <data name="SettingsPage_File_CantSave" xml:space="preserve">
     <value>Não é possível salvar as configurações agora. Suas alterações valem para esta sessão, e o app continua tentando salvá-las.</value>
   </data>
+  <data name="SettingsPage_LibraryNotMoved" xml:space="preserve"><value>Não foi possível salvar o novo local ({0}), por isso a biblioteca não foi movida. Ela continua nesta pasta:</value></data>
+  <data name="SettingsPage_LibraryNotMoved_CopyStays" xml:space="preserve"><value>A cópia na nova pasta permanece lá:</value></data>
+  <data name="SettingsPage_LinksNotChanged" xml:space="preserve"><value>Não foi possível salvar isso ({0}), por isso os links foram deixados como estão. Tente novamente em instantes.</value></data>
   <data name="SettingsPage_File_Defaults" xml:space="preserve">
     <value>O arquivo de configurações estava danificado ou ausente e não havia um backup utilizável, por isso o app foi iniciado com as configurações padrão.</value>
   </data>
