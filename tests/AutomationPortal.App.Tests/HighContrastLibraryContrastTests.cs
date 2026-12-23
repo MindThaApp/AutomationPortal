@@ -74,6 +74,10 @@ public class HighContrastLibraryContrastTests
         d.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri(Editor + "Tokens.Light.xaml", UriKind.Absolute) });
         d.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/AutomationPortal;component/Resources/Styles.xaml", UriKind.Absolute) });
         app.Resources = d;
+        // The library picks its application once. When another test made it do so before any library dictionary was loaded, it writes its accent
+        // to a dictionary nobody sees; in the app the dictionaries are always there first.
+        typeof(Wpf.Ui.UiApplication).GetField("_uiApplication", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, null);
+        Assert.Same(d, Wpf.Ui.UiApplication.Current.Resources);
         return app;
     }
 
@@ -86,6 +90,7 @@ public class HighContrastLibraryContrastTests
         {
             AutomationPortal.Editor.DesignTokens.Attach(app);
             service.Apply(settings, force: true);
+            Assert.True(app.Resources.Keys.OfType<string>().Contains("AccentFillColorDefaultBrush"), "the library did not write its accent over the dictionaries");
             var colours = UseScheme(scheme);
             Override.SetValue(null, true);
             service.Apply(settings, force: true);
