@@ -86,6 +86,12 @@ public static class ShortcutEditor
         return window;
     }
 
+    /// <summary>True when any open shortcut editor holds an unkept draft.</summary>
+    public static bool HasUnkeptDrafts() => ShortcutEditorWindow.HasUnkeptDrafts();
+
+    /// <summary>Number of shortcuts currently running inside open editor windows.</summary>
+    public static int RunningCount() => ShortcutEditorWindow.RunningCount();
+
     /// <summary>Closes all open editor windows when the host application is exiting.</summary>
     public static void CloseAllForExit() => ShortcutEditorWindow.CloseAllForExit();
 

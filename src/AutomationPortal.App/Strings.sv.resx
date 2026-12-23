@@ -3824,4 +3824,19 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Mjukvaruritning är aktiverad av en anpassad software-render-fil i den lokala datamappen.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Ta bort den anpassade software-render-filen i den lokala datamappen för att använda hårdvaruritning.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Det gick inte att byta tillbaka till hårdvaruritning</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Mjukvaruritning är på eftersom filen software-render inte kunde läsas ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>okänt fel</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Stäng appar som använder filen software-render i den lokala datamappen eller kontrollera behörigheterna, och öppna sedan Inställningar igen.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Grafikacceleration är inte tillgänglig på den här skärmen eller i fjärrsessionen, så Windows använder mjukvaruritning.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Grafikacceleration är inte tillgänglig i den här sessionen.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Mjukvaruritning är fortfarande på under den här sessionen. Hårdvaruritning används vid nästa start.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal måste startas om för att byta tillbaka till hårdvaruritning. Du kan också byta vid nästa start utan att stänga det du gör nu.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal måste startas om nu för att byta tillbaka till hårdvaruritning.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 genväg körs just nu. En omstart nu stoppar den innan den blir klar.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} genvägar körs just nu. En omstart nu stoppar dem innan de blir klara.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>En öppen genvägsredigerare har ett osparat utkast. En omstart nu behåller det inte — välj Avbryt för att gå tillbaka och spara det, eller välj Vid nästa start.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>En öppen genvägsredigerare har ett osparat utkast. En omstart nu behåller det inte — välj Avbryt för att gå tillbaka och spara det.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Starta om nu</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Vid nästa start</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Avbryt</value></data>
 </root>

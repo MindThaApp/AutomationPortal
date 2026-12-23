@@ -1588,4 +1588,19 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Software drawing is turned on by a custom software-render file in the local data folder.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Remove the custom software-render file in the local data folder to use hardware drawing.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Couldn't switch back to hardware drawing</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Software drawing is on because the software-render file couldn't be read ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>unknown error</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Close any app using the software-render file in the local data folder, or check its permissions, then reopen Settings.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Graphics acceleration isn't available on this display or remote session, so Windows is using software drawing.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Graphics acceleration isn't available in this session.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Software drawing is still on for this session. Hardware drawing will be used at the next start.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal needs to restart to switch back to hardware drawing. You can also switch at the next start without closing what you're doing now.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal needs to restart now to switch back to hardware drawing.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 shortcut is running right now. Restarting now will stop it before it finishes.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} shortcuts are running right now. Restarting now will stop them before they finish.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>An open shortcut editor holds an unkept draft. Restarting now won't keep it — choose Cancel to go back and save it, or choose At the next start.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>An open shortcut editor holds an unkept draft. Restarting now won't keep it — choose Cancel to go back and save it.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>At the next start</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Cancel</value></data>
 </root>

@@ -3824,4 +3824,19 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Yerel veri klasöründeki özel bir software-render dosyası nedeniyle yazılım çizimi açık.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Donanım çizimini kullanmak için yerel veri klasöründeki özel software-render dosyasını kaldırın.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Donanım çizimine geri dönülemedi</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>software-render dosyası okunamadığı için yazılım çizimi açık ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>bilinmeyen hata</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Yerel veri klasöründeki software-render dosyasını kullanan uygulamaları kapatın veya izinlerini kontrol edin, ardından Ayarlar'ı yeniden açın.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Bu ekranda veya uzak oturumda grafik hızlandırma kullanılamıyor; bu nedenle Windows yazılım çizimini kullanıyor.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Bu oturumda grafik hızlandırma kullanılamıyor.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Bu oturum için yazılım çizimi hâlâ açık. Bir sonraki başlatmada donanım çizimi kullanılacak.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Donanım çizimine geri dönmek için Automation Portal'ın yeniden başlatılması gerekiyor. Dilerseniz şu an yaptığınız işi kapatmadan bir sonraki başlatmada geçiş yapabilirsiniz.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Donanım çizimine geri dönmek için Automation Portal'ın şimdi yeniden başlatılması gerekiyor.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>Şu anda 1 kısayol çalışıyor. Şimdi yeniden başlatırsanız bitmeden durdurulur.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>Şu anda {0} kısayol çalışıyor. Şimdi yeniden başlatırsanız bitmeden durdurulur.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Açık bir kısayol düzenleyicisinde saklanmamış bir taslak var. Şimdi yeniden başlatırsanız korunmaz — geri dönüp kaydetmek için İptal'i veya Bir sonraki başlatmada seçeneğini seçin.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Açık bir kısayol düzenleyicisinde saklanmamış bir taslak var. Şimdi yeniden başlatırsanız korunmaz — geri dönüp kaydetmek için İptal'i seçin.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Şimdi yeniden başlat</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Bir sonraki başlatmada</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>İptal</value></data>
 </root>

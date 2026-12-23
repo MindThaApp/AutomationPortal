@@ -1,4 +1,6 @@
 using System.IO;
+using System.Threading;
+using System.Xml.Linq;
 using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
@@ -196,11 +198,14 @@ public sealed class RenderHealthPolicyTests
             isPostFallbackRecreatedWindow: false);
 
         Assert.Equal(RenderCheckOutcome.FailedStart, decision.Outcome);
-        Assert.Equal(0, decision.NextPendingFailures);
+        Assert.Equal(RenderHealthPolicy.FailuresBeforeMarker, decision.NextPendingFailures);
+        Assert.Equal(0, RenderHealthPolicy.ResolvePendingFailuresForStateWrite(decision, markerWritten: true, markerSkippedExternal: false));
+        Assert.Equal(RenderHealthPolicy.FailuresBeforeMarker, RenderHealthPolicy.ResolvePendingFailuresForStateWrite(decision, markerWritten: false, markerSkippedExternal: false));
         Assert.True(decision.SwitchToSoftwareInSession);
         Assert.True(decision.RecreateWindow);
         Assert.True(decision.WriteAppMarker);
         Assert.False(decision.RemoveAppMarker);
+        Assert.True(decision.ShouldPersistState);
     }
 
     [Fact]
@@ -846,10 +851,448 @@ public sealed class RenderHealthPolicyTests
         Assert.NotNull(xaml);
         Assert.Contains("x:Name=\"TryHardwareDrawingButton\"", xaml);
         Assert.Contains("{local:Str SettingsPage_TryHardwareDrawingAgain}", xaml);
+        Assert.Contains("x:Name=\"HardwareDrawingStatusText\"", xaml);
+        Assert.Contains("AutomationProperties.Name=\"{local:Str SettingsPage_HardwareDrawingTitle}\"", xaml);
 
         var appVersion = RenderHealth.GetAppVersion();
         Assert.False(string.IsNullOrWhiteSpace(appVersion));
         _ = RenderHealth.GetGraphicsDriverVersion();
+    }
+
+    [Fact]
+    public void HardwareRetryPromptMentionsRestartRunningShortcutsAndUnkeptDrafts()
+    {
+        var plain = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount: 0, hasUnkeptDraft: false, offerAtNextStart: true);
+        Assert.Equal("Try hardware drawing again", plain.Title);
+        Assert.Equal("Restart now", plain.RestartNowText);
+        Assert.Equal("At the next start", plain.AtNextStartText);
+        Assert.Equal("Cancel", plain.CancelText);
+        Assert.False(plain.CancelIsDefault);
+        Assert.Contains("restart", plain.Message, StringComparison.OrdinalIgnoreCase);
+
+        var oneRunning = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount: 1, hasUnkeptDraft: false, offerAtNextStart: true);
+        Assert.True(oneRunning.CancelIsDefault);
+        Assert.Contains("1 shortcut is running", oneRunning.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("stop it", oneRunning.Message, StringComparison.OrdinalIgnoreCase);
+
+        var manyRunning = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount: 3, hasUnkeptDraft: false, offerAtNextStart: true);
+        Assert.True(manyRunning.CancelIsDefault);
+        Assert.Contains("3 shortcuts are running", manyRunning.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("stop them", manyRunning.Message, StringComparison.OrdinalIgnoreCase);
+
+        var draftOnly = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount: 0, hasUnkeptDraft: true, offerAtNextStart: true);
+        Assert.True(draftOnly.CancelIsDefault);
+        Assert.Contains("unkept draft", draftOnly.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("save it", draftOnly.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("At the next start", draftOnly.AtNextStartText);
+
+        var both = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount: 2, hasUnkeptDraft: true, offerAtNextStart: true);
+        Assert.True(both.CancelIsDefault);
+        Assert.Contains("2 shortcuts", both.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("unkept draft", both.Message, StringComparison.OrdinalIgnoreCase);
+
+        var restartOnly = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount: 0, hasUnkeptDraft: true, offerAtNextStart: false);
+        Assert.Null(restartOnly.AtNextStartText);
+        Assert.True(restartOnly.CancelIsDefault);
+        Assert.Contains("save it", restartOnly.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void SettingsPageAsksBeforeResettingAndGermanExternalTipUsesFormalSie()
+    {
+        var repoRoot = FindRepoRoot();
+        var cs = File.ReadAllText(Path.Combine(repoRoot, "src", "AutomationPortal.App", "Pages", "SettingsPage.xaml.cs"));
+        var askIdx = cs.IndexOf("Prompts.AskHardwareRetryAsync", StringComparison.Ordinal);
+        var cancelIdx = cs.IndexOf("choice == HardwareRetryChoice.Cancel", StringComparison.Ordinal);
+        var resetIdx = cs.IndexOf("RenderHealth.TryResetToHardware", StringComparison.Ordinal);
+        Assert.True(askIdx > 0 && cancelIdx > askIdx && resetIdx > cancelIdx, "SettingsPage must ask and honor Cancel before resetting marker/state.");
+
+        var deDoc = XDocument.Load(Path.Combine(repoRoot, "src", "AutomationPortal.App", "Strings.de.resx"));
+        var deTip = deDoc.Root!.Elements("data")
+            .First(e => (string?)e.Attribute("name") == "SettingsPage_SoftwareDrawingExternalMarker_Tip")
+            .Element("value")!.Value;
+        Assert.StartsWith("Entfernen Sie", deTip, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void SoftwareGoodStartDoesNotOverwriteStoredDriverVersion()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "ap-render-should1-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            Directory.CreateDirectory(paths.LocalRoot);
+            const string appV1 = "1.0.13.0";
+            const string drvD1 = "10DE:2684=32.0.1.0";
+            const string drvD2 = "10DE:2684=32.0.2.0";
+
+            File.WriteAllText(RenderHealth.MarkerFile(paths), RenderHealthPolicy.AppMarkerContent);
+            File.WriteAllText(RenderHealth.StateFile(paths), RenderHealthPolicy.SerializeState(new RenderHealthState(0, appV1, drvD1)));
+
+            // Software good start while driver updated to D2 in the background must keep D1 on disk.
+            var swGood = RenderHealthPolicy.Evaluate(
+                HealthyEnv,
+                firstCaptureBlank: false,
+                secondEnv: null,
+                secondCaptureBlank: null,
+                currentPendingFailures: 0,
+                fallbackAllowed: false,
+                markerKind: RenderMarkerKind.AppOwned,
+                isPostFallbackRecreatedWindow: false);
+            Assert.False(swGood.ShouldPersistState);
+            RenderHealth.ApplyPersistence(paths, swGood, appV1, drvD2);
+
+            var storedAfterSwGood = RenderHealth.ReadState(paths).State;
+            Assert.Equal(drvD1, storedAfterSwGood.GraphicsDriverVersion);
+
+            // Post-fallback recreated window good start also leaves stored versions untouched.
+            var recreatedGood = RenderHealthPolicy.Evaluate(
+                HealthyEnv,
+                firstCaptureBlank: false,
+                secondEnv: null,
+                secondCaptureBlank: null,
+                currentPendingFailures: 0,
+                fallbackAllowed: false,
+                markerKind: RenderMarkerKind.AppOwned,
+                isPostFallbackRecreatedWindow: true);
+            Assert.False(recreatedGood.ShouldPersistState);
+            RenderHealth.ApplyPersistence(paths, recreatedGood, appV1, drvD2);
+            Assert.Equal(drvD1, RenderHealth.ReadState(paths).State.GraphicsDriverVersion);
+
+            // Next start sees D1 -> D2 change, removes marker, and tries hardware!
+            var sw = false;
+            RenderHealth.ApplyRememberedMode(paths, () => appV1, () => drvD2, () => sw = true, _ => { });
+            Assert.False(sw);
+            Assert.False(File.Exists(RenderHealth.MarkerFile(paths)));
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void AppMarkerWithMissingVersionsRepairsBaselineOnceAndRetriesOnNextUpdate()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "ap-render-should2-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            Directory.CreateDirectory(paths.LocalRoot);
+            const string appV1 = "1.0.13.0";
+            const string drvV1 = "10DE:2684=32.0.1.0";
+            const string drvV2 = "10DE:2684=32.0.2.0";
+
+            // 1) App marker present, state file missing -> stores current baseline once, stays in software mode, retries on next update.
+            File.WriteAllText(RenderHealth.MarkerFile(paths), RenderHealthPolicy.AppMarkerContent);
+            var sw1 = false;
+            RenderHealth.ApplyRememberedMode(paths, () => appV1, () => drvV1, () => sw1 = true, _ => { });
+            Assert.True(sw1);
+            var repaired1 = RenderHealth.ReadState(paths).State;
+            Assert.Equal(appV1, repaired1.AppVersion);
+            Assert.Equal(drvV1, repaired1.GraphicsDriverVersion);
+
+            var swAfterUpdate = false;
+            RenderHealth.ApplyRememberedMode(paths, () => appV1, () => drvV2, () => swAfterUpdate = true, _ => { });
+            Assert.False(swAfterUpdate);
+            Assert.False(File.Exists(RenderHealth.MarkerFile(paths)));
+
+            // 2) App marker present, state has app version only (driver null) -> fills only missing driver version.
+            File.WriteAllText(RenderHealth.MarkerFile(paths), RenderHealthPolicy.AppMarkerContent);
+            File.WriteAllText(RenderHealth.StateFile(paths), RenderHealthPolicy.SerializeState(new RenderHealthState(0, "1.0.12.0", null)));
+            var sw2 = false;
+            // Note: keep currentAppVersion equal to stored "1.0.12.0" so only missing driver is repaired.
+            RenderHealth.ApplyRememberedMode(paths, () => "1.0.12.0", () => drvV1, () => sw2 = true, _ => { });
+            Assert.True(sw2);
+            var repaired2 = RenderHealth.ReadState(paths).State;
+            Assert.Equal("1.0.12.0", repaired2.AppVersion);
+            Assert.Equal(drvV1, repaired2.GraphicsDriverVersion);
+
+            // 3) Locked state file remains untouched and keeps software mode.
+            const string lockedOriginal = """{"consecutiveBlankStarts":0,"appVersion":"1.0.12.0"}""";
+            File.WriteAllText(RenderHealth.StateFile(paths), lockedOriginal);
+            using (var lockStream = new FileStream(RenderHealth.StateFile(paths), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            {
+                var swLocked = false;
+                RenderHealth.ApplyRememberedMode(paths, () => "1.0.99.0", () => drvV2, () => swLocked = true, _ => { });
+                Assert.True(swLocked);
+            }
+            Assert.Equal(lockedOriginal, File.ReadAllText(RenderHealth.StateFile(paths)));
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void BlockedMarkerKeepsPendingCountAtTwoAndEnablesSoftwareModeOnNextStart()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "ap-render-should3-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            Directory.CreateDirectory(paths.LocalRoot);
+            // Block the software-render marker path with a directory so writing the marker file fails while state remains writable.
+            Directory.CreateDirectory(RenderHealth.MarkerFile(paths));
+
+            const string appV1 = "1.0.13.0";
+            const string drvV1 = "10DE:2684=32.0.1.0";
+            const string drvV2 = "10DE:2684=32.0.2.0";
+
+            var fail1 = RenderHealthPolicy.Evaluate(HealthyEnv, true, HealthyEnv, true, 0, true, RenderMarkerKind.None, false);
+            var p1 = RenderHealth.ApplyPersistence(paths, fail1, appV1, drvV1);
+            Assert.True(p1.StateWriteSucceeded);
+            Assert.Equal(1, RenderHealth.ReadPendingFailures(paths));
+
+            var fail2 = RenderHealthPolicy.Evaluate(HealthyEnv, true, HealthyEnv, true, RenderHealth.ReadPendingFailures(paths), true, RenderMarkerKind.None, false);
+            var p2 = RenderHealth.ApplyPersistence(paths, fail2, appV1, drvV1);
+            Assert.Equal(RenderMarkerWriteResult.Failed, p2.MarkerWrite);
+            Assert.True(p2.StateWriteSucceeded);
+            Assert.Equal(2, RenderHealth.ReadPendingFailures(paths));
+
+            // Subsequent launch with same app + driver sees count >= 2 and stays on software mode without a blank hardware start.
+            var logs = new List<string>();
+            var sw = false;
+            RenderHealth.ApplyRememberedMode(paths, () => appV1, () => drvV1, () => sw = true, logs.Add);
+            Assert.True(sw);
+            Assert.Contains(logs, l => l.Contains("marker could not be saved", StringComparison.OrdinalIgnoreCase));
+
+            // Settings UI sees failure state >= 2 and allows retrying.
+            var ui = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.None, fellBackThisSession: false, isSoftwareModeActive: true, hasFailureState: true);
+            Assert.Equal(HardwareDrawingStatusKind.SoftwareFromAppMarker, ui.Kind);
+            Assert.True(ui.CanRetryHardware);
+
+            // Driver update clears the count and retries hardware.
+            var swUpdated = false;
+            RenderHealth.ApplyRememberedMode(paths, () => appV1, () => drvV2, () => swUpdated = true, _ => { });
+            Assert.False(swUpdated);
+            Assert.Equal(0, RenderHealth.ReadPendingFailures(paths));
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void GraphicsDriverComparisonAndUnionHandleDockingAndRemoteDesktop()
+    {
+        const string internalCard = "8086:A780=31.0.2.2";
+        const string bothCards = "10DE:2684=32.0.1.1;8086:A780=31.0.2.2";
+        const string internalUpdated = "8086:A780=31.0.3.0";
+        const string bothAfterInternalUpdate = "10DE:2684=32.0.1.1;8086:A780=31.0.3.0";
+
+        // Undocking an eGPU or leaving RDP (fewer adapters) is NOT a driver change.
+        Assert.False(RenderHealthPolicy.GraphicsDriversDiffer(bothCards, internalCard));
+        // Re-docking with the same driver is NOT a driver change.
+        Assert.False(RenderHealthPolicy.GraphicsDriversDiffer(bothCards, bothCards));
+        // First time an unseen adapter appears IS a driver change.
+        Assert.True(RenderHealthPolicy.GraphicsDriversDiffer(internalCard, bothCards));
+        // Updating a known adapter's driver even while the other is undocked IS a driver change.
+        Assert.True(RenderHealthPolicy.GraphicsDriversDiffer(bothCards, internalUpdated));
+        // Unknown / timed-out driver query is NOT a driver change.
+        Assert.False(RenderHealthPolicy.GraphicsDriversDiffer(bothCards, null));
+
+        // Union preserves previously seen adapters across undock/redock and updates changed ones.
+        Assert.Equal(bothCards, RenderHealthPolicy.MergeGraphicsDriverVersions(bothCards, internalCard));
+        Assert.Equal(bothCards, RenderHealthPolicy.MergeGraphicsDriverVersions(internalCard, bothCards));
+        Assert.Equal(bothAfterInternalUpdate, RenderHealthPolicy.MergeGraphicsDriverVersions(bothCards, internalUpdated));
+        Assert.Equal(bothCards, RenderHealthPolicy.MergeGraphicsDriverVersions(bothCards, null));
+
+        var root = Path.Combine(Path.GetTempPath(), "ap-render-should4-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            Directory.CreateDirectory(paths.LocalRoot);
+            File.WriteAllText(RenderHealth.MarkerFile(paths), RenderHealthPolicy.AppMarkerContent);
+            File.WriteAllText(RenderHealth.StateFile(paths), RenderHealthPolicy.SerializeState(new RenderHealthState(0, "1.0.13.0", bothCards)));
+
+            // Undocked start stays in software mode and does not delete marker.
+            var swUndocked = false;
+            RenderHealth.ApplyRememberedMode(paths, () => "1.0.13.0", () => internalCard, () => swUndocked = true, _ => { });
+            Assert.True(swUndocked);
+            Assert.True(File.Exists(RenderHealth.MarkerFile(paths)));
+
+            // Re-docked start stays in software mode.
+            var swRedocked = false;
+            RenderHealth.ApplyRememberedMode(paths, () => "1.0.13.0", () => bothCards, () => swRedocked = true, _ => { });
+            Assert.True(swRedocked);
+            Assert.True(File.Exists(RenderHealth.MarkerFile(paths)));
+
+            // Internal card driver update while undocked clears marker and preserves external card in stored union.
+            var swDriverUpdated = false;
+            RenderHealth.ApplyRememberedMode(paths, () => "1.0.13.0", () => internalUpdated, () => swDriverUpdated = true, _ => { });
+            Assert.False(swDriverUpdated);
+            Assert.False(File.Exists(RenderHealth.MarkerFile(paths)));
+            Assert.Equal(bothAfterInternalUpdate, RenderHealth.ReadState(paths).State.GraphicsDriverVersion);
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void DriverQueryTimeoutReturnsNullWithoutHangingAndHealthyStartsSkipQuery()
+    {
+        // 1) Hung DXGI probe times out cleanly and returns null.
+        using var gate = new ManualResetEventSlim(false);
+        var timeoutLogs = new List<string>();
+        var timedOutResult = RenderHealth.GetGraphicsDriverVersionWithTimeout(
+            () => { gate.Wait(TimeSpan.FromSeconds(5)); return "10DE:2684=32.0.1.0"; },
+            TimeSpan.FromMilliseconds(80),
+            timeoutLogs.Add);
+        gate.Set();
+        Assert.Null(timedOutResult);
+        Assert.Contains(timeoutLogs, l => l.Contains("timed out", StringComparison.OrdinalIgnoreCase));
+
+        var root = Path.Combine(Path.GetTempPath(), "ap-render-should5-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var paths = AutomationPortalPaths.ForRoot(root);
+            Directory.CreateDirectory(paths.LocalRoot);
+
+            // 2) Healthy PC startup (no marker, no state) never invokes driver query.
+            var startupQueries = 0;
+            var swHealthy = false;
+            RenderHealth.ApplyRememberedMode(
+                paths,
+                () => "1.0.13.0",
+                () => { startupQueries++; return "10DE:2684=32.0.1.0"; },
+                () => swHealthy = true,
+                _ => { });
+            Assert.False(swHealthy);
+            Assert.Equal(0, startupQueries);
+
+            // 3) Good start on healthy PC (no state file) never invokes driver query in watcher.
+            var timers = new FakeTimerScheduler();
+            var watcherQueries = 0;
+            var watcherGood = new RenderHealthWatcher(
+                paths,
+                () => true,
+                () => HealthyEnv,
+                (out bool b) => { b = false; return true; },
+                timers.Start,
+                () => true,
+                isPostFallbackRecreatedWindow: false,
+                onFallbackToSoftware: () => { },
+                () => "1.0.13.0",
+                () => { watcherQueries++; return "10DE:2684=32.0.1.0"; },
+                _ => { });
+            watcherGood.Start();
+            timers.FireNext();
+            Assert.True(watcherGood.IsJudged);
+            Assert.Equal(0, watcherQueries);
+
+            // 4) Good start in software mode never invokes driver query even when state file exists.
+            File.WriteAllText(RenderHealth.StateFile(paths), RenderHealthPolicy.SerializeState(new RenderHealthState(0, "1.0.13.0", "10DE:2684=32.0.1.0")));
+            var timersSw = new FakeTimerScheduler();
+            var swQueries = 0;
+            var watcherSw = new RenderHealthWatcher(
+                paths,
+                () => true,
+                () => HealthyEnv,
+                (out bool b) => { b = false; return true; },
+                timersSw.Start,
+                () => false,
+                isPostFallbackRecreatedWindow: false,
+                onFallbackToSoftware: () => { },
+                () => "1.0.13.0",
+                () => { swQueries++; return "10DE:2684=32.0.1.0"; },
+                _ => { });
+            watcherSw.Start();
+            timersSw.FireNext();
+            Assert.True(watcherSw.IsJudged);
+            Assert.Equal(0, swQueries);
+
+            // 5) Failed start runs driver query asynchronously via scheduleDriverQuery; closing mid-query cancels cleanly.
+            File.Delete(RenderHealth.StateFile(paths));
+            var timersAsync = new FakeTimerScheduler();
+            Action<string?>? pendingCallback = null;
+            var fallbackCalls = 0;
+            var watcherAsync = new RenderHealthWatcher(
+                paths,
+                () => true,
+                () => HealthyEnv,
+                (out bool b) => { b = true; return true; },
+                timersAsync.Start,
+                () => true,
+                isPostFallbackRecreatedWindow: false,
+                onFallbackToSoftware: () => fallbackCalls++,
+                () => "1.0.13.0",
+                () => "unused",
+                _ => { },
+                scheduleDriverQuery: cb => { pendingCallback = cb; return new FakeSubscription(); });
+            watcherAsync.Start();
+            timersAsync.FireNext();
+            timersAsync.FireNext();
+            Assert.NotNull(pendingCallback);
+            Assert.False(watcherAsync.IsJudged);
+            watcherAsync.Close();
+            pendingCallback!("10DE:2684=32.0.1.0");
+            Assert.False(watcherAsync.IsJudged);
+            Assert.Equal(0, fallbackCalls);
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void AllSevenHardwareDrawingUiStatesHaveDistinctNonEmptyTextsAndTooltips()
+    {
+        var hardware = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.None, fellBackThisSession: false, isSoftwareModeActive: false, isHardwareAccelerated: true);
+        var noAccel = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.None, fellBackThisSession: false, isSoftwareModeActive: false, isHardwareAccelerated: false);
+        var appMarker = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.AppOwned, fellBackThisSession: false, isSoftwareModeActive: true);
+        var sessionFallback = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.None, fellBackThisSession: true, isSoftwareModeActive: true);
+        var untilRestart = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.None, fellBackThisSession: false, isSoftwareModeActive: true);
+        var externalMarker = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.External, fellBackThisSession: false, isSoftwareModeActive: true);
+        var unreadableMarker = RenderHealthPolicy.EvaluateHardwareDrawingUi(RenderMarkerKind.Unreadable, fellBackThisSession: false, isSoftwareModeActive: true, markerReadError: "Access denied");
+
+        Assert.Equal(HardwareDrawingStatusKind.HardwareActive, hardware.Kind);
+        Assert.False(hardware.CanRetryHardware);
+
+        Assert.Equal(HardwareDrawingStatusKind.NoHardwareAcceleration, noAccel.Kind);
+        Assert.False(noAccel.CanRetryHardware);
+
+        Assert.Equal(HardwareDrawingStatusKind.SoftwareFromAppMarker, appMarker.Kind);
+        Assert.True(appMarker.CanRetryHardware);
+
+        Assert.Equal(HardwareDrawingStatusKind.SoftwareThisSession, sessionFallback.Kind);
+        Assert.True(sessionFallback.CanRetryHardware);
+
+        Assert.Equal(HardwareDrawingStatusKind.SoftwareUntilRestart, untilRestart.Kind);
+        Assert.True(untilRestart.CanRetryHardware);
+        Assert.DoesNotContain("blank window", untilRestart.StatusText, StringComparison.OrdinalIgnoreCase);
+
+        Assert.Equal(HardwareDrawingStatusKind.SoftwareFromExternalMarker, externalMarker.Kind);
+        Assert.False(externalMarker.CanRetryHardware);
+
+        Assert.Equal(HardwareDrawingStatusKind.SoftwareFromUnreadableMarker, unreadableMarker.Kind);
+        Assert.False(unreadableMarker.CanRetryHardware);
+        Assert.Contains("Access denied", unreadableMarker.StatusText, StringComparison.Ordinal);
+
+        var all = new[] { hardware, noAccel, appMarker, sessionFallback, untilRestart, externalMarker, unreadableMarker };
+        Assert.All(all, s =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(s.StatusText));
+            Assert.False(string.IsNullOrWhiteSpace(s.ButtonTooltip));
+        });
+        Assert.Equal(7, all.Select(s => s.StatusText).Distinct().Count());
+    }
+
+    private static string FindRepoRoot()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            if (Directory.Exists(Path.Combine(dir.FullName, "src", "AutomationPortal.App"))) return dir.FullName;
+        throw new DirectoryNotFoundException("Could not find repository root.");
+    }
+
+    private sealed class FakeSubscription : IDisposable
+    {
+        public void Dispose() { }
     }
 
     private sealed class FakeTimerScheduler

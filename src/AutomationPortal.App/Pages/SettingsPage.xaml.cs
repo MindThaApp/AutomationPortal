@@ -20,6 +20,7 @@ public partial class SettingsPage : UserControl, IAppPage
     private bool _loading = true;
     private bool _subscribed;
     private bool _locating;
+    private bool _retryingHardwareDrawing;
     private bool _showCoordinates;
     private string? _locationProblem;
     private bool _searchActive;
@@ -432,14 +433,45 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private async void OnTryHardwareDrawingAgain(object sender, RoutedEventArgs e)
     {
-        var result = RenderHealth.TryResetToHardware(_host.Paths);
-        if (!result.Succeeded)
+        if (_retryingHardwareDrawing) return;
+        _retryingHardwareDrawing = true;
+        try
         {
-            await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_TryHardwareDrawingAgainErrorTitle"), result.Error ?? Strings.Get("SettingsPage_SoftwareDrawingExternalMarker_Tip"));
-            UpdateHardwareDrawingState();
-            return;
+            var hwState = RenderHealth.GetHardwareDrawingUiState(_host.Paths);
+            if (!hwState.CanRetryHardware)
+            {
+                UpdateHardwareDrawingState();
+                return;
+            }
+
+            var runningCount = _host.Runs.RunningCount + AutomationPortal.Editor.ShortcutEditor.RunningCount();
+            var hasUnkeptDraft = AutomationPortal.Editor.ShortcutEditor.HasUnkeptDrafts();
+            var offerAtNextStart = hwState.Kind != HardwareDrawingStatusKind.SoftwareUntilRestart;
+            var plan = RenderHealthPolicy.BuildHardwareRetryPrompt(runningCount, hasUnkeptDraft, offerAtNextStart);
+
+            var choice = await Prompts.AskHardwareRetryAsync(Owner, plan);
+            if (choice == HardwareRetryChoice.Cancel) return;
+
+            var result = await Task.Run(() => RenderHealth.TryResetToHardware(_host.Paths));
+            if (!result.Succeeded)
+            {
+                await Prompts.MessageAsync(Owner, Strings.Get("SettingsPage_TryHardwareDrawingAgainErrorTitle"), result.Error ?? Strings.Get("SettingsPage_SoftwareDrawingExternalMarker_Tip"));
+                UpdateHardwareDrawingState();
+                return;
+            }
+
+            if (choice == HardwareRetryChoice.AtNextStart)
+            {
+                UpdateHardwareDrawingState();
+                return;
+            }
+
+            _host.Restart();
         }
-        _host.Restart();
+        finally
+        {
+            _retryingHardwareDrawing = false;
+        }
     }
 
     private static void ApplyControlState(FrameworkElement control, bool enabled, string? disabledReason, string? enabledTooltip)

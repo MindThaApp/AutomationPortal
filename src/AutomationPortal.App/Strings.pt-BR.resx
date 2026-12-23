@@ -3824,4 +3824,19 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>O desenho por software está ativado por um arquivo software-render personalizado na pasta de dados local.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Remova o arquivo software-render personalizado da pasta de dados local para usar o desenho por hardware.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Não foi possível voltar para o desenho por hardware</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>O desenho por software está ativado porque não foi possível ler o arquivo software-render ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>erro desconhecido</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Feche qualquer aplicativo que esteja usando o arquivo software-render na pasta de dados local ou verifique as permissões e reabra as Configurações.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>A aceleração gráfica não está disponível nesta tela ou sessão remota, portanto o Windows está usando o desenho por software.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>A aceleração gráfica não está disponível nesta sessão.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>O desenho por software continua ativado nesta sessão. O desenho por hardware será usado na próxima inicialização.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>O Automation Portal precisa reiniciar para voltar ao desenho por hardware. Você também pode alternar na próxima inicialização sem fechar o que está fazendo agora.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>O Automation Portal precisa reiniciar agora para voltar ao desenho por hardware.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 atalho está em execução no momento. Reiniciar agora o interromperá antes de terminar.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} atalhos estão em execução no momento. Reiniciar agora os interromperá antes de terminar.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Um editor de atalho aberto contém um rascunho não salvo. Reiniciar agora não o manterá — escolha Cancelar para voltar e salvá-lo ou escolha Na próxima inicialização.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Um editor de atalho aberto contém um rascunho não salvo. Reiniciar agora não o manterá — escolha Cancelar para voltar e salvá-lo.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Reiniciar agora</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Na próxima inicialização</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Cancelar</value></data>
 </root>

@@ -26,6 +26,7 @@ public enum RenderMarkerKind
     None,
     AppOwned,
     External,
+    Unreadable,
 }
 
 public enum FirstCaptureAction
@@ -52,10 +53,28 @@ public enum StartupMarkerAction
 public enum HardwareDrawingStatusKind
 {
     HardwareActive,
+    NoHardwareAcceleration,
     SoftwareFromAppMarker,
     SoftwareThisSession,
+    SoftwareUntilRestart,
     SoftwareFromExternalMarker,
+    SoftwareFromUnreadableMarker,
 }
+
+public enum HardwareRetryChoice
+{
+    Cancel,
+    RestartNow,
+    AtNextStart,
+}
+
+public sealed record HardwareRetryPromptPlan(
+    string Title,
+    string Message,
+    string RestartNowText,
+    string? AtNextStartText,
+    string CancelText,
+    bool CancelIsDefault);
 
 public sealed record RenderHealthState(
     [property: JsonPropertyName("consecutiveBlankStarts")] int ConsecutiveBlankStarts,
@@ -79,7 +98,8 @@ public sealed record RenderCheckDecision(
     bool SwitchToSoftwareInSession,
     bool RecreateWindow,
     bool WriteAppMarker,
-    bool RemoveAppMarker);
+    bool RemoveAppMarker,
+    bool ShouldPersistState = false);
 
 /// <summary>
 /// Pure decision logic for blank-window detection, repeat capture gating, consecutive-failure persistence,
@@ -121,6 +141,109 @@ public static class RenderHealthPolicy
         return !string.Equals(storedVersion.Trim(), currentVersion.Trim(), StringComparison.OrdinalIgnoreCase);
     }
 
+    public static bool TryParseGraphicsDriverMap(string? text, out Dictionary<string, string> adapters)
+    {
+        adapters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(text)) return false;
+
+        var parts = text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (parts.Length == 0) return false;
+
+        foreach (var part in parts)
+        {
+            var eq = part.IndexOf('=');
+            if (eq <= 0 || eq >= part.Length - 1) return false;
+            var card = part[..eq].Trim();
+            var version = part[(eq + 1)..].Trim();
+            if (card.Length == 0 || version.Length == 0) return false;
+            adapters[card] = version;
+        }
+        return adapters.Count > 0;
+    }
+
+    /// <summary>
+    /// True only when a known adapter reports a new driver version or an unseen adapter appears.
+    /// Removed/undocked adapters never trigger a retry.
+    /// </summary>
+    public static bool GraphicsDriversDiffer(string? storedDrivers, string? currentDrivers)
+    {
+        if (string.IsNullOrWhiteSpace(storedDrivers) || string.IsNullOrWhiteSpace(currentDrivers))
+            return false;
+
+        var storedKeyed = TryParseGraphicsDriverMap(storedDrivers, out var storedMap);
+        var currentKeyed = TryParseGraphicsDriverMap(currentDrivers, out var currentMap);
+
+        if (storedKeyed && currentKeyed)
+        {
+            foreach (var (card, currentVersion) in currentMap)
+            {
+                if (!storedMap.TryGetValue(card, out var storedVersion))
+                    return true;
+                if (!string.Equals(storedVersion, currentVersion, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        if (storedKeyed != currentKeyed)
+            return true;
+
+        return !string.Equals(storedDrivers.Trim(), currentDrivers.Trim(), StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Keeps the union of adapters seen so docking, undocking, or Remote Desktop switches do not forget earlier adapters.
+    /// Known adapters update to their latest version; absent adapters keep their last stored version.
+    /// </summary>
+    public static string? MergeGraphicsDriverVersions(string? storedDrivers, string? currentDrivers)
+    {
+        if (string.IsNullOrWhiteSpace(currentDrivers))
+            return string.IsNullOrWhiteSpace(storedDrivers) ? null : storedDrivers.Trim();
+
+        if (string.IsNullOrWhiteSpace(storedDrivers))
+            return currentDrivers.Trim();
+
+        if (TryParseGraphicsDriverMap(storedDrivers, out var merged)
+            && TryParseGraphicsDriverMap(currentDrivers, out var currentMap))
+        {
+            foreach (var (card, version) in currentMap)
+                merged[card] = version;
+
+            return string.Join(
+                ";",
+                merged.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase)
+                    .Select(kv => $"{kv.Key}={kv.Value}"));
+        }
+
+        return currentDrivers.Trim();
+    }
+
+    /// <summary>
+    /// Repairs missing baseline version fields without overwriting non-empty stored versions.
+    /// Returns null if nothing needs to be updated.
+    /// </summary>
+    public static RenderHealthState? CompleteMissingBaselineVersions(
+        RenderHealthState state,
+        string? currentAppVersion,
+        string? currentGraphicsDriverVersion)
+    {
+        var nextApp = string.IsNullOrWhiteSpace(state.AppVersion) && !string.IsNullOrWhiteSpace(currentAppVersion)
+            ? currentAppVersion.Trim()
+            : state.AppVersion;
+
+        var nextDriver = string.IsNullOrWhiteSpace(state.GraphicsDriverVersion) && !string.IsNullOrWhiteSpace(currentGraphicsDriverVersion)
+            ? currentGraphicsDriverVersion.Trim()
+            : state.GraphicsDriverVersion;
+
+        if (string.Equals(nextApp, state.AppVersion, StringComparison.Ordinal)
+            && string.Equals(nextDriver, state.GraphicsDriverVersion, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        return state with { AppVersion = nextApp, GraphicsDriverVersion = nextDriver };
+    }
+
     public static int EffectivePendingFailures(
         RenderHealthState state,
         string? currentAppVersion,
@@ -128,7 +251,7 @@ public static class RenderHealthPolicy
     {
         if (state.ConsecutiveBlankStarts <= 0) return 0;
         if (VersionsDiffer(state.AppVersion, currentAppVersion)
-            || VersionsDiffer(state.GraphicsDriverVersion, currentGraphicsDriverVersion))
+            || GraphicsDriversDiffer(state.GraphicsDriverVersion, currentGraphicsDriverVersion))
         {
             return 0;
         }
@@ -143,11 +266,26 @@ public static class RenderHealthPolicy
         string? currentAppVersion,
         string? currentGraphicsDriverVersion)
     {
-        if (markerKind == RenderMarkerKind.None)
-            return new StartupRenderModeDecision(UseSoftwareMode: false, StartupMarkerAction.None, Reason: null);
+        if (markerKind == RenderMarkerKind.Unreadable)
+            return new StartupRenderModeDecision(UseSoftwareMode: true, StartupMarkerAction.KeepSoftwareMode, Reason: "marker-unreadable");
 
         if (markerKind == RenderMarkerKind.External)
             return new StartupRenderModeDecision(UseSoftwareMode: true, StartupMarkerAction.KeepSoftwareMode, Reason: "external-marker");
+
+        if (markerKind == RenderMarkerKind.None)
+        {
+            if (!stateUnreadable && state.ConsecutiveBlankStarts >= FailuresBeforeMarker)
+            {
+                if (VersionsDiffer(state.AppVersion, currentAppVersion))
+                    return new StartupRenderModeDecision(UseSoftwareMode: false, StartupMarkerAction.ClearAppMarkerAndTryHardware, Reason: "app-version-changed");
+
+                if (GraphicsDriversDiffer(state.GraphicsDriverVersion, currentGraphicsDriverVersion))
+                    return new StartupRenderModeDecision(UseSoftwareMode: false, StartupMarkerAction.ClearAppMarkerAndTryHardware, Reason: "driver-version-changed");
+
+                return new StartupRenderModeDecision(UseSoftwareMode: true, StartupMarkerAction.KeepSoftwareMode, Reason: "consecutive-failures-state");
+            }
+            return new StartupRenderModeDecision(UseSoftwareMode: false, StartupMarkerAction.None, Reason: null);
+        }
 
         if (stateUnreadable)
             return new StartupRenderModeDecision(UseSoftwareMode: true, StartupMarkerAction.KeepSoftwareMode, Reason: "state-unreadable");
@@ -158,7 +296,7 @@ public static class RenderHealthPolicy
         if (IsLegacyAppMarker(markerContent) && string.IsNullOrWhiteSpace(state.AppVersion))
             return new StartupRenderModeDecision(UseSoftwareMode: false, StartupMarkerAction.ClearAppMarkerAndTryHardware, Reason: "legacy-marker-upgraded");
 
-        if (VersionsDiffer(state.GraphicsDriverVersion, currentGraphicsDriverVersion))
+        if (GraphicsDriversDiffer(state.GraphicsDriverVersion, currentGraphicsDriverVersion))
             return new StartupRenderModeDecision(UseSoftwareMode: false, StartupMarkerAction.ClearAppMarkerAndTryHardware, Reason: "driver-version-changed");
 
         return new StartupRenderModeDecision(UseSoftwareMode: true, StartupMarkerAction.KeepSoftwareMode, Reason: "marker-current");
@@ -196,27 +334,71 @@ public static class RenderHealthPolicy
                 SwitchToSoftwareInSession: false,
                 RecreateWindow: false,
                 WriteAppMarker: false,
-                RemoveAppMarker: false);
+                RemoveAppMarker: false,
+                ShouldPersistState: false);
         }
 
         var next = pending + 1;
-        var shouldWriteMarker = next >= FailuresBeforeMarker && markerKind != RenderMarkerKind.External;
-        var nextPending = next >= FailuresBeforeMarker ? 0 : next;
+        var shouldWriteMarker = next >= FailuresBeforeMarker && markerKind is not (RenderMarkerKind.External or RenderMarkerKind.Unreadable);
 
         return new RenderCheckDecision(
             RenderCheckOutcome.FailedStart,
-            NextPendingFailures: nextPending,
+            NextPendingFailures: next,
             SwitchToSoftwareInSession: true,
             RecreateWindow: true,
             WriteAppMarker: shouldWriteMarker,
-            RemoveAppMarker: false);
+            RemoveAppMarker: false,
+            ShouldPersistState: true);
+    }
+
+    public static int ResolvePendingFailuresForStateWrite(
+        RenderCheckDecision decision,
+        bool markerWritten,
+        bool markerSkippedExternal)
+    {
+        if (decision.Outcome != RenderCheckOutcome.FailedStart)
+            return decision.NextPendingFailures;
+
+        if (decision.WriteAppMarker)
+            return (markerWritten || markerSkippedExternal) ? 0 : Math.Max(FailuresBeforeMarker, decision.NextPendingFailures);
+
+        return decision.NextPendingFailures;
+    }
+
+    public static bool NeedsGraphicsDriverQueryAfterCheck(
+        RenderCheckDecision decision,
+        bool stateFileExists,
+        bool stateHasPendingOrDamage = true)
+    {
+        if (decision.Outcome == RenderCheckOutcome.Inconclusive || !decision.ShouldPersistState)
+            return false;
+
+        if (decision.Outcome == RenderCheckOutcome.GoodStart)
+            return stateFileExists && stateHasPendingOrDamage;
+
+        return true;
     }
 
     public static HardwareDrawingUiState EvaluateHardwareDrawingUi(
         RenderMarkerKind markerKind,
         bool fellBackThisSession,
-        bool isSoftwareModeActive)
+        bool isSoftwareModeActive,
+        string? markerReadError = null,
+        bool isHardwareAccelerated = true,
+        bool hasFailureState = false)
     {
+        if (markerKind == RenderMarkerKind.Unreadable)
+        {
+            var detail = string.IsNullOrWhiteSpace(markerReadError)
+                ? Strings.Get("SettingsPage_SoftwareDrawingUnreadableMarker_Unknown")
+                : markerReadError.Trim();
+            return new HardwareDrawingUiState(
+                HardwareDrawingStatusKind.SoftwareFromUnreadableMarker,
+                Strings.Format("SettingsPage_SoftwareDrawingUnreadableMarker", detail),
+                CanRetryHardware: false,
+                Strings.Get("SettingsPage_SoftwareDrawingUnreadableMarker_Tip"));
+        }
+
         if (markerKind == RenderMarkerKind.External)
         {
             return new HardwareDrawingUiState(
@@ -226,7 +408,7 @@ public static class RenderHealthPolicy
                 Strings.Get("SettingsPage_SoftwareDrawingExternalMarker_Tip"));
         }
 
-        if (markerKind == RenderMarkerKind.AppOwned)
+        if (markerKind == RenderMarkerKind.AppOwned || hasFailureState)
         {
             return new HardwareDrawingUiState(
                 HardwareDrawingStatusKind.SoftwareFromAppMarker,
@@ -235,7 +417,7 @@ public static class RenderHealthPolicy
                 Strings.Get("SettingsPage_TryHardwareDrawingAgain_Tip"));
         }
 
-        if (fellBackThisSession || isSoftwareModeActive)
+        if (fellBackThisSession)
         {
             return new HardwareDrawingUiState(
                 HardwareDrawingStatusKind.SoftwareThisSession,
@@ -244,11 +426,63 @@ public static class RenderHealthPolicy
                 Strings.Get("SettingsPage_TryHardwareDrawingAgainSession_Tip"));
         }
 
+        if (isSoftwareModeActive)
+        {
+            return new HardwareDrawingUiState(
+                HardwareDrawingStatusKind.SoftwareUntilRestart,
+                Strings.Get("SettingsPage_SoftwareDrawingUntilRestart"),
+                CanRetryHardware: true,
+                Strings.Get("SettingsPage_TryHardwareDrawingAgainSession_Tip"));
+        }
+
+        if (!isHardwareAccelerated)
+        {
+            return new HardwareDrawingUiState(
+                HardwareDrawingStatusKind.NoHardwareAcceleration,
+                Strings.Get("SettingsPage_NoHardwareAcceleration"),
+                CanRetryHardware: false,
+                Strings.Get("SettingsPage_NoHardwareAcceleration_Tip"));
+        }
+
         return new HardwareDrawingUiState(
             HardwareDrawingStatusKind.HardwareActive,
             Strings.Get("SettingsPage_HardwareDrawingActive"),
             CanRetryHardware: false,
             Strings.Get("SettingsPage_HardwareDrawingActive_Tip"));
+    }
+
+    public static HardwareRetryPromptPlan BuildHardwareRetryPrompt(
+        int runningCount,
+        bool hasUnkeptDraft,
+        bool offerAtNextStart = true)
+    {
+        var running = Math.Max(0, runningCount);
+        var parts = new List<string>
+        {
+            offerAtNextStart
+                ? Strings.Get("SettingsPage_RetryHardwarePrompt_IntroWithNextStart")
+                : Strings.Get("SettingsPage_RetryHardwarePrompt_IntroRestartOnly"),
+        };
+
+        if (running == 1)
+            parts.Add(Strings.Get("SettingsPage_RetryHardwarePrompt_RunningOne"));
+        else if (running > 1)
+            parts.Add(Strings.Format("SettingsPage_RetryHardwarePrompt_RunningMany", running));
+
+        if (hasUnkeptDraft)
+        {
+            parts.Add(offerAtNextStart
+                ? Strings.Get("SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart")
+                : Strings.Get("SettingsPage_RetryHardwarePrompt_UnkeptDraft"));
+        }
+
+        return new HardwareRetryPromptPlan(
+            Title: Strings.Get("SettingsPage_TryHardwareDrawingAgain"),
+            Message: string.Join("\n\n", parts),
+            RestartNowText: Strings.Get("SettingsPage_RetryHardwarePrompt_RestartNow"),
+            AtNextStartText: offerAtNextStart ? Strings.Get("SettingsPage_RetryHardwarePrompt_AtNextStart") : null,
+            CancelText: Strings.Get("SettingsPage_RetryHardwarePrompt_Cancel"),
+            CancelIsDefault: running > 0 || hasUnkeptDraft);
     }
 
     public static bool TryParseState(string? json, out RenderHealthState state)
@@ -301,12 +535,13 @@ public static class RenderHealthPolicy
             SwitchToSoftwareInSession: false,
             RecreateWindow: false,
             WriteAppMarker: false,
-            RemoveAppMarker: false);
+            RemoveAppMarker: false,
+            ShouldPersistState: false);
 
     private static RenderCheckDecision GoodStart(int pending, bool fallbackAllowed, bool isPostFallbackRecreatedWindow)
     {
         // A good start in software mode (or on a post-fallback recreated window) says nothing about hardware,
-        // so it never clears the marker or resets a hardware failure streak.
+        // so it never clears the marker, resets a hardware failure streak, or overwrites stored versions.
         if (isPostFallbackRecreatedWindow || !fallbackAllowed)
         {
             return new RenderCheckDecision(
@@ -315,7 +550,8 @@ public static class RenderHealthPolicy
                 SwitchToSoftwareInSession: false,
                 RecreateWindow: false,
                 WriteAppMarker: false,
-                RemoveAppMarker: false);
+                RemoveAppMarker: false,
+                ShouldPersistState: false);
         }
 
         return new RenderCheckDecision(
@@ -324,6 +560,7 @@ public static class RenderHealthPolicy
             SwitchToSoftwareInSession: false,
             RecreateWindow: false,
             WriteAppMarker: false,
-            RemoveAppMarker: false);
+            RemoveAppMarker: false,
+            ShouldPersistState: true);
     }
 }

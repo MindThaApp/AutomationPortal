@@ -3824,4 +3824,19 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Il rendering software è attivato da un file software-render personalizzato nella cartella dati locale.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Rimuovi il file software-render personalizzato nella cartella dati locale per usare il rendering hardware.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Impossibile tornare al rendering hardware</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Il rendering software è attivo perché non è stato possibile leggere il file software-render ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>errore sconosciuto</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Chiudi qualsiasi app che sta usando il file software-render nella cartella dati locale o controllane i permessi, poi riapri Impostazioni.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>L'accelerazione grafica non è disponibile su questo schermo o in questa sessione remota, quindi Windows usa il rendering software.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>L'accelerazione grafica non è disponibile in questa sessione.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Il rendering software è ancora attivo per questa sessione. Al prossimo avvio verrà usato il rendering hardware.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal deve essere riavviato per tornare al rendering hardware. Puoi anche cambiare al prossimo avvio senza chiudere ciò che stai facendo ora.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal deve essere riavviato ora per tornare al rendering hardware.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 scorciatoia è in esecuzione adesso. Riavviando ora verrà interrotta prima del termine.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} scorciatoie sono in esecuzione adesso. Riavviando ora verranno interrotte prima del termine.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Un editor di scorciatoie aperto contiene una bozza non salvata. Riavviando ora non verrà conservata — scegli Annulla per tornare indietro e salvarla, oppure scegli Al prossimo avvio.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Un editor di scorciatoie aperto contiene una bozza non salvata. Riavviando ora non verrà conservata — scegli Annulla per tornare indietro e salvarla.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Riavvia ora</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Al prossimo avvio</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Annulla</value></data>
 </root>

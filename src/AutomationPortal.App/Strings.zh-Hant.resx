@@ -3824,4 +3824,19 @@
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>本機資料資料夾中的自訂 software-render 檔案已啟用軟體繪圖。</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>請移除本機資料資料夾中的自訂 software-render 檔案以使用硬體繪圖。</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>無法切換回硬體繪圖</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>由於無法讀取 software-render 檔案（{0}），目前已啟用軟體繪圖。</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>未知錯誤</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>請關閉正在使用本機資料資料夾中 software-render 檔案的任何應用程式，或檢查其權限，然後重新開啟「設定」。</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>此顯示器或遠端工作階段不支援圖形加速，因此 Windows 正在使用軟體繪圖。</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>目前工作階段不支援圖形加速。</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>本次工作階段仍在使用軟體繪圖。下次啟動時將使用硬體繪圖。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal 需要重新啟動才能切換回硬體繪圖。您也可以選擇在下次啟動時切換，而不必關閉目前進行中的工作。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal 需要立即重新啟動才能切換回硬體繪圖。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>目前有 1 個捷徑正在執行。立即重新啟動會在完成前停止它。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>目前有 {0} 個捷徑正在執行。立即重新啟動會在完成前停止它們。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>開啟的捷徑編輯器中有尚未保留的草稿。立即重新啟動將不會保留該草稿 — 請選擇「取消」返回儲存，或選擇「下次啟動時」。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>開啟的捷徑編輯器中有尚未保留的草稿。立即重新啟動將不會保留該草稿 — 請選擇「取消」返回儲存。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>立即重新啟動</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>下次啟動時</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>取消</value></data>
 </root>

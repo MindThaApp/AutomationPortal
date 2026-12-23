@@ -3824,4 +3824,19 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Le rendu logiciel est activé par un fichier software-render personnalisé dans le dossier de données local.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Supprime le fichier software-render personnalisé dans le dossier de données local pour utiliser le rendu matériel.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Impossible de revenir au rendu matériel</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Le rendu logiciel est activé car le fichier software-render n'a pas pu être lu ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>erreur inconnue</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Fermez toute application utilisant le fichier software-render dans le dossier de données local ou vérifiez ses autorisations, puis rouvrez les paramètres.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>L'accélération graphique n'est pas disponible sur cet écran ou cette session à distance ; Windows utilise donc le rendu logiciel.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>L'accélération graphique n'est pas disponible dans cette session.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Le rendu logiciel reste activé pour cette session. Le rendu matériel sera utilisé au prochain démarrage.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal doit redémarrer pour revenir au rendu matériel. Vous pouvez aussi basculer au prochain démarrage sans fermer votre travail en cours.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal doit redémarrer maintenant pour revenir au rendu matériel.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 raccourci est en cours d'exécution. Redémarrer maintenant l'arrêtera avant la fin.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} raccourcis sont en cours d'exécution. Redémarrer maintenant les arrêtera avant la fin.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Un éditeur de raccourci ouvert contient un brouillon non enregistré. Il ne sera pas conservé si vous redémarrez maintenant — choisissez Annuler pour revenir l'enregistrer, ou Au prochain démarrage.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Un éditeur de raccourci ouvert contient un brouillon non enregistré. Il ne sera pas conservé si vous redémarrez maintenant — choisissez Annuler pour revenir l'enregistrer.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Redémarrer maintenant</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Au prochain démarrage</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Annuler</value></data>
 </root>

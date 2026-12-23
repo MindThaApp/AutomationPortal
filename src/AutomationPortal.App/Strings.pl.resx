@@ -3824,4 +3824,19 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Rysowanie programowe jest włączone przez niestandardowy plik software-render w lokalnym folderze danych.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Usuń niestandardowy plik software-render z lokalnego folderu danych, aby użyć rysowania sprzętowego.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Nie można wrócić do rysowania sprzętowego</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Rysowanie programowe jest włączone, ponieważ nie można odczytać pliku software-render ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>nieznany błąd</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Zamknij aplikacje używające pliku software-render w lokalnym folderze danych lub sprawdź jego uprawnienia, a następnie otwórz Ustawienia ponownie.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Akceleracja sprzętowa grafiki nie jest dostępna na tym ekranie ani w tej sesji zdalnej, dlatego system Windows używa rysowania programowego.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Akceleracja sprzętowa grafiki nie jest dostępna w tej sesji.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Rysowanie programowe pozostaje włączone dla tej sesji. Rysowanie sprzętowe zostanie użyte przy następnym uruchomieniu.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal musi zostać uruchomiony ponownie, aby wrócić do rysowania sprzętowego. Możesz też przełączyć przy następnym uruchomieniu bez zamykania bieżącej pracy.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal musi zostać teraz uruchomiony ponownie, aby wrócić do rysowania sprzętowego.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>Obecnie działa 1 skrót. Ponowne uruchomienie teraz przerwie jego działanie przed zakończeniem.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>Obecnie działają {0} skróty. Ponowne uruchomienie teraz przerwie ich działanie przed zakończeniem.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Otwarty edytor skrótu zawiera niezapisany szkic. Ponowne uruchomienie teraz go nie zachowa — wybierz Anuluj, aby wrócić i go zapisać, lub wybierz Przy następnym uruchomieniu.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Otwarty edytor skrótu zawiera niezapisany szkic. Ponowne uruchomienie teraz go nie zachowa — wybierz Anuluj, aby wrócić i go zapisać.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Uruchom ponownie teraz</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Przy następnym uruchomieniu</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Anuluj</value></data>
 </root>

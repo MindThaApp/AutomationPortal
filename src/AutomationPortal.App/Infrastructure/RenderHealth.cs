@@ -58,17 +58,18 @@ internal sealed class RenderHealthWatcher
     private readonly Func<RenderCheckEnvironment> _captureEnvironment;
     private readonly BlankCaptureProbe _tryIsBlank;
     private readonly Func<TimeSpan, Action, IDisposable> _startTimer;
+    private readonly Func<Action<string?>, IDisposable> _scheduleDriverQuery;
     private readonly Func<bool> _isFallbackAllowed;
     private readonly bool _isPostFallbackRecreatedWindow;
     private readonly Action _onFallbackToSoftware;
     private readonly Func<string?> _getAppVersion;
-    private readonly Func<string?> _getGraphicsDriverVersion;
     private readonly Action<string> _log;
     private readonly TimeSpan _initialDelay;
     private readonly TimeSpan _repeatDelay;
     private readonly Action? _onJudged;
 
     private IDisposable? _activeTimer;
+    private IDisposable? _activeDriverQuery;
     private bool _inFlight;
     private bool _closed;
 
@@ -88,7 +89,8 @@ internal sealed class RenderHealthWatcher
         Action<string> log,
         TimeSpan? initialDelay = null,
         TimeSpan? repeatDelay = null,
-        Action? onJudged = null)
+        Action? onJudged = null,
+        Func<Action<string?>, IDisposable>? scheduleDriverQuery = null)
     {
         _paths = paths;
         _isWindowReadyForCheck = isWindowReadyForCheck;
@@ -99,11 +101,21 @@ internal sealed class RenderHealthWatcher
         _isPostFallbackRecreatedWindow = isPostFallbackRecreatedWindow;
         _onFallbackToSoftware = onFallbackToSoftware;
         _getAppVersion = getAppVersion;
-        _getGraphicsDriverVersion = getGraphicsDriverVersion;
         _log = log;
         _initialDelay = initialDelay ?? RenderHealth.InitialCheckDelay;
         _repeatDelay = repeatDelay ?? RenderHealth.RepeatCaptureDelay;
         _onJudged = onJudged;
+        _scheduleDriverQuery = scheduleDriverQuery ?? (onComplete =>
+        {
+            onComplete(getGraphicsDriverVersion());
+            return NoopDisposable.Instance;
+        });
+    }
+
+    private sealed class NoopDisposable : IDisposable
+    {
+        public static readonly NoopDisposable Instance = new();
+        public void Dispose() { }
     }
 
     public void Start() => ScheduleInitialCheckIfNeeded();
@@ -121,6 +133,8 @@ internal sealed class RenderHealthWatcher
         _inFlight = false;
         _activeTimer?.Dispose();
         _activeTimer = null;
+        _activeDriverQuery?.Dispose();
+        _activeDriverQuery = null;
     }
 
     private void ScheduleInitialCheckIfNeeded()
@@ -215,10 +229,51 @@ internal sealed class RenderHealthWatcher
         bool? secondBlank)
     {
         var appVersion = _getAppVersion();
-        var driverVersion = _getGraphicsDriverVersion();
         var read = RenderHealth.ReadState(_paths, _log);
-        var effectivePending = RenderHealthPolicy.EffectivePendingFailures(read.State, appVersion, driverVersion);
         var fallbackAllowed = _isFallbackAllowed();
+        var markerKind = RenderHealth.InspectMarker(_paths, _log);
+        var preliminaryPending = RenderHealthPolicy.EffectivePendingFailures(read.State, appVersion, currentGraphicsDriverVersion: null);
+        var preliminaryDecision = RenderHealthPolicy.Evaluate(
+            firstEnv,
+            firstBlank,
+            secondEnv,
+            secondBlank,
+            preliminaryPending,
+            fallbackAllowed,
+            markerKind,
+            _isPostFallbackRecreatedWindow);
+
+        var stateFileExists = File.Exists(RenderHealth.StateFile(_paths));
+        var stateHasPendingOrDamage = !read.Unreadable && (read.State.ConsecutiveBlankStarts > 0 || read.Damaged);
+        if (!RenderHealthPolicy.NeedsGraphicsDriverQueryAfterCheck(preliminaryDecision, stateFileExists, stateHasPendingOrDamage))
+        {
+            FinishDecision(firstEnv, firstBlank, secondEnv, secondBlank, appVersion, driverVersion: null, read, fallbackAllowed, markerKind);
+            return;
+        }
+
+        _activeDriverQuery?.Dispose();
+        _activeDriverQuery = _scheduleDriverQuery(driverVersion =>
+        {
+            _activeDriverQuery = null;
+            if (_closed || IsJudged) return;
+            var latestRead = RenderHealth.ReadState(_paths, _log);
+            var latestMarker = RenderHealth.InspectMarker(_paths, _log);
+            FinishDecision(firstEnv, firstBlank, secondEnv, secondBlank, appVersion, driverVersion, latestRead, _isFallbackAllowed(), latestMarker);
+        });
+    }
+
+    private void FinishDecision(
+        RenderCheckEnvironment firstEnv,
+        bool firstBlank,
+        RenderCheckEnvironment? secondEnv,
+        bool? secondBlank,
+        string? appVersion,
+        string? driverVersion,
+        RenderStateReadResult read,
+        bool fallbackAllowed,
+        RenderMarkerKind markerKind)
+    {
+        var effectivePending = RenderHealthPolicy.EffectivePendingFailures(read.State, appVersion, driverVersion);
         var decision = RenderHealthPolicy.Evaluate(
             firstEnv,
             firstBlank,
@@ -226,7 +281,7 @@ internal sealed class RenderHealthWatcher
             secondBlank,
             effectivePending,
             fallbackAllowed,
-            RenderHealth.InspectMarker(_paths, _log),
+            markerKind,
             _isPostFallbackRecreatedWindow);
 
         var persistence = RenderHealth.ApplyPersistence(_paths, decision, appVersion, driverVersion, _log);
@@ -250,6 +305,7 @@ internal static class RenderHealth
 {
     internal static readonly TimeSpan InitialCheckDelay = TimeSpan.FromSeconds(3);
     internal static readonly TimeSpan RepeatCaptureDelay = TimeSpan.FromSeconds(1);
+    internal static readonly TimeSpan DriverQueryTimeout = TimeSpan.FromSeconds(2);
     private static bool _fellBackThisSession;
 
     internal static bool FellBackThisSession => _fellBackThisSession;
@@ -271,21 +327,47 @@ internal static class RenderHealth
         Func<string?> getAppVersion,
         Func<string?> getGraphicsDriverVersion,
         Action setSoftwareMode,
-        Action<string> log)
+        Action<string> log,
+        TimeSpan? driverQueryTimeout = null)
     {
         var (markerKind, markerContent, markerReadError) = InspectMarkerWithContent(paths, log);
-        if (markerKind == RenderMarkerKind.None) return;
-
-        if (markerReadError is not null)
+        if (markerKind == RenderMarkerKind.Unreadable)
         {
             setSoftwareMode();
             log("Software rendering is on (software-render marker file could not be read: " + markerReadError + ").");
             return;
         }
 
+        if (markerKind == RenderMarkerKind.External)
+        {
+            setSoftwareMode();
+            log("Software rendering is on (custom software-render marker file is present).");
+            return;
+        }
+
+        var stateFile = StateFile(paths);
+        if (markerKind == RenderMarkerKind.None && !File.Exists(stateFile))
+            return;
+
         var stateRead = ReadState(paths, log);
+        if (markerKind == RenderMarkerKind.None
+            && (stateRead.Unreadable || stateRead.State.ConsecutiveBlankStarts < RenderHealthPolicy.FailuresBeforeMarker))
+        {
+            return;
+        }
+
+        if (markerKind == RenderMarkerKind.AppOwned && stateRead.Unreadable)
+        {
+            setSoftwareMode();
+            log("Software rendering is on (render-health state file could not be read).");
+            return;
+        }
+
         var currentAppVersion = getAppVersion();
-        var currentDriverVersion = getGraphicsDriverVersion();
+        var currentDriverVersion = GetGraphicsDriverVersionWithTimeout(
+            getGraphicsDriverVersion,
+            driverQueryTimeout ?? DriverQueryTimeout,
+            log);
 
         var decision = RenderHealthPolicy.DecideStartupMode(
             markerKind,
@@ -300,7 +382,7 @@ internal static class RenderHealth
             var marker = MarkerFile(paths);
             try
             {
-                if (File.Exists(marker) && InspectMarker(paths, log) == RenderMarkerKind.AppOwned)
+                if (markerKind == RenderMarkerKind.AppOwned && File.Exists(marker) && InspectMarker(paths, log) == RenderMarkerKind.AppOwned)
                     File.Delete(marker);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -310,7 +392,8 @@ internal static class RenderHealth
                 return;
             }
 
-            var resetWrite = WriteState(paths, new RenderHealthState(0, currentAppVersion, currentDriverVersion), log);
+            var mergedDriver = RenderHealthPolicy.MergeGraphicsDriverVersions(stateRead.State.GraphicsDriverVersion, currentDriverVersion);
+            var resetWrite = WriteState(paths, new RenderHealthState(0, currentAppVersion, mergedDriver), log);
             var reasonText = decision.Reason switch
             {
                 "app-version-changed" => $"app version changed from {stateRead.State.AppVersion} to {currentAppVersion}",
@@ -325,25 +408,51 @@ internal static class RenderHealth
 
         if (!decision.UseSoftwareMode) return;
 
+        if (!stateRead.Unreadable
+            && RenderHealthPolicy.CompleteMissingBaselineVersions(stateRead.State, currentAppVersion, currentDriverVersion) is { } repairedState)
+        {
+            WriteState(paths, repairedState, log);
+        }
+
         setSoftwareMode();
         var message = decision.Reason switch
         {
             "external-marker" => "Software rendering is on (custom software-render marker file is present).",
             "state-unreadable" => "Software rendering is on (render-health state file could not be read).",
+            "consecutive-failures-state" => "Software rendering is on (hardware rendering produced a blank window twice earlier and the marker could not be saved). Use Settings > Advanced > Try hardware drawing again to retry.",
             _ => "Software rendering is on (hardware rendering produced a blank window earlier). Use Settings > Advanced > Try hardware drawing again to retry.",
         };
         log(message);
     }
 
-    public static HardwareDrawingUiState GetHardwareDrawingUiState(AutomationPortalPaths paths) =>
-        RenderHealthPolicy.EvaluateHardwareDrawingUi(
-            InspectMarker(paths),
+    public static HardwareDrawingUiState GetHardwareDrawingUiState(AutomationPortalPaths paths)
+    {
+        var (markerKind, _, markerReadError) = InspectMarkerWithContent(paths);
+        var hasFailureState = false;
+        if (markerKind == RenderMarkerKind.None && File.Exists(StateFile(paths)))
+        {
+            var stateRead = ReadState(paths);
+            hasFailureState = !stateRead.Unreadable
+                && stateRead.State.ConsecutiveBlankStarts >= RenderHealthPolicy.FailuresBeforeMarker;
+        }
+
+        var isHardwareAccelerated = (RenderCapability.Tier >> 16) > 0;
+        return RenderHealthPolicy.EvaluateHardwareDrawingUi(
+            markerKind,
             _fellBackThisSession,
-            IsSoftwareModeActive);
+            IsSoftwareModeActive,
+            markerReadError,
+            isHardwareAccelerated,
+            hasFailureState);
+    }
 
     public static RenderResetResult TryResetToHardware(AutomationPortalPaths paths)
     {
-        var result = TryResetToHardware(paths, GetAppVersion, GetGraphicsDriverVersion, AppLog.Write);
+        var result = TryResetToHardware(
+            paths,
+            GetAppVersion,
+            () => GetGraphicsDriverVersionWithTimeout(GetGraphicsDriverVersion, DriverQueryTimeout, AppLog.Write),
+            AppLog.Write);
         if (result.Succeeded) _fellBackThisSession = false;
         return result;
     }
@@ -356,9 +465,9 @@ internal static class RenderHealth
     {
         var marker = MarkerFile(paths);
         var (kind, _, readError) = InspectMarkerWithContent(paths, log);
-        if (readError is not null)
+        if (readError is not null || kind == RenderMarkerKind.Unreadable)
         {
-            return new RenderResetResult(false, readError);
+            return new RenderResetResult(false, readError ?? Strings.Get("SettingsPage_SoftwareDrawingUnreadableMarker_Unknown"));
         }
         if (kind == RenderMarkerKind.External)
         {
@@ -384,7 +493,11 @@ internal static class RenderHealth
             }
         }
 
-        var stateWrite = WriteState(paths, new RenderHealthState(0, getAppVersion(), getGraphicsDriverVersion()), log);
+        var existingState = ReadState(paths);
+        var mergedDriver = RenderHealthPolicy.MergeGraphicsDriverVersions(
+            existingState.Unreadable ? null : existingState.State.GraphicsDriverVersion,
+            getGraphicsDriverVersion());
+        var stateWrite = WriteState(paths, new RenderHealthState(0, getAppVersion(), mergedDriver), log);
         if (!stateWrite.Succeeded && !markerDeleted && File.Exists(StateFile(paths)))
             return new RenderResetResult(false, stateWrite.Error);
 
@@ -425,7 +538,16 @@ internal static class RenderHealth
             getAppVersion: GetAppVersion,
             getGraphicsDriverVersion: GetGraphicsDriverVersion,
             log: AppLog.Write,
-            onJudged: DetachSessionSwitch);
+            onJudged: DetachSessionSwitch,
+            scheduleDriverQuery: onDone => RunDriverQueryOnWorker(
+                GetGraphicsDriverVersion,
+                DriverQueryTimeout,
+                result =>
+                {
+                    if (!window.Dispatcher.HasShutdownStarted && !window.Dispatcher.HasShutdownFinished)
+                        window.Dispatcher.BeginInvoke(() => onDone(result));
+                },
+                AppLog.Write));
 
         sessionSwitchHandler = (_, e) =>
         {
@@ -489,7 +611,7 @@ internal static class RenderHealth
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             log?.Invoke("Render marker could not be read: " + ex.Message);
-            return (RenderMarkerKind.External, null, ex.Message);
+            return (RenderMarkerKind.Unreadable, null, ex.Message);
         }
     }
 
@@ -545,7 +667,7 @@ internal static class RenderHealth
         string? graphicsDriverVersion = null,
         Action<string>? log = null)
     {
-        if (decision.Outcome == RenderCheckOutcome.Inconclusive)
+        if (decision.Outcome == RenderCheckOutcome.Inconclusive || !decision.ShouldPersistState)
         {
             return new RenderPersistenceResult(
                 false, true, null,
@@ -553,21 +675,13 @@ internal static class RenderHealth
                 RenderMarkerRemoveResult.None, null);
         }
 
-        // Software-mode / post-fallback GoodStart preserves existing state rather than overwriting stored versions.
-        var shouldWriteState = decision.Outcome == RenderCheckOutcome.FailedStart
-            ? decision.SwitchToSoftwareInSession
-            : (decision.NextPendingFailures == 0 && File.Exists(StateFile(paths)) && !decision.WriteAppMarker);
-
-        var (stateAttempted, stateSucceeded, stateError) = shouldWriteState
-            ? WriteState(paths, new RenderHealthState(decision.NextPendingFailures, appVersion, graphicsDriverVersion), log)
-            : (false, true, null);
-
+        // Write the app marker BEFORE resetting pending failures so an unwritable marker keeps pending >= 2.
         var markerWrite = RenderMarkerWriteResult.None;
         string? markerWriteError = null;
         if (decision.WriteAppMarker)
         {
             var existing = InspectMarker(paths, log);
-            if (existing == RenderMarkerKind.External)
+            if (existing is RenderMarkerKind.External or RenderMarkerKind.Unreadable)
             {
                 markerWrite = RenderMarkerWriteResult.SkippedExternal;
             }
@@ -612,6 +726,40 @@ internal static class RenderHealth
             }
         }
 
+        var stateAttempted = false;
+        var stateSucceeded = true;
+        string? stateError = null;
+
+        if (decision.Outcome == RenderCheckOutcome.FailedStart)
+        {
+            var nextPending = RenderHealthPolicy.ResolvePendingFailuresForStateWrite(
+                decision,
+                markerWrite == RenderMarkerWriteResult.Written,
+                markerWrite == RenderMarkerWriteResult.SkippedExternal);
+            var existingRead = ReadState(paths);
+            var mergedDriver = RenderHealthPolicy.MergeGraphicsDriverVersions(
+                existingRead.Unreadable ? null : existingRead.State.GraphicsDriverVersion,
+                graphicsDriverVersion);
+            (stateAttempted, stateSucceeded, stateError) = WriteState(
+                paths,
+                new RenderHealthState(nextPending, appVersion, mergedDriver),
+                log);
+        }
+        else if (decision.Outcome == RenderCheckOutcome.GoodStart && File.Exists(StateFile(paths)))
+        {
+            var existingRead = ReadState(paths);
+            if (!existingRead.Unreadable && (existingRead.State.ConsecutiveBlankStarts > 0 || existingRead.Damaged))
+            {
+                var mergedDriver = RenderHealthPolicy.MergeGraphicsDriverVersions(
+                    existingRead.State.GraphicsDriverVersion,
+                    graphicsDriverVersion);
+                (stateAttempted, stateSucceeded, stateError) = WriteState(
+                    paths,
+                    new RenderHealthState(0, appVersion, mergedDriver),
+                    log);
+            }
+        }
+
         return new RenderPersistenceResult(
             stateAttempted,
             stateSucceeded,
@@ -620,6 +768,94 @@ internal static class RenderHealth
             markerWriteError,
             markerRemove,
             markerRemoveError);
+    }
+
+    internal static string? GetGraphicsDriverVersionWithTimeout(
+        Func<string?> query,
+        TimeSpan timeout,
+        Action<string>? log = null)
+    {
+        var tcs = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var thread = new Thread(() =>
+        {
+            try { tcs.TrySetResult(query()); }
+            catch (Exception ex)
+            {
+                log?.Invoke("Graphics driver query failed: " + ex.Message);
+                tcs.TrySetResult(null);
+            }
+        })
+        {
+            IsBackground = true,
+            Name = "RenderHealthDxgiProbe",
+        };
+        thread.Start();
+        if (tcs.Task.Wait(timeout)) return tcs.Task.Result;
+        log?.Invoke($"Graphics driver query timed out after {timeout.TotalSeconds:0.#} s; treating driver version as unknown.");
+        return null;
+    }
+
+    internal static IDisposable RunDriverQueryOnWorker(
+        Func<string?> query,
+        TimeSpan timeout,
+        Action<string?> onComplete,
+        Action<string>? log = null)
+    {
+        var sub = new DriverQuerySubscription();
+        var tcs = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var thread = new Thread(() =>
+        {
+            try { tcs.TrySetResult(query()); }
+            catch (Exception ex)
+            {
+                log?.Invoke("Graphics driver query failed: " + ex.Message);
+                tcs.TrySetResult(null);
+            }
+        })
+        {
+            IsBackground = true,
+            Name = "RenderHealthDxgiProbe",
+        };
+        thread.Start();
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var winner = await Task.WhenAny(tcs.Task, Task.Delay(timeout, sub.Token)).ConfigureAwait(false);
+                if (sub.IsDisposed) return;
+                string? result = null;
+                if (winner == tcs.Task)
+                {
+                    result = tcs.Task.Result;
+                }
+                else
+                {
+                    log?.Invoke($"Graphics driver query timed out after {timeout.TotalSeconds:0.#} s; treating driver version as unknown.");
+                }
+                if (!sub.IsDisposed) onComplete(result);
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        });
+        return sub;
+    }
+
+    private sealed class DriverQuerySubscription : IDisposable
+    {
+        private readonly CancellationTokenSource _cts = new();
+        private int _disposed;
+
+        public bool IsDisposed => Volatile.Read(ref _disposed) != 0;
+        public CancellationToken Token => _cts.Token;
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
+            try { _cts.Cancel(); } catch (ObjectDisposedException) { }
+            _cts.Dispose();
+        }
     }
 
     internal static void LogDecisionOutcome(

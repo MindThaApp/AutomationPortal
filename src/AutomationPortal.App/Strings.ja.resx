@@ -3824,4 +3824,19 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>ローカル データ フォルダー内のカスタム software-render ファイルによってソフトウェア描画が有効になっています。</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>ハードウェア描画を使用するには、ローカル データ フォルダーからカスタム software-render ファイルを削除してください。</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>ハードウェア描画に戻せませんでした</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>software-render ファイルを読み取れなかったため、ソフトウェア描画が有効になっています ({0})。</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>不明なエラー</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>ローカル データ フォルダー内の software-render ファイルを使用しているアプリを閉じるかアクセス許可を確認してから、設定をもう一度開いてください。</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>このディスプレイまたはリモート セッションではグラフィックス アクセラレーションを利用できないため、Windows はソフトウェア描画を使用しています。</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>このセッションではグラフィックス アクセラレーションを利用できません。</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>このセッションではソフトウェア描画が引き続き有効です。次回の起動時にハードウェア描画が使用されます。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>ハードウェア描画に戻すには Automation Portal を再起動する必要があります。現在の作業を閉じずに次回の起動時に切り替えることもできます。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>ハードウェア描画に戻すには Automation Portal を今すぐ再起動する必要があります。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>現在 1 件のショートカットが実行中です。今すぐ再起動すると完了前に停止します。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>現在 {0} 件のショートカットが実行中です。今すぐ再起動すると完了前に停止します。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>開いているショートカット エディターに未保存の下書きがあります。今すぐ再起動すると保持されません — [キャンセル] を選んで戻って保存するか、[次回の起動時] を選んでください。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>開いているショートカット エディターに未保存の下書きがあります。今すぐ再起動すると保持されません — [キャンセル] を選んで戻って保存してください。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>今すぐ再起動</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>次回の起動時</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>キャンセル</value></data>
 </root>

@@ -3824,4 +3824,19 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Gambar perangkat lunak diaktifkan oleh file software-render kustom di folder data lokal.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Hapus file software-render kustom di folder data lokal untuk menggunakan gambar perangkat keras.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Tidak dapat beralih kembali ke gambar perangkat keras</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Gambar perangkat lunak aktif karena file software-render tidak dapat dibaca ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>kesalahan tidak diketahui</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Tutup aplikasi apa pun yang menggunakan file software-render di folder data lokal, atau periksa izinnya, lalu buka kembali Pengaturan.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Akselerasi grafis tidak tersedia pada layar atau sesi jarak jauh ini, jadi Windows menggunakan gambar perangkat lunak.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Akselerasi grafis tidak tersedia dalam sesi ini.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Gambar perangkat lunak masih aktif untuk sesi ini. Gambar perangkat keras akan digunakan pada start berikutnya.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal perlu dimulai ulang untuk beralih kembali ke gambar perangkat keras. Anda juga dapat beralih pada start berikutnya tanpa menutup pekerjaan Anda sekarang.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal perlu dimulai ulang sekarang untuk beralih kembali ke gambar perangkat keras.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 pintasan sedang berjalan sekarang. Memulai ulang sekarang akan menghentikannya sebelum selesai.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} pintasan sedang berjalan sekarang. Memulai ulang sekarang akan menghentikannya sebelum selesai.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Editor pintasan yang terbuka memiliki draf yang belum disimpan. Memulai ulang sekarang tidak akan menyimpannya — pilih Batal untuk kembali dan menyimpannya, atau pilih Pada start berikutnya.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Editor pintasan yang terbuka memiliki draf yang belum disimpan. Memulai ulang sekarang tidak akan menyimpannya — pilih Batal untuk kembali dan menyimpannya.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Mulai ulang sekarang</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Pada start berikutnya</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Batal</value></data>
 </root>

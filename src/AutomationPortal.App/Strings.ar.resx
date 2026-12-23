@@ -3824,4 +3824,19 @@
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>تم تشغيل الرسم بالبرمجيات بواسطة ملف software-render مخصص في مجلد البيانات المحلي.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>أزل ملف software-render المخصص من مجلد البيانات المحلي لاستخدام الرسم بالأجهزة.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>تعذر الرجوع إلى الرسم بالأجهزة</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>الرسم بالبرمجيات قيد التشغيل لأنه تعذرت قراءة ملف software-render ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>خطأ غير معروف</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>أغلق أي تطبيق يستخدم ملف software-render في مجلد البيانات المحلي، أو تحقق من أذوناته، ثم أعد فتح الإعدادات.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>تسريع الرسومات غير متوفر على شاشة العرض هذه أو في الجلسة البعيدة، لذلك يستخدم Windows الرسم بالبرمجيات.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>تسريع الرسومات غير متوفر في هذه الجلسة.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>لا يزال الرسم بالبرمجيات قيد التشغيل لهذه الجلسة. سيتم استخدام الرسم بالأجهزة عند التشغيل التالي.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>يحتاج Automation Portal إلى إعادة التشغيل للعودة إلى الرسم بالأجهزة. يمكنك أيضًا التبديل عند التشغيل التالي دون إغلاق ما تفعله الآن.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>يحتاج Automation Portal إلى إعادة التشغيل الآن للعودة إلى الرسم بالأجهزة.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>هناك اختصار واحد قيد التشغيل الآن. ستؤدي إعادة التشغيل الآن إلى إيقافه قبل اكتماله.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>هناك {0} اختصارات قيد التشغيل الآن. ستؤدي إعادة التشغيل الآن إلى إيقافها قبل اكتمالها.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>يحتوي محرر اختصارات مفتوح على مسودة غير محفوظة. لن يتم الاحتفاظ بها عند إعادة التشغيل الآن — اختر «إلغاء» للرجوع وحفظها، أو اختر «عند التشغيل التالي».</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>يحتوي محرر اختصارات مفتوح على مسودة غير محفوظة. لن يتم الاحتفاظ بها عند إعادة التشغيل الآن — اختر «إلغاء» للرجوع وحفظها.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>إعادة التشغيل الآن</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>عند التشغيل التالي</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>إلغاء</value></data>
 </root>

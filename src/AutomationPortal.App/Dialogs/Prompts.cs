@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using AutomationPortal.App.Infrastructure;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Dialogs;
@@ -134,5 +136,39 @@ public static class Prompts
         body.Children.Add(Ui.Text(message));
         var dlg = new FlowDialog(title, body, okText, null, width: 440);
         return dlg.ShowTopmostAsync(default, owner);
+    }
+
+    public static async Task<HardwareRetryChoice> AskHardwareRetryAsync(Window? owner, HardwareRetryPromptPlan plan)
+    {
+        var body = new StackPanel();
+        var messageBox = new TextBox
+        {
+            Text = plan.Message,
+            IsReadOnly = true,
+            IsTabStop = false,
+            BorderThickness = new Thickness(0),
+            Background = Brushes.Transparent,
+            Padding = new Thickness(0),
+            TextWrapping = TextWrapping.Wrap,
+            FocusVisualStyle = null,
+            FontSize = 14,
+        };
+        messageBox.SetResourceReference(Control.ForegroundProperty, "DsTextPrimaryBrush");
+        System.Windows.Automation.AutomationProperties.SetName(messageBox, plan.Title);
+        body.Children.Add(messageBox);
+
+        var choice = HardwareRetryChoice.Cancel;
+        var dlg = new FlowDialog(plan.Title, body, plan.RestartNowText, plan.CancelText, width: 500);
+        if (plan.CancelIsDefault) dlg.MakeSecondaryDefault();
+        if (!string.IsNullOrEmpty(plan.AtNextStartText))
+        {
+            dlg.AddLeftButton(plan.AtNextStartText, () =>
+            {
+                choice = HardwareRetryChoice.AtNextStart;
+                dlg.Close();
+            });
+        }
+        if (await dlg.ShowTopmostAsync(default, owner)) return HardwareRetryChoice.RestartNow;
+        return choice;
     }
 }

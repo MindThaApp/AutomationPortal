@@ -3824,4 +3824,19 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Softwaretekenen is ingeschakeld door een aangepast software-render-bestand in de lokale gegevensmap.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Verwijder het aangepaste software-render-bestand in de lokale gegevensmap om hardwaretekenen te gebruiken.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Kan niet terugschakelen naar hardwaretekenen</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Softwaretekenen is ingeschakeld omdat het bestand software-render niet kon worden gelezen ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>onbekende fout</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Sluit apps die het bestand software-render in de lokale gegevensmap gebruiken of controleer de machtigingen en open Instellingen opnieuw.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Grafische versnelling is niet beschikbaar op dit scherm of in deze externe sessie, dus Windows gebruikt softwaretekenen.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Grafische versnelling is niet beschikbaar in deze sessie.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Softwaretekenen blijft voor deze sessie ingeschakeld. Bij de volgende start wordt hardwaretekenen gebruikt.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal moet opnieuw worden opgestart om terug te schakelen naar hardwaretekenen. U kunt ook bij de volgende start schakelen zonder te sluiten waar u nu mee bezig bent.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal moet nu opnieuw worden opgestart om terug te schakelen naar hardwaretekenen.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>Er wordt nu 1 opdracht uitgevoerd. Als u nu opnieuw opstart, wordt deze voortijdig gestopt.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>Er worden nu {0} opdrachten uitgevoerd. Als u nu opnieuw opstart, worden ze voortijdig gestopt.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Een geopende opdrachteditor bevat een niet-bewaard concept. Als u nu opnieuw opstart, blijft dit niet bewaard — kies Annuleren om terug te gaan en het op te slaan, of kies Bij volgende start.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Een geopende opdrachteditor bevat een niet-bewaard concept. Als u nu opnieuw opstart, blijft dit niet bewaard — kies Annuleren om terug te gaan en het op te slaan.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Nu opnieuw opstarten</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Bij volgende start</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Annuleren</value></data>
 </root>

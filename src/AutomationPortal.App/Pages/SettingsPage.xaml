@@ -461,7 +461,8 @@
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_HardwareDrawingTitle}" Style="{StaticResource CardTitle}" />
                         <TextBox x:Name="HardwareDrawingStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" Margin="-2,0,0,0" TextWrapping="Wrap"
-                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}"
+                                 AutomationProperties.Name="{local:Str SettingsPage_HardwareDrawingTitle}" />
                     </StackPanel>
                 </ui:CardControl.Header>
                 <ui:Button x:Name="TryHardwareDrawingButton" Content="{local:Str SettingsPage_TryHardwareDrawingAgain}" Click="OnTryHardwareDrawingAgain" AutomationProperties.Name="{local:Str SettingsPage_TryHardwareDrawingAgain}" />

@@ -3822,6 +3822,21 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="SettingsPage_SoftwareDrawingThisSession" xml:space="preserve"><value>Die Software-Darstellung ist für diese Sitzung aktiv, weil die Hardware-Darstellung ein leeres Fenster gezeigt hat.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainSession_Tip" xml:space="preserve"><value>Startet Automation Portal mit Hardware-Darstellung neu.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Die Software-Darstellung ist durch eine benutzerdefinierte Datei software-render im lokalen Datenordner aktiviert.</value></data>
-  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Entferne die benutzerdefinierte Datei software-render im lokalen Datenordner, um die Hardware-Darstellung zu nutzen.</value></data>
+  <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Entfernen Sie die benutzerdefinierte Datei software-render im lokalen Datenordner, um die Hardware-Darstellung zu nutzen.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Wechsel zur Hardware-Darstellung fehlgeschlagen</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Die Software-Darstellung ist aktiv, weil die Datei software-render nicht gelesen werden konnte ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>unbekannter Fehler</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Schließen Sie alle Apps, die die Datei software-render im lokalen Datenordner verwenden, oder prüfen Sie die Berechtigungen, und öffnen Sie die Einstellungen erneut.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Auf diesem Bildschirm oder in dieser Remotesitzung ist keine Grafikbeschleunigung verfügbar, daher verwendet Windows die Software-Darstellung.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>In dieser Sitzung ist keine Grafikbeschleunigung verfügbar.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Die Software-Darstellung ist für diese Sitzung noch aktiv. Beim nächsten Start wird die Hardware-Darstellung verwendet.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal muss neu gestartet werden, um zur Hardware-Darstellung zurückzukehren. Sie können auch beim nächsten Start wechseln, ohne Ihre aktuelle Arbeit zu schließen.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal muss jetzt neu gestartet werden, um zur Hardware-Darstellung zurückzukehren.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>1 Kurzbefehl wird gerade ausgeführt. Ein sofortiger Neustart bricht ihn vorzeitig ab.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>{0} Kurzbefehle werden gerade ausgeführt. Ein sofortiger Neustart bricht sie vorzeitig ab.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Ein geöffneter Kurzbefehl-Editor enthält einen ungespeicherten Entwurf. Bei einem sofortigen Neustart geht er verloren — wählen Sie „Abbrechen“, um zurückzugehen und ihn zu speichern, oder „Beim nächsten Start“.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Ein geöffneter Kurzbefehl-Editor enthält einen ungespeicherten Entwurf. Bei einem sofortigen Neustart geht er verloren — wählen Sie „Abbrechen“, um zurückzugehen und ihn zu speichern.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Jetzt neu starten</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Beim nächsten Start</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
 </root>

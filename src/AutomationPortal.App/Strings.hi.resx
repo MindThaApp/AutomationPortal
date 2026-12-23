@@ -3824,4 +3824,19 @@
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>स्थानीय डेटा फ़ोल्डर में कस्टम software-render फ़ाइल के कारण सॉफ़्टवेयर ड्रॉइंग चालू है।</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग उपयोग करने के लिए स्थानीय डेटा फ़ोल्डर से कस्टम software-render फ़ाइल हटाएँ।</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग पर वापस नहीं जा सके</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>सॉफ़्टवेयर ड्रॉइंग चालू है क्योंकि software-render फ़ाइल पढ़ी नहीं जा सकी ({0})।</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>अज्ञात त्रुटि</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>स्थानीय डेटा फ़ोल्डर में software-render फ़ाइल का उपयोग कर रहा कोई भी ऐप बंद करें या उसकी अनुमतियाँ जाँचें, फिर सेटिंग्स दोबारा खोलें।</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>इस डिस्प्ले या रिमोट सत्र पर ग्राफ़िक्स त्वरण उपलब्ध नहीं है, इसलिए Windows सॉफ़्टवेयर ड्रॉइंग का उपयोग कर रहा है।</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>इस सत्र में ग्राफ़िक्स त्वरण उपलब्ध नहीं है।</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>इस सत्र के लिए सॉफ़्टवेयर ड्रॉइंग अभी भी चालू है। अगली बार शुरू करने पर हार्डवेयर ड्रॉइंग का उपयोग किया जाएगा।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग पर वापस जाने के लिए Automation Portal को दोबारा शुरू करना होगा। आप अभी चल रहे काम को बंद किए बिना अगली बार शुरू करने पर भी स्विच कर सकते हैं।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>हार्डवेयर ड्रॉइंग पर वापस जाने के लिए Automation Portal को अभी दोबारा शुरू करना होगा।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>अभी 1 शॉर्टकट चल रहा है। अभी दोबारा शुरू करने पर वह पूरा होने से पहले रुक जाएगा।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>अभी {0} शॉर्टकट चल रहे हैं। अभी दोबारा शुरू करने पर वे पूरा होने से पहले रुक जाएँगे।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>एक खुले शॉर्टकट संपादक में बिना सहेजा गया ड्राफ़्ट है। अभी दोबारा शुरू करने पर वह सहेजा नहीं रहेगा — वापस जाकर सहेजने के लिए 'रद्द करें' चुनें, या 'अगली बार शुरू होने पर' चुनें।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>एक खुले शॉर्टकट संपादक में बिना सहेजा गया ड्राफ़्ट है। अभी दोबारा शुरू करने पर वह सहेजा नहीं रहेगा — वापस जाकर सहेजने के लिए 'रद्द करें' चुनें।</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>अभी दोबारा शुरू करें</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>अगली बार शुरू होने पर</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>रद्द करें</value></data>
 </root>

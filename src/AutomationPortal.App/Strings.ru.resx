@@ -3824,4 +3824,19 @@
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Программная отрисовка включена пользовательским файлом software-render в локальной папке данных.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Удалите пользовательский файл software-render из локальной папки данных, чтобы использовать аппаратную отрисовку.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Не удалось вернуться к аппаратной отрисовке</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Программная отрисовка включена, так как не удалось прочитать файл software-render ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>неизвестная ошибка</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Закройте приложения, использующие файл software-render в локальной папке данных, или проверьте права доступа, затем снова откройте «Параметры».</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Графическое ускорение недоступно на этом дисплее или в удалённом сеансе, поэтому Windows использует программную отрисовку.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>В этом сеансе графическое ускорение недоступно.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Программная отрисовка останется включённой до конца этого сеанса. Аппаратная отрисовка будет использована при следующем запуске.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal необходимо перезапустить, чтобы вернуться к аппаратной отрисовке. Вы также можете переключиться при следующем запуске, не прерывая текущую работу.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal необходимо перезапустить сейчас, чтобы вернуться к аппаратной отрисовке.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>Сейчас выполняется 1 команда. Перезапуск сейчас остановит её до завершения.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>Сейчас выполняется команд: {0}. Перезапуск сейчас остановит их до завершения.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>В открытом редакторе есть несохранённый черновик. При перезапуске сейчас он не сохранится — нажмите «Отмена», чтобы вернуться и сохранить его, или выберите «При следующем запуске».</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>В открытом редакторе есть несохранённый черновик. При перезапуске сейчас он не сохранится — нажмите «Отмена», чтобы вернуться и сохранить его.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Перезапустить сейчас</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>При следующем запуске</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Отмена</value></data>
 </root>

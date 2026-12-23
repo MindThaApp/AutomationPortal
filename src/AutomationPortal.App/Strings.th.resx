@@ -3824,4 +3824,19 @@
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>การวาดด้วยซอฟต์แวร์เปิดใช้งานโดยไฟล์ software-render แบบกำหนดเองในโฟลเดอร์ข้อมูลภายในเครื่อง</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>ลบไฟล์ software-render แบบกำหนดเองในโฟลเดอร์ข้อมูลภายในเครื่องเพื่อใช้การวาดด้วยฮาร์ดแวร์</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>ไม่สามารถสลับกลับไปใช้การวาดด้วยฮาร์ดแวร์ได้</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>การวาดด้วยซอฟต์แวร์เปิดอยู่เนื่องจากไม่สามารถอ่านไฟล์ software-render ได้ ({0})</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>ข้อผิดพลาดที่ไม่ทราบสาเหตุ</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>ปิดแอปใดๆ ที่ใช้ไฟล์ software-render ในโฟลเดอร์ข้อมูลภายในเครื่อง หรือตรวจสอบสิทธิ์ของไฟล์ แล้วเปิดการตั้งค่าอีกครั้ง</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>การเร่งความเร็วกราฟิกไม่พร้อมใช้งานบนจอแสดงผลหรือเซสชันระยะไกลนี้ Windows จึงใช้การวาดด้วยซอฟต์แวร์</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>การเร่งความเร็วกราฟิกไม่พร้อมใช้งานในเซสชันนี้</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>การวาดด้วยซอฟต์แวร์ยังคงเปิดอยู่สำหรับเซสชันนี้ จะใช้การวาดด้วยฮาร์ดแวร์ในการเริ่มทำงานครั้งถัดไป</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal จำเป็นต้องรีสตาร์ตเพื่อกลับไปใช้การวาดด้วยฮาร์ดแวร์ คุณยังสามารถสลับในการเริ่มทำงานครั้งถัดไปได้โดยไม่ต้องปิดสิ่งที่กำลังทำอยู่ตอนนี้</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal จำเป็นต้องรีสตาร์ตตอนนี้เพื่อกลับไปใช้การวาดด้วยฮาร์ดแวร์</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>มีทางลัดกำลังทำงานอยู่ 1 รายการในตอนนี้ การรีสตาร์ตตอนนี้จะหยุดการทำงานก่อนที่จะเสร็จสิ้น</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>มีทางลัดกำลังทำงานอยู่ {0} รายการในตอนนี้ การรีสตาร์ตตอนนี้จะหยุดการทำงานก่อนที่จะเสร็จสิ้น</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>ตัวแก้ไขทางลัดที่เปิดอยู่มีฉบับร่างที่ยังไม่ได้บันทึก การรีสตาร์ตตอนนี้จะไม่เก็บฉบับร่างนั้นไว้ — เลือก ยกเลิก เพื่อกลับไปบันทึก หรือเลือก ในการเริ่มครั้งถัดไป</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>ตัวแก้ไขทางลัดที่เปิดอยู่มีฉบับร่างที่ยังไม่ได้บันทึก การรีสตาร์ตตอนนี้จะไม่เก็บฉบับร่างนั้นไว้ — เลือก ยกเลิก เพื่อกลับไปบันทึก</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>รีสตาร์ตตอนนี้</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>ในการเริ่มครั้งถัดไป</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
 </root>

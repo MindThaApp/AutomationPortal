@@ -668,6 +668,10 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     // ---- closing -------------------------------------------------------------------------------
 
+    internal static bool HasUnkeptDrafts() => OpenWindows.Values.Any(w => w._vm.HasUnkeptDraft);
+
+    internal static int RunningCount() => OpenWindows.Values.Count(w => w._vm.IsRunning);
+
     /// <summary>Closes all open editor windows during full application exit without showing modal prompts.</summary>
     internal static void CloseAllForExit()
     {

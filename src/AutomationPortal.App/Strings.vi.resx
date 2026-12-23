@@ -3824,4 +3824,19 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>Vẽ bằng phần mềm đang bật do tệp software-render tùy chỉnh trong thư mục dữ liệu cục bộ.</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>Hãy xóa tệp software-render tùy chỉnh trong thư mục dữ liệu cục bộ để dùng vẽ bằng phần cứng.</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>Không thể chuyển lại sang vẽ bằng phần cứng</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>Vẽ bằng phần mềm đang bật vì không thể đọc tệp software-render ({0}).</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>lỗi không xác định</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>Đóng mọi ứng dụng đang dùng tệp software-render trong thư mục dữ liệu cục bộ hoặc kiểm tra quyền của tệp, rồi mở lại Cài đặt.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>Tăng tốc đồ họa không khả dụng trên màn hình hoặc phiên từ xa này nên Windows đang dùng vẽ bằng phần mềm.</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>Tăng tốc đồ họa không khả dụng trong phiên này.</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>Vẽ bằng phần mềm vẫn đang bật cho phiên này. Vẽ bằng phần cứng sẽ được dùng ở lần khởi động tiếp theo.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal cần khởi động lại để chuyển về vẽ bằng phần cứng. Bạn cũng có thể chuyển ở lần khởi động tiếp theo mà không đóng việc đang làm.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal cần khởi động lại ngay để chuyển về vẽ bằng phần cứng.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>Hiện có 1 phím tắt đang chạy. Khởi động lại ngay sẽ dừng phím tắt đó trước khi hoàn tất.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>Hiện có {0} phím tắt đang chạy. Khởi động lại ngay sẽ dừng các phím tắt đó trước khi hoàn tất.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>Trình chỉnh sửa phím tắt đang mở có bản nháp chưa được giữ lại. Khởi động lại ngay sẽ không giữ bản nháp này — chọn Hủy để quay lại lưu hoặc chọn Ở lần khởi động tiếp theo.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>Trình chỉnh sửa phím tắt đang mở có bản nháp chưa được giữ lại. Khởi động lại ngay sẽ không giữ bản nháp này — chọn Hủy để quay lại lưu.</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>Khởi động lại ngay</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>Ở lần khởi động tiếp theo</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>Hủy</value></data>
 </root>

@@ -3824,4 +3824,19 @@
   <data name="SettingsPage_SoftwareDrawingExternalMarker" xml:space="preserve"><value>本地数据文件夹中的自定义 software-render 文件已启用软件绘图。</value></data>
   <data name="SettingsPage_SoftwareDrawingExternalMarker_Tip" xml:space="preserve"><value>请删除本地数据文件夹中的自定义 software-render 文件以使用硬件绘图。</value></data>
   <data name="SettingsPage_TryHardwareDrawingAgainErrorTitle" xml:space="preserve"><value>无法切回硬件绘图</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker" xml:space="preserve"><value>由于无法读取 software-render 文件（{0}），当前已启用软件绘图。</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Unknown" xml:space="preserve"><value>未知错误</value></data>
+  <data name="SettingsPage_SoftwareDrawingUnreadableMarker_Tip" xml:space="preserve"><value>请关闭正在使用本地数据文件夹中 software-render 文件的所有应用，或检查其权限，然后重新打开“设置”。</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration" xml:space="preserve"><value>此显示器或远程会话不支持图形加速，因此 Windows 正在使用软件绘图。</value></data>
+  <data name="SettingsPage_NoHardwareAcceleration_Tip" xml:space="preserve"><value>当前会话不支持图形加速。</value></data>
+  <data name="SettingsPage_SoftwareDrawingUntilRestart" xml:space="preserve"><value>本次会话仍在使用软件绘图。下次启动时将使用硬件绘图。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroWithNextStart" xml:space="preserve"><value>Automation Portal 需要重新启动才能切换回硬件绘图。您也可以选择在下次启动时切换，而无需关闭当前正在进行的操作。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_IntroRestartOnly" xml:space="preserve"><value>Automation Portal 需要立即重新启动才能切换回硬件绘图。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningOne" xml:space="preserve"><value>当前有 1 个快捷指令正在运行。立即重新启动会在其完成前停止它。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RunningMany" xml:space="preserve"><value>当前有 {0} 个快捷指令正在运行。立即重新启动会在它们完成前停止它们。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraftWithNextStart" xml:space="preserve"><value>打开的快捷指令编辑器中有未保留的草稿。立即重新启动将不会保留该草稿 — 请选择“取消”返回保存，或选择“下次启动时”。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_UnkeptDraft" xml:space="preserve"><value>打开的快捷指令编辑器中有未保留的草稿。立即重新启动将不会保留该草稿 — 请选择“取消”返回保存。</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_RestartNow" xml:space="preserve"><value>立即重新启动</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_AtNextStart" xml:space="preserve"><value>下次启动时</value></data>
+  <data name="SettingsPage_RetryHardwarePrompt_Cancel" xml:space="preserve"><value>取消</value></data>
 </root>
