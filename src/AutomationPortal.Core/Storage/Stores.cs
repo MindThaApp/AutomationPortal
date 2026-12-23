@@ -342,7 +342,7 @@ public sealed class JsonKeyValueStore : IKeyValueStore
             foreach (var (k, v) in AutomationPortalJson.Deserialize<Dictionary<string, ContentValue>>(r.Text!) ?? new())
                 _data.TryAdd(k, v);
         }
-        catch (JsonException ex)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
         {
             _unreadable = !StoreFile.Quarantine(_file);   // without a copy nothing is written, and the next change tries again
             StoreDiagnostics.Report("saved-values.json is damaged. " + StoreFile.CopyText(!_unreadable), ex);
@@ -473,7 +473,7 @@ public sealed class ReminderStore : IReminderService, IDisposable
         if (_unreadable) { StoreDiagnostics.Report($"reminders.json can't be read right now ({r.Error})."); return; }
         if (r.Status != StoreReadStatus.Ok) return;
         try { _items = AutomationPortalJson.Deserialize<List<Reminder>>(r.Text!) ?? new(); }
-        catch (JsonException ex)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
         {
             _unreadable = !StoreFile.Quarantine(_file);   // without a copy nothing is written, and the next change tries again
             StoreDiagnostics.Report("reminders.json is damaged. " + StoreFile.CopyText(!_unreadable), ex);
