@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>설정 파일이 앱 외부에서 변경되었고 복사할 수 없어 아무것도 기록하지 않음</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>설정 파일이 앱의 최신 버전에서 만들어졌고 복사할 수 없어 아무것도 기록하지 않음</value>
+  </data>
 </root>

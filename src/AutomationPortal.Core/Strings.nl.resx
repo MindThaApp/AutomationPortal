@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>het instellingenbestand is buiten de app gewijzigd en kon niet worden gekopieerd, dus er is niets geschreven</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>het instellingenbestand komt van een nieuwere versie van de app en kon niet worden gekopieerd, dus er is niets geschreven</value>
+  </data>
 </root>

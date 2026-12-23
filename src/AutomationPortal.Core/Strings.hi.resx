@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल ऐप के बाहर बदली गई और उसकी कॉपी नहीं बन सकी, इसलिए कुछ भी नहीं लिखा गया</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>सेटिंग्स फ़ाइल ऐप के नए संस्करण की है और उसकी कॉपी नहीं बन सकी, इसलिए कुछ भी नहीं लिखा गया</value>
+  </data>
 </root>

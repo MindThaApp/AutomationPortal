@@ -37,4 +37,5 @@
   <data name="ActionContext_CouldnTDownloadCheck" xml:space="preserve"><value>Couldn't download {0}. Check your internet connection and the link. ({1})</value></data>
   <data name="ActionContext_ConditionsCanOnlyBe" xml:space="preserve"><value>Conditions can only be used where a comparison is expected.</value></data>
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve"><value>the settings file was changed outside the app and couldn't be copied, so nothing was written</value></data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve"><value>the settings file comes from a newer version of the app and couldn't be copied, so nothing was written</value></data>
 </root>

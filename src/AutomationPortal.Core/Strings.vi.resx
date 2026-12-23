@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>tệp cài đặt đã bị thay đổi bên ngoài ứng dụng và không sao chép được nên không có gì được ghi</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>tệp cài đặt đến từ phiên bản mới hơn của ứng dụng và không sao chép được nên không có gì được ghi</value>
+  </data>
 </root>

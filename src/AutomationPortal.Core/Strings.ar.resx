@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>تغيّر ملف الإعدادات من خارج التطبيق وتعذّر نسخه، لذلك لم يُكتب أي شيء</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>ملف الإعدادات من إصدار أحدث من التطبيق وتعذّر نسخه، لذلك لم يُكتب أي شيء</value>
+  </data>
 </root>

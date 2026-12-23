@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>設定檔在應用程式外遭到變更且無法複製，因此未寫入任何內容</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>設定檔來自較新版本的應用程式且無法複製，因此未寫入任何內容</value>
+  </data>
 </root>

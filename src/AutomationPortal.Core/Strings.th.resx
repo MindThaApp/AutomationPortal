@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>ไฟล์การตั้งค่าถูกเปลี่ยนจากภายนอกแอปและคัดลอกไม่ได้ จึงไม่มีการเขียนข้อมูลใด ๆ</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>ไฟล์การตั้งค่ามาจากแอปเวอร์ชันที่ใหม่กว่าและคัดลอกไม่ได้ จึงไม่มีการเขียนข้อมูลใด ๆ</value>
+  </data>
 </root>

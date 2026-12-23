@@ -223,6 +223,54 @@ public sealed class SettingsChangesKeptTests : IDisposable
         Assert.Equal(5, Copies().Length);   // one for each file the other store had written
     }
 
+    private const string Newer = "{\"homeCity\":\"New\",\"onlyInTheNewerVersion\":{\"a\":1},\"settingsVersion\":99}";
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_file_from_a_newer_version_with_a_backup_from_one_is_copied_once_before_the_first_save(bool canCopy)
+    {
+        const string newerBackup = "{\"homeCity\":\"Older\",\"settingsVersion\":98}";
+        File.WriteAllText(SettingsFile, Newer);
+        File.WriteAllText(BackupFile, newerBackup);
+        var store = WithoutCopies(() => canCopy);
+        Assert.Empty(Copies());   // reading alone leaves no copy
+        if (!canCopy)
+        {
+            Assert.IsType<IOException>(Record.Exception(() => store.Update(s => s.HideStartHere = true)));
+            Assert.Equal(Newer, File.ReadAllText(SettingsFile));
+            canCopy = true;
+        }
+
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        store.Update(s => s.KeepRunningInTray = false);
+        store.Update(s => s.ShowAdvancedActions = true);
+        Assert.Equal(Newer, File.ReadAllText(Assert.Single(Copies())));
+        Assert.Equal(newerBackup, File.ReadAllText(BackupFile));
+        Assert.Equal("New", Restarted().Current.HomeCity);
+        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]    // the backup can be read but not written
+    public void A_file_from_a_newer_version_becomes_the_backup_or_is_copied(bool readOnlyBackup)
+    {
+        File.WriteAllText(SettingsFile, Newer);
+        File.WriteAllText(BackupFile, Good);
+        if (readOnlyBackup) File.SetAttributes(BackupFile, FileAttributes.ReadOnly);
+        try
+        {
+            var store = Restarted();
+            store.Update(s => s.Theme = ThemeSetting.Dark);
+            store.Update(s => s.KeepRunningInTray = false);
+            Assert.Equal(readOnlyBackup ? Good : Newer, File.ReadAllText(BackupFile));
+            if (readOnlyBackup) Assert.Equal(Newer, File.ReadAllText(Assert.Single(Copies())));
+            else Assert.Empty(Copies());
+        }
+        finally { File.SetAttributes(BackupFile, FileAttributes.Normal); }
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

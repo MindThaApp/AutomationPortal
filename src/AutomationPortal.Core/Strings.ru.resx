@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>файл настроек был изменён вне приложения, и его не удалось скопировать, поэтому ничего не записано</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>файл настроек создан более новой версией приложения, и его не удалось скопировать, поэтому ничего не записано</value>
+  </data>
 </root>

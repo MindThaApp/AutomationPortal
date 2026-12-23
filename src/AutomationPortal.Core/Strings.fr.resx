@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>le fichier de paramètres a été modifié en dehors de l’app et n’a pas pu être copié ; rien n’a donc été écrit</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>le fichier de paramètres provient d’une version plus récente de l’app et n’a pas pu être copié ; rien n’a donc été écrit</value>
+  </data>
 </root>

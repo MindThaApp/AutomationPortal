@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>berkas pengaturan diubah dari luar app dan tidak dapat disalin, jadi tidak ada yang ditulis</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>berkas pengaturan berasal dari versi app yang lebih baru dan tidak dapat disalin, jadi tidak ada yang ditulis</value>
+  </data>
 </root>

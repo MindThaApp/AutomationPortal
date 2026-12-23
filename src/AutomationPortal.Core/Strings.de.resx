@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>die Einstellungsdatei wurde außerhalb der App geändert und konnte nicht kopiert werden, deshalb wurde nichts geschrieben</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>die Einstellungsdatei stammt aus einer neueren Version der App und konnte nicht kopiert werden, deshalb wurde nichts geschrieben</value>
+  </data>
 </root>

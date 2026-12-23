@@ -29,6 +29,8 @@ public sealed class JsonSettingsStore : ISettingsStore
     private string BackupFile => _paths.SettingsFile + ".bak";
     /// <summary>What settings.json held when it was last read or written here; null when there was none.</summary>
     private byte[]? _seen;
+    /// <summary>settings.json was written here since it was last loaded, so what it held before has been dealt with.</summary>
+    private bool _written;
     /// <summary>The changes made while settings.json couldn't be written, oldest first. They are made again on what the file holds once it can be used.</summary>
     private readonly List<Action<AppSettings>> _waiting = new();
     /// <summary>A change was made that no save has taken along yet.</summary>
@@ -74,6 +76,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         var r = Read(_paths.SettingsFile, how);
         LoadError = null;
         _seen = r.Bytes;
+        _written = false;
         if (r.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json", r);
         if (r.Status == StoreReadStatus.Missing)
         {
@@ -167,12 +170,36 @@ public sealed class JsonSettingsStore : ISettingsStore
         if (onDisk.Status == StoreReadStatus.Unreadable) throw new IOException(onDisk.Error);
         var backup = false;
         if (onDisk.Status == StoreReadStatus.Missing) _mainIsGood = false;
-        else if (Same(onDisk.Bytes, _seen)) backup = _mainIsGood && BackupMayBeReplaced();
+        else if (Same(onDisk.Bytes, _seen))
+        {
+            backup = _mainIsGood && BackupMayBeReplaced();
+            if (!_written && IsNewer(onDisk.Text!))
+            {
+                KeepNewer(onDisk, backup);
+                backup = false;
+            }
+        }
         else KeepForeign(onDisk);
         StoreFile.WriteText(_paths.SettingsFile, text, backup);
         _seen = new UTF8Encoding(false).GetBytes(text);
+        _written = true;
         // After a damaged, missing or foreign file the backup waits for the save after this one, and only if this one can be read back.
         if (!_mainIsGood) _mainIsGood = StoreFile.ReadText(_paths.SettingsFile, 1).Text == text;
+    }
+
+    /// <summary>
+    /// settings.json comes from a newer version, so it may hold more than this one can take along. It becomes the backup, where it is never
+    /// replaced. When that isn't possible, because the backup is from a newer version too or can't be written, it is copied under its own
+    /// name. Without either nothing may be written, so this throws.
+    /// </summary>
+    private void KeepNewer(StoreRead onDisk, bool asBackup)
+    {
+        if (asBackup)
+        {
+            StoreFile.Backup(_paths.SettingsFile);
+            if (Same(StoreFile.ReadText(BackupFile, 1).Bytes, onDisk.Bytes)) return;
+        }
+        if (!_keepCopy(_paths.SettingsFile, onDisk.Bytes!)) throw new IOException(Strings.Get("SettingsStore_NewerNotCopied"));
     }
 
     /// <summary>

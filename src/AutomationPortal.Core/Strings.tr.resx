@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>ayar dosyası uygulama dışında değiştirildi ve kopyalanamadı, bu yüzden hiçbir şey yazılmadı</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>ayar dosyası uygulamanın daha yeni bir sürümünden geliyor ve kopyalanamadı, bu yüzden hiçbir şey yazılmadı</value>
+  </data>
 </root>

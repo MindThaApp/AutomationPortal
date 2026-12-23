@@ -111,4 +111,7 @@
   <data name="SettingsStore_ForeignNotCopied" xml:space="preserve">
     <value>plik ustawień został zmieniony poza aplikacją i nie udało się go skopiować, więc nic nie zapisano</value>
   </data>
+  <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
+    <value>plik ustawień pochodzi z nowszej wersji aplikacji i nie udało się go skopiować, więc nic nie zapisano</value>
+  </data>
 </root>
