@@ -351,7 +351,7 @@
                         <TextBlock Text="{local:Str SettingsPage_UsedBySendTo}" Style="{StaticResource CardDescription}" />
                     </StackPanel>
                 </ui:CardControl.Header>
-                <ui:TextBox x:Name="TopicBox" AutomationProperties.Name="{local:Str SettingsPage_PhoneNotificationsTopic_Name}" MinWidth="150" MaxWidth="240" PlaceholderText="{local:Str SettingsPage_ForExampleMyAutomationportal}" TextChanged="OnTopicChanged" />
+                <ui:TextBox x:Name="TopicBox" AutomationProperties.Name="{local:Str SettingsPage_PhoneNotificationsTopic_Name}" MinWidth="150" MaxWidth="240" PlaceholderText="{local:Str SettingsPage_ForExampleMyAutomationportal}" TextChanged="OnTopicChanged" LostFocus="OnTopicLostFocus" />
             </ui:CardControl>
 
             <!-- Links -->

@@ -36,7 +36,7 @@ public partial class SettingsPage : UserControl, IAppPage
         _onHotkeyProblemsChanged = (_, _) => Dispatcher.BeginInvoke(ShowHotkeyProblems);
         _onPlanChanged = (_, _) => Dispatcher.BeginInvoke(ShowTrialLine);
         Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
-        Unloaded += (_, _) => Unsubscribe();
+        Unloaded += (_, _) => { SaveTopicOnLeave(); Unsubscribe(); };
         SizeChanged += (_, _) => UpdateResponsiveLayout();
         AiHost.Children.Add(new AiSettingsPanel(host));
         ConnectedHost.Children.Add(new ConnectedAppsPanel());
@@ -62,6 +62,10 @@ public partial class SettingsPage : UserControl, IAppPage
         _host.Settings.Changed += _onSettingsChanged;
         _host.HotkeyProblemsChanged += _onHotkeyProblemsChanged;
         _host.Plan.Changed += _onPlanChanged;
+        _window = Window.GetWindow(this);
+        if (_window is null) return;
+        _window.Closing += OnWindowLeft;
+        _window.Deactivated += OnWindowLeft;
     }
 
     private void Unsubscribe()
@@ -71,6 +75,10 @@ public partial class SettingsPage : UserControl, IAppPage
         _host.Settings.Changed -= _onSettingsChanged;
         _host.HotkeyProblemsChanged -= _onHotkeyProblemsChanged;
         _host.Plan.Changed -= _onPlanChanged;
+        if (_window is null) return;
+        _window.Closing -= OnWindowLeft;
+        _window.Deactivated -= OnWindowLeft;
+        _window = null;
     }
 
     public void FocusSearch()
@@ -312,7 +320,7 @@ public partial class SettingsPage : UserControl, IAppPage
         SettingsFileText.Visibility = SettingsFileText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         ShowCrashReports(s);
         PortalToolsToggle.IsChecked = s.ShareWithPortalApps;
-        if (TopicBox.Text.Trim() != (s.NtfyTopic ?? "")) TopicBox.Text = s.NtfyTopic ?? "";
+        if (!_topicTyped && TopicBox.Text.Trim() != (s.NtfyTopic ?? "")) TopicBox.Text = s.NtfyTopic ?? "";
         NotifyToggle.IsChecked = s.NotifyOnHotkeyRuns;
         SoundDescription.Text = Strings.Get("SettingsPage_PlaySoundDescription");
         SoundToggle.IsChecked = _host.UiSettings.Current.PlayRunSounds;
@@ -776,9 +784,30 @@ public partial class SettingsPage : UserControl, IAppPage
 
     private void OnTopicChanged(object sender, TextChangedEventArgs e)
     {
-        if (_loading) return;
+        if (!_loading) _topicTyped = true;
+    }
+
+    /// <summary>The box holds text that isn't in the settings yet: saved when it loses the focus, or when the page or the window is left.</summary>
+    private bool _topicTyped;
+    private Window? _window;
+
+    private void OnTopicLostFocus(object sender, RoutedEventArgs e) => SaveTopic();
+
+    private void SaveTopic()
+    {
+        if (!_topicTyped) return;
+        _topicTyped = false;   // even a failed save leaves it in memory, and the next save takes it along
         var text = TopicBox.Text.Trim();
         _host.Settings.Update(s => s.NtfyTopic = text.Length == 0 ? null : text);
+    }
+
+    private void OnWindowLeft(object? sender, EventArgs e) => SaveTopicOnLeave();
+
+    /// <summary>Leaving always goes on, also when the topic can't be saved.</summary>
+    private void SaveTopicOnLeave()
+    {
+        try { SaveTopic(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { AppLog.Write("The phone notifications topic couldn't be saved: " + ex.Message); }
     }
 
     // ---- notifications / links / about ----------------------------------------------------
