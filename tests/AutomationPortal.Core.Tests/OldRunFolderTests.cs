@@ -68,6 +68,28 @@ public sealed class OldRunFolderTests : IDisposable
     }
 
     [Fact]
+    public void A_read_only_item_goes_too_and_one_behind_a_link_stays_as_it_is()
+    {
+        var target = Make("target", 9);
+        var kept = Path.Combine(target, "left.txt");
+        File.SetAttributes(kept, FileAttributes.ReadOnly);
+        var old = Make(RunName(), 0);
+        var sub = Directory.CreateDirectory(Path.Combine(old, "sub"));
+        var file = Path.Combine(sub.FullName, "read-only.txt");
+        File.WriteAllText(file, "x");
+        File.SetAttributes(file, FileAttributes.ReadOnly);
+        sub.Attributes |= FileAttributes.ReadOnly;
+        MakeJunction(Path.Combine(old, "inside"), target);
+        Age(old, 9);
+
+        TestDataRoot.RemoveOldRunFolders(_parent, TimeSpan.Zero);
+
+        Assert.False(Directory.Exists(old));
+        Assert.True((File.GetAttributes(kept) & FileAttributes.ReadOnly) != 0);
+        File.SetAttributes(kept, FileAttributes.Normal);
+    }
+
+    [Fact]
     public void Links_are_never_followed()
     {
         var target = Make("target", 9);
