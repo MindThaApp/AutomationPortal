@@ -29,7 +29,7 @@ public sealed class QuickRunRow : System.ComponentModel.INotifyPropertyChanged
         _subtitle = item.Subtitle;
         ActionLabel = item.ActionLabel;
         Symbol = Icons.Parse(item.Icon);
-        Brush = Palette.Gradient(item.Color);
+        Brush = AutomationPortal.Editor.HighContrast.Active ? Palette.Gradient(item.Color) : Palette.Category(item.Color) ?? Palette.Gradient(item.Color);
     }
 
     public QuickRunItem Item { get; }

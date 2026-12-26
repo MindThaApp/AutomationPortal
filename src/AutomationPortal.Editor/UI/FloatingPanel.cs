@@ -34,7 +34,7 @@ internal sealed class FloatingPanel
             Tag = this,
         });
         _frame.SetResourceReference(Border.BackgroundProperty, Ui.PopupFill);
-        _frame.SetResourceReference(Border.BorderBrushProperty, Ui.ControlStroke);
+        _frame.SetResourceReference(Border.BorderBrushProperty, Ui.CardStroke);
         TextElement.SetFontFamily(_frame, Ui.Font);
         TextElement.SetFontSize(_frame, 14);
         _frame.SetResourceReference(TextElement.ForegroundProperty, Ui.Primary);

@@ -41,6 +41,9 @@ public static class Palette
     /// <summary>The token resource key (DsCategory...Brush) of the solid square for a colour key.</summary>
     public static string CategoryResourceKey(string? key) => "DsCategory" + CategoryName(key) + "Brush";
 
+    /// <summary>The token resource key of the category colour as a glyph on a card or a menu; it has its own value in each theme.</summary>
+    public static string InkResourceKey(string? key) => "DsCategoryInk" + CategoryName(key) + "Brush";
+
     /// <summary>The solid category brush for a colour key: the selection colour in high contrast, a fixed colour if the token dictionaries are not loaded.</summary>
     public static Brush Category(string? key) =>
         HighContrast.Active ? System.Windows.SystemColors.HighlightBrush
@@ -80,7 +83,7 @@ public static class Palette
     }
 
     /// <summary>Solid fill behind a white icon (a chip): the category colour, or the selection colour in high contrast.</summary>
-    public static Brush Fill(string? key) => HighContrast.Active ? System.Windows.SystemColors.HighlightBrush : Solid(key);
+    public static Brush Fill(string? key) => Category(key);
 
     /// <summary>A translucent tint of the color for pill backgrounds.</summary>
     public static Brush Tint(string? key, byte alpha = 0x2E)

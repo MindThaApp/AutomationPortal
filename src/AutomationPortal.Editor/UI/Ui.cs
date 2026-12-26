@@ -17,7 +17,7 @@ internal static class Ui
     public const string Caution = "DsCautionBrush";
     public const string CardFill = "DsCardBrush";
     public const string CardStroke = "DsStrokeBrush";
-    public const string ControlStroke = "DsStrokeBrush";
+    public const string ControlStroke = "DsControlStrokeBrush";
     public const string PopupFill = "SolidBackgroundFillColorSecondaryBrush";
     public const string SubtleHover = "DsHoverBrush";
     public const string ControlFill = "ControlFillColorDefaultBrush";

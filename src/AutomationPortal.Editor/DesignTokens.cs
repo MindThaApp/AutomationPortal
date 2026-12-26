@@ -70,7 +70,9 @@ public static class DesignTokens
         var (tr, tg, tb) = AppearanceMath.EnsureContrast((textColor.R, textColor.G, textColor.B), (card.R, card.G, card.B));
         var (or, og, ob) = AppearanceMath.ContrastTextOn((accent.Color.R, accent.Color.G, accent.Color.B));
         r["DsAccentBrush"] = accent;
-        r["DsFocusRingBrush"] = accent;
+        // A pale accent still has to show where the keyboard is: 3:1 against the card.
+        var (fr, fg, fb) = AppearanceMath.EnsureContrast((accent.Color.R, accent.Color.G, accent.Color.B), (card.R, card.G, card.B), 3);
+        r["DsFocusRingBrush"] = Frozen(Color.FromRgb(fr, fg, fb));
         r["DsAccentTextBrush"] = Frozen(Color.FromRgb(tr, tg, tb));
         r["DsOnAccentTextBrush"] = Frozen(Color.FromRgb(or, og, ob));
         r["DsSelectionFillBrush"] = Tint(accent.Color, dark ? 0.22 : 0.14);

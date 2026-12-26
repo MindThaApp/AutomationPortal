@@ -5,7 +5,7 @@
 
     <SolidColorBrush x:Key="DsTextPrimaryBrush" Color="#E6000000" />
     <SolidColorBrush x:Key="DsTextSecondaryBrush" Color="#9C000000" />
-    <SolidColorBrush x:Key="DsTextTertiaryBrush" Color="#73000000" />
+    <SolidColorBrush x:Key="DsTextTertiaryBrush" Color="#8F000000" />
     <SolidColorBrush x:Key="DsTextDisabledBrush" Color="#5C000000" />
     <SolidColorBrush x:Key="DsOnAccentTextBrush" Color="#FFFFFF" />
 
@@ -23,6 +23,8 @@
 
     <SolidColorBrush x:Key="DsStrokeBrush" Color="#0F000000" />
     <SolidColorBrush x:Key="DsStrokeLipBrush" Color="#29000000" />
+    <!-- The outline that shows where a field or a colour choice is (3:1); DsStrokeBrush only decorates cards. -->
+    <SolidColorBrush x:Key="DsControlStrokeBrush" Color="#80000000" />
     <SolidColorBrush x:Key="DsDividerBrush" Color="#14000000" />
     <SolidColorBrush x:Key="DsHoverBrush" Color="#0A000000" />
     <SolidColorBrush x:Key="DsPressedBrush" Color="#06000000" />
@@ -62,4 +64,15 @@
     <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="#0A7A5A" />
     <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="#1FB82D74" />
+    <!-- A category colour drawn as a glyph on a card, a menu or its own tint; the DsCategory squares carry a white glyph instead. -->
+    <SolidColorBrush x:Key="DsCategoryInkBlueBrush" Color="#0F6CBD" />
+    <SolidColorBrush x:Key="DsCategoryInkIndigoBrush" Color="#4F52D9" />
+    <SolidColorBrush x:Key="DsCategoryInkVioletBrush" Color="#7539CC" />
+    <SolidColorBrush x:Key="DsCategoryInkMagentaBrush" Color="#B82D74" />
+    <SolidColorBrush x:Key="DsCategoryInkRedBrush" Color="#C93434" />
+    <SolidColorBrush x:Key="DsCategoryInkOrangeBrush" Color="#B34E08" />
+    <SolidColorBrush x:Key="DsCategoryInkAmberBrush" Color="#8F6200" />
+    <SolidColorBrush x:Key="DsCategoryInkGreenBrush" Color="#1A7F37" />
+    <SolidColorBrush x:Key="DsCategoryInkTealBrush" Color="#0B7A75" />
+    <SolidColorBrush x:Key="DsCategoryInkSlateBrush" Color="#52606D" />
 </ResourceDictionary>

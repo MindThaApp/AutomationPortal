@@ -29,7 +29,7 @@ internal static class Pills
         var panel = (StackPanel)pill.Child;
         panel.Children.Clear();
         var icon = Ui.Icon(d.Icon, fontSize);
-        icon.Foreground = Palette.Solid(color);
+        icon.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, Palette.InkResourceKey(color));
         icon.Margin = new Thickness(0, 1, 5, 0);
         panel.Children.Add(icon);
         var label = Ui.Text(d.Label, Ui.Primary, fontSize);
@@ -47,7 +47,7 @@ internal static class Pills
         };
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
         var icon = Ui.Icon("QuestionCircle24", fontSize);
-        icon.Foreground = Palette.Solid("indigo");
+        icon.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, Palette.InkResourceKey("indigo"));
         icon.Margin = new Thickness(0, 1, 5, 0);
         panel.Children.Add(icon);
         panel.Children.Add(Ui.Text(Strings.Get("ParamEditorView_AskEachTime"), Ui.Primary, fontSize));
@@ -60,10 +60,12 @@ internal static class Pills
     {
         Brush fill = Brushes.Transparent;
         try { fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)); } catch { }
-        return new Border
+        var swatch = new Border
         {
             Width = 14, Height = 14, CornerRadius = new CornerRadius(7), Background = fill, BorderThickness = new Thickness(1),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x80, 0x80, 0x80)), Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center,
         };
+        swatch.SetResourceReference(Border.BorderBrushProperty, Ui.ControlStroke);
+        return swatch;
     }
 }

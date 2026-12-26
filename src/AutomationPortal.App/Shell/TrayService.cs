@@ -214,7 +214,9 @@ public sealed class TrayService : IDisposable
         {
             var shortcut = pinned.First(x => x.Id == id);
             var mi = Add(menu, shortcut.Name, Icons.Parse(shortcut.Icon), () => _host.Runs.Toggle(shortcut, AutomationPortal.Core.RunSource.Library));
-            mi.Icon = new SymbolIcon(Icons.Parse(shortcut.Icon)) { Foreground = Palette.Solid(shortcut.Color) };
+            var glyph = new SymbolIcon(Icons.Parse(shortcut.Icon));
+            glyph.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, AutomationPortal.Editor.Palette.InkResourceKey(shortcut.Color));
+            mi.Icon = glyph;
         }
         if (model.ShowMorePinned)
             Add(menu, Strings.Get("TrayService_MorePinned"), SymbolRegular.Pin24, () => _host.ShowFromTray(new NavTarget(AppPage.Pinned)));

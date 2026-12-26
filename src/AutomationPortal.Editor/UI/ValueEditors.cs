@@ -426,8 +426,8 @@ internal static class ValueEditors
             {
                 Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Margin = new Thickness(0, 0, 6, 6), Cursor = System.Windows.Input.Cursors.Hand,
                 Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(c)), BorderThickness = new Thickness(1), ToolTip = c,
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 0x80, 0x80, 0x80)),
             };
+            sw.SetResourceReference(Border.BorderBrushProperty, Ui.ControlStroke);
             sw.MouseLeftButtonUp += (_, _) => Select(c);
             wrap.Children.Add(sw);
         }

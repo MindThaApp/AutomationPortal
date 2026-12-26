@@ -202,7 +202,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         TitleBar.Title = _vm.Name;
         if (!NameBox.IsKeyboardFocused) NameBox.Text = _vm.Name;
         HeaderIcon.Symbol = IconNames.Resolve(_vm.Icon);
-        IconButton.Background = HighContrast.ChipFill(Palette.Gradient(_vm.Color));
+        IconButton.Background = Palette.Category(_vm.Color);
     }
 
     private void CommitName()

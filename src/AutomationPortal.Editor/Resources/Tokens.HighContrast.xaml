@@ -24,6 +24,8 @@
 
     <SolidColorBrush x:Key="DsStrokeBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="DsStrokeLipBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <!-- The outline that shows where a field or a colour choice is (3:1); DsStrokeBrush only decorates cards. -->
+    <SolidColorBrush x:Key="DsControlStrokeBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="DsDividerBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="DsHoverBrush" Color="Transparent" />
     <SolidColorBrush x:Key="DsPressedBrush" Color="Transparent" />
@@ -78,4 +80,15 @@
     <!-- Day stream: the Now bubble is the system selection pair; the line itself is the link colour (FlowIdentityBrush) -->
     <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
     <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
+    <!-- A category colour drawn as a glyph on a card, a menu or its own tint; the DsCategory squares carry a white glyph instead. -->
+    <SolidColorBrush x:Key="DsCategoryInkBlueBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkIndigoBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkVioletBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkMagentaBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkRedBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkOrangeBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkAmberBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkGreenBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkTealBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DsCategoryInkSlateBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
 </ResourceDictionary>

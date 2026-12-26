@@ -19,8 +19,7 @@ public sealed class HistoryRowVm
         When = FriendlyTime(r.Started);
         Duration = FriendlyDuration(r.DurationMs);
         StatusSymbol = r.Status switch { RunStatus.Succeeded => SymbolRegular.CheckmarkCircle24, RunStatus.Failed => SymbolRegular.ErrorCircle24, RunStatus.Cancelled => SymbolRegular.DismissCircle24, _ => SymbolRegular.RecordStop24 };
-        StatusBrush = new SolidColorBrush(AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextColor : r.Status switch { RunStatus.Succeeded => Color.FromRgb(0x2F, 0xB3, 0x44), RunStatus.Failed => Color.FromRgb(0xE0, 0x31, 0x31), RunStatus.Cancelled => Color.FromRgb(0x86, 0x8E, 0x96), _ => Color.FromRgb(0xF0, 0x8C, 0x00) });
-        StatusBrush.Freeze();
+        StatusBrushKey = r.Status switch { RunStatus.Succeeded => "DsSuccessBrush", RunStatus.Failed => "DsCriticalBrush", RunStatus.Cancelled => "DsTextSecondaryBrush", _ => "DsCautionBrush" };
         SourceSymbol = r.Source switch
         {
             RunSource.Editor => SymbolRegular.Edit24, RunSource.Library => SymbolRegular.Apps24, RunSource.Hotkey => SymbolRegular.Keyboard24,
@@ -39,7 +38,8 @@ public sealed class HistoryRowVm
     public string When { get; }
     public string Duration { get; }
     public SymbolRegular StatusSymbol { get; }
-    public SolidColorBrush StatusBrush { get; }
+    /// <summary>The token of the status mark's colour.</summary>
+    public string StatusBrushKey { get; }
     public SymbolRegular SourceSymbol { get; }
     public string SourceText { get; }
 
@@ -243,7 +243,9 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
         // Header
         var head = new StackPanel { Orientation = Orientation.Horizontal };
-        head.Children.Add(new SymbolIcon(row.StatusSymbol) { FontSize = 30, Foreground = row.StatusBrush, Margin = new Thickness(0, 0, 12, 0) });
+        var status = new SymbolIcon(row.StatusSymbol) { FontSize = 30, Margin = new Thickness(0, 0, 12, 0) };
+        status.SetResourceReference(Control.ForegroundProperty, row.StatusBrushKey);
+        head.Children.Add(status);
         var titles = new StackPanel();
         titles.Children.Add(Ui.Text(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
         var meta = Ui.Text($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13);
@@ -450,7 +452,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         System.Windows.Documents.Typography.SetNumeralAlignment(durText, FontNumeralAlignment.Tabular);
         right.Children.Add(durText);
         var mark = new SymbolIcon(failedStep ? SymbolRegular.DismissCircle20 : SymbolRegular.CheckmarkCircle20) { FontSize = 18, Margin = new Thickness(10, 0, 0, 0) };
-        mark.Foreground = AutomationPortal.Editor.HighContrast.Active ? SystemColors.WindowTextBrush : failedStep ? new SolidColorBrush(Color.FromRgb(0xE0, 0x31, 0x31)) : new SolidColorBrush(Color.FromRgb(0x2F, 0xB3, 0x44));
+        mark.SetResourceReference(Control.ForegroundProperty, failedStep ? "DsCriticalBrush" : "DsSuccessBrush");
         right.Children.Add(mark);
         Grid.SetColumn(right, 2);
         grid.Children.Add(right);

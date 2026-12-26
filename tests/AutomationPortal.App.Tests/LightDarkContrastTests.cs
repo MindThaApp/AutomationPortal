@@ -78,6 +78,17 @@ public class LightDarkContrastTests
         return Math.Max(c.R, Math.Max(c.G, c.B)) - Math.Min(c.R, Math.Min(c.G, c.B)) <= 2;
     }
 
+    /// <summary>The colour keys with the colour a pill is tinted with and their token category, read from the source: the class itself needs WPF.</summary>
+    private static List<(string Key, string Bottom, string Category)> ShortcutColours()
+    {
+        var source = File.ReadAllText(Path.Combine(Repo(), "src", "AutomationPortal.Editor", "Palette.cs"));
+        var category = System.Text.RegularExpressions.Regex.Matches(source, @"\[""(\w+)""\] = ""(\w+)""").ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
+        var all = System.Text.RegularExpressions.Regex.Matches(source, @"\(""(\w+)"", ""#\w{6}"", ""#(\w{6})""\)")
+            .Select(m => (m.Groups[1].Value, m.Groups[2].Value, category[m.Groups[1].Value])).ToList();
+        Assert.Equal(15, all.Count);
+        return all;
+    }
+
     /// <summary>Every pair with its ratio; the ones below their threshold are returned as readable lines.</summary>
     public static List<string> Failures(IReadOnlyDictionary<string, string> t)
     {
@@ -152,6 +163,27 @@ public class LightDarkContrastTests
         Check("focus ring on card", Parse(t["DsFocusRingBrush"]).Rgb, card, Glyph);
         Check("critical text on card", Parse(t["DsCriticalBrush"]).Rgb, card, Text);
         Check("success text on card", Parse(t["DsSuccessBrush"]).Rgb, card, Text);
+        Check("caution text on card", Parse(t["DsCautionBrush"]).Rgb, card, Text);
+
+        // Hints and placeholders are text too, and fields and colour choices are found by their outline, on every surface they sit on.
+        var flyout = Parse(t["DsFlyoutBrush"]).Rgb;
+        var canvas = Parse(t["DsCanvasBrush"]).Rgb;
+        foreach (var (name, bg) in new[] { ("window", window), ("card", card), ("flyout", flyout), ("canvas", canvas) })
+        {
+            Check("DsTextTertiaryBrush on " + name, Ink("DsTextTertiaryBrush", bg), bg, Text);
+            Check("DsControlStrokeBrush on " + name, Ink("DsControlStrokeBrush", bg), bg, Glyph);
+        }
+
+        // Shortcut and step colours: the glyph on the card, in a menu and on its own tint (a pill), and the white glyph on the solid square.
+        foreach (var (key, bottom, category) in ShortcutColours())
+        {
+            var ink = Parse(t[$"DsCategoryInk{category}Brush"]).Rgb;
+            var pill = Over("#30" + bottom, card);
+            Check(key + " glyph on card", ink, card, Glyph);
+            Check(key + " glyph in a menu", ink, flyout, Glyph);
+            Check(key + " glyph on its pill", ink, pill, Glyph);
+            Check("white glyph on " + key, white, Parse(t[$"DsCategory{category}Color"]).Rgb, Glyph);
+        }
         return bad;
     }
 
@@ -172,6 +204,14 @@ public class LightDarkContrastTests
         var bad = Failures(Tokens(true));
         Assert.True(bad.Count == 0, "Dark:\n" + string.Join("\n", bad));
     }
+
+    [Theory]
+    [InlineData(AutomationPortal.Core.RunStatus.Succeeded, "DsSuccessBrush")]
+    [InlineData(AutomationPortal.Core.RunStatus.Failed, "DsCriticalBrush")]
+    [InlineData(AutomationPortal.Core.RunStatus.Cancelled, "DsTextSecondaryBrush")]
+    [InlineData(AutomationPortal.Core.RunStatus.Stopped, "DsCautionBrush")]
+    public void The_status_marks_in_the_history_use_the_colours_of_the_theme(AutomationPortal.Core.RunStatus status, string key) =>
+        Assert.Equal(key, new AutomationPortal.App.Pages.HistoryRowVm(new AutomationPortal.Core.RunRecord { Status = status }).StatusBrushKey);
 
     [Fact]
     public void The_checker_goes_red_for_a_known_bad_token()

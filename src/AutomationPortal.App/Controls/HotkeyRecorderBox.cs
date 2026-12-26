@@ -39,14 +39,14 @@ public sealed class HotkeyRecorderBox : Border
         ToolTip = "Click, then press the keys you want to use";
         AutomationProperties.SetName(this, "Hotkey");
         SetResourceReference(BackgroundProperty, "ControlFillColorDefaultBrush");
-        SetResourceReference(BorderBrushProperty, "DsStrokeBrush");
+        SetResourceReference(BorderBrushProperty, "DsControlStrokeBrush");
         _icon.SetResourceReference(Control.ForegroundProperty, "DsTextSecondaryBrush");
         var row = new StackPanel { Orientation = Orientation.Horizontal };
         row.Children.Add(_icon);
         row.Children.Add(_text);
         Child = row;
         GotKeyboardFocus += (_, _) => { _hint = null; Refresh(); SetResourceReference(BorderBrushProperty, "DsFocusRingBrush"); BorderThickness = new Thickness(2); };
-        LostKeyboardFocus += (_, _) => { _hint = null; Refresh(); SetResourceReference(BorderBrushProperty, "DsStrokeBrush"); BorderThickness = new Thickness(1); };
+        LostKeyboardFocus += (_, _) => { _hint = null; Refresh(); SetResourceReference(BorderBrushProperty, "DsControlStrokeBrush"); BorderThickness = new Thickness(1); };
         MouseLeftButtonDown += (_, e) => { Focus(); e.Handled = true; };
         Refresh();
     }

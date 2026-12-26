@@ -23,6 +23,8 @@
 
     <SolidColorBrush x:Key="DsStrokeBrush" Color="#12FFFFFF" />
     <SolidColorBrush x:Key="DsStrokeLipBrush" Color="#12FFFFFF" />
+    <!-- The outline that shows where a field or a colour choice is (3:1); DsStrokeBrush only decorates cards. -->
+    <SolidColorBrush x:Key="DsControlStrokeBrush" Color="#80FFFFFF" />
     <SolidColorBrush x:Key="DsDividerBrush" Color="#14FFFFFF" />
     <SolidColorBrush x:Key="DsHoverBrush" Color="#0FFFFFFF" />
     <SolidColorBrush x:Key="DsPressedBrush" Color="#0AFFFFFF" />
@@ -63,4 +65,15 @@
     <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="#1CA067" />
     <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="#0B1F18" />
     <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="#2EDF5395" />
+    <!-- A category colour drawn as a glyph on a card, a menu or its own tint; the DsCategory squares carry a white glyph instead. -->
+    <SolidColorBrush x:Key="DsCategoryInkBlueBrush" Color="#74B6FF" />
+    <SolidColorBrush x:Key="DsCategoryInkIndigoBrush" Color="#9C9CFF" />
+    <SolidColorBrush x:Key="DsCategoryInkVioletBrush" Color="#C79AFF" />
+    <SolidColorBrush x:Key="DsCategoryInkMagentaBrush" Color="#FF8FC7" />
+    <SolidColorBrush x:Key="DsCategoryInkRedBrush" Color="#FF7F78" />
+    <SolidColorBrush x:Key="DsCategoryInkOrangeBrush" Color="#FFA94D" />
+    <SolidColorBrush x:Key="DsCategoryInkAmberBrush" Color="#FFD43B" />
+    <SolidColorBrush x:Key="DsCategoryInkGreenBrush" Color="#8CE99A" />
+    <SolidColorBrush x:Key="DsCategoryInkTealBrush" Color="#66D9E8" />
+    <SolidColorBrush x:Key="DsCategoryInkSlateBrush" Color="#ADB5BD" />
 </ResourceDictionary>
