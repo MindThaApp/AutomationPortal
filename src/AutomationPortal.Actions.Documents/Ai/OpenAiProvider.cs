@@ -94,6 +94,7 @@ public sealed class OpenAiProvider : IAiProvider
     {
         try
         {
+            PdfCheck.Demand(pdf, PdfUse.Text);
             using var doc = PigDocument.Open(pdf);
             var sb = new StringBuilder();
             foreach (var page in doc.GetPages())

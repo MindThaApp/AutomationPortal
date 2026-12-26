@@ -159,6 +159,7 @@ public static class PdfEngine
     private static PdfDocument OpenForImport(string path)
     {
         if (!File.Exists(path)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTFindThe", Path.GetFileName(path)));
+        PdfCheck.Demand(path, PdfUse.Pages);
         try { return PdfReader.Open(path, PdfDocumentOpenMode.Import); }
         catch (PdfReaderException ex) when (ex.Message.Contains("password", StringComparison.OrdinalIgnoreCase))
         {
@@ -224,6 +225,7 @@ public static class PdfEngine
     public static string GetText(string path, string? pageText)
     {
         if (!File.Exists(path)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTFindThe", Path.GetFileName(path)));
+        PdfCheck.Demand(path, PdfUse.Text);
         IReadOnlyList<int>? pages = null;
         if (!string.IsNullOrWhiteSpace(pageText))
         {
@@ -241,6 +243,7 @@ public static class PdfEngine
     public static PdfInfo GetInfo(string path)
     {
         if (!File.Exists(path)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTFindThe", Path.GetFileName(path)));
+        PdfCheck.Demand(path, PdfUse.Details);
         try
         {
             using var d = PigDocument.Open(path);

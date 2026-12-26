@@ -43,6 +43,8 @@ public static class Program
 
     public static int Main(string[] args)
     {
+        // The app and ap start this themselves to read a PDF in a process of its own; it is not a command for people.
+        if (args.Length > 0 && args[0] == AutomationPortal.Actions.Documents.PdfCheck.Command) return AutomationPortal.Actions.Documents.PdfCheck.RunWorker(args);
         Console.OutputEncoding = new UTF8Encoding(false);
         try { return MainAsync(args).GetAwaiter().GetResult(); }
         catch (OperationCanceledException) { Console.Error.WriteLine("Cancelled."); return CliExit.Cancelled; }

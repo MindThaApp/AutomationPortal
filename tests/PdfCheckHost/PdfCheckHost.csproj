@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Does for the tests what "ap pdf-check" does for the app: reads a PDF in a process of its own. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The guard for test runs needs xunit; this is not a test project. -->
+    <Compile Remove="..\Shared\TestDataRoot.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AutomationPortal.Actions.Documents\AutomationPortal.Actions.Documents.csproj" />
+  </ItemGroup>
+</Project>

@@ -56,7 +56,7 @@ Set the ones your app can provide. Anything left unset makes the actions that ne
 | `Reminders`, `Secrets`, `Settings`, `KeyValues`, `History`, `Library` | reminders, AI keys, settings, Save/Load Value, history, Run Shortcut by name | Core has file-based stores: `ReminderStore`, `DpapiSecretStore`, `JsonSettingsStore`, `JsonKeyValueStore`, `JsonlRunHistory`, `JsonShortcutLibrary`. |
 | `Http` | web actions | Defaults to a shared `HttpClient`. |
 
-Two process-wide hooks are set without `AutomationPortalServices` because the code that uses them has no context at hand:
+Three process-wide hooks are set without `AutomationPortalServices` because the code that uses them has no context at hand:
 
 - `ImageEngine.Backend` (`IImageBackend`, in Actions.Documents): resize, convert, crop, rotate, add text, combine, photo
   details, PDF from pictures, pictures for AI. Optional: with none set, `WinRtImageBackend` (Windows.Graphics.Imaging, no WPF) is used,
@@ -66,6 +66,10 @@ Two process-wide hooks are set without `AutomationPortalServices` because the co
   glyph edges differ slightly. Formats are the same: JPEG, PNG, BMP, GIF (first frame, no animation) and TIFF.
 - `TriggerClipboard.Backend` (`ITriggerClipboard`, in Triggers): the "something is copied" trigger and pasting long text
   expansions. Without it the copy trigger stays quiet and expansions are typed.
+- `PdfCheck.Worker` (in Actions.Documents): how to start the process that reads a PDF first. Some damaged or hostile PDFs, even
+  one under 2 KB, make the PDF libraries run out of stack, which ends the process and can't be caught. Return a
+  `ProcessStartInfo` for an exe of yours that calls `PdfCheck.RunWorker(args)` first thing when its first argument is
+  `PdfCheck.Command`. The default is `ap.exe` next to the app. **Without it such a PDF still ends your app.**
 
 ## 4. Run a shortcut
 

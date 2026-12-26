@@ -79,6 +79,7 @@ public static class DocumentText
 
     private static string ReadPdf(string path, IReadOnlyCollection<int>? pages)
     {
+        PdfCheck.Demand(path, PdfUse.Text);
         try
         {
             using var doc = PdfDocument.Open(path);
