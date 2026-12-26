@@ -3876,4 +3876,5 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>System Windows nie znalazł Twojej lokalizacji na czas. Spróbuj ponownie lub wpisz liczby tutaj.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Nie udało się znaleźć Twojej lokalizacji. Spróbuj ponownie lub wpisz liczby tutaj. Komunikat systemu Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>System Windows nie mógł tego otworzyć</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Wybierz model w Portal AI Host, a potem sprawdź ponownie</value></data>
 </root>

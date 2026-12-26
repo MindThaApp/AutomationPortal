@@ -178,7 +178,10 @@ public partial class RunHistoryPage : UserControl, IAppPage
         var filter = new RunHistoryFilter { Limit = 300, Text = string.IsNullOrWhiteSpace(FilterBox.Text) ? null : FilterBox.Text.Trim() };
         filter.Status = StatusBox.SelectedIndex switch { 1 => RunStatus.Succeeded, 2 => RunStatus.Failed, 3 => RunStatus.Cancelled, 4 => RunStatus.Stopped, _ => null };
         var group = (SourceGroup)Math.Max(0, SourceBox.SelectedIndex);
-        var records = _host.History.Read(filter).Runs.Where(r => RunHistoryActions.InGroup(r.Source, group)).ToList();
+        // Read once, so the list, the counts and what is said about them always come from the same look at the files.
+        var read = _host.History.Read(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
+        var all = read.Runs;
+        var records = RunHistoryActions.Shown(all, filter, group);
         var previous = (RunList.SelectedItem as HistoryRowVm)?.Record.RunId;
         var rows = records.Select(r => new HistoryRowVm(r)).ToList();
         var view = new System.Windows.Data.ListCollectionView(rows);
@@ -186,8 +189,6 @@ public partial class RunHistoryPage : UserControl, IAppPage
         RunList.ItemsSource = view;
 
         var filtered = filter.Text is not null || filter.Status is not null || group != SourceGroup.All;
-        var read = _host.History.Read(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
-        var all = read.Runs;
         _damagedLines = read.DamagedLines;
         var summaryOverride = !filtered ? RunCounts.Text(all, DateTimeOffset.Now) : null;
         var state = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(all.Count, rows.Count, filtered, summaryOverride, read.DamagedLines, read.FileProblem));

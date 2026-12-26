@@ -3876,4 +3876,5 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows không tìm được vị trí của bạn kịp thời. Hãy thử lại hoặc nhập các con số tại đây.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Không tìm được vị trí của bạn. Hãy thử lại hoặc nhập các con số tại đây. Windows báo: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows không mở được mục đó</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Chọn một mô hình trong Portal AI Host, rồi kiểm tra lại</value></data>
 </root>

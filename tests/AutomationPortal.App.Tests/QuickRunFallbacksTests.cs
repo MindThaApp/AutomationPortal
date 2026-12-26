@@ -17,6 +17,24 @@ public class QuickRunFallbacksTests
         Assert.False(QuickRunFallbacks.Applies("zebra", new[] { Item("shortcut:1", Guid.NewGuid()) }));
     }
 
+    [Fact]
+    public async Task A_failed_search_can_be_tried_again_also_when_other_rows_show()
+    {
+        var web = new[] { Item("web-search"), Item(QuickRunFallbacks.SetupId) };
+        var own = new[] { Item("shortcut:1", Guid.NewGuid()), Item("web-search") };
+        Assert.Equal(0, QuickRunFallbacks.RetryAt(true, web));
+        Assert.Equal(2, QuickRunFallbacks.RetryAt(true, own));
+        Assert.Null(QuickRunFallbacks.RetryAt(true, Array.Empty<QuickRunItem>()));   // the empty state has the button
+        Assert.Null(QuickRunFallbacks.RetryAt(false, web));
+
+        var searched = 0;
+        var row = QuickRunFallbacks.Retry(() => { searched++; return Task.CompletedTask; });
+        await row.ExecuteAsync(new QuickRunInvocation());
+        Assert.Equal(1, searched);
+        Assert.True(row.KeepsWindowOpen);
+        Assert.True(QuickRunFallbacks.IsFallback(row));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData(" ")]

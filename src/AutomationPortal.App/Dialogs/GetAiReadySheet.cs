@@ -24,6 +24,7 @@ public sealed class GetAiReadySheet
     private string? _note;
     private string? _windowsNote;
     private bool _busy;
+    private bool _hostOpened;
 
     private GetAiReadySheet(AppHost host) { _host = host; }
 
@@ -68,7 +69,8 @@ public sealed class GetAiReadySheet
             WindowsState: _windowsState,
             HostNote: _note,
             WindowsNote: _windowsNote,
-            IsBusy: _busy));
+            IsBusy: _busy,
+            HostOpened: _hostOpened));
 
         var hostButtons = presentation.ShowHostAction && presentation.HostActionLabel is not null
             ? new[] { Button(presentation.HostActionLabel, Strings.Get("GetAiReady_HostName"), () => Dispatch(presentation.HostAction), presentation.IsHostActionPrimary) }
@@ -100,12 +102,12 @@ public sealed class GetAiReadySheet
                 _ = StartAsync();
                 break;
             case GetAiReadyAction.OpenHost:
-                if (!OpenOutside.Link(PortalAiHostConstants.StartUri, _dialog)) break;
-                _hostState = _hostState! with { Phase = PortalAiHostPhase.NotAnswering };   // what is chosen there shows after "Check again"
+                if (!OpenOutside.Link(PortalAiHostConstants.OpenUri, _dialog)) break;
+                _hostOpened = true; _note = null;
                 Rebuild();
                 break;
             case GetAiReadyAction.CheckAgain:
-                _hostState = null; _note = null; _windowsNote = null; Rebuild();
+                _hostState = null; _hostOpened = false; _note = null; _windowsNote = null; Rebuild();
                 _ = RefreshAsync();
                 break;
             case GetAiReadyAction.AllowHost:

@@ -3876,4 +3876,5 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows heeft je locatie niet op tijd gevonden. Probeer het opnieuw of typ de getallen hier.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Je locatie is niet gevonden. Probeer het opnieuw of typ de getallen hier. Windows meldt: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows kon dit niet openen</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Kies een model in Portal AI Host en controleer dan opnieuw</value></data>
 </root>

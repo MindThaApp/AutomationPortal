@@ -3876,4 +3876,5 @@
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>لم يعثر Windows على موقعك في الوقت المناسب. حاول مرة أخرى، أو اكتب الأرقام هنا.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>تعذّر العثور على موقعك. حاول مرة أخرى، أو اكتب الأرقام هنا. رسالة Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>تعذّر على Windows فتح ذلك</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>اختر نموذجًا في Portal AI Host، ثم تحقق مرة أخرى</value></data>
 </root>

@@ -3876,4 +3876,5 @@
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows หาตำแหน่งของคุณไม่ทันเวลา ลองอีกครั้งหรือพิมพ์ตัวเลขที่นี่</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>หาตำแหน่งของคุณไม่พบ ลองอีกครั้งหรือพิมพ์ตัวเลขที่นี่ Windows แจ้งว่า: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows เปิดรายการนั้นไม่ได้</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>เลือกโมเดลใน Portal AI Host แล้วตรวจสอบอีกครั้ง</value></data>
 </root>

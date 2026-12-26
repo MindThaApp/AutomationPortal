@@ -27,10 +27,10 @@ public sealed class PortalAiHostTests : IDisposable
         new(http, name => name == PortalAiHostConstants.UrlEnvironmentVariable ? env : null,
             localAppData ?? Path.Combine(Path.GetTempPath(), "ap-no-such-" + Guid.NewGuid().ToString("N")), () => Task.FromResult(true), _ => Task.FromResult(listening));
 
-    private static string TempPackages(string json)
+    private static string TempPackages(string json, string? package = null)
     {
         var root = Path.Combine(Path.GetTempPath(), "ap-host-" + Guid.NewGuid().ToString("N"));
-        var dir = Path.Combine(root, "Packages", "Some.Host_abc123", "LocalState", "discovery");
+        var dir = Path.Combine(root, "Packages", package ?? PortalAiHostConstants.PackageFamilyNames[0], "LocalState", "discovery");
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, "host.json"), json);
         return root;
@@ -96,6 +96,46 @@ public sealed class PortalAiHostTests : IDisposable
             Assert.Null(await Discovery(new HttpClient(stale), localAppData: root).DiscoverAsync());
         }
         finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public async Task Only_the_hosts_own_package_folder_is_looked_in()
+    {
+        var root = TempPackages($"{{\"service\":\"portal-ai-host\",\"port\":41875,\"instance_id\":\"{Instance}\"}}", "Some.Other_abc123");
+        try
+        {
+            var h = new StubHandler { Respond = r => r.RequestUri!.Port == 41875 ? Ping() : new HttpResponseMessage(HttpStatusCode.NotFound) };
+            Assert.Null(await Discovery(new HttpClient(h), localAppData: root).DiscoverAsync());
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    private sealed class Owner(Portal.AiHostGuard.AiHostTrust verdict) : Portal.AiHostGuard.IAiHostVerifier
+    {
+        public Portal.AiHostGuard.AiHostTrust? Verify(int port) => verdict;
+        public Portal.AiHostGuard.AiHostTrust VerifyConnection(IPEndPoint local, IPEndPoint remote) => verdict;
+    }
+
+    /// <summary>What decides is which program has the port, not what it says about itself.</summary>
+    [Theory]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, true)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, true)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Refused, false)]
+    public async Task Saved_access_is_used_with_the_checked_host(Portal.AiHostGuard.AiHostTrust owner, bool used)
+    {
+        var id = Instance;
+        var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping(id) : StubHandler.Json(Caps) };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(owner)));
+        var secrets = new InMemorySecretStore();
+        secrets.Set(PortalAiHostSession.TokenName, "pah_tok");
+        var session = new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask);
+
+        Assert.Equal(used, (await session.GetStateAsync()).IsReady);
+        id = "the-id-after-a-restart";   // the host makes a new one each time it starts
+        Assert.Equal(used, (await session.GetStateAsync()).IsReady);
+
+        Assert.Equal(used, h.Calls.Any());
+        Assert.Equal("pah_tok", secrets.Get(PortalAiHostSession.TokenName));
     }
 
     [Fact]

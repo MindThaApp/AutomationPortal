@@ -171,6 +171,8 @@ public partial class QuickRunWindow : LightDismissWindow
                 foreach (var item in QuickRunFallbacks.Build(typed, ready, privacy, () => AskInlineAsync(typed), () => { GetAiReadySheet.Show(_host); return Task.CompletedTask; }, () => MakeShortcut(typed)))
                     _rows.Add(new QuickRunRow(item));
             }
+            if (_locked is null && QuickRunFallbacks.RetryAt(_searchFailed, _rows.Select(r => r.Item).ToList()) is { } retryAt)
+                _rows.Insert(retryAt, new QuickRunRow(QuickRunFallbacks.Retry(RefreshAsync)));
             if (_rows.Count > 0) ResultList.SelectedIndex = 0;
             ApplyStateModel();
             if (_locked is null) _ = AddRelatedAsync(typed, context, ct);

@@ -917,7 +917,9 @@ public sealed class JsonlRunHistory : IRunHistory
     private readonly object _gate = new();
     private int _count = -1;
     /// <summary>Writes a history file's text; a test seam for simulating a failed write.</summary>
-    internal Action<string, string> WriteText = File.WriteAllText;
+    internal Action<string, byte[]> WriteBytes = File.WriteAllBytes;
+    /// <summary>Runs just before a trimmed file takes the old one's place; a test seam for another copy of the app that adds a run then.</summary>
+    internal Action? BeforeSwap;
 
     public JsonlRunHistory(AutomationPortalPaths paths) { _paths = paths; }
 
@@ -926,7 +928,9 @@ public sealed class JsonlRunHistory : IRunHistory
 
     private static IEnumerable<RunRecord> ReadFile(string file, Action? damaged = null)
     {
-        foreach (var line in File.ReadLines(file))
+        // Shared, so reading never keeps another copy of the app from adding a run.
+        using var reader = new StreamReader(new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+        while (reader.ReadLine() is { } line)
         {
             if (string.IsNullOrWhiteSpace(line)) continue;
             RunRecord? r = null;
@@ -941,33 +945,121 @@ public sealed class JsonlRunHistory : IRunHistory
         lock (_gate)
         {
             Directory.CreateDirectory(_paths.HistoryFolder);
-            if (_count < 0) _count = Files().Sum(f => File.ReadLines(f).Count(l => l.Length > 0));
-            File.AppendAllText(_paths.HistoryFile(record.Started), AutomationPortalJson.Serialize(record) + "\n");
-            if (++_count > MaxRecords + 100) Trim();
+            using var turn = Turn.Take(_paths.HistoryFolder);
+            Append(_paths.HistoryFile(record.Started), AutomationPortalJson.Serialize(record));
+            // Counted after the run is saved, so an old file that can't be read never keeps new runs out.
+            _count = _count < 0 ? Files().Sum(f => File.ReadLines(f).Count(l => l.Length > 0)) : _count + 1;
+            if (_count <= MaxRecords + 100 || !turn.Mine) return;
+            _count = MaxRecords;   // when the trim fails, the next try is a hundred runs away
+            Trim();
         }
     }
 
+    private static void Append(string file, string line)
+    {
+        using var stream = new FileStream(file, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.Read);
+        // An earlier write may have stopped halfway: its half line stays on its own instead of spoiling this one.
+        var cutOff = false;
+        if (stream.Length > 0)
+        {
+            stream.Seek(-1, SeekOrigin.End);
+            cutOff = stream.ReadByte() != '\n';
+        }
+        stream.Seek(0, SeekOrigin.End);
+        stream.Write(System.Text.Encoding.UTF8.GetBytes((cutOff ? "\n" : "") + line + "\n"));
+    }
+
+    /// <summary>One copy of the app at a time changes the history (the app and the command line can run together, also in different sessions).</summary>
+    internal sealed class Turn : IDisposable
+    {
+        private readonly Mutex? _mutex;
+        /// <summary>False when it stayed taken or can't be had: then a run may still be added, but nothing is taken out.</summary>
+        public bool Mine { get; }
+
+        private Turn(Mutex? mutex, bool mine) { _mutex = mutex; Mine = mine; }
+
+        public static Turn Take(string folder)
+        {
+            var name = @"Global\AutomationPortal-history-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(folder).ToUpperInvariant())))[..16];
+            Mutex? mutex = null;
+            try
+            {
+                mutex = new Mutex(false, name);
+                return new Turn(mutex, mutex.WaitOne(TimeSpan.FromSeconds(3)));
+            }
+            catch (AbandonedMutexException) { return new Turn(mutex, true); }   // the other copy ended while it had it
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or WaitHandleCannotBeOpenedException) { return new Turn(null, false); }
+        }
+
+        public void Dispose()
+        {
+            if (Mine) _mutex?.ReleaseMutex();
+            _mutex?.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Takes the oldest runs out, keeping the newest <see cref="MaxRecords"/>. Only whole lines of runs this version understands are ever
+    /// taken out; every other line stays in its file exactly as it is.
+    /// </summary>
     internal void Trim()
     {
-        var all = Files().SelectMany(f => ReadFile(f)).OrderBy(r => r.Started).ToList();
-        var keep = all.Skip(Math.Max(0, all.Count - MaxRecords)).ToList();
-        var existing = Files().ToList();
-        var rewritten = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        // Each kept file is replaced in one step from a verified temp file, so the old version is never gone before the new one is complete.
-        foreach (var g in keep.GroupBy(r => _paths.HistoryFile(r.Started)))
+        // Everything is read before anything is changed, so a file that can't be opened stops the trim.
+        var files = Files().Select(f => (Path: f, Bytes: File.ReadAllBytes(f))).Select(f => (f.Path, f.Bytes.Length, Lines: Lines(f.Bytes))).ToList();
+        var runs = files.SelectMany(f => f.Lines).Where(l => l.Started is not null).OrderBy(l => l.Started).ToList();
+        var old = runs.Take(Math.Max(0, runs.Count - MaxRecords)).ToHashSet();
+        foreach (var (path, length, lines) in files.Where(f => f.Lines.Any(old.Contains)))
         {
-            var lines = g.Select(r => AutomationPortalJson.Serialize(r) + "\n").ToList();
-            PathSafety.WriteViaTemp(g.Key, temp =>
+            var keep = lines.Where(l => !old.Contains(l)).ToList();
+            // Another copy of the app (the command line, say) may have added a run since: that file waits for the next trim.
+            bool Changed() { BeforeSwap?.Invoke(); return new FileInfo(path).Length != length; }
+            if (keep.Count == 0)
             {
-                WriteText(temp, string.Concat(lines));
-                if (File.ReadLines(temp).Count(l => l.Length > 0) != lines.Count)
-                    throw new IOException("The trimmed run history didn't verify, so the existing history was left as it was.");
-            });
-            rewritten.Add(Path.GetFullPath(g.Key));
+                if (!Changed()) File.Delete(path);
+                continue;
+            }
+            var text = new MemoryStream(length + 1);
+            foreach (var line in keep) { text.Write(line.Bytes); text.WriteByte((byte)'\n'); }
+            var bytes = text.ToArray();
+            try
+            {
+                // Replaced in one step from a verified temp file, so the old version is never gone before the new one is complete.
+                PathSafety.WriteViaTemp(path, temp =>
+                {
+                    WriteBytes(temp, bytes);
+                    if (!File.ReadAllBytes(temp).AsSpan().SequenceEqual(bytes))
+                        throw new IOException("The trimmed run history didn't verify, so the existing history was left as it was.");
+                    if (Changed()) throw new HistoryChangedException();
+                });
+            }
+            catch (HistoryChangedException) { }
         }
-        // Only now are files left with no kept record (all of them older than the kept runs) removed.
-        foreach (var f in existing.Where(f => !rewritten.Contains(Path.GetFullPath(f)))) File.Delete(f);
-        _count = keep.Count;
+        _count = Math.Min(runs.Count, MaxRecords);
+    }
+
+    private sealed class HistoryChangedException : Exception { }
+
+    /// <summary>One line of a history file as it is on disk; <see cref="Started"/> is null when it isn't a run this version understands.</summary>
+    private sealed class HistoryLine(byte[] bytes, DateTimeOffset? started)
+    {
+        public byte[] Bytes => bytes;
+        public DateTimeOffset? Started => started;
+    }
+
+    private static List<HistoryLine> Lines(byte[] file)
+    {
+        var lines = new List<HistoryLine>();
+        for (var at = 0; at < file.Length;)
+        {
+            var end = Array.IndexOf(file, (byte)'\n', at);
+            if (end < 0) end = file.Length;
+            var bytes = file[at..end];
+            at = end + 1;
+            DateTimeOffset? started = null;
+            try { started = AutomationPortalJson.Deserialize<RunRecord>(System.Text.Encoding.UTF8.GetString(bytes))?.Started; } catch (Exception ex) when (ex is JsonException or InvalidOperationException) { }
+            lines.Add(new HistoryLine(bytes, started == default(DateTimeOffset) ? null : started));
+        }
+        return lines;
     }
 
     public IReadOnlyList<RunRecord> Query(RunHistoryFilter? filter = null)
@@ -997,7 +1089,8 @@ public sealed class JsonlRunHistory : IRunHistory
         }
     }
 
-    private static List<RunRecord> Select(IEnumerable<RunRecord> all, RunHistoryFilter filter)
+    /// <summary>The runs of <paramref name="all"/> that fit, newest first: for a page that already has them.</summary>
+    public static List<RunRecord> Select(IEnumerable<RunRecord> all, RunHistoryFilter filter)
     {
         var result = new List<RunRecord>();
         foreach (var r in all)
@@ -1015,6 +1108,8 @@ public sealed class JsonlRunHistory : IRunHistory
     {
         lock (_gate)
         {
+            using var turn = Turn.Take(_paths.HistoryFolder);
+            if (!turn.Mine) throw new IOException("Another copy of Automation Portal is changing the run history. Try again in a moment.");
             foreach (var f in Files()) File.Delete(f);
             _count = 0;
         }

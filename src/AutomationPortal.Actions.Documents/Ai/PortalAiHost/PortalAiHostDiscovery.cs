@@ -145,23 +145,11 @@ public sealed class PortalAiHostDiscovery
     private IEnumerable<string> DiscoveryFiles()
     {
         var packages = Path.Combine(_localAppData ?? "", "Packages");
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var pfn in PortalAiHostConstants.PackageFamilyNames)
         {
             var file = DiscoveryPath(Path.Combine(packages, pfn));
-            if (File.Exists(file) && seen.Add(file)) yield return file;
+            if (File.Exists(file)) yield return file;
         }
-        foreach (var dir in PackageDirectories(packages))
-        {
-            var file = DiscoveryPath(dir);
-            if (File.Exists(file) && seen.Add(file)) yield return file;
-        }
-    }
-
-    private static List<string> PackageDirectories(string packages)
-    {
-        try { return Directory.Exists(packages) ? Directory.EnumerateDirectories(packages).ToList() : new List<string>(); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return new List<string>(); }
     }
 
     private static string DiscoveryPath(string packageDir) => Path.Combine(packageDir, "LocalState", "discovery", "host.json");

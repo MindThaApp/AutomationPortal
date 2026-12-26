@@ -3876,4 +3876,5 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>時間内に位置情報が見つかりませんでした。もう一度試すか、ここに数値を入力してください。</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>位置情報が見つかりませんでした。もう一度試すか、ここに数値を入力してください。Windows からのメッセージ: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows で開けませんでした</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Portal AI Host でモデルを選んでから、再確認してください</value></data>
 </root>

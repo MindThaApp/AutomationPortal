@@ -3876,4 +3876,5 @@
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows не успела определить ваше местоположение. Попробуйте ещё раз или введите числа здесь.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Не удалось определить местоположение. Попробуйте ещё раз или введите числа здесь. Сообщение Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows не удалось это открыть</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Выберите модель в Portal AI Host, затем проверьте снова</value></data>
 </root>

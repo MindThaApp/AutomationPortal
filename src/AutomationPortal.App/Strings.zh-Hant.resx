@@ -3876,4 +3876,5 @@
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows 未能及時找到你的位置。請再試一次，或在此輸入數字。</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>找不到你的位置。請再試一次，或在此輸入數字。Windows 表示：{0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows 無法開啟</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>請在 Portal AI Host 中選擇一個模型，然後重新檢查</value></data>
 </root>

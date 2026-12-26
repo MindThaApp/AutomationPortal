@@ -15,6 +15,22 @@ public class RunHistoryActionsTests
     };
 
     [Fact]
+    public void The_page_lists_the_newest_runs_that_fit_both_choices()
+    {
+        var now = DateTimeOffset.Now;
+        var all = Enumerable.Range(0, 20).Select(i => new RunRecord
+        {
+            RunId = i.ToString(), ShortcutName = "S", Started = now.AddMinutes(-i), Source = i < 10 ? RunSource.Editor : RunSource.Automation,
+            Status = i % 2 == 0 ? RunStatus.Succeeded : RunStatus.Failed,
+        }).ToList();
+
+        // The limit counts what is shown, not runs of the other group that come before.
+        Assert.Equal(new[] { "10", "11", "12" }, RunHistoryActions.Shown(all, new RunHistoryFilter { Limit = 3 }, SourceGroup.Automations).Select(r => r.RunId));
+        Assert.Equal(new[] { "11", "13" }, RunHistoryActions.Shown(all, new RunHistoryFilter { Limit = 2, Status = RunStatus.Failed }, SourceGroup.Automations).Select(r => r.RunId));
+        Assert.Equal(20, RunHistoryActions.Shown(all, new RunHistoryFilter { Limit = 300 }, SourceGroup.All).Count);
+    }
+
+    [Fact]
     public void Undo_confirm_lists_what_will_happen_and_what_wont()
     {
         var run = new JournaledRun

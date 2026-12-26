@@ -36,12 +36,14 @@ public enum GetAiReadyAction
 }
 
 /// <summary>Pure input snapshot for evaluating the "Get AI ready" sheet.</summary>
+/// <param name="HostOpened">The person opened the host's window from here to choose a model; what they chose shows after "Check again".</param>
 public sealed record GetAiReadySnapshot(
     PortalAiHostState? HostState,
     AiAvailability? WindowsState,
     string? HostNote,
     string? WindowsNote,
-    bool IsBusy);
+    bool IsBusy,
+    bool HostOpened = false);
 
 /// <summary>Resolved presentation state for the "Get AI ready" sheet.</summary>
 public sealed record GetAiReadyPresentation(
@@ -147,6 +149,9 @@ public static class GetAiReadyStateModel
         if (snapshot.HostState is null)
             return Strings.Get("GetAiReady_Checking");
 
+        if (snapshot is { HostOpened: true, HostState.Phase: PortalAiHostPhase.NoModel })
+            return Strings.Get("GetAiReady_ChooseModelThenCheck");
+
         if (snapshot.HostState.IsReady)
             return Strings.Get("GetAiReady_HostReady");
 
@@ -165,6 +170,7 @@ public static class GetAiReadyStateModel
             PortalAiHostPhase.NotInstalled => (GetAiReadyAction.GetHost, Strings.Get("GetAiReady_Get")),
             PortalAiHostPhase.NotRunning => (GetAiReadyAction.StartHost, Strings.Get("GetAiReady_Start")),
             PortalAiHostPhase.NeedsAccess or PortalAiHostPhase.AccessRemoved => (GetAiReadyAction.AllowHost, Strings.Get("GetAiReady_Allow")),
+            PortalAiHostPhase.NoModel when snapshot.HostOpened => (GetAiReadyAction.CheckAgain, Strings.Get("AiSettingsPanel_HostRefresh")),
             PortalAiHostPhase.NoModel => (GetAiReadyAction.OpenHost, Strings.Get("GetAiReady_Open")),
             PortalAiHostPhase.NotAnswering => (GetAiReadyAction.CheckAgain, Strings.Get("AiSettingsPanel_HostRefresh")),
             PortalAiHostPhase.Ready => (GetAiReadyAction.UseHost, Strings.Get("GetAiReady_UseHost")),

@@ -3876,4 +3876,5 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows konumunuzu zamanında bulamadı. Yeniden deneyin veya sayıları buraya yazın.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Konumunuz bulunamadı. Yeniden deneyin veya sayıları buraya yazın. Windows iletisi: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows bunu açamadı</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Portal AI Host'ta bir model seçin, sonra yeniden denetleyin</value></data>
 </root>

@@ -1,3 +1,4 @@
+using System.IO;
 using AutomationPortal.Actions.Documents;
 using AutomationPortal.Ai.Windows;
 using AutomationPortal.App.Logic;
@@ -108,6 +109,38 @@ public sealed class GetAiReadyStateModelTests
         Assert.True(p.ShowWindowsRow);
         Assert.Equal(WindowsAiProvider.CheckFailedReason, p.WindowsStatusLine);
         Assert.Equal(GetAiReadyAction.CheckAgain, p.WindowsAction);
+    }
+
+    [Fact]
+    public void After_opening_the_host_the_sheet_says_what_to_do_there_and_checks_again()
+    {
+        var before = new GetAiReadySnapshot(new PortalAiHostState(PortalAiHostPhase.NoModel, "No model"), null, null, null, false);
+        Assert.Equal(GetAiReadyAction.OpenHost, GetAiReadyStateModel.Evaluate(before).HostAction);
+
+        var p = GetAiReadyStateModel.Evaluate(before with { HostOpened = true });
+
+        Assert.Equal(GetAiReadySheetState.HostNoModel, p.State);
+        Assert.Equal(GetAiReadyAction.CheckAgain, p.HostAction);
+        Assert.Equal("Choose a model in Portal AI Host, then check again", p.HostStatusLine);
+        var ready = before with { HostOpened = true, HostState = new PortalAiHostState(PortalAiHostPhase.Ready, "Ready") };
+        Assert.Equal(GetAiReadyAction.UseHost, GetAiReadyStateModel.Evaluate(ready).HostAction);
+    }
+
+    /// <summary>":start" opens no window, so a button that says Open has to use ":open".</summary>
+    [Fact]
+    public void Open_buttons_ask_for_the_hosts_window()
+    {
+        Assert.Equal("portal-ai-host:open", PortalAiHostConstants.OpenUri);
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !Directory.Exists(Path.Combine(root.FullName, "src", "AutomationPortal.App"))) root = root.Parent;
+        Assert.NotNull(root);
+        var app = Path.Combine(root.FullName, "src", "AutomationPortal.App");
+        foreach (var file in new[] { Path.Combine(app, "Dialogs", "GetAiReadySheet.cs"), Path.Combine(app, "Pages", "AiSettingsPanel.cs") })
+        {
+            var text = File.ReadAllText(file);
+            Assert.Contains("PortalAiHostConstants.OpenUri", text);
+            Assert.DoesNotContain("PortalAiHostConstants.StartUri", text);
+        }
     }
 
     [Theory]

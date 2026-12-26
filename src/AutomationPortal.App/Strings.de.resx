@@ -3876,4 +3876,5 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows hat Ihren Standort nicht rechtzeitig gefunden. Versuchen Sie es erneut oder geben Sie die Zahlen hier ein.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Ihr Standort wurde nicht gefunden. Versuchen Sie es erneut oder geben Sie die Zahlen hier ein. Windows meldet: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows konnte das nicht öffnen</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Wählen Sie in Portal AI Host ein Modell und prüfen Sie dann erneut</value></data>
 </root>

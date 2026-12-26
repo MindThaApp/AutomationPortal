@@ -1614,4 +1614,5 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows didn't find your location in time. Try again, or type the numbers here.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Couldn't find your location. Try again, or type the numbers here. Windows says: {0}</value><comment>{0} = the reason Windows gave</comment></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows couldn't open that</value><comment>Title of a message; the reason stands below it</comment></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Choose a model in Portal AI Host, then check again</value><comment>After the window of Portal AI Host was opened from here. Portal AI Host is a product name</comment></data>
 </root>

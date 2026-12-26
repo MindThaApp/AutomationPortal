@@ -3876,4 +3876,5 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows n'a pas trouvé votre position à temps. Réessayez ou saisissez les nombres ici.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Impossible de trouver votre position. Réessayez ou saisissez les nombres ici. Windows indique : {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows n'a pas pu ouvrir cet élément</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Choisissez un modèle dans Portal AI Host, puis vérifiez à nouveau</value></data>
 </root>

@@ -3876,4 +3876,5 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows tidak menemukan lokasi Anda tepat waktu. Coba lagi, atau ketik angkanya di sini.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Lokasi Anda tidak ditemukan. Coba lagi, atau ketik angkanya di sini. Pesan Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows tidak dapat membukanya</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Pilih model di Portal AI Host, lalu periksa lagi</value></data>
 </root>

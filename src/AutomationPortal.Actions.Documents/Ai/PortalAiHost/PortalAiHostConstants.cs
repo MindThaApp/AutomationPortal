@@ -7,9 +7,10 @@ public static class PortalAiHostConstants
 {
     public const string DisplayName = "Portal AI Host";
 
-    /// <summary>The link scheme that starts the host ("portal-ai-host:start").</summary>
+    /// <summary>The host's link scheme. <see cref="StartUri"/> starts it without a window; <see cref="OpenUri"/> shows its window.</summary>
     public const string Scheme = "portal-ai-host";
     public const string StartUri = Scheme + ":start";
+    public const string OpenUri = Scheme + ":open";
 
     public const int DefaultPort = 41870;
 

@@ -19,6 +19,10 @@ public static class RunHistoryActions
         _ => true,
     };
 
+    /// <summary>The runs the page lists, newest first: at most <see cref="RunHistoryFilter.Limit"/> that fit both the filter and the group.</summary>
+    public static List<RunRecord> Shown(IEnumerable<RunRecord> all, RunHistoryFilter filter, SourceGroup group) =>
+        JsonlRunHistory.Select(all.Where(r => InGroup(r.Source, group)), filter);
+
     /// <summary>
     /// Run History doesn't keep what a run was given, so "Run again" only covers shortcuts that start on their own.
     /// </summary>

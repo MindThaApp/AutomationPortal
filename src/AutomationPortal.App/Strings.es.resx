@@ -3876,4 +3876,5 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows no encontró tu ubicación a tiempo. Inténtalo de nuevo o escribe los números aquí.</value></data>
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>No se pudo encontrar tu ubicación. Inténtalo de nuevo o escribe los números aquí. Windows dice: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows no pudo abrirlo</value></data>
+  <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Elija un modelo en Portal AI Host y vuelva a comprobar</value></data>
 </root>

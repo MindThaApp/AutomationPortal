@@ -199,7 +199,7 @@ public sealed class AiSettingsPanel : UserControl
                     Add(model.PrimaryLabel, () => OpenOutside.Link(PortalAiHostConstants.StoreUri, Window.GetWindow(this)), primary: true, enabled: model.PrimaryEnabled);
                     break;
                 case HostPrimaryAction.Open:
-                    Add(model.PrimaryLabel, () => OpenOutside.Link(PortalAiHostConstants.StartUri, Window.GetWindow(this)), primary: true, enabled: model.PrimaryEnabled);
+                    Add(model.PrimaryLabel, () => OpenOutside.Link(PortalAiHostConstants.OpenUri, Window.GetWindow(this)), primary: true, enabled: model.PrimaryEnabled);
                     break;
                 case HostPrimaryAction.Start:
                     Add(model.PrimaryLabel, () => _ = HostRunAsync(Strings.Get("GetAiReady_Starting"), () => Store.Host.StartAsync()), primary: true, enabled: model.PrimaryEnabled);
