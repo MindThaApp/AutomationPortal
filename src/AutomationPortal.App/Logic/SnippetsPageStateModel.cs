@@ -5,7 +5,9 @@ public enum SnippetsPageState
     Empty,
     FilteredEmpty,
     AllDisabled,
-    Active
+    Active,
+    /// <summary>snippets.json can't be saved right now: the snippets are shown and keep working, nothing can be changed.</summary>
+    ReadOnly
 }
 
 public enum SnippetsPrimaryAction
@@ -13,7 +15,8 @@ public enum SnippetsPrimaryAction
     AddStarters,
     ClearFilter,
     EnableAll,
-    CreateNew
+    CreateNew,
+    None
 }
 
 public enum SnippetsBannerSeverity
@@ -28,7 +31,11 @@ public sealed record SnippetsPageInput(
     int EnabledCount,
     int VisibleCount,
     bool HasFolders,
-    bool HasSelection);
+    bool HasSelection,
+    string? ReadOnlyReason = null,
+    bool HasUnsavedText = false,
+    /// <summary>Why the text in the editor couldn't be saved (the snippets file couldn't be written), while that notice is open; else null.</summary>
+    string? NotSavedReason = null);
 
 public sealed record SnippetsPageModel(
     SnippetsPageState State,
@@ -47,7 +54,15 @@ public sealed record SnippetsPageModel(
     string? EditorTooltip,
     bool DeleteEnabled,
     string DeleteTooltip,
-    bool NewSnippetIsPrimary);
+    bool NewSnippetIsPrimary,
+    bool CanChange = true)
+{
+    /// <summary>
+    /// Why the on/off switches of the rows can't work now, or null. A switch saves the same file, so while a save failed it can only fail too:
+    /// the switches are off with that reason until Save again works, the text is discarded, or the list is read again and can be saved.
+    /// </summary>
+    public string? RowToggleReason { get; init; }
+}
 
 /// <summary>
 /// Explicit state model for <see cref="Pages.SnippetsPage"/>: one honest status line,
@@ -56,6 +71,26 @@ public sealed record SnippetsPageModel(
 public static class SnippetsPageStateModel
 {
     public static SnippetsPageModel Evaluate(SnippetsPageInput input)
+    {
+        var model = EvaluateWritable(input);
+        if (input.ReadOnlyReason is { } reason) model = ReadOnly(model, reason);
+        model = model with { RowToggleReason = input.ReadOnlyReason ?? input.NotSavedReason };
+        // Text that isn't saved yet stays in reach (to select, copy or save again), whatever else the page can or can't do.
+        return input.HasUnsavedText ? model with { ShowEmptyState = false, ShowMainGrid = true, EditorEnabled = true, EditorTooltip = null } : model;
+    }
+
+    private static SnippetsPageModel ReadOnly(SnippetsPageModel model, string why)
+    {
+        // The reason is the status line, and there is no button for it: nothing on this page can fix it.
+        return model with
+        {
+            State = SnippetsPageState.ReadOnly, StatusLine = why, PrimaryAction = SnippetsPrimaryAction.None, PrimaryActionLabel = "", PrimaryActionTooltip = "",
+            ShowStatusBanner = true, BannerSeverity = SnippetsBannerSeverity.Caution, ShowEmptyState = false,
+            EditorEnabled = false, EditorTooltip = why, DeleteEnabled = false, DeleteTooltip = why, NewSnippetIsPrimary = false, CanChange = false,
+        };
+    }
+
+    private static SnippetsPageModel EvaluateWritable(SnippetsPageInput input)
     {
         var total = Math.Max(0, input.TotalCount);
         var enabled = Math.Clamp(input.EnabledCount, 0, total);

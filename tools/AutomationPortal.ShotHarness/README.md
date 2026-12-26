@@ -10,6 +10,6 @@ dotnet build src\AutomationPortal.App -p:Platform=x64
 tools\AutomationPortal.ShotHarness\bin\...\AutomationPortal.ShotHarness.exe --app src\AutomationPortal.App\bin\x64\Debug\net10.0-windows10.0.22621.0 --out <folder> [--theme light|dark] [--size 1360x768] [--scenes library,automations]
 ```
 
-Scenes: library, automations, snippets, gallery, history, settings-ai, settings, quickrun, panel (see `Scenes.cs`). The app folder is copied to a temp folder first, and the temp data folder is removed at the end.
+Scenes: library, schedule-drop (drops a shortcut on the day stream through its UI Automation route, no mouse), automations, snippets, gallery, history, settings-ai, settings, quickrun, panel (see `Scenes.cs`). The app folder is copied to a temp folder first, and the temp data folder is removed at the end.
 
 Not covered yet: Run History with runs in it, the editor open on a shortcut, and anything that needs a click or typed text.

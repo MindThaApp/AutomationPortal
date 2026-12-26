@@ -52,7 +52,7 @@ public partial class App : Application
         }
 
         // One copy per user: later launches hand their command line to the first one and leave.
-        var instance = new InstanceCoordinator(InstanceNames.For(dataRoot));
+        var instance = new InstanceCoordinator(InstanceNames.ForThisInstall(dataRoot));   // a portable copy has a name of its own
         if (!instance.IsPrimary)
         {
             var delivered = instance.Forward(args);
@@ -106,7 +106,8 @@ public partial class App : Application
         try
         {
             if (_host?.MainWindow is { IsVisible: true } w)
-                MessageBox.Show(w, "Something unexpected happened, but Automation Portal is still running.\n\n" + e.Exception.Message, Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK,
+                // A LibraryException is the app declining to change a file, with a reason written for the person: nothing unexpected happened.
+                MessageBox.Show(w, e.Exception is LibraryException ? e.Exception.Message : "Something unexpected happened, but Automation Portal is still running.\n\n" + e.Exception.Message, Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK,
                     AutomationPortal.Editor.RtlLayout.IsRightToLeft ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading : 0);
         }
         catch { }

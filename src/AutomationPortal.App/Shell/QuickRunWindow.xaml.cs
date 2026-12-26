@@ -306,6 +306,12 @@ public partial class QuickRunWindow : LightDismissWindow
                 Move(1); e.Handled = true; break;
             case Key.Up:
                 Move(-1); e.Handled = true; break;
+            case Key.Enter when Keyboard.Modifiers.HasFlag(ModifierKeys.Shift):
+                // Shift+Enter peeks at what the shortcut would do, in the launchpad. It never runs anything, so it is always handled here.
+                if (QuickRunEnterKey.Decide(true, Keyboard.Modifiers.HasFlag(ModifierKeys.Control), ResultList.SelectedItem is QuickRunRow { Item.ShortcutId: not null }, _locked is not null) == QuickRunEnterAction.Peek
+                    && ResultList.SelectedItem is QuickRunRow { Item.ShortcutId: { } peekId })
+                { HideFlyout(FlyoutDismissReason.ProgrammaticHide); _host.PeekShortcut(peekId); }
+                e.Handled = true; break;
             case Key.Enter when Keyboard.Modifiers == ModifierKeys.Control && ResultList.SelectedItem is QuickRunRow { Item.ShortcutId: { } editId }:
                 HideFlyout(FlyoutDismissReason.ProgrammaticHide); _host.EditorLauncher.Open(editId); e.Handled = true; break;
             case Key.Enter:

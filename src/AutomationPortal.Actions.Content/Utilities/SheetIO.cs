@@ -322,9 +322,18 @@ public static class SheetIO
         try
         {
             TestRootGuard.Check(path);
-            var dir = Path.GetDirectoryName(Path.GetFullPath(path));
+            // The full path first: Windows drops a trailing dot or space ("data.xls." is data.xls), so the extension is checked on what is really opened.
+            path = Path.GetFullPath(path);
+            var ext = Path.GetExtension(path).ToLowerInvariant();
+            // Only workbooks and CSV text can be added to; anything else (binary spreadsheets, documents, archives, pictures...) is refused, never appended to.
+            if (!IsExcel(path) && ext is not ("" or ".csv" or ".tsv" or ".txt"))
+                throw new ActionException($"Automation Portal can add rows to .xlsx, .xlsm, .xltx and .xltm workbooks and to .csv, .tsv and .txt text files, not '{ext}' ('{Path.GetFileName(path)}').");
+            var dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-            if (IsExcel(path)) AppendXlsx(path, row, sheet); else AppendCsv(path, row);
+            using (LockFile(path))
+            {
+                if (IsExcel(path)) AppendXlsx(path, row, sheet); else AppendCsv(path, row);
+            }
         }
         catch (IOException ex)
         {
@@ -334,6 +343,38 @@ public static class SheetIO
         {
             throw new ActionException($"Automation Portal isn't allowed to change '{Path.GetFileName(path)}'. Check the file isn't read-only.");
         }
+    }
+
+    /// <summary>
+    /// One writer at a time per file across this process and any other Automation Portal process: the read, the backup and the swap
+    /// of one append must not interleave with another's, or an append (or the first backup) is lost. Named after a hash of the full path.
+    /// </summary>
+    private static IDisposable LockFile(string fullPath)
+    {
+        // Named after where the file really is (short 8.3 names, mapped drives, subst and linked folders all lead to one name);
+        // a file that doesn't exist yet can only be named by its full path.
+        var key = PathSafety.CanonicalPath(fullPath);
+        var name = @"Local\AutomationPortal.SheetIO." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(key.ToLowerInvariant())))[..32];
+        Mutex? mutex = null;
+        try
+        {
+            mutex = new Mutex(false, name);
+            if (!mutex.WaitOne(TimeSpan.FromSeconds(60)))
+                throw new ActionException($"Another step is still changing '{Path.GetFileName(fullPath)}'. Try again in a moment; the file was not changed.");
+        }
+        catch (AbandonedMutexException) { /* the other run died holding it: we own it now */ }
+        catch (UnauthorizedAccessException)
+        {
+            mutex?.Dispose();
+            throw new ActionException($"Another run of Automation Portal at a different privilege level (for example as administrator) is working on '{Path.GetFileName(fullPath)}', so this run can't take its turn. Close that run or run both the same way; the file was not changed.");
+        }
+        catch { mutex?.Dispose(); throw; }
+        return new MutexLease(mutex!);
+    }
+
+    private sealed class MutexLease(Mutex mutex) : IDisposable
+    {
+        public void Dispose() { try { mutex.ReleaseMutex(); } finally { mutex.Dispose(); } }
     }
 
     private static DictionaryItem? RowDictionary(ContentValue row) =>
@@ -372,10 +413,9 @@ public static class SheetIO
                 var sb = new StringBuilder();
                 foreach (var r in rows) sb.Append(FormatLine(Pad(r, header.Count), delim)).Append(newline);
                 sb.Append(FormatLine(line, delim)).Append(newline);
-                // A new column means rewriting the whole file: keep the original once, then swap the new version in.
+                // A new column means rewriting the whole file: back it up (see BackupKeeper), then swap the new version in.
                 var rewritten = sb.ToString();
-                PathSafety.KeepFirstBackup(path);
-                PathSafety.WriteViaTemp(path, tmp => File.WriteAllText(tmp, rewritten, enc));
+                WriteWithBackup(path, tmp => File.WriteAllText(tmp, rewritten, enc));
                 return;
             }
         }
@@ -405,14 +445,64 @@ public static class SheetIO
         cell.Value = ToCell(value);
     }
 
+    /// <summary>Where backups of rewritten files are kept; tests swap it for one with a fake clock and recycler.</summary>
+    internal static readonly AsyncLocal<BackupKeeper?> TestBackupKeeper = new();
+
+    private static readonly BackupKeeper DefaultBackupKeeper = new(AutomationPortal.Actions.Documents.BackupRecycle.TryRecycleUnattended);
+
+    /// <summary>Backs the file up (first original kept for ever, then one per day for 14 days), then swaps the new version in. A failed swap removes the backup made for it.</summary>
+    private static void WriteWithBackup(string path, Action<string> writeTemp)
+    {
+        var ticket = (TestBackupKeeper.Value ?? DefaultBackupKeeper).Begin(path);
+        try { PathSafety.WriteViaTemp(path, writeTemp); }
+        catch { ticket.Rollback(); throw; }
+        ticket.Commit();
+    }
+
+    /// <summary>
+    /// The only parts a workbook may hold for this step to rewrite it without losing anything the user made: ClosedXML keeps or rebuilds
+    /// these (it recreates the theme and document properties, and drops calcChain and printerSettings, which Excel rebuilds or the printer
+    /// settings can do without), and it drops everything else (charts, pictures and shapes in xl/drawings and xl/media, pivot tables, macros,
+    /// external links, queries, custom XML, metadata...), so a workbook holding any of those is refused.
+    /// Names are compared after turning backslashes into slashes and removing a leading slash, ignoring case.
+    /// </summary>
+    private static bool IsPartClosedXmlKeeps(string name) =>
+        name is "[content_types].xml" or "xl/workbook.xml" or "xl/styles.xml" or "xl/sharedstrings.xml" or "xl/calcchain.xml"
+        || name.StartsWith("_rels/", StringComparison.Ordinal) || name.StartsWith("docprops/", StringComparison.Ordinal)
+        || name.StartsWith("package/services/metadata/core-properties/", StringComparison.Ordinal)
+        || name.StartsWith("xl/_rels/", StringComparison.Ordinal) || name.StartsWith("xl/worksheets/", StringComparison.Ordinal)
+        || name.StartsWith("xl/theme/", StringComparison.Ordinal) || name.StartsWith("xl/tables/", StringComparison.Ordinal)
+        || name.StartsWith("xl/printersettings/", StringComparison.Ordinal)
+        || Regex.IsMatch(name, @"^xl/comments[^/]*\.xml$") || Regex.IsMatch(name, @"^xl/drawings/vmldrawing[^/]*\.vml$");
+
+    /// <summary>Looks inside the package (read only, on the very bytes that are then loaded) and refuses when it holds anything but what <see cref="IsPartClosedXmlKeeps"/> allows.</summary>
+    private static void RefuseWorkbookPartsClosedXmlWouldDrop(byte[] bytes, string path)
+    {
+        try
+        {
+            using var zip = new System.IO.Compression.ZipArchive(new MemoryStream(bytes), System.IO.Compression.ZipArchiveMode.Read);
+            foreach (var entry in zip.Entries)
+            {
+                var name = entry.FullName.Replace('\\', '/').TrimStart('/').ToLowerInvariant();
+                if (name.Length == 0 || name.EndsWith('/')) continue;   // folder entries
+                if (!IsPartClosedXmlKeeps(name))
+                    throw new ActionException($"Couldn't add a row to '{Path.GetFileName(path)}': this workbook contains parts the step cannot keep ({entry.FullName.Replace('\\', '/').TrimStart('/')}; charts, pictures, pivot tables, macros, external links or data connections would be removed). Open the workbook in your spreadsheet app to add the row, or use a workbook without these parts (this step does not support them); the file was not changed.");
+            }
+        }
+        catch (InvalidDataException) { /* not a zip package: the normal load reports it */ }
+    }
+
     private static void AppendXlsx(string path, ContentValue row, string? sheet)
     {
         var dict = RowDictionary(row);
         XLWorkbook wb;
         if (File.Exists(path) && new FileInfo(path).Length > 0)
         {
+            // Read once: the check and the load see the very same bytes (the file could change in between otherwise).
+            var bytes = ReadAllBytesShared(path);
+            RefuseWorkbookPartsClosedXmlWouldDrop(bytes, path);
             // ClosedXML keeps reading from the stream while it works, so give it a private in-memory copy.
-            wb = new XLWorkbook(new MemoryStream(ReadAllBytesShared(path)));
+            wb = new XLWorkbook(new MemoryStream(bytes));
         }
         else wb = new XLWorkbook();
 
@@ -453,10 +543,9 @@ public static class SheetIO
                 for (var c = 0; c < values.Count; c++) SetCell(ws.Cell(target, c + 1), values[c]);
             }
 
-            // ClosedXML may not keep everything a workbook holds (charts, pivot tables, macros), so keep the original once
-            // as "name.bak.xlsx" before the first rewrite, then swap the new version in.
-            PathSafety.KeepFirstBackup(path);
-            PathSafety.WriteViaTemp(path, tmp => wb.SaveAs(tmp));
+            // Workbooks holding anything ClosedXML would drop were refused above, so what is rewritten here loses nothing; it is still
+            // backed up first (see BackupKeeper), then the new version is swapped in.
+            WriteWithBackup(path, tmp => wb.SaveAs(tmp));
         }
     }
 }

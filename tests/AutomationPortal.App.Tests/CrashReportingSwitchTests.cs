@@ -292,8 +292,7 @@ public sealed class CrashReportingSwitchTests
             Directory.CreateDirectory(paths.RoamingRoot);
             File.WriteAllText(paths.SettingsFile, "{\"cut");
             Func<string, byte[], bool> noCopy = (_, _) => false;
-            var settings = (JsonSettingsStore)Activator.CreateInstance(typeof(JsonSettingsStore),
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null, [paths, null, null, noCopy], null)!;
+            var settings = new JsonSettingsStore(paths, null, null, noCopy);
             using var reporter = Reporter(new FakeSender());
             reporter.Follow(settings);
             var told = 0;

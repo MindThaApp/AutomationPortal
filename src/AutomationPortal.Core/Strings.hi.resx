@@ -114,4 +114,38 @@
   <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
     <value>सेटिंग्स फ़ाइल ऐप के नए संस्करण की है और उसकी कॉपी नहीं बन सकी, इसलिए कुछ भी नहीं लिखा गया</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>क्लिपबोर्ड पर छवि</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" को Automation Portal के नए संस्करण ने सहेजा है, इसलिए यह संस्करण उसे नहीं बदलेगा। बदलाव करने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>लाइब्रेरी की {0} फ़ाइलों को Automation Portal के नए संस्करण ने सहेजा है, इसलिए यह संस्करण उन्हें नहीं बदलेगा। बदलाव करने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" को अभी पढ़ा नहीं जा सकता, इसलिए Automation Portal उसे नहीं बदलेगा। जिस प्रोग्राम में वह खुली है उसे बंद करें और फिर कोशिश करें।</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" ख़राब है। उसकी एक प्रति "{1}" नाम से रखी गई है।</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" ख़राब है और उसकी प्रति नहीं बन सकी, इसलिए Automation Portal उसे नहीं बदलेगा।</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>आपकी सहेजी गई कुंजियाँ इस Windows खाते से नहीं खुल सकतीं, इसलिए Automation Portal उन्हें नहीं बदलेगा। फिर से शुरू करने के लिए "{0}" का नाम बदलें और अपनी कुंजियाँ दोबारा जोड़ें।</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>आपकी सहेजी गई कुंजियाँ ख़राब हैं, इसलिए Automation Portal उन्हें नहीं बदलेगा। फिर से शुरू करने के लिए "{0}" का नाम बदलें और अपनी कुंजियाँ दोबारा जोड़ें।</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" को Automation Portal के नए संस्करण में बनाया गया है। इसे चलाने या बदलने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>Automation Portal के नए संस्करण ने सहेजा है। यहाँ इस्तेमाल करने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" में एक सहेजा गया मान है जिसे यह संस्करण नहीं पढ़ सकता। उसे वैसे ही रखा गया है।</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" ख़राब है। उसकी एक प्रति "{1}" नाम से और आख़िरी सही संस्करण "{2}" नाम से रखा गया है।</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>तब तक पुराने आइटम साफ़ नहीं किए जाएँगे।</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर अभी नहीं मिल रहा, इसलिए बदलाव सहेजे नहीं जा सकते। ड्राइव फिर से जोड़ें या फ़ोल्डर को वापस उसकी जगह रखें। Automation Portal पहले से मौजूद चीज़ें दिखाता रहेगा।</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>इस बीच किसी दूसरे PC या प्रोग्राम ने "{0}" को बदल दिया, इसलिए आपका बदलाव सहेजा नहीं गया। अब नया संस्करण दिख रहा है। उसे देखें और फिर कोशिश करें।</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>इस PC पर आपके ऑटोमेशन रुके हुए हैं, क्योंकि "{0}" को Automation Portal के नए संस्करण ने सहेजा है। उन्हें यहाँ इस्तेमाल करने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>नए संस्करण की सहेजी फ़ाइल में समय बीत चुके रिमाइंडर: {0}। उन्हें देखने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>आपकी सहेजी गई कुंजियाँ पढ़ी जा सकती हैं, इसलिए फिर से शुरू करने की ज़रूरत नहीं है।</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": इस बीच यह आइटम किसी दूसरे PC पर या किसी दूसरे प्रोग्राम से हटा दिया गया, इसलिए आपका बदलाव सहेजा नहीं गया।</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर नहीं मिला, इसलिए आपके शॉर्टकट नहीं दिखाए जा सकते और कुछ भी सहेजा नहीं जाता। ड्राइव फिर से जोड़ें या फ़ोल्डर को वापस रखें, या "सभी शॉर्टकट" में चुनें कि क्या करना है।</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर वापस आ गया है, लेकिन उसकी सामग्री अलग है। पहले जो यहाँ था उसे रखा गया है। बदले हुए शॉर्टकट संस्करण इतिहास में हैं।</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>बाकी सूचियाँ {0} नाम से रखी गई हैं।</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>"{0}" में कुछ यहाँ और कहीं और एक ही समय पर बदला गया। आपका बदलाव सहेजा गया है। दूसरा संस्करण "{1}" नाम से रखा गया है।</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" को यहाँ और कहीं और एक ही समय पर बदला गया। आपका बदलाव सहेजा गया है। दूसरा संस्करण उसके संस्करण इतिहास में है।</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>इस बीच "{0}" को कहीं और बदला गया और वह संस्करण रखा नहीं जा सका। इसलिए आपका बदलाव अभी सहेजा नहीं गया है। थोड़ी देर में फिर कोशिश करें।</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows अभी आपकी सहेजी गई कुंजियाँ नहीं खोल सकता, इसलिए Automation Portal उन्हें नहीं बदलेगा। फिर से साइन इन करें या अपने काम के नेटवर्क से जुड़ें और फिर कोशिश करें।</value></data>
+  <data name="StoreGuard_LibraryNotInFolder" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर मौजूद है, लेकिन उसमें आपकी लाइब्रेरी नहीं है। हो सकता है वह अभी सिंक हो रही हो। उसके वापस आने तक कुछ भी सहेजा नहीं जा सकता।</value></data>
+  <data name="StoreGuard_LibraryComingBack" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर वापस आ गया है। जब उसमें और कुछ आना बंद हो जाएगा, Automation Portal उसे फिर से इस्तेमाल करेगा। तब तक कुछ भी सहेजा नहीं जा सकता।</value></data>
+  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>आपकी लाइब्रेरी का फ़ोल्डर वापस आ गया है, लेकिन Automation Portal पहले की सामग्री की कॉपी नहीं रख पा रहा, इसलिए वह अभी फ़ोल्डर इस्तेमाल नहीं करता। जाँचें कि वह ड्राइव और इस PC की अपनी ड्राइव भरी हुई या केवल पढ़ने योग्य तो नहीं हैं।</value></data>
+  <data name="StoreGuard_LibraryUnknownCantRead" xml:space="preserve"><value>अभी आपकी सेटिंग पढ़ी नहीं जा सकतीं, इसलिए Automation Portal नहीं जानता कि आपकी लाइब्रेरी कहाँ है। जब तक वे पढ़ी नहीं जातीं, कोई ऑटोमेशन नहीं चलता और कुछ भी सहेजा नहीं जाता। जिस भी प्रोग्राम में settings.json खुली है उसे बंद करें।</value></data>
+  <data name="StoreGuard_LibraryUnknownNewer" xml:space="preserve"><value>आपकी सेटिंग Automation Portal के नए संस्करण ने सहेजी हैं, इसलिए यह संस्करण नहीं जानता कि आपकी लाइब्रेरी कहाँ है। कोई ऑटोमेशन नहीं चलता और कुछ भी सहेजा नहीं जाता। अपनी लाइब्रेरी यहाँ इस्तेमाल करने के लिए Automation Portal को अपडेट करें।</value></data>
+  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>आपकी सेटिंग फ़ाइल नहीं थी या क्षतिग्रस्त थी, इसलिए Automation Portal पक्का नहीं जानता कि आपकी लाइब्रेरी कहाँ है। जब तक आप उसे "सभी शॉर्टकट" में नहीं चुनते, कोई ऑटोमेशन नहीं चलता और कुछ भी सहेजा नहीं जाता।</value></data>
+  <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>लगता है कि आपकी लाइब्रेरी एक ही समय पर दो PC पर बदली गई और आपके सिंक ऐप ने एक कॉपी बनाई: {0}. Automation Portal उसे नहीं छेड़ता। अगर आपकी सहेजी हुई कोई चीज़ नहीं दिख रही, तो वह उस कॉपी में हो सकती है।</value></data>
+  <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>ये शॉर्टकट आपकी लाइब्रेरी के फ़ोल्डर के साथ वापस नहीं आए, इसलिए अब "हाल ही में हटाए गए" में हैं: {0}.</value></data>
 </root>

@@ -647,7 +647,7 @@
     <value>Neue Verknüpfung</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Alle Verknüpfungen, Angeheftet, Automatisierungen, Snippets, Galerie, Ausführungsverlauf</value>
+    <value>Angeheftet, Alle Verknüpfungen, Snippets, Galerie, Automatisierungen, Ausführungsverlauf</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>In der Bibliothek</value>

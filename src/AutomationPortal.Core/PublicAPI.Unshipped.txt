@@ -475,3 +475,109 @@ AutomationPortal.Core.JsonSettingsStore.CrashReportsDecided -> System.Action<boo
 AutomationPortal.Core.JsonSettingsStore.SaveFailed -> System.Action
 AutomationPortal.Core.JsonSettingsStore.SaveWaiting() -> bool
 AutomationPortal.Core.JsonSettingsStore.UpdateIfSaved(System.Action<AutomationPortal.Core.AppSettings> change) -> void
+AutomationPortal.Core.ISettingsStore.LoadError.get -> string
+AutomationPortal.Core.ISettingsStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonSettingsStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonSettingsStore.NewerVersionBackup.get -> string
+AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.CantRead = 1 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.Damaged = 2 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.NewerVersion = 3 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.SettingsLoadProblem.None = 0 -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.AppearanceRevert
+AutomationPortal.Core.AppearanceRevert.AppearanceRevert(AutomationPortal.Core.AutomationPortalPaths paths) -> void
+AutomationPortal.Core.AppearanceRevert.BeforeChange(AutomationPortal.Core.AppSettings current) -> void
+AutomationPortal.Core.AppearanceRevert.CanRevert(AutomationPortal.Core.AppSettings current) -> bool
+AutomationPortal.Core.AppearanceRevert.Revert(AutomationPortal.Core.AppSettings settings) -> void
+AutomationPortal.Core.AppearanceRevert.Snapshot.get -> AutomationPortal.Core.AppearanceSnapshot
+const AutomationPortal.Core.AppearanceRevert.FileName = "appearance-before.json" -> string
+AutomationPortal.Core.AppearanceSnapshot
+AutomationPortal.Core.AppearanceSnapshot.AccentMode.get -> AutomationPortal.Core.AccentMode
+AutomationPortal.Core.AppearanceSnapshot.AccentMode.init -> void
+AutomationPortal.Core.AppearanceSnapshot.AccentPreset.get -> string
+AutomationPortal.Core.AppearanceSnapshot.AccentPreset.init -> void
+AutomationPortal.Core.AppearanceSnapshot.AppearanceSnapshot(AutomationPortal.Core.ThemeSetting Theme, AutomationPortal.Core.AccentMode AccentMode, string AccentPreset, AutomationPortal.Core.MaterialSetting Material, AutomationPortal.Core.CornerStyle CornerStyle, AutomationPortal.Core.Density Density, int TextScale, AutomationPortal.Core.MotionSetting MotionMode, AutomationPortal.Core.TileLook TileLook, AutomationPortal.Core.TileSize TileSize, AutomationPortal.Core.TileColouring TileColouring) -> void
+AutomationPortal.Core.AppearanceSnapshot.ApplyTo(AutomationPortal.Core.AppSettings s) -> void
+static AutomationPortal.Core.AppearanceSnapshot.Of(AutomationPortal.Core.AppSettings s) -> AutomationPortal.Core.AppearanceSnapshot
+AutomationPortal.Core.Automation.SchemaVersion.get -> int
+AutomationPortal.Core.Automation.SchemaVersion.set -> void
+AutomationPortal.Core.Reminder.SchemaVersion.get -> int
+AutomationPortal.Core.Reminder.SchemaVersion.set -> void
+AutomationPortal.Core.ShortcutFolder.SchemaVersion.get -> int
+AutomationPortal.Core.ShortcutFolder.SchemaVersion.set -> void
+AutomationPortal.Core.Snippet.SchemaVersion.get -> int
+AutomationPortal.Core.Snippet.SchemaVersion.set -> void
+const AutomationPortal.Core.Automation.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.Reminder.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.Shortcut.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.ShortcutFolder.CurrentSchemaVersion = 1 -> int
+const AutomationPortal.Core.Snippet.CurrentSchemaVersion = 1 -> int
+AutomationPortal.Core.DpapiSecretStore.LoadError.get -> string
+AutomationPortal.Core.DpapiSecretStore.LoadProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonShortcutLibrary.ExplainedLoadErrors.get -> int
+static AutomationPortal.Core.JsonShortcutLibrary.WhyReadOnly(AutomationPortal.Core.Shortcut shortcut) -> string
+AutomationPortal.Core.DpapiSecretStore.CanStartAgain.get -> bool
+AutomationPortal.Core.DpapiSecretStore.StartAgain() -> string
+AutomationPortal.Core.GuardedJsonFile<T>
+AutomationPortal.Core.GuardedJsonFile<T>.GuardedJsonFile(string path, System.Text.Json.JsonSerializerOptions options = null) -> void
+AutomationPortal.Core.GuardedJsonFile<T>.LoadError.get -> string
+AutomationPortal.Core.GuardedJsonFile<T>.Read() -> T
+AutomationPortal.Core.GuardedJsonFile<T>.Update(System.Action<T> change) -> void
+const AutomationPortal.Core.GuardedJsonFile<T>.CurrentSchemaVersion = 1 -> int
+AutomationPortal.Core.ISecretStore.LoadError.get -> string
+AutomationPortal.Core.IShortcutLibrary.WhyReadOnly(AutomationPortal.Core.LibraryChange what) -> string
+AutomationPortal.Core.JsonShortcutLibrary.WhyReadOnly(AutomationPortal.Core.LibraryChange what) -> string
+AutomationPortal.Core.LibraryException.ChangedMeanwhile.get -> bool
+AutomationPortal.Core.LibraryException.ChangedMeanwhile.init -> void
+AutomationPortal.Core.LibraryException.ItemDeleted.get -> bool
+AutomationPortal.Core.LibraryException.ItemDeleted.init -> void
+AutomationPortal.Core.ReplacedItem<T>
+AutomationPortal.Core.ReplacedItem<T>.ReplacedItem(string CopyName, T Other) -> void
+AutomationPortal.Core.ReplacedItem<T>.CopyName.get -> string
+AutomationPortal.Core.ReplacedItem<T>.CopyName.init -> void
+AutomationPortal.Core.ReplacedItem<T>.Other.get -> T
+AutomationPortal.Core.ReplacedItem<T>.Other.init -> void
+AutomationPortal.Core.ReplacedItem<T>.Deconstruct(out string CopyName, out T Other) -> void
+AutomationPortal.Core.IShortcutLibrary.SaveSnippet(AutomationPortal.Core.Snippet snippet, AutomationPortal.Core.Snippet basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Snippet>
+AutomationPortal.Core.IShortcutLibrary.SaveAutomation(AutomationPortal.Core.Automation automation, AutomationPortal.Core.Automation basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Automation>
+AutomationPortal.Core.IShortcutLibrary.SaveFolder(AutomationPortal.Core.ShortcutFolder folder, AutomationPortal.Core.ShortcutFolder basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.ShortcutFolder>
+AutomationPortal.Core.ShortcutLibraryBase.SaveSnippet(AutomationPortal.Core.Snippet snippet, AutomationPortal.Core.Snippet basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Snippet>
+AutomationPortal.Core.ShortcutLibraryBase.SaveAutomation(AutomationPortal.Core.Automation automation, AutomationPortal.Core.Automation basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Automation>
+AutomationPortal.Core.ShortcutLibraryBase.SaveFolder(AutomationPortal.Core.ShortcutFolder folder, AutomationPortal.Core.ShortcutFolder basedOn, bool keepOther) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.ShortcutFolder>
+AutomationPortal.Core.IShortcutLibrary.Save(AutomationPortal.Core.Shortcut shortcut, AutomationPortal.Core.Shortcut basedOn) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Shortcut>
+AutomationPortal.Core.ShortcutLibraryBase.Save(AutomationPortal.Core.Shortcut shortcut, AutomationPortal.Core.Shortcut basedOn) -> AutomationPortal.Core.ReplacedItem<AutomationPortal.Core.Shortcut>
+AutomationPortal.Core.JsonShortcutLibrary.IsLibraryMissing.get -> bool
+AutomationPortal.Core.JsonShortcutLibrary.CreateLibraryFolder() -> void
+AutomationPortal.Core.AutomationPortalPaths.LibraryMustExist.get -> bool
+AutomationPortal.Core.AutomationPortalPaths.ForSettings(AutomationPortal.Core.AppSettings settings, bool ranBefore) -> AutomationPortal.Core.AutomationPortalPaths
+AutomationPortal.Core.AutomationPortalPaths.NewLibraryFolder() -> string
+AutomationPortal.Core.DpapiSecretStore.HasLastGoodKeys.get -> bool
+AutomationPortal.Core.DpapiSecretStore.UseLastGoodKeys() -> string
+AutomationPortal.Core.AppSettings.LibraryUnknown.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.AppSettings.LibraryUnknown.set -> void
+AutomationPortal.Core.AutomationPortalPaths.SettingsProblem.get -> AutomationPortal.Core.SettingsLoadProblem
+AutomationPortal.Core.JsonSettingsStore.TryAgain() -> bool
+AutomationPortal.Core.JsonShortcutLibrary.FolderState.get -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.JsonShortcutLibrary.SettingsWereRead() -> void
+AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.Ready = 0 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.NotFound = 1 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.NotInFolder = 2 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.ComingBack = 3 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.CantKeep = 4 -> AutomationPortal.Core.LibraryFolderState
+AutomationPortal.Core.LibraryFolderState.SettingsUnreadable = 5 -> AutomationPortal.Core.LibraryFolderState
+static AutomationPortal.Core.AutomationPortalPaths.HoldsLibrary(string folder) -> bool
+AutomationPortal.Core.Reminder.FirstDue.get -> System.DateTimeOffset?
+AutomationPortal.Core.Reminder.FirstDue.set -> void
+static AutomationPortal.Core.AutomationPortalPaths.HoldsOnlyLists(string folder) -> bool
+AutomationPortal.Core.BackupKeeper
+AutomationPortal.Core.BackupKeeper.BackupKeeper(System.Func<string, bool> recycle, System.TimeProvider clock = null) -> void
+AutomationPortal.Core.BackupKeeper.Begin(string path) -> AutomationPortal.Core.BackupKeeper.Ticket
+AutomationPortal.Core.BackupKeeper.Ticket
+AutomationPortal.Core.BackupKeeper.Ticket.Commit() -> void
+AutomationPortal.Core.BackupKeeper.Ticket.Created.get -> System.Collections.Generic.IReadOnlyList<string>
+AutomationPortal.Core.BackupKeeper.Ticket.Rollback() -> void
+const AutomationPortal.Core.BackupKeeper.DailyToKeep = 14 -> int
+const AutomationPortal.Core.BackupKeeper.FolderName = "Automation Portal backups" -> string
+static AutomationPortal.Core.PathSafety.IsInOwnBackupFolder(string path) -> bool
+static AutomationPortal.Core.PathSafety.CanonicalPath(string path) -> string

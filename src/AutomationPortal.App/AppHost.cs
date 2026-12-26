@@ -19,7 +19,7 @@ namespace AutomationPortal.App;
 /// Composition root: the one place that creates the services, registries, runner, library, history and settings,
 /// and the one place integration (phase E) plugs the other projects in. Search for INTEGRATION(E).
 /// </summary>
-public sealed partial class AppHost : IDisposable
+public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 {
     public static AppHost Current { get; private set; } = null!;
 
@@ -35,6 +35,8 @@ public sealed partial class AppHost : IDisposable
     public IRunHistory History { get; private set; } = null!;
     public ISettingsStore Settings { get; private set; } = null!;
     internal Logic.StartNotes StartNotes { get; private set; } = null!;
+    /// <summary>The values the Appearance settings had before the first change this session, for the Revert button.</summary>
+    public AppearanceRevert AppearanceRevert { get; private set; } = null!;
     public ISecretStore Secrets { get; private set; } = null!;
     public ReminderStore Reminders { get; private set; } = null!;
     public TriggerHost TriggerHost { get; private set; } = null!;
@@ -97,26 +99,36 @@ public sealed partial class AppHost : IDisposable
 
         // A throwaway data root (tests, demos) keeps everything away from the user's real %APPDATA%.
         var dataRoot = ArgValue(args, "--data-root") ?? Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT");
-        _customDataRoot = !string.IsNullOrWhiteSpace(dataRoot);
+        // Portable layout (marker file beside the exe): a real session whose data lives in <exe folder>\Data. It is NOT the test/developer
+        // mode of a throwaway root: Welcome, What's new, crash reports and the plan behave as in a normal run.
+        var location = PortableMode.Current(dataRoot);
+        _customDataRoot = location.IsCustomDataRoot;
+        var portableRoot = location.PortableRoot;
+        IsPortable = location.IsPortable;
         // Test harnesses: no global hotkeys or low-level hooks, so a test run never touches the real keyboard.
         _noGlobalInput = args.Any(a => a.Equals("--no-global-input", StringComparison.OrdinalIgnoreCase))
             || Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_GLOBAL_INPUT") == "1";
         // Test harnesses: never take focus or come to the foreground while the owner uses the PC.
-        WindowActivation.Set(WindowActivation.Parse(args, Environment.GetEnvironmentVariable(WindowActivation.EnvVar)));
-        if (WindowActivation.Suppressed) AppLog.Write("Windows will not be activated (--no-activate): the app never takes focus or comes to the foreground.");
+        WindowActivation.Set(WindowActivation.Decide(args, Environment.GetEnvironmentVariable(WindowActivation.EnvVar), _customDataRoot));
+        if (WindowActivation.Suppressed) AppLog.Write("Windows will not be activated (--no-activate, or a throwaway data root): the app never takes focus or comes to the foreground.");
         UserFolders.UseRoot(dataRoot);
-        var basePaths = string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.Default : AutomationPortalPaths.ForRoot(dataRoot);
+        var basePaths = !string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.ForRoot(dataRoot)
+            : portableRoot is not null ? AutomationPortalPaths.ForPortableRoot(portableRoot)
+            : AutomationPortalPaths.Default;
         if (Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG") is not { Length: > 0 })
             AppLog.FilePath = Path.Combine(basePaths.LogsFolder, "app.log");
 
         UiThread = new DispatcherUiThread(Dispatcher);
-        var store = new JsonSettingsStore(basePaths);
-        store.SaveFailed += StartSettingsRetry;
-        Settings = store;
-        StartNotes = new Logic.StartNotes(store, message => StoreDiagnostics.Report(message));
+        var ranBefore = File.Exists(basePaths.SettingsFile);
+        Settings = _settingsStore = new JsonSettingsStore(basePaths);
+        _settingsStore.SaveFailed += StartSettingsRetry;
+        StartNotes = new Logic.StartNotes(_settingsStore, message => StoreDiagnostics.Report(message));
         if (LogSettingsProblem() && Logic.SettingsFileLine.For(Settings.Current.FileNotice) is { } line) StoreDiagnostics.Report(line);
         if (Settings.Current.FileNotice == SettingsFileNotice.CantOpen) StartSettingsRetry();
-        Paths = string.IsNullOrWhiteSpace(Settings.Current.LibraryFolder) ? basePaths : basePaths.WithLibrary(Settings.Current.LibraryFolder);
+        _basePaths = basePaths;
+        AppearanceRevert = new AppearanceRevert(basePaths);
+        // A library that isn't where it was is looked for and asked about, never made again without a word. A throwaway root may hold only settings.
+        Paths = basePaths.ForSettings(Settings.Current, ranBefore && !_customDataRoot);
         Secrets = new DpapiSecretStore(Paths);
         UiSettings = new LocalUiSettings(Paths);
 
@@ -140,6 +152,9 @@ public sealed partial class AppHost : IDisposable
         UiSettings.MigrateHotkeys(Settings);
 
         LibraryStore = new JsonShortcutLibrary(Paths, Actions);
+        // Locked by a backup or virus scan at sign-in, say: use the library as soon as the settings can say where it is.
+        if (Paths.SettingsProblem == SettingsLoadProblem.CantRead)
+            _settingsTimer = new Timer(_ => { try { LookForLibraryAgain(byPerson: false); } catch (Exception ex) { AppLog.Write("Settings: " + ex.Message); } }, null, 5000, 5000);
         foreach (var problem in LibraryStore.LoadErrors) AppLog.Write("Library: " + problem);
         History = new JsonlRunHistory(Paths);
         Reminders = new ReminderStore(Paths);
@@ -177,7 +192,7 @@ public sealed partial class AppHost : IDisposable
             return app is null ? null : WpfAppIcons.Load(app, 40);
         };
 
-        BuildIntegration(basePaths, !string.IsNullOrWhiteSpace(dataRoot), args);
+        BuildIntegration(basePaths, !string.IsNullOrWhiteSpace(dataRoot) || IsPortable, args);   // a portable run registers nothing on the PC
         // Offered to AI Portal on a per-user pipe. A test instance with its own data root never serves it, so it cannot take the name from the real app.
         if (!_customDataRoot)
         {
@@ -250,7 +265,19 @@ public sealed partial class AppHost : IDisposable
     }
 
     private bool _customDataRoot, _noGlobalInput;
+    private JsonSettingsStore _settingsStore = null!;
+    private AutomationPortalPaths _basePaths = null!;
+    private Timer? _settingsTimer;
     internal bool IsCustomDataRoot => _customDataRoot;
+    /// <summary>True when the marker file sits beside the exe: data in <c>Data</c> next to it. A real session, not a developer mode.</summary>
+    internal bool IsPortable { get; private set; }
+    bool Logic.IScheduleHost.CanAddAutomation => Plan.CanAddAutomation;
+
+    /// <summary>
+    /// Developer and test mode only: a throwaway data root together with <c>--show</c> (the way the screenshot harness starts the app).
+    /// It switches on the UI Automation route that hands a shortcut to the day stream's drop; a normal session never has it.
+    /// </summary>
+    internal bool AutomationDropRouteEnabled => Logic.AutomationRoute.IsEnabled(_customDataRoot, ArgValue(_args, "--show"));
     private Integration.PortalToolsHost? _portalTools;
 
     /// <summary>Opens the welcome (first start, and Settings › Show welcome again).</summary>
@@ -425,7 +452,49 @@ public sealed partial class AppHost : IDisposable
         { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
     }
 
-    /// <summary>Developer aid: <c>--show quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|automations|snippets|gallery|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
+    /// <summary>
+    /// Developer aid (throwaway data root only): the schedule card opened through the day stream's UI Automation route, the way an
+    /// out-of-process test would, for the shortcut with that name (the first one when none is given).
+    /// </summary>
+    private void ShowScheduleDropForDemo(string? name) =>
+        WithLaunchpad(Library.All.FirstOrDefault()?.Id, (page, _) => page.ScheduleThroughAutomation(name ?? Library.All.First().Name), delayMs: 900,
+            new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem));
+
+    /// <summary>Developer aid (throwaway data root only): the day stream with the schedule card open on the first shortcut.</summary>
+    private void ShowScheduleCardForDemo() =>
+        WithLaunchpad(Library.All.FirstOrDefault()?.Id, (page, id) => page.ScheduleShortcut(id), delayMs: 900, new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem));
+
+    /// <summary>
+    /// Peek from outside the launchpad (Quick Run): opens the main window on the launchpad with the Peek card for the shortcut.
+    /// Peek only reads; it changes nothing.
+    /// </summary>
+    public void PeekShortcut(Guid shortcutId) => WithLaunchpad(shortcutId, (page, id) => page.PeekShortcut(id), delayMs: 300);
+
+    /// <summary>Developer aid (throwaway data root only): the Peek card on the first shortcut that has steps.</summary>
+    private void ShowPeekCardForDemo() =>
+        WithLaunchpad(Library.All.FirstOrDefault(s => Logic.ShortcutPeek.HasSteps(s) && s.WhenNoInput != WhenNoInput.AskForFiles)?.Id ?? Library.All.FirstOrDefault()?.Id,
+            (page, id) => page.PeekShortcut(id), delayMs: 900);
+
+    private void WithLaunchpad(Guid? shortcutId, Action<Pages.LaunchpadPage, Guid> act, int delayMs, NavTarget? nav = null)
+    {
+        if (shortcutId is not { } id) return;
+        ShowMainWindow(nav ?? new NavTarget(AppPage.Library));
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, async () =>
+        {
+            await Task.Delay(delayMs);
+            if (MainWindow is null) return;
+            var queue = new Queue<DependencyObject>();
+            queue.Enqueue(MainWindow);
+            while (queue.Count > 0)
+            {
+                var o = queue.Dequeue();
+                if (o is Pages.LaunchpadPage page) { act(page, id); return; }
+                for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(o); i++) queue.Enqueue(System.Windows.Media.VisualTreeHelper.GetChild(o, i));
+            }
+        });
+    }
+
+    /// <summary>Developer aid: <c>--show pinned|folder|search:text|quickrun|quickrun-selection|panel|panel-pointer|wizard|history|library|settings|ai-settings|appearance-settings|automations|snippets|gallery|schedule|peek|welcome</c> opens that window at start (welcome only with a custom data root).</summary>
     private void ShowRequestedWindow(string? overrideWhat = null)
     {
         var what = overrideWhat ?? ArgValue(_args, "--show");
@@ -442,7 +511,14 @@ public sealed partial class AppHost : IDisposable
                 case "wizard": _ = Dialogs.AutomationWizardWindow.ShowAsync(this, MainWindow); break;
                 case "history": OpenRunHistory(); break;
                 case "library": ShowMainWindow(new NavTarget(AppPage.Library)); break;
+                case "day": ShowMainWindow(new NavTarget(AppPage.Library, Item: Pages.LaunchpadPage.DayItem)); break;
+                case "schedule" when _customDataRoot: ShowScheduleCardForDemo(); break;
+                case var d when _customDataRoot && d.StartsWith("schedule-drop", StringComparison.Ordinal): ShowScheduleDropForDemo(what.Length > "schedule-drop:".Length ? what["schedule-drop:".Length..] : null); break;
+                case "peek" when _customDataRoot: ShowPeekCardForDemo(); break;
+                case "pinned": ShowMainWindow(new NavTarget(AppPage.Pinned)); break;
+                case "folder" when _customDataRoot && Library.Folders.FirstOrDefault() is { } firstFolder: ShowMainWindow(new NavTarget(AppPage.Folder, firstFolder.Id)); break;
                 case "settings": ShowMainWindow(new NavTarget(AppPage.Settings)); break;
+                case "appearance-settings": ShowMainWindow(new NavTarget(AppPage.Settings, Item: "section:Appearance")); break;
                 case "ai-settings": ShowMainWindow(new NavTarget(AppPage.Settings, Item: "ai")); break;
                 case "automations": ShowMainWindow(new NavTarget(AppPage.Automations)); break;
                 case "snippets": ShowMainWindow(new NavTarget(AppPage.Snippets)); break;
@@ -460,6 +536,7 @@ public sealed partial class AppHost : IDisposable
                     if (Library.All.FirstOrDefault(x => string.Equals(x.Name, what["editor:".Length..], StringComparison.OrdinalIgnoreCase)) is { } found)
                         Dispatcher.BeginInvoke(DispatcherPriority.Background, () => EditorLauncher.Open(found.Id));
                     break;
+                case var q when _customDataRoot && q.StartsWith("search:", StringComparison.Ordinal): ShowMainWindow(new NavTarget(AppPage.Library, Query: what["search:".Length..])); break;
                 case var h when _customDataRoot && h.StartsWith("history:", StringComparison.Ordinal): OpenRunHistory(what["history:".Length..]); break;
             }
         });
@@ -480,6 +557,7 @@ public sealed partial class AppHost : IDisposable
     {
         try { _trialTimer?.Stop(); } catch { }
         try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
+        try { _settingsTimer?.Dispose(); _settingsTimer = null; } catch { }
         try { Runs.CancelAll(); } catch { }
         try { _portalTools?.Dispose(); } catch { }
         try { TriggerHost.Dispose(); } catch { }
@@ -518,6 +596,7 @@ public sealed partial class AppHost : IDisposable
         try { _trialTimer?.Stop(); } catch { }
         try { Tray?.Dispose(); } catch { }
         try { _syncTimer?.Dispose(); _syncTimer = null; } catch { }
+        try { _settingsTimer?.Dispose(); _settingsTimer = null; } catch { }
         try { Runs.CancelAll(); } catch { }
         try { Notifications.Dispose(); } catch { }
         try { _portalTools?.Dispose(); } catch { }
@@ -720,7 +799,7 @@ public sealed partial class AppHost : IDisposable
             await Dispatcher.InvokeAsync(() => RunUndo.RunAsync(null, Paths, runId)).Task.Unwrap();
             return;
         }
-        var (title, message) = await RunUndo.UndoWithoutAskingAsync(Paths, runId);
+        var (title, message, _) = await RunUndo.UndoWithoutAskingAsync(Paths, runId);
         Notifications.Show(title, message, null, () => OpenRunHistory(runId));
     }
 

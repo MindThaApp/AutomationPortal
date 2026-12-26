@@ -18,6 +18,15 @@ public class WindowActivationTests : IDisposable
     public void Parse_reads_flag_and_environment(string arg, string? env, bool expected) =>
         Assert.Equal(expected, WindowActivation.Parse(new[] { arg }, env));
 
+    [Theory]
+    [InlineData(true, "--show", null, true)]        // a throwaway data root never activates, even without the switch
+    [InlineData(true, "--no-activate", null, true)]
+    [InlineData(false, "--show", null, false)]      // a real run keeps its normal behaviour
+    [InlineData(false, "--show", "1", true)]
+    [InlineData(false, "--no-activate", null, true)]
+    public void A_test_data_root_run_never_activates(bool customDataRoot, string arg, string? env, bool expected) =>
+        Assert.Equal(expected, WindowActivation.Decide(new[] { arg }, env, customDataRoot));
+
     [Fact]
     public void Run_activates_when_switch_is_off()
     {

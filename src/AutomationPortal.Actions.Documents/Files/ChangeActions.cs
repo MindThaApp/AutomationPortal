@@ -174,12 +174,13 @@ internal static class TransferParams
         if (previewOnly)
         {
             var planned = new List<string>();
-            Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, preview: planned);
+            Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, preview: planned, store: new FileJournal(ctx.Services.Paths));
             return ContentValue.Texts(planned);
         }
+        ReportInterrupted(ctx);
         TransferResult result;
         // A replaced file that can't go to the Recycle Bin is kept as "name (replaced)".
-        try { result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, ctx.Journal, isRetry: ctx.IsRetry); }
+        try { result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, ctx.Journal, isRetry: ctx.IsRetry, progress: ctx.ReportProgress); }
         catch (IOException ex) { throw new ActionException(Strings.Format("TransferParams_Error_CouldnTUseThe", dest, ex.Message), ex); }
         if (result.Skipped > 0) ctx.ReportProgress(Strings.Format("TransferParams_Progress_SkippedThatAlreadyExisted", result.Skipped));
         foreach (var note in result.Notes)
@@ -190,6 +191,16 @@ internal static class TransferParams
         return ContentValue.Files(result.Paths);
     }
 
+    /// <summary>Puts right what an interrupted run left half replaced, and says so.</summary>
+    public static void ReportInterrupted(ActionContext ctx)
+    {
+        foreach (var text in ReplacedItems.Recover(ctx.Journal.Store))
+        {
+            ctx.Log(text);
+            ctx.ReportProgress(text);
+        }
+    }
+
     /// <summary>Preview: where each file would go, with the same naming rules as a real run. Changes nothing.</summary>
     public static async Task<ContentValue> PlanAsync(ActionContext ctx, FileChangePlan plan, bool move)
     {
@@ -198,7 +209,7 @@ internal static class TransferParams
         if (string.IsNullOrWhiteSpace(dest)) throw new ActionException(Strings.Get("TransferParams_Error_ChooseTheFolderTo"));
         var sub = await ctx.GetTextAsync("subfolder");
         var mode = Transfer.ParseMode(await ctx.GetChoiceAsync("ifExists", "keep"));
-        var result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, plan: plan, step: ctx.Descriptor.Title);
+        var result = Transfer.Run(files.Select(f => f.Path), dest, sub, mode, move, ctx.CancellationToken, plan: plan, step: ctx.Descriptor.Title, store: new FileJournal(ctx.Services.Paths));
         return ContentValue.Files(result.Paths);
     }
 }
@@ -264,6 +275,8 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
         var permanently = await ctx.GetBoolAsync("permanently");
         foreach (var f in files) ProtectedPaths.Ensure(f.Path, FileVerb.Delete);
         var handled = 0;
+        // As the preview shows: an item that can't go to the Recycle Bin is left and the others still go. The step then fails and lists what is left.
+        var left = new List<string>();
         foreach (var f in files)
         {
             ctx.CancellationToken.ThrowIfCancellationRequested();
@@ -275,28 +288,56 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
                 ctx.ReportCount(++handled, files.Count);
                 continue;
             }
-            try
+            if (!permanently)
             {
-                if (f is FolderItem)
+                if (Recycle(ctx, f) is { } why)
                 {
-                    if (permanently) Directory.Delete(f.Path, true);
-                    else RecycleBin.Send(f.Path, ctx.CancellationToken, ctx.Journal);
+                    left.Add(why);
+                    ctx.ReportCount(++handled, files.Count);
+                    if (ctx.CancellationToken.IsCancellationRequested) break;
+                    continue;
                 }
-                else
-                {
-                    if (permanently) File.Delete(f.Path);
-                    else RecycleBin.Send(f.Path, ctx.CancellationToken, ctx.Journal);
-                }
-                if (permanently) ctx.Journal.Deleted(f.Path); else ctx.Journal.Recycled(f.Path);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or OperationCanceledException)
+            else
             {
-                throw new ActionException(Strings.Format("DeleteFilesAction_Error_CouldnTDeleteIt", f.FullName), ex);
+                try
+                {
+                    if (f is FolderItem) Directory.Delete(f.Path, true); else File.Delete(f.Path);
+                    ctx.Journal.Deleted(f.Path);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    throw new ActionException(Strings.Format("DeleteFilesAction_Error_CouldnTDeleteIt", f.FullName), ex);
+                }
             }
             ctx.ReportProgress($"Deleted {f.FullName}");
             ctx.ReportCount(++handled, files.Count);
         }
+        if (left.Count == 1 && files.Count == 1) throw new ActionException(left[0]);
+        if (left.Count > 0)
+            throw new ActionException(Strings.Format("DeleteFilesAction_Error_SomeWereLeft", left.Count, files.Count) + "\n" + string.Join("\n", left)
+                + (handled < files.Count ? "\n" + Strings.Format("DeleteFilesAction_Message_NotReached", files.Count - handled) : ""));
         return ContentValue.Empty;
+    }
+
+    /// <summary>Sends one item to the Recycle Bin and records what became of it. Null when it is there, else the sentence that says why not.</summary>
+    private static string? Recycle(ActionContext ctx, PathItem item)
+    {
+        ProtectedPaths.Ensure(item.Path, FileVerb.Delete);
+        if (!File.Exists(item.Path) && !Directory.Exists(item.Path)) return Strings.Format("DeleteFilesAction_Error_CouldnTDeleteIt", item.FullName);
+        var result = RecycleBin.Try(item.Path, ctx.CancellationToken, ctx.Journal);
+        switch (result.Outcome)
+        {
+            case ShellRecycle.Outcome.Recycled: ctx.Journal.Recycled(item.Path); break;
+            case ShellRecycle.Outcome.GoneUnconfirmed: ctx.Journal.GoneUnconfirmed(item.Path); break;
+            case ShellRecycle.Outcome.Unfinished: ctx.Journal.RecycleUnfinished(item.Path); break;
+        }
+        if (result.Note is not null)
+        {
+            ctx.Log(result.Note);
+            ctx.ReportProgress(result.Note);
+        }
+        return result.Outcome == ShellRecycle.Outcome.Recycled ? null : RecycleBin.Explain(item.Path, result, ctx.CancellationToken);
     }
 
     public async Task<ContentValue> PlanAsync(ActionContext ctx, FileChangePlan plan)
@@ -399,6 +440,7 @@ public sealed class SaveFileAction : ShortcutAction
         var replace = (await ctx.GetChoiceAsync("ifExists", "keep")) == "replace";
         var folder = await ctx.GetPathAsync("folder");
 
+        TransferParams.ReportInterrupted(ctx);
         var saved = new List<string>();
         if (string.IsNullOrWhiteSpace(folder))
         {
@@ -455,10 +497,14 @@ public sealed class SaveFileAction : ShortcutAction
             if (replace && File.Exists(target))
             {
                 ProtectedPaths.Ensure(target, FileVerb.Replace);
-                var backup = journal?.BackUp(target);
-                var old = Transfer.ReplaceWithCopy(src, target, p => RecycleBin.Try(p, ct).Outcome);
-                if (!Transfer.RecordOld(journal, target, backup, old)) journal?.Copied(src, target);
-                return Transfer.OldItemNote(target, old);
+                string? full = null;
+                var old = Transfer.ReplaceWithCopy(src, target, p =>
+                {
+                    var sent = RecycleBin.Try(p, ct, journal);
+                    full = sent.Note;
+                    return sent.Outcome;
+                }, journal);
+                return Transfer.OldItemNote(target, old) ?? full;
             }
             File.Copy(src, target);
             journal?.Copied(src, target);

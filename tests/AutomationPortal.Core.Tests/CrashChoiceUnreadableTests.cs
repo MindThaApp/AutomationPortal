@@ -433,7 +433,7 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
     [InlineData("false")]
     public void A_locked_file_means_off_for_this_run_and_the_stored_choice_is_never_changed(string stored)
     {
-        var text = "{\"crashReportsChoice\":" + stored + ",\"libraryFolder\":\"D:\\\\MyLibrary\",\"settingsVersion\":99}";
+        var text = "{\"crashReportsChoice\":" + stored + ",\"libraryFolder\":\"D:\\\\MyLibrary\",\"settingsVersion\":" + AppSettings.CurrentVersion + "}";
         Write(text);
         JsonSettingsStore store;
         using (Lock(SettingsFile))

@@ -647,7 +647,7 @@
     <value>新しいショートカット</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>すべてのショートカット、ピン留め、自動化、スニペット、ギャラリー、実行履歴</value>
+    <value>ピン留め、すべてのショートカット、スニペット、ギャラリー、自動化、実行履歴</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>ライブラリ内</value>

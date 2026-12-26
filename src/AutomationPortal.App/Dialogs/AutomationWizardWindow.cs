@@ -133,11 +133,19 @@ public sealed class AutomationWizardWindow : FluentWindow
         else section?.MoveFocus(first);
     }
 
+    private static async Task<bool> SayWhyAsync(Window? owner, string why)
+    {
+        await Prompts.MessageAsync(owner, Strings.Get("AutomationsPage_NewAutomation"), why);
+        return false;
+    }
+
     /// <summary>Opens the sheet. Completes with true when an automation was saved.</summary>
     /// <param name="presetTriggerId">Start with this trigger chosen and its options filled in.</param>
     public static Task<bool> ShowAsync(AppHost host, Window? owner, Guid? presetShortcutId = null, Automation? editing = null,
         string? presetTriggerId = null, IReadOnlyDictionary<string, ParamValue>? presetValues = null, WizardFocus focus = WizardFocus.None)
     {
+        // Nothing made here could be saved: say why now, not after the last step.
+        if (host.Library.WhyReadOnly(LibraryChange.Automations) is { } why) return SayWhyAsync(owner, why);
         // Every new automation starts here (Automations page, palette, editor, gallery, suggestions). Editing one that exists is
         // always allowed, on every plan.
         if (editing is null && !host.AllowNewAutomation(owner)) return Task.FromResult(false);
@@ -537,12 +545,13 @@ public sealed class AutomationWizardWindow : FluentWindow
 
     // ---- save ------------------------------------------------------------------------------
 
+    private Guid? _createdId;
+
     private async Task SaveAsync()
     {
         try
         {
             Guid shortcutId;
-            Guid? createdId = null;
             if (_state.CreateNewShortcut)
             {
                 if (!_host.AllowNewShortcut(this)) return;   // nothing saved; the upgrade window says why
@@ -553,26 +562,43 @@ public sealed class AutomationWizardWindow : FluentWindow
                 };
                 _host.Library.Save(s);
                 shortcutId = s.Id;
-                createdId = s.Id;
+                // Made only once, however often Save is pressed after a problem with the automation itself.
+                _createdId = s.Id;
+                _state.ExistingShortcutId = s.Id;
+                _state.CreateNewShortcut = false;
             }
             else shortcutId = _state.ExistingShortcutId ?? throw new LibraryException("Choose a shortcut to run.");
 
-            var automation = _state.Build(shortcutId);
-            if (_editing is not null)
-            {
-                automation.Id = _editing.Id;
-                automation.Enabled = _editing.Enabled;
-                automation.LastRun = _editing.LastRun;
-                automation.CreatedAt = _editing.CreatedAt;
-            }
-            _host.Library.SaveAutomation(automation);
+            if (_editing is null) _host.Library.SaveAutomation(_state.Build(shortcutId));
+            else if (!await SaveEditAsync(shortcutId, _editing)) return;   // the sheet stays open with everything in it
             _saved = true;
             Close();
-            if (createdId is { } id) _host.EditorLauncher.Open(id);
+            if (_createdId is { } id) _host.EditorLauncher.Open(id);
         }
         catch (LibraryException ex)
         {
             await Prompts.MessageAsync(this, "Couldn't save the automation", ex.Message);
         }
+    }
+
+    /// <summary>False when the person chose not to save over what changed meanwhile.</summary>
+    private async Task<bool> SaveEditAsync(Guid shortcutId, Automation opened)
+    {
+        var result = AutomationEdit.Save(_host.Library, _state, shortcutId, opened, overOther: false);
+        if (result is { Outcome: AutomationEditOutcome.ChangedElsewhere, Other: { } other })
+        {
+            var mine = _state.Build(shortcutId, other);
+            var message = Strings.Format("AutomationEdit_Changed_Message",
+                AutomationEdit.Describe(other, _host.Triggers, _host.Conditions, _host.Library), AutomationEdit.Describe(mine, _host.Triggers, _host.Conditions, _host.Library));
+            if (!await Prompts.ConfirmAsync(this, Strings.Get("AutomationEdit_Changed_Title"), message, Strings.Get("AutomationEdit_SaveMine"), cancelIsDefault: true)) return false;
+            result = AutomationEdit.Save(_host.Library, _state, shortcutId, opened, overOther: true);
+        }
+        if (result.Outcome == AutomationEditOutcome.DeletedElsewhere)
+        {
+            // It never comes back by itself. As a new one it is the person's own decision.
+            if (!await Prompts.ConfirmAsync(this, Strings.Get("AutomationEdit_Deleted_Title"), Strings.Get("AutomationEdit_Deleted_Message"), Strings.Get("AutomationEdit_AddNew"), cancelIsDefault: true)) return false;
+            _host.Library.SaveAutomation(_state.Build(shortcutId));
+        }
+        return true;
     }
 }

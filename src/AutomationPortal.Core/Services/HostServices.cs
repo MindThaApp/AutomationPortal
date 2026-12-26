@@ -61,7 +61,17 @@ public sealed class Reminder
     public string Title { get; set; } = "";
     public string? Body { get; set; }
     public Guid? ShortcutIdToRun { get; set; }
+    /// <summary>When it was first due, while it waits for the library so its shortcut can run; null otherwise. <see cref="When"/> is the next look then.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? FirstDue { get; set; }
     public bool Sound { get; set; } = true;
+    /// <summary>The newest item format this version can read.</summary>
+    public const int CurrentSchemaVersion = 1;
+    /// <summary>The format this was saved in. Higher than <see cref="CurrentSchemaVersion"/> means a newer version saved it: it is never written back.</summary>
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+    internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
 }
 
 public interface IReminderService
@@ -122,7 +132,14 @@ public sealed class LibraryException : Exception
 {
     public LibraryException(string message) : base(message) { }
     public LibraryException(string message, Exception inner) : base(message, inner) { }
+    /// <summary>Nothing was saved because something else changed the same item since; the library has that version now.</summary>
+    public bool ChangedMeanwhile { get; init; }
+    /// <summary>With <see cref="ChangedMeanwhile"/>: the item was deleted. Saving it as a new one is up to the person.</summary>
+    public bool ItemDeleted { get; init; }
 }
+
+/// <summary>What a save replaced: somebody else's version of the item, and the name under which the file that holds it was kept.</summary>
+public sealed record ReplacedItem<T>(string CopyName, T Other);
 
 /// <summary>
 /// The shortcut library. Returned <see cref="Shortcut"/> objects are shared: treat them as read-only,
@@ -158,6 +175,21 @@ public interface IShortcutLibrary
     /// <summary>Returns <c>.autoportal</c> file text for the shortcut.</summary>
     string Export(Guid id);
     event EventHandler<LibraryChangedEventArgs>? Changed;
+    /// <summary>
+    /// Saves an edit of an item that was open for a while. <paramref name="basedOn"/> is the item as it was when the edit began. When the
+    /// library has another version by now, the edit is refused (<see cref="LibraryException.ChangedMeanwhile"/>), or, with
+    /// <paramref name="keepOther"/>, saved after the other version was kept under a name of its own; that is what comes back. An item that
+    /// was deleted meanwhile is always refused.
+    /// </summary>
+    ReplacedItem<Snippet>? SaveSnippet(Snippet snippet, Snippet basedOn, bool keepOther) { SaveSnippet(snippet); return null; }
+    /// <inheritdoc cref="SaveSnippet(Snippet, Snippet, bool)"/>
+    ReplacedItem<Automation>? SaveAutomation(Automation automation, Automation basedOn, bool keepOther) { SaveAutomation(automation); return null; }
+    /// <inheritdoc cref="SaveSnippet(Snippet, Snippet, bool)"/>
+    ReplacedItem<ShortcutFolder>? SaveFolder(ShortcutFolder folder, ShortcutFolder basedOn, bool keepOther) { SaveFolder(folder); return null; }
+    /// <summary>Saves an edit of a shortcut that was open for a while. Another version saved meanwhile is put in its version history first, and comes back.</summary>
+    ReplacedItem<Shortcut>? Save(Shortcut shortcut, Shortcut basedOn) { Save(shortcut); return null; }
+    /// <summary>Why that part of the library can't be changed right now, in one plain sentence; null when it can. For turning off what couldn't be saved.</summary>
+    string? WhyReadOnly(LibraryChange what) => null;
 }
 
 public interface IShortcutRunner
@@ -170,9 +202,12 @@ public interface IShortcutRunner
 /// <summary>Per-user encrypted secrets (DPAPI), e.g. <c>ai.apiKey</c>.</summary>
 public interface ISecretStore
 {
+    /// <summary>Null when there is no such secret. Throws <see cref="LibraryException"/> when that can't be told, because the saved secrets can't be read.</summary>
     string? Get(string name);
     void Set(string name, string value);
     void Remove(string name);
+    /// <summary>Why secrets can't be saved or removed right now, in one plain sentence; null when they can. Looks at the store, so it can be asked before starting something that ends in a save.</summary>
+    string? LoadError => null;
 }
 
 public interface ISettingsStore
@@ -181,6 +216,10 @@ public interface ISettingsStore
     /// <summary>Applies the change, saves, and raises <see cref="Changed"/>.</summary>
     void Update(Action<AppSettings> change);
     event EventHandler<AppSettings>? Changed;
+    /// <summary>Why the stored settings were not loaded as written (None for a normal load). Stores that can't fail to load keep the defaults.</summary>
+    SettingsLoadProblem LoadProblem => SettingsLoadProblem.None;
+    /// <summary>The technical details behind <see cref="LoadProblem"/> (shown with a Copy details action), or null.</summary>
+    string? LoadError => null;
 }
 
 /// <summary>Runs work on the single STA dispatcher thread (clipboard, WIC imaging, dialogs). The Cli supplies its own STA thread.</summary>
@@ -196,6 +235,7 @@ public interface IUiThread
 /// <summary>Saved values that persist across runs (Save Value / Get Saved Value).</summary>
 public interface IKeyValueStore
 {
+    /// <summary>Null when nothing was saved under the name. Throws <see cref="LibraryException"/> when that can't be told, because the saved values can't be read.</summary>
     ContentValue? Get(string key);
     void Set(string key, ContentValue value);
     bool Remove(string key);
@@ -206,6 +246,8 @@ public interface IKeyValueStore
 public interface IClipboardService
 {
     Task<ContentValue> GetAsync();
+    /// <summary>Like <see cref="GetAsync"/> but never writes a file (an image on the clipboard comes back as a short text saying so). Used while previewing.</summary>
+    Task<ContentValue> GetWithoutWritingAsync() => GetAsync();
     Task SetAsync(ContentValue value);
     Task ClearAsync();
     /// <summary>Opaque copy of every format currently on the clipboard (null when it is empty).</summary>

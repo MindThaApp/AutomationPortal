@@ -216,7 +216,7 @@ public class FileUndoTests
         var plan = FileUndo.Plan(store.Read("run1")!);
         Assert.All(plan, s => Assert.False(s.Automatic));
         Assert.Contains("deleted permanently", plan[0].Description);
-        Assert.Contains("Restore it from there", plan[1].Description);
+        Assert.Contains("Restore it from there yourself, unless Windows has removed it", plan[1].Description);
         Assert.All(Undo(store, "run1", d), o => Assert.False(o.Done));
     }
 

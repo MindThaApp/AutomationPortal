@@ -49,7 +49,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         var narrow = ActualWidth > 0 && ActualWidth < 560;
         var boxWidth = narrow ? 150.0 : 220.0;
-        foreach (var c in new FrameworkElement[] { ThemeBox, AccentBox, MaterialBox, CornerBox, DensityBox, TextSizeBox, MotionBox, TileLookBox, QuickRunKey, SelectionKey, PanelKey })
+        foreach (var c in new FrameworkElement[] { ThemeBox, AccentBox, MaterialBox, CornerBox, DensityBox, TextSizeBox, MotionBox, TileLookBox, TileSizeBox, TileColourBox, QuickRunKey, SelectionKey, PanelKey })
             c.Width = boxWidth;
         LinksModeBox.MinWidth = narrow ? 130.0 : 170.0;
         SettingsStack.Margin = narrow ? new Thickness(16, 16, 16, 24) : new Thickness(32, 20, 32, 32);
@@ -313,6 +313,7 @@ public partial class SettingsPage : UserControl, IAppPage
         AskFileToggle.IsChecked = s.AskBeforeFileChangingRuns;
         ThemeBox.SelectedIndex = s.Theme switch { ThemeSetting.Light => 1, ThemeSetting.Dark => 2, _ => 0 };
         ShowAppearance(s);
+        ShowRevertState(s);
         QuickRunKey.Value = s.QuickRunHotkey;
         SelectionKey.Value = s.RunOnSelectionHotkey;
         PanelKey.Value = s.QuickPanelHotkey;
@@ -392,7 +393,8 @@ public partial class SettingsPage : UserControl, IAppPage
             LocationProblem: _locationProblem,
             HasCoordinates: _showCoordinates,
             IsSearchActive: _searchActive,
-            MatchingSectionCount: _matchingSectionCount));
+            MatchingSectionCount: _matchingSectionCount,
+            LoadProblem: _host.Settings.Current.FileNotice == SettingsFileNotice.None ? _host.Settings.LoadProblem : SettingsLoadProblem.None));   // the settings file line names the others
         _pageState = state;
 
         SettingsStatusBanner.Visibility = state.ShowStatusBanner ? Visibility.Visible : Visibility.Collapsed;
@@ -449,6 +451,9 @@ public partial class SettingsPage : UserControl, IAppPage
                 break;
             case SettingsPagePrimaryAction.JumpToGeneral:
                 JumpTo("SecGeneral");
+                break;
+            case SettingsPagePrimaryAction.CopyDetails:
+                try { Clipboard.SetText(_host.Settings.LoadError ?? SettingsStatusText.Text); } catch (System.Runtime.InteropServices.ExternalException) { /* clipboard busy: the line stays selectable */ }
                 break;
         }
     }
@@ -562,7 +567,7 @@ public partial class SettingsPage : UserControl, IAppPage
     {
         if (_loading || ThemeBox.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
         var theme = Enum.Parse<ThemeSetting>(tag);
-        _host.Settings.Update(s => s.Theme = theme);   // Settings.Changed re-applies the theme live
+        _host.Settings.Update(s => { _host.AppearanceRevert.BeforeChange(s); s.Theme = theme; });   // Settings.Changed re-applies the theme live
     }
 
     // ---- appearance ------------------------------------------------------------------------
@@ -585,7 +590,12 @@ public partial class SettingsPage : UserControl, IAppPage
         var tags = AppearanceTags(s);
         Select(AccentBox, tags.Accent); Select(MaterialBox, tags.Material); Select(CornerBox, tags.Corners); Select(DensityBox, tags.Density);
         Select(TextSizeBox, tags.TextSize); Select(MotionBox, tags.Motion); Select(TileLookBox, tags.Tiles);
+        var tile = TileTags(s);
+        Select(TileSizeBox, tile.Size); Select(TileColourBox, tile.Colouring);
     }
+
+    /// <summary>The tags the tile size and tile colouring boxes must show for these settings.</summary>
+    internal static (string Size, string Colouring) TileTags(AppSettings s) => (s.TileSize.ToString(), s.TileColouring.ToString());
 
     private static string? TagOf(ComboBox box) => (box.SelectedItem as ComboBoxItem)?.Tag as string;
 
@@ -603,13 +613,18 @@ public partial class SettingsPage : UserControl, IAppPage
         var density = Pick(DensityBox, Density.Standard);
         var motion = Pick(MotionBox, MotionSetting.FollowWindows);
         var tiles = Pick(TileLookBox, TileLook.Cards);
+        var tileSize = Pick(TileSizeBox, TileSize.Medium);
+        var tileColouring = Pick(TileColourBox, TileColouring.Family);
         var text = int.TryParse(TagOf(TextSizeBox), out var pct) ? AppearanceMath.ClampTextScale(pct) : AppearanceMath.DefaultTextScale;
         // Only what was changed: the other boxes may show defaults because the settings file can't be opened.
         var was = AppearanceTags(_host.Settings.Current);
         bool newAccent = accent != was.Accent, newMaterial = TagOf(MaterialBox) != was.Material, newCorners = TagOf(CornerBox) != was.Corners, newDensity = TagOf(DensityBox) != was.Density,
             newText = TagOf(TextSizeBox) != was.TextSize, newMotion = TagOf(MotionBox) != was.Motion, newTiles = TagOf(TileLookBox) != was.Tiles;
+        var wasTile = TileTags(_host.Settings.Current);
+        bool newTileSize = TagOf(TileSizeBox) != wasTile.Size, newTileColouring = TagOf(TileColourBox) != wasTile.Colouring;
         _host.Settings.Update(s =>
         {
+            _host.AppearanceRevert.BeforeChange(s);
             if (newAccent) s.AccentMode = preset ? AccentMode.Preset : AccentMode.Windows;
             if (newAccent && preset) s.AccentPreset = accent!;
             if (newMaterial) s.Material = material;
@@ -618,10 +633,22 @@ public partial class SettingsPage : UserControl, IAppPage
             if (newText) s.TextScale = text;
             if (newMotion) s.MotionMode = motion;
             if (newTiles) s.TileLook = tiles;
+            if (newTileSize) s.TileSize = tileSize;
+            if (newTileColouring) s.TileColouring = tileColouring;
         });   // Settings.Changed applies it live
     }
 
-    private void OnResetAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => s.ResetAppearance());
+    private void OnResetAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => { _host.AppearanceRevert.BeforeChange(s); s.ResetAppearance(); });
+
+    /// <summary>Puts the appearance back to how it was before the first change this session (or the last session, right after a restart).</summary>
+    private void OnRevertAppearance(object sender, RoutedEventArgs e) => _host.Settings.Update(s => _host.AppearanceRevert.Revert(s));
+
+    private void ShowRevertState(AppSettings s)
+    {
+        var state = AppearanceRevertStateModel.Evaluate(_host.AppearanceRevert.CanRevert(s));
+        RevertStatusText.Text = state.StatusText;
+        ApplyControlState(RevertButton, state.RevertEnabled, state.RevertTooltip, state.RevertTooltip);
+    }
     // ---- keyboard --------------------------------------------------------------------------
 
     private void OnQuickRunKey(object? sender, EventArgs e) { if (_loading) return; var key = QuickRunKey.Value; _host.Settings.Update(s => s.QuickRunHotkey = key); }
@@ -630,9 +657,15 @@ public partial class SettingsPage : UserControl, IAppPage
 
     // ---- library ---------------------------------------------------------------------------
 
-    private void OnOpenLibrary(object sender, RoutedEventArgs e) => OpenFolder(_host.Paths.LibraryFolder);
+    private async void OnOpenLibrary(object sender, RoutedEventArgs e)
+    {
+        // Opening it must not make an empty library where the real one should be.
+        if (_host.LibraryStore.IsLibraryMissing) await Prompts.MessageAsync(Owner, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts)
+            + (_host.LibraryStore.FolderState == LibraryFolderState.SettingsUnreadable ? "" : "\n\n" + _host.Paths.LibraryFolder));
+        else OpenFolder(_host.Paths.LibraryFolder);
+    }
 
-    private static void OpenFolder(string path)
+    internal static void OpenFolder(string path)
     {
         try
         {
@@ -683,6 +716,8 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(Owner, "Not allowed in a test run", "This run uses a test data root, so the library can only be moved to a folder inside it.");
             return;
         }
+        // There is nothing to copy from while the library is missing: only a folder that holds one can take its place.
+        if (_host.LibraryStore.IsLibraryMissing) { await Services.LibraryRecovery.UseFolderAsync(_host, Owner, target); return; }
         var current = Path.GetFullPath(_host.Paths.LibraryFolder).TrimEnd('\\');
         var next = Path.GetFullPath(target).TrimEnd('\\');
         var kind = ClassifyLibraryTarget(current, next);

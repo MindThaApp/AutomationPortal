@@ -28,6 +28,14 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="420">
             <Grid>
                 <ItemsControl x:Name="TileList" KeyboardNavigation.DirectionalNavigation="Contained">
+                    <!-- The panel's tiles always put the name under the icon, whatever tile look is chosen for the library -->
+                    <ItemsControl.Resources>
+                        <ResourceDictionary>
+                            <ResourceDictionary.MergedDictionaries>
+                                <ResourceDictionary Source="pack://application:,,,/AutomationPortal;component/Resources/QuickPanelTile.xaml" />
+                            </ResourceDictionary.MergedDictionaries>
+                        </ResourceDictionary>
+                    </ItemsControl.Resources>
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel />
@@ -35,7 +43,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type vm:ShortcutTileViewModel}">
-                            <ctl:ShortcutTile Width="144" Height="108" ShowMoreButton="False" RunRequested="OnTileRun" />
+                            <ctl:ShortcutTile Width="{DynamicResource DsQuickTileWidth}" Height="{DynamicResource DsQuickTileHeight}" ShowMoreButton="False" RunRequested="OnTileRun" />
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

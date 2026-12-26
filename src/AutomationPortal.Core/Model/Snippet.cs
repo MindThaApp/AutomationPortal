@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace AutomationPortal.Core;
@@ -15,6 +17,13 @@ public sealed class Snippet
     /// <summary>False: expansion follows the typed case (typing ";Hi" expands capitalised, ";HI" upper-case).</summary>
     public bool MatchCase { get; set; }
     public string? Folder { get; set; }
+    /// <summary>The newest item format this version can read.</summary>
+    public const int CurrentSchemaVersion = 1;
+    /// <summary>The format this was saved in. Higher than <see cref="CurrentSchemaVersion"/> means a newer version saved it: it is never written back.</summary>
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 
     public Snippet Clone() => AutomationPortalJson.Clone(this);
 }

@@ -92,7 +92,9 @@ public sealed class SaveValueAction : ShortcutAction
     {
         var key = (await ctx.GetTextAsync("key")).Trim();
         if (key.Length == 0) throw new ActionException(Strings.Get("VariableAndUiActions_GiveTheSavedValue"));
-        ctx.Services.KeyValues.Set(key, await ctx.GetContentAsync("value"));
+        var value = await ctx.GetContentAsync("value");
+        try { ctx.Services.KeyValues.Set(key, value); }
+        catch (LibraryException ex) { throw new ActionException(ex.Message, ex); }
         return ctx.Input;
     }
 }
@@ -117,7 +119,10 @@ public sealed class LoadValueAction : ShortcutAction
     public override async Task<ContentValue> RunAsync(ActionContext ctx)
     {
         var key = (await ctx.GetTextAsync("key")).Trim();
-        return ctx.Services.KeyValues.Get(key) ?? await ctx.GetContentAsync("fallback");
+        ContentValue? saved;
+        try { saved = ctx.Services.KeyValues.Get(key); }
+        catch (LibraryException ex) { throw new ActionException(ex.Message, ex); }   // not "never saved": the fallback would reset a counter
+        return saved ?? await ctx.GetContentAsync("fallback");
     }
 }
 

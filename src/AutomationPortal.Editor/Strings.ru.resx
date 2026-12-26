@@ -647,7 +647,7 @@
     <value>Новый ярлык</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Все ярлыки, закреплённые, автоматизации, фрагменты, галерея, журнал запусков</value>
+    <value>закреплённые, Все ярлыки, фрагменты, галерея, автоматизации, журнал запусков</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>В библиотеке</value>

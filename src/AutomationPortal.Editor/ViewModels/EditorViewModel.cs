@@ -41,6 +41,7 @@ internal sealed partial class EditorViewModel : ObservableObject
         _ui = Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
         _existsInLibrary = !isNew;
         IsNew = isNew;
+        _basedOn = isNew ? null : shortcut.Clone();
         if (isNew && context.Library.IsNameTaken(shortcut.Name, shortcut.Id)) shortcut.Name = UniqueName(shortcut.Name);
         Doc = new EditorDocument(shortcut, context.Actions);
         Env = new EditorEnv(context.Services, context.Actions, shortcut, withVariables: true, Doc);
@@ -426,7 +427,10 @@ internal sealed partial class EditorViewModel : ObservableObject
         {
             // Folder and order belong to the library window: keep whatever it has now instead of this window's older copy.
             if (Context.Library.GetById(Shortcut.Id) is { } latest) { Shortcut.FolderId = latest.FolderId; Shortcut.SortOrder = latest.SortOrder; }
-            Context.Library.Save(Doc.Shortcut);
+            // Another version saved since this window last showed the library's goes to the version history first; the library tells the person.
+            if (_basedOn is { } from && _existsInLibrary) Context.Library.Save(Doc.Shortcut, from);
+            else Context.Library.Save(Doc.Shortcut);
+            _basedOn = Doc.Shortcut.Clone();
             _dirty = false;
             _existsInLibrary = true;
             SaveError = null;
@@ -451,6 +455,7 @@ internal sealed partial class EditorViewModel : ObservableObject
                 return;
             }
             if (_dirty) { Shortcut.FolderId = lib.FolderId; Shortcut.SortOrder = lib.SortOrder; return; }
+            _basedOn = lib.Clone();
             if (Same(lib)) return;
             ReloadFrom(lib);
         }));
@@ -497,9 +502,13 @@ internal sealed partial class EditorViewModel : ObservableObject
         return true;
     }
 
+    /// <summary>The library's version these edits began from; null for a shortcut that was never saved.</summary>
+    private Shortcut? _basedOn;
+
     private void ReloadFrom(Shortcut lib)
     {
         var copy = lib.Clone();
+        _basedOn = lib.Clone();
         Shortcut.Name = copy.Name; Shortcut.Icon = copy.Icon; Shortcut.Color = copy.Color; Shortcut.Alias = copy.Alias;
         Shortcut.Description = copy.Description; Shortcut.Hotkey = copy.Hotkey; Shortcut.Pinned = copy.Pinned;
         Shortcut.ShowInQuickRun = copy.ShowInQuickRun; Shortcut.ShowInSendTo = copy.ShowInSendTo;

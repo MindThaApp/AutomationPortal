@@ -78,7 +78,7 @@ public class ReminderServiceTests
         store.RaiseDue(new Reminder { When = Due, Title = "Stretch", ShortcutIdToRun = Guid.NewGuid() });
         var shown = Assert.Single(host.Notifications.Shown);
         Assert.Contains("was deleted", shown.Body);
-        Assert.Empty(host.History.Records);
+        Assert.Contains("was deleted", Assert.Single(host.History.Records).ErrorMessage);   // nothing ran, and Run History says so
     }
 
     [Fact]

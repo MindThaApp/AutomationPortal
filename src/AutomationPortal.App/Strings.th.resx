@@ -756,14 +756,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>ทางลัดทั้งหมด</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>การทำงานอัตโนมัติ (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>แกลเลอรี (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>การทำงานอัตโนมัติ (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>แกลเลอรี (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>สร้างโฟลเดอร์ใหม่</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>คำสั่ง · จัดระเบียบทางลัดในแถบด้านข้าง</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>คำสั่ง · จัดทางลัดเข้าโฟลเดอร์</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>คำสั่ง · บันทึกการคลิกและการพิมพ์เป็นขั้นตอน</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>ประวัติการทำงาน (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>การตั้งค่า (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>ข้อความย่อ (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>ข้อความย่อ (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>แสดงทางลัดทั้งหมด ลากทางลัดมาที่นี่เพื่อนำออกจากโฟลเดอร์</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>ลากทางลัดมาที่นี่เพื่อย้ายไปยังโฟลเดอร์นี้</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>แสดงทางลัดที่ปักหมุดไว้ ลากทางลัดมาที่นี่เพื่อปักหมุด</value></data>
@@ -3018,27 +3018,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>กำลังเรียกใช้ทางลัดที่ปักหมุดไว้ 1 รายการ</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter เรียกใช้      Tab ใส่ข้อความ      Ctrl+Enter แก้ไข      Shift+Enter ดูตัวอย่าง      Esc ปิด</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter เรียกใช้      Tab พิมพ์ข้อความอื่น      Ctrl+Enter แก้ไข      Shift+Enter ดูตัวอย่าง      Esc ปิด</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>พิมพ์ข้อมูล แล้วกด Enter      Backspace ย้อนกลับ      Esc ปิด</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>ข้อความที่เลือก: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>กำลังพิมพ์ข้อมูลสำหรับ {0} กด Enter เพื่อเรียกใช้</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>กำลังถาม {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>ไม่สามารถรับคำตอบได้ ลองอีกครั้งหรือล้างการค้นหา</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>คำตอบพร้อมแล้ว คัดลอกหรือกด Esc เพื่อปิด</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>ยังไม่มีทางลัดในคลังของคุณ สร้างสักรายการเพื่อเรียกใช้จากที่นี่</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>ไม่พบรายการที่ตรงกับ "{0}" ลองค้นหาคำอื่นหรือล้างช่อง</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>ไม่พบอะไร ลองค้นหาคำอื่น</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>ข้อความที่เลือกพร้อมแล้ว — ทางลัดที่ตรงกัน {0} รายการ</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>พร้อม 1 ผลลัพธ์</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>พร้อม {0} ผลลัพธ์</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>ทางลัดใหม่</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>เปิดตัวแก้ไขเพื่อสร้างทางลัดแรกของคุณ</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>ล้างการค้นหา</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>ล้างช่องค้นหาและแสดงทางลัดทั้งหมด</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>ยังไม่มีคำตอบให้คัดลอก</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>รอให้คำตอบเสร็จก่อนคัดลอก</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>ไม่มีคำตอบให้คัดลอกเนื่องจากคำขอล้มเหลว</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>ตรวจสอบแป้นลัด</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>ข้ามไปยังส่วนแป้นพิมพ์เพื่อเลือกแป้นลัดอื่น</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>ตรวจสอบตำแหน่ง</value></data>
@@ -3057,49 +3057,802 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>การตั้งค่าทั้งหมดใช้งานอยู่</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>กำลังลบลิงก์และข้อมูล…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>กำลังอัปเดตที่ลบล่าสุด...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>ไม่มีทางลัดที่ลบล่าสุด ทางลัดที่ลบจะอยู่ที่นี่เป็นเวลา {0} วัน</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>ทางลัดที่เสียหาย 1 รายการไม่สามารถกู้คืนได้ คุณสามารถลบถาวรได้</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>ทางลัดที่เสียหาย {0} รายการไม่สามารถกู้คืนได้ คุณสามารถลบถาวรได้</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>กู้คืนทางลัดได้ {0} จาก {1} รายการ; เสียหาย {2} รายการและจะไม่ถูกลบโดยอัตโนมัติ</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>เก็บทางลัด 1 รายการไว้บนพีซีเครื่องนี้เป็นเวลา {0} วันก่อนลบถาวร</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>เก็บทางลัด {0} รายการไว้บนพีซีเครื่องนี้เป็นเวลา {1} วันก่อนลบถาวร</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>ลบทางลัดทั้งหมดในที่ลบล่าสุดอย่างถาวร</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>ไม่มีอะไรให้ล้าง ที่ลบล่าสุดว่างอยู่แล้ว</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>รอให้การทำงานปัจจุบันเสร็จก่อนล้าง</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>รอให้การทำงานปัจจุบันเสร็จสิ้น</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>กู้คืนทางลัดนี้ไปยังคลังของคุณ</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>ไม่สามารถกู้คืนได้เนื่องจากสำเนาที่บันทึกไว้เสียหาย</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>ไม่สามารถกู้คืนทางลัดนี้ได้</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>ลบทางลัดนี้ออกถาวร การดำเนินการนี้ไม่สามารถย้อนกลับได้</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>ยังไม่มีทางลัดหรือคำสั่งที่พร้อมใช้งาน</value></data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>ย้ายไปที่ {0} บางส่วน ยังอยู่ที่เดิม: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>ย้ายโฟลเดอร์บางส่วน</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>ย้าย {0} โฟลเดอร์บางส่วน</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>ยืนยันไม่ได้ว่า 1 ไฟล์อยู่ในถังขยะ</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>ยืนยันไม่ได้ว่า {0} ไฟล์อยู่ในถังขยะ</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>หยุดรอให้ 1 ไฟล์ไปถึงถังขยะ</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>หยุดรอให้ {0} ไฟล์ไปถึงถังขยะ</value>
+  </data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>ชั้นวาง</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>ทางลัดที่ปักหมุด (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>ทางลัดทั้งหมด (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>รหัสสั้นที่พิมพ์ข้อความยาวให้คุณ (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>ทางลัดสำเร็จรูปที่เพิ่มได้ (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>กำลังอ่านทางลัดของคุณ…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>ยังไม่มีสนิปเพ็ต</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>สนิปเพ็ต {0} รายการ</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>ทางลัดสำเร็จรูป กด เพิ่ม เพื่อใส่ไว้ในคลังของคุณ</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>ผลลัพธ์ที่ตรงกับ “{0}”</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>ยังไม่มีทางลัด เริ่มด้วยทางลัดสำเร็จรูป</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>ยังไม่มีรายการที่ปักหมุด ปักหมุดทางลัดจากเมนูของมัน</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>เลือก {0} อยู่ กด Enter เพื่อเรียกใช้ กด Ctrl+E เพื่อแก้ไข</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>คลิกทางลัดเพื่อเลือก กด Enter เพื่อเรียกใช้ กด Ctrl+E เพื่อแก้ไข</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>การอธิบายต้องใช้ AI โปรดตั้งค่า AI ก่อน</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>พีซีและแอป</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>ไฟล์และเอกสาร: ทางลัดนี้สร้างหรือเปลี่ยนไฟล์</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>ข้อความและคลิปบอร์ด: ทางลัดนี้ทำงานกับข้อความและคลิปบอร์ด</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>พีซี แอป และเว็บ: ทางลัดนี้ควบคุมพีซี แอป หรือเว็บของคุณ</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>ถาม เรียกใช้ หรืออธิบาย…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>พิมพ์เพื่อค้นหาทางลัด เรียกใช้ หรืออธิบายทางลัดใหม่ (Ctrl+F) Ctrl+K เปิดพาเลตคำสั่ง</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>อธิบาย: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>อธิบาย (ต้องตั้งค่า AI): {0}</value>
+  </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>ลำดับของวัน</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>ปิดลำดับของวัน</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>ปิดลำดับของวัน (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>สถานะลำดับของวัน</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>เหตุผลที่อ่านประวัติการเรียกใช้ไม่ได้</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>คัดลอกรายละเอียด</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>คัดลอกสิ่งที่ผิดพลาดเพื่อวางในคำติชม</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>เมื่อมีบางอย่างเกิดขึ้น</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>กำลังอ่านการเรียกใช้วันนี้…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>กำลังอ่านการเรียกใช้ของวันนี้…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>อ่านประวัติการเรียกใช้ไม่ได้ จึงไม่แสดงการเรียกใช้ที่ผ่านมา การทำงานอัตโนมัติยังคงทำงาน</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>วันนี้เรียกใช้แล้ว {0} · เหลืออีก {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>วันนี้เรียกใช้แล้ว {0} · ไม่มีกำหนดการอื่น</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>เรียกใช้ {0} รายการเมื่อ {1}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>วันนี้ยังไม่มีการเรียกใช้ · เหลืออีก {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>มีกำหนดการ {0} รายการใน {1}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>ยังไม่มีการเรียกใช้ การเรียกใช้แต่ละครั้งจะแสดงที่นี่พร้อมสิ่งที่ทำ</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>วันนี้ไม่มีการเรียกใช้และไม่มีกำหนดการอื่น</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>ไม่มีการเรียกใช้เมื่อ {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>ไม่มีกำหนดการใน {0}</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0} การทำงานอัตโนมัติที่ตั้งเวลาไว้จะไม่ทำงานจนกว่าคุณจะทำต่อ</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>วันนี้ไม่มีกำหนดการ</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>วันก่อนหน้า</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>วันถัดไป</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>วันก่อนหน้า (Alt+ซ้าย)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>ดูย้อนหลังได้ 7 วัน ประวัติทั้งหมดมีทุกการเรียกใช้</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>วันถัดไป (Alt+ขวา)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>ดูล่วงหน้าได้ 7 วัน</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>วันนี้</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>เมื่อวาน</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>พรุ่งนี้</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>อ่านประวัติการเรียกใช้อีกครั้ง</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>การทำงานอัตโนมัติใหม่</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>เลือกทางลัดและเวลาที่จะทำงานเอง</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>ประวัติทั้งหมด</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>เปิดการเรียกใช้ทั้งหมดพร้อมตัวกรอง</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>การทำงานอัตโนมัติ</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>ดูและเปลี่ยนการทำงานอัตโนมัติทุกรายการ</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>ทำต่อ</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>ให้การทำงานอัตโนมัติทำงานเองอีกครั้ง</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>เปิดวัน</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>เปิดลำดับของวัน: สิ่งที่ทำงานวันนี้และสิ่งที่จะมาถัดไป</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>ลำดับของวัน: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>ตอนนี้ {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>ตอนนี้</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>เรียกใช้แล้ว</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>ไม่เสร็จ</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>คุณหยุดไว้</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>หยุดเอง</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>ถามฉันก่อน</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>เลิกทำ</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>นำไฟล์ที่การเรียกใช้นี้เปลี่ยนกลับคืน จะไม่มีการเขียนทับ</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>เปิดการเรียกใช้นี้ในประวัติ: ทุกขั้นตอนและสิ่งที่ทำ</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>เรียกใช้อีกครั้ง</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>คัดลอกสรุปสั้นๆ ของการเรียกใช้นี้</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} เวลา {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} เวลา {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>เปลี่ยนเวลาที่ทำงาน</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>เปิดอยู่ {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>การทำงานอัตโนมัติสำหรับ {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>เปิดหรือปิดการทำงานอัตโนมัตินี้</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>ขนาดไทล์</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>ขนาดของไทล์ทางลัดบนลอนช์แพด</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>ขนาดไทล์</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>เล็ก</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>กลาง</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>ใหญ่</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>ระบายสีไทล์ตาม</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>กลุ่มแสดงสิ่งที่ทางลัดเกี่ยวข้อง: ไฟล์ ข้อความ หรือพีซีของคุณ</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>ระบายสีไทล์ตาม</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>กลุ่ม</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>สีของฉัน</value>
+  </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>กำหนดเวลาทางลัด</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>กำหนดเวลา {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>สถานะการกำหนดเวลา</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>ปิดโดยไม่กำหนดเวลา</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>เวลาของวัน</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>พิมพ์เวลาแบบ 24 ชั่วโมง เช่น 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>ทุกวัน</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>เรียกใช้ทุกวันในเวลานี้ ปิด: เรียกใช้ครั้งเดียวแล้วปิดตัวเอง</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>ตัวเลือกเพิ่มเติม</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>เปิดแผ่นระบบอัตโนมัติแบบเต็มพร้อมทางลัดและเวลานี้</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>กำหนดเวลา</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>สร้างระบบอัตโนมัติ โดยจะปรากฏในสตรีมประจำวัน</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>ชั่วโมงถัดไป</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>ใช้ชั่วโมงเต็มถัดไปของวันนี้</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>ใช้วันนี้</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>ไปที่วันนี้และเริ่มใหม่</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>เปิดระบบอัตโนมัติที่เรียกใช้ทางลัดนี้ในเวลานั้นอยู่แล้ว</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>ดูแพ็กเกจ</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>แพ็กเกจของคุณไม่มีที่ว่างสำหรับระบบอัตโนมัติเพิ่ม ดูวิธีเพิ่ม</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>ทางลัดนั้นไม่อยู่ในคลังของคุณแล้ว จึงกำหนดเวลาไม่ได้</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0} ระบบอัตโนมัติใหม่จะไม่ทำงานจนกว่าคุณจะดำเนินการต่อ</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>แพ็กเกจของคุณไม่มีที่ว่างสำหรับระบบอัตโนมัติเพิ่ม</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} สิ้นสุดแล้ว จึงกำหนดเวลาในวันนั้นไม่ได้</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>นั่นไม่ใช่เวลา พิมพ์แบบนี้: 09:30</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>{0} ผ่านไปแล้วในวันนี้ เลือกเวลาที่ช้ากว่านี้</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} ถูกกำหนดเวลาไว้แล้วเมื่อ {1}</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} จะทำงานทุกวันเวลา {1}</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} จะทำงานครั้งเดียว ใน{1} เวลา {2}</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>กำหนดเวลาไม่ได้: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>กำหนดเวลา…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>วางเพื่อกำหนดเวลา</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>ดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>ดูทีละขั้นว่าจะทำอะไร โดยไม่เปลี่ยนแปลงสิ่งใด (Space)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>ดูตัวอย่าง: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>ปิดการดูตัวอย่าง (Esc) ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>สถานะการดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>ขั้นตอนที่ดูตัวอย่างแล้ว</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>สิ่งที่ผิดพลาด</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>ขั้นตอนที่ {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>กำลังดูตัวอย่าง {0} ไม่มีสิ่งใดถูกเปลี่ยนระหว่างดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>ดูตัวอย่างเสร็จแล้ว: {0} จะเปลี่ยน ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>ดูตัวอย่างเสร็จแล้ว: ตอนนี้จะไม่มีไฟล์ใดเปลี่ยน ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>ดูตัวอย่างเสร็จแล้ว แต่ดูตัวอย่าง {0} ไม่ได้ จึงอาจไม่ใช่ทั้งหมดที่ทำ ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} ยังไม่มีขั้นตอน จึงไม่มีอะไรให้ดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} จะหยุดเมื่อไม่มีอะไรให้ทำงาน จึงไม่มีอะไรให้ดูตัวอย่าง วางไฟล์บนไทล์เพื่อเรียกใช้กับไฟล์เหล่านั้น</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>การดูตัวอย่างหยุดที่ขั้นตอนที่ {0} "{1}": {2} ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>การดูตัวอย่างหยุด: {0} ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>การดูตัวอย่างถูกหยุดก่อนเสร็จ ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} ถูกแก้ไขหลังการดูตัวอย่างนี้ จึงอาจไม่เป็นปัจจุบัน ดูตัวอย่างอีกครั้งก่อนเรียกใช้</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>ทางลัดนี้ถูกลบแล้ว จึงไม่มีอะไรให้ดูตัวอย่างหรือเรียกใช้</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} กำลังทำงานอยู่ รอให้เสร็จก่อนเรียกใช้อีกครั้ง</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 รายการ</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} รายการ</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 ขั้นตอน</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} ขั้นตอน</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>เรียกใช้จริง</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>เรียกใช้ทางลัดตอนนี้ กับไฟล์เดียวกับที่ดูตัวอย่าง</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>เรียกใช้ทางลัดตอนนี้ ขั้นตอนที่ดูตัวอย่างไม่ได้จะทำงานจริงด้วย</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>เรียกใช้ทางลัดตอนนี้ การดูตัวอย่างหยุดที่ขั้นตอนหนึ่ง การเรียกใช้จริงจึงอาจหยุดที่นั่นด้วย</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>รอให้การดูตัวอย่างเสร็จ</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>ทางลัดถูกแก้ไขหลังการดูตัวอย่างนี้ ดูตัวอย่างอีกครั้งก่อน</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>กำลังทำงานอยู่ รอให้เสร็จ</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>หยุดดูตัวอย่าง ไม่มีสิ่งใดถูกเปลี่ยน</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>ดูอีกครั้ง</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>ดูอีกครั้งว่าตอนนี้จะทำอะไร</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>เปิดทางลัดในตัวแก้ไข</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>คัดลอกรายละเอียด</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>คัดลอกสิ่งที่ดูตัวอย่างพบและสิ่งที่ผิดพลาด เพื่อวางในข้อความ</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>อ่านอย่างเดียว: เรียกใช้เพื่อดูว่าพบอะไร</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>อ่านอย่างเดียว: พบ {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>ตอนนี้จะไม่เปลี่ยนอะไรที่นี่</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>จะทำสิ่งนี้ (ยังไม่ได้ทำ):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>ตัดสินใจว่าจะเกิดอะไรต่อไป</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>ตรวจเงื่อนไข: ตอนนี้เป็นจริง</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>ตรวจเงื่อนไข: ตอนนี้ไม่เป็นจริง</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>ไม่ได้เรียกใช้ในการดูตัวอย่าง: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>ดูตัวอย่างขั้นตอนนี้ไม่ได้: {0} การดูตัวอย่างไม่ได้เรียกใช้ขั้นตอนนี้</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>จะล้มเหลว: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>ไปถึง {0} ครั้ง</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…และอีก {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>ขั้นตอนนี้ให้คุณเลือก</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>ขั้นตอนนี้แสดงข้อความหรือถามคุณ</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>ขั้นตอนนี้เปิดหรือจัดเรียงแอป หน้าต่าง หรือหน้าเว็บ</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>ขั้นตอนนี้เล่นหรือควบคุมเสียงและสื่อ</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>ขั้นตอนนี้คลิกและพิมพ์ในแอปอื่น</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>ขั้นตอนนี้ใช้อินเทอร์เน็ตหรือบริการออนไลน์</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>ขั้นตอนนี้ส่งหรือบันทึกบางอย่างนอกแอปนี้</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>ขั้นตอนนี้เปลี่ยนคลิปบอร์ด</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>ขั้นตอนนี้เปลี่ยนการตั้งค่าของพีซีนี้</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>ขั้นตอนนี้เปลี่ยนไฟล์ในแบบที่รู้ล่วงหน้าไม่ได้</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>ขั้นตอนนี้ทำงานนอกทางลัด</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>หน้า</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>เพิ่มเติม</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>หน้าอื่น ๆ: ระบบอัตโนมัติและประวัติการเรียกใช้</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>ยังไม่มีโฟลเดอร์ สร้างโฟลเดอร์เพื่อจัดกลุ่มทางลัดของคุณ แล้วลากทางลัดไปวางบนโฟลเดอร์เพื่อย้ายเข้าไป</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>หน้าปัจจุบัน</value>
+  </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>การตั้งค่านี้ถูกบันทึกโดย Automation Portal เวอร์ชันที่ใหม่กว่า เวอร์ชันนี้ไม่ได้แก้ไขไฟล์ เก็บสำเนาไว้ และใช้การตั้งค่าเริ่มต้น การเปลี่ยนแปลงที่ทำตอนนี้จะอยู่ได้จนกว่าจะปิดแอป</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>ตอนนี้อ่านไฟล์การตั้งค่าไม่ได้ ระบบใช้การตั้งค่าเริ่มต้นและไม่แตะต้องไฟล์ของคุณ การเปลี่ยนแปลงที่ทำตอนนี้จะอยู่ได้จนกว่าจะปิดแอป</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>ไฟล์การตั้งค่าเสียหาย เก็บสำเนาไว้ข้างกันและใช้การตั้งค่าเริ่มต้น</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>คัดลอกรายละเอียด</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>คัดลอกรายละเอียดทางเทคนิคของปัญหานี้เพื่อวางในข้อความ</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>ย้อนการเปลี่ยนแปลงรูปลักษณ์</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>ย้อนกลับ</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>ย้อนรูปลักษณ์กลับเป็นก่อนที่คุณจะเปลี่ยน</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>คืนค่าธีม สีเน้น พื้นหลัง มุม ความหนาแน่น ขนาดข้อความ การเคลื่อนไหว และไทล์ กลับเป็นก่อนที่คุณจะเริ่มเปลี่ยน</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>การเปลี่ยนรูปลักษณ์มีผลทันที ปุ่มย้อนกลับจะคืนรูปลักษณ์เป็นก่อนที่คุณจะเริ่มเปลี่ยน</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>การเปลี่ยนรูปลักษณ์มีผลทันที ยังไม่มีอะไรให้ย้อนกลับ</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>ไม่มีอะไรให้ย้อนกลับ: รูปลักษณ์เหมือนกับก่อนการเปลี่ยนครั้งแรกของคุณ</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>เริ่มใหม่…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>เริ่มใหม่</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>เก็บไฟล์คีย์เก่าไว้ต่างหาก เพื่อให้คุณเพิ่มคีย์ได้อีกครั้ง</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>เริ่มใหม่ด้วยคีย์ใหม่หรือไม่</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>คีย์ AI และสิทธิ์ของ Portal AI Host ที่บันทึกไว้ในพีซีนี้จะใช้ที่นี่ไม่ได้อีก และคุณต้องเพิ่มใหม่ ทางลัดบนเดสก์ท็อป ในส่งไปที่ และในเมนูคลิกขวาอาจถามก่อนทำงาน
+
+ไฟล์เก่าจะถูกเปลี่ยนชื่อและเก็บไว้ ไม่มีการลบสิ่งใด</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>ตอนนี้คุณเพิ่มคีย์ได้อีกครั้งแล้ว ไฟล์เก่าถูกเก็บไว้ในชื่อ "{0}"</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>ไม่พบโฟลเดอร์คลังของคุณ</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal ค้นหาใน
+{0}
+
+เชื่อมต่อไดรฟ์อีกครั้งหรือนำโฟลเดอร์กลับมาที่เดิม แล้วลองใหม่ ไม่มีสิ่งใดถูกเปลี่ยนหรือลบ</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>ค้นหาโฟลเดอร์อีกครั้ง</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>เลือกโฟลเดอร์อื่น…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>เลือกโฟลเดอร์ที่มีคลังของคุณ</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>ใช้โฟลเดอร์นี้</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal จะใช้คลังใน
+{0}
+
+และเริ่มใหม่ การทำงานอัตโนมัติจะหยุดชั่วคราวจนกว่าคุณจะเปิดอีกครั้งในหน้าการทำงานอัตโนมัติ</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>ไม่มีคลังของ Automation Portal ใน
+{0}
+
+เลือกโฟลเดอร์ที่มีทางลัดของคุณ หรือเริ่มคลังใหม่</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>เริ่มคลังใหม่…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>เริ่มด้วยคลังว่าง คลังเก่ายังอยู่ที่เดิม</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>เริ่มคลังใหม่หรือไม่</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>คุณจะเริ่มด้วยคลังว่างใน
+{0}
+
+ทางลัด การทำงานอัตโนมัติ โฟลเดอร์ และข้อความลัดของคลังเก่าจะไม่แสดง คลังเก่าไม่ถูกเปลี่ยนหรือลบ คุณกลับไปใช้ได้ในการตั้งค่า</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>เริ่มคลังใหม่</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>ข้อความลัดนี้ถูกเปลี่ยนบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่นด้วย ข้อความของคุณถูกบันทึกแล้ว อีกเวอร์ชันหนึ่งอยู่ด้านล่าง และถูกเก็บไว้ใน "{0}"</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>เข้าใจแล้ว</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>ข้อความลัดนี้ถูกลบบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่น ข้อความของคุณยังอยู่ที่นี่ แต่ยังไม่ได้บันทึก</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>เพิ่มอีกครั้ง</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} ข้อความของคุณยังอยู่ที่นี่ แต่ยังไม่ได้บันทึก</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>บันทึกอีกครั้ง</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>ทิ้งข้อความของฉัน</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>ทิ้งสิ่งที่คุณพิมพ์และแสดงข้อความลัดที่บันทึกไว้</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>อีกเวอร์ชันหนึ่ง</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>การทำงานอัตโนมัตินี้ถูกเปลี่ยนในระหว่างนั้น</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>บนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่น ตอนนี้เป็น:
+
+{0}
+
+ของคุณคือ:
+
+{1}
+
+บันทึกของคุณหรือไม่ อีกเวอร์ชันหนึ่งจะถูกเก็บเป็นสำเนา</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>บันทึกของฉัน</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>การทำงานอัตโนมัตินี้ถูกลบในระหว่างนั้น</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>ถูกลบบนพีซีเครื่องอื่นหรือโดยโปรแกรมอื่น เพิ่มของคุณเป็นการทำงานอัตโนมัติใหม่หรือไม่</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>เพิ่มเป็นรายการใหม่</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>ใช้คีย์ล่าสุดที่ใช้ได้</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>นำคีย์จากก่อนการเปลี่ยนแปลงครั้งล่าสุดกลับมา ไฟล์ที่เปิดไม่ได้จะถูกเก็บไว้</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>คีย์ล่าสุดที่ใช้ได้กลับมาแล้ว อีกไฟล์หนึ่งถูกเก็บไว้ในชื่อ "{0}" หากคุณเพิ่งเปลี่ยนคีย์ใด ให้เพิ่มคีย์นั้นอีกครั้ง</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>บนพีซีที่ทำงาน ให้เชื่อมต่อเครือข่ายที่ทำงานก่อนแล้วลองอีกครั้ง: คีย์อาจยังเปิดได้ หากเปลี่ยนชื่อไฟล์เก่ากลับ ไฟล์จะใช้ได้เหมือนเดิม</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>ทางลัดนี้ถูกลบในระหว่างนั้น จึงไม่มีการเปลี่ยนแปลงใด ๆ</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>ยังเปิดคลังของคุณไม่ได้</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>ใช้คลังนี้</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>เปิดคลังในโฟลเดอร์ที่แสดงด้านบน</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>ลองอ่านการตั้งค่าของคุณอีกครั้ง</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>เปิดโฟลเดอร์การตั้งค่า</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>เปิดโฟลเดอร์ที่มี settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>หากยังเป็นอยู่: เปิดโฟลเดอร์การตั้งค่า ปิด Automation Portal เปลี่ยนชื่อ settings.json แล้วเริ่ม Automation Portal อีกครั้ง แอปจะเริ่มโดยไม่มีไฟล์นั้น คลังของคุณไม่เปลี่ยนแปลง</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>ใช้โฟลเดอร์นี้อยู่ดี</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>เปิดสิ่งที่อยู่ในโฟลเดอร์โดยไม่มีทางลัด</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>โฟลเดอร์นี้มีข้อความลัด การทำงานอัตโนมัติ หรือโฟลเดอร์ แต่ไม่มีทางลัด:
+{0}
+
+หากยังซิงค์อยู่ ให้ยกเลิกแล้วรอจนเสร็จ หากคุณไม่เคยมีทางลัด ก็ใช้ได้เลยตอนนี้</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}" {1}</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>ไม่ได้เปลี่ยนไฟล์ใด</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} และ{1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>สร้าง 1 ไฟล์</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>สร้าง {0} ไฟล์</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>ย้าย 1 ไฟล์</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>ย้าย {0} ไฟล์</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>เปลี่ยนชื่อ 1 ไฟล์</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>เปลี่ยนชื่อ {0} ไฟล์</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>ส่ง 1 ไฟล์ไปที่ถังขยะ</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>ส่ง {0} ไฟล์ไปที่ถังขยะ</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>ลบ 1 ไฟล์อย่างถาวร</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>ลบ {0} ไฟล์อย่างถาวร</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>แทนที่ 1 ไฟล์</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>แทนที่ {0} ไฟล์</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>เปลี่ยนแปลง 1 ไฟล์</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>เปลี่ยนแปลง {0} ไฟล์</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>เลิกทำแล้ว</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>เลิกทำการเปลี่ยนแปลงแล้ว</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>เลิกทำการเปลี่ยนแปลงทั้ง {0} รายการแล้ว</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>ไม่ได้เลิกทำสิ่งใด</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>เลิกทำ {0} จาก {1} การเปลี่ยนแปลง</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>ยังไม่ได้เลิกทำ:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…และอีก {0} รายการ ดูรายการทั้งหมดในรายละเอียด</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>วันนี้</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>เมื่อวาน</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>ย้ายไปที่ {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>ชื่อเดิม: {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>เปลี่ยนชื่อแล้ว</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>สร้างใน {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>ส่งไปที่ถังขยะ</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
 </root>

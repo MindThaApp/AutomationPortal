@@ -106,6 +106,14 @@ public sealed class DamagedFileBackupTests : IDisposable
         Assert.Equal(bytes, File.ReadAllBytes(file));
         store.Save("first");
         store.Save("second");
+        if (kind == "values")   // written back as it was, and the .bak stays while it is in there
+        {
+            Assert.Equal(good, File.ReadAllBytes(file + ".bak"));
+            using var now = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
+            using var was = System.Text.Json.JsonDocument.Parse(damaged);
+            Assert.True(System.Text.Json.JsonElement.DeepEquals(was.RootElement.GetProperty("a"), now.RootElement.GetProperty("a")));
+            return;
+        }
         Assert.Equal(good, File.ReadAllBytes(Assert.Single(KeptBackups(kind))));
         Assert.NotEmpty(FilesWith(kind, bytes));
     }
@@ -136,7 +144,7 @@ public sealed class DamagedFileBackupTests : IDisposable
     }
 
     private string[] KeptBackups(string kind) =>
-        Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!, Path.GetFileName(FileOf(kind)) + ".kept-backup-*");
+        Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!, Path.GetFileName(FileOf(kind)) + ".before-damage-*");
 
     private static FileStream Lock(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.None);
 
@@ -243,7 +251,7 @@ public sealed class DamagedFileBackupTests : IDisposable
         try { Open(kind).Dispose(); }
         finally { StoreDiagnostics.Error -= Listen; }
         var name = Path.GetFileName(Assert.Single(KeptBackups(kind)));
-        Assert.Contains(said, m => m.StartsWith(Path.GetFileName(FileOf(kind)), StringComparison.Ordinal) && m.EndsWith(name, StringComparison.Ordinal));
+        Assert.Contains(said, m => m.Contains(Path.GetFileName(FileOf(kind)), StringComparison.Ordinal) && m.Contains(name, StringComparison.Ordinal));
     }
 
     [Fact]
@@ -254,7 +262,7 @@ public sealed class DamagedFileBackupTests : IDisposable
         var keys = DamageWithGoodBackup("secrets");
         foreach (var kind in kinds.Append("secrets")) Open(kind).Dispose();
         var names = kinds.ToDictionary(k => k, k => Path.GetFileName(Assert.Single(KeptBackups(k))));
-        var stranger = Paths.RemindersFile + ".kept-backup-mine";
+        var stranger = Paths.RemindersFile + ".before-damage-mine";
         File.WriteAllText(stranger, "not the app's");
 
         var result = DataRemoval.BackupAndRemove(Paths, Path.Combine(_root, "docs"), new DateTime(2026, 12, 5));

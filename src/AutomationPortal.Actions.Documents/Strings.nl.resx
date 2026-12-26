@@ -865,7 +865,7 @@
     <value>{files} verwijderen</value>
   </data>
   <data name="DeleteFilesAction_Description" xml:space="preserve">
-    <value>Stuurt bestanden of mappen naar de prullenbak, waar je ze nog kunt terughalen. Zet "Permanent verwijderen" aan om de prullenbak over te slaan.</value>
+    <value>Stuurt bestanden of mappen naar de prullenbak, waar je ze nog kunt terughalen. Zet "Permanent verwijderen" aan om de prullenbak over te slaan. Als de prullenbak vol is, verwijdert Windows de oudste items permanent.</value>
   </data>
   <data name="DeleteFilesAction_OutputName" xml:space="preserve">
     <value>Verwijderde bestanden</value>
@@ -1201,7 +1201,7 @@
     <value>PDF's</value>
   </data>
   <data name="FileKindFilter_Label_Spreadsheets" xml:space="preserve">
-    <value>Spreadsheets</value>
+    <value>Rekenbladen</value>
   </data>
   <data name="FileKindFilter_Label_Presentations" xml:space="preserve">
     <value>Presentaties</value>
@@ -1258,7 +1258,7 @@
     <value>De nieuwe '{0}' in {1} naar de prullenbak sturen, als die niet is veranderd sinds de run. Zet de vorige zelf terug uit de prullenbak.</value>
   </data>
   <data name="FileUndo_Message_FromWentToThe" xml:space="preserve">
-    <value>'{0}' uit {1} is naar de prullenbak gegaan. Haal hem zelf daar terug.</value>
+    <value>'{0}' uit {1} is naar de prullenbak gegaan. Haal hem zelf daar terug, tenzij Windows hem heeft verwijderd om ruimte te maken.</value>
   </data>
   <data name="FileUndo_Message_InWasDeletedPermanently" xml:space="preserve">
     <value>'{0}' in {1} is permanent verwijderd en kan niet worden teruggehaald.</value>
@@ -2927,4 +2927,58 @@
   <data name="AskAiAboutFileAction_ApproveBody" xml:space="preserve"><value>De AI stelt de naam '{0}' voor in {1}. Er verandert niets tenzij u Uitvoeren kiest.</value></data>
   <data name="Transfer_Message_VerbSourceTarget" xml:space="preserve"><value>{0} {1} → {2}</value></data>
   <data name="DeleteFilesAction_Progress_AlreadyDeleted" xml:space="preserve"><value>{0} is al verwijderd</value></data>
+  <data name="Transfer_Message_OriginalChanged" xml:space="preserve">
+    <value>'{0}' is gekopieerd naar '{1}', maar het origineel in '{2}' is tijdens het verplaatsen gewijzigd of opnieuw opgeslagen en is daar gebleven. De kopie is de versie van daarvoor.</value>
+  </data>
+  <data name="Transfer_Progress_Checking" xml:space="preserve">
+    <value>Kopie van '{0}' controleren: {1}%</value>
+  </data>
+  <data name="Transfer_Message_StillThere" xml:space="preserve">
+    <value>Nog daar: {0}.</value>
+  </data>
+  <data name="Transfer_Message_StillThereMore" xml:space="preserve">
+    <value>Nog daar: {0} en nog {1}.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedPutBack" xml:space="preserve">
+    <value>Een vervanging is niet goed afgerond. De vorige versie van '{0}' in {1} heeft zijn naam terug.</value>
+  </data>
+  <data name="Transfer_Message_InterruptedKept" xml:space="preserve">
+    <value>Een vervanging is niet goed afgerond. De vorige versie van '{0}' in {1} staat nu in {2}.</value>
+  </data>
+  <data name="RecycleBin_Message_MoreThanItHolds" xml:space="preserve">
+    <value>Deze run heeft meer naar de prullenbak gestuurd dan erin past, dus Windows heeft de eerste items misschien al permanent verwijderd. Kijk nu in de prullenbak als je ze nog nodig hebt.</value>
+  </data>
+  <data name="DeleteFilesAction_Error_SomeWereLeft" xml:space="preserve">
+    <value>Van {0} van de {1} items is niet bevestigd dat ze in de prullenbak staan:</value>
+  </data>
+  <data name="FileUndo_Message_InTheBinItIsCalled" xml:space="preserve">
+    <value>In de prullenbak heet het '{0}'. Zet het terug en wijzig de naam daarna in '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_OriginalGone" xml:space="preserve">
+    <value>'{0}' is gekopieerd naar '{1}'. Het origineel is tijdens het verplaatsen hernoemd, verplaatst of verwijderd en staat dus niet meer in '{2}'.</value>
+  </data>
+  <data name="Transfer_Message_MovedButLinksStayed" xml:space="preserve">
+    <value>'{0}' is verplaatst naar '{1}'. Koppelingen worden niet verplaatst en zijn in '{2}' gebleven.</value>
+  </data>
+  <data name="Transfer_Message_MovedButEmptyFoldersStayed" xml:space="preserve">
+    <value>'{0}' is verplaatst naar '{1}'. In '{2}' staan alleen nog lege mappen; een ervan is misschien open in een ander programma.</value>
+  </data>
+  <data name="Transfer_Message_AlreadyMovedRest" xml:space="preserve">
+    <value>Deze run heeft '{0}' al naar '{1}' verplaatst. Wat moest blijven, is gelaten waar het is.</value>
+  </data>
+  <data name="Transfer_Message_RestPutBeside" xml:space="preserve">
+    <value>'{0}' is alleen wat van een eerdere verplaatsing is overgebleven en vervangt de volledige map dus niet. Het komt ernaast als '{1}'.</value>
+  </data>
+  <data name="Transfer_Message_EarlierStillTemporary" xml:space="preserve">
+    <value>De vorige versie van '{0}' in {1} heeft nog een tijdelijke naam omdat een ander programma die open heeft. Die staat in {2}.</value>
+  </data>
+  <data name="Transfer_Message_PartCopyLeft" xml:space="preserve">
+    <value>Een kopie is niet afgemaakt en is misschien onvolledig. Die staat in {0}. Verwijder die zelf als je die niet nodig hebt.</value>
+  </data>
+  <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve">
+    <value>De run is geannuleerd voordat er nog {0} aan de beurt waren.</value>
+  </data>
+  <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
+    <value>'{0}' is maar deels uit {1} verplaatst. Items die daar zijn gebleven: {2}. Zet de rest zelf terug als je dat wilt.</value>
+  </data>
 </root>

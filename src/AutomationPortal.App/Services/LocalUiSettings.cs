@@ -23,6 +23,9 @@ public sealed class LocalUiSettingsData
     public bool PlayRunSounds { get; set; }
     /// <summary>Store ids of the add-ons last seen as owned (Plus, Pro, the upgrade). Null until the Store has been read once.</summary>
     public List<string>? OwnedAddOns { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+    internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
 }
 
 public sealed class SavedWindow
@@ -40,39 +43,14 @@ public sealed class SavedWindow
 /// </summary>
 public sealed class LocalUiSettings
 {
-    private readonly string _file;
+    private readonly GuardedJsonFile<LocalUiSettingsData> _file;
     private readonly object _gate = new();
     private LocalUiSettingsData _data = new();
-    private enum FileState { Usable, CantOpen, NotCopied }
-    /// <summary>Unless it is Usable, app-ui.json must not be written: it can't be opened, or is damaged and has no copy yet.</summary>
-    private FileState _state;
 
     public LocalUiSettings(AutomationPortalPaths paths)
     {
-        _file = Path.Combine(paths.RoamingRoot, "app-ui.json");
-        var r = StoreFile.ReadText(_file);
-        if (r.Status == StoreReadStatus.Unreadable) { _state = FileState.CantOpen; AppLog.Write("app-ui.json can't be opened, so it isn't written until it can: " + r.Error); }
-        else if (r.Status == StoreReadStatus.Ok) Take(r.Text!);
-    }
-
-    /// <summary>Uses what the file holds. A damaged one is copied first; what is in memory stays then.</summary>
-    private void Take(string text)
-    {
-        _state = FileState.Usable;
-        try { _data = AutomationPortalJson.Deserialize<LocalUiSettingsData>(text) ?? new(); }
-        catch (Exception ex) when (ex is System.Text.Json.JsonException or InvalidOperationException)
-        {
-            if (!StoreFile.Quarantine(_file)) _state = FileState.NotCopied;
-            AppLog.Write("app-ui.json is damaged. " + (_state == FileState.Usable ? "A copy was kept next to it: " : "It couldn't be copied, so it isn't written: ") + ex.Message);
-        }
-    }
-
-    /// <summary>Tries once, without waiting, because this comes with every change. What the file holds then replaces what is in memory.</summary>
-    private void TryAgain()
-    {
-        try { Take(File.ReadAllText(_file)); }
-        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { _state = FileState.Usable; }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        _file = new GuardedJsonFile<LocalUiSettingsData>(Path.Combine(paths.RoamingRoot, "app-ui.json"));
+        _data = _file.Read();
     }
 
     /// <summary>
@@ -111,10 +89,9 @@ public sealed class LocalUiSettings
     {
         lock (_gate)
         {
-            if (_state != FileState.Usable) TryAgain();
-            change(_data);
-            if (_state == FileState.Usable) try { AtomicFile.WriteAllText(_file, AutomationPortalJson.Serialize(_data, indented: true)); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            // What is in the file now is changed and taken over. When it can't be read or saved, the change lasts for this session only (the store says why).
+            try { _file.Update(d => { change(d); _data = d; }); }
+            catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException) { if (_file.LoadError is not null) change(_data); }
         }
         Changed?.Invoke(this, EventArgs.Empty);
     }

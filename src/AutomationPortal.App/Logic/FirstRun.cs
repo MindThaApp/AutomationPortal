@@ -8,10 +8,10 @@ public static class FirstRun
 {
     /// <summary>
     /// Only on a normal first start: not started in the background, not with a throwaway data root (tests, demos),
-    /// not when a developer window was asked for, and not for someone who already has shortcuts (an upgrade).
+    /// not when a developer window was asked for, and not for someone who already has shortcuts (an upgrade) or whose settings couldn't be read.
     /// </summary>
     public static bool ShouldShowWelcome(AppSettings settings, bool background, bool customDataRoot, bool showRequested, int shortcutCount) =>
-        !settings.WelcomeShown && !background && !customDataRoot && !showRequested && shortcutCount == 0;
+        !settings.WelcomeShown && settings.LibraryUnknown == SettingsLoadProblem.None && !background && !customDataRoot && !showRequested && shortcutCount == 0;
 
     private static readonly string[] Preferred = { "weather-now", "quick-note", "good-morning", "unit-converter", "end-of-day", "copy-as-plain-text" };
 

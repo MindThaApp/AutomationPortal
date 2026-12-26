@@ -1,4 +1,30 @@
 # Small UI Automation helpers for driving the running app from PowerShell (dot-source this file).
+#
+# WARNING: the click helpers below move the real mouse pointer (SetCursorPos + mouse_event) and bring windows to the
+# front (SetForegroundWindow). They must NEVER run on the owner's interactive desktop. This file therefore refuses to
+# load unless the process runs on a non-interactive desktop (a hidden desktop created for the test) or the owner has
+# set PORTAL_ALLOW_REAL_INPUT=1 in this process. Only the owner sets that variable, never an automated run.
+# Prefer the UI Automation patterns (Invoke-El, ExpandCollapse, Toggle, Value) over pointer clicks: Click-El already
+# tries the Invoke pattern first for left clicks.
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class DesktopGuard {
+    [DllImport("user32.dll")] static extern IntPtr GetThreadDesktop(uint threadId);
+    [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    static extern bool GetUserObjectInformationW(IntPtr h, int index, StringBuilder buf, int len, out int needed);
+    public static string DesktopName() {
+        var sb = new StringBuilder(256); int n;
+        return GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()), 2, sb, sb.Capacity * 2, out n) ? sb.ToString() : "";
+    }
+}
+'@
+$script:DesktopName = [DesktopGuard]::DesktopName()
+if ($env:PORTAL_ALLOW_REAL_INPUT -ne '1' -and $script:DesktopName -in @('Default', '')) {
+    throw "uia-helpers.ps1 refused to load: it moves the real mouse and takes the foreground, and this process is on the interactive desktop ('$($script:DesktopName)'). Run it on a hidden desktop, or let the owner set PORTAL_ALLOW_REAL_INPUT=1."
+}
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
 Add-Type @'
 using System.Runtime.InteropServices;
@@ -30,6 +56,10 @@ function Find-El($root, [string]$Name, [string]$Type = $null, [int]$Index = 0) {
 }
 
 function Click-El($el, [switch]$Right) {
+    if (-not $Right) {
+        $pat = $null
+        if ($el.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pat)) { $pat.Invoke(); return }
+    }
     $r = $el.Current.BoundingRectangle
     $x = [int]($r.X + $r.Width / 2); $y = [int]($r.Y + $r.Height / 2)
     if ($Right) { [Mouse]::RightClick($x, $y) } else { [Mouse]::Click($x, $y) }

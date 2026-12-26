@@ -27,6 +27,7 @@ public sealed class LaunchTokens
         lock (_gate)
         {
             if (_key is not null) return _key;
+            // Throws while the saved keys can't be read: making a new key then would cut off every entry made with the old one.
             var stored = _secrets.Get(SecretName);
             if (stored is not null)
             {

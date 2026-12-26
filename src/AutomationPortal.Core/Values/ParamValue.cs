@@ -20,6 +20,9 @@ public enum ConditionMatch { All, Any }
 [JsonConverter(typeof(ParamValueConverterFactory))]
 public abstract record ParamValue
 {
+    /// <summary>Fields of the stored value this version doesn't know, written back as they were.</summary>
+    internal ExtraFields? Extra { get; init; }
+
     // ---- fluent factories -------------------------------------------------------------------
 
     /// <summary>Text template. Parts may be strings or <see cref="VarRef"/>s: <c>ParamValue.Text("Hi ", VarRef.Output(uid), "!")</c>.</summary>
@@ -230,7 +233,7 @@ internal sealed class ParamValueConverterFactory : JsonConverterFactory
 /// </summary>
 internal static class DamagedValue
 {
-    public static bool Is(Exception ex) => ex is KeyNotFoundException or FormatException or ArgumentException or InvalidOperationException;
+    public static bool Is(Exception ex) => ex is KeyNotFoundException or FormatException or ArgumentException or InvalidOperationException or OverflowException;
     public static JsonException Error(Exception ex) => new($"A value is incomplete or can't be read ({ex.GetType().Name}).");
 }
 
@@ -243,6 +246,19 @@ internal sealed class ParamValueConverter : JsonConverter<ParamValue>
         catch (Exception ex) when (DamagedValue.Is(ex)) { throw DamagedValue.Error(ex); }
     }
 
+    private static string[] KnownFields(string tag) => tag switch
+    {
+        "text" => new[] { "t", "parts" },
+        "var" => new[] { "t", "ref" },
+        "list" or "dict" => new[] { "t", "items" },
+        "ask" => new[] { "t" },
+        "conds" => new[] { "t", "match", "items" },
+        "duration" => new[] { "t", "seconds" },
+        "file" => new[] { "t", "path" },
+        "app" => new[] { "t", "id", "name" },
+        _ => new[] { "t", "v" },
+    };
+
     private static string? Str(JsonElement e, string name) =>
         e.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;
 
@@ -250,6 +266,12 @@ internal sealed class ParamValueConverter : JsonConverter<ParamValue>
     {
         if (e.ValueKind != JsonValueKind.Object || Str(e, "t") is not { } tag)
             throw new JsonException("A parameter value needs a \"t\" type tag.");
+        var value = ParseKnown(tag, e, options);
+        return ExtraFields.Of(e, KnownFields(tag)) is { } extra ? value with { Extra = extra } : value;
+    }
+
+    private static ParamValue ParseKnown(string tag, JsonElement e, JsonSerializerOptions options)
+    {
         switch (tag)
         {
             case "text":
@@ -361,6 +383,7 @@ internal sealed class ParamValueConverter : JsonConverter<ParamValue>
                 break;
             default: throw new JsonException($"Can't save a value of type {value.GetType().Name}.");
         }
+        value.Extra?.WriteTo(w);
         w.WriteEndObject();
     }
 }

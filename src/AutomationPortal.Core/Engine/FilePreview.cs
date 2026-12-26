@@ -386,22 +386,8 @@ public sealed class PreviewPicks
 /// </summary>
 public static class FilePreview
 {
-    /// <summary>Actions that only read and so run for real in a preview. Anything not listed here and without a planner is not run.</summary>
-    public static IReadOnlySet<string> ReadOnlyActionIds { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-    {
-        "file.getFolder", "file.get", "file.contents", "file.filter", "file.find", "file.details", "file.selected", "file.hash",
-        "file.compare", "file.readText", "img.details", "pdf.details", "pdf.text", "sheet.read",
-        "content.count", "content.dict", "content.list", "content.number", "content.text",
-        "date.adjust", "date.between", "date.current", "date.date", "date.format", "date.parse",
-        "dict.fromInput", "dict.getValue", "dict.setValue", "dict.toJson",
-        "list.filter", "list.getItem", "list.sort", "list.unique",
-        "num.calculate", "num.convertUnits", "num.expression", "num.format", "num.round", "num.stats",
-        "text.case", "text.cleanup", "text.combine", "text.encode", "text.find", "text.fromInput", "text.getPart", "text.hash",
-        "text.replace", "text.split",
-        "var.get", "var.set", "var.add", "var.loadValue",
-        "app.list", "app.isRunning", "win.list",
-        FlowIds.Stop, FlowIds.Output, FlowIds.Nothing,
-    };
+    /// <summary>Actions that run for real in a preview (they only read, or only shape the flow). Derived from <see cref="PeekClassification"/>, the one table; anything not listed there is not run.</summary>
+    public static IReadOnlySet<string> ReadOnlyActionIds => PeekClassification.RunsForRealIds;
 
     /// <summary>Steps that don't touch files and are simply left out of a preview (shown as "skipped").</summary>
     public static bool DoesNotChangeFiles(string actionId) =>

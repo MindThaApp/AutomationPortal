@@ -256,14 +256,14 @@
   <data name="WhenSummary_WhenAUSBDevice" xml:space="preserve"><value>When a USB device is plugged in</value></data>
   <data name="WhenSummary_OrAnyDeviceThat" xml:space="preserve"><value>Or any device that connects</value></data>
   <data name="MainWindow_AllShortcuts" xml:space="preserve"><value>All Shortcuts</value></data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automations (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Gallery (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automations (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Gallery (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Create a new folder</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Command · organize shortcuts in the sidebar</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Command · organize shortcuts into folders</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Command · record clicks and typing into steps</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Run History (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippets (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Snippets (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Show all shortcuts. Drag a shortcut here to remove it from folders.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Drag a shortcut here to move it into this folder.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Show pinned shortcuts. Drag a shortcut here to pin it.</value></data>
@@ -1164,8 +1164,8 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 pinned shortcut is running.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Shift+Enter peek      Esc close</value></data>
   <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
   <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
   <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
@@ -1248,4 +1248,349 @@
     <value>Remove this shortcut permanently. This can't be undone.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>No shortcuts or commands are available yet.</value></data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve"><value>moved to {0} in part, stayed behind: {1}</value></data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve"><value>moved a folder in part</value></data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve"><value>moved {0} folders in part</value></data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve"><value>couldn't confirm 1 file in the Recycle Bin</value></data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve"><value>couldn't confirm {0} files in the Recycle Bin</value></data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve"><value>stopped waiting for 1 file to reach the Recycle Bin</value></data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve"><value>stopped waiting for {0} files to reach the Recycle Bin</value></data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve"><value>Shelf</value></data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve"><value>All</value></data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve"><value>Shortcuts you pinned (Ctrl+1)</value></data>
+  <data name="Launchpad_Tip_All" xml:space="preserve"><value>Every shortcut (Ctrl+2)</value></data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve"><value>Short codes that type longer text for you (Ctrl+3)</value></data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve"><value>Ready-made shortcuts to add (Ctrl+4)</value></data>
+  <data name="Launchpad_Status_Name" xml:space="preserve"><value>Status</value></data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve"><value>Reading your shortcuts…</value></data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve"><value>No snippets yet.</value></data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve"><value>{0} snippets</value></data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve"><value>Ready-made shortcuts. Add puts one in your library.</value></data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve"><value>Showing matches for “{0}”.</value></data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve"><value>No shortcuts yet. Start with a ready-made one.</value></data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve"><value>Nothing is pinned. Pin a shortcut from its menu.</value></data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve"><value>{0} is selected. Enter runs it, Ctrl+E edits it.</value></data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve"><value>Click a shortcut to select it. Enter runs it, Ctrl+E edits it.</value></data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve"><value>Describe it needs AI. Set up AI first.</value></data>
+  <data name="Launchpad_Family_Files" xml:space="preserve"><value>Files</value></data>
+  <data name="Launchpad_Family_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve"><value>PC &amp; apps</value></data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve"><value>Files and documents: this shortcut creates or changes files.</value></data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve"><value>Text and clipboard: this shortcut works on text and the clipboard.</value></data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve"><value>PC, apps and web: this shortcut controls your PC, apps or the web.</value></data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve"><value>Ask, run or describe…</value></data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve"><value>Type to find a shortcut, run it, or describe a new one (Ctrl+F). Ctrl+K opens the command palette.</value></data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve"><value>Describe it: {0}</value></data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve"><value>Describe it (needs AI set up): {0}</value></data>
+  <data name="DayStream_Name" xml:space="preserve"><value>Day stream</value></data>
+  <data name="DayStream_Close_Name" xml:space="preserve"><value>Close the day stream</value></data>
+  <data name="DayStream_Close_Tip" xml:space="preserve"><value>Close the day stream (Esc)</value></data>
+  <data name="DayStream_Status_Name" xml:space="preserve"><value>Day stream status</value></data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve"><value>Why the run history couldn't be read</value></data>
+  <data name="DayStream_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve"><value>Copy what went wrong, to paste into feedback</value></data>
+  <data name="DayStream_Events" xml:space="preserve"><value>When something happens</value></data>
+  <data name="DayStream_Status_Loading" xml:space="preserve"><value>Reading today's runs…</value></data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve"><value>Reading this day's runs…</value></data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve"><value>Run history couldn't be read, so past runs aren't shown. Automations still run.</value></data>
+  <data name="DayStream_Status_Both" xml:space="preserve"><value>{0} ran today · {1} still to come</value></data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve"><value>{0} ran today · nothing else scheduled</value></data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve"><value>{0} ran on {1}</value></data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve"><value>Nothing has run today · {0} still to come</value></data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve"><value>{0} scheduled on {1}</value></data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve"><value>Nothing has run yet. Each run shows here with what it did.</value></data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve"><value>Nothing ran today and nothing else is scheduled.</value></data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve"><value>Nothing ran on {0}</value></data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve"><value>Nothing is scheduled on {0}</value></data>
+  <data name="DayStream_Status_Paused" xml:space="preserve"><value>{0}. Scheduled automations won't run until you resume.</value></data>
+  <data name="DayStream_Empty_Today" xml:space="preserve"><value>Nothing scheduled today</value></data>
+  <data name="DayStream_Back_Name" xml:space="preserve"><value>Previous day</value></data>
+  <data name="DayStream_Forward_Name" xml:space="preserve"><value>Next day</value></data>
+  <data name="DayStream_Back_Tip" xml:space="preserve"><value>Previous day (Alt+Left)</value></data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve"><value>The stream goes back 7 days. All history has every run.</value></data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve"><value>Next day (Alt+Right)</value></data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve"><value>The stream looks 7 days ahead</value></data>
+  <data name="DayStream_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="DayStream_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="DayStream_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="DayStream_Action_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve"><value>Read the run history again</value></data>
+  <data name="DayStream_Action_New" xml:space="preserve"><value>New automation</value></data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve"><value>Choose a shortcut and when it runs by itself</value></data>
+  <data name="DayStream_Action_History" xml:space="preserve"><value>All history</value></data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve"><value>Open every run, with filters</value></data>
+  <data name="DayStream_Action_Automations" xml:space="preserve"><value>Automations</value></data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve"><value>See and change every automation</value></data>
+  <data name="DayStream_Action_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve"><value>Let automations run by themselves again</value></data>
+  <data name="DayStream_Action_Open" xml:space="preserve"><value>Open day</value></data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve"><value>Open the day stream: what ran today and what comes next</value></data>
+  <data name="DayStream_Rail_Name" xml:space="preserve"><value>Day stream: {0}</value></data>
+  <data name="DayStream_Now" xml:space="preserve"><value>Now {0}</value></data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve"><value>Now</value></data>
+  <data name="DayStream_Ran" xml:space="preserve"><value>Ran</value></data>
+  <data name="DayStream_DidntFinish" xml:space="preserve"><value>Didn't finish</value></data>
+  <data name="DayStream_YouStopped" xml:space="preserve"><value>You stopped it</value></data>
+  <data name="DayStream_StoppedItself" xml:space="preserve"><value>Stopped itself</value></data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve"><value>ask me first</value></data>
+  <data name="DayStream_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve"><value>Put back the files this run changed. Nothing is overwritten.</value></data>
+  <data name="DayStream_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="DayStream_Details_Tip" xml:space="preserve"><value>Open this run in Run History: every step and what it did</value></data>
+  <data name="DayStream_RunAgain" xml:space="preserve"><value>Run again</value></data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve"><value>Copy a short summary of this run</value></data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve"><value>{0}, {1} at {2}</value></data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve"><value>{0} at {1}, {2}</value></data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve"><value>Change when it runs</value></data>
+  <data name="DayStream_EventsOn" xml:space="preserve"><value>{0} on</value></data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve"><value>Automation for {0}</value></data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve"><value>Turn this automation on or off</value></data>
+  <data name="SettingsPage_TileSize" xml:space="preserve"><value>Tile size</value></data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve"><value>How big shortcut tiles are on the launchpad</value></data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve"><value>Tile size</value></data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve"><value>Small</value></data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve"><value>Large</value></data>
+  <data name="SettingsPage_TileColour" xml:space="preserve"><value>Colour tiles by</value></data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve"><value>Family shows what a shortcut touches: files, text or your PC</value></data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve"><value>Colour tiles by</value></data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve"><value>Family</value></data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve"><value>My colours</value></data>
+  <data name="Schedule_Name" xml:space="preserve"><value>Schedule a shortcut</value></data>
+  <data name="Schedule_Title" xml:space="preserve"><value>Schedule {0}</value></data>
+  <data name="Schedule_Status_Name" xml:space="preserve"><value>Schedule status</value></data>
+  <data name="Schedule_Close_Name" xml:space="preserve"><value>Close</value></data>
+  <data name="Schedule_Close_Tip" xml:space="preserve"><value>Close without scheduling</value></data>
+  <data name="Schedule_Time_Name" xml:space="preserve"><value>Time of day</value></data>
+  <data name="Schedule_Time_Tip" xml:space="preserve"><value>Type the time of day in 24-hour form, like 09:30</value></data>
+  <data name="Schedule_Repeat" xml:space="preserve"><value>Every day</value></data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve"><value>Run it every day at this time. Off: it runs once, then switches itself off</value></data>
+  <data name="Schedule_More" xml:space="preserve"><value>More options</value></data>
+  <data name="Schedule_More_Tip" xml:space="preserve"><value>Open the full automation sheet with this shortcut and time filled in</value></data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve"><value>Create the automation; it appears in the day stream</value></data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve"><value>Next hour</value></data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve"><value>Use the next full hour today</value></data>
+  <data name="Schedule_Action_Today" xml:space="preserve"><value>Use today</value></data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve"><value>Go to today and start again</value></data>
+  <data name="Schedule_Action_Open" xml:space="preserve"><value>Open it</value></data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve"><value>Open the automation that already runs this shortcut at that time</value></data>
+  <data name="Schedule_Action_Plans" xml:space="preserve"><value>See plans</value></data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve"><value>Your plan has no room for another automation; see how to add more</value></data>
+  <data name="Schedule_Status_Missing" xml:space="preserve"><value>That shortcut is no longer in your library, so it can't be scheduled.</value></data>
+  <data name="Schedule_Status_Paused" xml:space="preserve"><value>{0}. A new schedule wouldn't run until you resume automations.</value></data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve"><value>Your plan has no room for another automation.</value></data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve"><value>{0} is over, so nothing can be scheduled on it.</value></data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve"><value>That isn't a time of day. Type it like 09:30.</value></data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve"><value>{0} has already passed today. Pick a later time.</value></data>
+  <data name="Schedule_Status_Already" xml:space="preserve"><value>{0} is already scheduled at {1}.</value></data>
+  <data name="Schedule_Status_Daily" xml:space="preserve"><value>{0} will run every day at {1}.</value></data>
+  <data name="Schedule_Status_Once" xml:space="preserve"><value>{0} will run once, on {1} at {2}.</value></data>
+  <data name="Schedule_Error" xml:space="preserve"><value>Couldn't schedule it: {0}</value></data>
+  <data name="Schedule_Menu" xml:space="preserve"><value>Schedule…</value></data>
+  <data name="Schedule_Drop" xml:space="preserve"><value>Drop to schedule</value></data>
+  <data name="Peek_Menu" xml:space="preserve"><value>Peek</value></data>
+  <data name="Peek_Tip" xml:space="preserve"><value>See what it would do, step by step, without changing anything (Space)</value></data>
+  <data name="Peek_Title" xml:space="preserve"><value>Peek: {0}</value></data>
+  <data name="Peek_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Peek_Close_Tip" xml:space="preserve"><value>Close Peek (Esc). Nothing has been changed</value></data>
+  <data name="Peek_Status_Name" xml:space="preserve"><value>Peek status</value></data>
+  <data name="Peek_StepsList_Name" xml:space="preserve"><value>Steps Peek looked at</value></data>
+  <data name="Peek_Details_Name" xml:space="preserve"><value>What went wrong</value></data>
+  <data name="Peek_StepName" xml:space="preserve"><value>Step {0}: {1}</value></data>
+  <data name="Peek_Status_Previewing" xml:space="preserve"><value>Peeking at {0}. Nothing is changed while Peek looks.</value></data>
+  <data name="Peek_Status_Ready" xml:space="preserve"><value>Peek is done: {0} would change. Nothing has been changed.</value></data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve"><value>Peek is done: no files would change right now. Nothing has been changed.</value></data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve"><value>Peek is done, but {0} can't be previewed, so this may not be everything it does. Nothing has been changed.</value></data>
+  <data name="Peek_Status_Empty" xml:space="preserve"><value>{0} has no steps yet, so there is nothing to peek at.</value></data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve"><value>{0} stops when it has nothing to work on, so Peek had nothing to look at. Drop files on its tile to run it on them.</value></data>
+  <data name="Peek_Status_Failed" xml:space="preserve"><value>Peek stopped at step {0}, "{1}": {2} Nothing has been changed.</value></data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve"><value>Peek stopped: {0} Nothing has been changed.</value></data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve"><value>Peek was stopped before it finished. Nothing has been changed.</value></data>
+  <data name="Peek_Status_Changed" xml:space="preserve"><value>{0} was edited after this peek, so it may be out of date. Peek again before you run it.</value></data>
+  <data name="Peek_Status_Gone" xml:space="preserve"><value>This shortcut was deleted, so there is nothing to peek at or run.</value></data>
+  <data name="Peek_Status_Running" xml:space="preserve"><value>{0} is running now. Wait for it to finish before you run it again.</value></data>
+  <data name="Peek_Items_One" xml:space="preserve"><value>1 item</value></data>
+  <data name="Peek_Items_Many" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Peek_Steps_One" xml:space="preserve"><value>1 step</value></data>
+  <data name="Peek_Steps_Many" xml:space="preserve"><value>{0} steps</value></data>
+  <data name="Peek_RunForReal" xml:space="preserve"><value>Run for real</value></data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve"><value>Run the shortcut now, on the same files Peek looked at</value></data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve"><value>Run the shortcut now. The steps Peek couldn't preview run for real too</value></data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve"><value>Run the shortcut now. Peek stopped at a step, so the real run may stop there too</value></data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve"><value>Wait for Peek to finish</value></data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve"><value>The shortcut was edited after this peek. Peek again first</value></data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve"><value>It is running now. Wait for it to finish</value></data>
+  <data name="Peek_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Peek_Stop_Tip" xml:space="preserve"><value>Stop peeking. Nothing has been changed</value></data>
+  <data name="Peek_Again" xml:space="preserve"><value>Peek again</value></data>
+  <data name="Peek_Again_Tip" xml:space="preserve"><value>Look again at what it would do right now</value></data>
+  <data name="Peek_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Peek_Edit_Tip" xml:space="preserve"><value>Open the shortcut in the editor</value></data>
+  <data name="Peek_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve"><value>Copy what Peek found and what went wrong, to paste into a message</value></data>
+  <data name="Peek_Kind_Reads" xml:space="preserve"><value>Only reads: ran to see what it finds</value></data>
+  <data name="Peek_Kind_Found" xml:space="preserve"><value>Only reads: found {0}</value></data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve"><value>Would change nothing here right now</value></data>
+  <data name="Peek_Kind_Changes" xml:space="preserve"><value>Would do this (not done):</value></data>
+  <data name="Peek_Kind_Flow" xml:space="preserve"><value>Decides what happens next</value></data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve"><value>Checks a condition: it is true now</value></data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve"><value>Checks a condition: it is false now</value></data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve"><value>Not run in Peek: {0}</value></data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve"><value>Can't preview this step: {0}. Peek didn't run it.</value></data>
+  <data name="Peek_Kind_Failed" xml:space="preserve"><value>Would fail: {0}</value></data>
+  <data name="Peek_Kind_Times" xml:space="preserve"><value>reached {0} times</value></data>
+  <data name="Peek_More" xml:space="preserve"><value>…and {0} more</value></data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve"><value>it asks you to choose</value></data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve"><value>it shows a message or asks you something</value></data>
+  <data name="Peek_Reason_Opens" xml:space="preserve"><value>it opens or arranges apps, windows or pages</value></data>
+  <data name="Peek_Reason_Media" xml:space="preserve"><value>it plays or controls sound and media</value></data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve"><value>it clicks and types in other apps</value></data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve"><value>it uses the internet or an online service</value></data>
+  <data name="Peek_Reason_Sends" xml:space="preserve"><value>it sends or saves something outside this app</value></data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve"><value>it changes the clipboard</value></data>
+  <data name="Peek_Reason_Settings" xml:space="preserve"><value>it changes a setting on this PC</value></data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve"><value>it changes files in a way that can't be worked out in advance</value></data>
+  <data name="Peek_Reason_Outside" xml:space="preserve"><value>it reaches outside the shortcut</value></data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>More pages: Automations and Run History</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>No folders yet. Create one to group your shortcuts, then drag a shortcut onto it to move it in.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Current page</value>
+  </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>These settings were saved by a newer version of Automation Portal. This version left the file untouched, kept a copy, and is using default settings. Changes you make now last only until you close the app.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>The settings file can't be read right now. Default settings are used and your file is left untouched. Changes you make now last only until you close the app.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>The settings file was damaged. A copy was kept next to it and default settings are used.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Copy the technical details of this problem so you can paste them into a message</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Revert appearance changes</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Revert changes</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Revert the appearance to how it was before your changes</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Puts theme, accent, background, corners, density, text size, motion and tiles back to how they were before you started changing them</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Appearance changes apply at once. Revert puts back how it looked before you started changing it.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Appearance changes apply at once. There is nothing to revert yet.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nothing to revert: the appearance is the same as before your first change</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Start again…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Start again</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Puts the old file of saved keys aside, so you can add your keys again</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Start again with new keys?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>The AI keys and the Portal AI Host permission saved on this PC stop working here, and you need to add them again. Shortcuts on the desktop, in Send to and in the right-click menu may ask before they run.
+
+The old file is renamed and kept. Nothing is deleted.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>You can add your keys again now. The old file was kept as "{0}".</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Your library folder wasn't found</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal looked in
+{0}
+
+Reconnect the drive or put the folder back, then try again. Nothing was changed or deleted.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Looks for the folder again</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Choose another folder…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Choose the folder that holds your library</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Use this folder</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal will use the library in
+{0}
+
+and restart. Automations stay paused until you turn them back on in Automations.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>There is no Automation Portal library in
+{0}
+
+Choose the folder that holds your shortcuts, or start a new library.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Start a new library…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Starts with an empty library. The old one stays where it is</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Start a new library?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>You start with an empty library in
+{0}
+
+Shortcuts, automations, folders and snippets of the old library won't be shown. The old library isn't changed or deleted. You can go back to it in Settings.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Start a new library</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>This snippet was also changed on another PC or by another program. Your text is saved. The other version is below, and it was kept in "{0}".</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Got it</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>This snippet was deleted on another PC or by another program. Your text is still here, but it isn't saved.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Add it again</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Your text is still here, but it isn't saved.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Discard my text</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Drops what you typed and shows the saved snippets</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>The other version</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>This automation was changed meanwhile</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>On another PC or by another program it is now:
+
+{0}
+
+Yours is:
+
+{1}
+
+Save yours? The other version is kept as a copy.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Save mine</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>This automation was deleted meanwhile</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>It was deleted on another PC or by another program. Add yours as a new automation?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Add as new</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Use the last good keys</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Brings back the keys from before the last change. The file that can't be opened is kept</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>The last good keys are back. The other file was kept as "{0}". If you changed a key last, add it again.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>On a work PC, connect to the work network and try again first: the keys may still open. If you rename the old file back, it works as before.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>This shortcut was deleted meanwhile, so nothing was changed.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Your library can't be opened yet</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Use this library</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Opens the library in the folder shown above</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Tries to read your settings again</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Open settings folder</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Opens the folder with settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>If this doesn't go away: open the settings folder, close Automation Portal, rename settings.json and start Automation Portal again. It then starts without that file. Your library isn't changed.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Use this folder anyway</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Opens what is in the folder, without shortcuts</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>This folder has snippets, automations or folders in it, but no shortcuts:
+{0}
+
+If it is still syncing, cancel and wait until that is done. If you had no shortcuts, you can use it now.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>"{0}" {1}.</value><comment>Result bar title after a run. {0} = shortcut name; {1} = what the run did, a phrase such as 'moved 3 files'</comment></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>didn't change any files</value><comment>What a run did, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value><comment>Joins phrases of a list except the last. {0} = the list so far; {1} = the next phrase</comment></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} and {1}</value><comment>Joins the last phrase of a list. {0} = the list so far; {1} = the last phrase</comment></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>made 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>made {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>moved 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>moved {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>renamed 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>renamed {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>sent 1 file to the Recycle Bin</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>sent {0} files to the Recycle Bin</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>deleted 1 file for good</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>deleted {0} files for good</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>replaced 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>replaced {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>changed 1 file</value><comment>What a run did with one file, a phrase after the shortcut name</comment></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>changed {0} files</value><comment>What a run did with several files, a phrase after the shortcut name. {0} = how many</comment></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Undone</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>The change was put back.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>All {0} changes were put back.</value><comment>{0} = how many changes</comment></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Nothing was put back</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Put back {0} of {1} changes</value><comment>{0} = how many were put back; {1} = how many changes in all</comment></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Not put back:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…and {0} more. See details for the full list.</value><comment>{0} = how many more items</comment></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>moved to {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>renamed from {0}</value><comment>Run History file row. {0} = the old name</comment></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>renamed from its old name</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>created in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>sent to the Recycle Bin</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>deleted</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>replaced in {0}</value><comment>Run History file row. {0} = folder</comment></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>changed in {0}</value><comment>Run History file row. {0} = folder</comment></data>
 </root>

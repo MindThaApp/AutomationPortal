@@ -67,6 +67,37 @@ public sealed partial class AppHost
         };
     }
 
+    private readonly object _lookGate = new();
+    private readonly long _settingsSince = Environment.TickCount64;
+    /// <summary>True once the settings have stayed unreadable for a minute, or after the person tried again: waiting alone doesn't seem to help.</summary>
+    internal bool SettingsStuck { get; private set; }
+
+    /// <summary>Looks for the library folder again and, when it was the settings that couldn't be read, reads those first. Not on the UI thread: a locked file takes a moment.</summary>
+    internal void LookForLibraryAgain(bool byPerson)
+    {
+        lock (_lookGate)
+        {
+            if (IsExiting) return;
+            if (Paths.SettingsProblem == SettingsLoadProblem.None) { LibraryStore.Reload(); return; }
+            _settingsStore.TryAgain();
+            switch (Logic.LibraryStart.After(Paths, _basePaths.ForSettings(_settingsStore.Current, ranBefore: true), byPerson, _args))
+            {
+                case Logic.LibraryStart.Next.UseLibrary: LibraryStore.SettingsWereRead(); break;
+                // Everything was built around the wrong folder. Nothing was opened, so there is nothing to lose.
+                case Logic.LibraryStart.Next.Restart: Dispatcher.BeginInvoke(() => { if (!IsExiting) Restart(automatic: !byPerson); }); break;
+                default:
+                    // Readable by now, with the one automatic restart used up: "Try again" is all it takes.
+                    if (_settingsStore.Current.LibraryUnknown != Paths.SettingsProblem) return;
+                    if (SettingsStuck || !(byPerson || Environment.TickCount64 - _settingsSince > 60_000)) return;
+                    SettingsStuck = true;
+                    LibraryStore.Reload();   // the page looks again and says what else can be done
+                    return;
+            }
+            _settingsTimer?.Dispose();
+            _settingsTimer = null;
+        }
+    }
+
     private void ShowDiagnostic(string message) =>
         Dispatcher.BeginInvoke(() => Notifications.Show(Strings.Get("AppHost_AutomationPortalHadA"), message));
 
@@ -80,11 +111,13 @@ public sealed partial class AppHost
             _pendingDiagnostics.Clear();
         }
         foreach (var m in toShow) ShowDiagnostic(m);
-        if (LibraryStore.LoadErrors.Count > 0 && _shownDiagnostics.Add("library-load"))
-            ShowDiagnostic($"{LibraryStore.LoadErrors.Count} shortcut file{(LibraryStore.LoadErrors.Count == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(LibraryStore.LoadErrors.Count == 1 ? "it" : "them")}. Details are in the log.");
+        // Files from a newer version and damaged lists have their own message (the library reports them); this one is only for files that couldn't be read.
+        var unread = LibraryStore.LoadErrors.Count - LibraryStore.ExplainedLoadErrors;
+        if (unread > 0 && _shownDiagnostics.Add("library-load"))
+            ShowDiagnostic($"{unread} shortcut file{(unread == 1 ? " was" : "s were")} left untouched because Automation Portal couldn't read {(unread == 1 ? "it" : "them")}. Details are in the log.");
     }
 
-    private void BuildIntegration(AutomationPortalPaths basePaths, bool customDataRoot, string[] args)
+    private void BuildIntegration(AutomationPortalPaths basePaths, bool noShellRegistration, string[] args)
     {
         _firstLaunch = LaunchArguments.Parse(args);
         if (_firstLaunch.Token is not null) _ownParent = PipeClients.ParentImageOf(Environment.ProcessId);
@@ -105,8 +138,9 @@ public sealed partial class AppHost
             OpenNewShortcut = (request, _) => Dispatcher.InvokeAsync(() => OpenNewShortcutForFiles(request)).Task,
         };
 
-        var options = ShellOptionsFor(basePaths, customDataRoot, ArgValue(args, "--shell-sandbox"));
-        try { if (CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
+        var options = ShellOptionsFor(basePaths, noShellRegistration, ArgValue(args, "--shell-sandbox"));
+        // Once the library is there: without it, every app that was allowed would end up allowed for nothing.
+        try { if (!LibraryStore.IsLibraryMissing && CallerConsent.MigrateWholeCallers(Settings, Library.All) is var n and > 0) AppLog.Write($"Apps allowed to run shortcuts: {n} app(s) allowed for every shortcut now cover only the shortcuts there are."); }
         catch (Exception ex) { AppLog.Write("Allowed apps migration: " + ex.Message); }
         _tokens = new LaunchTokens(Secrets);
         var shell = new WindowsShellIntegration(options, () => Library.All)
@@ -145,6 +179,16 @@ public sealed partial class AppHost
     {
         FlushDiagnostics();
         Task.Run(() => { try { TempSweeper.Sweep(Paths); } catch (Exception ex) { AppLog.Write("Temp sweep: " + ex.Message); } });
+        Task.Run(() =>
+        {
+            // A replace that was cut short last time: the old file gets its name back and the user is told where it is.
+            try
+            {
+                var told = AutomationPortal.Actions.Documents.ReplacedItems.Recover(new FileJournal(Paths));
+                if (told.Count > 0) Dispatcher.BeginInvoke(() => Notifications.Show(Strings.Get("App_AutomationPortal"), string.Join("\n", told)));
+            }
+            catch (Exception ex) { AppLog.Write("Interrupted replace: " + ex.Message); }
+        });
         Task.Run(() =>
         {
             try { var n = LibraryStore.RecentlyDeleted.Purge(DateTimeOffset.Now); if (n > 0) AppLog.Write($"Recently deleted: removed {n} item(s) older than {RecentlyDeleted.KeepFor.Days} days."); }
@@ -187,6 +231,8 @@ public sealed partial class AppHost
         {
             _syncTimer ??= new Timer(_ =>
             {
+                // An empty list then means "couldn't look", not "all deleted": the links in Send To, on the desktop and in the menus stay.
+                if (LibraryStore.IsLibraryMissing) return;
                 try { Shell.Sync(Library.All); }
                 catch (Exception ex) { AppLog.Write("Shell sync: " + ex.Message); }
             });
@@ -559,12 +605,13 @@ public sealed partial class AppHost
     }
 
     /// <summary>Starts a fresh copy of the app once this one has closed (used after the library location changes).</summary>
-    public void Restart()
+    /// <param name="automatic">True when nobody asked for it.</param>
+    public void Restart(bool automatic = false)
     {
         var exe = Environment.ProcessPath;
         if (exe is not null)
         {
-            var extra = _args.Where(a => a != "--unregister").Select(a => " \"" + a.Replace("\"", "") + "\"");
+            var extra = Logic.LibraryStart.RestartArgs(_args, automatic).Select(a => " \"" + a.Replace("\"", "") + "\"");
             try
             {
                 Process.Start(new ProcessStartInfo("cmd.exe", $"/c ping -n 3 127.0.0.1 >nul & \"{exe}\"{string.Concat(extra)}") { UseShellExecute = false, CreateNoWindow = true });
@@ -578,6 +625,7 @@ public sealed partial class AppHost
     public static void UnregisterShell(string? dataRoot, string? sandbox = null)
     {
         var paths = string.IsNullOrWhiteSpace(dataRoot) ? AutomationPortalPaths.Default : AutomationPortalPaths.ForRoot(dataRoot);
-        new WindowsShellIntegration(ShellOptionsFor(paths, !string.IsNullOrWhiteSpace(dataRoot), sandbox), () => Array.Empty<Shortcut>()).UnregisterAll();
+        var portable = PortableMode.Current(dataRoot).IsPortable;   // a portable copy registers nothing, so it has nothing to remove either
+        new WindowsShellIntegration(ShellOptionsFor(paths, !string.IsNullOrWhiteSpace(dataRoot) || portable, sandbox), () => Array.Empty<Shortcut>()).UnregisterAll();
     }
 }

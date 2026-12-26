@@ -10,6 +10,10 @@ public enum CornerStyle { Rounded, Square, ExtraRound }
 public enum Density { Standard, Compact, Comfortable }
 public enum MotionSetting { FollowWindows, Reduced, Off }
 public enum TileLook { Cards, Compact }
+/// <summary>Launchpad tile size. Medium is the 132 x 112 tile; Large is the bigger 182 x 176 slot the app had before; Small puts the name beside the icon.</summary>
+public enum TileSize { Medium, Small, Large }
+/// <summary>What colours a tile's icon square: its family (what the shortcut touches) or the colour picked for the shortcut.</summary>
+public enum TileColouring { Family, MyColours }
 
 /// <summary>Reads an enum from its name (or number) and falls back to the first member for anything else, so a settings file written by another version still loads.</summary>
 public sealed class TolerantEnumConverter<T> : JsonConverter<T> where T : struct, Enum
@@ -32,9 +36,9 @@ public static class AppearanceMath
     public const int MinTextScale = 90, MaxTextScale = 150, DefaultTextScale = 100;
     public static readonly IReadOnlyList<int> TextScaleSteps = new[] { 90, 100, 110, 125, 150 };
 
-    /// <summary>Colour keys a preset accent can use: the ten category colours.</summary>
+    /// <summary>Colour keys a preset accent can use: Flow Jade (the app's identity, the default) and the ten category colours.</summary>
     public static readonly IReadOnlyList<string> CategoryColors =
-        new[] { "Blue", "Indigo", "Violet", "Magenta", "Red", "Orange", "Amber", "Green", "Teal", "Slate" };
+        new[] { "Jade", "Blue", "Indigo", "Violet", "Magenta", "Red", "Orange", "Amber", "Green", "Teal", "Slate" };
 
     public static int ClampTextScale(int percent) => Math.Clamp(percent, MinTextScale, MaxTextScale);
 

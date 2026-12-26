@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace AutomationPortal.Core;
@@ -98,9 +99,9 @@ public sealed class AppSettings
     public TileStyleSetting TileStyle { get; set; } = TileStyleSetting.Neutral;
     // Appearance: every default equals the look the app had before these settings existed.
     [JsonConverter(typeof(TolerantEnumConverter<AccentMode>))]
-    public AccentMode AccentMode { get; set; }
-    /// <summary>The category colour (Blue, Indigo ... Slate) used when <see cref="AccentMode"/> is Preset.</summary>
-    public string AccentPreset { get; set; } = "Blue";
+    public AccentMode AccentMode { get; set; } = AccentMode.Preset;
+    /// <summary>The accent colour (Jade, Blue, Indigo ... Slate) used when <see cref="AccentMode"/> is Preset. Flow Jade is the app's identity colour and the default; Windows stays selectable.</summary>
+    public string AccentPreset { get; set; } = "Jade";
     [JsonConverter(typeof(TolerantEnumConverter<MaterialSetting>))]
     public MaterialSetting Material { get; set; }
     [JsonConverter(typeof(TolerantEnumConverter<CornerStyle>))]
@@ -113,25 +114,34 @@ public sealed class AppSettings
     public MotionSetting MotionMode { get; set; }
     [JsonConverter(typeof(TolerantEnumConverter<TileLook>))]
     public TileLook TileLook { get; set; }
+    [JsonConverter(typeof(TolerantEnumConverter<TileSize>))]
+    public TileSize TileSize { get; set; }
+    [JsonConverter(typeof(TolerantEnumConverter<TileColouring>))]
+    public TileColouring TileColouring { get; set; }
 
     /// <summary>Puts every Appearance setting (theme included) back to its default. Nothing else changes.</summary>
     public void ResetAppearance()
     {
         Theme = ThemeSetting.System;
-        AccentMode = AccentMode.Windows;
-        AccentPreset = "Blue";
+        AccentMode = AccentMode.Preset;
+        AccentPreset = "Jade";
         Material = MaterialSetting.Mica;
         CornerStyle = CornerStyle.Rounded;
         Density = Density.Standard;
         TextScale = AppearanceMath.DefaultTextScale;
         MotionMode = MotionSetting.FollowWindows;
         TileLook = TileLook.Cards;
+        TileSize = TileSize.Medium;
+        TileColouring = TileColouring.Family;
     }
 
     /// <summary>The "Start here" row on the library has been hidden.</summary>
     public bool HideStartHere { get; set; }
     /// <summary>Bumped when a default changes so <see cref="JsonSettingsStore"/> can move users who never changed the old default.</summary>
     public int SettingsVersion { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
     public const int CurrentVersion = 1;
     public const string OldQuickRunHotkey = "Ctrl+Alt+Space";
     public const string DefaultQuickRunHotkey = "Win+Alt+Space";
@@ -147,6 +157,9 @@ public sealed class AppSettings
     public string? HomeCity { get; set; }
     // Library (null = default %APPDATA%\Automation Portal\Library)
     public string? LibraryFolder { get; set; }
+    /// <summary>Set when settings.json couldn't be used, so it isn't known where the library is: nothing is opened or run until it is. <see cref="LibraryFolder"/> is only a guess then.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public SettingsLoadProblem LibraryUnknown { get; set; }
     // Actions
     public bool ShowAdvancedActions { get; set; }
     public AiModelTier AiModel { get; set; } = AiModelTier.Best;

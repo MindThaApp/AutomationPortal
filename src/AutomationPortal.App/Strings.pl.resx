@@ -756,14 +756,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>Wszystkie skróty</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatyzacje (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeria (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>Automatyzacje (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>Galeria (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>Utwórz nowy folder</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Polecenie · porządkuj skróty na pasku bocznym</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>Polecenie · porządkowanie skrótów w folderach</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>Polecenie · nagraj kliknięcia i pisanie jako kroki</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>Historia uruchomień (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>Ustawienia (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmenty (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>Fragmenty (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>Pokaż wszystkie skróty. Przeciągnij tutaj skrót, aby usunąć go z folderów.</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>Przeciągnij tutaj skrót, aby przenieść go do tego folderu.</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>Pokaż przypięte skróty. Przeciągnij tutaj skrót, aby go przypiąć.</value></data>
@@ -3018,27 +3018,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>Uruchomiono 1 przypięty skrót.</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter uruchom      Tab podaj tekst      Ctrl+Enter edytuj      Shift+Enter podgląd      Esc zamknij</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter uruchom      Tab wpisz inny tekst      Ctrl+Enter edytuj      Shift+Enter podgląd      Esc zamknij</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Wpisz dane wejściowe i naciśnij Enter      Backspace wróć      Esc zamknij</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Zaznaczony tekst: {0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Wpisywanie danych dla: {0}. Naciśnij Enter, aby uruchomić.</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Pytanie {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Nie udało się uzyskać odpowiedzi. Spróbuj ponownie lub wyczyść wyszukiwanie.</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Odpowiedź gotowa. Skopiuj ją lub naciśnij Esc, aby zamknąć.</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>Brak jeszcze skrótów w bibliotece. Utwórz skrót, aby uruchamiać go stąd.</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nic nie pasuje do „{0}”. Spróbuj innego wyszukiwania lub wyczyść pole.</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nic nie znaleziono. Spróbuj innego wyszukiwania.</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Zaznaczony tekst gotowy — pasujące skróty: {0}.</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 wynik gotowy.</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>Gotowe wyniki: {0}.</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>Nowy skrót</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Otwórz edytor, aby utworzyć swój pierwszy skrót</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Wyczyść wyszukiwanie</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Wyczyść pole wyszukiwania i pokaż wszystkie skróty</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>Nie ma jeszcze odpowiedzi do skopiowania</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Poczekaj na zakończenie odpowiedzi przed skopiowaniem</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>Brak odpowiedzi do skopiowania, ponieważ żądanie nie powiodło się</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>Sprawdź skróty</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>Przejdź do sekcji Klawiatura, aby wybrać inny skrót.</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>Sprawdź lokalizację</value></data>
@@ -3057,49 +3057,802 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>Wszystkie ustawienia są aktywne.</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>Usuwanie linków i danych…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>Aktualizowanie Ostatnio usuniętych...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>Brak ostatnio usuniętych skrótów. Usunięte skróty pozostają tutaj przez {0} dni.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 uszkodzonego skrótu nie można przywrócić. Możesz usunąć go trwale.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>Uszkodzonych skrótów nie można przywrócić: {0}. Możesz je usunąć trwale.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>{0} z {1} skrótów można przywrócić; uszkodzone ({2}) nie zostaną usunięte automatycznie.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>1 skrót przechowywany na tym komputerze przez {0} dni przed trwałym usunięciem.</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>Skróty przechowywane na tym komputerze przez {1} dni przed trwałym usunięciem: {0}.</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>Usuń trwale wszystkie skróty w Ostatnio usuniętych.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>Nie ma czego opróżniać. Ostatnio usunięte są już puste.</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>Poczekaj na zakończenie bieżącej akcji przed opróżnieniem.</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>Poczekaj na zakończenie bieżącej akcji.</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>Przywróć ten skrót do biblioteki.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>Nie można przywrócić, ponieważ zapisana kopia jest uszkodzona.</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>Nie można przywrócić tego skrótu.</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>Usuń ten skrót trwale. Tej operacji nie można cofnąć.</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>Nie ma jeszcze dostępnych skrótów ani poleceń.</value></data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>przeniesiono częściowo do {0}, zostało: {1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>przeniesiono częściowo folder</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>przeniesiono częściowo foldery: {0}</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>nie potwierdzono 1 pliku w Koszu</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>nie potwierdzono plików w Koszu: {0}</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>nie czekano dłużej, aż 1 plik trafi do Kosza</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>nie czekano dłużej, aż pliki trafią do Kosza: {0}</value>
+  </data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>Półka</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>Przypięte skróty (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>Wszystkie skróty (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>Krótkie kody wpisujące za Ciebie dłuższy tekst (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>Gotowe skróty do dodania (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>Wczytywanie skrótów…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>Brak jeszcze fragmentów.</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>Fragmenty: {0}</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>Gotowe skróty. „Dodaj” umieszcza skrót w Twojej bibliotece.</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>Wyniki dla „{0}”.</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>Brak jeszcze skrótów. Zacznij od gotowego.</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>Nic nie jest przypięte. Przypnij skrót z jego menu.</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>Wybrano: {0}. Enter uruchamia, Ctrl+E edytuje.</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>Kliknij skrót, aby go wybrać. Enter uruchamia, Ctrl+E edytuje.</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>Opisanie wymaga AI. Najpierw skonfiguruj AI.</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>Pliki</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>Komputer i aplikacje</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>Pliki i dokumenty: ten skrót tworzy lub zmienia pliki.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>Tekst i schowek: ten skrót działa na tekście i schowku.</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>Komputer, aplikacje i sieć: ten skrót steruje komputerem, aplikacjami lub siecią.</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>Zapytaj, uruchom lub opisz…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>Wpisz, aby znaleźć skrót, uruchomić go lub opisać nowy (Ctrl+F). Ctrl+K otwiera paletę poleceń.</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>Opisz: {0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>Opisz (wymaga AI): {0}</value>
+  </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>Strumień dnia</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>Zamknij strumień dnia</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>Zamknij strumień dnia (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>Stan strumienia dnia</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>Dlaczego nie udało się odczytać historii uruchomień</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>Kopiuj szczegóły</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>Skopiuj, co poszło nie tak, aby wkleić do opinii</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>Gdy coś się stanie</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>Odczytywanie dzisiejszych uruchomień…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>Odczytywanie uruchomień z tego dnia…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>Nie udało się odczytać historii uruchomień, więc wcześniejsze uruchomienia nie są widoczne. Automatyzacje nadal działają.</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>Dziś uruchomiono: {0} · jeszcze {1}</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>Dziś uruchomiono: {0} · nic więcej nie zaplanowano</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>Uruchomiono {1}: {0}</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>Dziś jeszcze nic nie uruchomiono · jeszcze {0}</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>Zaplanowano na {1}: {0}</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>Jeszcze nic nie uruchomiono. Każde uruchomienie pojawi się tu z tym, co zrobiło.</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>Dziś nic nie uruchomiono i nic więcej nie jest zaplanowane.</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0}: nic nie uruchomiono</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0}: nic nie zaplanowano</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}. Zaplanowane automatyzacje nie uruchomią się, dopóki ich nie wznowisz.</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>Nic nie zaplanowano na dziś</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>Poprzedni dzień</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>Następny dzień</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>Poprzedni dzień (Alt+Lewo)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>Strumień sięga 7 dni wstecz. Pełna historia zawiera każde uruchomienie.</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>Następny dzień (Alt+Prawo)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>Strumień pokazuje 7 dni do przodu</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>Dziś</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>Wczoraj</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>Jutro</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>Odczytaj ponownie historię uruchomień</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>Nowa automatyzacja</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>Wybierz skrót i kiedy ma uruchamiać się sam</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>Cała historia</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>Otwórz wszystkie uruchomienia z filtrami</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>Automatyzacje</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>Zobacz i zmień każdą automatyzację</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>Wznów</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>Pozwól automatyzacjom znów uruchamiać się samodzielnie</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>Otwórz dzień</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>Otwórz strumień dnia: co działało dziś i co nastąpi</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>Strumień dnia: {0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>Teraz {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>Teraz</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>Uruchomiono</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>Nie dokończono</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>Zatrzymane przez Ciebie</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>Zatrzymało się samo</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>najpierw zapytaj</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>Cofnij</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>Przywróć pliki zmienione przez to uruchomienie. Nic nie zostanie nadpisane.</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>Otwórz to uruchomienie w historii: każdy krok i co zrobił</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>Uruchom ponownie</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>Skopiuj krótkie podsumowanie tego uruchomienia</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}, {1} o {2}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0} o {1}, {2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>Zmień, kiedy się uruchamia</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>Włączone: {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>Automatyzacja dla {0}</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>Włącz lub wyłącz tę automatyzację</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>Rozmiar kafelków</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>Jak duże są kafelki skrótów w launchpadzie</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>Rozmiar kafelków</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>Mały</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>Średni</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>Duży</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>Koloruj kafelki według</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>Rodzina pokazuje, czego dotyczy skrót: plików, tekstu czy komputera</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>Koloruj kafelki według</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>Rodzina</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>Moje kolory</value>
+  </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>Zaplanuj skrót</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>Zaplanuj: {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>Stan planowania</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>Zamknij bez planowania</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>Godzina</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>Wpisz godzinę w formacie 24-godzinnym, np. 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>Codziennie</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>Uruchamiaj codziennie o tej godzinie. Wyłączone: uruchomi się raz i sam się wyłączy</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>Więcej opcji</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>Otwórz pełny arkusz automatyzacji z tym skrótem i godziną</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>Zaplanuj</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>Utwórz automatyzację; pojawi się w strumieniu dnia</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>Następna godzina</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>Użyj najbliższej pełnej godziny dzisiaj</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>Użyj dzisiaj</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>Przejdź do dzisiaj i zacznij od nowa</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>Otwórz</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>Otwórz automatyzację, która już uruchamia ten skrót o tej godzinie</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>Zobacz plany</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>Twój plan nie ma miejsca na kolejną automatyzację; zobacz, jak dodać więcej</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>Tego skrótu nie ma już w bibliotece, więc nie można go zaplanować.</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}. Nowy harmonogram nie uruchomiłby się, dopóki nie wznowisz automatyzacji.</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>Twój plan nie ma miejsca na kolejną automatyzację.</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0} już minął, więc nic nie można na niego zaplanować.</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>To nie jest godzina. Wpisz ją tak: 09:30.</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>Godzina {0} dziś już minęła. Wybierz późniejszą.</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} jest już zaplanowany na {1}.</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} będzie uruchamiany codziennie o {1}.</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} uruchomi się raz, {1} o {2}.</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>Nie udało się zaplanować: {0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>Zaplanuj…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>Upuść, aby zaplanować</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>Podgląd</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>Zobacz krok po kroku, co by zrobił, bez zmieniania czegokolwiek (Spacja)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>Podgląd: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>Zamknij podgląd (Esc). Nic nie zostało zmienione</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>Stan podglądu</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>Kroki sprawdzone przez podgląd</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>Co poszło nie tak</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>Krok {0}: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>Podgląd skrótu {0}. Podczas podglądu nic nie jest zmieniane.</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>Podgląd gotowy. Zmieniłoby się: {0}. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>Podgląd gotowy: teraz żaden plik by się nie zmienił. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>Podgląd gotowy, ale nie da się podejrzeć: {0}, więc to może nie być wszystko. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} nie ma jeszcze kroków, więc nie ma czego podglądać.</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} zatrzymuje się, gdy nie ma na czym pracować, więc podgląd nie miał czego sprawdzić. Upuść pliki na jego kafelek, aby uruchomić go na nich.</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>Podgląd zatrzymał się na kroku {0}, „{1}”: {2} Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>Podgląd zatrzymał się: {0} Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>Podgląd został zatrzymany przed końcem. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} zmieniono po tym podglądzie, więc może być nieaktualny. Zrób podgląd ponownie przed uruchomieniem.</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>Ten skrót został usunięty, więc nie ma czego podglądać ani uruchamiać.</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} teraz działa. Poczekaj, aż skończy, zanim uruchomisz go ponownie.</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 element</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>elementy: {0}</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 krok</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>kroki: {0}</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>Uruchom naprawdę</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>Uruchom skrót teraz, na tych samych plikach, które sprawdził podgląd</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>Uruchom skrót teraz. Kroki bez podglądu też zostaną wykonane naprawdę</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>Uruchom skrót teraz. Podgląd zatrzymał się na kroku, więc prawdziwe uruchomienie też może się tam zatrzymać</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>Poczekaj, aż podgląd się skończy</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>Skrót zmieniono po tym podglądzie. Najpierw zrób podgląd ponownie</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>Teraz działa. Poczekaj, aż skończy</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>Zatrzymaj podgląd. Nic nie zostało zmienione</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>Podgląd ponownie</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>Zobacz ponownie, co by teraz zrobił</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>Otwórz skrót w edytorze</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>Kopiuj szczegóły</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>Skopiuj, co znalazł podgląd i co poszło nie tak, aby wkleić to do wiadomości</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>Tylko odczyt: uruchomiony, aby zobaczyć, co znajdzie</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>Tylko odczyt: znaleziono {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>Teraz nic by tu nie zmienił</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>Zrobiłby to (nie zrobiono):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>Decyduje, co dzieje się dalej</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>Sprawdza warunek: teraz jest spełniony</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>Sprawdza warunek: teraz nie jest spełniony</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>Nie uruchomiono w podglądzie: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>Nie da się podejrzeć tego kroku: {0}. Podgląd go nie uruchomił.</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>Nie powiódłby się: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>osiągnięto {0} razy</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…i jeszcze {0}</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>prosi o wybór</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>pokazuje komunikat lub o coś pyta</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>otwiera lub układa aplikacje, okna albo strony</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>odtwarza lub steruje dźwiękiem i multimediami</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>klika i pisze w innych aplikacjach</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>korzysta z internetu lub usługi online</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>wysyła lub zapisuje coś poza tą aplikacją</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>zmienia schowek</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>zmienia ustawienie tego komputera</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>zmienia pliki w sposób, którego nie da się z góry ustalić</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>działa poza skrótem</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>Strony</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Więcej</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>Więcej stron: Automatyzacje i Historia uruchomień</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>Foldery</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>Brak folderów. Utwórz jeden, aby grupować skróty, a następnie przeciągnij skrót na folder, aby go tam przenieść.</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>Bieżąca strona</value>
+  </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>Te ustawienia zapisała nowsza wersja Automation Portal. Ta wersja nie zmieniła pliku, zachowała kopię i używa ustawień domyślnych. Wprowadzone teraz zmiany obowiązują tylko do zamknięcia aplikacji.</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>Pliku ustawień nie można teraz odczytać. Używane są ustawienia domyślne, a plik pozostaje nietknięty. Zmiany obowiązują tylko do zamknięcia aplikacji.</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>Plik ustawień był uszkodzony. Obok zapisano kopię, a używane są ustawienia domyślne.</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>Kopiuj szczegóły</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>Skopiuj szczegóły techniczne tego problemu, aby wkleić je do wiadomości</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>Cofnij zmiany wyglądu</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>Cofnij</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>Przywróć wygląd sprzed zmian</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>Przywraca motyw, kolor akcentu, tło, narożniki, gęstość, rozmiar tekstu, ruch i kafelki do stanu sprzed zmian</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Cofnij przywraca wygląd sprzed zmian.</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>Zmiany wyglądu działają od razu. Na razie nie ma czego cofać.</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>Nie ma czego cofać: wygląd jest taki sam jak przed pierwszą zmianą</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>Zacznij od nowa…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>Zacznij od nowa</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>Odkłada stary plik z kluczami, aby można było dodać klucze ponownie</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>Zacząć od nowa z nowymi kluczami?</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>Klucze AI i zgoda Portal AI Host zapisane na tym komputerze przestaną tu działać i trzeba będzie dodać je ponownie. Skróty na pulpicie, w menu Wyślij do i w menu podręcznym mogą pytać przed uruchomieniem.
+
+Stary plik otrzyma nową nazwę i zostanie zachowany. Nic nie jest usuwane.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>Możesz teraz ponownie dodać klucze. Stary plik zachowano jako „{0}”.</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>Nie znaleziono folderu biblioteki</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal szukał w:
+{0}
+
+Podłącz ponownie dysk lub przywróć folder na miejsce i spróbuj ponownie. Nic nie zostało zmienione ani usunięte.</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>Spróbuj ponownie</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>Szuka folderu jeszcze raz</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>Wybierz inny folder…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>Wybierz folder, w którym jest Twoja biblioteka</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>Użyj tego folderu</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal użyje biblioteki w
+{0}
+
+i uruchomi się ponownie. Automatyzacje pozostaną wstrzymane, dopóki nie włączysz ich w sekcji Automatyzacje.</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>Tu nie ma biblioteki Automation Portal:
+{0}
+
+Wybierz folder ze swoimi skrótami albo zacznij nową bibliotekę.</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>Zacznij nową bibliotekę…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>Zaczyna od pustej biblioteki. Stara zostaje na swoim miejscu</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>Zacząć nową bibliotekę?</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>Zaczniesz od pustej biblioteki w
+{0}
+
+Skróty, automatyzacje, foldery i fragmenty ze starej biblioteki nie będą widoczne. Stara biblioteka nie zostanie zmieniona ani usunięta. Możesz do niej wrócić w Ustawieniach.</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>Zacznij nową bibliotekę</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>Ten fragment zmieniono też na innym komputerze lub w innym programie. Twój tekst jest zapisany. Druga wersja jest poniżej i została zachowana w „{0}”.</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>Rozumiem</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>Ten fragment usunięto na innym komputerze lub w innym programie. Twój tekst nadal tu jest, ale nie jest zapisany.</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>Dodaj ponownie</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} Twój tekst nadal tu jest, ale nie jest zapisany.</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>Zapisz ponownie</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>Odrzuć mój tekst</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>Odrzuca wpisany tekst i pokazuje zapisane fragmenty</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>Druga wersja</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>W międzyczasie zmieniono tę automatyzację</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>Na innym komputerze lub w innym programie wygląda teraz tak:
+
+{0}
+
+Twoja:
+
+{1}
+
+Zapisać Twoją? Druga wersja zostanie zachowana jako kopia.</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>Zapisz moją</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>W międzyczasie usunięto tę automatyzację</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>Usunięto ją na innym komputerze lub w innym programie. Dodać Twoją jako nową automatyzację?</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>Dodaj jako nową</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>Użyj ostatnich dobrych kluczy</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>Przywraca klucze sprzed ostatniej zmiany. Plik, którego nie da się otworzyć, zostaje zachowany</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>Ostatnie dobre klucze zostały przywrócone. Drugi plik zachowano jako „{0}”. Jeśli ostatnio zmieniano klucz, dodaj go ponownie.</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>Na komputerze służbowym najpierw połącz się z siecią firmową i spróbuj ponownie: klucze mogą się jeszcze otworzyć. Jeśli przywrócisz staremu plikowi nazwę, będzie działał jak wcześniej.</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>Ten skrót został w międzyczasie usunięty, więc nic nie zmieniono.</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>Biblioteki nie można jeszcze otworzyć</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>Użyj tej biblioteki</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>Otwiera bibliotekę w folderze pokazanym powyżej</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>Próbuje ponownie odczytać ustawienia</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>Otwórz folder ustawień</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>Otwiera folder z plikiem settings.json</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>Jeśli to nie mija: otwórz folder ustawień, zamknij Automation Portal, zmień nazwę pliku settings.json i ponownie uruchom Automation Portal. Uruchomi się wtedy bez tego pliku. Biblioteka się nie zmieni.</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>Mimo to użyj tego folderu</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>Otwiera zawartość folderu bez skrótów</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>Ten folder zawiera fragmenty, automatyzacje lub foldery, ale nie ma w nim skrótów:
+{0}
+
+Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrótów nie było, możesz użyć go teraz.</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>„{0}” {1}.</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>nie zmienił żadnych plików</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0} i {1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>utworzył 1 plik</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>utworzone pliki: {0}</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>przeniósł 1 plik</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>przeniesione pliki: {0}</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>zmienił nazwę 1 pliku</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>pliki ze zmienioną nazwą: {0}</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>przeniósł 1 plik do Kosza</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>pliki przeniesione do Kosza: {0}</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>trwale usunął 1 plik</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>trwale usunięte pliki: {0}</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>zastąpił 1 plik</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>zastąpione pliki: {0}</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>zmienił 1 plik</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>zmienione pliki: {0}</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>Cofnięto</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>Zmiana została cofnięta.</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>Wszystkie zmiany zostały cofnięte ({0}).</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>Nic nie zostało cofnięte</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>Cofnięto zmiany: {0} z {1}</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>Nie cofnięto:</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…i jeszcze {0}. Pełna lista jest w szczegółach.</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>Dzisiaj</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>Wczoraj</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>przeniesiono do {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>dawniej {0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>zmieniono nazwę</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>utworzono w {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>przeniesiono do Kosza</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
 </root>

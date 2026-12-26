@@ -17,6 +17,13 @@ namespace AutomationPortal.App.Pages;
 
 public partial class LibraryPage : UserControl, IAppPage
 {
+    /// <summary>Raised when the selected tile changes: its name, or null when nothing is selected. The launchpad's status line follows it.</summary>
+    public event EventHandler<string?>? SelectionChanged;
+    /// <summary>True while the launchpad hosts this page: the shelf switcher and the launchpad's status line say what the title and the count would.</summary>
+    public bool Hosted { get; set; }
+
+    public string? SelectedName => _tiles.Values.FirstOrDefault(t => t.IsSelected)?.Name;
+
     public const string DragFormat = "autoportal.shortcut.id";
 
     private readonly AppHost _host;
@@ -192,7 +199,15 @@ public partial class LibraryPage : UserControl, IAppPage
             CanAddMoreShortcuts: _host.Plan.CanAddShortcuts(totalLibraryCount, 1),
             ShortcutCap: _host.Plan.ShortcutCap,
             RecentlyDeletedCount: recentlyDeletedCount,
-            HideStartHere: _host.Settings.Current.HideStartHere));
+            HideStartHere: _host.Settings.Current.HideStartHere,
+            LibraryMissing: _host.LibraryStore.IsLibraryMissing,
+            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Shortcuts),
+            FolderState: _host.LibraryStore.FolderState,
+            SettingsProblem: _host.Paths.SettingsProblem,
+            LibraryFolder: _host.Paths.LibraryFolder,
+            FolderHoldsLibrary: _host.LibraryStore.IsLibraryMissing && AutomationPortalPaths.HoldsLibrary(_host.Paths.LibraryFolder),
+            FolderHoldsOnlyLists: totalLibraryCount == 0 && _host.LibraryStore.IsLibraryMissing && AutomationPortalPaths.HoldsOnlyLists(_host.Paths.LibraryFolder),
+            SettingsStuck: _host.SettingsStuck));
 
         // Keep existing view models so a running spinner survives a reload.
         var keep = new HashSet<Guid>(list.Select(s => s.Id));
@@ -233,11 +248,16 @@ public partial class LibraryPage : UserControl, IAppPage
         // Empty state
         EmptyReveal.Set(EmptyState, model.ShowEmptyState);
         if (model.ShowEmptyState) ConfigureEmptyState(model);
+        SelectionChanged?.Invoke(this, SelectedName);
     }
 
     private void ApplyStateModel(LibraryPageModel model)
     {
         SubtitleText.Text = model.StatusLine;
+        var searching = model.State is LibraryPageState.SearchResults or LibraryPageState.SearchNoMatches;
+        // Hosted by the launchpad, the shelf switcher names the shelf and the launchpad's status line covers the ready and search states.
+        TitleText.Visibility = Hosted && _target.Page != AppPage.Folder ? Visibility.Collapsed : Visibility.Visible;
+        SubtitleText.Visibility = Hosted && (model.State == LibraryPageState.Ready || searching) ? Visibility.Collapsed : Visibility.Visible;
         ClearSearchButton.Visibility = model.ShowClearSearch ? Visibility.Visible : Visibility.Collapsed;
         ClearSearchButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.ClearSearch ? ControlAppearance.Primary : ControlAppearance.Secondary;
 
@@ -263,7 +283,9 @@ public partial class LibraryPage : UserControl, IAppPage
     /// <summary>The "Start here" row: up to four Gallery shortcuts that need no questions and aren't in the library yet.</summary>
     private void RefreshStartHere(bool show)
     {
-        StartHereItems.Children.Clear();
+        // Patched by gallery file: a card that is still offered stays the same element across library reloads; only a card that appears or goes changes.
+        _startHere ??= new KeyedRows(StartHereItems);
+        var cards = new List<object>();
         if (show)
         {
             var have = new HashSet<string>(_host.Library.All.Select(s => s.Name), StringComparer.OrdinalIgnoreCase);
@@ -271,13 +293,17 @@ public partial class LibraryPage : UserControl, IAppPage
             foreach (var section in _host.GallerySections())
                 foreach (var item in section.Items.Where(i => i.Shortcut.ImportQuestions.Count == 0 && !have.Contains(i.Shortcut.Name)))
                     offered.Add((item.FilePath, item));
-            foreach (var item in FirstRun.PickStarters(offered, 4)) StartHereItems.Children.Add(BuildStartCard(item));
-            show = StartHereItems.Children.Count > 0;
+            foreach (var item in FirstRun.PickStarters(offered, 4))
+                cards.Add(new KeyedRow("start:" + item.FilePath, string.Join("\u001f", item.Shortcut.Name, item.Shortcut.Description, item.Shortcut.Icon, item.Shortcut.Color), () => BuildStartCard(item)));
         }
+        _startHere.Sync(cards);
+        show = show && cards.Count > 0;
         StartHerePanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private UIElement BuildStartCard(GalleryItem item)
+    private KeyedRows? _startHere;
+
+    private FrameworkElement BuildStartCard(GalleryItem item)
     {
         var s = item.Shortcut;
         var card = new Border { Width = 182, Margin = new Thickness(6, 0, 6, 8), Padding = new Thickness(12), CornerRadius = AutomationPortal.Editor.Radius.Card, BorderThickness = new Thickness(1) };
@@ -316,6 +342,13 @@ public partial class LibraryPage : UserControl, IAppPage
         EmptyButtons.Visibility = Visibility.Visible;
         EmptyClearSearchButton.Visibility = Visibility.Collapsed;
         EmptyShowAllButton.Visibility = Visibility.Collapsed;
+        var missing = model.Missing is not null;
+        foreach (var (b, show) in new (FrameworkElement, bool?)[]
+                 { (MissingText, missing), (MissingRetryButton, model.Missing?.ShowRetry), (MissingUseButton, model.Missing?.ShowUseThis), (MissingChooseButton, model.Missing?.ShowChoose), (MissingNewButton, model.Missing?.ShowNew),
+                   (MissingUseAnywayButton, model.Missing?.ShowUseAnyway), (MissingUpdateButton, model.Missing?.ShowUpdate), (MissingOpenSettingsButton, model.Missing?.ShowOpenSettings) })
+            b.Visibility = show == true ? Visibility.Visible : Visibility.Collapsed;
+        MissingChooseButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.ChooseFolder ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        EmptyText.Visibility = missing ? Visibility.Collapsed : Visibility.Visible;
         EmptyGalleryButton.Visibility = Visibility.Visible;
         EmptyGalleryButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.BrowseGallery ? ControlAppearance.Primary : ControlAppearance.Secondary;
         EmptyCreateButton.Visibility = Visibility.Visible;
@@ -331,6 +364,16 @@ public partial class LibraryPage : UserControl, IAppPage
 
         switch (model.State)
         {
+            case LibraryPageState.LibraryMissing:
+                EmptyIcon.Symbol = SymbolRegular.FolderProhibited24;
+                EmptyTitle.Text = model.Missing!.Title;
+                MissingText.Text = model.Missing.Text;
+                MissingRetryButton.ToolTip = model.Missing.RetryTooltip;
+                System.Windows.Automation.AutomationProperties.SetHelpText(MissingRetryButton, model.Missing.RetryTooltip);
+                EmptyGalleryButton.Visibility = Visibility.Collapsed;
+                EmptyCreateButton.Visibility = Visibility.Collapsed;
+                EmptyDescribeButton.Visibility = Visibility.Collapsed;
+                break;
             case LibraryPageState.SearchNoMatches:
                 EmptyIcon.Symbol = SymbolRegular.SearchInfo24;
                 EmptyTitle.Text = Strings.Get("LibraryPage_NothingMatchesYourSearch");
@@ -359,6 +402,29 @@ public partial class LibraryPage : UserControl, IAppPage
         }
     }
 
+    // ---- the library folder wasn't found ------------------------------------------------------
+
+    private async void OnMissingRetry(object sender, RoutedEventArgs e)
+    {
+        await Task.Run(() => _host.LookForLibraryAgain(byPerson: true));
+        if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "", null, null);
+    }
+
+    private async void OnMissingUseAnyway(object sender, RoutedEventArgs e) => await LibraryRecovery.UseAnywayAsync(_host, Main);
+
+    private void OnMissingUpdate(object sender, RoutedEventArgs e) => _host.OpenStorePage();
+
+    private void OnMissingOpenSettings(object sender, RoutedEventArgs e) => SettingsPage.OpenFolder(_host.Paths.RoamingRoot);
+
+    private async void OnMissingUse(object sender, RoutedEventArgs e) => await LibraryRecovery.UseFolderAsync(_host, Main, _host.Paths.LibraryFolder);
+
+    private async void OnMissingChoose(object sender, RoutedEventArgs e)
+    {
+        if (PickerHost.Current.PickPath(new PickRequest(PickKind.Folder, Strings.Get("LibraryPage_Missing_Choose_Tip"), Owner: Main)) is { } folder) await LibraryRecovery.UseFolderAsync(_host, Main, folder);
+    }
+
+    private async void OnMissingNew(object sender, RoutedEventArgs e) => await LibraryRecovery.StartNewAsync(_host, Main);
+
     private void OnShowAllShortcuts(object sender, RoutedEventArgs e) => Main?.NavigateTo(new NavTarget(AppPage.Library));
 
     // ---- run -------------------------------------------------------------------------------
@@ -366,6 +432,7 @@ public partial class LibraryPage : UserControl, IAppPage
     private void OnTileRun(object? sender, ShortcutTileViewModel tile)
     {
         HideBar();
+        if (SaysReadOnly(tile.Shortcut)) return;
         TileRunGate.Start(tile.Shortcut, _host.Settings.Current, _host.Actions,
             steps => _ = RunAfterCheckAsync(tile, steps), () => _host.Runs.Toggle(tile.Shortcut, RunSource.Library));
     }
@@ -445,13 +512,15 @@ public partial class LibraryPage : UserControl, IAppPage
     private void OnTileSelect(object? sender, ShortcutTileViewModel tile)
     {
         foreach (var t in _tiles.Values) t.IsSelected = ReferenceEquals(t, tile);
+        SelectionChanged?.Invoke(this, tile.Name);
     }
 
     private void OnTileEdit(object? sender, ShortcutTileViewModel tile) => _host.EditorLauncher.Open(tile.Shortcut.Id);
 
-    /// <summary>Space on the selected tile: lists what the shortcut would do right now. Only reads, changes nothing.</summary>
+    /// <summary>Space on the selected tile: Peek, which lists what the shortcut would do right now. Only reads, changes nothing.</summary>
     private async void OnTilePreview(object? sender, ShortcutTileViewModel tile)
     {
+        if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad) { launchpad.PeekShortcut(tile.Shortcut.Id); return; }
         var host = new StackPanel();
         var dlg = new FlowDialog(tile.Shortcut.Name, host, "Close", null, width: 520);
         var shown = dlg.ShowTopmostAsync(default, Main);
@@ -669,8 +738,8 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task UndoRunAsync(string runId)
     {
-        var (title, message) = await RunUndo.UndoWithoutAskingAsync(_host.Paths, runId);
-        ShowBar(title == "Undone" ? BarLook.Done : BarLook.Problem, title, message, null, runId);
+        var (title, message, done) = await RunUndo.UndoWithoutAskingAsync(_host.Paths, runId);
+        ShowBar(done ? BarLook.Done : BarLook.Problem, title, message, null, runId);
     }
 
     private async void OnResultUndo(object sender, RoutedEventArgs e)
@@ -738,24 +807,42 @@ public partial class LibraryPage : UserControl, IAppPage
         menu.IsOpen = true;
     }
 
+    /// <summary>For the keys and clicks that reach a shortcut without its menu: shows why it can't be changed or run here.</summary>
+    private bool SaysReadOnly(Shortcut s, bool change = false)
+    {
+        var why = JsonShortcutLibrary.WhyReadOnly(s) ?? (change ? _host.Library.WhyReadOnly(LibraryChange.Shortcuts) : null);
+        if (why is not null) ShowBar(BarLook.Problem, s.Name, why, null, null);
+        return why is not null;
+    }
+
     private ContextMenu BuildMenu(ShortcutTileViewModel tile)
     {
         var s = tile.Shortcut;
         var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
-        Wpf.Ui.Controls.MenuItem Add(string header, SymbolRegular icon, Action action, string? gesture = null)
+        var newer = JsonShortcutLibrary.WhyReadOnly(s);
+        var locked = newer ?? _host.Library.WhyReadOnly(LibraryChange.Shortcuts);
+        Wpf.Ui.Controls.MenuItem Add(string header, SymbolRegular icon, Action action, string? gesture = null, string? off = null)
         {
             var mi = new Wpf.Ui.Controls.MenuItem { Header = header, Icon = new SymbolIcon(icon), InputGestureText = gesture ?? "" };
             mi.Click += (_, _) => action();
+            ReadOnlyUi.Disable(mi, off);
             menu.Items.Add(mi);
             return mi;
         }
 
-        Add("Edit", SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E");
-        Add("Duplicate", SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D");
-        Add("Rename", SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2");
-        Add(Strings.Get("MainWindow_ChangeIcon"), SymbolRegular.Emoji24, () => _ = ChangeIconAsync(s));
+        // Peek: what it would do, step by step, with nothing changed. Explained in the tooltip, not under the item.
+        if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } peekHost)
+        {
+            var peek = Add(Strings.Get("Peek_Menu"), SymbolRegular.Eye24, () => peekHost.PeekShortcut(s.Id), "Space");
+            peek.ToolTip = Strings.Get("Peek_Tip");
+            System.Windows.Automation.AutomationProperties.SetHelpText(peek, Strings.Get("Peek_Tip"));
+        }
+        Add("Edit", SymbolRegular.Edit24, () => _host.EditorLauncher.Open(s.Id), "Ctrl+E", newer);
+        Add("Duplicate", SymbolRegular.Copy24, () => Duplicate(s), "Ctrl+D", locked);
+        Add("Rename", SymbolRegular.Rename24, () => _ = RenameAsync(s), "F2", locked);
+        Add(Strings.Get("MainWindow_ChangeIcon"), SymbolRegular.Emoji24, () => _ = ChangeIconAsync(s), off: locked);
         menu.Items.Add(new Separator());
-        Add(s.Pinned ? "Unpin" : "Pin", s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned));
+        Add(s.Pinned ? "Unpin" : "Pin", s.Pinned ? SymbolRegular.PinOff24 : SymbolRegular.Pin24, () => Mutate(s, c => c.Pinned = !c.Pinned), off: locked);
 
         var moveIcon = new SymbolIcon(SymbolRegular.FolderArrowRight24);
         AutomationPortal.Editor.RtlLayout.SetMirrorInRtl(moveIcon, true);
@@ -769,20 +856,26 @@ public partial class LibraryPage : UserControl, IAppPage
         }
         AddFolder(Strings.Get("LibraryPage_NoFolder"), null);
         foreach (var f in _host.Library.Folders) AddFolder(f.Name, f.Id);
+        ReadOnlyUi.Disable(move, locked);
         menu.Items.Add(move);
 
-        Add("Hotkey…", SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s));
+        Add("Hotkey…", SymbolRegular.Keyboard24, () => _ = SetHotkeyAsync(s), off: locked);
+        // The keyboard route to what dragging a tile onto the day stream does.
+        if (Hosted && Ui.FindAncestor<LaunchpadPage>(this) is { } launchpad)
+            Add(Strings.Get("Schedule_Menu"), SymbolRegular.CalendarClock24, () => launchpad.ScheduleShortcut(s.Id), off: newer ?? _host.Library.WhyReadOnly(LibraryChange.Automations));
         menu.Items.Add(new Separator());
-        Add(Strings.Get("LibraryPage_AddToDesktop"), SymbolRegular.Desktop24, () => _ = AddToDesktopAsync(s));
-        Add("Export…", SymbolRegular.ArrowExport24, () => Export(s));
+        Add(Strings.Get("LibraryPage_AddToDesktop"), SymbolRegular.Desktop24, () => _ = AddToDesktopAsync(s), off: newer);
+        Add("Export…", SymbolRegular.ArrowExport24, () => Export(s), off: newer);
         menu.Items.Add(new Separator());
-        Add("Delete", SymbolRegular.Delete24, () => _ = DeleteAsync(s), "Del");
+        Add("Delete", SymbolRegular.Delete24, () => _ = DeleteAsync(s), "Del", locked);
         return menu;
     }
 
     private void Mutate(Shortcut s, Action<Shortcut> change)
     {
-        var copy = (_host.Library.GetById(s.Id) ?? s).Clone();
+        // Deleted while a question was open: it doesn't come back because of a new name or icon.
+        if (_host.Library.GetById(s.Id) is not { } latest) { ShowBar(BarLook.Problem, s.Name, Strings.Get("LibraryPage_ShortcutGone"), null, null); return; }
+        var copy = latest.Clone();
         change(copy);
         try { _host.Library.Save(copy); }
         catch (LibraryException ex) { _ = Prompts.MessageAsync(Main, "Couldn't save", ex.Message); }
@@ -790,6 +883,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private void Duplicate(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         if (!_host.AllowNewShortcut(Main)) return;
         var copy = s.Clone();
         copy.Id = Guid.NewGuid();
@@ -807,6 +901,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task RenameAsync(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         var name = await Prompts.AskTextAsync(Main, Strings.Get("LibraryPage_RenameShortcut"), "Name", s.Name, "Rename",
             n => _host.Library.IsNameTaken(n, s.Id) ? $"A shortcut named \"{n}\" already exists. Choose a different name." : null);
         if (name is not null) Mutate(s, c => c.Name = name);
@@ -821,6 +916,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task SetHotkeyAsync(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         var recorder = new HotkeyRecorderBox { Value = s.Hotkey ?? "", HorizontalAlignment = HorizontalAlignment.Stretch };
         var body = new StackPanel();
         body.Children.Add(Ui.Text(Strings.Get("LibraryPage_PressTheKeysYou"), secondary: true, size: 13));
@@ -856,6 +952,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async Task DeleteAsync(Shortcut s)
     {
+        if (SaysReadOnly(s, change: true)) return;
         // Deleting is recoverable, so it happens at once with an Undo; the question stays only when automations depend on it.
         var automations = _host.Library.Automations.Count(a => a.ShortcutId == s.Id);
         if (automations > 0)
@@ -909,6 +1006,7 @@ public partial class LibraryPage : UserControl, IAppPage
             && Ui.FindAncestor<ShortcutTile>(focused) is not null && _tiles.Values.Any(t => t.IsSelected))
         {
             foreach (var t in _tiles.Values) t.IsSelected = false;
+            SelectionChanged?.Invoke(this, null);
             e.Handled = true;
             return;
         }
@@ -935,7 +1033,7 @@ public partial class LibraryPage : UserControl, IAppPage
         var tile = _dragTile;
         _dragTile = null;
         var data = new DataObject(DragFormat, tile.Id.ToString());
-        DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move);
+        DragDrop.DoDragDrop((DependencyObject)sender, data, DragDropEffects.Move | DragDropEffects.Copy);   // Copy: dropped on the day stream, it opens the schedule card
         ClearDropMarker();
     }
 

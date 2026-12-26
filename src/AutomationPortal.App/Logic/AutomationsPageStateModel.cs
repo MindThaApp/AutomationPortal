@@ -7,7 +7,9 @@ public enum AutomationsPageState
     PausedUntil,
     AllDisabled,
     HasProblems,
-    Active
+    Active,
+    /// <summary>automations.json can't be saved right now (a newer version saved it, it is locked, or the library folder is gone).</summary>
+    ReadOnly
 }
 
 public enum AutomationsPrimaryAction
@@ -16,7 +18,8 @@ public enum AutomationsPrimaryAction
     ResumeAll,
     EnableAll,
     FixFirstProblem,
-    CreateNew
+    CreateNew,
+    None
 }
 
 public enum AutomationsBannerSeverity
@@ -34,7 +37,8 @@ public sealed record AutomationsPageInput(
     bool AutomationsPaused,
     DateTimeOffset? AutomationsPausedUntil,
     DateTimeOffset Now,
-    Guid? FirstProblemAutomationId = null);
+    Guid? FirstProblemAutomationId = null,
+    string? ReadOnlyReason = null);
 
 public sealed record AutomationsPageModel(
     AutomationsPageState State,
@@ -51,7 +55,8 @@ public sealed record AutomationsPageModel(
     bool ShowEmptyState,
     bool ShowList,
     bool NewAutomationIsPrimary,
-    Guid? FirstProblemAutomationId);
+    Guid? FirstProblemAutomationId,
+    bool CanChange = true);
 
 /// <summary>
 /// Explicit state model for <see cref="Pages.AutomationsPage"/>: one honest status line,
@@ -60,6 +65,19 @@ public sealed record AutomationsPageModel(
 public static class AutomationsPageStateModel
 {
     public static AutomationsPageModel Evaluate(AutomationsPageInput input)
+    {
+        var model = EvaluateWritable(input);
+        if (input.ReadOnlyReason is not { } why) return model;
+        // The reason is the status line, and there is no button for it: nothing on this page can fix it. Pausing is a setting, so it still works.
+        return model with
+        {
+            State = AutomationsPageState.ReadOnly, StatusLine = why, PrimaryAction = AutomationsPrimaryAction.None, PrimaryActionLabel = "", PrimaryActionTooltip = "",
+            ShowStatusBanner = true, BannerSeverity = AutomationsBannerSeverity.Caution, ShowEmptyState = false, NewAutomationIsPrimary = false,
+            FirstProblemAutomationId = null, CanChange = false,
+        };
+    }
+
+    private static AutomationsPageModel EvaluateWritable(AutomationsPageInput input)
     {
         var total = Math.Max(0, input.TotalCount);
         var enabled = Math.Clamp(input.EnabledCount, 0, total);

@@ -647,7 +647,7 @@
     <value>Nouveau raccourci</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Tous les raccourcis, Épinglés, Automatisations, Textes rapides, Galerie, Historique d'exécution</value>
+    <value>Épinglés, Tous les raccourcis, Textes rapides, Galerie, Automatisations, Historique d'exécution</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>Dans la bibliothèque</value>

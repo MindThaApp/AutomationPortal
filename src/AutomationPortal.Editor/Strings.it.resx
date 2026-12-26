@@ -647,7 +647,7 @@
     <value>Nuova scorciatoia</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Tutte le scorciatoie, Fissate, Automazioni, Frammenti, Galleria, Cronologia esecuzioni</value>
+    <value>Fissate, Tutte le scorciatoie, Frammenti, Galleria, Automazioni, Cronologia esecuzioni</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>Nella libreria</value>

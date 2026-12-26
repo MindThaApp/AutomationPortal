@@ -1,3 +1,6 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 namespace AutomationPortal.Core;
 
 public enum WhenNoInput { ContinueWithNothing, AskForFiles, UseClipboard, StopAndSay }
@@ -37,7 +40,13 @@ public sealed class Shortcut
     public List<ImportQuestion> ImportQuestions { get; set; } = new();
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset ModifiedAt { get; set; } = DateTimeOffset.Now;
-    public int SchemaVersion { get; set; } = 1;
+    /// <summary>The newest item format this version can read.</summary>
+    public const int CurrentSchemaVersion = 1;
+    /// <summary>The format this was saved in. Higher than <see cref="CurrentSchemaVersion"/> means a newer version saved it: it is never written back.</summary>
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 
     public Shortcut Clone() => AutomationPortalJson.Clone(this);
 
@@ -64,6 +73,13 @@ public sealed class ShortcutFolder
     public string Name { get; set; } = "New Folder";
     public string Icon { get; set; } = "Folder24";
     public int SortOrder { get; set; }
+    /// <summary>The newest item format this version can read.</summary>
+    public const int CurrentSchemaVersion = 1;
+    /// <summary>The format this was saved in. Higher than <see cref="CurrentSchemaVersion"/> means a newer version saved it: it is never written back.</summary>
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 }
 
 /// <summary>A question asked when a shortcut is imported from the gallery ("Which folder?") whose answer fills one action parameter.</summary>
@@ -73,6 +89,9 @@ public sealed class ImportQuestion
     public string ParameterKey { get; set; } = "";
     public string Question { get; set; } = "";
     public ParamValue? DefaultValue { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 }
 
 public sealed class ErrorPolicy
@@ -87,6 +106,9 @@ public sealed class ErrorPolicy
     public ErrorMode Mode { get; set; } = ErrorMode.Stop;
     public int Retries { get; set; } = DefaultRetries;
     public double RetryDelaySeconds { get; set; } = DefaultRetryDelaySeconds;
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 
     /// <summary>Clamps an editable retry count to the supported 1..10 range.</summary>
     public static int ClampRetries(int retries) => Math.Clamp(retries, MinRetries, MaxRetries);
@@ -111,6 +133,9 @@ public sealed class FlowMarker
     public FlowRole Role { get; set; }
     /// <summary>Menu item text for a Middle part of Choose from Menu.</summary>
     public string? Label { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 }
 
 public sealed class ActionInstance
@@ -125,6 +150,9 @@ public sealed class ActionInstance
     public ErrorPolicy OnError { get; set; } = new();
     public FlowMarker? Flow { get; set; }
     public bool UiCollapsed { get; set; }
+    /// <summary>Fields this version doesn't know (from a newer one), written back as they were.</summary>
+    [JsonInclude, JsonExtensionData]
+    internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
 
     public static string NewUid() => Guid.NewGuid().ToString("N")[..10];
 

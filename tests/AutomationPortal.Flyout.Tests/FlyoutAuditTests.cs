@@ -9,14 +9,23 @@ using System.Windows.Media.Imaging;
 
 namespace AutomationPortal.Flyout.Tests;
 
+/// <summary>A test that opens real windows on the person's own screen (some also take the foreground and send key presses). It is skipped unless AP_REAL_SCREEN_TESTS=1 is set, so a normal test run never takes the owner's input or focus.</summary>
+public sealed class RealScreenFactAttribute : FactAttribute
+{
+    public RealScreenFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("AP_REAL_SCREEN_TESTS") != "1") Skip = "Uses the real screen (windows, foreground, key presses). Set AP_REAL_SCREEN_TESTS=1 when the PC is free.";
+    }
+}
+
 public class FlyoutAuditTests
 {
     private const string UiSmokeLockName = @"Global\PortalMarathonUiSmokeLock";
 
-    [Fact]
+    [RealScreenFact]
     public void QuickPanel_InsideClickPreserved_OutsideActivationDismisses_ZeroGhostWindows()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
             using var tempDir = new TempDataDir();
@@ -66,10 +75,10 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void QuickRun_InsideInputPreserved_EscapeDismisses_ZeroGhostWindows()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
             using var tempDir = new TempDataDir();
@@ -107,10 +116,10 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void CommandPalette_InsideInputPreserved_OutsideActivationDismisses_ZeroGhostWindows()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
             using var tempDir = new TempDataDir();
@@ -173,10 +182,10 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void NarrowAndLongLanguage_MainPagesAndEditor_FitWithoutButtonClipOrBlankNames()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
 
@@ -265,10 +274,10 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void ArabicRtl_WindowsAndFlyouts_RenderRightToLeft_ZeroGhostWindows()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
 
@@ -352,10 +361,10 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void CloseToTray_RelaunchRestoresMainWindow_AndTrayExitQuitsEverything_ZeroLeftoverProcs()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
             using var tempDir = new TempDataDir(keepRunningInTray: true);
@@ -414,10 +423,10 @@ public class FlyoutAuditTests
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void VisualQa_OffscreenMainAndSettingsAndEditor_LightAndDark_ZeroBlankOrClipped()
     {
-        RunIfOwnerAway(() =>
+        RunSerialised(() =>
         {
             var exe = FindAppExe();
             var shotDir = ResolveScreenshotDir();
@@ -488,11 +497,8 @@ public class FlyoutAuditTests
     private static readonly List<Process> TrackedProcesses = [];
     private const int WatchdogSeconds = 170;
 
-    private static void RunIfOwnerAway(Action action)
+    private static void RunSerialised(Action action)
     {
-        if (!OwnerAwayFlagExists())
-            return;
-
         Exception? threadEx = null;
         var watchdogTripped = false;
         var waitSeconds = int.TryParse(Environment.GetEnvironmentVariable("AP_UI_LOCK_WAIT_SECONDS"), out var s) && s > 0
@@ -547,19 +553,6 @@ public class FlyoutAuditTests
         }
         foreach (var proc in snapshot)
             StopProcessCleanly(proc);
-    }
-
-    private static bool OwnerAwayFlagExists()
-    {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            var docs = Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs) && Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).Any())
-                return true;
-            dir = dir.Parent;
-        }
-        return false;
     }
 
     private static string RepoRoot()
@@ -925,8 +918,16 @@ public class FlyoutAuditTests
         return list;
     }
 
+    /// <summary>Throws unless the owner set AP_REAL_SCREEN_TESTS=1 for this run: the helpers below take the foreground or send keys, so they can never run in a normal test run.</summary>
+    private static void RequireRealScreen()
+    {
+        if (Environment.GetEnvironmentVariable("AP_REAL_SCREEN_TESTS") != "1")
+            throw new InvalidOperationException("This helper takes the foreground or sends input and only runs when AP_REAL_SCREEN_TESTS=1 is set.");
+    }
+
     private static void ForceActivate(IntPtr hwnd)
     {
+        RequireRealScreen();
         _ = AllowSetForegroundWindow(unchecked((uint)-1));
         _ = BringWindowToTop(hwnd);
         _ = SetForegroundWindow(hwnd);
@@ -934,6 +935,7 @@ public class FlyoutAuditTests
 
     private static void SendEscapeKey()
     {
+        RequireRealScreen();
         var inputs = new INPUT[2];
         inputs[0] = new INPUT
         {
@@ -971,18 +973,6 @@ public class FlyoutAuditTests
     {
         if (Environment.GetEnvironmentVariable("AP_SCREENSHOT_DIR") is { Length: > 0 } envDir)
             return envDir;
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            var docs = System.IO.Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs))
-            {
-                var flag = Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).FirstOrDefault();
-                if (flag is not null)
-                    return System.IO.Path.Combine(System.IO.Path.GetDirectoryName(flag)!, "screenshots", "fleet-automation-tray-exit-store-guard");
-            }
-            dir = dir.Parent;
-        }
         return System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ap-visual-qa");
     }
 

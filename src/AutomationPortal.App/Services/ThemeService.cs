@@ -8,13 +8,13 @@ using Wpf.Ui.Controls;
 
 namespace AutomationPortal.App.Services;
 
-/// <summary>Applies the Appearance settings (theme, accent, material, corners, density, text size, motion, tile look) live, to every open window and to windows opened later.</summary>
+/// <summary>Applies the Appearance settings (theme, accent, material, corners, density, text size, motion, tile look, size and colouring) live, to every open window and to windows opened later.</summary>
 public sealed class ThemeService
 {
     private ThemeSetting _setting = ThemeSetting.System;
     private MaterialSetting _material = MaterialSetting.Mica;
     private AppSettings? _last;
-    private (ThemeSetting, AccentMode, string, MaterialSetting, CornerStyle, Density, int, MotionSetting, TileLook)? _applied;
+    private (ThemeSetting, AccentMode, string, MaterialSetting, CornerStyle, Density, int, MotionSetting, TileLook, TileSize, TileColouring)? _applied;
 
     public ThemeSetting Setting => _setting;
 
@@ -45,15 +45,20 @@ public sealed class ThemeService
         _ => WindowBackdropType.Mica,
     };
 
-    /// <summary>The colour of a preset accent: a category colour name or an old palette key (yellow, purple, pink ...). Null for anything else, which means the Windows accent.</summary>
-    public static Color? PresetColor(string? name) =>
-        Palette.CategoryNameOrNull(name) is { } category && Application.Current?.TryFindResource("DsCategory" + category + "Color") is Color c ? c : null;
+    /// <summary>The colour of a preset accent: a category colour name or an old palette key (yellow, purple, pink ...). Null for anything else, which means the Windows accent.
+    /// Flow Jade has a deeper value for the light theme and a brighter one for the dark theme (<paramref name="dark"/>).</summary>
+    public static Color? PresetColor(string? name, bool dark = false)
+    {
+        if (Palette.CategoryNameOrNull(name) is not { } category) return null;
+        var key = category == "Jade" ? (dark ? "DsFlowJadeDarkColor" : "DsFlowJadeColor") : "DsCategory" + category + "Color";
+        return Application.Current?.TryFindResource(key) is Color c ? c : null;
+    }
 
     /// <summary>Applies the Appearance settings. Does nothing when none of them changed since the last call, unless <paramref name="force"/> is set.</summary>
     public void Apply(AppSettings settings, bool force = false)
     {
         _last = settings;
-        var key = (settings.Theme, settings.AccentMode, settings.AccentPreset, settings.Material, settings.CornerStyle, settings.Density, settings.TextScale, settings.MotionMode, settings.TileLook);
+        var key = (settings.Theme, settings.AccentMode, settings.AccentPreset, settings.Material, settings.CornerStyle, settings.Density, settings.TextScale, settings.MotionMode, settings.TileLook, settings.TileSize, settings.TileColouring);
         if (!force && _applied == key) return;
         _applied = key;
         _setting = settings.Theme;
@@ -62,7 +67,7 @@ public sealed class ThemeService
         AppearanceTokens.Apply(app, settings);
 
         var theme = Effective;
-        var preset = settings.AccentMode == AccentMode.Preset ? PresetColor(settings.AccentPreset) : null;
+        var preset = settings.AccentMode == AccentMode.Preset ? PresetColor(settings.AccentPreset, theme == ApplicationTheme.Dark) : null;
         ApplicationThemeManager.Apply(theme, HighContrast.Backdrop(BackdropFor(_material)), updateAccent: preset is null);
         if (preset is { } color) ApplicationAccentColorManager.Apply(color, theme);
         DesignTokens.AccentOverride = preset;

@@ -36,7 +36,7 @@ public sealed class PortalAiHostEmbedder : ITextEmbedder
     }
 
     public static PortalAiHostEmbedder For(AiProviderStore store, HttpClient? http = null) =>
-        new(ct => store.Host.GetStateAsync(ct), () => store.GetKey(AiProviderIds.PortalAiHost), http);
+        new(ct => store.Host.GetStateAsync(ct), () => store.HasKey(AiProviderIds.PortalAiHost) ? store.GetKey(AiProviderIds.PortalAiHost) : null, http);
 
     /// <summary>One look at the host serves a burst of searches; a failure is remembered for a short while too.</summary>
     private async Task<PortalAiHostState?> GetStateAsync(CancellationToken ct)

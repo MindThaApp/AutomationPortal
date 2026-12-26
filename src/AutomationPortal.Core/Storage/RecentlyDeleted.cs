@@ -82,11 +82,16 @@ public sealed class RecentlyDeleted
         public DateTimeOffset DeletedAt { get; set; }
         /// <summary>When a purge first saw it expired.</summary>
         public DateTimeOffset SeenExpiredAt { get; set; }
+        [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+        internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
     }
 
     private sealed class PurgeState
     {
+        public int SchemaVersion { get; set; } = 1;
         public Dictionary<string, PurgeMark> Marks { get; set; } = new();
+        [System.Text.Json.Serialization.JsonInclude, System.Text.Json.Serialization.JsonExtensionData]
+        internal Dictionary<string, System.Text.Json.JsonElement>? ExtraFields { get; set; }
     }
 
     /// <summary>
@@ -110,6 +115,15 @@ public sealed class RecentlyDeleted
                 : DamagedEntry(dataPath, key));
         }
         return list.OrderBy(d => d.Damaged).ThenByDescending(d => d.DeletedAt).ToList();
+    }
+
+    /// <summary>True when an item for the shortcut is here, or when that can't be told (the folder or an item can't be read).</summary>
+    internal bool MayHold(Guid shortcutId)
+    {
+        if (!Directory.Exists(Folder)) return false;
+        try { using var e = Directory.EnumerateFiles(Folder).GetEnumerator(); e.MoveNext(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+        return List().Any(d => d.ShortcutId == shortcutId || d.ShortcutId == Guid.Empty);
     }
 
     private static Info? ReadInfo(string path)
@@ -139,13 +153,19 @@ public sealed class RecentlyDeleted
     /// </summary>
     internal DeletedShortcut Add(string sourceFile, Guid shortcutId, string name, int automationCount, DateTimeOffset now)
     {
-        EnsureFolder();
         var fileName = Path.GetFileName(sourceFile);
         var original = StoreFile.ReadBytes(sourceFile);
         if (original.Status != StoreReadStatus.Ok)
             throw new LibraryException($"Couldn't read '{fileName}', so it wasn't deleted. {original.Error}");
-        var stem = Path.GetFileNameWithoutExtension(sourceFile);
-        var ext = Path.GetExtension(sourceFile);
+        return AddContent(original.Bytes!, fileName, shortcutId, name, automationCount, now, sourceFile);
+    }
+
+    /// <summary>The same for content that isn't what the file holds (a shortcut whose file was damaged). With a <paramref name="sourceFile"/>, that must still match it.</summary>
+    internal DeletedShortcut AddContent(byte[] content, string fileName, Guid shortcutId, string name, int automationCount, DateTimeOffset now, string? sourceFile = null)
+    {
+        EnsureFolder();
+        var stem = Path.GetFileNameWithoutExtension(fileName);
+        var ext = Path.GetExtension(fileName);
         var key = stem + ext;
         for (var n = 2; Taken(key); n++) key = $"{stem} ({n}){ext}";
         var dataPath = OwnPath(key);
@@ -158,14 +178,13 @@ public sealed class RecentlyDeleted
             using (var fs = CreateNewDurable(dataPath))
             {
                 dataCreated = true;
-                fs.Write(original.Bytes!);
+                fs.Write(content);
                 fs.Flush(flushToDisk: true);
             }
             var copy = StoreFile.ReadBytes(dataPath);
-            var source = StoreFile.ReadBytes(sourceFile);
-            if (copy.Status != StoreReadStatus.Ok || !original.Bytes!.AsSpan().SequenceEqual(copy.Bytes))
+            if (copy.Status != StoreReadStatus.Ok || !content.AsSpan().SequenceEqual(copy.Bytes))
                 throw new LibraryException($"Couldn't make a safe copy of '{fileName}', so it wasn't deleted. Try again in a moment.");
-            if (source.Status != StoreReadStatus.Ok || !original.Bytes!.AsSpan().SequenceEqual(source.Bytes))
+            if (sourceFile is not null && (StoreFile.ReadBytes(sourceFile) is not { Status: StoreReadStatus.Ok } source || !content.AsSpan().SequenceEqual(source.Bytes)))
                 throw new LibraryException($"'{fileName}' changed while it was being deleted, so it wasn't deleted. Try again in a moment.");
 
             var info = new Info { ShortcutId = shortcutId, Name = name, DeletedAt = now, OriginalFileName = fileName, AutomationCount = automationCount };
@@ -267,7 +286,8 @@ public sealed class RecentlyDeleted
     public int Purge(DateTimeOffset now)
     {
         var items = List().Where(d => !d.Damaged).ToList();
-        var state = ReadState();
+        if (ReadState() is not { } stored) return 0;   // what was noted before can't be read: nothing is removed and the file stays
+        var state = stored.Marks;
         var next = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
         var remove = new List<DeletedShortcut>();
         foreach (var d in items)
@@ -278,7 +298,8 @@ public sealed class RecentlyDeleted
             else next[d.Key] = mark ?? new PurgeMark { DeletedAt = d.DeletedAt, SeenExpiredAt = now };
         }
         if (state.Count == 0 && next.Count == 0) return 0;
-        try { WriteState(next); }
+        stored.Marks = next;
+        try { WriteState(stored); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
         {
             StoreDiagnostics.Report($"Recently deleted: couldn't save the cleanup state, so nothing was removed. {ex.Message}");
@@ -287,25 +308,22 @@ public sealed class RecentlyDeleted
         return Empty(remove);
     }
 
-    private Dictionary<string, PurgeMark> ReadState()
+    /// <summary>Null = there is a state but it can't be read, or a newer version saved it.</summary>
+    private PurgeState? ReadState()
     {
-        var result = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
-        if (!Directory.Exists(Folder)) return result;
-        var r = StoreFile.ReadText(OwnPath(StateFileName));
-        if (r.Status != StoreReadStatus.Ok) return result;
-        try
-        {
-            if (AutomationPortalJson.Deserialize<PurgeState>(r.Text!)?.Marks is { } marks)
-                foreach (var (k, v) in marks) if (v is not null) result[k] = v;
-        }
-        catch (System.Text.Json.JsonException) { }
-        return result;
+        if (!Directory.Exists(Folder)) return new();
+        var state = StoreGuard.ReadPurgeState(OwnPath(StateFileName), r => System.Text.Json.JsonSerializer.Deserialize<PurgeState>(r, AutomationPortalJson.Options));
+        if (state is null) return null;
+        // A note without a time would count as made long ago.
+        state.Marks = (state.Marks ?? new()).Where(m => m.Value is not null && m.Value.SeenExpiredAt != default)
+            .GroupBy(m => m.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.OrdinalIgnoreCase);
+        return state;
     }
 
-    private void WriteState(Dictionary<string, PurgeMark> marks)
+    private void WriteState(PurgeState state)
     {
         EnsureFolder();
-        var bytes = new System.Text.UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(new PurgeState { Marks = marks }, indented: true));
+        var bytes = new System.Text.UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(state, indented: true));
         var path = OwnPath(StateFileName);
         var temp = OwnPath($"{StateFileName}.{Guid.NewGuid():N}.tmp");
         using (var fs = CreateNewDurable(temp))

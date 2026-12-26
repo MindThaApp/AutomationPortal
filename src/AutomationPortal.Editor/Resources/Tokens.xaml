@@ -15,6 +15,12 @@
     <Color x:Key="DsCategoryGreenColor">#1A7F37</Color>
     <Color x:Key="DsCategoryTealColor">#0B7A75</Color>
     <Color x:Key="DsCategorySlateColor">#52606D</Color>
+    <!-- Flow Jade: Automation's identity colour (light / dark). Offered as the first accent in Settings > Appearance. -->
+    <Color x:Key="DsFlowJadeColor">#0A7A5A</Color>
+    <Color x:Key="DsFlowJadeDarkColor">#1CA067</Color>
+    <!-- Flow jade art gradient (empty-state and onboarding art); white glyphs on it keep 3:1 at both stops -->
+    <Color x:Key="DsFlowArtStartColor">#0E9470</Color>
+    <Color x:Key="DsFlowArtEndColor">#06604A</Color>
     <SolidColorBrush x:Key="DsCategoryBlueBrush" Color="{StaticResource DsCategoryBlueColor}" />
     <SolidColorBrush x:Key="DsCategoryIndigoBrush" Color="{StaticResource DsCategoryIndigoColor}" />
     <SolidColorBrush x:Key="DsCategoryVioletBrush" Color="{StaticResource DsCategoryVioletColor}" />
@@ -25,6 +31,7 @@
     <SolidColorBrush x:Key="DsCategoryGreenBrush" Color="{StaticResource DsCategoryGreenColor}" />
     <SolidColorBrush x:Key="DsCategoryTealBrush" Color="{StaticResource DsCategoryTealColor}" />
     <SolidColorBrush x:Key="DsCategorySlateBrush" Color="{StaticResource DsCategorySlateColor}" />
+    <SolidColorBrush x:Key="DsFlowJadeBrush" Color="{StaticResource DsFlowJadeColor}" />
 
     <!-- Radii -->
     <CornerRadius x:Key="DsRadiusControl">4</CornerRadius>
@@ -49,16 +56,21 @@
     <Thickness x:Key="DsCardGap">0,0,0,6</Thickness>
     <Thickness x:Key="DsListItemMargin">0,0,8,3</Thickness>
 
-    <!-- Library tile size (Cards look; the Compact look is set from Appearance settings) -->
-    <sys:Double x:Key="DsTileWidth">182</sys:Double>
-    <sys:Double x:Key="DsTileHeight">176</sys:Double>
+    <!-- Library tile slot (Medium size, Cards look: a 132 x 130 card plus its 6 px margin; other sizes and looks are set from Appearance settings) -->
+    <sys:Double x:Key="DsTileWidth">144</sys:Double>
+    <sys:Double x:Key="DsTileHeight">142</sys:Double>
+    <sys:Boolean x:Key="DsTileColourByFamily">True</sys:Boolean>
     <sys:Int32 x:Key="DsTileNameRow">1</sys:Int32>
     <sys:Int32 x:Key="DsTileNameColumn">0</sys:Int32>
     <sys:Int32 x:Key="DsTileNameColumnSpan">4</sys:Int32>
     <Thickness x:Key="DsTileNameMargin">0,8,0,0</Thickness>
     <VerticalAlignment x:Key="DsTileNameVerticalAlignment">Top</VerticalAlignment>
     <sys:Double x:Key="DsTileTitleLineHeight">18.2</sys:Double>
-    <sys:Double x:Key="DsTileTitleMaxHeight">36.4</sys:Double>
+    <sys:Double x:Key="DsTileTitleMaxHeight">37.4</sys:Double>
+    <Visibility x:Key="DsTileEffectPillVisibility">Collapsed</Visibility>
+    <!-- Quick Panel tile (Medium text size): wide enough for the name, tall enough for two lines under the icon -->
+    <sys:Double x:Key="DsQuickTileWidth">144</sys:Double>
+    <sys:Double x:Key="DsQuickTileHeight">120.4</sys:Double>
 
     <!-- Type ramp (FontSize is a double in pixels). Readable is the 13 px floor for sentences. -->
     <sys:Double x:Key="DsFontSizeCaption">12</sys:Double>

@@ -15,5 +15,8 @@
     <EmbeddedResource Include="Resources\words.txt" LogicalName="AutomationPortal.Actions.Content.words.txt" />
     <InternalsVisibleTo Include="AutomationPortal.Actions.Content.Tests" />
   </ItemGroup>
-  <ItemGroup><ProjectReference Include="..\AutomationPortal.Core\AutomationPortal.Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AutomationPortal.Core\AutomationPortal.Core.csproj" />
+    <ProjectReference Include="..\AutomationPortal.Actions.Documents\AutomationPortal.Actions.Documents.csproj" />
+  </ItemGroup>
 </Project>

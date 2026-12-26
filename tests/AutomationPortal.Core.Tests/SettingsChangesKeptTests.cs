@@ -336,48 +336,43 @@ public sealed class SettingsChangesKeptTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void A_good_file_put_there_during_the_run_is_kept_through_every_later_save(bool newerBackup)
+    public void A_good_file_put_there_during_the_run_is_taken_over_and_not_written_over(bool newerBackup)
     {
         const string newer = "{\"homeCity\":\"New\",\"settingsVersion\":99}";
         var store = Restarted();
         store.Update(s => s.HomeCity = "Mine");
         store.Update(s => s.HideStartHere = true);
         if (newerBackup) File.WriteAllText(BackupFile, newer);
-        var backup = File.ReadAllText(BackupFile);
         File.WriteAllText(SettingsFile, Good);
 
         store.Update(s => s.Theme = ThemeSetting.Dark);
-        Assert.Equal(backup, File.ReadAllText(BackupFile));   // this save leaves the backup alone
-        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+        Assert.Equal(newerBackup ? newer : Good, File.ReadAllText(BackupFile));
         store.Update(s => s.KeepRunningInTray = false);
         store.Update(s => s.ShowAdvancedActions = true);
-        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
         if (newerBackup) Assert.Equal(newer, File.ReadAllText(BackupFile));
-        Assert.Equal("Mine", Restarted().Current.HomeCity);
-        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
-
-        File.WriteAllText(SettingsFile, Good);   // the same file once more needs no second copy
-        store.Update(s => s.HideStartHere = false);
-        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
+        Assert.Empty(Copies());   // nothing of it was lost
+        foreach (var now in new[] { store.Current, Restarted().Current })
+        {
+            Assert.Equal(@"X:\MyLibrary", now.LibraryFolder);
+            Assert.Equal("Zzyzx", now.HomeCity);
+            Assert.Equal(ThemeSetting.Dark, now.Theme);
+        }
     }
 
     [Fact]
-    public void A_good_file_put_there_during_the_run_stays_when_it_cannot_be_copied()
+    public void What_waits_here_is_made_again_on_a_file_that_something_else_saved_meanwhile()
     {
-        var canCopy = false;
-        var store = WithoutCopies(() => canCopy);
-        store.Update(s => s.HomeCity = "Mine");
-        store.Update(s => s.HideStartHere = true);
-        var backup = File.ReadAllText(BackupFile);
-        File.WriteAllText(SettingsFile, Good);
-
+        var full = false;
+        var store = new JsonSettingsStore(Paths, null, null, null, (path, text, backup) => { if (full) throw new IOException("disk full"); StoreFile.WriteText(path, text, backup); });
+        store.Update(s => s.HomeCity = "Before");
+        full = true;
         Assert.IsType<IOException>(Record.Exception(() => store.Update(s => s.Theme = ThemeSetting.Dark)));
-        Assert.Equal(Good, File.ReadAllText(SettingsFile));
-        Assert.Equal(backup, File.ReadAllText(BackupFile));
-        canCopy = true;
+        File.WriteAllText(SettingsFile, Good);
+        Assert.False(store.SaveWaiting());
+        Assert.Equal((@"X:\MyLibrary", ThemeSetting.Dark), (store.Current.LibraryFolder, store.Current.Theme));
+        full = false;
         Assert.True(store.SaveWaiting());
-        Assert.Equal(Good, File.ReadAllText(Assert.Single(Copies())));
-        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+        Assert.Equal((@"X:\MyLibrary", ThemeSetting.Dark), (Restarted().Current.LibraryFolder, Restarted().Current.Theme));
     }
 
     [Fact]
@@ -385,63 +380,77 @@ public sealed class SettingsChangesKeptTests : IDisposable
     {
         File.WriteAllText(SettingsFile, Good);
         var stores = new[] { Restarted(), Restarted() };
-        var written = new List<string> { Good };
-        for (var i = 0; i < 6; i++)
+        for (var i = 0; i < 3; i++)
         {
-            stores[i % 2].Update(s => s.HomeCity = "City " + i);
-            written.Add(File.ReadAllText(SettingsFile));
+            stores[0].Update(s => s.HomeCity = "City " + i);
+            stores[1].Update(s => s.TextScale = 100 + i);
         }
-        var there = Directory.GetFiles(Paths.RoamingRoot, "settings.json*").Select(File.ReadAllText).ToList();
-        Assert.All(written, text => Assert.Contains(text, there));
-        Assert.Equal(5, Copies().Length);   // one for each file the other store had written
+        var now = Restarted().Current;
+        Assert.Equal((@"X:\MyLibrary", "City 2", 102), (now.LibraryFolder, now.HomeCity, now.TextScale));
+        Assert.Empty(Copies());
     }
 
-    private const string Newer = "{\"homeCity\":\"New\",\"onlyInTheNewerVersion\":{\"a\":1},\"settingsVersion\":99}";
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void A_file_from_a_newer_version_with_a_backup_from_one_is_copied_once_before_the_first_save(bool canCopy)
+    [Fact]
+    public void Crash_reports_switched_off_here_stay_off_when_something_else_saves_them_on()
     {
-        const string newerBackup = "{\"homeCity\":\"Older\",\"settingsVersion\":98}";
-        File.WriteAllText(SettingsFile, Newer);
-        File.WriteAllText(BackupFile, newerBackup);
-        var store = WithoutCopies(() => canCopy);
-        Assert.Empty(Copies());   // reading alone leaves no copy
-        if (!canCopy)
-        {
-            Assert.IsType<IOException>(Record.Exception(() => store.Update(s => s.HideStartHere = true)));
-            Assert.Equal(Newer, File.ReadAllText(SettingsFile));
-            canCopy = true;
-        }
-
-        store.Update(s => s.Theme = ThemeSetting.Dark);
-        store.Update(s => s.KeepRunningInTray = false);
-        store.Update(s => s.ShowAdvancedActions = true);
-        Assert.Equal(Newer, File.ReadAllText(Assert.Single(Copies())));
-        Assert.Equal(newerBackup, File.ReadAllText(BackupFile));
-        Assert.Equal("New", Restarted().Current.HomeCity);
-        Assert.Equal(ThemeSetting.Dark, Restarted().Current.Theme);
+        var store = Restarted();
+        store.Update(s => s.SendCrashReports = false);
+        File.WriteAllText(SettingsFile, "{\"crashReportsChoice\":true,\"homeCity\":\"Theirs\",\"settingsVersion\":" + AppSettings.CurrentVersion + "}");
+        store.Update(s => s.HideStartHere = true);
+        Assert.False(store.Current.SendCrashReports);
+        Assert.Equal(CrashChoiceProblem.None, store.Current.CrashChoiceProblem);
+        Assert.Equal(("Theirs", false), (Restarted().Current.HomeCity, Restarted().Current.SendCrashReports));
+        store.Update(s => s.SendCrashReports = true);
+        Assert.True(Restarted().Current.SendCrashReports);
     }
+
+    private const string Newer = "{\"homeCity\":\"New\",\"crashReportsChoice\":true,\"onlyInTheNewerVersion\":{\"a\":1},\"settingsVersion\":99}";
 
     [Theory]
     [InlineData(false)]
-    [InlineData(true)]    // the backup can be read but not written
-    public void A_file_from_a_newer_version_becomes_the_backup_or_is_copied(bool readOnlyBackup)
+    [InlineData(true)]    // it comes while the app runs
+    public void A_file_from_a_newer_version_is_never_written_and_crash_reports_are_off(bool later)
     {
-        File.WriteAllText(SettingsFile, Newer);
+        File.WriteAllText(SettingsFile, later ? Good : Newer);
         File.WriteAllText(BackupFile, Good);
-        if (readOnlyBackup) File.SetAttributes(BackupFile, FileAttributes.ReadOnly);
-        try
+        var store = Restarted();
+        if (later) File.WriteAllText(SettingsFile, Newer);
+        foreach (var size in new[] { 100, 101, 102 }) store.Update(s => s.TextScale = size);
+        store.Update(s => s.SendCrashReports = true);
+        Assert.Equal(102, store.Current.TextScale);
+        Assert.False(store.Current.SendCrashReports);
+        Assert.Equal(SettingsLoadProblem.NewerVersion, store.LoadProblem);
+        Assert.False(store.SaveWaiting());
+        Assert.False(store.TryAgain());
+        Assert.IsType<IOException>(Record.Exception(() => store.UpdateIfSaved(s => s.HomeCity = "Mine")));
+        Assert.Equal(later ? "Zzyzx" : null, store.Current.HomeCity);
+        Assert.Equal(Newer, File.ReadAllText(SettingsFile));
+        Assert.Equal(Good, File.ReadAllText(BackupFile));
+        Assert.Equal(Newer, File.ReadAllText(Assert.Single(Directory.GetFiles(Paths.RoamingRoot, "settings.json.newer-v99-*"))));
+
+        // The newer app put an older one back: what was changed here is saved on top of it.
+        File.WriteAllText(SettingsFile, Good);
+        Assert.True(store.SaveWaiting());
+        Assert.Equal((@"X:\MyLibrary", 102), (Restarted().Current.LibraryFolder, Restarted().Current.TextScale));
+    }
+
+    [Fact]
+    public void A_newer_file_that_comes_during_the_run_leaves_the_settings_in_use_as_they_are()
+    {
+        var store = Restarted();
+        store.Update(s => { s.AutomationsPaused = true; s.LibraryFolder = @"X:\MyLibrary"; });
+        File.WriteAllText(SettingsFile, Newer);
+        for (var i = 0; i < 2; i++)
         {
-            var store = Restarted();
-            store.Update(s => s.Theme = ThemeSetting.Dark);
-            store.Update(s => s.KeepRunningInTray = false);
-            Assert.Equal(readOnlyBackup ? Good : Newer, File.ReadAllText(BackupFile));
-            if (readOnlyBackup) Assert.Equal(Newer, File.ReadAllText(Assert.Single(Copies())));
-            else Assert.Empty(Copies());
+            store.Update(s => s.HideStartHere = true);
+            using (Lock(SettingsFile)) store.Update(s => s.KeepRunningInTray = false);
+            Assert.True(store.Current.AutomationsPaused);   // nothing that was paused starts to run
+            Assert.Equal(@"X:\MyLibrary", store.Current.LibraryFolder);
+            Assert.Equal(SettingsLoadProblem.None, store.Current.LibraryUnknown);
+            Assert.True(store.Current.HideStartHere);
+            Assert.False(store.Current.SendCrashReports);
         }
-        finally { File.SetAttributes(BackupFile, FileAttributes.Normal); }
+        Assert.Equal(Newer, File.ReadAllText(SettingsFile));
     }
 
     [Theory]

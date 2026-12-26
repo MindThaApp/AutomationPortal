@@ -7,6 +7,8 @@ public enum WizardStep { Trigger = 0, Options = 1, Shortcut = 2, Settings = 3 }
 public sealed class ConditionDraft
 {
     public required string ConditionId { get; init; }
+    /// <summary>The saved condition this one started from, so what a newer version added to it is kept.</summary>
+    public ConditionInstance? Source { get; init; }
     public Dictionary<string, ParamValue> Values { get; } = new();
 }
 
@@ -135,18 +137,30 @@ public sealed class AutomationWizardState
         return true;
     }
 
-    public Automation Build(Guid shortcutId) => new()
+    /// <summary>
+    /// The automation to save. When editing, it starts from a copy of <paramref name="editing"/>, so its id, dates and whatever a newer
+    /// version added to it stay; the same goes for its trigger and each condition as long as that is still the same kind.
+    /// </summary>
+    public Automation Build(Guid shortcutId, Automation? editing = null)
     {
-        Enabled = true,
-        Trigger = new TriggerInstance { TriggerId = TriggerId ?? "", Parameters = new Dictionary<string, ParamValue>(TriggerValues) },
-        Conditions = Conditions.Select(c => new ConditionInstance { ConditionId = c.ConditionId, Parameters = new Dictionary<string, ParamValue>(c.Values) }).ToList(),
-        ShortcutId = shortcutId,
-        RunMode = RunMode,
-        NotifyWhenRun = NotifyWhenRun,
-        CooldownSeconds = Math.Max(0, CooldownMinutes) * 60,
-        AllowFrequentRuns = AllowFrequentRuns,
-        RunIfMissed = IsScheduleTrigger(TriggerId) && RunIfMissed,
-    };
+        var a = editing?.Clone() ?? new Automation { Enabled = true };
+        var sameTrigger = string.Equals(a.Trigger.TriggerId, TriggerId, StringComparison.OrdinalIgnoreCase);
+        if (!sameTrigger) a.Trigger = new TriggerInstance { TriggerId = TriggerId ?? "" };
+        a.Trigger.Parameters = new Dictionary<string, ParamValue>(TriggerValues);
+        a.Conditions = Conditions.Select(c =>
+        {
+            var kept = c.Source is { } source ? AutomationPortalJson.Clone(source) : new ConditionInstance { ConditionId = c.ConditionId };
+            kept.Parameters = new Dictionary<string, ParamValue>(c.Values);
+            return kept;
+        }).ToList();
+        a.ShortcutId = shortcutId;
+        a.RunMode = RunMode;
+        a.NotifyWhenRun = NotifyWhenRun;
+        a.CooldownSeconds = Math.Max(0, CooldownMinutes) * 60;
+        a.AllowFrequentRuns = AllowFrequentRuns;
+        a.RunIfMissed = IsScheduleTrigger(TriggerId) && RunIfMissed;
+        return a;
+    }
 
     public static AutomationWizardState FromAutomation(Automation a)
     {
@@ -155,7 +169,8 @@ public sealed class AutomationWizardState
         s.TriggerValues = new Dictionary<string, ParamValue>(a.Trigger.Parameters);
         foreach (var c in a.Conditions)
         {
-            var d = s.AddCondition(c.ConditionId);
+            var d = new ConditionDraft { ConditionId = c.ConditionId, Source = c };
+            s.Conditions.Add(d);
             foreach (var (k, v) in c.Parameters) d.Values[k] = v;
         }
         return s;

@@ -16,12 +16,8 @@ public partial class MainWindow : FluentWindow
 {
     private readonly AppHost _host;
     private readonly Dictionary<AppPage, FrameworkElement> _pages = new();
-    private readonly NavigationViewItem _all, _pinned, _newFolder, _automations, _snippets, _gallery, _history, _settings;
-    private readonly List<(NavigationViewItem Item, Guid FolderId)> _folderItems = new();
-    private readonly NavigationViewItem _trialChip;
-    private NavigationViewItem? _active;
     private NavTarget _current = new(AppPage.Library);
-    private bool _rebuildQueued;
+    private bool _folderCheckQueued;
     private bool _sentHideHint;
 
     /// <summary>Set when the host replaces this window, so closing it neither hides to the tray nor exits.</summary>
@@ -34,34 +30,15 @@ public partial class MainWindow : FluentWindow
         FitToWorkArea();
         RestoreSavedPlace();
 
-        _all = Item(Strings.Get("MainWindow_AllShortcuts"), "Apps24", new NavTarget(AppPage.Library));
-        WireShortcutDrop(_all, $"{Strings.Get("MainWindow_AllShortcuts_Tip")} (Ctrl+1)", sid => GetPage<LibraryPage>()?.MoveToFolder(sid, null));
-        AutomationProperties.SetAcceleratorKey(_all, "Ctrl+1");
-        _pinned = Item(Strings.Get("QuickPanelWindow_Pinned"), "Pin24", new NavTarget(AppPage.Pinned));
-        WireShortcutDrop(_pinned, $"{Strings.Get("MainWindow_Pinned_Tip")} (Ctrl+2)", sid => GetPage<LibraryPage>()?.PinShortcut(sid));
-        AutomationProperties.SetAcceleratorKey(_pinned, "Ctrl+2");
-        _newFolder = Item(Strings.Get("MainWindow_NewFolder"), "FolderAdd24", null);
-        _newFolder.ToolTip = Strings.Get("MainWindow_NewFolder_Tip");
-        AutomationProperties.SetHelpText(_newFolder, Strings.Get("MainWindow_NewFolder_Tip"));
-        _newFolder.Click += async (_, _) => await CreateFolderAsync();
-        _automations = Item(Strings.Get("AutomationsPage_Automations"), "FlashAuto24", new NavTarget(AppPage.Automations), Strings.Get("MainWindow_Automations_Tip"), "Ctrl+3");
-        _snippets = Item(Strings.Get("SnippetsPage_Snippets"), "TextT24", new NavTarget(AppPage.Snippets), Strings.Get("MainWindow_Snippets_Tip"), "Ctrl+4");
-        _gallery = Item(Strings.Get("GalleryPage_Gallery"), "Library24", new NavTarget(AppPage.Gallery), Strings.Get("MainWindow_Gallery_Tip"), "Ctrl+5");
-        _history = Item(Strings.Get("MainWindow_RunHistory"), "History24", new NavTarget(AppPage.History), Strings.Get("MainWindow_RunHistory_Tip"), "Ctrl+6");
-        _settings = Item(Strings.Get("SettingsPage_Settings"), "Settings24", new NavTarget(AppPage.Settings), Strings.Get("MainWindow_Settings_Tip"), "Ctrl+,");
-        _trialChip = Item("", "Premium24", new NavTarget(AppPage.Settings));
-        _trialChip.ToolTip = Strings.Get("Trial_ChipTip");
-        Nav.FooterMenuItems.Add(_settings);
-        EventHandler onTrialPlan = (_, _) => Dispatcher.BeginInvoke(UpdateTrialChip);
+        EventHandler onTrialPlan = (_, _) => Dispatcher.BeginInvoke(RefreshNav);
         _host.Plan.Changed += onTrialPlan;
         Closed += (_, _) => _host.Plan.Changed -= onTrialPlan;
-        UpdateTrialChip();
         EventHandler onUpdateNotice = (_, _) => ShowUpdateBanner();
         _host.UpdateNoticeChanged += onUpdateNotice;
         Closed += (_, _) => _host.UpdateNoticeChanged -= onUpdateNotice;
         ShowUpdateBanner();
 
-        RebuildNav();
+        RefreshNav();
         _host.Library.Changed += OnLibraryChanged;
         WatchLongRuns();
         Closed += (_, _) =>
@@ -71,67 +48,86 @@ public partial class MainWindow : FluentWindow
             _relatedSuggestCts?.Dispose();
             _relatedSuggestCts = null;
         };
-        Nav.Loaded += (_, _) => EnsureNavTemplateButtonNames();
-        Loaded += (_, _) => { UpdateResponsiveLayout(); EnsureNavTemplateButtonNames(); NavigateTo(_current); };
+        Loaded += (_, _) => { UpdateResponsiveLayout(); NavigateTo(_current); };
         PreviewKeyDown += OnWindowKeyDown;
         StateChanged += (_, _) => RememberNormalRect();
         LocationChanged += (_, _) => RememberNormalRect();
         SizeChanged += (_, _) => { RememberNormalRect(); UpdateResponsiveLayout(); };
     }
 
-    private void UpdateResponsiveLayout()
-    {
-        var w = ActualWidth > 0 ? ActualWidth : Width;
-        var narrow = w < 820;
-        var targetMode = narrow ? NavigationViewPaneDisplayMode.LeftMinimal : NavigationViewPaneDisplayMode.Left;
-        if (Nav.PaneDisplayMode != targetMode)
-        {
-            Nav.PaneDisplayMode = targetMode;
-            Nav.IsPaneOpen = !narrow;
-            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, EnsureNavTemplateButtonNames);
-        }
-        if (w < 520)
-        {
-            SearchBox.Visibility = Visibility.Collapsed;
-        }
-        else
-        {
-            SearchBox.Visibility = Visibility.Visible;
-            SearchBox.Width = Math.Clamp(w - 420, 120, 380);
-        }
-    }
+    /// <summary>Re-reads the width and the plan: the strip layout, the ask bar's width and the current-page mark all come from <see cref="NavigationStateModel"/>.</summary>
+    private void UpdateResponsiveLayout() => RefreshNav();
 
     private void ShowUpdateBanner()
     {
-        EnsureNavTemplateButtonNames();
         UpdateBanner.Visibility = _host.UpdateNoticeVersion is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    private void EnsureNavTemplateButtonNames()
+    private NavigationModel EvaluateNav()
     {
-        var stack = new Stack<DependencyObject>();
-        stack.Push(Nav);
-        while (stack.Count > 0)
-        {
-            var cur = stack.Pop();
-            if (cur is System.Windows.Controls.Primitives.ButtonBase btn && string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(btn)))
-            {
-                var aid = System.Windows.Automation.AutomationProperties.GetAutomationId(btn);
-                var id = !string.IsNullOrEmpty(aid) ? aid : btn.Name;
-                var label = id switch
-                {
-                    "NavigationToggleButton" or "PART_TogglePaneButton" or "TogglePaneButton" => "Navigation",
-                    "PART_BackButton" or "BackButton" => Strings.Get("Tour_Back"),
-                    _ => null,
-                };
-                if (!string.IsNullOrWhiteSpace(label))
-                    System.Windows.Automation.AutomationProperties.SetName(btn, label);
-            }
-            var count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(cur);
-            for (var i = 0; i < count; i++)
-                stack.Push(System.Windows.Media.VisualTreeHelper.GetChild(cur, i));
-        }
+        var w = ActualWidth > 0 ? ActualWidth : Width;
+        var folders = _host.Library.Folders.Select(f => new NavFolder(f.Id, f.Name, f.Icon)).ToList();
+        return NavigationStateModel.Evaluate(new NavInput(_current.Page, _current.FolderId, folders, w, _host.Plan.TrialChipDays, NavStripFit.LabelsWidth()));
     }
+
+    /// <summary>Draws the title bar strip and the ask bar from the navigation model: icon buttons (label when there is room), the "More" flyout when narrow, the current page marked.</summary>
+    private void RefreshNav()
+    {
+        var m = EvaluateNav();
+        SearchBox.Visibility = m.SearchShown ? Visibility.Visible : Visibility.Collapsed;
+        SearchBox.Width = m.SearchWidth;
+
+        foreach (var b in m.Buttons)
+        {
+            var btn = b.Destination switch { NavDestination.Automations => NavAutomationsButton, NavDestination.History => NavHistoryButton, _ => NavSettingsButton };
+            StyleNavButton(btn, b.Name, b.Tip, b.Accelerator, b.Shown, b.ShowLabel, b.Current);
+        }
+        NavMoreButton.Visibility = m.MoreShown ? Visibility.Visible : Visibility.Collapsed;
+        StyleNavButton(NavMoreButton, Strings.Get("Nav_More"), Strings.Get("Nav_More_Tip"), null, m.MoreShown, showLabel: false, m.MoreCurrent);
+
+        // "Pro trial: N days left": only in the last 7 days of a trial (and never once Pro was bought). Opens Settings, where the plan is.
+        StyleNavButton(NavTrialButton, m.TrialText, Strings.Get("Trial_ChipTip"), null, m.TrialShown, m.TrialShowLabel, current: false, nameOverride: m.TrialShown ? m.TrialText : null);
+    }
+
+    private static void StyleNavButton(Wpf.Ui.Controls.Button btn, string name, string tip, string? accelerator, bool shown, bool showLabel, bool current, string? nameOverride = null)
+    {
+        btn.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+        btn.Content = showLabel ? name : null;
+        btn.ToolTip = tip;
+        System.Windows.Automation.AutomationProperties.SetName(btn, nameOverride ?? name);
+        System.Windows.Automation.AutomationProperties.SetHelpText(btn, tip);
+        System.Windows.Automation.AutomationProperties.SetAcceleratorKey(btn, accelerator ?? "");
+        System.Windows.Automation.AutomationProperties.SetItemStatus(btn, current ? Strings.Get("Nav_Current") : "");
+        btn.Appearance = current ? Wpf.Ui.Controls.ControlAppearance.Secondary : Wpf.Ui.Controls.ControlAppearance.Transparent;
+        if (current) btn.SetResourceReference(Control.ForegroundProperty, "FlowIdentityTextBrush");
+        else btn.ClearValue(Control.ForegroundProperty);
+    }
+
+    private void OnNavButtonClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string tag } && Enum.TryParse<NavDestination>(tag, out var d))
+            NavigateTo(new NavTarget(d switch { NavDestination.Automations => AppPage.Automations, NavDestination.History => AppPage.History, _ => AppPage.Settings }));
+    }
+
+    private void OnNavTrialClick(object sender, RoutedEventArgs e) => NavigateTo(new NavTarget(AppPage.Settings));
+
+    /// <summary>The "More" flyout of a narrow window: the strip buttons that did not fit, the current one ticked.</summary>
+    private void OnNavMoreClick(object sender, RoutedEventArgs e)
+    {
+        var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
+        foreach (var b in EvaluateNav().Buttons.Where(b => b.InOverflow))
+        {
+            var target = new NavTarget(b.Page);
+            var item = new Wpf.Ui.Controls.MenuItem { Header = b.Name, Icon = new SymbolIcon(Icons.Parse(b.Icon)), ToolTip = b.Tip, InputGestureText = b.Accelerator, IsChecked = b.Current };
+            System.Windows.Automation.AutomationProperties.SetName(item, b.Name);
+            item.Click += (_, _) => NavigateTo(target);
+            menu.Items.Add(item);
+        }
+        menu.PlacementTarget = NavMoreButton;
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        menu.IsOpen = true;
+    }
+
     private void OnUpdateNow(object sender, RoutedEventArgs e) => _host.OpenStorePage();
     private void OnUpdateLater(object sender, RoutedEventArgs e) => _host.DismissUpdateNotice();
 
@@ -220,86 +216,6 @@ public partial class MainWindow : FluentWindow
         });
     }
 
-    /// <summary>A divider in the navigation list, named so a screen reader doesn't read out the class name.</summary>
-    /// <summary>The "Folders" heading with a small + button that starts a new folder.</summary>
-    private NavigationViewItemHeader BuildFoldersHeader()
-    {
-        var title = new System.Windows.Controls.TextBlock { Text = "Folders", FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        title.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
-        var add = new Wpf.Ui.Controls.Button
-        {
-            Icon = new Wpf.Ui.Controls.SymbolIcon(Wpf.Ui.Controls.SymbolRegular.Add16),
-            Width = 28, Height = 28, Padding = new Thickness(0), Background = System.Windows.Media.Brushes.Transparent,
-            BorderThickness = new Thickness(0), ToolTip = Strings.Get("MainWindow_NewFolder2"), HorizontalAlignment = HorizontalAlignment.Right,
-        };
-        System.Windows.Automation.AutomationProperties.SetName(add, Strings.Get("MainWindow_NewFolder"));
-        add.Click += async (_, _) => await CreateFolderAsync();
-        var row = new System.Windows.Controls.Grid { Margin = new Thickness(14, 4, 6, 0) };
-        row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition());
-        row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = GridLength.Auto });
-        row.Children.Add(title);
-        System.Windows.Controls.Grid.SetColumn(add, 1);
-        row.Children.Add(add);
-        var header = new NavigationViewItemHeader { Text = "Folders", Tag = row };
-        header.Template = (System.Windows.Controls.ControlTemplate)System.Windows.Markup.XamlReader.Parse(
-            "<ControlTemplate xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" TargetType=\"Control\"><ContentPresenter Content=\"{TemplateBinding Tag}\" /></ControlTemplate>");
-        System.Windows.Automation.AutomationProperties.SetName(header, "Folders");
-        return header;
-    }
-
-    private static NavigationViewItemSeparator Separator()
-    {
-        var s = new NavigationViewItemSeparator();
-        System.Windows.Automation.AutomationProperties.SetName(s, "Separator");
-        return s;
-    }
-
-    /// <summary>"Pro trial: N days left" above Settings, only in the last 7 days of a trial (and never once Pro was bought).</summary>
-    private void UpdateTrialChip()
-    {
-        var days = _host.Plan.TrialChipDays;
-        var shown = Nav.FooterMenuItems.Contains(_trialChip);
-        if (days is null) { if (shown) Nav.FooterMenuItems.Remove(_trialChip); return; }
-        var text = PlanText.TrialLine(days.Value);
-        _trialChip.Content = text;
-        AutomationProperties.SetName(_trialChip, text);
-        if (!shown) Nav.FooterMenuItems.Insert(0, _trialChip);
-    }
-
-    private NavigationViewItem Item(string text, string icon, NavTarget? target, string? tip = null, string? acceleratorKey = null)
-    {
-        var item = new NavigationViewItem { Content = text, Icon = new SymbolIcon(Icons.Parse(icon)) };
-        AutomationProperties.SetName(item, text);
-        if (!string.IsNullOrEmpty(tip))
-        {
-            item.ToolTip = tip;
-            AutomationProperties.SetHelpText(item, tip);
-        }
-        if (!string.IsNullOrEmpty(acceleratorKey)) AutomationProperties.SetAcceleratorKey(item, acceleratorKey);
-        if (target is not null) item.Click += (_, _) => NavigateTo(target);
-        return item;
-    }
-
-    private void WireShortcutDrop(NavigationViewItem item, string toolTip, Action<Guid> onDrop)
-    {
-        item.AllowDrop = true;
-        item.ToolTip = toolTip;
-        AutomationProperties.SetHelpText(item, toolTip);
-        item.DragOver += (_, e) =>
-        {
-            e.Effects = e.Data.GetDataPresent(LibraryPage.DragFormat) ? DragDropEffects.Move : DragDropEffects.None;
-            e.Handled = true;
-        };
-        item.Drop += (_, e) =>
-        {
-            if (SidebarDrop.TryParseShortcutId(e.Data.GetData(LibraryPage.DragFormat), out var sid))
-            {
-                onDrop(sid);
-                e.Handled = true;
-            }
-        };
-    }
-
     // ---- navigation ------------------------------------------------------------------------
 
     public NavTarget Current => _current;
@@ -307,7 +223,8 @@ public partial class MainWindow : FluentWindow
     public void NavigateTo(NavTarget target)
     {
         _current = target;
-        var page = target.Page switch
+        var onLaunchpad = target.Page is AppPage.Library or AppPage.Pinned or AppPage.Folder or AppPage.Snippets or AppPage.Gallery;
+        var inner = target.Page switch
         {
             AppPage.Library or AppPage.Pinned or AppPage.Folder => Page(AppPage.Library, () => new LibraryPage(_host)),
             AppPage.Automations => Page(AppPage.Automations, () => new AutomationsPage(_host)),
@@ -316,20 +233,13 @@ public partial class MainWindow : FluentWindow
             AppPage.History => Page(AppPage.History, () => new RunHistoryPage(_host)),
             _ => Page(AppPage.Settings, () => new SettingsPage(_host)),
         };
+        // Library, Snippets and Gallery are the shelves of the launchpad, which hosts the page of the shelf in view.
+        var launchpad = onLaunchpad ? (LaunchpadPage)Page(AppPage.Launchpad, () => new LaunchpadPage(_host)) : null;
+        launchpad?.Attach(inner);
+        var page = launchpad ?? inner;
 
-        var item = target.Page switch
-        {
-            AppPage.Library => _all,
-            AppPage.Pinned => _pinned,
-            AppPage.Folder => _folderItems.FirstOrDefault(f => f.FolderId == target.FolderId).Item ?? _all,
-            AppPage.Automations => _automations,
-            AppPage.Snippets => _snippets,
-            AppPage.Gallery => _gallery,
-            AppPage.History => _history,
-            _ => _settings,
-        };
-        SetActive(item);
-        Nav.ReplaceContent(page);
+        RefreshNav();
+        PageHost.Content = page;
         (page as IAppPage)?.Navigated(target);
     }
 
@@ -337,13 +247,6 @@ public partial class MainWindow : FluentWindow
     {
         if (!_pages.TryGetValue(key, out var p)) _pages[key] = p = create();
         return p;
-    }
-
-    private void SetActive(NavigationViewItem item)
-    {
-        if (_active is not null && _active != item) _active.IsActive = false;
-        item.IsActive = true;
-        _active = item;
     }
 
     public T? GetPage<T>() where T : class => _pages.Values.OfType<T>().FirstOrDefault();
@@ -354,45 +257,19 @@ public partial class MainWindow : FluentWindow
     {
         _paletteCache?.Invalidate();
         if (!e.What.HasFlag(LibraryChange.Folders)) return;
-        if (_rebuildQueued) return;
-        _rebuildQueued = true;
-        Dispatcher.BeginInvoke(() => { _rebuildQueued = false; RebuildNav(); });
-    }
-
-    private void RebuildNav()
-    {
-        var wasActive = _active;
-        Nav.MenuItems.Clear();
-        _folderItems.Clear();
-        Nav.MenuItems.Add(_all);
-        Nav.MenuItems.Add(_pinned);
-        Nav.MenuItems.Add(Separator());
-        var foldersHeader = BuildFoldersHeader();
-        Nav.MenuItems.Add(foldersHeader);
-        foreach (var f in _host.Library.Folders)
+        if (_folderCheckQueued) return;
+        _folderCheckQueued = true;
+        Dispatcher.BeginInvoke(() =>
         {
-            var item = Item(f.Name, f.Icon, new NavTarget(AppPage.Folder, f.Id));
-            var folderId = f.Id;
-            WireShortcutDrop(item, Strings.Get("MainWindow_Folder_Tip"), sid => GetPage<LibraryPage>()?.MoveToFolder(sid, folderId));
-            item.ContextMenu = BuildFolderMenu(f);
-            _folderItems.Add((item, f.Id));
-            Nav.MenuItems.Add(item);
-        }
-        Nav.MenuItems.Add(_newFolder);
-        Nav.MenuItems.Add(Separator());
-        Nav.MenuItems.Add(_automations);
-        Nav.MenuItems.Add(_snippets);
-        Nav.MenuItems.Add(_gallery);
-        Nav.MenuItems.Add(_history);
-
-        // The folder that was open may have been deleted or renamed.
-        if (_current.Page == AppPage.Folder && _folderItems.All(f => f.FolderId != _current.FolderId))
-            NavigateTo(new NavTarget(AppPage.Library));
-        else if (IsLoaded)
-            SetActive(_current.Page == AppPage.Folder ? _folderItems.First(f => f.FolderId == _current.FolderId).Item : wasActive ?? _all);
+            _folderCheckQueued = false;
+            // The folder that was open may have been deleted or renamed.
+            if (_current.Page == AppPage.Folder && _host.Library.Folders.All(f => f.Id != _current.FolderId))
+                NavigateTo(new NavTarget(AppPage.Library));
+        });
     }
 
-    private ContextMenu BuildFolderMenu(ShortcutFolder f)
+    /// <summary>The right-click menu of a folder chip on the launchpad: Rename, Change icon, Delete folder.</summary>
+    public ContextMenu BuildFolderMenu(ShortcutFolder f)
     {
         var menu = AutomationPortal.Editor.RtlLayout.Apply(new ContextMenu());
         var rename = new Wpf.Ui.Controls.MenuItem { Header = "Rename", Icon = new SymbolIcon(SymbolRegular.Rename24) };
@@ -401,6 +278,7 @@ public partial class MainWindow : FluentWindow
         icon.Click += async (_, _) => await ChangeFolderIconAsync(f.Id);
         var delete = new Wpf.Ui.Controls.MenuItem { Header = Strings.Get("MainWindow_DeleteFolder"), Icon = new SymbolIcon(SymbolRegular.Delete24) };
         delete.Click += async (_, _) => await DeleteFolderAsync(f.Id);
+        foreach (var item in new[] { rename, icon, delete }) Infrastructure.ReadOnlyUi.Disable(item, _host.Library.WhyReadOnly(LibraryChange.Folders));
         menu.Items.Add(rename);
         menu.Items.Add(icon);
         menu.Items.Add(new Separator());
@@ -410,13 +288,13 @@ public partial class MainWindow : FluentWindow
 
     public async Task CreateFolderAsync()
     {
-        var previous = _current;
+        // The palette can still ask for it while folders can't be saved: say why before asking for a name.
+        if (_host.Library.WhyReadOnly(LibraryChange.Folders) is { } why) { await Prompts.MessageAsync(this, Strings.Get("MainWindow_NewFolder2"), why); return; }
         var name = await Prompts.AskTextAsync(this, Strings.Get("MainWindow_NewFolder2"), Strings.Get("MainWindow_FolderName"), "", "Create", n =>
             _host.Library.Folders.Any(f => f.Name.Equals(n, StringComparison.CurrentCultureIgnoreCase)) ? "You already have a folder with that name." : null, "For example: Work");
-        if (name is null) { NavigateTo(previous); return; }
+        if (name is null) return;
         var folder = new ShortcutFolder { Name = name, SortOrder = _host.Library.Folders.Count == 0 ? 0 : _host.Library.Folders.Max(f => f.SortOrder) + 1 };
         _host.Library.SaveFolder(folder);
-        RebuildNav();
         NavigateTo(new NavTarget(AppPage.Folder, folder.Id));
     }
 
@@ -426,9 +304,7 @@ public partial class MainWindow : FluentWindow
         var name = await Prompts.AskTextAsync(this, Strings.Get("MainWindow_RenameFolder"), Strings.Get("MainWindow_FolderName"), folder.Name, "Rename", n =>
             _host.Library.Folders.Any(f => f.Id != id && f.Name.Equals(n, StringComparison.CurrentCultureIgnoreCase)) ? "You already have a folder with that name." : null);
         if (name is null) return;
-        folder = AutomationPortalJson.Clone(folder);
-        folder.Name = name;
-        _host.Library.SaveFolder(folder);
+        SaveFolderEdit(folder, f => f.Name = name);
     }
 
     private async Task ChangeFolderIconAsync(Guid id)
@@ -436,9 +312,15 @@ public partial class MainWindow : FluentWindow
         if (_host.Library.Folders.FirstOrDefault(f => f.Id == id) is not { } folder) return;
         var pick = await _host.EditorLauncher.PickIconAsync(this, folder.Icon, "blue");
         if (pick is null) return;
-        folder = AutomationPortalJson.Clone(folder);
-        folder.Icon = pick.Icon;
-        _host.Library.SaveFolder(folder);
+        SaveFolderEdit(folder, f => f.Icon = pick.Icon);
+    }
+
+    /// <summary>Changes one thing about the folder as it is now. The question may have been open for a while: another version saved meanwhile is kept first.</summary>
+    private void SaveFolderEdit(ShortcutFolder opened, Action<ShortcutFolder> change)
+    {
+        var copy = AutomationPortalJson.Clone(_host.Library.Folders.FirstOrDefault(f => f.Id == opened.Id) ?? opened);
+        change(copy);
+        _host.Library.SaveFolder(copy, basedOn: opened, keepOther: true);
     }
 
     private async Task DeleteFolderAsync(Guid id)
@@ -454,7 +336,7 @@ public partial class MainWindow : FluentWindow
 
     // ---- search ----------------------------------------------------------------------------
 
-    private sealed record Suggestion(string Text, Shortcut? Shortcut, Services.GalleryItem? Gallery)
+    private sealed record Suggestion(string Text, Shortcut? Shortcut, Services.GalleryItem? Gallery, string? Describe = null)
     {
         public override string ToString() => Text;
     }
@@ -477,6 +359,7 @@ public partial class MainWindow : FluentWindow
         foreach (var g in _host.GallerySections().SelectMany(sec => sec.Items)
                      .Where(g => FuzzyMatcher.Score(q, g.Shortcut.Name) is not null).Take(4))
             list.Add(new Suggestion("Gallery: " + g.Shortcut.Name, null, g));
+        AddDescribeSuggestion(list, q);
         sender.ItemsSource = list;
         sender.IsSuggestionListOpen = list.Count > 0;
         _ = AddRelatedSuggestionsAsync(sender, q, list);
@@ -502,16 +385,39 @@ public partial class MainWindow : FluentWindow
             extra.AddRange(templates.Where(r => haveTemplates.Add(r.Item.FilePath)).Take(3)
                 .Select(r => new Suggestion(string.Format(Strings.Get("MainWindow_RelatedHint"), "Gallery: " + r.Item.Shortcut.Name), null, r.Item)));
             if (extra.Count == 0) return;
-            var all = textMatches.Concat(extra).ToList();
+            var all = textMatches.Where(x => x.Describe is null).Concat(extra).ToList();
+            AddDescribeSuggestion(all, q);
             sender.ItemsSource = all;
             sender.IsSuggestionListOpen = true;
         }
         catch (OperationCanceledException) { }
     }
 
+    /// <summary>The last suggestion turns what was typed into a new shortcut with the existing Describe-it builder. Without AI set up it says so and opens the set-up sheet.</summary>
+    private void AddDescribeSuggestion(List<Suggestion> list, string q)
+    {
+        if (q.Length < 3) return;
+        var (available, _) = LaunchpadStateModel.Describe(ShortcutAiReady());
+        list.Add(new Suggestion(Strings.Format(available ? "Launchpad_DescribeSuggestion" : "Launchpad_DescribeSuggestion_NoAi", q), null, null, Describe: q));
+    }
+
+    private bool ShortcutAiReady()
+    {
+        try { return AutomationPortal.Actions.Documents.ShortcutAiService.IsReady(_host.Services); }
+        catch (Exception ex) when (ex is InvalidOperationException or NullReferenceException) { return false; }
+    }
+
     private void OnSearchChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
     {
         if (args.SelectedItem is not Suggestion s) return;
+        if (s.Describe is not null)
+        {
+            if (LaunchpadStateModel.Describe(ShortcutAiReady()).Available)
+                _host.EditorLauncher.OpenNew(_current.Page == AppPage.Folder ? _current.FolderId : null, new AutomationPortal.Editor.EditorOpenOptions(Describe: s.Describe));
+            else Dialogs.GetAiReadySheet.Show(_host);
+            sender.Text = "";
+            return;
+        }
         if (s.Shortcut is not null) NavigateTo(new NavTarget(AppPage.Library, Query: s.Shortcut.Name));
         else if (s.Gallery is not null) NavigateTo(new NavTarget(AppPage.Gallery, Item: Path.GetFileName(s.Gallery.FilePath)));
     }
@@ -542,9 +448,9 @@ public partial class MainWindow : FluentWindow
             NavigateTo(new NavTarget(AppPage.Settings));
             e.Handled = true;
         }
-        else if (ctrl && PageForDigit(e.Key) is { } page)
+        else if (ctrl && TargetForDigit(e.Key) is { } digitTarget)
         {
-            NavigateTo(new NavTarget(page));
+            NavigateTo(digitTarget);
             e.Handled = true;
         }
         else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
@@ -562,11 +468,13 @@ public partial class MainWindow : FluentWindow
         }
     }
 
-    /// <summary>Ctrl+1 to Ctrl+6: the sidebar pages in the order they are listed.</summary>
-    private static AppPage? PageForDigit(Key key)
+    /// <summary>Ctrl+1 to Ctrl+4 switch the launchpad shelf (Pinned, All, Snippets, Gallery); Ctrl+5 and Ctrl+6 open Automations and Run History.</summary>
+    private static NavTarget? TargetForDigit(Key key)
     {
-        var n = key is >= Key.D1 and <= Key.D6 ? key - Key.D1 : key is >= Key.NumPad1 and <= Key.NumPad6 ? key - Key.NumPad1 : -1;
-        return n < 0 ? null : new[] { AppPage.Library, AppPage.Pinned, AppPage.Automations, AppPage.Snippets, AppPage.Gallery, AppPage.History }[n];
+        var n = key is >= Key.D1 and <= Key.D6 ? key - Key.D1 + 1 : key is >= Key.NumPad1 and <= Key.NumPad6 ? key - Key.NumPad1 + 1 : 0;
+        if (n == 0) return null;
+        if (LaunchpadStateModel.ShelfForDigit(n) is { } shelf) return LaunchpadPage.TargetOf(shelf);
+        return new NavTarget(n == 5 ? AppPage.Automations : AppPage.History);
     }
 
     // ---- taskbar progress ------------------------------------------------------------------
@@ -624,11 +532,11 @@ public partial class MainWindow : FluentWindow
         Command("record", Strings.Get("NewShortcutMenu_RecordANewShortcut"), Strings.Get("MainWindow_Palette_Record_Detail"), "record", "macro", "clicks", "typing");
         Command("new-folder", Strings.Get("MainWindow_NewFolder2"), Strings.Get("MainWindow_Palette_NewFolder_Detail"), "folder", "group", "organize");
         Command("automation", Strings.Get("AutomationWizardWindow_NewAutomation"), "Command · run a shortcut by itself", "trigger", "schedule", "when");
-        Command("page:library", Strings.Get("MainWindow_AllShortcuts"), "Page · Ctrl+1", "library", "home");
-        Command("page:pinned", Strings.Get("QuickPanelWindow_Pinned"), "Page · Ctrl+2", "favourites");
-        Command("page:automations", Strings.Get("AutomationsPage_Automations"), "Page · Ctrl+3");
-        Command("page:snippets", Strings.Get("SnippetsPage_Snippets"), "Page · Ctrl+4", "text");
-        Command("page:gallery", Strings.Get("GalleryPage_Gallery"), "Page · Ctrl+5", "ready-made", "starter");
+        Command("page:library", Strings.Get("MainWindow_AllShortcuts"), "Page · Ctrl+2", "library", "home");
+        Command("page:pinned", Strings.Get("QuickPanelWindow_Pinned"), "Page · Ctrl+1", "favourites");
+        Command("page:automations", Strings.Get("AutomationsPage_Automations"), "Page · Ctrl+5");
+        Command("page:snippets", Strings.Get("SnippetsPage_Snippets"), "Page · Ctrl+3", "text");
+        Command("page:gallery", Strings.Get("GalleryPage_Gallery"), "Page · Ctrl+4", "ready-made", "starter");
         Command("page:history", Strings.Get("MainWindow_RunHistory"), "Page · Ctrl+6", "past", "log", "results");
         Command("settings", Strings.Get("SettingsPage_Settings"), "Page · Ctrl+,", "options", "preferences", "links", "hotkeys");
         Command("ai", "Settings: AI", "Page", "model", "describe", "provider");

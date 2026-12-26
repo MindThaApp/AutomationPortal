@@ -59,4 +59,23 @@
     <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="{x:Static sw:SystemColors.WindowTextColor}" />
     <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="{x:Static sw:SystemColors.GrayTextColor}" />
+
+    <!-- Launchpad: identity colour and the three families (what a shortcut touches). High contrast: system colours, no tints. -->
+    <SolidColorBrush x:Key="FlowIdentityBrush" Color="{x:Static sw:SystemColors.HotTrackColor}" />
+    <SolidColorBrush x:Key="FlowIdentityTextBrush" Color="{x:Static sw:SystemColors.HotTrackColor}" />
+    <!-- Run state dots and marks: the selection pair, as the family squares use -->
+    <SolidColorBrush x:Key="FlowSuccessBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFailBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowOnStatusBrush" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
+    <SolidColorBrush x:Key="FlowFamilyFilesBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFamilyTextBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFamilyPcBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowFamilyFilesTintBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="FlowFamilyTextTintBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="FlowFamilyPcTintBrush" Color="Transparent" />
+    <!-- Text and glyphs on a family square (HighContrast.cs sets the same at run time over the app's white) -->
+    <SolidColorBrush x:Key="FlowChipForeground" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
+    <!-- Day stream: the Now bubble is the system selection pair; the line itself is the link colour (FlowIdentityBrush) -->
+    <SolidColorBrush x:Key="FlowNowBubbleBrush" Color="{x:Static sw:SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="FlowNowBubbleTextBrush" Color="{x:Static sw:SystemColors.HighlightTextColor}" />
 </ResourceDictionary>

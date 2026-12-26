@@ -647,7 +647,7 @@
     <value>Yeni kısayol</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Tüm kısayollar, Sabitlenmiş, Otomasyonlar, Parçacıklar, Galeri, Çalıştırma geçmişi</value>
+    <value>Sabitlenmiş, Tüm kısayollar, Parçacıklar, Galeri, Otomasyonlar, Çalıştırma geçmişi</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>Kitaplıkta</value>

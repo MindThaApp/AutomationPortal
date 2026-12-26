@@ -61,7 +61,7 @@ public sealed class AddRowToSpreadsheetAction : ShortcutAction
         Id = "sheet.addRow", Title = "Add Row to Spreadsheet", Category = ActionCategories.Spreadsheets, Icon = "TableAdd24",
         Keywords = new[] { "append", "log", "excel", "xlsx", "csv", "record", "new row", "table" },
         Summary = "Add {row} to the spreadsheet {file}",
-        Description = "Adds a new row at the bottom of an Excel (.xlsx) or CSV file. Give it a dictionary and its keys are matched to the column headings (new keys become new columns), or give it a list of values to add in order. The file is created if it doesn't exist yet.",
+        Description = "Adds a new row at the bottom of an Excel (.xlsx) or CSV file. Give it a dictionary and its keys are matched to the column headings (new keys become new columns), or give it a list of values to add in order. The file is created if it doesn't exist yet. It keeps your original and a daily backup for 14 days.",
         InputKinds = new[] { ContentKind.Dictionary, ContentKind.Any }, OutputKind = ContentKind.File, OutputName = "Spreadsheet",
         IsDestructive = true,
         Parameters = new[]
@@ -81,7 +81,7 @@ public sealed class AddRowToSpreadsheetAction : ShortcutAction
         var ext = Path.GetExtension(path).ToLowerInvariant();
         if (ext.Length == 0) path += ext = ".xlsx";
         if (!SheetIO.IsExcel(path) && ext is not (".csv" or ".tsv" or ".txt"))
-            throw new ActionException($"Automation Portal can add rows to .xlsx and .csv files, not '{ext}'.");
+            throw new ActionException($"Automation Portal can add rows to .xlsx, .xlsm, .xltx and .xltm workbooks and to .csv, .tsv and .txt text files, not '{ext}'.");
         var sheet = (await ctx.GetTextAsync("sheet")).Trim();
         await Task.Run(() => SheetIO.AppendRow(path, row, sheet), ctx.CancellationToken);
         return ContentValue.Files(new[] { path });

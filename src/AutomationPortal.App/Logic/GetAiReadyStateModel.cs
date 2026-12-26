@@ -14,6 +14,7 @@ public enum GetAiReadySheetState
     HostNotRunning,
     HostNoModel,
     HostNotInstalled,
+    HostKeysUnreadable,
 }
 
 /// <summary>Actions offered by the "Get AI ready" setup sheet.</summary>
@@ -127,6 +128,7 @@ public static class GetAiReadyStateModel
             PortalAiHostPhase.NotRunning => GetAiReadySheetState.HostNotRunning,
             PortalAiHostPhase.NoModel => GetAiReadySheetState.HostNoModel,
             PortalAiHostPhase.NotInstalled => GetAiReadySheetState.HostNotInstalled,
+            PortalAiHostPhase.KeysUnreadable => GetAiReadySheetState.HostKeysUnreadable,
             _ => GetAiReadySheetState.HostNotRunning,
         };
     }

@@ -30,6 +30,7 @@ public static class SettingsLayout
 
     public static IReadOnlyList<SettingsItem> Items { get; } = new[]
     {
+        new SettingsItem(Strings.Get("SettingsPage_Revert"), SettingsSection.Appearance),
         new SettingsItem("Theme", SettingsSection.Appearance),
         new SettingsItem(Strings.Get("SettingsPage_AccentColour"), SettingsSection.Appearance),
         new SettingsItem(Strings.Get("SettingsPage_WindowBackground"), SettingsSection.Appearance),
@@ -38,6 +39,8 @@ public static class SettingsLayout
         new SettingsItem(Strings.Get("SettingsPage_TextSize"), SettingsSection.Appearance),
         new SettingsItem(Strings.Get("SettingsPage_Motion"), SettingsSection.Appearance),
         new SettingsItem(Strings.Get("SettingsPage_TileLook"), SettingsSection.Appearance),
+        new SettingsItem(Strings.Get("SettingsPage_TileSize"), SettingsSection.Appearance),
+        new SettingsItem(Strings.Get("SettingsPage_TileColour"), SettingsSection.Appearance),
         new SettingsItem(Strings.Get("SettingsPage_ResetAppearance"), SettingsSection.Appearance),
         new SettingsItem(Strings.Get("WelcomeDialog_StartWithWindows"), SettingsSection.General),
         new SettingsItem(Strings.Get("SettingsPage_CopilotKey"), SettingsSection.General),
@@ -80,7 +83,10 @@ public static class SettingsLayout
         new SettingsSearchEntry(Strings.Get("SettingsPage_TextSize"), SettingsSection.Appearance, "font", "scale", "zoom", "bigger", "smaller"),
         new SettingsSearchEntry(Strings.Get("SettingsPage_Motion"), SettingsSection.Appearance, "animation", "reduced", "off", "reduce motion"),
         new SettingsSearchEntry(Strings.Get("SettingsPage_TileLook"), SettingsSection.Appearance, "cards", "compact", "tiles"),
+        new SettingsSearchEntry(Strings.Get("SettingsPage_TileSize"), SettingsSection.Appearance, "small", "medium", "large", "bigger tiles", "smaller tiles"),
+        new SettingsSearchEntry(Strings.Get("SettingsPage_TileColour"), SettingsSection.Appearance, "family", "colours", "colors", "my colours"),
         new SettingsSearchEntry(Strings.Get("SettingsPage_ResetAppearance"), SettingsSection.Appearance, "default", "reset"),
+        new SettingsSearchEntry(Strings.Get("SettingsPage_Revert"), SettingsSection.Appearance, "undo", "revert", "restore", "previous", "back"),
         new SettingsSearchEntry(Strings.Get("WelcomeDialog_StartWithWindows"), SettingsSection.General, "startup", "boot", "autostart"),
         new SettingsSearchEntry(Strings.Get("SettingsPage_CopilotKey"), SettingsSection.General, "hardware", "key", "quick run"),
         new SettingsSearchEntry(Strings.Get("SettingsLayout_KeepRunningInThe"), SettingsSection.General, "tray", "background", "close"),

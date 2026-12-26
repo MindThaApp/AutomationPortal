@@ -114,4 +114,38 @@
   <data name="SettingsStore_NewerNotCopied" xml:space="preserve">
     <value>berkas pengaturan berasal dari versi app yang lebih baru dan tidak dapat disalin, jadi tidak ada yang ditulis</value>
   </data>
+  <data name="Clipboard_ImagePlaceholder" xml:space="preserve"><value>Gambar di clipboard</value></data>
+  <data name="StoreGuard_NewerVersion" xml:space="preserve"><value>"{0}" disimpan oleh Automation Portal versi yang lebih baru, jadi versi ini tidak akan mengubahnya. Perbarui Automation Portal untuk membuat perubahan.</value></data>
+  <data name="StoreGuard_NewerVersionMany" xml:space="preserve"><value>{0} berkas pustaka disimpan oleh Automation Portal versi yang lebih baru, jadi versi ini tidak akan mengubahnya. Perbarui Automation Portal untuk membuat perubahan.</value></data>
+  <data name="StoreGuard_CantRead" xml:space="preserve"><value>"{0}" tidak dapat dibaca saat ini, jadi Automation Portal tidak akan mengubahnya. Tutup program yang membukanya lalu coba lagi.</value></data>
+  <data name="StoreGuard_Damaged" xml:space="preserve"><value>"{0}" rusak. Salinannya disimpan sebagai "{1}".</value></data>
+  <data name="StoreGuard_DamagedNoCopy" xml:space="preserve"><value>"{0}" rusak dan salinannya tidak dapat dibuat, jadi Automation Portal tidak akan mengubahnya.</value></data>
+  <data name="StoreGuard_SecretsLocked" xml:space="preserve"><value>Kunci tersimpan Anda tidak dapat dibuka dengan akun Windows ini, jadi Automation Portal tidak akan mengubahnya. Untuk memulai lagi, ganti nama "{0}" lalu tambahkan kunci Anda lagi.</value></data>
+  <data name="StoreGuard_SecretsDamaged" xml:space="preserve"><value>Kunci tersimpan Anda rusak, jadi Automation Portal tidak akan mengubahnya. Untuk memulai lagi, ganti nama "{0}" lalu tambahkan kunci Anda lagi.</value></data>
+  <data name="StoreGuard_ShortcutNewerVersion" xml:space="preserve"><value>"{0}" dibuat dengan Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk menjalankan atau mengubahnya.</value></data>
+  <data name="StoreGuard_AutomationNewerVersion" xml:space="preserve"><value>disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
+  <data name="StoreGuard_ValueUnreadable" xml:space="preserve"><value>"{0}" berisi nilai tersimpan yang tidak dapat dibaca versi ini. Nilai itu dibiarkan apa adanya.</value></data>
+  <data name="StoreGuard_DamagedLastGood" xml:space="preserve"><value>"{0}" rusak. Salinannya disimpan sebagai "{1}", dan versi baik terakhir sebagai "{2}".</value></data>
+  <data name="StoreGuard_CleanupPaused" xml:space="preserve"><value>Sampai saat itu, item lama tidak dibersihkan.</value></data>
+  <data name="StoreGuard_LibraryGone" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan saat ini, jadi perubahan tidak dapat disimpan. Sambungkan lagi drive atau kembalikan foldernya. Automation Portal tetap menampilkan isi yang sudah dimuat.</value></data>
+  <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" sementara itu diubah oleh PC atau program lain, jadi perubahan Anda tidak disimpan. Versi baru kini ditampilkan. Periksa lalu coba lagi.</value></data>
+  <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Otomasi Anda dijeda di PC ini, karena "{0}" disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
+  <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Pengingat yang terlewat dalam berkas yang disimpan versi lebih baru: {0}. Perbarui Automation Portal untuk melihatnya.</value></data>
+  <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Kunci tersimpan Anda dapat dibaca, jadi tidak perlu memulai lagi.</value></data>
+  <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": item ini sementara itu dihapus di PC lain atau oleh program lain, jadi perubahan Anda tidak disimpan.</value></data>
+  <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan, jadi pintasan tidak dapat ditampilkan dan tidak ada yang disimpan. Sambungkan lagi drive atau kembalikan foldernya, atau pilih tindakan di Semua Pintasan.</value></data>
+  <data name="StoreGuard_ReturnedDifferent" xml:space="preserve"><value>Folder pustaka Anda sudah kembali, tetapi isinya berbeda. Isi sebelumnya disimpan. Pintasan yang berubah ada di riwayat versi.</value></data>
+  <data name="StoreGuard_ReturnedLists" xml:space="preserve"><value>Daftar lainnya disimpan sebagai {0}.</value></data>
+  <data name="StoreGuard_ReplacedKept" xml:space="preserve"><value>Sesuatu di "{0}" diubah di sini dan di tempat lain pada saat yang sama. Perubahan Anda disimpan. Versi lainnya disimpan sebagai "{1}".</value></data>
+  <data name="StoreGuard_ReplacedInHistory" xml:space="preserve"><value>"{0}" diubah di sini dan di tempat lain pada saat yang sama. Perubahan Anda disimpan. Versi lainnya ada di riwayat versinya.</value></data>
+  <data name="StoreGuard_ReplacedNotKept" xml:space="preserve"><value>"{0}" sementara itu diubah di tempat lain, dan versi itu tidak dapat disimpan. Karena itu perubahan Anda belum disimpan. Coba lagi sebentar lagi.</value></data>
+  <data name="StoreGuard_SecretsNotNow" xml:space="preserve"><value>Windows tidak dapat membuka kunci tersimpan Anda saat ini, jadi Automation Portal tidak akan mengubahnya. Masuk lagi atau sambungkan ke jaringan kantor, lalu coba lagi.</value></data>
+  <data name="StoreGuard_LibraryNotInFolder" xml:space="preserve"><value>Folder pustaka Anda ada, tetapi pustaka Anda tidak ada di dalamnya. Mungkin masih disinkronkan. Tidak ada yang dapat disimpan sampai pustaka itu kembali.</value></data>
+  <data name="StoreGuard_LibraryComingBack" xml:space="preserve"><value>Folder pustaka Anda sudah kembali. Automation Portal memakainya lagi begitu tidak ada lagi yang masuk ke dalamnya. Sampai saat itu tidak ada yang dapat disimpan.</value></data>
+  <data name="StoreGuard_LibraryCantKeep" xml:space="preserve"><value>Folder pustaka Anda sudah kembali, tetapi Automation Portal tidak dapat menyimpan salinan isi sebelumnya, jadi folder itu belum dipakai. Periksa apakah drive itu atau drive PC ini penuh atau hanya-baca.</value></data>
+  <data name="StoreGuard_LibraryUnknownCantRead" xml:space="preserve"><value>Pengaturan Anda tidak dapat dibaca saat ini, jadi Automation Portal tidak tahu di mana pustaka Anda. Sampai dapat dibaca, tidak ada otomasi yang berjalan dan tidak ada yang disimpan. Tutup apa pun yang membuka settings.json.</value></data>
+  <data name="StoreGuard_LibraryUnknownNewer" xml:space="preserve"><value>Pengaturan Anda disimpan oleh Automation Portal versi yang lebih baru, jadi versi ini tidak tahu di mana pustaka Anda. Tidak ada otomasi yang berjalan dan tidak ada yang disimpan. Perbarui Automation Portal untuk memakai pustaka Anda di sini.</value></data>
+  <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>File pengaturan Anda hilang atau rusak, jadi Automation Portal tidak tahu pasti di mana pustaka Anda. Tidak ada otomasi yang berjalan dan tidak ada yang disimpan sampai Anda memilihnya di Semua Pintasan.</value></data>
+  <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Sepertinya pustaka Anda diubah di dua PC pada saat yang sama, dan aplikasi sinkronisasi membuat salinan: {0}. Automation Portal membiarkannya. Jika ada yang Anda simpan tetapi hilang, mungkin ada di salinan itu.</value></data>
+  <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Pintasan ini tidak kembali bersama folder pustaka Anda, jadi sekarang ada di Baru saja dihapus: {0}.</value></data>
 </root>

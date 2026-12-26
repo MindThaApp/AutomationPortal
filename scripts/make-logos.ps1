@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Draws the Automation Portal app icon (rounded square, indigo to purple gradient, white lightning bolt) and writes
+  Draws the Automation Portal app icon (rounded square, Flow Jade gradient, white lightning bolt) and writes
   - the app icon: src\AutomationPortal.App\Assets\automationportal.ico / automationportal.png
   - every tile and Store logo the MSIX needs (all scales): packaging\Assets\
   - Partner Center listing icons: docs\store\assets\
@@ -15,8 +15,9 @@ $listing = Join-Path $root 'docs\store\assets'
 foreach ($d in $assets, $appAssets, $listing) { New-Item -ItemType Directory -Force $d | Out-Null }
 
 # ---- the design -------------------------------------------------------------------------------
-$top    = [System.Drawing.ColorTranslator]::FromHtml('#5B50F0')   # indigo
-$bottom = [System.Drawing.ColorTranslator]::FromHtml('#A23FE6')   # purple
+# Flow Jade ramp (the app identity colour is #0A7A5A): the white bolt keeps at least 3:1 against both ends.
+$top    = [System.Drawing.ColorTranslator]::FromHtml('#0E9470')   # jade, light end
+$bottom = [System.Drawing.ColorTranslator]::FromHtml('#06604A')   # jade, dark end
 # Lightning bolt in a unit square (0..1), pointing down-left.
 $bolt = @(@(0.60, 0.08), @(0.27, 0.56), @(0.47, 0.56), @(0.39, 0.92), @(0.73, 0.43), @(0.53, 0.43))
 
@@ -45,7 +46,7 @@ function New-Logo([int]$w, [int]$h, [double]$radiusFraction = 0.22) {
     $ox = ($bw - $size) / 2; $oy = ($bh - $size) / 2
     $pts = $bolt | ForEach-Object { New-Object System.Drawing.PointF ([single]($ox + $_[0] * $size)), ([single]($oy + $_[1] * $size)) }
     $shadow = $bolt | ForEach-Object { New-Object System.Drawing.PointF ([single]($ox + $_[0] * $size + $short * 0.012)), ([single]($oy + $_[1] * $size + $short * 0.018)) }
-    $g.FillPolygon((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(70, 30, 10, 90))), [System.Drawing.PointF[]]$shadow)
+    $g.FillPolygon((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(70, 0, 40, 28))), [System.Drawing.PointF[]]$shadow)
     $g.FillPolygon([System.Drawing.Brushes]::White, [System.Drawing.PointF[]]$pts)
     $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::White), ([single]($short * 0.035))
     $pen.LineJoin = 'Round'

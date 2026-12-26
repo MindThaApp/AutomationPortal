@@ -5,6 +5,9 @@ using System.Text.Json;
 
 namespace AutomationPortal.Core;
 
+/// <summary>Why settings.json was not loaded as written.</summary>
+public enum SettingsLoadProblem { None, CantRead, Damaged, NewerVersion }
+
 public sealed class JsonSettingsStore : ISettingsStore
 {
     private readonly AutomationPortalPaths _paths;
@@ -26,15 +29,22 @@ public sealed class JsonSettingsStore : ISettingsStore
     private readonly Action<string, string, bool> _write;
     /// <summary>What the last <see cref="Load"/> came upon.</summary>
     private Found _found;
-    private enum Found { Usable, Locked, Damaged }
+    private enum Found { Usable, Locked, Damaged, Newer }
+    private const string VersionProperty = "settingsVersion";
+
+    /// <summary>Why settings.json isn't used as it was written (None when it is).</summary>
+    public SettingsLoadProblem LoadProblem { get; private set; }
+
+    /// <summary>The copy kept next to settings.json when it was saved by a newer version; null when no copy was made.</summary>
+    public string? NewerVersionBackup { get; private set; }
+
+    private bool _newerBackupTried;
     /// <summary>settings.json holds settings that were read, or written and read back. Only then may it take the place of the backup.</summary>
     private bool _mainIsGood = true;
     private string BackupFile => _paths.SettingsFile + ".bak";
     /// <summary>What settings.json held when it was last read or written here; null when there was none.</summary>
     private byte[]? _seen;
-    /// <summary>settings.json was written here since it was last loaded, so what it held before has been dealt with.</summary>
-    private bool _written;
-    /// <summary>The changes made while settings.json couldn't be written, oldest first. They are made again on what the file holds once it can be used.</summary>
+    /// <summary>The changes that aren't saved yet, oldest first. They are made again on what the file holds whenever it is read again.</summary>
     private readonly List<Action<AppSettings>> _waiting = new();
     /// <summary>A change was made that no save has taken along yet.</summary>
     private bool _unsaved;
@@ -81,19 +91,20 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// </summary>
     public event Action? SaveFailed;
 
-    private AppSettings Load(Reading how)
+    /// <param name="taken">What was just read of settings.json, when the caller did.</param>
+    private AppSettings Load(Reading how, StoreRead? taken = null)
     {
-        var settings = LoadFile(how);
+        var settings = LoadFile(how, taken);
         if (_found != Found.Locked) _waitedAt = null;
         return settings;
     }
 
-    private AppSettings LoadFile(Reading how)
+    private AppSettings LoadFile(Reading how, StoreRead? taken)
     {
-        var r = Read(_paths.SettingsFile, how);
+        var r = taken ?? Read(_paths.SettingsFile, how);
         LoadError = null;
+        LoadProblem = SettingsLoadProblem.None;
         _seen = r.Bytes;
-        _written = false;
         if (r.Status == StoreReadStatus.Unreadable) return CantOpen("settings.json", r);
         if (r.Status == StoreReadStatus.Missing)
         {
@@ -112,6 +123,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                 return last;
             }
         }
+        if (r.Status == StoreReadStatus.Ok && IsNewer(r.Bytes!)) return FromNewer(r);
         _found = Found.Usable;
         _mainIsGood = r.Status == StoreReadStatus.Ok;
         var settings = Interpret(r, how);
@@ -123,14 +135,35 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         _unreadable = true;
         _found = Found.Locked;
+        LoadProblem = SettingsLoadProblem.CantRead;
         _openError = r.Error;
         LoadError = $"{what} can't be read right now ({r.Error}). Automation Portal is using default settings and won't overwrite your file.";
         return ChoiceUnknown(CrashChoiceProblem.CantOpen);
     }
 
     /// <summary>
+    /// Saved by a newer version: this one would drop what it doesn't know with the next save. One copy is kept, defaults are used, and the
+    /// file is never written; changes count for this session only.
+    /// </summary>
+    private AppSettings FromNewer(StoreRead r)
+    {
+        _unreadable = true;
+        _found = Found.Newer;
+        LoadProblem = SettingsLoadProblem.NewerVersion;
+        var version = StoreGuard.Parse(r.Bytes!, AppSettings.CurrentVersion, _ => new object(), VersionProperty).Version;
+        if (!_newerBackupTried) { _newerBackupTried = true; NewerVersionBackup = StoreFile.KeepCopy(_paths.SettingsFile, r.Bytes!, "newer-v" + version); }
+        LoadError = $"settings.json was saved by a newer version of Automation Portal (settings version {version}; this version reads up to {AppSettings.CurrentVersion}). "
+            + "The file is left untouched" + (NewerVersionBackup is null ? " (a copy could not be made)" : $" and a copy was kept as {Path.GetFileName(NewerVersionBackup)}")
+            + ". Changes count for this session only.";
+        var s = ChoiceUnknown(CrashChoiceProblem.CantOpen);
+        s.FileNotice = SettingsFileNotice.None;   // LoadProblem says it
+        s.LibraryUnknown = SettingsLoadProblem.NewerVersion;
+        return s;
+    }
+
+    /// <summary>
     /// settings.json is gone or damaged, but its .bak still has the settings before the last change: go on from those. That change may have
-    /// been the choice for crash reports, so they are off until the user chooses again. Null when the .bak is damaged too.
+    /// been the choice for crash reports, so they are off until the user chooses again, or the place of the library, so that is asked. Null when the .bak is damaged too.
     /// </summary>
     private static AppSettings? FromBackup(StoreRead bak)
     {
@@ -140,6 +173,8 @@ public sealed class JsonSettingsStore : ISettingsStore
         last.CrashChoiceLost = true;
         last.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
         last.FileNotice = SettingsFileNotice.FromBackup;
+        last.LibraryUnknown = SettingsLoadProblem.Damaged;
+        last.SettingsVersion = AppSettings.CurrentVersion;   // a newer one stays in the .bak, which is never replaced; what is saved from here is this version's
         return last;
     }
 
@@ -161,7 +196,7 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         var bak = StoreFile.ReadText(BackupFile, 1);
         if (bak.Status != StoreReadStatus.Ok) return bak.Status == StoreReadStatus.Missing;
-        if (IsNewer(bak.Text!)) return false;
+        if (IsNewer(bak.Bytes!)) return false;
         return IsGood(bak) || _keepCopy(_paths.SettingsFile, bak.Bytes!);
     }
 
@@ -170,58 +205,28 @@ public sealed class JsonSettingsStore : ISettingsStore
     private static bool Same(byte[]? a, byte[]? b) => a is null ? b is null : b is not null && a.AsSpan().SequenceEqual(b);
 
     /// <summary>Saved by a version with newer settings, even if this one can't make sense of the rest.</summary>
-    private static bool IsNewer(string text)
-    {
-        try
-        {
-            using var doc = JsonDocument.Parse(text, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
-            return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("settingsVersion", out var v)
-                && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out var version) && version > AppSettings.CurrentVersion;
-        }
-        catch (Exception ex) when (ex is JsonException or InvalidOperationException) { return false; }
-    }
+    private static bool IsNewer(byte[] bytes) =>
+        StoreGuard.Parse(bytes, AppSettings.CurrentVersion, _ => new object(), VersionProperty).Problem == SettingsLoadProblem.NewerVersion;
 
     private void Save(AppSettings settings)
     {
         var text = AutomationPortalJson.Serialize(settings, indented: true);
         var onDisk = StoreFile.ReadText(_paths.SettingsFile, 1);
         if (onDisk.Status == StoreReadStatus.Unreadable) throw new IOException(onDisk.Error);
+        // Came just now: the next change finds it when it is made. Nothing here writes over it.
+        if (onDisk.Status == StoreReadStatus.Ok && IsNewer(onDisk.Bytes!)) throw new IOException(StoreGuard.MessageFor(SettingsLoadProblem.NewerVersion, Path.GetFileName(_paths.SettingsFile)));
         var backup = false;
         if (onDisk.Status == StoreReadStatus.Missing) _mainIsGood = false;
-        else if (Same(onDisk.Bytes, _seen))
-        {
-            backup = _mainIsGood && BackupMayBeReplaced();
-            if (!_written && IsNewer(onDisk.Text!))
-            {
-                KeepNewer(onDisk, backup);
-                backup = false;
-            }
-        }
+        else if (Same(onDisk.Bytes, _seen)) backup = _mainIsGood && BackupMayBeReplaced();
         else KeepForeign(onDisk);
         _write(_paths.SettingsFile, text, backup);
         _seen = new UTF8Encoding(false).GetBytes(text);
-        _written = true;
         // After a damaged, missing or foreign file the backup waits for the save after this one, and only if this one can be read back.
         if (!_mainIsGood) _mainIsGood = StoreFile.ReadText(_paths.SettingsFile, 1).Text == text;
     }
 
     /// <summary>
-    /// settings.json comes from a newer version, so it may hold more than this one can take along. It becomes the backup, where it is never
-    /// replaced. When that isn't possible, because the backup is from a newer version too or can't be written, it is copied under its own
-    /// name. Without either nothing may be written, so this throws.
-    /// </summary>
-    private void KeepNewer(StoreRead onDisk, bool asBackup)
-    {
-        if (asBackup)
-        {
-            StoreFile.Backup(_paths.SettingsFile);
-            if (Same(StoreFile.ReadText(BackupFile, 1).Bytes, onDisk.Bytes)) return;
-        }
-        if (!_keepCopy(_paths.SettingsFile, onDisk.Bytes!)) throw new IOException(Strings.Get("SettingsStore_NewerNotCopied"));
-    }
-
-    /// <summary>
-    /// settings.json is not what was last read or written here: someone else put it there. It is copied under its own name, a good one too:
+    /// settings.json is not what was last read or written here: someone else put it there since <see cref="TakeOver"/> looked, or it is damaged. It is copied under its own name, a good one too:
     /// as the backup it would be gone with the save after this one. Without a copy nothing may be written, so this throws. The same bytes
     /// are copied only once, so two programs that write by turns leave one copy for each different file.
     /// </summary>
@@ -248,10 +253,18 @@ public sealed class JsonSettingsStore : ISettingsStore
     private string KeepDamaged(StoreRead r, AppSettings settings)
     {
         _found = Found.Damaged;
+        LoadProblem = SettingsLoadProblem.Damaged;
         _mainIsGood = false;
-        var kept = _keepCopy(_paths.SettingsFile, r.Bytes!);
+        var kept = _keepCopy(_paths.SettingsFile, r.Bytes!) && LastBackupIsKept();
         settings.FileNotice = kept ? SettingsFileNotice.None : SettingsFileNotice.NotSaved;
-        return StoreFile.CopyText(kept);
+        return kept ? "A copy was kept next to it." : "A copy couldn't be made, so the file is left untouched and changes to it aren't saved.";
+    }
+
+    /// <summary>Keeps settings.json.bak too: it may be the last good one, and the second save from now on writes over it.</summary>
+    private bool LastBackupIsKept()
+    {
+        var bak = StoreFile.ReadText(BackupFile, 1);
+        return bak.Status == StoreReadStatus.Missing || (bak.Status == StoreReadStatus.Ok && StoreFile.KeepCopy(_paths.SettingsFile, bak.Bytes!, "before-damage") is not null);
     }
 
     private AppSettings Interpret(StoreRead r, Reading how)
@@ -272,9 +285,12 @@ public sealed class JsonSettingsStore : ISettingsStore
                         var copy = KeepDamaged(r, loaded);
                         if (!HasNoCopy(loaded)) loaded.FileNotice = SettingsFileNotice.DamagedInPart;
                         if (loaded.CrashReportsChoice is null) loaded.CrashChoiceLost = true;
+                        if (loaded.LibraryFolder?.Contains('\uFFFD') ?? true) loaded.LibraryUnknown = SettingsLoadProblem.Damaged;   // the same for the place of the library
                         LoadError = "settings.json is damaged (it holds bytes that aren't UTF-8 text). The settings that could be read are used. "
                             + (loaded.CrashChoiceLost ? "Crash reports are off until the user chooses again. " : "The choice for crash reports could be read and still counts. ") + copy;
                     }
+                    // "Can't be read" and "newer" were true for a moment, not for this file; only the person's choice ends the question.
+                    if (loaded.LibraryUnknown != SettingsLoadProblem.None) loaded.LibraryUnknown = SettingsLoadProblem.Damaged;
                     if (loaded.CrashChoiceLost)
                     {
                         loaded.CrashReportsChoice = false;
@@ -313,6 +329,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             SettingsVersion = AppSettings.CurrentVersion, CrashReportsChoice = false, CrashChoiceProblem = problem, CrashChoiceLost = problem == CrashChoiceProblem.DamagedOrMissing,
             FileNotice = problem == CrashChoiceProblem.CantOpen ? SettingsFileNotice.CantOpen : SettingsFileNotice.Defaults,
+            LibraryUnknown = problem == CrashChoiceProblem.CantOpen ? SettingsLoadProblem.CantRead : SettingsLoadProblem.Damaged,
         };
 
     /// <summary>Whether a kept damaged copy says that a missing settings.json is no first start (a backup was looked at before).</summary>
@@ -322,10 +339,36 @@ public sealed class JsonSettingsStore : ISettingsStore
         try
         {
             return Directory.EnumerateFiles(_paths.RoamingRoot, name + ".*").Select(Path.GetFileName).Any(f =>
-                f!.StartsWith(name + ".corrupt-", StringComparison.OrdinalIgnoreCase));
+                new[] { ".corrupt-", ".before-damage-", ".newer-v" }.Any(tag => f!.StartsWith(name + tag, StringComparison.OrdinalIgnoreCase)));
         }
         catch (DirectoryNotFoundException) { return false; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+    }
+
+    /// <summary>Reads settings.json again after it couldn't be read. True when it is in use now.</summary>
+    public bool TryAgain()
+    {
+        lock (_gate)
+        {
+            if (!_unreadable) return LoadProblem == SettingsLoadProblem.None;
+            if (!File.Exists(_paths.SettingsFile)) return false;
+        }
+        try { Apply(null); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // it was read; what waits is still tried
+        lock (_gate) return !_unreadable && LoadProblem == SettingsLoadProblem.None;
+    }
+
+    /// <summary>
+    /// Takes over what something else (the command line, a second copy of the app) saved since, so the change is made to that and not to an
+    /// older copy. What isn't saved here yet is made again on it. True when there was something new. The caller holds the lock.
+    /// </summary>
+    private bool TakeOver()
+    {
+        if (_unreadable) return false;
+        // Missing, locked or damaged now: what is in memory stays, and Save decides what may happen to the file.
+        var onDisk = StoreFile.ReadText(_paths.SettingsFile, 1);
+        if (onDisk.Status != StoreReadStatus.Ok || Same(onDisk.Bytes, _seen) || !(IsNewer(onDisk.Bytes!) || IsGood(onDisk))) return false;
+        return ReadAgain(Reading.Once, onDisk);   // not read twice: it could be locked by then
     }
 
     /// <summary>Moves defaults forward, but only for people still on the old default. Returns true when something changed.</summary>
@@ -360,12 +403,17 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             lock (_gate)
             {
-                if (_unreadable && ReadAgain(Reading.Once))
+                if (_unreadable ? ReadAgain(Reading.Once) : TakeOver())
                 {
                     tell = _current;   // what the file holds, with the changes that waited
                     CrashReportsDecided?.Invoke(_current.SendCrashReports);
                 }
-                if (_unreadable) throw new IOException(_found == Found.Locked ? _openError : "settings.json is damaged and couldn't be copied.");
+                if (_unreadable) throw new IOException(_found switch
+                {
+                    Found.Locked => _openError,
+                    Found.Newer => StoreGuard.MessageFor(SettingsLoadProblem.NewerVersion, Path.GetFileName(_paths.SettingsFile)),
+                    _ => "settings.json is damaged and couldn't be copied.",
+                });
                 var next = _current.Copy();
                 change(next);
                 if (next.CrashReportsChoice != _current.CrashReportsChoice) throw new ArgumentException("The choice for crash reports has to go through Update.", nameof(change));
@@ -373,6 +421,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                 Save(next);
                 othersWait = false;
                 _unsaved = false;   // the others were in it
+                _waiting.Clear();
                 tell = _current = next;
                 saved = true;
             }
@@ -413,7 +462,7 @@ public sealed class JsonSettingsStore : ISettingsStore
             {
                 var reportsWere = _current.SendCrashReports;
                 // The real file may hold the library location and more; only write once we have actually read it.
-                var readAgain = _unreadable && ReadAgain(change is null ? Reading.Once : Reading.WithChange);
+                var readAgain = _unreadable ? ReadAgain(change is null ? Reading.Once : Reading.WithChange) : TakeOver();
                 if (readAgain) tell = _current;   // even when the save fails: everything on screen has to follow
                 try
                 {
@@ -421,7 +470,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                     {
                         change(_current);
                         _unsaved = true;
-                        if (_unreadable) _waiting.Add(change);
+                        _waiting.Add(change);
                         tell = _current;   // it counts from now on, saved or not
                     }
                 }
@@ -432,6 +481,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                     Save(_current);
                     failed = false;
                     _unsaved = false;
+                    _waiting.Clear();
                 }
             }
         }
@@ -450,12 +500,29 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// After a start with a locked file they stay off until the next start. Reports that are on already, because the choice in a damaged file
     /// could be read, stay on.
     /// </summary>
-    private bool ReadAgain(Reading how)
+    /// <param name="taken">Something else saved this while the file was in use here, so nothing was wrong with it. A choice that is off here stays off.</param>
+    private bool ReadAgain(Reading how, StoreRead? taken = null)
     {
-        var again = Load(how);
+        var before = LoadProblem;
+        var again = Load(how, taken);
         if (_found == Found.Locked) return false;
+        if (_found == Found.Newer)
+        {
+            // Nothing in it is used, so what is in use stays: defaults would, for one, start automations the person has paused.
+            if (before == SettingsLoadProblem.NewerVersion) return false;
+            again = _current.Copy();
+            again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
+            again.FileNotice = SettingsFileNotice.None;   // LoadProblem says it
+            if (again.LibraryUnknown == SettingsLoadProblem.CantRead) again.LibraryUnknown = SettingsLoadProblem.NewerVersion;
+            _current = again;
+            return true;
+        }
         if (how == Reading.Once && HasNoCopy(again) && again.FileNotice == _current.FileNotice) return false;
         if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
+        else if (taken is not null && _current.CrashChoiceProblem == CrashChoiceProblem.None)
+        {
+            if (!_current.SendCrashReports && again is { CrashChoiceProblem: CrashChoiceProblem.None }) again.CrashReportsChoice = false;
+        }
         else if (!_current.SendCrashReports && again is { CrashChoiceProblem: CrashChoiceProblem.None, CrashReportsChoice: not false }) again.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
         foreach (var change in _waiting)
         {
@@ -463,12 +530,14 @@ public sealed class JsonSettingsStore : ISettingsStore
             catch (Exception ex) { StoreDiagnostics.Report("A settings change couldn't be made again.", ex); }   // the others still count
         }
         _current = again;
-        if (!_unreadable) _waiting.Clear();
         return true;
     }
 }
 
-/// <summary>Secrets protected with Windows DPAPI for the current user (secrets.dat).</summary>
+/// <summary>
+/// Secrets protected with Windows DPAPI for the current user (secrets.dat). Reading throws <see cref="LibraryException"/> while the file
+/// can't be read: "couldn't read it" must never look like "there is no such key".
+/// </summary>
 [SupportedOSPlatform("windows")]
 public sealed class DpapiSecretStore : ISecretStore
 {
@@ -479,93 +548,317 @@ public sealed class DpapiSecretStore : ISecretStore
 
     public DpapiSecretStore(AutomationPortalPaths paths) { _file = paths.SecretsFile; }
 
-    /// <summary>Null = the file exists but couldn't be read (never write over it).</summary>
-    private Dictionary<string, string>? Read()
+    private SettingsLoadProblem _problem;
+    private string? _error;
+    /// <summary>Why the saved keys can't be read or changed right now (None when they can). "Can't be unlocked" counts as <see cref="SettingsLoadProblem.CantRead"/>, never as empty.</summary>
+    public SettingsLoadProblem LoadProblem { get { lock (_gate) { Read(); return _problem; } } }
+    /// <summary>The same in one plain sentence for the person; null when there is no problem.</summary>
+    public string? LoadError { get { lock (_gate) { Read(); return _error; } } }
+
+    /// <summary>
+    /// What this version can read of the file. With a <see cref="LoadProblem"/> the file must not be written: a file that can't be unlocked
+    /// may be whole for another Windows account, so it is never replaced, moved or copied over. Messages never hold a key or its value.
+    /// </summary>
+    private Dictionary<string, JsonElement> Read()
     {
-        var r = StoreFile.ReadBytes(_file);
-        if (r.Status == StoreReadStatus.Missing) return new();
-        if (r.Status == StoreReadStatus.Unreadable) { StoreDiagnostics.Report($"secrets.dat can't be read right now ({r.Error})."); return null; }
-        try
+        var name = Path.GetFileName(_file);
+        // One screen asks many times: after the first full wait, a file that stays locked is only tried once per question for a while.
+        var full = _lockedAt is not { } at || Environment.TickCount64 - at >= 5000;
+        var r = StoreFile.ReadBytes(_file, full ? 5 : 1);
+        _lockedAt = r.Status != StoreReadStatus.Unreadable ? null : full ? Environment.TickCount64 : _lockedAt;
+        if (r.Status == StoreReadStatus.Missing) return Found(new(), SettingsLoadProblem.None, null);
+        if (r.Status == StoreReadStatus.Unreadable) return Found(new(), SettingsLoadProblem.CantRead, StoreGuard.MessageFor(SettingsLoadProblem.CantRead, name));
+        if (!LooksProtected(r.Bytes!)) return Found(new(), SettingsLoadProblem.Damaged, Strings.Format("StoreGuard_SecretsDamaged", name), canStartAgain: true);
+        byte[] plain;
+        try { plain = Unprotect(r.Bytes!); }
+        catch (CryptographicException ex)
         {
-            var plain = ProtectedData.Unprotect(r.Bytes!, Entropy, DataProtectionScope.CurrentUser);
-            return JsonSerializer.Deserialize<Dictionary<string, string>>(plain) ?? new();
+            // Anything else (a work account away from its network, a temporary profile, the service still starting) may work later.
+            return IsFinal(ex) ? Found(new(), SettingsLoadProblem.CantRead, Strings.Format("StoreGuard_SecretsLocked", name), canStartAgain: true)
+                : Found(new(), SettingsLoadProblem.CantRead, Strings.Get("StoreGuard_SecretsNotNow"));
         }
-        catch (Exception ex) when (ex is CryptographicException or JsonException)
+        var c = StoreGuard.Parse(plain, 1, Entries);
+        return c.Problem switch
         {
-            var kept = StoreFile.Quarantine(_file, out var backup);
-            StoreDiagnostics.Report("secrets.dat couldn't be decrypted (a different Windows account?). " + StoreFile.CopyText(kept, backup), ex);
-            return kept ? new() : null;
+            SettingsLoadProblem.None => Found(c.Value!, c.Problem, null),
+            SettingsLoadProblem.NewerVersion => Found(c.Root.ValueKind == JsonValueKind.Object ? Entries(c.Root) : new(), c.Problem, StoreGuard.MessageFor(c.Problem, name)),
+            _ => Found(new(), c.Problem, Strings.Format("StoreGuard_SecretsDamaged", name), canStartAgain: true),
+        };
+    }
+
+    private long? _lockedAt;
+
+    /// <summary>Windows' unlocking, replaceable in tests.</summary>
+    internal Func<byte[], byte[]> Unprotect { get; set; } = b => ProtectedData.Unprotect(b, Entropy, DataProtectionScope.CurrentUser);
+
+    /// <summary>The codes that mean a wrong key or bad data: NTE_BAD_KEY_STATE, NTE_BAD_DATA and ERROR_INVALID_DATA.</summary>
+    private static bool IsFinal(CryptographicException ex) => unchecked((uint)ex.HResult) is 0x8009000B or 0x80090005 or 0x8007000D;
+
+    private static Dictionary<string, JsonElement> Entries(JsonElement root)
+    {
+        if (root.ValueKind != JsonValueKind.Object) throw new JsonException("Not a list of saved keys.");
+        var d = new Dictionary<string, JsonElement>();
+        foreach (var p in root.EnumerateObject()) d[p.Name] = p.Value.Clone();
+        return d;
+    }
+
+    /// <summary>What Windows protected starts with (a version number and the DPAPI provider's id). An empty or overwritten file doesn't, and that isn't the account's fault.</summary>
+    private static readonly byte[] ProtectedStart = { 1, 0, 0, 0, 0xD0, 0x8C, 0x9D, 0xDF, 0x01, 0x15, 0xD1, 0x11, 0x8C, 0x7A, 0x00, 0xC0, 0x4F, 0xC2, 0x97, 0xEB };
+    private static bool LooksProtected(byte[] bytes) => bytes.AsSpan().StartsWith(ProtectedStart);
+
+    /// <summary>True when the saved keys can't come back by waiting or updating (another Windows account's file, or a damaged one), so <see cref="StartAgain"/> is the way on.</summary>
+    public bool CanStartAgain { get { lock (_gate) { Read(); return _canStartAgain; } } }
+    private bool _canStartAgain;
+
+    /// <summary>
+    /// Puts the file that can't be opened (and its .bak) aside under a name not used yet, so new keys can be saved. Nothing is deleted or
+    /// overwritten. Only for a person who was told what is lost and agreed. Returns the new name of the file.
+    /// </summary>
+    public string StartAgain()
+    {
+        lock (_gate)
+        {
+            Read();
+            if (!_canStartAgain) throw new LibraryException(_error ?? Strings.Get("StoreGuard_SecretsFine"));
+            // The .bak first: left in place, it would be written over by the second new key.
+            string? bak = null;
+            try
+            {
+                if (File.Exists(_file + ".bak")) bak = PutAside(_file + ".bak");
+                var aside = PutAside(_file);
+                Read();
+                return Path.GetFileName(aside);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                if (bak is not null && File.Exists(_file)) { try { File.Move(bak, _file + ".bak", overwrite: false); } catch (Exception back) when (back is IOException or UnauthorizedAccessException) { } }
+                throw new LibraryException(StoreGuard.MessageFor(SettingsLoadProblem.CantRead, Path.GetFileName(_file)), ex);
+            }
         }
     }
 
-    private Dictionary<string, string> ReadForWrite() =>
-        Read() ?? throw new LibraryException("Automation Portal couldn't read your saved keys just now, so nothing was changed (that could erase them). Try again in a moment.");
+    /// <summary>True when the keys can't be used but the copy from before the last change (secrets.dat.bak) still opens and holds some.</summary>
+    public bool HasLastGoodKeys { get { lock (_gate) { Read(); return _canStartAgain && LastGood() is not null; } } }
 
-    private void Write(Dictionary<string, string> data)
+    /// <summary>The bytes of the .bak when this account can open it, this version can read all of it, and there are keys in it.</summary>
+    private byte[]? LastGood()
+    {
+        var r = StoreFile.ReadBytes(_file + ".bak", 1);
+        if (r.Status != StoreReadStatus.Ok || !LooksProtected(r.Bytes!)) return null;
+        try { return StoreGuard.Parse(Unprotect(r.Bytes!), 1, Entries) is { Problem: SettingsLoadProblem.None, Value.Count: > 0 } ? r.Bytes : null; }
+        catch (CryptographicException) { return null; }
+    }
+
+    /// <summary>
+    /// Puts the copy from before the last change in place of the file that can't be used, which is put aside under a name not used yet.
+    /// The copy itself stays. Nothing is deleted or overwritten. Returns the new name of the file that was put aside.
+    /// </summary>
+    public string UseLastGoodKeys()
+    {
+        lock (_gate)
+        {
+            Read();
+            if (!_canStartAgain || LastGood() is not { } good) throw new LibraryException(_error ?? Strings.Get("StoreGuard_SecretsFine"));
+            var temp = _file + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
+            var created = false;
+            string? aside = null;
+            try
+            {
+                // Written and checked first: without the file, "no keys" would be true for a moment.
+                using (var fs = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    created = true;
+                    fs.Write(good);
+                    fs.Flush(flushToDisk: true);
+                }
+                if (!File.ReadAllBytes(temp).AsSpan().SequenceEqual(good)) throw new IOException("The copy didn't match.");
+                aside = PutAside(_file);
+                File.Move(temp, _file, overwrite: false);
+                created = false;
+                Read();
+                return Path.GetFileName(aside);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                if (aside is not null && !File.Exists(_file)) { try { File.Move(aside, _file, overwrite: false); } catch (Exception back) when (back is IOException or UnauthorizedAccessException) { } }
+                // Only the temp file this call made (CreateNew) is removed.
+                if (created) { try { File.Delete(temp); } catch (Exception gone) when (gone is IOException or UnauthorizedAccessException) { } }
+                throw new LibraryException(StoreGuard.MessageFor(SettingsLoadProblem.CantRead, Path.GetFileName(_file)), ex);
+            }
+        }
+    }
+
+    private static string PutAside(string file)
+    {
+        var stem = file + ".unreadable-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
+        for (var n = 1; ; n++)
+        {
+            var target = n == 1 ? stem : $"{stem} ({n})";
+            try { File.Move(file, target, overwrite: false); return target; }
+            catch (IOException) when (n < 1000 && (File.Exists(target) || Directory.Exists(target))) { /* the name is taken: try the next one */ }
+        }
+    }
+
+    private Dictionary<string, JsonElement> Found(Dictionary<string, JsonElement> data, SettingsLoadProblem problem, string? message, bool canStartAgain = false)
+    {
+        _canStartAgain = canStartAgain;
+        // Keys are read often: say it once, not on every read.
+        if (message is not null && message != _error) StoreDiagnostics.Report(message);
+        _problem = problem;
+        _error = message;
+        return data;
+    }
+
+    private Dictionary<string, JsonElement> ReadForWrite()
+    {
+        var d = Read();
+        return _error is { } why ? throw new LibraryException(why) : d;
+    }
+
+    private void Write(Dictionary<string, JsonElement> data)
     {
         var plain = JsonSerializer.SerializeToUtf8Bytes(data);
         StoreFile.WriteBytes(_file, ProtectedData.Protect(plain, Entropy, DataProtectionScope.CurrentUser));
     }
-    public string? Get(string name) { lock (_gate) return Read() is { } d && d.TryGetValue(name, out var v) ? v : null; }
 
-    public void Set(string name, string value) { lock (_gate) { var d = ReadForWrite(); d[name] = value; Write(d); } }
+    public string? Get(string name)
+    {
+        lock (_gate)
+        {
+            var d = Read();
+            if (d.TryGetValue(name, out var v)) return v.ValueKind == JsonValueKind.String ? v.GetString() : throw new LibraryException(_error ?? StoreGuard.MessageFor(SettingsLoadProblem.NewerVersion, Path.GetFileName(_file)));
+            // A newer version's file was read whole, so what isn't in it isn't there.
+            return _problem is SettingsLoadProblem.None or SettingsLoadProblem.NewerVersion ? null : throw new LibraryException(_error!);
+        }
+    }
+
+    public void Set(string name, string value) { lock (_gate) { var d = ReadForWrite(); d[name] = JsonSerializer.SerializeToElement(value); Write(d); } }
 
     public void Remove(string name) { lock (_gate) { var d = ReadForWrite(); if (d.Remove(name)) Write(d); } }
 }
 
+/// <summary>
+/// Saved values (saved-values.json). Every read looks at the file, because another copy of the app may have changed it, and throws
+/// <see cref="LibraryException"/> while it can't be read: a counter that sees "nothing saved" would start again from zero.
+/// </summary>
 public sealed class JsonKeyValueStore : IKeyValueStore
 {
+    /// <summary>A value, and how it was stored when it hasn't been set since (so fields this version doesn't know are written back).</summary>
+    private readonly record struct Entry(ContentValue Value, JsonElement? Stored);
+
     private readonly string _file;
     private readonly object _gate = new();
-    private readonly Dictionary<string, ContentValue> _data;
-
-    private bool _unreadable;
+    private Dictionary<string, Entry> _data = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Entries this version can't read; written back as they were.</summary>
+    private List<KeyValuePair<string, JsonElement>> _other = new();
+    /// <summary>Why the file must not be written; null when it may be.</summary>
+    private string? _blocked;
+    private StoreContent<List<KeyValuePair<string, JsonElement>>> _read = new();
+    private bool _saidUnreadable;
+    private bool _hadFile;
 
     public JsonKeyValueStore(AutomationPortalPaths paths)
     {
         _file = paths.SavedValuesFile;
-        _data = new(StringComparer.OrdinalIgnoreCase);
         LoadFromDisk();
     }
 
     private void LoadFromDisk()
     {
-        var r = StoreFile.ReadText(_file);
-        _unreadable = r.Status == StoreReadStatus.Unreadable;
-        if (_unreadable) { StoreDiagnostics.Report($"saved-values.json can't be read right now ({r.Error})."); return; }
-        if (r.Status != StoreReadStatus.Ok) return;
-        try
+        var name = Path.GetFileName(_file);
+        var c = _read = StoreGuard.Read(_file, 1, Entries);
+        var entries = c.Problem == SettingsLoadProblem.NewerVersion && c.Root.ValueKind == JsonValueKind.Object ? Entries(c.Root) : c.Value;
+        // A file that was there before and isn't now keeps what is in memory: it is being replaced, or its folder is away for a moment.
+        if (entries is not null || (c.Missing && !_hadFile))
         {
-            foreach (var (k, v) in AutomationPortalJson.Deserialize<Dictionary<string, ContentValue>>(r.Text!) ?? new())
-                _data.TryAdd(k, v);
+            _hadFile = entries is not null;
+            _data = new(StringComparer.OrdinalIgnoreCase);
+            _other = new();
+            var unreadable = false;
+            foreach (var e in entries ?? new())
+            {
+                ContentValue? value = null;
+                if (e.Value.ValueKind == JsonValueKind.Array)
+                {
+                    try { value = e.Value.Deserialize<ContentValue>(AutomationPortalJson.Options); }
+                    catch (Exception ex) when (ex is JsonException or InvalidOperationException) { unreadable = true; }
+                }
+                if (value is null || !_data.TryAdd(e.Key, new(value, e.Value))) _other.Add(e);
+            }
+            if (unreadable && !_saidUnreadable && c.Problem == SettingsLoadProblem.None) { _saidUnreadable = true; StoreDiagnostics.Report(Strings.Format("StoreGuard_ValueUnreadable", name)); }
         }
-        catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
+        // Otherwise (locked or damaged) what is in memory stays.
+        KeptCopies? kept = c.Problem == SettingsLoadProblem.Damaged ? StoreGuard.KeepDamagedCopy(_file, c) : null;
+        var message = c.Problem == SettingsLoadProblem.None ? null : StoreGuard.MessageFor(c.Problem, name, kept);
+        if (message is not null && message != _blocked) StoreDiagnostics.Report(message);
+        _blocked = kept is null ? message : null;
+    }
+
+    private static List<KeyValuePair<string, JsonElement>> Entries(JsonElement root) =>
+        root.ValueKind == JsonValueKind.Object
+            ? root.EnumerateObject().Select(p => new KeyValuePair<string, JsonElement>(p.Name, p.Value.Clone())).ToList()
+            : throw new JsonException("Not a list of saved values.");
+
+    public ContentValue? Get(string key)
+    {
+        lock (_gate)
         {
-            _unreadable = !StoreFile.Quarantine(_file, out var backup);   // without a copy nothing is written, and the next change tries again
-            StoreDiagnostics.Report("saved-values.json is damaged. " + StoreFile.CopyText(!_unreadable, backup), ex);
+            ReadNow();
+            if (_data.TryGetValue(key, out var v)) return v.Value;
+            return _other.Any(o => o.Value.ValueKind == JsonValueKind.Array && string.Equals(o.Key, key, StringComparison.OrdinalIgnoreCase))
+                ? throw new LibraryException(Strings.Format("StoreGuard_ValueUnreadable", Path.GetFileName(_file))) : null;
         }
     }
-    public ContentValue? Get(string key) { lock (_gate) return _data.TryGetValue(key, out var v) ? v : null; }
-    public IReadOnlyList<string> Keys { get { lock (_gate) return _data.Keys.ToList(); } }
+
+    public IReadOnlyList<string> Keys { get { lock (_gate) { ReadNow(); return _data.Keys.ToList(); } } }
+
+    /// <summary>A newer version's file can still be read, just not changed.</summary>
+    private void ReadNow()
+    {
+        LoadFromDisk();
+        if (_blocked is { } why && _read.Problem != SettingsLoadProblem.NewerVersion) throw new LibraryException(why);
+    }
 
     public void Set(string key, ContentValue value)
     {
-        lock (_gate) { _data[key] = value; Save(); }
+        lock (_gate)
+        {
+            ReadForWrite();
+            // Takes the place of one this version couldn't read: keep that first, and the .bak, which may still hold it whole.
+            if (_other.Any(o => o.Key == key) && StoreGuard.KeepDamagedCopy(_file, _read) is null)
+                throw new LibraryException(StoreGuard.MessageFor(SettingsLoadProblem.Damaged, Path.GetFileName(_file)));
+            Save(d => d[key] = new(value, null));
+        }
     }
 
     public bool Remove(string key)
     {
-        lock (_gate) { var r = _data.Remove(key); if (r) Save(); return r; }
+        lock (_gate)
+        {
+            ReadForWrite();
+            if (!_data.ContainsKey(key)) return false;
+            Save(d => d.Remove(key));
+            return true;
+        }
     }
 
-    private void Save()
+    /// <summary>Another copy of the app (the command line, say) may have saved values since: always change what is in the file now.</summary>
+    private void ReadForWrite()
     {
-        if (_unreadable)
-        {
-            LoadFromDisk();
-            if (_unreadable) throw new LibraryException("Automation Portal couldn't read your saved values just now, so it won't change them (that could erase them). Try again in a moment.");
-        }
-        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(_data, indented: true));
+        LoadFromDisk();
+        if (_blocked is { } why) throw new LibraryException(why);
+    }
+
+    /// <summary>Writes the changed values first and keeps them in memory only once that worked.</summary>
+    private void Save(Action<Dictionary<string, Entry>> change)
+    {
+        var next = new Dictionary<string, Entry>(_data, _data.Comparer);
+        change(next);
+        var file = new Dictionary<string, object>();
+        foreach (var (k, e) in next) file[k] = e.Stored is { } stored ? stored : e.Value;
+        foreach (var (k, e) in _other) file.TryAdd(k, e);
+        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(file, indented: true), backup: _read.Problem == SettingsLoadProblem.None && _other.Count == 0);   // while a value can't be read, the .bak may be the only place that has it whole
+        _data = next;
     }
 }
 
@@ -576,6 +869,8 @@ public sealed class JsonlRunHistory : IRunHistory
     private readonly AutomationPortalPaths _paths;
     private readonly object _gate = new();
     private int _count = -1;
+    /// <summary>Writes a history file's text; a test seam for simulating a failed write.</summary>
+    internal Action<string, string> WriteText = File.WriteAllText;
 
     public JsonlRunHistory(AutomationPortalPaths paths) { _paths = paths; }
 
@@ -588,7 +883,7 @@ public sealed class JsonlRunHistory : IRunHistory
         {
             if (string.IsNullOrWhiteSpace(line)) continue;
             RunRecord? r = null;
-            try { r = AutomationPortalJson.Deserialize<RunRecord>(line); } catch (JsonException) { }
+            try { r = AutomationPortalJson.Deserialize<RunRecord>(line); } catch (Exception ex) when (ex is JsonException or InvalidOperationException) { }
             if (r is not null) yield return r;
         }
     }
@@ -604,13 +899,26 @@ public sealed class JsonlRunHistory : IRunHistory
         }
     }
 
-    private void Trim()
+    internal void Trim()
     {
         var all = Files().SelectMany(f => ReadFile(f)).OrderBy(r => r.Started).ToList();
         var keep = all.Skip(Math.Max(0, all.Count - MaxRecords)).ToList();
-        foreach (var f in Files()) File.Delete(f);
+        var existing = Files().ToList();
+        var rewritten = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // Each kept file is replaced in one step from a verified temp file, so the old version is never gone before the new one is complete.
         foreach (var g in keep.GroupBy(r => _paths.HistoryFile(r.Started)))
-            File.WriteAllText(g.Key, string.Concat(g.Select(r => AutomationPortalJson.Serialize(r) + "\n")));
+        {
+            var lines = g.Select(r => AutomationPortalJson.Serialize(r) + "\n").ToList();
+            PathSafety.WriteViaTemp(g.Key, temp =>
+            {
+                WriteText(temp, string.Concat(lines));
+                if (File.ReadLines(temp).Count(l => l.Length > 0) != lines.Count)
+                    throw new IOException("The trimmed run history didn't verify, so the existing history was left as it was.");
+            });
+            rewritten.Add(Path.GetFullPath(g.Key));
+        }
+        // Only now are files left with no kept record (all of them older than the kept runs) removed.
+        foreach (var f in existing.Where(f => !rewritten.Contains(Path.GetFullPath(f)))) File.Delete(f);
         _count = keep.Count;
     }
 
@@ -650,31 +958,78 @@ public sealed class ReminderStore : IReminderService, IDisposable
 {
     private readonly string _file;
     private readonly object _gate = new();
-    private List<Reminder> _items;
+    private List<Reminder> _items = new();
+    /// <summary>Hash of the file as last read or written here ("" = there was none).</summary>
+    private string _known = "";
+    /// <summary>Reminders already shown that are still in the file because it couldn't be written then: never shown again, and removed by the next save.</summary>
+    private readonly HashSet<(Guid Id, DateTimeOffset When)> _shown = new();
+    private SettingsLoadProblem _problem;
+    /// <summary>Why the file must not be written; null when it may be.</summary>
+    private string? _blocked;
     private Timer? _timer;
     private bool _started;
+    private int _retries;
 
     public ReminderStore(AutomationPortalPaths paths)
     {
         _file = paths.RemindersFile;
-        _items = new();
-        LoadFromDisk();
+        Refresh();
     }
 
-    private bool _unreadable;
+    /// <summary>How long to wait before looking again at a file that couldn't be read (doubled each time, up to a minute).</summary>
+    internal TimeSpan RetryAfter { get; set; } = TimeSpan.FromSeconds(5);
 
-    private void LoadFromDisk()
+    /// <summary>Takes in the file when it isn't the one last read or written here. When it can't be read, what is in memory stays.</summary>
+    private void Refresh()
     {
-        var r = StoreFile.ReadText(_file);
-        _unreadable = r.Status == StoreReadStatus.Unreadable;
-        if (_unreadable) { StoreDiagnostics.Report($"reminders.json can't be read right now ({r.Error})."); return; }
-        if (r.Status != StoreReadStatus.Ok) return;
-        try { _items = AutomationPortalJson.Deserialize<List<Reminder>>(r.Text!) ?? new(); }
-        catch (Exception ex) when (ex is JsonException or InvalidOperationException)   // the second one: half an escaped character
+        var (c, items) = StoreGuard.ReadList<Reminder>(_file, Reminder.CurrentSchemaVersion);
+        var unchanged = _blocked is null && c.Problem == SettingsLoadProblem.None && c.Hash == _known;
+        var name = Path.GetFileName(_file);
+        _problem = c.Problem;
+        KeptCopies? kept = c.Problem == SettingsLoadProblem.Damaged ? StoreGuard.KeepDamagedCopy(_file, c) : null;
+        var message = c.Problem == SettingsLoadProblem.None ? null : StoreGuard.MessageFor(c.Problem, name, kept);
+        var newProblem = message is not null && message != _blocked;
+        if (newProblem) StoreDiagnostics.Report(message!);
+        _blocked = kept is null ? message : null;
+        if (c.Problem != SettingsLoadProblem.CantRead) _retries = 0;
+        if (unchanged || c.Problem is SettingsLoadProblem.CantRead or SettingsLoadProblem.Damaged) return;
+        if (c.Missing) return;   // never there: still empty. There before: being replaced, so what is in memory stays.
+        _known = c.Hash;
+        items.RemoveAll(r => _shown.Contains((r.Id, r.When)));
+        if (c.Problem == SettingsLoadProblem.NewerVersion)
         {
-            _unreadable = !StoreFile.Quarantine(_file, out var backup);   // without a copy nothing is written, and the next change tries again
-            StoreDiagnostics.Report("reminders.json is damaged. " + StoreFile.CopyText(!_unreadable, backup), ex);
+            // This file can't be updated, so one that is already overdue would come back at every start. It waits for the newer version.
+            var now = DateTimeOffset.Now;
+            var waiting = items.RemoveAll(r => r.When <= now);
+            if (waiting > 0 && newProblem) StoreDiagnostics.Report(Strings.Format("StoreGuard_RemindersWaiting", waiting));
+            foreach (var r in items) r.SchemaVersion = Math.Max(r.SchemaVersion, Reminder.CurrentSchemaVersion + 1);
         }
+        _items = items;
+    }
+
+    /// <summary>Makes a change to what is in the file now and saves it. Nothing changes in memory unless that worked.</summary>
+    private void Save(Action<List<Reminder>> change)
+    {
+        Refresh();
+        if (_blocked is { } why) throw new LibraryException(why);
+        var next = _items.Where(r => !_shown.Contains((r.Id, r.When))).ToList();
+        change(next);
+        StoreGuard.CheckItems(_file, Reminder.CurrentSchemaVersion, next.Select(r => r.SchemaVersion));
+        var healthy = StoreGuard.CheckBeforeWrite(_file, Reminder.CurrentSchemaVersion, expected: _known);
+        var text = AutomationPortalJson.Serialize(next, indented: true);
+        StoreFile.WriteText(_file, text, backup: healthy);
+        _known = StoreGuard.HashOf(new UTF8Encoding(false).GetBytes(text));
+        _items = next;
+        _shown.Clear();
+    }
+
+    /// <summary>Throws when something else changed this reminder since it was read here (the new one is in the list then).</summary>
+    private void CheckNotChangedElsewhere(Guid id)
+    {
+        string? Now() => _items.Find(r => r.Id == id) is { } r ? AutomationPortalJson.Serialize(r) : null;
+        var before = Now();
+        Refresh();
+        if (_blocked is null && Now() != before) { Arm(); throw new LibraryException(Strings.Format("StoreGuard_ChangedElsewhere", Path.GetFileName(_file))); }
     }
 
     public event EventHandler<Reminder>? Due;
@@ -684,9 +1039,12 @@ public sealed class ReminderStore : IReminderService, IDisposable
         if (reminder.Id == Guid.Empty) reminder.Id = Guid.NewGuid();
         lock (_gate)
         {
-            _items.RemoveAll(r => r.Id == reminder.Id);
-            _items.Add(reminder);
-            Save();
+            CheckNotChangedElsewhere(reminder.Id);
+            Save(items =>
+            {
+                items.RemoveAll(r => r.Id == reminder.Id);
+                items.Add(reminder);
+            });
             Arm();
         }
         return reminder;
@@ -696,9 +1054,11 @@ public sealed class ReminderStore : IReminderService, IDisposable
     {
         lock (_gate)
         {
-            var removed = _items.RemoveAll(r => r.Id == id) > 0;
-            if (removed) { Save(); Arm(); }
-            return removed;
+            CheckNotChangedElsewhere(id);
+            if (!_items.Any(r => r.Id == id)) return _blocked is { } why && _problem == SettingsLoadProblem.CantRead ? throw new LibraryException(why) : false;
+            Save(items => items.RemoveAll(r => r.Id == id));
+            Arm();
+            return true;
         }
     }
 
@@ -707,29 +1067,23 @@ public sealed class ReminderStore : IReminderService, IDisposable
     /// <summary>Starts the timer. Reminders that came due while Automation Portal was closed fire immediately.</summary>
     public void Start() { lock (_gate) { _started = true; Arm(); } }
 
-    private void Save()
-    {
-        if (_unreadable)
-        {
-            var mine = _items;
-            _items = new();
-            LoadFromDisk();
-            if (_unreadable) { _items = mine; throw new LibraryException("Automation Portal couldn't read your reminders just now, so it won't change them. Try again in a moment."); }
-            foreach (var r in mine) if (_items.All(x => x.Id != r.Id)) _items.Add(r);
-        }
-        StoreFile.WriteText(_file, AutomationPortalJson.Serialize(_items, indented: true));
-    }
-
     private void Arm()
     {
         _timer?.Dispose();
         _timer = null;
-        if (!_started || _items.Count == 0) return;
-        var next = _items.Min(r => r.When);
-        var wait = next - DateTimeOffset.Now;
-        if (wait < TimeSpan.Zero) wait = TimeSpan.Zero;
-        if (wait > TimeSpan.FromHours(1)) wait = TimeSpan.FromHours(1);
-        _timer = new Timer(_ => Tick(), null, wait, Timeout.InfiniteTimeSpan);
+        if (!_started) return;
+        TimeSpan? wait = null;
+        if (_items.Count > 0) wait = _items.Min(r => r.When) - DateTimeOffset.Now;
+        if (_problem == SettingsLoadProblem.CantRead)
+        {
+            // There may be reminders in it: look again soon, whatever else is planned.
+            var retry = TimeSpan.FromTicks(Math.Min(TimeSpan.FromMinutes(1).Ticks, RetryAfter.Ticks << Math.Min(_retries, 4)));
+            if (wait is null || retry < wait) wait = retry;
+        }
+        if (wait is not { } w) return;
+        if (w < TimeSpan.Zero) w = TimeSpan.Zero;
+        if (w > TimeSpan.FromHours(1)) w = TimeSpan.FromHours(1);
+        _timer = new Timer(_ => Tick(), null, w, Timeout.InfiniteTimeSpan);
     }
 
     // Timer callback: nothing may escape (it would take the whole app down) and the timer must always be re-armed.
@@ -740,14 +1094,17 @@ public sealed class ReminderStore : IReminderService, IDisposable
         {
             lock (_gate)
             {
+                if (_timer is null) return;   // stopped meanwhile
                 try
                 {
+                    if (_problem == SettingsLoadProblem.CantRead) { _retries++; Refresh(); }
                     var now = DateTimeOffset.Now;
                     due = _items.Where(r => r.When <= now).OrderBy(r => r.When).ToList();
                     if (due.Count > 0)
                     {
-                        _items.RemoveAll(r => due.Contains(r));
-                        try { Save(); }
+                        foreach (var r in due) _shown.Add((r.Id, r.When));
+                        _items = _items.Except(due).ToList();
+                        try { if (_problem != SettingsLoadProblem.NewerVersion) Save(_ => { }); }
                         catch (Exception ex) { StoreDiagnostics.Report("Couldn't save reminders after one came due.", ex); }
                     }
                 }

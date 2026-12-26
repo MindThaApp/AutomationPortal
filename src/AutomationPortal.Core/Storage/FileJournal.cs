@@ -32,6 +32,8 @@ public enum FileChangeKind
     /// item that was being replaced, <see cref="FileChange.From"/> is the name it had.
     /// </summary>
     RecycleUnfinished,
+    /// <summary>A folder was moved to another drive, but <see cref="FileChange.Stayed"/> of its items had to stay in <see cref="FileChange.From"/>.</summary>
+    MovedPartly,
 }
 
 /// <summary>One change a run made to files. <see cref="Path"/> is where the item is after the change.</summary>
@@ -43,6 +45,8 @@ public sealed record FileChange
     public string? Backup { get; init; }
     /// <summary>SHA-256 (hex) of <see cref="Backup"/> when it was made, so undo can tell a damaged or swapped copy.</summary>
     public string? BackupSha256 { get; init; }
+    /// <summary>How many files and links stayed behind in a <see cref="FileChangeKind.MovedPartly"/>.</summary>
+    public int? Stayed { get; init; }
     public DateTimeOffset At { get; init; }
 }
 
@@ -209,6 +213,15 @@ public sealed class FileJournal
     {
         public DateTime? JournalWritten { get; set; }
         public DateTimeOffset SeenExpiredAt { get; set; }
+        [JsonInclude, JsonExtensionData]
+        internal Dictionary<string, JsonElement>? ExtraFields { get; set; }
+    }
+
+    /// <summary>The state file is one object: a run id per note, plus whatever else is in it (written back as it was).</summary>
+    private sealed class PurgeState
+    {
+        public Dictionary<string, PurgeMark> Marks { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, JsonElement> Other { get; } = new();
     }
 
     private string FileFor(string runId) => Path.Combine(Folder, Id(runId) + ".jsonl");
@@ -470,7 +483,8 @@ public sealed class FileJournal
             var backups = dir.EnumerateDirectories("*.backup").Where(b => IdRx.IsMatch(b.Name[..^".backup".Length]))
                 .ToDictionary(b => b.Name[..^".backup".Length], StringComparer.OrdinalIgnoreCase);
 
-            var state = ReadState();
+            if (ReadState() is not { } stored) return 0;   // what was noted before can't be read: nothing is removed and the file stays
+            var state = stored.Marks;
             var next = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
             var remove = new List<string>();
             foreach (var id in rank.Keys.Union(backups.Keys, StringComparer.OrdinalIgnoreCase))
@@ -488,7 +502,8 @@ public sealed class FileJournal
                 else next[id] = mark ?? new PurgeMark { JournalWritten = written, SeenExpiredAt = now };
             }
             if (state.Count == 0 && next.Count == 0 && remove.Count == 0) return 0;
-            try { WriteState(next); }
+            stored.Marks = next;
+            try { WriteState(stored); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 StoreDiagnostics.Report("Couldn't save the file change record cleanup state, so nothing was removed. " + ex.Message, ex);
@@ -515,27 +530,30 @@ public sealed class FileJournal
         bool Recent(DateTime writtenUtc) => writtenUtc > now.UtcDateTime || now.UtcDateTime - writtenUtc < PurgeConfirmAfter;
     }
 
-    private Dictionary<string, PurgeMark> ReadState()
+    /// <summary>Null = there is a state but it can't be read, or a newer version saved it.</summary>
+    private PurgeState? ReadState() => StoreGuard.ReadPurgeState(Path.Combine(Folder, StateFileName), root =>
     {
-        var result = new Dictionary<string, PurgeMark>(StringComparer.OrdinalIgnoreCase);
-        try
+        if (root.ValueKind != JsonValueKind.Object) throw new JsonException("Not a list of notes.");
+        var state = new PurgeState();
+        foreach (var p in root.EnumerateObject())
         {
-            var path = Path.Combine(Folder, StateFileName);
-            if (!File.Exists(path)) return result;
-            if (JsonSerializer.Deserialize<Dictionary<string, PurgeMark>>(File.ReadAllText(path), Json) is { } marks)
-                foreach (var (k, v) in marks) if (v is not null) result[k] = v;
+            // A note without a time would count as made long ago, so it is kept but not used: it may be something of a newer version.
+            if (p.Value.ValueKind == JsonValueKind.Object && p.Value.Deserialize<PurgeMark>(Json) is { } mark && mark.SeenExpiredAt != default) state.Marks[p.Name] = mark;
+            else state.Other[p.Name] = p.Value.Clone();
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException) { }
-        return result;
-    }
+        return state;
+    });
 
-    private void WriteState(Dictionary<string, PurgeMark> marks)
+    private void WriteState(PurgeState state)
     {
         var path = Path.Combine(Folder, StateFileName);
         var temp = Path.Combine(Folder, $"{StateFileName}.{Guid.NewGuid():N}.tmp");
         using (var fs = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
         {
-            fs.Write(new UTF8Encoding(false).GetBytes(JsonSerializer.Serialize(marks, Json)));
+            var file = new Dictionary<string, object>();
+            foreach (var (k, v) in state.Marks) file[k] = v;
+            foreach (var (k, v) in state.Other) file.TryAdd(k, v);
+            fs.Write(new UTF8Encoding(false).GetBytes(JsonSerializer.Serialize(file, Json)));
             fs.Flush(flushToDisk: true);
         }
         // Replaces only this class's own state file (a fixed name that is never a journal or backup).
@@ -600,6 +618,7 @@ public sealed class RunFileJournal
     public void Recycled(string path) => Add(FileChangeKind.Recycled, path);
     public void Deleted(string path) => Add(FileChangeKind.Deleted, path);
     public void Changed(string path) => Add(FileChangeKind.Changed, path);
+    public void MovedPartly(string from, string to, int stayed) => Add(FileChangeKind.MovedPartly, to, from, stayed: stayed);
     public void GoneUnconfirmed(string path) => Add(FileChangeKind.GoneUnconfirmed, path);
     /// <param name="from">The name a replaced item had, when it is now at <paramref name="path"/> to make room.</param>
     /// <param name="backup">The copy of a replaced item that <see cref="BackUp"/> made, if any.</param>
@@ -636,7 +655,7 @@ public sealed class RunFileJournal
                                      && string.Equals(c.Path, full, StringComparison.OrdinalIgnoreCase));
     }
 
-    /// <summary>Returns the destination path if this run already moved <paramref name="fromPath"/>, or null otherwise.</summary>
+    /// <summary>Returns the destination path if this run already moved <paramref name="fromPath"/>, whole or in part, or null otherwise.</summary>
     public string? FindMovedTarget(string fromPath)
     {
         string fullFrom;
@@ -647,7 +666,7 @@ public sealed class RunFileJournal
             for (int i = _changes.Count - 1; i >= 0; i--)
             {
                 var c = _changes[i];
-                if (c.Kind == FileChangeKind.Moved && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
+                if (c.Kind is FileChangeKind.Moved or FileChangeKind.MovedPartly && string.Equals(c.From, fullFrom, StringComparison.OrdinalIgnoreCase))
                     return c.Path;
             }
             return null;
@@ -688,7 +707,7 @@ public sealed class RunFileJournal
 
     private bool Ignored(string full) => _ignoreRoot is not null && full.StartsWith(_ignoreRoot, StringComparison.OrdinalIgnoreCase);
 
-    private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null, string? backupSha256 = null)
+    private void Add(FileChangeKind kind, string path, string? from = null, string? backup = null, string? backupSha256 = null, int? stayed = null)
     {
         string full, fullFrom;
         try
@@ -705,7 +724,7 @@ public sealed class RunFileJournal
             if (hash is null && backup is not null)
                 foreach (var kept in _backups.Values)
                     if (kept is { } k && string.Equals(k.Path, backup, StringComparison.OrdinalIgnoreCase)) { hash = k.Sha256; break; }
-            var change = new FileChange { Kind = kind, Path = full, From = from is null ? null : fullFrom, Backup = backup, BackupSha256 = hash, At = _now() };
+            var change = new FileChange { Kind = kind, Path = full, From = from is null ? null : fullFrom, Backup = backup, BackupSha256 = hash, Stayed = stayed, At = _now() };
             _changes.Add(change);
             recorded = change;
             try { _store.Append(RunId, change); }

@@ -16,8 +16,59 @@ public class AppearanceTokensTests
         Assert.Equal(new Thickness(0, 0, 0, 6), t["DsCardGap"]);
         Assert.Equal(14.0, t["DsFontSizeBody"]);
         Assert.Equal(12.0, t["DsFontSizeCaption"]);
-        Assert.Equal(182.0, t["DsTileWidth"]);
-        Assert.Equal(176.0, t["DsTileHeight"]);
+        // Medium tiles by default: a 132 x 130 card inside its 6 px margin.
+        Assert.Equal(132.0 + 2 * AppearanceTokens.TileMargin, t["DsTileWidth"]);
+        Assert.Equal(130.0 + 2 * AppearanceTokens.TileMargin, t["DsTileHeight"]);
+        Assert.Equal(true, t["DsTileColourByFamily"]);
+    }
+
+    [Theory]
+    [InlineData(100)]
+    [InlineData(125)]
+    [InlineData(150)]
+    public void The_quick_panel_tile_is_tall_enough_for_the_icon_and_a_two_line_name_at_every_text_size(int scale)
+    {
+        foreach (var size in Enum.GetValues<TileSize>())
+        {
+            var t = AppearanceTokens.Tokens(new AppSettings { TextScale = scale, TileSize = size });
+            // 12 + 22 padding and margins, the 34 px icon, a 6 px gap, 8 px above the name, then two title lines plus a pixel for layout rounding.
+            Assert.True((double)t["DsQuickTileHeight"] >= 82 + (double)t["DsTileTitleLineHeight"] * 2 + 1, $"{size} {scale}%");
+            Assert.Equal(Math.Round(144 * scale / 100.0, 1), (double)t["DsQuickTileWidth"], 1);
+        }
+        Assert.True((double)AppearanceTokens.Tokens(new AppSettings())["DsQuickTileHeight"] >= 108);
+    }
+
+    [Fact]
+    public void Large_tiles_are_still_selectable_and_keep_the_earlier_182_by_176_slot()
+    {
+        var large = AppearanceTokens.Tokens(new AppSettings { TileSize = TileSize.Large });
+        Assert.Equal(182.0, large["DsTileWidth"]);
+        Assert.Equal(176.0, large["DsTileHeight"]);
+        Assert.Equal(1, large["DsTileNameRow"]);   // icon on top, name below
+        var largeCompact = AppearanceTokens.Tokens(new AppSettings { TileSize = TileSize.Large, TileLook = TileLook.Compact });
+        Assert.Equal(182.0, largeCompact["DsTileWidth"]);
+        Assert.Equal(128.0, largeCompact["DsTileHeight"]);
+        Assert.Contains(TileSize.Large, Enum.GetValues<TileSize>());
+    }
+
+    [Fact]
+    public void Small_tiles_put_the_name_beside_the_icon_and_medium_cards_have_two_title_lines()
+    {
+        var small = AppearanceTokens.Tokens(new AppSettings { TileSize = TileSize.Small });
+        Assert.Equal(0, small["DsTileNameRow"]);
+        Assert.Equal(1, small["DsTileNameColumn"]);
+        Assert.True((double)small["DsTileHeight"] < (double)AppearanceTokens.Tokens(new AppSettings())["DsTileHeight"]);
+        var medium = AppearanceTokens.Tokens(new AppSettings());
+        Assert.Equal((double)medium["DsTileTitleLineHeight"] * 2 + 1, (double)medium["DsTileTitleMaxHeight"], 3);   // two lines plus a pixel for layout rounding
+        Assert.Equal((double)small["DsTileTitleLineHeight"] * 2 + 1, (double)small["DsTileTitleMaxHeight"], 3);
+    }
+
+    [Fact]
+    public void My_colours_turns_the_family_colouring_off()
+    {
+        Assert.Equal(false, AppearanceTokens.Tokens(new AppSettings { TileColouring = TileColouring.MyColours })["DsTileColourByFamily"]);
+        Assert.Equal(TileColouring.Family, new AppSettings().TileColouring);
+        Assert.Equal(TileSize.Medium, new AppSettings().TileSize);
     }
 
     [Fact]
@@ -39,7 +90,7 @@ public class AppearanceTokensTests
         Assert.Equal(new Thickness(13.6, 10.2, 13.6, 10.2), compact["DsCardPadding"]);
         Assert.Equal(new Thickness(0, 0, 0, 5.1), compact["DsCardGap"]);
         Assert.Equal(14.0, compact["DsFontSizeBody"]);
-        Assert.Equal(182.0, compact["DsTileWidth"]);
+        Assert.Equal(132.0 + 2 * AppearanceTokens.TileMargin, compact["DsTileWidth"]);
         var comfy = AppearanceTokens.Tokens(new AppSettings { Density = Density.Comfortable });
         Assert.Equal(new Thickness(18.4, 13.8, 18.4, 13.8), comfy["DsCardPadding"]);
         Assert.Equal(9.2, comfy["DsSpace8"]);
@@ -80,7 +131,7 @@ public class AppearanceTokensTests
             Assert.Equal((double)one["DsTileWidth"] * 1.5, (double)big["DsTileWidth"], 0);
             Assert.Equal((double)one["DsTileHeight"] * 1.5, (double)big["DsTileHeight"], 0);
             Assert.True((double)big["DsTileTitleMaxHeight"] > (double)one["DsTileTitleMaxHeight"]);
-            Assert.Equal((double)big["DsTileTitleLineHeight"] * 2, (double)big["DsTileTitleMaxHeight"], 3);   // two lines, then an ellipsis
+            Assert.Equal((double)big["DsTileTitleLineHeight"] * 2 + 1, (double)big["DsTileTitleMaxHeight"], 3);   // two title lines (plus a pixel for layout rounding) in every look and size
         }
     }
 

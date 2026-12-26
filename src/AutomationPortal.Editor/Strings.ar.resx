@@ -647,7 +647,7 @@
     <value>اختصار جديد</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>كل الاختصارات، المثبّتة، الأتمتة، المقتطفات، المعرض، محفوظات التشغيل</value>
+    <value>المثبّتة، كل الاختصارات، المقتطفات، المعرض، الأتمتة، محفوظات التشغيل</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>في المكتبة</value>

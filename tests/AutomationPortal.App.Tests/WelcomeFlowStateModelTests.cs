@@ -1,7 +1,7 @@
 using AutomationPortal.App.Logic;
 using Xunit;
 
-namespace AutomationPortal.Tests;
+namespace AutomationPortal.App.Tests;
 
 public sealed class WelcomeFlowStateModelTests
 {

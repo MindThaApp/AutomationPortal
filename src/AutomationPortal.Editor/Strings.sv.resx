@@ -647,7 +647,7 @@
     <value>Ny genväg</value>
   </data>
   <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve">
-    <value>Alla genvägar, Fästa, Automatiseringar, Textsnuttar, Galleri, Körningshistorik</value>
+    <value>Fästa, Alla genvägar, Textsnuttar, Galleri, Automatiseringar, Körningshistorik</value>
   </data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve">
     <value>I biblioteket</value>

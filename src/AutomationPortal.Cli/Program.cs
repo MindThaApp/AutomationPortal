@@ -223,7 +223,7 @@ public static class Program
         }
 
         // Automation Portal open: it reviews and limits the import itself (the plan's shortcut limit included).
-        var running = await PipeClient.TrySendAsync(InstanceNames.For(dataRoot), new PipeRequest { Kind = "ping", Wait = true }, TimeSpan.FromMilliseconds(400)) is not null;
+        var running = await PipeClient.TrySendAsync(InstanceNames.ForThisInstall(dataRoot), new PipeRequest { Kind = "ping", Wait = true }, TimeSpan.FromMilliseconds(400)) is not null;
         if (running)
         {
             var first = 0;
@@ -316,7 +316,7 @@ public static class Program
         try
         {
             PipeResponse? response = null;
-            try { response = await PipeClient.TrySendAsync(InstanceNames.For(dataRoot), request, TimeSpan.FromMilliseconds(400), cts.Token); }
+            try { response = await PipeClient.TrySendAsync(InstanceNames.ForThisInstall(dataRoot), request, TimeSpan.FromMilliseconds(400), cts.Token); }
             catch (OperationCanceledException) { return (PipeResponse.Error(CliExit.Cancelled, "Cancelled."), NoShown); }
             catch (IOException ex) { return (PipeResponse.Error(CliExit.Problem, "Automation Portal stopped answering. " + ex.Message), NoShown); }
             if (response is not null) return (response, NoShown);
@@ -365,7 +365,7 @@ public static class Program
         start.ArgumentList.Add("--background");
         if (!string.IsNullOrWhiteSpace(dataRoot)) { start.ArgumentList.Add("--data-root"); start.ArgumentList.Add(dataRoot); }
         Process.Start(start)?.Dispose();
-        return await PipeClient.TrySendAsync(InstanceNames.For(dataRoot), request, AppStartTimeout, ct)
+        return await PipeClient.TrySendAsync(InstanceNames.ForThisInstall(dataRoot), request, AppStartTimeout, ct)
                ?? PipeResponse.Error(CliExit.Problem, "Automation Portal didn't start in time. Open it and try again.");
     }
 
@@ -395,7 +395,7 @@ public static class Program
         FreeConsole();
         // The app checks a --run token against the program that started ap.exe, so ap.exe says which program that was.
         var parent = PipeClients.ParentImageOf(Environment.ProcessId);
-        var pipe = InstanceNames.For(dataRoot);
+        var pipe = InstanceNames.ForThisInstall(dataRoot);
         if (Forward(pipe, args, parent)) return CliExit.Ok;
 
         var app = Path.Combine(AppContext.BaseDirectory, "AutomationPortal.exe");

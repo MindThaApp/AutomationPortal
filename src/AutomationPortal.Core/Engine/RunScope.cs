@@ -133,7 +133,9 @@ public sealed class RunScope
             VarKind.Output => r.Uid is not null && Outputs.TryGetValue(r.Uid, out var o) ? o : ContentValue.Empty,
             VarKind.Named => r.Name is not null ? GetVariable(r.Name) : ContentValue.Empty,
             VarKind.Input => ShortcutInput,
-            VarKind.Clipboard => Services.ClipboardOrNull is { } cb ? await cb.GetAsync().ConfigureAwait(false) : ContentValue.Empty,
+            VarKind.Clipboard => Services.ClipboardOrNull is { } cb
+                ? await (Options.DryRun || Options.Preview is not null ? cb.GetWithoutWritingAsync() : cb.GetAsync()).ConfigureAwait(false)
+                : ContentValue.Empty,
             VarKind.CurrentDate => ContentValue.Date(DateTimeOffset.Now),
             VarKind.RepeatItem => RepeatStack.Count > 0 ? RepeatStack.Peek().Item : ContentValue.Empty,
             VarKind.RepeatIndex => RepeatStack.Count > 0 ? ContentValue.Number(RepeatStack.Peek().Index) : ContentValue.Empty,

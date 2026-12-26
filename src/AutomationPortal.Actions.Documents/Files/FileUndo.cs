@@ -29,8 +29,17 @@ public static class FileUndo
     /// <param name="canRecycle">Whether the drive of a path has a Recycle Bin. Tests pass their own.</param>
     public static IReadOnlyList<UndoStep> Plan(JournaledRun run, Func<string, bool> canRecycle) => PlanWith(run, CheckFrom(canRecycle));
 
-    private static IReadOnlyList<UndoStep> PlanWith(JournaledRun run, Func<string, RecycleBin.BinCheck> check) =>
-        run.Changes.Reverse().Select(c => StepFor(c, run, check)).ToList();
+    private static IReadOnlyList<UndoStep> PlanWith(JournaledRun run, Func<string, RecycleBin.BinCheck> check)
+    {
+        var steps = new List<UndoStep>();
+        var stuck = new List<string>();   // moved items that can't be moved back
+        foreach (var c in run.Changes.Reverse())
+        {
+            steps.Add(SendsAway(c) && HoldsAny(c.Path, stuck) ? new UndoStep(c, HoldsWhatWasMoved(c), false) : StepFor(c, run, check));
+            if (c.Kind == FileChangeKind.MovedPartly) stuck.Add(c.Path);
+        }
+        return steps;
+    }
 
     /// <summary>Undoing it would send what is at its path to the Recycle Bin.</summary>
     private static bool SendsAway(FileChange c) => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Replaced;
@@ -90,13 +99,17 @@ public static class FileUndo
             FileChangeKind.RecycleUnfinished when GoesBack(c) => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir) + copy,
             FileChangeKind.RecycleUnfinished => Strings.Format("FileUndo_Message_RecycleUnfinished", name, dir) + copy,
             FileChangeKind.Replaced when c.Backup is not null => Strings.Format("FileUndo_Message_PutBackTheEarlier", name, dir),
-            FileChangeKind.Replaced => Strings.Format("FileUndo_Message_SendTheNewIn", name, dir),
+            FileChangeKind.Replaced => Strings.Format("FileUndo_Message_SendTheNewIn", name, dir) + InBinAs(c),
             FileChangeKind.Recycled => Strings.Format("FileUndo_Message_FromWentToThe", name, dir),
             FileChangeKind.Deleted => Strings.Format("FileUndo_Message_InWasDeletedPermanently", name, dir),
             FileChangeKind.GoneUnconfirmed => Strings.Format("FileUndo_Message_GoneUnconfirmed", name, dir),
+            FileChangeKind.MovedPartly => Strings.Format("FileUndo_Message_MovedPartly", name, Dir(c.From!), c.Stayed ?? 0),
             _ => Strings.Format("FileUndo_Message_InWasChangedIn", name, dir),
         };
     }
+
+    /// <summary>The replaced item was renamed before it went to the bin; it can only be found there under that name.</summary>
+    private static string InBinAs(FileChange c) => SafePath(c.From) ? " " + Strings.Format("FileUndo_Message_InTheBinItIsCalled", Name(c.From!), Name(c.Path)) : "";
 
     /// <param name="recycle">Sends a path to the Recycle Bin and returns true when it is there. Tests pass their own.</param>
     /// <param name="canRecycle">Whether the drive of a path has a Recycle Bin. Tests pass their own.</param>
@@ -121,7 +134,7 @@ public static class FileUndo
                 ct.ThrowIfCancellationRequested();
                 string? problem;
                 var change = step.Change;
-                try { problem = step.Automatic && SendsAway(change) && HoldsAny(change.Path, stuck) ? HoldsWhatWasMoved(change) : step.Automatic ? Reverse(step.Change, run, store, expected, send, movedBack) : Strings.Get("FileUndo_Message_NotDoneAutomatically"); }
+                try { problem = step.Automatic && SendsAway(change) && HoldsAny(change.Path, stuck) ? HoldsWhatWasMoved(change) : step.Automatic ? Reverse(step.Change, run, store, expected, send, movedBack, ct) : Strings.Get("FileUndo_Message_NotDoneAutomatically"); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ActionException)
                 {
                     problem = ex.Message;
@@ -142,7 +155,7 @@ public static class FileUndo
 
     /// <summary>Undoes one change; returns null when done, else why it was skipped.</summary>
     /// <param name="movedBack">Where the items were that this undo has moved back so far.</param>
-    private static string? Reverse(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, RecycleBin.Result> recycle, IReadOnlyList<string> movedBack)
+    private static string? Reverse(FileChange c, JournaledRun run, FileJournal store, Dictionary<string, FileFingerprint> expected, Func<string, RecycleBin.Result> recycle, IReadOnlyList<string> movedBack, CancellationToken ct)
     {
         var finished = run.Final is not null;
         switch (c.Kind)
@@ -172,7 +185,7 @@ public static class FileUndo
                 if (!caseOnly && Exists(from)) return Strings.Format("FileUndo_Message_SomethingCalledIsAlready", Name(from), Dir(from));
                 TestRootGuard.Check(from);
                 Directory.CreateDirectory(Dir(from)!);
-                var note = Directory.Exists(c.Path) ? Transfer.MoveFolder(c.Path, from) : Transfer.MoveFile(c.Path, from);
+                var note = Directory.Exists(c.Path) ? Transfer.MoveFolder(c.Path, from, ct: ct, store: store) : Transfer.MoveFile(c.Path, from, ct: ct, store: store);
                 if (expected.Remove(c.Path, out var fp)) expected[from] = fp with { Path = from };
                 return note;
             }
@@ -195,11 +208,11 @@ public static class FileUndo
         var current = Exists(c.Path);
         if (c.Backup is null)
         {
-            if (!current) return Strings.Get("FileUndo_Message_NoCopyOfThe");
+            if (!current) return Strings.Get("FileUndo_Message_NoCopyOfThe") + InBinAs(c);
             var problem = Unchanged(c.Path, expected, finished) ?? Recycle(c.Path, recycle, out _);
             if (problem is not null) return problem;
             expected.Remove(c.Path);
-            return Strings.Get("FileUndo_Message_TheNewerOneWent");
+            return Strings.Get("FileUndo_Message_TheNewerOneWent") + InBinAs(c);
         }
 
         var bad = BackupProblem(c, store, run.RunId);
@@ -215,6 +228,7 @@ public static class FileUndo
         var staged = c.Path + ".autoportal-new-" + Guid.NewGuid().ToString("N")[..8];
         if (Exists(staged)) return Strings.Get("FileUndo_Message_CouldnTPrepareThe");
         var copied = false;
+        PartCopies.Begin(store, staged);
         try
         {
             File.Copy(c.Backup, staged);
@@ -228,6 +242,7 @@ public static class FileUndo
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             if (copied) DeleteStaged(staged);
+            else PartCopies.End(staged);
             return Strings.Format("FileUndo_Message_CouldnTCopyThe", ex.Message);
         }
 
@@ -239,16 +254,21 @@ public static class FileUndo
             {
                 // Windows may still be moving the newer file to the bin, or it is gone and what is here now is something else, whatever the
                 // outcome says; then the earlier version stays next to it.
-                if (outcome is ShellRecycle.Outcome.Unfinished or ShellRecycle.Outcome.GoneUnconfirmed || Unchanged(c.Path, expected, finished) is not null) return problem + " " + Strings.Format("FileUndo_Message_TheEarlierVersionIsAt", staged);
+                if (outcome is ShellRecycle.Outcome.Unfinished or ShellRecycle.Outcome.GoneUnconfirmed || Unchanged(c.Path, expected, finished) is not null)
+                {
+                    PartCopies.End(staged, told: true);
+                    return problem + " " + Strings.Format("FileUndo_Message_TheEarlierVersionIsAt", staged);
+                }
                 DeleteStaged(staged);
                 return problem;
             }
             confirmed = problem is null;
             expected.Remove(c.Path);
         }
-        try { File.Move(staged, c.Path, overwrite: false); }
+        try { File.Move(staged, c.Path, overwrite: false); PartCopies.End(staged); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
+            PartCopies.End(staged, told: true);
             return Strings.Format("FileUndo_Message_SomethingIsAlreadyAt", c.Path, staged);
         }
         if (FileFingerprint.Of(c.Path) is { } now) expected[c.Path] = now;
@@ -264,6 +284,7 @@ public static class FileUndo
             File.Delete(staged);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        finally { PartCopies.End(staged); }
     }
 
     /// <summary>The backup must be a file directly in this run's own backup folder, reached without links, with the contents it had when made.</summary>
@@ -294,7 +315,7 @@ public static class FileUndo
 
     private static bool WellFormed(FileChange c) =>
         SafePath(c.Path)
-        && (c.Kind is not (FileChangeKind.Moved or FileChangeKind.Renamed) || SafePath(c.From))
+        && (c.Kind is not (FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.MovedPartly) || SafePath(c.From))
         && (c.Kind != FileChangeKind.RecycleUnfinished || c.From is null || SafePath(c.From))
         && (c.Backup is null || SafePath(c.Backup));
 

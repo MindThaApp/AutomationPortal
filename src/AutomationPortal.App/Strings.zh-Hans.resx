@@ -756,14 +756,14 @@
   <data name="MainWindow_AllShortcuts" xml:space="preserve">
     <value>所有快捷方式</value>
   </data>
-  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自动化 (Ctrl+3)</value></data>
-  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>库 (Ctrl+5)</value></data>
+  <data name="MainWindow_Automations_Tip" xml:space="preserve"><value>自动化 (Ctrl+5)</value></data>
+  <data name="MainWindow_Gallery_Tip" xml:space="preserve"><value>库 (Ctrl+4)</value></data>
   <data name="MainWindow_NewFolder_Tip" xml:space="preserve"><value>新建文件夹</value></data>
-  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 在侧边栏中整理快捷方式</value></data>
+  <data name="MainWindow_Palette_NewFolder_Detail" xml:space="preserve"><value>命令 · 用文件夹整理快捷方式</value></data>
   <data name="MainWindow_Palette_Record_Detail" xml:space="preserve"><value>命令 · 将点击和输入录制为步骤</value></data>
   <data name="MainWindow_RunHistory_Tip" xml:space="preserve"><value>运行历史记录 (Ctrl+6)</value></data>
   <data name="MainWindow_Settings_Tip" xml:space="preserve"><value>设置 (Ctrl+,)</value></data>
-  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文本片段 (Ctrl+4)</value></data>
+  <data name="MainWindow_Snippets_Tip" xml:space="preserve"><value>文本片段 (Ctrl+3)</value></data>
   <data name="MainWindow_AllShortcuts_Tip" xml:space="preserve"><value>显示所有快捷指令。将快捷指令拖到此处可将其从文件夹中移出。</value></data>
   <data name="MainWindow_Folder_Tip" xml:space="preserve"><value>将快捷指令拖到此处可将其移动到此文件夹。</value></data>
   <data name="MainWindow_Pinned_Tip" xml:space="preserve"><value>显示已固定的快捷指令。将快捷指令拖到此处可将其固定。</value></data>
@@ -3018,27 +3018,27 @@
   <data name="QuickPanelWindow_State_RunningOne" xml:space="preserve">
     <value>1 个固定快捷方式正在运行。</value>
   </data>
-  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter run      Tab give it text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter run      Tab type other text      Ctrl+Enter edit      Esc close</value></data>
-  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>Type the input, then press Enter      Backspace go back      Esc close</value></data>
-  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>Selected text: {0}</value></data>
-  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>Typing input for {0}. Press Enter to run.</value></data>
-  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>Asking {0}...</value></data>
-  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>Couldn't get an answer. Try again or clear the search.</value></data>
-  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>Answer ready. Copy it or press Esc to close.</value></data>
-  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>No shortcuts in your library yet. Create one to run it from here.</value></data>
-  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>Nothing matched "{0}". Try another search or clear the box.</value></data>
-  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>Nothing found. Try another search.</value></data>
-  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>Selected text ready — {0} matching shortcuts.</value></data>
-  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 result ready.</value></data>
-  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} results ready.</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>Open the editor to create your first shortcut</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
-  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>Clear the search box and show all shortcuts</value></data>
-  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>No answer to copy yet</value></data>
-  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>Wait for the answer to finish before copying</value></data>
-  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>There is no answer to copy because the request failed</value></data>
+  <data name="QuickRunWindow_NormalHints" xml:space="preserve"><value>Enter 运行      Tab 输入文本      Ctrl+Enter 编辑      Shift+Enter 预览      Esc 关闭</value></data>
+  <data name="QuickRunWindow_PresetHints" xml:space="preserve"><value>Enter 运行      Tab 输入其他文本      Ctrl+Enter 编辑      Shift+Enter 预览      Esc 关闭</value></data>
+  <data name="QuickRunWindow_LockedHints" xml:space="preserve"><value>输入内容后按 Enter      Backspace 返回      Esc 关闭</value></data>
+  <data name="QuickRunWindow_SelectedTextChip" xml:space="preserve"><value>所选文本：{0}</value></data>
+  <data name="QuickRunWindow_State_InputLocked" xml:space="preserve"><value>正在为 {0} 输入内容。按 Enter 运行。</value></data>
+  <data name="QuickRunWindow_State_AskingAi" xml:space="preserve"><value>正在询问 {0}...</value></data>
+  <data name="QuickRunWindow_State_AnswerErrorGeneric" xml:space="preserve"><value>无法获取回答。请重试或清除搜索。</value></data>
+  <data name="QuickRunWindow_State_AnswerReady" xml:space="preserve"><value>回答已就绪。复制它或按 Esc 关闭。</value></data>
+  <data name="QuickRunWindow_State_LibraryEmpty" xml:space="preserve"><value>你的库中还没有快捷方式。创建一个即可从这里运行。</value></data>
+  <data name="QuickRunWindow_State_NoMatchesQuery" xml:space="preserve"><value>没有匹配“{0}”的内容。请尝试其他搜索或清除搜索框。</value></data>
+  <data name="QuickRunWindow_State_NoMatches" xml:space="preserve"><value>未找到任何内容。请尝试其他搜索。</value></data>
+  <data name="QuickRunWindow_State_PresetReady" xml:space="preserve"><value>所选文本已就绪 — {0} 个匹配的快捷方式。</value></data>
+  <data name="QuickRunWindow_State_ReadySingle" xml:space="preserve"><value>1 个结果已就绪。</value></data>
+  <data name="QuickRunWindow_State_Ready" xml:space="preserve"><value>{0} 个结果已就绪。</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut" xml:space="preserve"><value>新建快捷方式</value></data>
+  <data name="QuickRunWindow_Action_CreateShortcut_Tip" xml:space="preserve"><value>打开编辑器以创建你的第一个快捷方式</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch" xml:space="preserve"><value>清除搜索</value></data>
+  <data name="QuickRunWindow_Action_ClearSearch_Tip" xml:space="preserve"><value>清除搜索框并显示所有快捷方式</value></data>
+  <data name="QuickRunWindow_CopyAnswerDisabled_Tip" xml:space="preserve"><value>暂无可复制的回答</value></data>
+  <data name="QuickRunWindow_CopyAnswerAsking_Tip" xml:space="preserve"><value>请等待回答完成后再复制</value></data>
+  <data name="QuickRunWindow_CopyAnswerError_Tip" xml:space="preserve"><value>由于请求失败，没有可复制的回答</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys" xml:space="preserve"><value>查看快捷键</value></data>
   <data name="SettingsPage_Action_ReviewHotkeys_Tip" xml:space="preserve"><value>跳转到键盘部分以选择其他快捷键。</value></data>
   <data name="SettingsPage_Action_ReviewLocation" xml:space="preserve"><value>查看位置</value></data>
@@ -3057,49 +3057,802 @@
   <data name="SettingsPage_Status_Ready" xml:space="preserve"><value>所有设置均已生效。</value></data>
   <data name="SettingsPage_Status_RemovingData" xml:space="preserve"><value>正在移除链接和数据…</value></data>
   <data name="RecentlyDeletedDialog_State_Busy" xml:space="preserve">
-    <value>Updating Recently deleted...</value>
+    <value>正在更新“最近删除”...</value>
   </data>
   <data name="RecentlyDeletedDialog_State_Empty" xml:space="preserve">
-    <value>No recently deleted shortcuts. Deleted shortcuts stay here for {0} days.</value>
+    <value>没有最近删除的快捷方式。已删除的快捷方式会在此保留 {0} 天。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedOne" xml:space="preserve">
-    <value>1 damaged shortcut can't be restored. You can delete it permanently.</value>
+    <value>1 个已损坏的快捷方式无法还原。你可以将其永久删除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_AllDamagedMany" xml:space="preserve">
-    <value>{0} damaged shortcuts can't be restored. You can delete them permanently.</value>
+    <value>{0} 个已损坏的快捷方式无法还原。你可以将其永久删除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_HasDamaged" xml:space="preserve">
-    <value>{0} of {1} shortcuts can be restored; {2} damaged and won't be removed automatically.</value>
+    <value>共 {1} 个快捷方式，其中 {0} 个可还原；{2} 个已损坏，不会自动移除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyOne" xml:space="preserve">
-    <value>1 shortcut kept on this PC for {0} days before permanent removal.</value>
+    <value>1 个快捷方式将在此电脑上保留 {0} 天，之后永久移除。</value>
   </data>
   <data name="RecentlyDeletedDialog_State_ReadyMany" xml:space="preserve">
-    <value>{0} shortcuts kept on this PC for {1} days before permanent removal.</value>
+    <value>{0} 个快捷方式将在此电脑上保留 {1} 天，之后永久移除。</value>
   </data>
   <data name="RecentlyDeletedDialog_Empty_Tip" xml:space="preserve">
-    <value>Permanently delete all shortcuts in Recently deleted.</value>
+    <value>永久删除“最近删除”中的所有快捷方式。</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledEmpty_Tip" xml:space="preserve">
-    <value>Nothing to empty. Recently deleted is already empty.</value>
+    <value>没有可清空的内容。“最近删除”已是空的。</value>
   </data>
   <data name="RecentlyDeletedDialog_EmptyDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish before emptying.</value>
+    <value>清空前请等待当前操作完成。</value>
   </data>
   <data name="RecentlyDeletedDialog_ActionDisabledBusy_Tip" xml:space="preserve">
-    <value>Wait for the current action to finish.</value>
+    <value>请等待当前操作完成。</value>
   </data>
   <data name="RecentlyDeletedDialog_Restore_Tip" xml:space="preserve">
-    <value>Restore this shortcut to your library.</value>
+    <value>将此快捷方式还原到你的库。</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledDamaged_Tip" xml:space="preserve">
-    <value>Can't restore because the saved copy is damaged.</value>
+    <value>保存的副本已损坏，无法还原。</value>
   </data>
   <data name="RecentlyDeletedDialog_RestoreDisabledUnavailable_Tip" xml:space="preserve">
-    <value>Can't restore this shortcut.</value>
+    <value>无法还原此快捷方式。</value>
   </data>
   <data name="RecentlyDeletedDialog_DeletePermanently_Tip" xml:space="preserve">
-    <value>Remove this shortcut permanently. This can't be undone.</value>
+    <value>永久移除此快捷方式。此操作无法撤销。</value>
   </data>
   <data name="CommandPaletteWindow_EmptyCatalog" xml:space="preserve"><value>暂无可用的快捷指令或命令。</value></data>
+  <data name="RunHistory_MovedPartly" xml:space="preserve">
+    <value>部分移动到 {0}，留在原处：{1}</value>
+  </data>
+  <data name="RunResultText_MovedPartly_One" xml:space="preserve">
+    <value>部分移动了一个文件夹</value>
+  </data>
+  <data name="RunResultText_MovedPartly_Many" xml:space="preserve">
+    <value>部分移动了 {0} 个文件夹</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_One" xml:space="preserve">
+    <value>无法确认 1 个文件在回收站中</value>
+  </data>
+  <data name="RunResultText_GoneUnconfirmed_Many" xml:space="preserve">
+    <value>无法确认 {0} 个文件在回收站中</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_One" xml:space="preserve">
+    <value>不再等待 1 个文件移到回收站</value>
+  </data>
+  <data name="RunResultText_RecycleUnfinished_Many" xml:space="preserve">
+    <value>不再等待 {0} 个文件移到回收站</value>
+  </data>
+  <data name="Launchpad_Shelves_Name" xml:space="preserve">
+    <value>书架</value>
+  </data>
+  <data name="Launchpad_Shelf_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Launchpad_Tip_Pinned" xml:space="preserve">
+    <value>已固定的快捷方式 (Ctrl+1)</value>
+  </data>
+  <data name="Launchpad_Tip_All" xml:space="preserve">
+    <value>所有快捷方式 (Ctrl+2)</value>
+  </data>
+  <data name="Launchpad_Tip_Snippets" xml:space="preserve">
+    <value>自动输入较长文字的短代码 (Ctrl+3)</value>
+  </data>
+  <data name="Launchpad_Tip_Gallery" xml:space="preserve">
+    <value>可添加的现成快捷方式 (Ctrl+4)</value>
+  </data>
+  <data name="Launchpad_Status_Name" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Launchpad_Status_Loading" xml:space="preserve">
+    <value>正在读取你的快捷方式…</value>
+  </data>
+  <data name="Launchpad_Status_SnippetsNone" xml:space="preserve">
+    <value>还没有文本片段。</value>
+  </data>
+  <data name="Launchpad_Status_Snippets" xml:space="preserve">
+    <value>{0} 个文本片段</value>
+  </data>
+  <data name="Launchpad_Status_Gallery" xml:space="preserve">
+    <value>现成的快捷方式。点“添加”即可放入你的库。</value>
+  </data>
+  <data name="Launchpad_Status_Searching" xml:space="preserve">
+    <value>“{0}”的匹配结果。</value>
+  </data>
+  <data name="Launchpad_Status_NoShortcuts" xml:space="preserve">
+    <value>还没有快捷方式。先从现成的开始吧。</value>
+  </data>
+  <data name="Launchpad_Status_PinnedEmpty" xml:space="preserve">
+    <value>没有固定项。可从快捷方式的菜单中固定。</value>
+  </data>
+  <data name="Launchpad_Status_Selected" xml:space="preserve">
+    <value>已选中 {0}。按 Enter 运行，按 Ctrl+E 编辑。</value>
+  </data>
+  <data name="Launchpad_Status_Ready" xml:space="preserve">
+    <value>单击快捷方式即可选中。按 Enter 运行，按 Ctrl+E 编辑。</value>
+  </data>
+  <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
+    <value>“描述”需要 AI。请先设置 AI。</value>
+  </data>
+  <data name="Launchpad_Family_Files" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Launchpad_Family_Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Launchpad_Family_Pc" xml:space="preserve">
+    <value>电脑和应用</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Files" xml:space="preserve">
+    <value>文件和文档：此快捷方式会创建或更改文件。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Text" xml:space="preserve">
+    <value>文本和剪贴板：此快捷方式处理文本和剪贴板。</value>
+  </data>
+  <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
+    <value>电脑、应用和网页：此快捷方式控制你的电脑、应用或网页。</value>
+  </data>
+  <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
+    <value>提问、运行或描述…</value>
+  </data>
+  <data name="Launchpad_Ask_Tip" xml:space="preserve">
+    <value>输入以查找快捷方式、运行它或描述一个新的 (Ctrl+F)。Ctrl+K 打开命令面板。</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion" xml:space="preserve">
+    <value>描述：{0}</value>
+  </data>
+  <data name="Launchpad_DescribeSuggestion_NoAi" xml:space="preserve">
+    <value>描述（需先设置 AI）：{0}</value>
+  </data>
+  <data name="DayStream_Name" xml:space="preserve">
+    <value>当日动态</value>
+  </data>
+  <data name="DayStream_Close_Name" xml:space="preserve">
+    <value>关闭当日动态</value>
+  </data>
+  <data name="DayStream_Close_Tip" xml:space="preserve">
+    <value>关闭当日动态 (Esc)</value>
+  </data>
+  <data name="DayStream_Status_Name" xml:space="preserve">
+    <value>当日动态状态</value>
+  </data>
+  <data name="DayStream_HistoryError_Name" xml:space="preserve">
+    <value>无法读取运行历史的原因</value>
+  </data>
+  <data name="DayStream_CopyDetails" xml:space="preserve">
+    <value>复制详细信息</value>
+  </data>
+  <data name="DayStream_CopyError_Tip" xml:space="preserve">
+    <value>复制出错内容，以便粘贴到反馈中</value>
+  </data>
+  <data name="DayStream_Events" xml:space="preserve">
+    <value>当某事发生时</value>
+  </data>
+  <data name="DayStream_Status_Loading" xml:space="preserve">
+    <value>正在读取今天的运行…</value>
+  </data>
+  <data name="DayStream_Status_LoadingDay" xml:space="preserve">
+    <value>正在读取这一天的运行…</value>
+  </data>
+  <data name="DayStream_Status_HistoryUnavailable" xml:space="preserve">
+    <value>无法读取运行历史，因此不显示过去的运行。自动化仍会运行。</value>
+  </data>
+  <data name="DayStream_Status_Both" xml:space="preserve">
+    <value>今天已运行 {0} 个 · 还有 {1} 个</value>
+  </data>
+  <data name="DayStream_Status_RunsOnly" xml:space="preserve">
+    <value>今天已运行 {0} 个 · 没有其他计划</value>
+  </data>
+  <data name="DayStream_Status_PastRuns" xml:space="preserve">
+    <value>{1} 运行了 {0} 个</value>
+  </data>
+  <data name="DayStream_Status_UpcomingOnly" xml:space="preserve">
+    <value>今天还没有运行任何内容 · 还有 {0} 个</value>
+  </data>
+  <data name="DayStream_Status_FutureSome" xml:space="preserve">
+    <value>{1} 计划了 {0} 个</value>
+  </data>
+  <data name="DayStream_Status_NoRunsYet" xml:space="preserve">
+    <value>还没有运行过任何内容。每次运行都会在这里显示它做了什么。</value>
+  </data>
+  <data name="DayStream_Status_NothingToday" xml:space="preserve">
+    <value>今天没有运行任何内容，也没有其他计划。</value>
+  </data>
+  <data name="DayStream_Status_PastNone" xml:space="preserve">
+    <value>{0} 没有运行任何内容</value>
+  </data>
+  <data name="DayStream_Status_FutureNone" xml:space="preserve">
+    <value>{0} 没有计划</value>
+  </data>
+  <data name="DayStream_Status_Paused" xml:space="preserve">
+    <value>{0}。在你恢复之前，计划的自动化不会运行。</value>
+  </data>
+  <data name="DayStream_Empty_Today" xml:space="preserve">
+    <value>今天没有计划</value>
+  </data>
+  <data name="DayStream_Back_Name" xml:space="preserve">
+    <value>前一天</value>
+  </data>
+  <data name="DayStream_Forward_Name" xml:space="preserve">
+    <value>后一天</value>
+  </data>
+  <data name="DayStream_Back_Tip" xml:space="preserve">
+    <value>前一天 (Alt+左)</value>
+  </data>
+  <data name="DayStream_BackLimit_Tip" xml:space="preserve">
+    <value>动态最多可回看 7 天。全部历史包含每次运行。</value>
+  </data>
+  <data name="DayStream_Forward_Tip" xml:space="preserve">
+    <value>后一天 (Alt+右)</value>
+  </data>
+  <data name="DayStream_ForwardLimit_Tip" xml:space="preserve">
+    <value>动态最多可查看未来 7 天</value>
+  </data>
+  <data name="DayStream_Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="DayStream_Yesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="DayStream_Tomorrow" xml:space="preserve">
+    <value>明天</value>
+  </data>
+  <data name="DayStream_Action_Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="DayStream_Action_Retry_Tip" xml:space="preserve">
+    <value>重新读取运行历史</value>
+  </data>
+  <data name="DayStream_Action_New" xml:space="preserve">
+    <value>新建自动化</value>
+  </data>
+  <data name="DayStream_Action_New_Tip" xml:space="preserve">
+    <value>选择一个快捷方式以及它何时自动运行</value>
+  </data>
+  <data name="DayStream_Action_History" xml:space="preserve">
+    <value>全部历史</value>
+  </data>
+  <data name="DayStream_Action_History_Tip" xml:space="preserve">
+    <value>打开所有运行，可筛选</value>
+  </data>
+  <data name="DayStream_Action_Automations" xml:space="preserve">
+    <value>自动化</value>
+  </data>
+  <data name="DayStream_Action_Automations_Tip" xml:space="preserve">
+    <value>查看和更改每个自动化</value>
+  </data>
+  <data name="DayStream_Action_Resume" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="DayStream_Action_Resume_Tip" xml:space="preserve">
+    <value>让自动化重新自动运行</value>
+  </data>
+  <data name="DayStream_Action_Open" xml:space="preserve">
+    <value>打开当日</value>
+  </data>
+  <data name="DayStream_Action_Open_Tip" xml:space="preserve">
+    <value>打开当日动态：今天运行了什么，接下来是什么</value>
+  </data>
+  <data name="DayStream_Rail_Name" xml:space="preserve">
+    <value>当日动态：{0}</value>
+  </data>
+  <data name="DayStream_Now" xml:space="preserve">
+    <value>现在 {0}</value>
+  </data>
+  <data name="DayStream_NowLine_Name" xml:space="preserve">
+    <value>现在</value>
+  </data>
+  <data name="DayStream_Ran" xml:space="preserve">
+    <value>已运行</value>
+  </data>
+  <data name="DayStream_DidntFinish" xml:space="preserve">
+    <value>未完成</value>
+  </data>
+  <data name="DayStream_YouStopped" xml:space="preserve">
+    <value>你停止了它</value>
+  </data>
+  <data name="DayStream_StoppedItself" xml:space="preserve">
+    <value>自行停止</value>
+  </data>
+  <data name="DayStream_AskMeFirst" xml:space="preserve">
+    <value>先问我</value>
+  </data>
+  <data name="DayStream_Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="DayStream_Undo_Tip" xml:space="preserve">
+    <value>放回此次运行更改的文件。不会覆盖任何内容。</value>
+  </data>
+  <data name="DayStream_Details" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="DayStream_Details_Tip" xml:space="preserve">
+    <value>在运行历史中打开此次运行：每个步骤及其结果</value>
+  </data>
+  <data name="DayStream_RunAgain" xml:space="preserve">
+    <value>再次运行</value>
+  </data>
+  <data name="DayStream_CopyDetails_Tip" xml:space="preserve">
+    <value>复制此次运行的简短摘要</value>
+  </data>
+  <data name="DayStream_RowRun_Name" xml:space="preserve">
+    <value>{0}，{2} {1}</value>
+  </data>
+  <data name="DayStream_RowUpcoming_Name" xml:space="preserve">
+    <value>{0}，{1}，{2}</value>
+  </data>
+  <data name="DayStream_Upcoming_Tip" xml:space="preserve">
+    <value>更改运行时间</value>
+  </data>
+  <data name="DayStream_EventsOn" xml:space="preserve">
+    <value>已开启 {0} 个</value>
+  </data>
+  <data name="DayStream_EventToggle_Name" xml:space="preserve">
+    <value>{0} 的自动化</value>
+  </data>
+  <data name="DayStream_EventToggle_Tip" xml:space="preserve">
+    <value>打开或关闭此自动化</value>
+  </data>
+  <data name="SettingsPage_TileSize" xml:space="preserve">
+    <value>磁贴大小</value>
+  </data>
+  <data name="SettingsPage_TileSize_Desc" xml:space="preserve">
+    <value>启动板上快捷方式磁贴的大小</value>
+  </data>
+  <data name="SettingsPage_TileSize_Name" xml:space="preserve">
+    <value>磁贴大小</value>
+  </data>
+  <data name="SettingsPage_TileSmall" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="SettingsPage_TileMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="SettingsPage_TileLarge" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="SettingsPage_TileColour" xml:space="preserve">
+    <value>磁贴着色依据</value>
+  </data>
+  <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
+    <value>类别显示快捷方式处理的对象：文件、文本或你的电脑</value>
+  </data>
+  <data name="SettingsPage_TileColour_Name" xml:space="preserve">
+    <value>磁贴着色依据</value>
+  </data>
+  <data name="SettingsPage_TileColourFamily" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="SettingsPage_TileColourMine" xml:space="preserve">
+    <value>我的颜色</value>
+  </data>
+  <data name="Schedule_Name" xml:space="preserve">
+    <value>安排快捷方式</value>
+  </data>
+  <data name="Schedule_Title" xml:space="preserve">
+    <value>安排 {0}</value>
+  </data>
+  <data name="Schedule_Status_Name" xml:space="preserve">
+    <value>安排状态</value>
+  </data>
+  <data name="Schedule_Close_Name" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Schedule_Close_Tip" xml:space="preserve">
+    <value>不安排并关闭</value>
+  </data>
+  <data name="Schedule_Time_Name" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Schedule_Time_Tip" xml:space="preserve">
+    <value>以 24 小时制输入时间，例如 09:30</value>
+  </data>
+  <data name="Schedule_Repeat" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="Schedule_Repeat_Tip" xml:space="preserve">
+    <value>每天在此时间运行。关闭：只运行一次，然后自动关闭</value>
+  </data>
+  <data name="Schedule_More" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="Schedule_More_Tip" xml:space="preserve">
+    <value>打开已填入此快捷方式和时间的完整自动化表单</value>
+  </data>
+  <data name="Schedule_Action_Schedule" xml:space="preserve">
+    <value>安排</value>
+  </data>
+  <data name="Schedule_Action_Schedule_Tip" xml:space="preserve">
+    <value>创建自动化；它会出现在当日动态中</value>
+  </data>
+  <data name="Schedule_Action_NextHour" xml:space="preserve">
+    <value>下一个整点</value>
+  </data>
+  <data name="Schedule_Action_NextHour_Tip" xml:space="preserve">
+    <value>使用今天的下一个整点</value>
+  </data>
+  <data name="Schedule_Action_Today" xml:space="preserve">
+    <value>使用今天</value>
+  </data>
+  <data name="Schedule_Action_Today_Tip" xml:space="preserve">
+    <value>转到今天并重新开始</value>
+  </data>
+  <data name="Schedule_Action_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Schedule_Action_Open_Tip" xml:space="preserve">
+    <value>打开已在该时间运行此快捷方式的自动化</value>
+  </data>
+  <data name="Schedule_Action_Plans" xml:space="preserve">
+    <value>查看套餐</value>
+  </data>
+  <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
+    <value>你的套餐没有空间再添加自动化；了解如何增加</value>
+  </data>
+  <data name="Schedule_Status_Missing" xml:space="preserve">
+    <value>该快捷方式已不在你的库中，因此无法安排。</value>
+  </data>
+  <data name="Schedule_Status_Paused" xml:space="preserve">
+    <value>{0}。在你恢复自动化之前，新的安排不会运行。</value>
+  </data>
+  <data name="Schedule_Status_PlanFull" xml:space="preserve">
+    <value>你的套餐没有空间再添加自动化。</value>
+  </data>
+  <data name="Schedule_Status_PastDay" xml:space="preserve">
+    <value>{0}已经结束，因此无法在其上安排任何内容。</value>
+  </data>
+  <data name="Schedule_Status_InvalidTime" xml:space="preserve">
+    <value>这不是时间。请这样输入：09:30。</value>
+  </data>
+  <data name="Schedule_Status_PastTime" xml:space="preserve">
+    <value>今天的 {0} 已经过去。请选择更晚的时间。</value>
+  </data>
+  <data name="Schedule_Status_Already" xml:space="preserve">
+    <value>{0} 已安排在 {1}。</value>
+  </data>
+  <data name="Schedule_Status_Daily" xml:space="preserve">
+    <value>{0} 将每天 {1} 运行。</value>
+  </data>
+  <data name="Schedule_Status_Once" xml:space="preserve">
+    <value>{0} 将在 {1} {2} 运行一次。</value>
+  </data>
+  <data name="Schedule_Error" xml:space="preserve">
+    <value>无法安排：{0}</value>
+  </data>
+  <data name="Schedule_Menu" xml:space="preserve">
+    <value>安排…</value>
+  </data>
+  <data name="Schedule_Drop" xml:space="preserve">
+    <value>拖放以安排</value>
+  </data>
+  <data name="Peek_Menu" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Peek_Tip" xml:space="preserve">
+    <value>逐步查看它会做什么，不会更改任何内容 (空格)</value>
+  </data>
+  <data name="Peek_Title" xml:space="preserve">
+    <value>预览: {0}</value>
+  </data>
+  <data name="Peek_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Peek_Close_Tip" xml:space="preserve">
+    <value>关闭预览 (Esc)。未更改任何内容</value>
+  </data>
+  <data name="Peek_Status_Name" xml:space="preserve">
+    <value>预览状态</value>
+  </data>
+  <data name="Peek_StepsList_Name" xml:space="preserve">
+    <value>预览查看过的步骤</value>
+  </data>
+  <data name="Peek_Details_Name" xml:space="preserve">
+    <value>出了什么问题</value>
+  </data>
+  <data name="Peek_StepName" xml:space="preserve">
+    <value>第 {0} 步: {1}</value>
+  </data>
+  <data name="Peek_Status_Previewing" xml:space="preserve">
+    <value>正在预览 {0}。预览期间不会更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Ready" xml:space="preserve">
+    <value>预览完成: 将更改 {0}。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_ReadyNone" xml:space="preserve">
+    <value>预览完成: 现在不会更改任何文件。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Incomplete" xml:space="preserve">
+    <value>预览完成，但有 {0}无法预览，因此这可能不是它所做的全部。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Empty" xml:space="preserve">
+    <value>{0} 还没有步骤，因此没有可预览的内容。</value>
+  </data>
+  <data name="Peek_Status_NeedsInput" xml:space="preserve">
+    <value>{0} 在没有可处理的内容时会停止，因此预览没有可查看的内容。将文件拖放到它的磁贴上即可对这些文件运行。</value>
+  </data>
+  <data name="Peek_Status_Failed" xml:space="preserve">
+    <value>预览在第 {0} 步“{1}”停止: {2} 未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_FailedNoStep" xml:space="preserve">
+    <value>预览已停止: {0} 未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Cancelled" xml:space="preserve">
+    <value>预览在完成前被停止。未更改任何内容。</value>
+  </data>
+  <data name="Peek_Status_Changed" xml:space="preserve">
+    <value>{0} 在此次预览后被编辑过，因此预览可能已过时。运行前请重新预览。</value>
+  </data>
+  <data name="Peek_Status_Gone" xml:space="preserve">
+    <value>此快捷方式已被删除，因此没有可预览或运行的内容。</value>
+  </data>
+  <data name="Peek_Status_Running" xml:space="preserve">
+    <value>{0} 正在运行。请等它完成后再运行。</value>
+  </data>
+  <data name="Peek_Items_One" xml:space="preserve">
+    <value>1 项</value>
+  </data>
+  <data name="Peek_Items_Many" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="Peek_Steps_One" xml:space="preserve">
+    <value>1 个步骤</value>
+  </data>
+  <data name="Peek_Steps_Many" xml:space="preserve">
+    <value>{0} 个步骤</value>
+  </data>
+  <data name="Peek_RunForReal" xml:space="preserve">
+    <value>正式运行</value>
+  </data>
+  <data name="Peek_RunForReal_Tip" xml:space="preserve">
+    <value>立即运行此快捷方式，使用预览查看过的相同文件</value>
+  </data>
+  <data name="Peek_RunForReal_TipIncomplete" xml:space="preserve">
+    <value>立即运行此快捷方式。无法预览的步骤也会真正运行</value>
+  </data>
+  <data name="Peek_RunForReal_TipFailed" xml:space="preserve">
+    <value>立即运行此快捷方式。预览在某一步停止，正式运行也可能在那里停止</value>
+  </data>
+  <data name="Peek_RunForReal_TipWait" xml:space="preserve">
+    <value>请等待预览完成</value>
+  </data>
+  <data name="Peek_RunForReal_TipChanged" xml:space="preserve">
+    <value>此快捷方式在此次预览后被编辑过。请先重新预览</value>
+  </data>
+  <data name="Peek_RunForReal_TipRunning" xml:space="preserve">
+    <value>它正在运行。请等它完成</value>
+  </data>
+  <data name="Peek_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Peek_Stop_Tip" xml:space="preserve">
+    <value>停止预览。未更改任何内容</value>
+  </data>
+  <data name="Peek_Again" xml:space="preserve">
+    <value>重新预览</value>
+  </data>
+  <data name="Peek_Again_Tip" xml:space="preserve">
+    <value>再看看它现在会做什么</value>
+  </data>
+  <data name="Peek_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Peek_Edit_Tip" xml:space="preserve">
+    <value>在编辑器中打开此快捷方式</value>
+  </data>
+  <data name="Peek_CopyDetails" xml:space="preserve">
+    <value>复制详细信息</value>
+  </data>
+  <data name="Peek_CopyDetails_Tip" xml:space="preserve">
+    <value>复制预览发现的内容和出错的地方，以便粘贴到消息中</value>
+  </data>
+  <data name="Peek_Kind_Reads" xml:space="preserve">
+    <value>仅读取: 已运行以查看它会找到什么</value>
+  </data>
+  <data name="Peek_Kind_Found" xml:space="preserve">
+    <value>仅读取: 找到 {0}</value>
+  </data>
+  <data name="Peek_Kind_NoChange" xml:space="preserve">
+    <value>现在不会在这里更改任何内容</value>
+  </data>
+  <data name="Peek_Kind_Changes" xml:space="preserve">
+    <value>将执行以下操作 (尚未执行):</value>
+  </data>
+  <data name="Peek_Kind_Flow" xml:space="preserve">
+    <value>决定接下来发生什么</value>
+  </data>
+  <data name="Peek_Kind_IfTrue" xml:space="preserve">
+    <value>检查条件: 现在为真</value>
+  </data>
+  <data name="Peek_Kind_IfFalse" xml:space="preserve">
+    <value>检查条件: 现在为假</value>
+  </data>
+  <data name="Peek_Kind_Skipped" xml:space="preserve">
+    <value>预览中未运行: {0}</value>
+  </data>
+  <data name="Peek_Kind_CantPreview" xml:space="preserve">
+    <value>无法预览此步骤: {0}。预览没有运行它。</value>
+  </data>
+  <data name="Peek_Kind_Failed" xml:space="preserve">
+    <value>将会失败: {0}</value>
+  </data>
+  <data name="Peek_Kind_Times" xml:space="preserve">
+    <value>到达 {0} 次</value>
+  </data>
+  <data name="Peek_More" xml:space="preserve">
+    <value>…另外还有 {0} 项</value>
+  </data>
+  <data name="Peek_Reason_AsksToChoose" xml:space="preserve">
+    <value>它会让你选择</value>
+  </data>
+  <data name="Peek_Reason_ShowsOrAsks" xml:space="preserve">
+    <value>它会显示消息或向你提问</value>
+  </data>
+  <data name="Peek_Reason_Opens" xml:space="preserve">
+    <value>它会打开或排列应用、窗口或网页</value>
+  </data>
+  <data name="Peek_Reason_Media" xml:space="preserve">
+    <value>它会播放或控制声音和媒体</value>
+  </data>
+  <data name="Peek_Reason_ControlsApps" xml:space="preserve">
+    <value>它会在其他应用中点击和输入</value>
+  </data>
+  <data name="Peek_Reason_UsesInternet" xml:space="preserve">
+    <value>它会使用互联网或在线服务</value>
+  </data>
+  <data name="Peek_Reason_Sends" xml:space="preserve">
+    <value>它会在此应用之外发送或保存内容</value>
+  </data>
+  <data name="Peek_Reason_Clipboard" xml:space="preserve">
+    <value>它会更改剪贴板</value>
+  </data>
+  <data name="Peek_Reason_Settings" xml:space="preserve">
+    <value>它会更改此电脑的设置</value>
+  </data>
+  <data name="Peek_Reason_ChangesFiles" xml:space="preserve">
+    <value>它会以无法事先确定的方式更改文件</value>
+  </data>
+  <data name="Peek_Reason_Outside" xml:space="preserve">
+    <value>它会作用到快捷方式之外</value>
+  </data>
+  <data name="Nav_Strip_Name" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Nav_More_Tip" xml:space="preserve">
+    <value>更多页面：自动化和运行历史</value>
+  </data>
+  <data name="Nav_Folders_Name" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Nav_NoFolders_Tip" xml:space="preserve">
+    <value>还没有文件夹。创建一个来整理快捷方式，然后把快捷方式拖到其上即可移入。</value>
+  </data>
+  <data name="Nav_Current" xml:space="preserve">
+    <value>当前页面</value>
+  </data>
+  <data name="SettingsPage_Status_NewerVersion" xml:space="preserve"><value>这些设置由较新版本的 Automation Portal 保存。此版本未改动该文件，已保留一份副本，并使用默认设置。你现在所做的更改仅在关闭应用前有效。</value></data>
+  <data name="SettingsPage_Status_SettingsUnreadable" xml:space="preserve"><value>目前无法读取设置文件。将使用默认设置，文件保持不变。你现在所做的更改仅在关闭应用前有效。</value></data>
+  <data name="SettingsPage_Status_SettingsDamaged" xml:space="preserve"><value>设置文件已损坏。已在旁边保留一份副本，并使用默认设置。</value></data>
+  <data name="SettingsPage_CopyDetails" xml:space="preserve"><value>复制详细信息</value></data>
+  <data name="SettingsPage_CopyDetails_Tip" xml:space="preserve"><value>复制此问题的技术详细信息，以便粘贴到消息中</value></data>
+  <data name="SettingsPage_AccentJade" xml:space="preserve"><value>Flow Jade</value></data>
+  <data name="SettingsPage_Revert" xml:space="preserve"><value>还原外观更改</value></data>
+  <data name="SettingsPage_Revert_Button" xml:space="preserve"><value>还原</value></data>
+  <data name="SettingsPage_Revert_Name" xml:space="preserve"><value>将外观还原为更改之前的样子</value></data>
+  <data name="SettingsPage_Revert_Tip" xml:space="preserve"><value>将主题、强调色、背景、圆角、密度、文字大小、动效和磁贴还原为开始更改之前的样子</value></data>
+  <data name="SettingsPage_Revert_Status_CanRevert" xml:space="preserve"><value>外观更改会立即生效。点击“还原”即可恢复到你开始更改之前的样子。</value></data>
+  <data name="SettingsPage_Revert_Status_Nothing" xml:space="preserve"><value>外观更改会立即生效。目前没有可还原的内容。</value></data>
+  <data name="SettingsPage_Revert_Reason_Nothing" xml:space="preserve"><value>没有可还原的内容：外观与第一次更改之前相同</value></data>
+  <data name="AiSettingsPanel_StartAgain" xml:space="preserve"><value>重新开始…</value></data>
+  <data name="AiSettingsPanel_StartAgain_Ok" xml:space="preserve"><value>重新开始</value></data>
+  <data name="AiSettingsPanel_StartAgain_Tip" xml:space="preserve"><value>将旧的密钥文件放到一边，以便你再次添加密钥</value></data>
+  <data name="AiSettingsPanel_StartAgain_Title" xml:space="preserve"><value>用新密钥重新开始？</value></data>
+  <data name="AiSettingsPanel_StartAgain_Message" xml:space="preserve"><value>此电脑上保存的 AI 密钥和 Portal AI Host 权限将在此失效，你需要再次添加。桌面、“发送到”和右键菜单中的快捷方式在运行前可能会询问。
+
+旧文件会重命名并保留。不会删除任何内容。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Done" xml:space="preserve"><value>现在可以再次添加密钥。旧文件已保留为“{0}”。</value></data>
+  <data name="LibraryPage_Missing_Title" xml:space="preserve"><value>找不到你的库文件夹</value></data>
+  <data name="LibraryPage_Missing_Text" xml:space="preserve"><value>Automation Portal 查找的位置：
+{0}
+
+请重新连接驱动器或将文件夹放回原处，然后重试。没有更改或删除任何内容。</value></data>
+  <data name="LibraryPage_Missing_Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="LibraryPage_Missing_Retry_Tip" xml:space="preserve"><value>再次查找该文件夹</value></data>
+  <data name="LibraryPage_Missing_Choose" xml:space="preserve"><value>选择其他文件夹…</value></data>
+  <data name="LibraryPage_Missing_Choose_Tip" xml:space="preserve"><value>选择包含你的库的文件夹</value></data>
+  <data name="LibraryPage_Missing_Choose_Ok" xml:space="preserve"><value>使用此文件夹</value></data>
+  <data name="LibraryPage_Missing_Choose_Message" xml:space="preserve"><value>Automation Portal 将使用以下位置的库：
+{0}
+
+并重新启动。自动化会保持暂停，直到你在“自动化”中重新打开。</value></data>
+  <data name="LibraryPage_Missing_NoLibrary" xml:space="preserve"><value>此处没有 Automation Portal 库：
+{0}
+
+请选择包含快捷方式的文件夹，或新建库。</value></data>
+  <data name="LibraryPage_Missing_New" xml:space="preserve"><value>新建库…</value></data>
+  <data name="LibraryPage_Missing_New_Tip" xml:space="preserve"><value>从空库开始。旧库保留在原处</value></data>
+  <data name="LibraryPage_Missing_New_Title" xml:space="preserve"><value>新建库？</value></data>
+  <data name="LibraryPage_Missing_New_Message" xml:space="preserve"><value>你将从以下位置的空库开始：
+{0}
+
+旧库的快捷方式、自动化、文件夹和文本片段不会显示。旧库不会被更改或删除。你可以在设置中切换回去。</value></data>
+  <data name="LibraryPage_Missing_New_Ok" xml:space="preserve"><value>新建库</value></data>
+  <data name="SnippetsPage_OtherKept" xml:space="preserve"><value>此文本片段也在另一台电脑上或被其他程序更改。你的文本已保存。另一个版本显示在下方，并已保留在“{0}”中。</value></data>
+  <data name="SnippetsPage_GotIt" xml:space="preserve"><value>知道了</value></data>
+  <data name="SnippetsPage_DeletedElsewhere" xml:space="preserve"><value>此文本片段已在另一台电脑上或被其他程序删除。你的文本仍在此处，但尚未保存。</value></data>
+  <data name="SnippetsPage_AddAgain" xml:space="preserve"><value>重新添加</value></data>
+  <data name="SnippetsPage_NotSaved" xml:space="preserve"><value>{0} 你的文本仍在此处，但尚未保存。</value></data>
+  <data name="SnippetsPage_SaveAgain" xml:space="preserve"><value>重新保存</value></data>
+  <data name="SnippetsPage_Discard" xml:space="preserve"><value>放弃我的文本</value></data>
+  <data name="SnippetsPage_Discard_Tip" xml:space="preserve"><value>放弃你输入的内容并显示已保存的文本片段</value></data>
+  <data name="SnippetsPage_OtherVersion_Name" xml:space="preserve"><value>另一个版本</value></data>
+  <data name="AutomationEdit_Changed_Title" xml:space="preserve"><value>此自动化同时被更改</value></data>
+  <data name="AutomationEdit_Changed_Message" xml:space="preserve"><value>在另一台电脑上或被其他程序更改后，现在是：
+
+{0}
+
+你的是：
+
+{1}
+
+保存你的版本？另一个版本会保留为副本。</value></data>
+  <data name="AutomationEdit_SaveMine" xml:space="preserve"><value>保存我的</value></data>
+  <data name="AutomationEdit_Deleted_Title" xml:space="preserve"><value>此自动化同时被删除</value></data>
+  <data name="AutomationEdit_Deleted_Message" xml:space="preserve"><value>它已在另一台电脑上或被其他程序删除。将你的版本添加为新的自动化？</value></data>
+  <data name="AutomationEdit_AddNew" xml:space="preserve"><value>添加为新的</value></data>
+  <data name="AiSettingsPanel_LastGood" xml:space="preserve"><value>使用最后可用的密钥</value></data>
+  <data name="AiSettingsPanel_LastGood_Tip" xml:space="preserve"><value>恢复上次更改之前的密钥。无法打开的文件会保留</value></data>
+  <data name="AiSettingsPanel_LastGood_Done" xml:space="preserve"><value>最后可用的密钥已恢复。另一个文件已保留为“{0}”。如果你刚更改过某个密钥，请重新添加。</value></data>
+  <data name="AiSettingsPanel_StartAgain_Work" xml:space="preserve"><value>在工作电脑上，请先连接工作网络再试一次：密钥可能仍能打开。如果将旧文件改回原名，它会像以前一样工作。</value></data>
+  <data name="LibraryPage_ShortcutGone" xml:space="preserve"><value>此快捷方式同时被删除，因此未做任何更改。</value></data>
+  <data name="LibraryPage_NotReady_Title" xml:space="preserve"><value>暂时无法打开你的库</value></data>
+  <data name="LibraryPage_NotReady_UseThis" xml:space="preserve"><value>使用此库</value></data>
+  <data name="LibraryPage_NotReady_UseThis_Tip" xml:space="preserve"><value>打开上方所示文件夹中的库</value></data>
+  <data name="LibraryPage_NotReady_RetrySettings_Tip" xml:space="preserve"><value>再次尝试读取你的设置</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings" xml:space="preserve"><value>打开设置文件夹</value></data>
+  <data name="LibraryPage_NotReady_OpenSettings_Tip" xml:space="preserve"><value>打开包含 settings.json 的文件夹</value></data>
+  <data name="LibraryPage_NotReady_SettingsHelp" xml:space="preserve"><value>如果问题一直存在：打开设置文件夹，关闭 Automation Portal，重命名 settings.json，然后重新启动 Automation Portal。它将在没有该文件的情况下启动。你的库不会更改。</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway" xml:space="preserve"><value>仍然使用此文件夹</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Tip" xml:space="preserve"><value>打开文件夹中的内容，不含快捷方式</value></data>
+  <data name="LibraryPage_NotReady_UseAnyway_Message" xml:space="preserve"><value>此文件夹中有文本片段、自动化或文件夹，但没有快捷方式：
+{0}
+
+如果它仍在同步，请取消并等待同步完成。如果你原本没有快捷方式，现在就可以使用。</value></data>
+  <data name="RunResultText_Title" xml:space="preserve"><value>“{0}”{1}。</value></data>
+  <data name="RunResultText_NoFiles" xml:space="preserve"><value>没有更改任何文件</value></data>
+  <data name="RunResultText_ListMore" xml:space="preserve"><value>{0}，{1}</value></data>
+  <data name="RunResultText_ListLast" xml:space="preserve"><value>{0}和{1}</value></data>
+  <data name="RunResultText_Made_One" xml:space="preserve"><value>创建了 1 个文件</value></data>
+  <data name="RunResultText_Made_Many" xml:space="preserve"><value>创建了 {0} 个文件</value></data>
+  <data name="RunResultText_Moved_One" xml:space="preserve"><value>移动了 1 个文件</value></data>
+  <data name="RunResultText_Moved_Many" xml:space="preserve"><value>移动了 {0} 个文件</value></data>
+  <data name="RunResultText_Renamed_One" xml:space="preserve"><value>重命名了 1 个文件</value></data>
+  <data name="RunResultText_Renamed_Many" xml:space="preserve"><value>重命名了 {0} 个文件</value></data>
+  <data name="RunResultText_Recycled_One" xml:space="preserve"><value>将 1 个文件移到了回收站</value></data>
+  <data name="RunResultText_Recycled_Many" xml:space="preserve"><value>将 {0} 个文件移到了回收站</value></data>
+  <data name="RunResultText_Deleted_One" xml:space="preserve"><value>永久删除了 1 个文件</value></data>
+  <data name="RunResultText_Deleted_Many" xml:space="preserve"><value>永久删除了 {0} 个文件</value></data>
+  <data name="RunResultText_Replaced_One" xml:space="preserve"><value>替换了 1 个文件</value></data>
+  <data name="RunResultText_Replaced_Many" xml:space="preserve"><value>替换了 {0} 个文件</value></data>
+  <data name="RunResultText_Changed_One" xml:space="preserve"><value>更改了 1 个文件</value></data>
+  <data name="RunResultText_Changed_Many" xml:space="preserve"><value>更改了 {0} 个文件</value></data>
+  <data name="RunResultText_Undone" xml:space="preserve"><value>已撤消</value></data>
+  <data name="RunResultText_ChangePutBack" xml:space="preserve"><value>已撤消该更改。</value></data>
+  <data name="RunResultText_AllPutBack" xml:space="preserve"><value>已撤消全部 {0} 项更改。</value></data>
+  <data name="RunResultText_NothingPutBack" xml:space="preserve"><value>没有撤消任何内容</value></data>
+  <data name="RunResultText_PutBackSome" xml:space="preserve"><value>已撤消 {0} 项更改（共 {1} 项）</value></data>
+  <data name="RunResultText_NotPutBack" xml:space="preserve"><value>未撤消：</value></data>
+  <data name="RunResultText_AndMore" xml:space="preserve"><value>…还有 {0} 项。完整列表请查看详细信息。</value></data>
+  <data name="RunHistory_Today" xml:space="preserve"><value>今天</value></data>
+  <data name="RunHistory_Yesterday" xml:space="preserve"><value>昨天</value></data>
+  <data name="RunHistory_MovedTo" xml:space="preserve"><value>已移到 {0}</value></data>
+  <data name="RunHistory_RenamedFrom" xml:space="preserve"><value>原名称：{0}</value></data>
+  <data name="RunHistory_RenamedFromOldName" xml:space="preserve"><value>已重命名</value></data>
+  <data name="RunHistory_CreatedIn" xml:space="preserve"><value>创建于 {0}</value></data>
+  <data name="RunHistory_Recycled" xml:space="preserve"><value>已移到回收站</value></data>
+  <data name="RunHistory_Deleted" xml:space="preserve"><value>已删除</value></data>
+  <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被替换</value></data>
+  <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被更改</value></data>
 </root>

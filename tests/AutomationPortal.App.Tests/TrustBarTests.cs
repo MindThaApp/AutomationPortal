@@ -90,9 +90,10 @@ public class TrustBarTests : IDisposable
         var run = store.Read(runId)!;
         Assert.True(RunResultText.ForRun("Tidy", runId, run, _ => true)!.CanUndo);
         var results = FileUndo.Execute(run, store, _ => false, default, _ => true);
-        var (title, message) = RunResultText.UndoReport(results);
+        var (title, message, done) = RunResultText.UndoReport(results);
 
         Assert.Equal("Put back 1 of 3 changes", title);
+        Assert.False(done);
         Assert.Contains("'b.txt': It has changed since the run", message);
         Assert.Contains("'c.txt': Something called 'c.txt' is already in", message);
         Assert.DoesNotContain("'a.txt'", message);
@@ -107,7 +108,7 @@ public class TrustBarTests : IDisposable
     public void Undo_report_when_everything_or_nothing_was_put_back()
     {
         var plan = FileUndo.Plan(Run("r1", new FileChange { Kind = FileChangeKind.Moved, From = @"C:\in\a.txt", Path = @"C:\out\a.txt" }), _ => true);
-        Assert.Equal(("Undone", "The change was put back."), RunResultText.UndoReport(new[] { new UndoOutcome(plan[0], true, null) }));
+        Assert.Equal(("Undone", "The change was put back.", true), RunResultText.UndoReport(new[] { new UndoOutcome(plan[0], true, null) }));
         var none = RunResultText.UndoReport(new[] { new UndoOutcome(plan[0], false, "It isn't there any more.") });
         Assert.Equal("Nothing was put back", none.Title);
         Assert.Contains("'a.txt': It isn't there any more.", none.Message);

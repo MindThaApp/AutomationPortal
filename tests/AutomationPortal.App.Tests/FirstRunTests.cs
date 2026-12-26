@@ -24,6 +24,10 @@ public class FirstRunTests
         => Assert.False(FirstRun.ShouldShowWelcome(new AppSettings { WelcomeShown = true }, false, false, false, 0));
 
     [Fact]
+    public void Not_for_someone_whose_settings_only_couldnt_be_read()
+        => Assert.False(FirstRun.ShouldShowWelcome(new AppSettings { LibraryUnknown = SettingsLoadProblem.CantRead }, false, false, false, 0));
+
+    [Fact]
     public void Starters_prefer_the_chosen_ones_and_cap_at_four()
     {
         var files = new[] { "a.autoportal", "quick-note.autoportal", "b.autoportal", "unit-converter.autoportal", "weather-now.autoportal", "c.autoportal" };

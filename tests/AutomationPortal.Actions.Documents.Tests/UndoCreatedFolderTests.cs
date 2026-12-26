@@ -90,6 +90,28 @@ public class UndoCreatedFolderTests
     }
 
     [Fact]
+    public void WithAFolderMovedInPartTheFolderStaysAndThePlanSaysSo()
+    {
+        using var s = new Sorting();
+        s.File(@"Album\a.txt");
+        var open = s.File(@"Album\open.txt");
+        Transfer.TestOtherDrive.Value = true;
+        try
+        {
+            using (new FileStream(open, FileMode.Open, FileAccess.Read, FileShare.Read)) s.Move(Path.Combine(s.In, "Album"));
+        }
+        finally { Transfer.TestOtherDrive.Value = null; }
+
+        s.Journal.Seal();
+        var plan = FileUndo.Plan(s.Journal.Store.Read("run1")!, _ => true);
+        Assert.All(plan, step => Assert.False(step.Automatic));
+        Assert.Contains("holds what was moved there", plan[^1].Description);
+        Assert.All(s.Undo(), o => Assert.False(o.Done));
+        Assert.Empty(s.Sent);
+        Assert.Equal("only one", File.ReadAllText(Path.Combine(s.Sorted, "Album", "a.txt")));
+    }
+
+    [Fact]
     public void AFileRenamedInTheFolderThatCantBeGivenItsNameBackKeepsTheFolder()
     {
         using var s = new Sorting();

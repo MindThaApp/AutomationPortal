@@ -271,6 +271,10 @@ Throw `ActionException("friendly message")` for expected failures; `UserCancelle
 - Settings › Library › Back up library now: one new zip (default `Documents\Automation Portal backups\`, timestamped,
   never overwrites) with `Library\` (the files as on disk) and `Shortcuts to import\` (one `.autoportal` per shortcut).
 - `%LOCALAPPDATA%\Automation Portal\`: `history\runs-YYYY-MM.jsonl` (keep last 1,000 runs), `logs\`, `temp\<runId>\`, `icons\`.
+- Portable layout (unpackaged only): an empty file named `AutomationPortal.portable` next to `AutomationPortal.exe` makes the app keep
+  everything in `Data\` beside the exe (`Data\Roaming`, `Data\Local`). It is a normal session: it never reads, copies from or writes to
+  `%APPDATA%` / `%LOCALAPPDATA%`, registers no links or startup entry on the PC, and has its own single-instance name. An explicit
+  `--data-root` wins over the marker; the Store package ignores it.
 - Atomic writes (temp file + replace).
 - Export `.autoportal` = `{"format":"autoportal.shortcut","version":1,"shortcut":{…}}`. Import gives a new Id,
   keeps Uids, renames on clash ("Name 2"), lists any ⚠ destructive/advanced actions it contains.

@@ -224,7 +224,7 @@
   <data name="KeySheet_ShowThisSheet" xml:space="preserve"><value>Show this sheet</value></data>
   <data name="KeySheet_SearchShortcutsAndThe" xml:space="preserve"><value>Search shortcuts and the Gallery</value></data>
   <data name="KeySheet_NewShortcut" xml:space="preserve"><value>New shortcut</value></data>
-  <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve"><value>All Shortcuts, Pinned, Automations, Snippets, Gallery, Run History</value></data>
+  <data name="KeySheet_AllShortcutsPinnedAutomations" xml:space="preserve"><value>Pinned, All Shortcuts, Snippets, Gallery, Automations, Run History</value></data>
   <data name="KeySheet_InTheLibrary" xml:space="preserve"><value>In the library</value></data>
   <data name="KeySheet_RunTheSelectedShortcut" xml:space="preserve"><value>Run the selected shortcut</value></data>
   <data name="KeySheet_EditTheSelectedShortcut" xml:space="preserve"><value>Edit the selected shortcut</value></data>

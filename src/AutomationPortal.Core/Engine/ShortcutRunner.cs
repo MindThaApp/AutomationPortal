@@ -73,7 +73,7 @@ public sealed class ShortcutRunner : IShortcutRunner
             {
                 ShortcutId = shortcutId, Status = RunStatus.Failed, Started = DateTimeOffset.Now,
                 Source = options?.Source ?? RunSource.Library,
-                ErrorMessage = Strings.Get("ShortcutRunner_ThatShortcutDoesnT"),
+                ErrorMessage = _services.LibraryOrNull?.WhyReadOnly(LibraryChange.Shortcuts) ?? Strings.Get("ShortcutRunner_ThatShortcutDoesnT"),
             });
         }
         return RunAsync(shortcut, input, options);
@@ -82,6 +82,17 @@ public sealed class ShortcutRunner : IShortcutRunner
     public async Task<RunResult> RunAsync(Shortcut shortcut, ContentValue input, RunOptions? options = null)
     {
         options ??= new RunOptions();
+        // It may hold steps or limits this version doesn't know, so running the part it does know isn't safe.
+        if (shortcut.SchemaVersion > Shortcut.CurrentSchemaVersion)
+        {
+            var refused = new RunResult
+            {
+                RunId = options.RunId ?? Guid.NewGuid().ToString("N"), ShortcutId = shortcut.Id, ShortcutName = shortcut.Name, Source = options.Source,
+                Status = RunStatus.Failed, ErrorMessage = Strings.Format("StoreGuard_ShortcutNewerVersion", shortcut.Name), Started = DateTimeOffset.Now,
+            };
+            AddToHistory(refused, options);
+            return refused;
+        }
         if (options.Depth == 0 && options.Caller is { IsAi: true } caller
             && await AskForAiCallerAsync(shortcut, input, caller, options.CancellationToken).ConfigureAwait(false) is { } notRun)
             return new RunResult
@@ -167,11 +178,16 @@ public sealed class ShortcutRunner : IShortcutRunner
             IsDryRun = options.DryRun, DryRunPlan = options.DryRun ? scope.ActivePlan : null,
         };
 
+        AddToHistory(result, options);
+        return result;
+    }
+
+    private void AddToHistory(RunResult result, RunOptions options)
+    {
         if (options.RecordHistory && !options.DryRun && options.Preview is null && options.Depth == 0 && options.Source != RunSource.Nested && _services.HistoryOrNull is { } history)
         {
             try { history.Add(result.ToRecord()); } catch { /* history must never break a run */ }
         }
-        return result;
     }
 
     private static string StartUidOf(FlowNode n) => n switch
@@ -238,8 +254,10 @@ public sealed class ShortcutRunner : IShortcutRunner
                 }
             case WhenNoInput.UseClipboard:
                 {
-                    var clip = await _services.Clipboard.GetAsync().ConfigureAwait(false);
-                    keep?.Record(PreviewPicks.InputKey, clip, PreviewPicks.ContentStampOf(clip));
+                    // A preview or Peek writes no file, so a clipboard image is only named; the real run reads it itself.
+                    var previewing = scope.Options.DryRun || scope.Options.Preview is not null;
+                    var clip = await (previewing ? _services.Clipboard.GetWithoutWritingAsync() : _services.Clipboard.GetAsync()).ConfigureAwait(false);
+                    if (!ClipboardPlaceholder.Is(clip)) keep?.Record(PreviewPicks.InputKey, clip, PreviewPicks.ContentStampOf(clip));
                     return clip;
                 }
             case WhenNoInput.StopAndSay:
@@ -327,7 +345,10 @@ public sealed class ShortcutRunner : IShortcutRunner
             {
                 var key = (await ctx.GetTextAsync("key")).Trim();
                 if (ctx.Scope.DryRunSavedValues.TryGetValue(key, out var sim)) return sim;
-                return ctx.Services.KeyValuesOrNull?.Get(key) ?? await ctx.GetContentAsync("fallback").ConfigureAwait(false);
+                ContentValue? saved;
+                try { saved = ctx.Services.KeyValuesOrNull?.Get(key); }
+                catch (LibraryException ex) { throw new ActionException(ex.Message, ex); }
+                return saved ?? await ctx.GetContentAsync("fallback").ConfigureAwait(false);
             }
 
             if (a.ActionId.Equals(FlowIds.RunShortcut, StringComparison.OrdinalIgnoreCase))
@@ -349,7 +370,7 @@ public sealed class ShortcutRunner : IShortcutRunner
                 return planned;
             }
 
-            if (FilePreview.ReadOnlyActionIds.Contains(a.ActionId))
+            if (PeekClassification.RunsForReal(a.ActionId))
                 return await action.RunAsync(ctx).ConfigureAwait(false);
 
             var title = _registry.Describe(a.ActionId)?.Title ?? a.ActionId;
@@ -370,7 +391,7 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         var title = _registry.Describe(a.ActionId)?.Title ?? a.ActionId;
         if (action is IPlansFileChanges planner) return ExecStepAsync(a, input, rs, ctx => planner.PlanAsync(ctx, plan));
-        if (action is not null && FilePreview.ReadOnlyActionIds.Contains(a.ActionId)) return ExecStepAsync(a, input, rs, action.RunAsync);
+        if (action is not null && PeekClassification.RunsForReal(a.ActionId)) return ExecStepAsync(a, input, rs, action.RunAsync);
         plan.Add(new PlannedChange(FilePreview.DoesNotChangeFiles(a.ActionId) ? PlannedChangeKind.NotRun : PlannedChangeKind.CantPreview, title));
         rs.Scope.Outputs[a.Uid] = ContentValue.Empty;
         return Task.FromResult(ContentValue.Empty);

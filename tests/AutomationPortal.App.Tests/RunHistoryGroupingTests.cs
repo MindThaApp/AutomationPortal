@@ -49,6 +49,9 @@ public class RunHistoryGroupingTests
         };
         Assert.Equal(new[] { "gone, not confirmed in the Recycle Bin", "may be in the Recycle Bin" }, RunHistoryGrouping.FileRows(changes, 10).Shown.Select(r => r.What));
         Assert.Equal("couldn't confirm 1 file in the Recycle Bin and stopped waiting for 1 file to reach the Recycle Bin", RunResultText.Summary(changes));
+        var partly = new[] { new FileChange { Kind = FileChangeKind.MovedPartly, Path = @"D:\out\Album", From = @"C:\in\Album", Stayed = 3 } };
+        Assert.Equal(@"moved to D:\out in part, stayed behind: 3", RunHistoryGrouping.FileRows(partly, 10).Shown.Single().What);
+        Assert.Equal("moved a folder in part", RunResultText.Summary(partly));
         Assert.DoesNotContain("choose No", RunHistoryActions.UndoConfirmText(Array.Empty<AutomationPortal.Actions.Documents.UndoStep>()));
     }
 }
