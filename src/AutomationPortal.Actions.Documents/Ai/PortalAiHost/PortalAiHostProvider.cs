@@ -53,6 +53,7 @@ public sealed class PortalAiHostProvider : IAiProvider
         if (!state.IsReady || state.Endpoint is null) throw new ActionException(Describe(state));
         PortalAiHostReply reply;
         try { reply = await PortalAiHostApi.SendAsync(Http, HttpMethod.Get, state.Endpoint.BaseUrl + "/v1/models", _ctx.Key, null, TimeSpan.FromSeconds(10), ct); }
+        catch (OtherPortalAiHostException ex) { throw OtherKind(ex); }
         catch (HttpRequestException ex) { throw new ActionException(Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn"), ex); }
         if (!reply.Ok) throw new ActionException(Strings.Get("PortalAiHostProvider_Error_CouldnTGetThe"));
         var ids = new List<string>();
@@ -84,10 +85,18 @@ public sealed class PortalAiHostProvider : IAiProvider
             // "default" always means the model the user chose in the host.
             return await inner.CompleteAsync(string.IsNullOrWhiteSpace(model) ? "default" : model, request, ct);
         }
+        catch (Exception ex) when (OtherPortalAiHostException.IsBehind(ex)) { throw OtherKind(ex); }
         catch (ActionException ex) when (ex.InnerException is ClientResultException cre)
         {
             throw Translate(cre, ex);
         }
+    }
+
+    /// <summary>The other kind of host took over since the last look: it runs, but hasn't given access.</summary>
+    private static ActionException OtherKind(Exception ex)
+    {
+        PortalAiHostStatus.SetReady(false);
+        return new ActionException(Strings.Get("PortalAiHostProvider_Message_AutomationPortalIsnT"), ex);
     }
 
     private ActionException Translate(ClientResultException cre, ActionException original)

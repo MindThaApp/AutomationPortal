@@ -71,10 +71,11 @@ internal sealed class PortalAiHostGuardHandler : DelegatingHandler
             if (Portal.AiHostGuard.AiHostGuard.Verify(_verifier, request.RequestUri!.GetLeftPart(UriPartial.Authority))
                     is not { } kind || kind == Portal.AiHostGuard.AiHostTrust.Refused)
                 throw new HttpRequestException("The program on that port isn't Portal AI Host, so nothing was sent.");
+            if (request.Options.TryGetValue(ConnectionsByHostKind.OnlyKind, out var only) && only != kind) throw new OtherPortalAiHostException();
             if (request.Headers.Authorization is { Parameter: { Length: > 0 } saved } header)
             {
                 var (gaveIt, token) = PortalAiHostToken.Read(saved);
-                if (gaveIt != kind) throw new OtherPortalAiHostException();
+                if (gaveIt != kind || token.Length == 0) throw new OtherPortalAiHostException();
                 request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(header.Scheme, token);
             }
             request.Options.Set(ConnectionsByHostKind.Kind, kind);

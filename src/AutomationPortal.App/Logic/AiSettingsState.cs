@@ -186,7 +186,7 @@ public static class AiSettingsState
             action,
             label,
             PrimaryEnabled: !busy,
-            ShowForget: hasHostToken && keysReadOnlyReason is null,
+            ShowForget: hasHostToken,   // also when the file can't be changed: the host can still be told
             ShowRefresh: true,
             SecondaryEnabled: !busy,
             DisabledReason: busy ? status : null);

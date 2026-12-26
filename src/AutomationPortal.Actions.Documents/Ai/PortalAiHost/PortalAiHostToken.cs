@@ -24,13 +24,26 @@ internal static class PortalAiHostToken
 }
 
 /// <summary>Portal AI Host is there, but not the kind (Store or portable) that gave the saved access. Nothing was sent.</summary>
-internal sealed class OtherPortalAiHostException() : HttpRequestException("This Portal AI Host hasn't given access yet, so nothing was sent.");
+internal sealed class OtherPortalAiHostException() : HttpRequestException("This Portal AI Host hasn't given access yet, so nothing was sent.")
+{
+    /// <summary>Whether this is behind <paramref name="ex"/>, however deep a library has wrapped it.</summary>
+    public static bool IsBehind(Exception? ex) => ex switch
+    {
+        null => false,
+        OtherPortalAiHostException => true,
+        AggregateException all => all.InnerExceptions.Any(IsBehind),
+        _ => IsBehind(ex.InnerException),
+    };
+}
 
 /// <summary>One set of connections for each kind of host, so an open connection to one never carries the token of the other.</summary>
 internal sealed class ConnectionsByHostKind(IAiHostVerifier verifier) : HttpMessageHandler
 {
     /// <summary>The kind of host a request is for; <see cref="PortalAiHostGuardHandler"/> sets it.</summary>
     public static readonly HttpRequestOptionsKey<AiHostTrust> Kind = new("PortalAiHostKind");
+
+    /// <summary>Set on a request that only the kind of host that answered before may get.</summary>
+    public static readonly HttpRequestOptionsKey<AiHostTrust> OnlyKind = new("PortalAiHostOnlyKind");
 
     private readonly HttpMessageInvoker _store = new(Connections(verifier, AiHostTrust.Verified));
     private readonly HttpMessageInvoker _portable = new(Connections(verifier, AiHostTrust.Portable));

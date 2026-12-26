@@ -85,16 +85,17 @@ public sealed class ReadOnlyStateTests
     }
 
     [Theory]
-    [InlineData(PortalAiHostPhase.NeedsAccess)]
-    [InlineData(PortalAiHostPhase.AccessRemoved)]
-    [InlineData(PortalAiHostPhase.KeysUnreadable)]
-    public void Host_card_doesnt_ask_for_access_that_couldnt_be_saved(PortalAiHostPhase phase)
+    [InlineData(PortalAiHostPhase.NeedsAccess, true)]
+    [InlineData(PortalAiHostPhase.NeedsAccess, false)]
+    [InlineData(PortalAiHostPhase.AccessRemoved, true)]
+    [InlineData(PortalAiHostPhase.KeysUnreadable, false)]
+    public void Host_card_doesnt_ask_for_access_that_couldnt_be_saved(PortalAiHostPhase phase, bool hasToken)
     {
-        var m = AiSettingsState.EvaluateHost(new PortalAiHostState(phase, Why), isDefault: false, hasHostToken: true, busy: false, note: null, keysReadOnlyReason: Why);
+        var m = AiSettingsState.EvaluateHost(new PortalAiHostState(phase, Why), isDefault: false, hasHostToken: hasToken, busy: false, note: null, keysReadOnlyReason: Why);
         Assert.Equal(HostCardPhase.KeysUnreadable, m.Phase);
         Assert.Contains(Why, m.StatusLine);
         Assert.Equal(HostPrimaryAction.None, m.PrimaryAction);
-        Assert.False(m.ShowForget);
+        Assert.Equal(hasToken, m.ShowForget);   // a file from a newer version can be read: the host can still drop the access
         Assert.False(m.ShowHint);
     }
 

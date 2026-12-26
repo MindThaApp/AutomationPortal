@@ -61,13 +61,14 @@ internal static class PortalAiHostApi
     }
 
     public static async Task<PortalAiHostReply> SendAsync(HttpClient http, HttpMethod method, string url, string? token, string? json,
-        TimeSpan timeout, CancellationToken ct, string? priority = null)
+        TimeSpan timeout, CancellationToken ct, string? priority = null, Portal.AiHostGuard.AiHostTrust? onlyKind = null)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(timeout);
         using var request = new HttpRequestMessage(method, url);
         if (token is not null) request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
         request.Headers.TryAddWithoutValidation(ClientAppHeader, ClientAppName);
+        if (onlyKind is { } only) request.Options.Set(ConnectionsByHostKind.OnlyKind, only);
         if (priority is not null) request.Headers.TryAddWithoutValidation("X-Portal-Priority", priority);
         if (json is not null) request.Content = new StringContent(json, Encoding.UTF8, "application/json");
         try

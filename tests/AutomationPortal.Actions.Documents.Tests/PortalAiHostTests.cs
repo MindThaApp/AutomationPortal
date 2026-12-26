@@ -193,6 +193,79 @@ public sealed class PortalAiHostTests : IDisposable
     }
 
     [Theory]
+    [InlineData("models")]
+    [InlineData("answer")]
+    public async Task The_other_kind_of_host_taking_over_during_a_request_is_not_called_stopped(string what)
+    {
+        var now = Portal.AiHostGuard.AiHostTrust.Verified;
+        var h = new StubHandler
+        {
+            Respond = r =>
+            {
+                if (r.RequestUri!.AbsolutePath == "/host/ping") return Ping();
+                now = Portal.AiHostGuard.AiHostTrust.Portable;   // right after this answer
+                return StubHandler.Json(Caps);
+            },
+        };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => now)));
+        var provider = new PortalAiHostProvider(Context(http, "store-host:pah_tok"), Discovery(http));
+
+        var error = await Assert.ThrowsAsync<ActionException>(() => what == "models" ? provider.ListModelsAsync(default)
+            : provider.CompleteAsync("", new AiRequest("sys", new AiPart[] { new AiPart.Text("hi") }, AiEffort.None, AiShape.Text), default));
+
+        Assert.Equal(PortalAiHostProvider.Describe(new PortalAiHostState(PortalAiHostPhase.NeedsAccess, "")), error.Message);
+        Assert.False(PortalAiHostStatus.ReadyHint);
+        Assert.Equal(2, h.Calls.Count);   // nothing went to the other one
+    }
+
+    [Fact]
+    public async Task Asking_for_access_stays_with_the_kind_of_host_that_was_asked()
+    {
+        var now = Portal.AiHostGuard.AiHostTrust.Verified;
+        var h = new StubHandler
+        {
+            Respond = r =>
+            {
+                if (r.RequestUri!.AbsolutePath == "/host/ping") return Ping();
+                if (r.Method == HttpMethod.Post)
+                {
+                    now = Portal.AiHostGuard.AiHostTrust.Portable;   // right after the question
+                    return StubHandler.Json("""{"request_id":"ar_1"}""");
+                }
+                return StubHandler.Json("""{"status":"approved","token":"pah_secret"}""");
+            },
+        };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => now)));
+        var secrets = new InMemorySecretStore();
+        var result = await new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask).RequestAccessAsync("1");
+
+        Assert.Equal(PortalAiHostAccessOutcome.Failed, result.Outcome);
+        Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.AbsolutePath == "/host/auth/requests/ar_1");
+        Assert.Null(secrets.Get(PortalAiHostSession.TokenName));
+    }
+
+    [Fact]
+    public async Task Access_from_a_host_of_unknown_kind_is_not_saved()
+    {
+        var (session, secrets, h) = Session(r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json("""{"request_id":"ar_1","status":"approved","token":"pah_secret"}"""), check: false);
+        Assert.Equal(PortalAiHostAccessOutcome.Failed, (await session.RequestAccessAsync("1")).Outcome);
+        Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.AbsolutePath == "/host/auth/requests/ar_1");
+        Assert.Null(secrets.Get(PortalAiHostSession.TokenName));
+    }
+
+    [Theory]
+    [InlineData("store-host:", Portal.AiHostGuard.AiHostTrust.Verified)]
+    [InlineData("portable-host:", Portal.AiHostGuard.AiHostTrust.Portable)]
+    public async Task A_mark_without_a_token_is_no_access(string saved, Portal.AiHostGuard.AiHostTrust owner)
+    {
+        var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json(Caps) };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => owner)));
+        var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http), saved, null, default);
+        Assert.Equal(PortalAiHostPhase.NeedsAccess, state.Phase);
+        Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.AbsolutePath == "/host/capabilities");
+    }
+
+    [Theory]
     [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, true)]
     [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, false)]   // another kind took the port between the two checks
     public async Task Every_connection_is_held_to_the_kind_that_was_checked(Portal.AiHostGuard.AiHostTrust connection, bool sent)
@@ -264,10 +337,10 @@ public sealed class PortalAiHostTests : IDisposable
 
     // ---- approval ----------------------------------------------------------------------------------
 
-    private static (PortalAiHostSession Session, InMemorySecretStore Secrets, StubHandler Handler) Session(Func<HttpRequestMessage, HttpResponseMessage> respond)
+    private static (PortalAiHostSession Session, InMemorySecretStore Secrets, StubHandler Handler) Session(Func<HttpRequestMessage, HttpResponseMessage> respond, bool check = true)
     {
         var h = new StubHandler { Respond = respond };
-        var http = new HttpClient(h);
+        var http = new HttpClient(check ? new PortalAiHostGuardHandler(h, verifier: new Owner(() => Portal.AiHostGuard.AiHostTrust.Verified)) : h);
         var secrets = new InMemorySecretStore();
         return (new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask), secrets, h);
     }
@@ -291,7 +364,7 @@ public sealed class PortalAiHostTests : IDisposable
 
         Assert.Equal(PortalAiHostAccessOutcome.Approved, result.Outcome);
         Assert.Equal(3, polls);
-        Assert.Equal("pah_secret", secrets.Get(PortalAiHostSession.TokenName));
+        Assert.Equal("store-host:pah_secret", secrets.Get(PortalAiHostSession.TokenName));
         Assert.False(PortalAiHostStatus.Pending);
         var post = h.Calls.Single(c => c.Request.Method == HttpMethod.Post).Body;
         Assert.Contains("\"app_id\":\"" + PortalAiHostConstants.AppId + "\"", post);
@@ -552,6 +625,50 @@ public sealed class PortalAiHostTests : IDisposable
         await session.ForgetAsync();
         Assert.Null(secrets.Get(PortalAiHostSession.TokenName));
         Assert.Contains(h.Calls, c => c.Request.Method == HttpMethod.Delete && c.Request.RequestUri!.AbsolutePath == "/host/auth/token");
+    }
+
+    /// <summary>A keys file that can be read but not changed, as one from a newer version.</summary>
+    private sealed class ReadOnlySecrets(string token) : ISecretStore
+    {
+        public string? LoadError => "keys can't be changed";
+        public string? Get(string name) => name == PortalAiHostSession.TokenName ? token : null;
+        public void Set(string name, string value) => throw new LibraryException(LoadError!);
+        public void Remove(string name) => throw new LibraryException(LoadError!);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.NoContent, true)]
+    [InlineData(HttpStatusCode.InternalServerError, false)]
+    public async Task Forget_tells_the_host_also_when_the_keys_cant_be_changed_and_says_why_the_token_stays(HttpStatusCode answer, bool gone)
+    {
+        var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : new HttpResponseMessage(answer) };
+        var http = new HttpClient(h);
+        PortalAiHostStatus.SetReady(true);
+        var session = new PortalAiHostSession(http, new ReadOnlySecrets("pah_tok"), Discovery(http), (_, _) => Task.CompletedTask);
+
+        Assert.Equal("keys can't be changed", (await Assert.ThrowsAsync<LibraryException>(() => session.ForgetAsync())).Message);
+        Assert.Contains(h.Calls, c => c.Request.Method == HttpMethod.Delete);
+        Assert.Equal(gone, PortalAiHostStatus.AccessRemoved is not null);
+        Assert.False(PortalAiHostStatus.ReadyHint);
+    }
+
+    [Fact]
+    public async Task Forget_keeps_access_that_was_given_meanwhile()
+    {
+        var secrets = new InMemorySecretStore();
+        var h = new StubHandler
+        {
+            Respond = r =>
+            {
+                if (r.RequestUri!.AbsolutePath == "/host/ping") return Ping();
+                secrets.Set(PortalAiHostSession.TokenName, "store-host:pah_new");
+                return new HttpResponseMessage(HttpStatusCode.NoContent);
+            },
+        };
+        var http = new HttpClient(h);
+        secrets.Set(PortalAiHostSession.TokenName, "store-host:pah_old");
+        await new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask).ForgetAsync();
+        Assert.Equal("store-host:pah_new", secrets.Get(PortalAiHostSession.TokenName));
     }
 
     // ---- default choice and privacy ----------------------------------------------------------------

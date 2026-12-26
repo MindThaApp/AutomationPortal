@@ -239,6 +239,8 @@ public sealed class PortalAiHostSession
             if (start.Status == 403) return new(PortalAiHostAccessOutcome.Denied, Strings.Get("PortalAiHostSession_Message_YouSaidNoIn"));
             if (start.Status == 429) return new(PortalAiHostAccessOutcome.Failed, Strings.Get("PortalAiHostSession_Message_TooManyTriesWait"));
             if (!start.Ok) return new(PortalAiHostAccessOutcome.Failed, Strings.Get("PortalAiHostSession_Message_PortalAIHostCouldn"));
+            // The whole conversation is with this kind of host, and the token is saved as its token.
+            if (start.From is not { } kind) return new(PortalAiHostAccessOutcome.Failed, Strings.Get("PortalAiHostSession_Message_PortalAIHostCouldn"));
             string? id;
             try { using var doc = JsonDocument.Parse(start.Body); id = doc.RootElement.TryGetProperty("request_id", out var r) ? r.GetString() : null; }
             catch (JsonException) { id = null; }
@@ -248,7 +250,7 @@ public sealed class PortalAiHostSession
             while (clock.Elapsed < TimeSpan.FromMinutes(11))
             {
                 var poll = await PortalAiHostApi.SendAsync(_http, HttpMethod.Get,
-                    $"{endpoint.BaseUrl}/host/auth/requests/{Uri.EscapeDataString(id)}?wait_ms=25000", null, null, TimeSpan.FromSeconds(40), ct);
+                    $"{endpoint.BaseUrl}/host/auth/requests/{Uri.EscapeDataString(id)}?wait_ms=25000", null, null, TimeSpan.FromSeconds(40), ct, onlyKind: kind);
                 if (!poll.Ok) return new(PortalAiHostAccessOutcome.Failed, Strings.Get("PortalAiHostSession_Message_PortalAIHostLost"));
                 string? status, token = null;
                 try
@@ -261,7 +263,7 @@ public sealed class PortalAiHostSession
                 switch (status)
                 {
                     case "approved" when !string.IsNullOrWhiteSpace(token):
-                        lock (TokenGate) _secrets.Set(TokenName, poll.From is { } kind ? PortalAiHostToken.Mark(kind, token!.Trim()) : token!);
+                        lock (TokenGate) _secrets.Set(TokenName, PortalAiHostToken.Mark(kind, token!.Trim()));
                         PortalAiHostStatus.SetRemoved(null);
                         return new(PortalAiHostAccessOutcome.Approved, Strings.Get("PortalAiHostSession_Message_Allowed"));
                     case "denied": return new(PortalAiHostAccessOutcome.Denied, Strings.Get("PortalAiHostSession_Message_YouSaidNoIn2"));
@@ -272,6 +274,7 @@ public sealed class PortalAiHostSession
             }
             return new(PortalAiHostAccessOutcome.Expired, Strings.Get("PortalAiHostSession_Message_TheRequestRanOut"));
         }
+        catch (OtherPortalAiHostException) { return new(PortalAiHostAccessOutcome.Failed, Strings.Get("PortalAiHostSession_Message_PortalAIHostLost")); }
         catch (HttpRequestException) { return new(PortalAiHostAccessOutcome.NotRunning, Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn")); }
         finally { PortalAiHostStatus.SetPending(false); }
     }
@@ -294,21 +297,31 @@ public sealed class PortalAiHostSession
         return state;
     }
 
-    /// <summary>"Forget": tells the host to drop this app's access (best effort), then deletes the saved token.</summary>
+    /// <summary>
+    /// "Forget": tells the host to drop this app's access (best effort), then deletes the saved token. One that was saved
+    /// meanwhile stays.
+    /// </summary>
+    /// <exception cref="LibraryException">The saved token couldn't be read or deleted. The host was told if it could be read.</exception>
     public async Task ForgetAsync(CancellationToken ct = default)
     {
         var token = _secrets.Get(TokenName);
+        var revoked = false;
         if (!string.IsNullOrWhiteSpace(token))
         {
             try
             {
                 if (await _discovery.DiscoverAsync(ct) is { } endpoint)
-                    await PortalAiHostApi.SendAsync(_http, HttpMethod.Delete, endpoint.BaseUrl + "/host/auth/token", token, null, TimeSpan.FromSeconds(5), ct);
+                    revoked = (await PortalAiHostApi.SendAsync(_http, HttpMethod.Delete, endpoint.BaseUrl + "/host/auth/token", token, null, TimeSpan.FromSeconds(5), ct)).Ok;
             }
             catch (HttpRequestException) { /* the host is gone: the local token goes either way */ }
         }
-        _secrets.Remove(TokenName);
         PortalAiHostStatus.SetReady(false);
+        try { RemoveRefused(_secrets, token); }
+        catch (LibraryException)
+        {
+            if (revoked) PortalAiHostStatus.SetRemoved(PortalAiHostStatus.AccessRemovedMessage);
+            throw;
+        }
         PortalAiHostStatus.SetRemoved(null);
     }
 }
