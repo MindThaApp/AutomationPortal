@@ -54,12 +54,15 @@ internal static class RecycleBin
 
     /// <summary>Sends the item to the Recycle Bin, or throws the reason why it wasn't and leaves it as it is.</summary>
     /// <param name="ct">The run's token. The run stops waiting for the shell once it is cancelled or after <see cref="ShellRecycle.WaitLimit"/>.</param>
-    public static void Send(string path, CancellationToken ct = default)
+    /// <param name="journal">Gets an item that is gone, or may still go, without Windows confirming that it is in the bin.</param>
+    public static void Send(string path, CancellationToken ct = default, RunFileJournal? journal = null)
     {
         ProtectedPaths.Ensure(path, FileVerb.Delete);
         if (!File.Exists(path) && !Directory.Exists(path)) throw new FileNotFoundException(Strings.Get("RecycleBin_Error_NotFound"), path);
         var result = Try(path, ct);
         if (result.Outcome == ShellRecycle.Outcome.Recycled) return;
+        if (result.Outcome == ShellRecycle.Outcome.GoneUnconfirmed) journal?.GoneUnconfirmed(path);
+        else if (result.Outcome == ShellRecycle.Outcome.Unfinished) journal?.RecycleUnfinished(path);
         throw new ActionException(result.Outcome == ShellRecycle.Outcome.WouldBePermanent
             ? Strings.Format("RecycleBin_Error_LeftAsItIs", Name(path), result.Why, Strings.Get("DeleteFilesAction_Param_permanently_Label"))
             : Problem(path, result.Outcome, ct));
@@ -315,7 +318,7 @@ internal static class RecycleBin
 
     /// <summary>
     /// Policies win over what is saved, and what is saved wins over the Windows defaults. A null anywhere it matters (an unknown
-    /// volume, settings that are there but can't be read) gives an unknown, which is refused.
+    /// volume, settings that are there but can't be read) gives an unknown, which is refused; so does a policy size that is no percentage.
     /// </summary>
     /// <param name="policyOff">The policy "Do not move deleted files to the Recycle Bin".</param>
     /// <param name="policyPercent">The policy "Maximum allowed Recycle Bin size", in percent of the volume.</param>
@@ -326,11 +329,20 @@ internal static class RecycleBin
         if (saved is not { } bin) return default;
         if (bin.Exists && bin.NukeOnDelete is null) return default;
         if (bin.NukeOnDelete is not (null or 0)) return new BinSettings(true, null);
+        if (policyPercent is < 0 or > 100) return default;
         long? capacity = bin.Exists ? (bin.MaxCapacityMb is { } mb ? (uint)mb * MegaByte : null) : volumeBytes / 100 * DefaultPercent;
-        if (policyPercent is >= 0 and <= 100 and var percent)
+        if (policyPercent is { } percent)
             capacity = volumeBytes is { } total ? Math.Min(capacity ?? long.MaxValue, total / 100 * percent) : null;
         return new BinSettings(false, capacity);
     }
+
+    /// <summary>A policy value as Windows keeps it: null when it isn't there. One that is there but is no number says nothing certain, so it throws.</summary>
+    internal static int? PolicyValue(object? value) => value switch
+    {
+        null => null,
+        int number => number,
+        _ => throw new IOException("A Recycle Bin policy isn't a number."),
+    };
 
     /// <summary>A Recycle Bin group policy number; the machine policy wins over the user's.</summary>
     private static int? PolicyNumber(string name)
@@ -338,7 +350,7 @@ internal static class RecycleBin
         foreach (var hive in new[] { Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryHive.CurrentUser })
         {
             using var key = OpenKey(hive, PoliciesKey);
-            if (key?.GetValue(name) is int value) return value;
+            if (PolicyValue(key?.GetValue(name)) is { } value) return value;
         }
         return null;
     }

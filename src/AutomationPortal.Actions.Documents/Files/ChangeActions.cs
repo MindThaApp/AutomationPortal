@@ -280,12 +280,12 @@ public sealed class DeleteFilesAction : ShortcutAction, IPlansFileChanges
                 if (f is FolderItem)
                 {
                     if (permanently) Directory.Delete(f.Path, true);
-                    else RecycleBin.Send(f.Path, ctx.CancellationToken);
+                    else RecycleBin.Send(f.Path, ctx.CancellationToken, ctx.Journal);
                 }
                 else
                 {
                     if (permanently) File.Delete(f.Path);
-                    else RecycleBin.Send(f.Path, ctx.CancellationToken);
+                    else RecycleBin.Send(f.Path, ctx.CancellationToken, ctx.Journal);
                 }
                 if (permanently) ctx.Journal.Deleted(f.Path); else ctx.Journal.Recycled(f.Path);
             }

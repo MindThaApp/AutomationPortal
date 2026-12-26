@@ -289,7 +289,7 @@ public static class Transfer
     /// </summary>
     internal static bool RecordOld(RunFileJournal? journal, string target, string? backup, OldItem old)
     {
-        if (old is { Unfinished: true, KeptAt: { } last }) { journal?.RecycleUnfinished(last, target); return false; }
+        if (old is { Unfinished: true, KeptAt: { } last }) { journal?.RecycleUnfinished(last, target, backup); return false; }
         if (old.KeptAt is { } kept) { journal?.Renamed(target, kept); return false; }
         if (!old.Recycled && backup is null) { journal?.GoneUnconfirmed(target); return false; }
         journal?.Replaced(target, backup);

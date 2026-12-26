@@ -92,9 +92,13 @@ internal static class ShellRecycle
     /// <param name="inBin">Whether the shell named the item it made in the Recycle Bin.</param>
     internal static Outcome Perform(Action perform, string path, Func<bool> refused, Func<bool> inBin)
     {
+        var file = File.Exists(path);
         try { perform(); }
         catch (Exception) { /* a refused or failed delete; what happened is read below */ }
         if (refused()) return Outcome.WouldBePermanent;
+        // One file is one item: once Windows shows it in the bin, a file at its place is a new one that something else made meanwhile.
+        // For a folder, what Windows showed may be only something that was in it.
+        if (file && inBin()) return Outcome.Recycled;
         if (!IsGone(path)) return Outcome.Failed;
         // Gone without the shell showing the item it made in the Recycle Bin: nothing says it is there, so don't claim it is.
         return inBin() ? Outcome.Recycled : Outcome.GoneUnconfirmed;

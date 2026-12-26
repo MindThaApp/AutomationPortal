@@ -69,11 +69,12 @@ public class RecycleSafetyTests
     }
 
     [Theory]
-    [InlineData("WouldBePermanent", false, "can't go to the Recycle Bin, so it would be deleted for good")]
-    [InlineData("Failed", false, "may be open in another program")]
-    [InlineData("Unfinished", false, "may still be moving to the Recycle Bin")]
-    [InlineData("GoneUnconfirmed", true, "didn't confirm that it went to the Recycle Bin")]
-    public async Task OnlyAConfirmedDeleteIsRecordedAsRecycled(string outcome, bool gone, string expected)
+    [InlineData("WouldBePermanent", false, "can't go to the Recycle Bin, so it would be deleted for good", null)]
+    [InlineData("Failed", false, "may be open in another program", null)]
+    [InlineData("Unfinished", false, "may still be moving to the Recycle Bin", FileChangeKind.RecycleUnfinished)]
+    [InlineData("Unfinished", true, "may still be moving to the Recycle Bin", FileChangeKind.RecycleUnfinished)]
+    [InlineData("GoneUnconfirmed", true, "didn't confirm that it went to the Recycle Bin", FileChangeKind.GoneUnconfirmed)]
+    public async Task OnlyAConfirmedDeleteIsRecordedAsRecycled(string outcome, bool gone, string expected, FileChangeKind? recorded)
     {
         using var d = new TempDir();
         using var host = T.Host();
@@ -84,7 +85,8 @@ public class RecycleSafetyTests
             var ctx = ActionTestHarness.CreateContext(host, action, ContentValue.Files(new[] { file }));
             var ex = await Assert.ThrowsAsync<ActionException>(() => action.RunAsync(ctx));
             Assert.Contains(expected, ex.Message);
-            Assert.Empty(Changes(ctx));
+            Assert.Equal(recorded is { } kind ? new[] { (kind, file) } : [], Changes(ctx).Select(c => (c.Kind, c.Path)));
+            Assert.Equal(recorded is not null, ctx.Journal.WasDeleted(file));   // so a retry doesn't say that the file can't be found
         });
         Assert.Equal(!gone, File.Exists(file));
     }
@@ -171,6 +173,9 @@ public class RecycleSafetyTests
     [InlineData(null, 1, true, 0, 3000, 200 * GB, false, 2 * GB)]
     [InlineData(null, 50, false, null, null, 200 * GB, false, 10 * GB)]         // a policy never makes it bigger
     [InlineData(null, 1, true, 0, 3000, null, false, null)]                     // a share of an unknown size
+    [InlineData(null, 101, true, 0, 3000, 200 * GB, null, null)]                // a policy that makes no sense is no policy to go on
+    [InlineData(null, -1, false, null, null, 200 * GB, null, null)]
+    [InlineData(1, 101, true, 0, 3000, 200 * GB, true, null)]
     public void TheBinSettingsFollowThePolicyThenWhatIsSavedThenTheWindowsDefault(int? policyOff, int? policyPercent, bool exists, int? nuke, int? maxMb,
         long? volumeBytes, bool? rightAway, long? capacity)
     {
@@ -178,6 +183,16 @@ public class RecycleSafetyTests
         Assert.Equal(rightAway, settings.DeletesRightAway);
         // The percentages are rounded down to whole hundredths of the volume.
         if (capacity is { } bytes) Assert.InRange(settings.CapacityBytes!.Value, bytes - 100, bytes); else Assert.Null(settings.CapacityBytes);
+    }
+
+    [Fact]
+    public void APolicyThatIsThereButIsNoNumberIsNeverTakenForNoPolicy()
+    {
+        Assert.Null(RecycleBin.PolicyValue(null));
+        Assert.Equal(0, RecycleBin.PolicyValue(0));
+        Assert.Equal(1, RecycleBin.PolicyValue(1));
+        foreach (var odd in new object[] { "1", "0", "", 1L, new byte[] { 1 }, new[] { "1" } })
+            Assert.Throws<IOException>(() => RecycleBin.PolicyValue(odd));
     }
 
     [Fact]
@@ -289,6 +304,25 @@ public class RecycleSafetyTests
         Assert.Equal(ShellRecycle.Outcome.GoneUnconfirmed, Outcome(gone: true, refused: false, inBin: false));
     }
 
+    [Theory]
+    [MemberData(nameof(ShellErrors), DisableDiscoveryEnumeration = true)]
+    public void AFileInTheBinIsRecycledAlsoWhenAnotherOneTookItsNameAtOnce(Exception? error)
+    {
+        using var d = new TempDir();
+        var file = d.File("report.txt", "old");
+        var outcome = ShellRecycle.Perform(() => { File.Delete(file); File.WriteAllText(file, "new"); if (error is not null) throw error; }, file, () => false, () => true);
+        Assert.Equal(ShellRecycle.Outcome.Recycled, outcome);
+        Assert.Equal("new", File.ReadAllText(file));
+    }
+
+    [Fact]
+    public void AFolderThatIsStillThereIsNotCalledRecycledForWhatWasInIt()
+    {
+        using var d = new TempDir();
+        var folder = Path.GetDirectoryName(d.File("photos/a.jpg", "x"))!;
+        Assert.Equal(ShellRecycle.Outcome.Failed, ShellRecycle.Perform(() => File.Delete(Path.Combine(folder, "a.jpg")), folder, () => false, () => true));
+    }
+
     [Fact]
     public void AnItemThatWasAlreadyGoneIsNotCalledStillThere()
     {
@@ -366,7 +400,13 @@ public class RecycleSafetyTests
             var old = FileUndo.Execute(run, store)[1];
             Assert.Equal(!reachesTheBin, old.Step.Automatic);
             Assert.Equal(!reachesTheBin, old.Done);
-            if (reachesTheBin) Assert.Contains("Look for it in both places", old.Step.Description);
+            if (reachesTheBin)
+            {
+                Assert.Contains("Look for it in both places", old.Step.Description);
+                var copy = Assert.Single(Directory.GetFiles(store.BackupFolderFor("run1")));
+                Assert.Equal("old", File.ReadAllText(copy));
+                Assert.Contains(copy, old.Step.Description);
+            }
             return Task.CompletedTask;
         });
         Assert.Equal(!reachesTheBin, File.Exists(target));
@@ -482,6 +522,51 @@ public class RecycleSafetyTests
         Assert.Equal("made", File.ReadAllText(made));
         Assert.Equal(2, Directory.GetFiles(Path.Combine(d.Path, "out")).Length);   // no half-finished copy left behind
         ClearReadOnly(target);
+    }
+
+    [Theory]
+    [InlineData("Failed")]
+    [InlineData("GoneUnconfirmed")]
+    public async Task WhenSomethingElseTookThePlaceOfTheNewerFileTheEarlierVersionStaysNextToIt(string outcome)
+    {
+        using var d = new TempDir();
+        var (run, store, target, _) = ReplacedRun(d);
+        await WithBin(true, Roomy, p =>
+        {
+            ClearReadOnly(p); Remove(p);
+            File.WriteAllText(p, "made by another program");
+            return Enum.Parse<ShellRecycle.Outcome>(outcome);
+        }, () =>
+        {
+            var old = FileUndo.Execute(run, store)[0];
+            Assert.False(old.Done);
+            var staged = Assert.Single(Directory.GetFiles(Path.GetDirectoryName(target)!, "a.txt.autoportal-new-*"));
+            Assert.Equal("old", File.ReadAllText(staged));
+            Assert.Contains(staged, old.Problem);
+            return Task.CompletedTask;
+        });
+        Assert.Equal("made by another program", File.ReadAllText(target));
+    }
+
+    [Fact]
+    public async Task AReplacedFileThatReachesTheBinDuringTheUndoLeavesWordOfItsCopy()
+    {
+        using var d = new TempDir();
+        var src = d.File("in/a.txt", "new");
+        var target = d.File("out/a.txt", "old");
+        var last = target + " (replaced)";
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        await WithBin(true, Roomy, _ => ShellRecycle.Outcome.Unfinished, () => { SaveFileAction.CopyTo(src, target, replace: true, j); return Task.CompletedTask; });
+        j.Seal();
+        await WithBin(true, Roomy, p => { Remove(p); Remove(last); return ShellRecycle.Outcome.Recycled; }, () =>
+        {
+            var old = FileUndo.Execute(store.Read("run1")!, store)[1];
+            Assert.True(old.Step.Automatic);
+            Assert.False(old.Done);
+            Assert.Contains(Assert.Single(Directory.GetFiles(store.BackupFolderFor("run1"))), old.Problem);
+            return Task.CompletedTask;
+        });
     }
 
     [Fact]
