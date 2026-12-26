@@ -35,7 +35,7 @@ public static class FileUndo
             var c = changes[i];
             if (c.Kind is not (FileChangeKind.Renamed or FileChangeKind.RecycleUnfinished) || !SafePath(c.Path) || !SafePath(c.From)
                 || !c.Path.StartsWith(c.From + ReplacedItems.Marker, StringComparison.OrdinalIgnoreCase) || Exists(c.Path)
-                || !known.TryGetValue(c.Path, out var fp) || NewName(c.From!, fp) is not { } now) continue;
+                || !known.TryGetValue(c.Path, out var fp) || NewName(c.From!, fp, changes.Where((_, other) => other != i)) is not { } now) continue;
             changes[i] = c with { Path = now };
             known[now] = fp with { Path = now };
             found = true;
@@ -44,18 +44,27 @@ public static class FileUndo
     }
 
     /// <summary>Where the item is that was at <paramref name="target"/>, also when it had to be called "a (2).txt (replaced)"; null when that isn't certain.</summary>
-    private static string? NewName(string target, FileFingerprint fp)
+    /// <param name="others">The run's other changes: what they are about, or what an item of theirs would now be called, is not this one.</param>
+    private static string? NewName(string target, FileFingerprint fp, IEnumerable<FileChange> others)
     {
         try
         {
-            var stem = Path.GetFileNameWithoutExtension(target);
+            var name = Name(target) + Transfer.KeptSuffix;
+            var (stem, ext) = (Path.GetFileNameWithoutExtension(name), Path.GetExtension(name));   // as OutputTarget.UniquePath takes it apart
+            var taken = others.SelectMany(o => new[] { o.Path, o.From, o.From + Transfer.KeptSuffix }).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var same = Directory.EnumerateFileSystemEntries(Dir(target)!)
-                .Where(p => Path.GetFileName(p) is var n && n.StartsWith(stem, StringComparison.OrdinalIgnoreCase) && n.Contains(Transfer.KeptSuffix, StringComparison.OrdinalIgnoreCase))
+                .Where(p => string.Equals(Name(p), name, StringComparison.OrdinalIgnoreCase) || (Numbered(Name(p), stem, ext) && !taken.Contains(p)))
                 .Where(fp.Matches).Take(2).ToList();
             return same.Count == 1 ? same[0] : null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
     }
+
+    /// <summary>True for "stem (2).ext" and so on.</summary>
+    private static bool Numbered(string name, string stem, string ext) =>
+        name.Length > stem.Length + ext.Length + 3
+        && name.StartsWith(stem + " (", StringComparison.OrdinalIgnoreCase) && name.EndsWith(")" + ext, StringComparison.OrdinalIgnoreCase)
+        && name[(stem.Length + 2)..^(ext.Length + 1)].All(char.IsAsciiDigit);
 
     /// <summary>What can be told without adding up folders; undoing itself checks again, folders included.</summary>
     private static RecycleBin.BinCheck QuickCheck(string path) => RecycleBin.CheckItem(path, lookInside: false);

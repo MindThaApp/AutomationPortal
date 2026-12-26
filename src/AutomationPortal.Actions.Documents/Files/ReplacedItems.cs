@@ -47,9 +47,21 @@ public static class ReplacedItems
         if (!Open.TryRemove(aside, out var note)) return;
         var path = note.Name;
         var stays = File.Exists(aside) || Directory.Exists(aside);
-        if (stays) try { MarkTold(note); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { }
+        var gone = false;
+        try
+        {
+            if (stays) MarkTold(note);
+            else
+            {
+                // A drive that has just gone away hides the item: only when the drive is there is the item really gone.
+                note.Position = 0;
+                gone = Connected(aside, JsonSerializer.Deserialize<Note>(note)?.Volume);
+            }
+        }
+        catch (JsonException) { gone = !stays; }   // cut short while it was written: nothing had been renamed yet
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         note.Dispose();
-        if (stays) return;
+        if (!gone) return;
         try { File.Delete(path); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
@@ -70,7 +82,8 @@ public static class ReplacedItems
     /// Gives items that an interrupted run left under a temporary name their own name back, or "name (replaced)" when that is taken.
     /// Copies that such a run left unfinished are named too, once, and left where they are. Returns a sentence for each, for the user.
     /// </summary>
-    public static IReadOnlyList<string> Recover(FileJournal store)
+    /// <param name="renamed">Is told the temporary path of an item that got another name than its own, and where it is now.</param>
+    public static IReadOnlyList<string> Recover(FileJournal store, Action<string, string>? renamed = null)
     {
         var told = new List<string>();
         try
@@ -78,14 +91,14 @@ public static class ReplacedItems
             var folder = new DirectoryInfo(store.Folder);
             if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) return told;
             foreach (var file in folder.GetFiles(Prefix + "*" + Extension))
-                if (RecoverOne(file.FullName) is { } text) told.Add(text);
+                if (RecoverOne(file.FullName, renamed) is { } text) told.Add(text);
             told.AddRange(PartCopies.Name(folder));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         return told;
     }
 
-    private static string? RecoverOne(string notePath)
+    private static string? RecoverOne(string notePath, Action<string, string>? renamed)
     {
         string? text = null;
         var finished = false;
@@ -105,6 +118,7 @@ public static class ReplacedItems
                     var name = Path.GetFileName(note.Target);
                     var where = Transfer.RestoreAside(note.Aside, note.Target, dir);
                     finished = where != note.Aside;
+                    if (finished && where is not null) renamed?.Invoke(note.Aside, where);
                     text = where is null ? Strings.Format("Transfer_Message_InterruptedPutBack", name, dir)
                         : finished ? Strings.Format("Transfer_Message_InterruptedKept", name, dir, where)
                         : note.Told ? null

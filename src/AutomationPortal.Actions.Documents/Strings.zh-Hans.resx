@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>“{0}”仅有一部分从 {1} 移走。留在那里的项目数：{2}。如有需要，请自行将其余部分移回。</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>“{0}”太大或太复杂，无法检查，因此没有打开。请尝试较小的 PDF。</value></data>
 </root>

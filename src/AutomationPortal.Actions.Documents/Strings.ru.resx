@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>«{0}» перемещена из {1} лишь частично. Осталось там объектов: {2}. Верните остальное сами, если хотите.</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>Файл «{0}» слишком большой или слишком сложный для проверки, поэтому он не был открыт. Попробуйте PDF поменьше.</value></data>
 </root>

@@ -2973,4 +2973,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>'{0}' को {1} से केवल आंशिक रूप से ले जाया गया। वहाँ रह गए आइटम: {2}। चाहें तो बाकी को खुद वापस ले जाएँ।</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' जाँचने के लिए बहुत बड़ी या बहुत जटिल है, इसलिए उसे खोला नहीं गया। कोई छोटी PDF आज़माएँ।</value></data>
 </root>

@@ -11,7 +11,7 @@ namespace AutomationPortal.Actions.Documents;
 /// <summary>Reads the text of .txt .md .csv .json .html .docx .pdf (and other plain-text files).</summary>
 public static class DocumentText
 {
-    public static string Read(string path, IReadOnlyCollection<int>? pdfPages = null)
+    public static string Read(string path, IReadOnlyCollection<int>? pdfPages = null, CancellationToken ct = default)
     {
         if (!File.Exists(path))
             throw new ActionException(Strings.Format("DocumentText_Error_CouldnTFindThe", Path.GetFileName(path)));
@@ -21,7 +21,7 @@ public static class DocumentText
             return ext switch
             {
                 "docx" or "docm" or "dotx" => ReadDocx(path),
-                "pdf" => ReadPdf(path, pdfPages),
+                "pdf" => ReadPdf(path, pdfPages, ct),
                 "html" or "htm" or "xhtml" => HtmlToText(File.ReadAllText(path)),
                 "doc" or "xls" or "xlsx" or "ppt" or "pptx" or "zip" or "exe" or "dll" or "7z" or "rar" or "odt" or "pages" =>
                     throw new ActionException(Strings.Format("DocumentText_Error_CanTReadText", ext)),
@@ -77,9 +77,9 @@ public static class DocumentText
         return sb.ToString().TrimEnd('\n');
     }
 
-    private static string ReadPdf(string path, IReadOnlyCollection<int>? pages)
+    private static string ReadPdf(string path, IReadOnlyCollection<int>? pages, CancellationToken ct)
     {
-        PdfCheck.Demand(path, PdfUse.Text);
+        PdfCheck.Demand(path, PdfUse.Text, ct);
         try
         {
             using var doc = PdfDocument.Open(path);

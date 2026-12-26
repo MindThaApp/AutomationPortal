@@ -30,7 +30,7 @@ public static class AiInput
                             parts.Add(new AiPart.Pdf(await File.ReadAllBytesAsync(path, ctx.CancellationToken)));
                         else
                         {
-                            var body = await Task.Run(() => DocumentText.Read(path), ctx.CancellationToken);
+                            var body = await Task.Run(() => DocumentText.Read(path, ct: ctx.CancellationToken), ctx.CancellationToken);
                             text.Add(content.Count > 1 ? $"File: {p.FullName}\n{body}" : body);
                         }
                         break;

@@ -1023,4 +1023,5 @@
   <data name="Transfer_Message_PartCopyLeft" xml:space="preserve"><value>A copy wasn't finished and may be incomplete. It is at {0}. Delete it yourself if you don't need it.</value><comment>Message shown to the user. (Transfer) {0} = where the copy is</comment></data>
   <data name="DeleteFilesAction_Message_NotReached" xml:space="preserve"><value>The run was cancelled before it got to {0} more.</value><comment>Added to a list of items after the run was cancelled. (DeleteFilesAction) {0} = how many items</comment></data>
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve"><value>'{0}' was moved from {1} only in part. Items that stayed there: {2}. Move the rest back yourself if you want.</value><comment>Message shown to the user. (FileUndo) {0} = folder name; {1} = original folder; {2} = how many items stayed</comment></data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' is too large or too complicated to check, so it wasn't opened. Try a smaller PDF.</value><comment>Error message shown to the user. (PdfCheck) {0} = file name</comment></data>
 </root>

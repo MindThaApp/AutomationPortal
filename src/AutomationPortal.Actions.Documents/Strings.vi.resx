@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>'{0}' chỉ được di chuyển một phần khỏi {1}. Số mục còn ở đó: {2}. Nếu muốn, hãy tự di chuyển phần còn lại về.</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' quá lớn hoặc quá phức tạp để kiểm tra nên không được mở. Hãy thử một PDF nhỏ hơn.</value></data>
 </root>

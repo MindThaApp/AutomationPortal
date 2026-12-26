@@ -443,6 +443,76 @@ public class RecycleRecordTests
         Assert.Equal("not it", File.ReadAllText(other));
     }
 
+    /// <summary>Two files with the same contents and date, and names that begin the same.</summary>
+    [Theory]
+    [InlineData("ab.txt")]
+    [InlineData("a (2).txt")]
+    public void UndoDoesNotMixUpTwoOldFilesThatAreTheSame(string second)
+    {
+        using var d = new TempDir();
+        var when = DateTime.UtcNow.AddDays(-1);
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        string Aside(string name)
+        {
+            var target = d.File("out/" + name, "same");
+            File.SetLastWriteTimeUtc(target, when);
+            var aside = Transfer.MoveAside(target, store);
+            d.File("out/" + name, "new");
+            j.RecycleUnfinished(aside, target);
+            return aside;
+        }
+        var first = Aside("a.txt");
+        var other = Aside(second);
+        j.Seal();
+        ReplacedItems.Abandon(first);
+        ReplacedItems.Abandon(other);
+        Assert.Equal(2, ReplacedItems.Recover(store).Count);
+
+        string[] Now() => FileUndo.Plan(store.Read("run1")!, _ => true).Where(s => s.Automatic).Select(s => Path.GetFileName(s.Change.Path)).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(new[] { "a.txt (replaced)", second + " (replaced)" }.Order(StringComparer.Ordinal), Now());
+
+        // The first one is really gone: the other is not taken for it.
+        File.Delete(d.File("out/a.txt (replaced)"));
+        Assert.Equal([second + " (replaced)"], Now());
+    }
+
+    [Fact]
+    public void UndoFindsAnOldFileThatGotItsNewNameDuringTheSameRun()
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        var aside = Transfer.MoveAside(target, store);
+        d.File("out/a.txt", "new");
+        j.RecycleUnfinished(aside, target);
+        ReplacedItems.End(aside);
+        Assert.Single(ReplacedItems.Recover(j.Store, j.NowAt));   // the next step of the run
+        j.Seal();
+
+        var step = Assert.Single(FileUndo.Plan(store.Read("run1")!, _ => true));
+        Assert.True(step.Automatic);
+        Assert.Equal(target + " (replaced)", step.Change.Path);
+    }
+
+    [Fact]
+    public void AnOldFileOnADriveThatHasGoneAwayKeepsItsNote()
+    {
+        using var d = new TempDir();
+        var target = d.File("stick/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var aside = Transfer.MoveAside(target, store);
+        Directory.Move(d.Folder("stick"), Path.Combine(d.Path, "away"));
+        ReplacedItems.End(aside);
+        Assert.Single(Directory.GetFiles(store.Folder, "aside-*"));
+
+        Directory.Move(Path.Combine(d.Path, "away"), Path.Combine(d.Path, "stick"));
+        Assert.Single(ReplacedItems.Recover(store));
+        Assert.Equal("old", File.ReadAllText(target));
+        Assert.Empty(Directory.GetFiles(store.Folder, "aside-*"));
+    }
+
     [Fact]
     public void AReplaceThatWentWellLeavesNoNoteBehind()
     {

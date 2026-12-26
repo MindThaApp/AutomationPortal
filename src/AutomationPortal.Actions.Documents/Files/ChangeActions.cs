@@ -194,7 +194,7 @@ internal static class TransferParams
     /// <summary>Puts right what an interrupted run left half replaced, and says so.</summary>
     public static void ReportInterrupted(ActionContext ctx)
     {
-        foreach (var text in ReplacedItems.Recover(ctx.Journal.Store))
+        foreach (var text in ReplacedItems.Recover(ctx.Journal.Store, ctx.Journal.NowAt))
         {
             ctx.Log(text);
             ctx.ReportProgress(text);
@@ -603,7 +603,7 @@ public sealed class ReadTextFromDocumentAction : ShortcutAction
         foreach (var f in files)
         {
             ctx.CancellationToken.ThrowIfCancellationRequested();
-            texts.Add(await Task.Run(() => DocumentText.Read(f.Path), ctx.CancellationToken));
+            texts.Add(await Task.Run(() => DocumentText.Read(f.Path, ct: ctx.CancellationToken), ctx.CancellationToken));
         }
         return ContentValue.Texts(texts);
     }

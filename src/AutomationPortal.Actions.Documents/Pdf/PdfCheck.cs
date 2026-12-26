@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using PdfSharp.Pdf.IO;
 using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
@@ -20,12 +21,14 @@ public static class PdfCheck
     /// <summary>The first argument of "ap" for <see cref="RunWorker"/>.</summary>
     public const string Command = "pdf-check";
 
-    private const string Ready = "ready", Done = "done";
+    private const string Ready = "ready", Done = "done", InUse = "in use", Denied = "denied", TooLarge = "too large";
+
+    private enum Result { Good, Ends, InUse, Denied, TooLarge }
 
     /// <summary>Less than any thread of the app has, so a PDF that gets through here gets through there.</summary>
     private const int WorkerStack = 1024 * 1024;
 
-    private static readonly TimeSpan Limit = TimeSpan.FromMinutes(10);
+    internal static TimeSpan Limit { get; set; } = TimeSpan.FromMinutes(10);
     private const int MaxKnown = 256;
     private static readonly ConcurrentDictionary<(string Path, long Length, DateTime Written, PdfUse Use), bool> Known = new();
 
@@ -37,36 +40,46 @@ public static class PdfCheck
         Path.Combine(AppContext.BaseDirectory, "ap.exe") is var ap && File.Exists(ap) ? new ProcessStartInfo(ap) : null;
 
     /// <summary>Returns when the PDF can be read in the app. A file that is only damaged passes: reading it says what is wrong.</summary>
-    /// <exception cref="ActionException">Reading it would end the app.</exception>
-    public static void Demand(string path, PdfUse use)
+    /// <exception cref="ActionException">Reading it would end the app, or it could not be checked: nothing is known about it then.</exception>
+    public static void Demand(string path, PdfUse use, CancellationToken ct = default)
     {
         var file = new FileInfo(Path.GetFullPath(path));
         if (!file.Exists) return;
         var key = (file.FullName, file.Length, file.LastWriteTimeUtc, use);
         if (Known.ContainsKey(key)) return;
-        if (!Survives(file.FullName, null, use))
-            throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTReadIt", file.Name));
+        Refuse(Check(file.FullName, null, use, ct), file.Name);
         if (Known.Count >= MaxKnown) Known.Clear();
         Known[key] = true;
     }
 
     /// <summary>The same for a PDF in memory.</summary>
-    public static void Demand(byte[] pdf, PdfUse use)
+    public static void Demand(byte[] pdf, PdfUse use, CancellationToken ct = default) => Refuse(Check("-", pdf, use, ct), "PDF");
+
+    private static void Refuse(Result result, string name)
     {
-        if (!Survives("-", pdf, use)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTReadIt", "PDF"));
+        var text = result switch
+        {
+            Result.Good => null,
+            Result.InUse => "DocumentText_Error_CouldnTOpenClose",
+            Result.Denied => "DocumentText_Error_AutomationPortalIsnT",
+            Result.TooLarge => "PdfCheck_Error_TooLarge",
+            _ => "PdfEngine_Error_CouldnTReadIt",
+        };
+        if (text is not null) throw new ActionException(Strings.Format(text, name));
     }
 
-    private static bool Survives(string path, byte[]? data, PdfUse use)
+    private static Result Check(string path, byte[]? data, PdfUse use, CancellationToken ct)
     {
-        if (Worker() is not { } start) return true;
+        ct.ThrowIfCancellationRequested();
+        if (Worker() is not { } start) return Result.Good;
         start.UseShellExecute = false;
         start.CreateNoWindow = true;
         start.RedirectStandardInput = start.RedirectStandardOutput = start.RedirectStandardError = true;
-        foreach (var argument in new[] { Command, use.ToString(), path }) start.ArgumentList.Add(argument);
+        foreach (var argument in new[] { Command, use.ToString(), path, Environment.ProcessId.ToString(CultureInfo.InvariantCulture) }) start.ArgumentList.Add(argument);
 
         using var process = new Process { StartInfo = start };
         try { process.Start(); }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException) { return true; }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException) { return Result.Good; }
 
         var output = process.StandardOutput.ReadToEndAsync();
         var errors = process.StandardError.ReadToEndAsync();   // a crash writes a lot there; left unread, it would block
@@ -80,56 +93,94 @@ public static class PdfCheck
             catch (IOException) { /* it has ended already */ }
         });
 
-        var ended = process.WaitForExit(Limit);
-        if (!ended)
+        bool ended;
+        using (ct.Register(Kill))
+        {
+            ended = process.WaitForExit(Limit);
+            if (!ended) Kill();
+            Task.WaitAll(input, output, errors);   // its ends of the pipes are closed now
+        }
+        ct.ThrowIfCancellationRequested();
+        if (!ended) return Result.TooLarge;
+        // A process that did not even get as far as "ready" says nothing about the file.
+        return output.Result.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) switch
+        {
+            [] => Result.Good,
+            [.., Done] => Result.Good,
+            [.., InUse] => Result.InUse,
+            [.., Denied] => Result.Denied,
+            [.., TooLarge] => Result.TooLarge,
+            [.., Ready] => Result.Ends,
+            _ => Result.Good,
+        };
+
+        void Kill()
         {
             try { process.Kill(); }
             catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { /* it has just ended */ }
         }
-
-        Task.WaitAll(input, output, errors);   // its ends of the pipes are closed now
-        if (!ended) return false;
-        var said = output.Result;
-        // A process that did not even get as far as "ready" says nothing about the file.
-        return !said.Contains(Ready, StringComparison.Ordinal) || said.Contains(Done, StringComparison.Ordinal);
     }
 
     /// <summary>
     /// The other side, in the process that may end. Reads the PDF the way the app will, writes nothing to the disk, and says
-    /// "ready" before and "done" after, also when the PDF is damaged.
+    /// "ready" before and "done" after, also when the PDF is damaged. When the file could not be opened it says that instead: then
+    /// nothing is known about it. It ends by itself when the app does.
     /// </summary>
     public static int RunWorker(IReadOnlyList<string> args)
     {
         if (args.Count > 0 && args[0] == Command) args = [.. args.Skip(1)];
-        if (args.Count != 2 || !Enum.TryParse<PdfUse>(args[0], out var use)) return 2;
+        if (args.Count is not (2 or 3) || !Enum.TryParse<PdfUse>(args[0], out var use)) return 2;
 
         // No crash window and no crash report from Windows: ending here is expected.
         if (OperatingSystem.IsWindows()) SetErrorMode(0x0001 | 0x0002);
         Console.Out.WriteLine(Ready);
         Console.Out.Flush();
+        if (args.Count == 3 && int.TryParse(args[2], CultureInfo.InvariantCulture, out var app)) EndWith(app);
+        var says = Done;
         var reader = new Thread(() =>
         {
-            try { Read(args[1], use); }
-            catch (Exception ex) when (ex is not OutOfMemoryException) { /* the app gets the same error and explains it */ }
-        }, WorkerStack);
+            byte[] pdf;
+            try { pdf = Load(args[1]); }
+            catch (IOException) { says = InUse; return; }
+            catch (UnauthorizedAccessException) { says = Denied; return; }
+            catch (OutOfMemoryException) { says = TooLarge; return; }
+            try { Read(pdf, use); }
+            catch (OutOfMemoryException) { says = TooLarge; }
+            catch (Exception) { /* the app gets the same error and explains it */ }
+        }, WorkerStack) { IsBackground = true };
         reader.Start();
         reader.Join();
-        Console.Out.WriteLine(Done);
+        Console.Out.WriteLine(says);
         return 0;
     }
 
-    private static void Read(string path, PdfUse use)
+    /// <summary>Without this, a file that takes for ever would keep this process going after the app is closed.</summary>
+    private static void EndWith(int app) => new Thread(() =>
     {
-        byte[] pdf;
+        try
+        {
+            using var process = Process.GetProcessById(app);
+            process.WaitForExit();
+        }
+        catch (ArgumentException) { /* it has ended already */ }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { return; }
+        Environment.Exit(3);
+    }) { IsBackground = true }.Start();
+
+    private static byte[] Load(string path)
+    {
         if (path == "-")
         {
             using var all = new MemoryStream();
             using var stdin = Console.OpenStandardInput();
             stdin.CopyTo(all);
-            pdf = all.ToArray();
+            return all.ToArray();
         }
-        else pdf = File.ReadAllBytes(path);
+        return File.ReadAllBytes(path);
+    }
 
+    private static void Read(byte[] pdf, PdfUse use)
+    {
         if (use == PdfUse.Pages)
         {
             using var input = PdfReader.Open(new MemoryStream(pdf), PdfDocumentOpenMode.Import);

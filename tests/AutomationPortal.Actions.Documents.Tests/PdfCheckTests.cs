@@ -10,19 +10,29 @@ public sealed class PdfCheckTests : IDisposable
 {
     private readonly string _folder = Directory.CreateTempSubdirectory("pdf-check-").FullName;
     private readonly Func<ProcessStartInfo?> _before = PdfCheck.Worker;
+    private readonly TimeSpan _limit = PdfCheck.Limit;
     private int _started;
+    private bool _hangs;
 
     public PdfCheckTests() => PdfCheck.Worker = () =>
     {
         Interlocked.Increment(ref _started);
+        var start = Host();
+        if (_hangs) start.Environment["PDF_CHECK_HANGS"] = "1";
+        return start;
+    };
+
+    private static ProcessStartInfo Host()
+    {
         var start = new ProcessStartInfo("dotnet");
         start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "PdfCheckHost.dll"));
         return start;
-    };
+    }
 
     public void Dispose()
     {
         PdfCheck.Worker = _before;
+        PdfCheck.Limit = _limit;
         Directory.Delete(_folder, recursive: true);
     }
 
@@ -137,6 +147,66 @@ public sealed class PdfCheckTests : IDisposable
         PdfCheck.Demand(path, PdfUse.Text);
         Assert.Throws<ActionException>(() => PdfEngine.GetInfo(path));
         Assert.Equal(2, _started);
+    }
+
+    [Fact]
+    public void A_file_that_could_not_be_opened_is_not_taken_for_a_good_one()
+    {
+        var path = Save("circle.pdf", Pdf("/A Do", FormsInACircle));
+        using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.Contains("Close any program", Assert.Throws<ActionException>(() => PdfEngine.GetInfo(path)).Message);
+        Assert.Contains("damaged", Assert.Throws<ActionException>(() => PdfEngine.GetInfo(path)).Message);
+        Assert.Equal(2, _started);
+    }
+
+    [Fact]
+    public void A_check_that_takes_too_long_says_so_and_not_that_the_file_is_damaged()
+    {
+        _hangs = true;
+        PdfCheck.Limit = TimeSpan.FromSeconds(1);
+        var message = Assert.Throws<ActionException>(() => PdfEngine.PageCount(Good("good.pdf"))).Message;
+        Assert.Contains("too large", message);
+        Assert.DoesNotContain("damaged", message);
+    }
+
+    [Fact]
+    public void Stopping_the_run_stops_the_check()
+    {
+        _hangs = true;
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+        var watch = Stopwatch.StartNew();
+        Assert.ThrowsAny<OperationCanceledException>(() => PdfEngine.GetText(Good("good.pdf"), null, stop.Token));
+        Assert.ThrowsAny<OperationCanceledException>(() => OpenAiProvider.PdfToText([1], stop.Token));
+        Assert.True(watch.Elapsed < TimeSpan.FromMinutes(1), watch.Elapsed.ToString());
+    }
+
+    [Fact]
+    public void The_check_ends_when_the_app_does()
+    {
+        // Both wait for a PDF that never comes; the first plays the app.
+        using var app = Waiting(null);
+        using var check = Waiting(app.Id);
+        try
+        {
+            Assert.Equal("ready", check.StandardOutput.ReadLine());
+            Assert.False(check.WaitForExit(500));
+            app.Kill();
+            Assert.True(check.WaitForExit(30_000));
+        }
+        finally
+        {
+            if (!app.HasExited) app.Kill();
+            if (!check.HasExited) check.Kill();
+        }
+
+        static Process Waiting(int? app)
+        {
+            var start = Host();
+            foreach (var argument in new[] { PdfCheck.Command, "Text", "-" }) start.ArgumentList.Add(argument);
+            if (app is { } id) start.ArgumentList.Add(id.ToString());
+            start.RedirectStandardInput = start.RedirectStandardOutput = true;
+            return Process.Start(start)!;
+        }
     }
 
     [Fact]

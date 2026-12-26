@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>نُقل '{0}' من {1} جزئيًا فقط. العناصر التي بقيت هناك: {2}. أعد الباقي بنفسك إذا أردت.</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' كبير جدًا أو معقّد جدًا بحيث يتعذّر فحصه، لذلك لم يُفتح. جرّب ملف PDF أصغر.</value></data>
 </root>

@@ -80,7 +80,7 @@ public sealed class MakePdfAction : ShortcutAction, IPlansFileChanges
                 var (jpeg, w, h) = await StaWorker.Imaging.RunAsync(() => ImageEngine.ToJpegBytes(path), ctx.CancellationToken);
                 sources.Add(new PdfSource.Picture(jpeg, w, h));
             }
-            else sources.Add(new PdfSource.Text(await Task.Run(() => DocumentText.Read(f.Path), ctx.CancellationToken)));
+            else sources.Add(new PdfSource.Text(await Task.Run(() => DocumentText.Read(f.Path, ct: ctx.CancellationToken), ctx.CancellationToken)));
         }
 
         var name = (await ctx.GetTextAsync("name", "Document")).Trim();
@@ -88,7 +88,7 @@ public sealed class MakePdfAction : ShortcutAction, IPlansFileChanges
         if (name.Length == 0) name = "Document";
         var target = await OutputTarget.ReadAsync(ctx);
         var dst = target.NewPath(files[0].Path, name + ".pdf");
-        var written = await Task.Run(() => PdfEngine.Make(sources, dst, options), ctx.CancellationToken);
+        var written = await Task.Run(() => PdfEngine.Make(sources, dst, options, ctx.CancellationToken), ctx.CancellationToken);
         return ContentValue.File(target.Record(written));
     }
 }
@@ -127,7 +127,7 @@ public sealed class MergePdfAction : ShortcutAction, IPlansFileChanges
         var target = await OutputTarget.ReadAsync(ctx);
         var dst = target.NewPath(files[0].Path, name + ".pdf");
         var paths = files.Select(f => f.Path).ToList();
-        var written = await Task.Run(() => { PdfEngine.Merge(paths, dst, out var w); return w; }, ctx.CancellationToken);
+        var written = await Task.Run(() => { PdfEngine.Merge(paths, dst, out var w, ctx.CancellationToken); return w; }, ctx.CancellationToken);
         return ContentValue.File(target.Record(written));
     }
 }
@@ -166,14 +166,14 @@ public sealed class SplitPdfAction : ShortcutAction
             ctx.CancellationToken.ThrowIfCancellationRequested();
             var src = f.Path;
             var stem = Path.GetFileNameWithoutExtension(src);
-            var count = await Task.Run(() => PdfEngine.PageCount(src), ctx.CancellationToken);
+            var count = await Task.Run(() => PdfEngine.PageCount(src, ctx.CancellationToken), ctx.CancellationToken);
             var groups = Plan(mode, pageText, chunk, count);
             foreach (var group in groups)
             {
                 var label = mode == "each" ? $"page {group[0].ToString("D" + count.ToString(CultureInfo.InvariantCulture).Length, CultureInfo.InvariantCulture)}" : PageRanges.Describe(group);
                 var dst = target.NewPath(src, $"{stem} - {label}.pdf");
                 var pages = group;
-                var written = await Task.Run(() => PdfEngine.ExtractPages(src, pages, dst), ctx.CancellationToken);
+                var written = await Task.Run(() => PdfEngine.ExtractPages(src, pages, dst, ctx.CancellationToken), ctx.CancellationToken);
                 outputs.Add(target.Record(written));
             }
         }
@@ -230,7 +230,7 @@ public sealed class GetPdfTextAction : ShortcutAction
         {
             ctx.CancellationToken.ThrowIfCancellationRequested();
             var path = f.Path;
-            texts.Add(await Task.Run(() => PdfEngine.GetText(path, pages), ctx.CancellationToken));
+            texts.Add(await Task.Run(() => PdfEngine.GetText(path, pages, ctx.CancellationToken), ctx.CancellationToken));
         }
         return ContentValue.Texts(texts);
     }
@@ -261,7 +261,7 @@ public sealed class GetPdfDetailsAction : ShortcutAction
         var files = await PdfParams.RequirePdfsAsync(ctx, "files");
         var detail = await ctx.GetChoiceAsync("detail", "pages");
         var paths = files.Select(f => f.Path).ToList();
-        var infos = await Task.Run(() => paths.Select(p => (Path: p, Info: PdfEngine.GetInfo(p))).ToList(), ctx.CancellationToken);
+        var infos = await Task.Run(() => paths.Select(p => (Path: p, Info: PdfEngine.GetInfo(p, ctx.CancellationToken))).ToList(), ctx.CancellationToken);
         return Shape(infos, detail);
     }
 

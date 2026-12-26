@@ -57,7 +57,7 @@ public sealed class OpenAiProvider : IAiProvider
     }
 
     /// <summary>The chat messages and options for a request (public so request building can be unit-tested).</summary>
-    public static (List<ChatMessage> Messages, ChatCompletionOptions Options) Build(AiProviderInfo info, AiRequest request)
+    public static (List<ChatMessage> Messages, ChatCompletionOptions Options) Build(AiProviderInfo info, AiRequest request, CancellationToken ct = default)
     {
         var parts = new List<ChatMessageContentPart>();
         foreach (var part in request.Parts)
@@ -70,7 +70,7 @@ public sealed class OpenAiProvider : IAiProvider
                     parts.Add(ChatMessageContentPart.CreateImagePart(BinaryData.FromBytes(img.Data), img.MediaType));
                     break;
                 case AiPart.Pdf pdf:
-                    parts.Add(ChatMessageContentPart.CreateTextPart("Text of the attached PDF:\n" + PdfToText(pdf.Data)));
+                    parts.Add(ChatMessageContentPart.CreateTextPart("Text of the attached PDF:\n" + PdfToText(pdf.Data, ct)));
                     break;
                 case AiPart.Text t:
                     parts.Add(ChatMessageContentPart.CreateTextPart(t.Value));
@@ -90,11 +90,11 @@ public sealed class OpenAiProvider : IAiProvider
     }
 
     /// <summary>Providers other than Claude can't read PDFs directly, so the PDF's text is sent instead.</summary>
-    public static string PdfToText(byte[] pdf)
+    public static string PdfToText(byte[] pdf, CancellationToken ct = default)
     {
         try
         {
-            PdfCheck.Demand(pdf, PdfUse.Text);
+            PdfCheck.Demand(pdf, PdfUse.Text, ct);
             using var doc = PigDocument.Open(pdf);
             var sb = new StringBuilder();
             foreach (var page in doc.GetPages())
@@ -104,7 +104,7 @@ public sealed class OpenAiProvider : IAiProvider
             }
             return sb.ToString();
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             throw new ActionException(Strings.Get("OpenAiProvider_Error_CouldnTReadThe"), ex);
         }
@@ -115,7 +115,7 @@ public sealed class OpenAiProvider : IAiProvider
         if (string.IsNullOrWhiteSpace(model))
             throw new ActionException(Strings.Format("OpenAiProvider_Error_ChooseAModelFor", _ctx.Info.Name));
         var chat = _client.GetChatClient(model);
-        var (messages, options) = Build(_ctx.Info, request);
+        var (messages, options) = Build(_ctx.Info, request, ct);
         ChatCompletion completion;
         try { completion = (await chat.CompleteChatAsync(messages, options, ct)).Value; }
         catch (ClientResultException ex) when (ex.Status == 400 && options.ResponseFormat is not null)

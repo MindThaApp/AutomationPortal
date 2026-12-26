@@ -41,7 +41,7 @@ public static class PdfEngine
     // ---- make --------------------------------------------------------------------------------
 
     /// <summary>Makes a new PDF; returns the path written (see <see cref="SaveDoc"/>).</summary>
-    public static string Make(IReadOnlyList<PdfSource> sources, string dst, PdfMakeOptions options)
+    public static string Make(IReadOnlyList<PdfSource> sources, string dst, PdfMakeOptions options, CancellationToken ct = default)
     {
         if (sources.Count == 0) throw new ActionException(Strings.Get("PdfEngine_Error_ThereIsNothingTo"));
         EnsureFonts();
@@ -59,7 +59,7 @@ public static class PdfEngine
                     AddText(doc, text.Value, options, margin, font);
                     break;
                 case PdfSource.ExistingPdf existing:
-                    using (var input = OpenForImport(existing.Path))
+                    using (var input = OpenForImport(existing.Path, ct))
                         foreach (var page in input.Pages) doc.AddPage(page);
                     break;
             }
@@ -156,10 +156,10 @@ public static class PdfEngine
 
     // ---- merge / split -----------------------------------------------------------------------
 
-    private static PdfDocument OpenForImport(string path)
+    private static PdfDocument OpenForImport(string path, CancellationToken ct = default)
     {
         if (!File.Exists(path)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTFindThe", Path.GetFileName(path)));
-        PdfCheck.Demand(path, PdfUse.Pages);
+        PdfCheck.Demand(path, PdfUse.Pages, ct);
         try { return PdfReader.Open(path, PdfDocumentOpenMode.Import); }
         catch (PdfReaderException ex) when (ex.Message.Contains("password", StringComparison.OrdinalIgnoreCase))
         {
@@ -188,14 +188,14 @@ public static class PdfEngine
     public static int Merge(IReadOnlyList<string> pdfs, string dst) => Merge(pdfs, dst, out _);
 
     /// <summary>Combines the PDFs into a new file; <paramref name="written"/> is the path actually written.</summary>
-    public static int Merge(IReadOnlyList<string> pdfs, string dst, out string written)
+    public static int Merge(IReadOnlyList<string> pdfs, string dst, out string written, CancellationToken ct = default)
     {
         if (pdfs.Count == 0) throw new ActionException(Strings.Get("PdfEngine_Error_ThereAreNoPDFs"));
         using var output = new PdfDocument();
         output.Info.Creator = "Automation Portal";
         foreach (var path in pdfs)
         {
-            using var input = OpenForImport(path);
+            using var input = OpenForImport(path, ct);
             foreach (var page in input.Pages) output.AddPage(page);
         }
         var pages = output.PageCount;
@@ -203,17 +203,17 @@ public static class PdfEngine
         return pages;
     }
 
-    public static int PageCount(string path)
+    public static int PageCount(string path, CancellationToken ct = default)
     {
-        using var input = OpenForImport(path);
+        using var input = OpenForImport(path, ct);
         return input.PageCount;
     }
 
     /// <summary>Writes the given pages (1-based, in the given order) of <paramref name="src"/> into a new PDF.</summary>
     /// <summary>Copies the pages into a new PDF; returns the path written.</summary>
-    public static string ExtractPages(string src, IReadOnlyList<int> pages, string dst)
+    public static string ExtractPages(string src, IReadOnlyList<int> pages, string dst, CancellationToken ct = default)
     {
-        using var input = OpenForImport(src);
+        using var input = OpenForImport(src, ct);
         using var output = new PdfDocument();
         output.Info.Creator = "Automation Portal";
         foreach (var n in pages) output.AddPage(input.Pages[n - 1]);
@@ -222,10 +222,10 @@ public static class PdfEngine
 
     // ---- text & details ----------------------------------------------------------------------
 
-    public static string GetText(string path, string? pageText)
+    public static string GetText(string path, string? pageText, CancellationToken ct = default)
     {
         if (!File.Exists(path)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTFindThe", Path.GetFileName(path)));
-        PdfCheck.Demand(path, PdfUse.Text);
+        PdfCheck.Demand(path, PdfUse.Text, ct);
         IReadOnlyList<int>? pages = null;
         if (!string.IsNullOrWhiteSpace(pageText))
         {
@@ -234,16 +234,16 @@ public static class PdfEngine
             catch (UglyToad.PdfPig.Exceptions.PdfDocumentEncryptedException ex) { throw new ActionException(Strings.Format("DocumentText_Error_IsProtectedByA", Path.GetFileName(path)), ex); }
             pages = PageRanges.Parse(pageText, count);
         }
-        return DocumentText.Read(path, pages);
+        return DocumentText.Read(path, pages, ct);
     }
 
     public sealed record PdfInfo(int Pages, string Title, string Author, string Subject, string Keywords, string Creator, string Producer,
         string PageSize, double WidthPt, double HeightPt, long Bytes, DateTimeOffset? Created);
 
-    public static PdfInfo GetInfo(string path)
+    public static PdfInfo GetInfo(string path, CancellationToken ct = default)
     {
         if (!File.Exists(path)) throw new ActionException(Strings.Format("PdfEngine_Error_CouldnTFindThe", Path.GetFileName(path)));
-        PdfCheck.Demand(path, PdfUse.Details);
+        PdfCheck.Demand(path, PdfUse.Details, ct);
         try
         {
             using var d = PigDocument.Open(path);

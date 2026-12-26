@@ -15,16 +15,24 @@ internal static class TestDataRoot
     /// <summary>This run's own folder. Made when something is first written to it.</summary>
     internal static readonly string Folder = Path.Combine(Path.GetTempPath(), "automationportal-tests", "run-" + Guid.NewGuid().ToString("N"));
 
+    /// <summary>What the tests make in the temp folder goes here, so nothing stays behind when a test fails halfway. Short: Windows limits the length of a path.</summary>
+    internal static readonly string Temp = Path.Combine(Path.GetTempPath(), "ap-tests", Guid.NewGuid().ToString("N")[..8]);
+
     [ModuleInitializer]
     internal static void Use()
     {
+        Directory.CreateDirectory(Temp);
+        foreach (var name in new[] { "TMP", "TEMP", "TMPDIR" }) Environment.SetEnvironmentVariable(name, Temp);
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA", "1");
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT", Folder);
         Environment.SetEnvironmentVariable("AUTOMATIONPORTAL_LOG", Path.Combine(Folder, "app.log"));
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
-            try { if (Directory.Exists(Folder)) Directory.Delete(Folder, recursive: true); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            foreach (var folder in new[] { Folder, Temp })
+            {
+                try { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
         };
         RemoveOldRunFolders();
     }
@@ -34,11 +42,12 @@ internal static class TestDataRoot
     {
         try
         {
-            var parent = new DirectoryInfo(Path.GetDirectoryName(Folder)!);
-            if (!parent.Exists) return;
-            foreach (var old in parent.GetDirectories("run-*"))
+            var runs = new DirectoryInfo(Path.GetDirectoryName(Folder)!);
+            var temps = new DirectoryInfo(Path.GetDirectoryName(Temp)!);
+            foreach (var old in (runs.Exists ? runs.GetDirectories("run-*") : []).Concat(temps.GetDirectories()))
             {
-                if (!Guid.TryParseExact(old.Name[4..], "N", out _) || (old.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                var ours = old.Name.StartsWith("run-", StringComparison.Ordinal) ? Guid.TryParseExact(old.Name[4..], "N", out _) : old.Name.Length == 8 && old.Name.All(char.IsAsciiHexDigit);
+                if (!ours || (old.Attributes & FileAttributes.ReparsePoint) != 0) continue;
                 if (DateTime.UtcNow - old.LastWriteTimeUtc < TimeSpan.FromDays(1)) continue;
                 try { old.Delete(recursive: true); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
@@ -55,7 +64,8 @@ public class TestDataRootTests
     {
         Assert.Equal("1", Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_NO_REAL_DATA"));
         Assert.Equal(TestDataRoot.Folder, Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_DATA_ROOT"));
-        Assert.StartsWith(Path.GetTempPath(), TestDataRoot.Folder);
+        Assert.StartsWith(TestDataRoot.Temp, Path.GetTempPath());
+        Assert.EndsWith(Path.GetFileName(TestDataRoot.Temp), Path.TrimEndingDirectorySeparator(Path.GetTempPath()));
         Assert.Equal(Path.Combine(TestDataRoot.Folder, "app.log"), Environment.GetEnvironmentVariable("AUTOMATIONPORTAL_LOG"));
     }
 }

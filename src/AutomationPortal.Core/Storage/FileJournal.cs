@@ -577,6 +577,7 @@ public sealed class RunFileJournal
     private readonly object _gate = new();
     private readonly List<FileChange> _changes = new();
     private readonly Dictionary<string, (string Path, string Sha256)?> _backups = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string> _nowAt = new(StringComparer.OrdinalIgnoreCase);
     private readonly Func<DateTimeOffset> _now;
     private bool _ended;
 
@@ -615,6 +616,11 @@ public sealed class RunFileJournal
         Add(FileChangeKind.MoveLeftSource, to, from, backupSha256: sha256);
     }
     public void Renamed(string from, string to) => Add(FileChangeKind.Renamed, to, from);
+    /// <summary>An item this run recorded at <paramref name="path"/> has another name since. <see cref="Seal"/> notes how it looks, so undo can find it.</summary>
+    public void NowAt(string path, string now)
+    {
+        lock (_gate) _nowAt[Path.GetFullPath(path)] = now;
+    }
     public void Recycled(string path) => Add(FileChangeKind.Recycled, path);
     public void Deleted(string path) => Add(FileChangeKind.Deleted, path);
     public void Changed(string path) => Add(FileChangeKind.Changed, path);
@@ -738,9 +744,11 @@ public sealed class RunFileJournal
     public void Seal()
     {
         List<string> paths;
+        Dictionary<string, string> nowAt;
         bool first;
         lock (_gate)
         {
+            nowAt = new(_nowAt, StringComparer.OrdinalIgnoreCase);
             first = !_ended;
             _ended = true;
             paths = _changes.Where(c => c.Kind is FileChangeKind.Created or FileChangeKind.MoveLeftSource or FileChangeKind.Moved or FileChangeKind.Renamed or FileChangeKind.Replaced or FileChangeKind.RecycleUnfinished)
@@ -753,7 +761,7 @@ public sealed class RunFileJournal
         }
         try
         {
-            _store.Seal(RunId, paths.Select(FileFingerprint.Of).OfType<FileFingerprint>());
+            _store.Seal(RunId, paths.Select(p => FileFingerprint.Of(p) ?? (nowAt.TryGetValue(p, out var now) ? FileFingerprint.Of(now) is { } f ? f with { Path = p } : null : null)).OfType<FileFingerprint>());
             if (first) _store.RunEnded(RunId);
             first = false;
             _store.Purge(_now());

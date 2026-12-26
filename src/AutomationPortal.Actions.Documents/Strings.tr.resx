@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>'{0}', {1} konumundan yalnızca kısmen taşındı. Orada kalan öğe sayısı: {2}. İsterseniz gerisini kendiniz geri taşıyın.</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' denetlenemeyecek kadar büyük veya karmaşık olduğu için açılmadı. Daha küçük bir PDF deneyin.</value></data>
 </root>

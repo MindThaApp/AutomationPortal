@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>'{0}' se movió desde {1} solo en parte. Elementos que se quedaron allí: {2}. Devuelve tú el resto si quieres.</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' es demasiado grande o complejo para comprobarlo, así que no se ha abierto. Prueba con un PDF más pequeño.</value></data>
 </root>

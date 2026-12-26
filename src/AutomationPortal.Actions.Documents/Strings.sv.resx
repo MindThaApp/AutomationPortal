@@ -2981,4 +2981,5 @@
   <data name="FileUndo_Message_MovedPartly" xml:space="preserve">
     <value>'{0}' flyttades bara delvis från {1}. Objekt som stannade där: {2}. Flytta tillbaka resten själv om du vill.</value>
   </data>
+  <data name="PdfCheck_Error_TooLarge" xml:space="preserve"><value>'{0}' är för stor eller för komplicerad för att kontrolleras, så den öppnades inte. Prova med en mindre PDF.</value></data>
 </root>
