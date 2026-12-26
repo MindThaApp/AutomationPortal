@@ -34,7 +34,7 @@ public static class RunUndo
             await Prompts.MessageAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_ThisRunsFileChanges2"));
             return false;
         }
-        var plan = FileUndo.Plan(run!);
+        var plan = await Task.Run(() => FileUndo.Plan(run!));   // it may read a file or add up a folder
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), RunHistoryActions.UndoConfirmText(plan), "Undo")) return false;
         IReadOnlyList<UndoOutcome> results;
         try { results = await Task.Run(() => FileUndo.Execute(run!, store)); }

@@ -104,7 +104,7 @@ public sealed class OpenAiProvider : IAiProvider
             }
             return sb.ToString();
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not (OperationCanceledException or ActionException))
         {
             throw new ActionException(Strings.Get("OpenAiProvider_Error_CouldnTReadThe"), ex);
         }

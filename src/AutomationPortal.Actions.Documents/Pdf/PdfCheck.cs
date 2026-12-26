@@ -23,7 +23,7 @@ public static class PdfCheck
 
     private const string Ready = "ready", Done = "done", InUse = "in use", Denied = "denied", TooLarge = "too large";
 
-    private enum Result { Good, Ends, InUse, Denied, TooLarge }
+    private enum Result { Good, Unchecked, Ends, InUse, Denied, TooLarge }
 
     /// <summary>Less than any thread of the app has, so a PDF that gets through here gets through there.</summary>
     private const int WorkerStack = 1024 * 1024;
@@ -39,6 +39,17 @@ public static class PdfCheck
     public static Func<ProcessStartInfo?> Worker { get; set; } = () =>
         Path.Combine(AppContext.BaseDirectory, "ap.exe") is var ap && File.Exists(ap) ? new ProcessStartInfo(ap) : null;
 
+    /// <summary>Gets one line, once, when PDFs are read without the check. For the log only: the user can't do anything with it.</summary>
+    public static Action<string>? Log { get; set; }
+
+    private static int _logged;
+
+    private static Result Unchecked(string why)
+    {
+        if (Log is { } log && Interlocked.Exchange(ref _logged, 1) == 0) log("PDFs are read without a check first: " + why);
+        return Result.Unchecked;
+    }
+
     /// <summary>Returns when the PDF can be read in the app. A file that is only damaged passes: reading it says what is wrong.</summary>
     /// <exception cref="ActionException">Reading it would end the app, or it could not be checked: nothing is known about it then.</exception>
     public static void Demand(string path, PdfUse use, CancellationToken ct = default)
@@ -47,7 +58,9 @@ public static class PdfCheck
         if (!file.Exists) return;
         var key = (file.FullName, file.Length, file.LastWriteTimeUtc, use);
         if (Known.ContainsKey(key)) return;
-        Refuse(Check(file.FullName, null, use, ct), file.Name);
+        var result = Check(file.FullName, null, use, ct);
+        Refuse(result, file.Name);
+        if (result != Result.Good) return;
         if (Known.Count >= MaxKnown) Known.Clear();
         Known[key] = true;
     }
@@ -59,7 +72,7 @@ public static class PdfCheck
     {
         var text = result switch
         {
-            Result.Good => null,
+            Result.Good or Result.Unchecked => null,
             Result.InUse => "DocumentText_Error_CouldnTOpenClose",
             Result.Denied => "DocumentText_Error_AutomationPortalIsnT",
             Result.TooLarge => "PdfCheck_Error_TooLarge",
@@ -71,7 +84,7 @@ public static class PdfCheck
     private static Result Check(string path, byte[]? data, PdfUse use, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        if (Worker() is not { } start) return Result.Good;
+        if (Worker() is not { } start) return Unchecked("ap.exe is not next to the app.");
         start.UseShellExecute = false;
         start.CreateNoWindow = true;
         start.RedirectStandardInput = start.RedirectStandardOutput = start.RedirectStandardError = true;
@@ -79,7 +92,7 @@ public static class PdfCheck
 
         using var process = new Process { StartInfo = start };
         try { process.Start(); }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException) { return Result.Good; }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException) { return Unchecked(ex.Message); }
 
         var output = process.StandardOutput.ReadToEndAsync();
         var errors = process.StandardError.ReadToEndAsync();   // a crash writes a lot there; left unread, it would block
@@ -102,16 +115,16 @@ public static class PdfCheck
         }
         ct.ThrowIfCancellationRequested();
         if (!ended) return Result.TooLarge;
-        // A process that did not even get as far as "ready" says nothing about the file.
-        return output.Result.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) switch
+        var said = output.Result.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        return said switch
         {
-            [] => Result.Good,
             [.., Done] => Result.Good,
             [.., InUse] => Result.InUse,
             [.., Denied] => Result.Denied,
             [.., TooLarge] => Result.TooLarge,
-            [.., Ready] => Result.Ends,
-            _ => Result.Good,
+            _ when said.Contains(Ready) => Result.Ends,
+            // A process that did not even get as far as "ready" says nothing about the file.
+            _ => Unchecked("the check ended before it began."),
         };
 
         void Kill()
@@ -176,6 +189,7 @@ public static class PdfCheck
             stdin.CopyTo(all);
             return all.ToArray();
         }
+        if (new FileInfo(path) is { Exists: true } file && file.Length > Array.MaxLength) throw new OutOfMemoryException();   // more than one array holds
         return File.ReadAllBytes(path);
     }
 

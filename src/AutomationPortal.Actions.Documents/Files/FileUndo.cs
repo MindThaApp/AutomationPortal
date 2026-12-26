@@ -51,9 +51,10 @@ public static class FileUndo
         {
             var name = Name(target) + Transfer.KeptSuffix;
             var (stem, ext) = (Path.GetFileNameWithoutExtension(name), Path.GetExtension(name));   // as OutputTarget.UniquePath takes it apart
-            var taken = others.SelectMany(o => new[] { o.Path, o.From, o.From + Transfer.KeptSuffix }).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var theirs = others.Select(o => o.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var maybeTheirs = others.SelectMany(o => new[] { o.From, o.From + Transfer.KeptSuffix }).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var same = Directory.EnumerateFileSystemEntries(Dir(target)!)
-                .Where(p => string.Equals(Name(p), name, StringComparison.OrdinalIgnoreCase) || (Numbered(Name(p), stem, ext) && !taken.Contains(p)))
+                .Where(p => !theirs.Contains(p) && (string.Equals(Name(p), name, StringComparison.OrdinalIgnoreCase) || (Numbered(Name(p), stem, ext) && !maybeTheirs.Contains(p))))
                 .Where(fp.Matches).Take(2).ToList();
             return same.Count == 1 ? same[0] : null;
         }

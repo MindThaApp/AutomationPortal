@@ -55,6 +55,7 @@ public sealed partial class AppHost
 
     private void SubscribeDiagnostics()
     {
+        AutomationPortal.Actions.Documents.PdfCheck.Log = AppLog.Write;
         StoreDiagnostics.Error += (message, ex) =>
         {
             AppLog.Write("Storage: " + message + (ex is null ? "" : " " + ex.Message));

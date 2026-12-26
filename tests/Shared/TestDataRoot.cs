@@ -44,7 +44,7 @@ internal static class TestDataRoot
         {
             var runs = new DirectoryInfo(Path.GetDirectoryName(Folder)!);
             var temps = new DirectoryInfo(Path.GetDirectoryName(Temp)!);
-            foreach (var old in (runs.Exists ? runs.GetDirectories("run-*") : []).Concat(temps.GetDirectories()))
+            foreach (var old in (runs.Exists ? runs.GetDirectories("run-*") : []).Concat(temps.Attributes.HasFlag(FileAttributes.ReparsePoint) ? [] : temps.GetDirectories()))
             {
                 var ours = old.Name.StartsWith("run-", StringComparison.Ordinal) ? Guid.TryParseExact(old.Name[4..], "N", out _) : old.Name.Length == 8 && old.Name.All(char.IsAsciiHexDigit);
                 if (!ours || (old.Attributes & FileAttributes.ReparsePoint) != 0) continue;

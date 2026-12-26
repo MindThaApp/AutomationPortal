@@ -12,13 +12,14 @@ public sealed class PdfCheckTests : IDisposable
     private readonly Func<ProcessStartInfo?> _before = PdfCheck.Worker;
     private readonly TimeSpan _limit = PdfCheck.Limit;
     private int _started;
-    private bool _hangs;
+    private bool _hangs, _noise;
 
     public PdfCheckTests() => PdfCheck.Worker = () =>
     {
         Interlocked.Increment(ref _started);
         var start = Host();
         if (_hangs) start.Environment["PDF_CHECK_HANGS"] = "1";
+        if (_noise) start.Environment["PDF_CHECK_NOISE"] = "1";
         return start;
     };
 
@@ -33,6 +34,7 @@ public sealed class PdfCheckTests : IDisposable
     {
         PdfCheck.Worker = _before;
         PdfCheck.Limit = _limit;
+        PdfCheck.Log = null;
         Directory.Delete(_folder, recursive: true);
     }
 
@@ -160,6 +162,13 @@ public sealed class PdfCheckTests : IDisposable
     }
 
     [Fact]
+    public void A_check_that_ends_early_is_not_good_whatever_else_was_written()
+    {
+        _noise = true;
+        Assert.Throws<ActionException>(() => PdfEngine.PageCount(Good("good.pdf")));
+    }
+
+    [Fact]
     public void A_check_that_takes_too_long_says_so_and_not_that_the_file_is_damaged()
     {
         _hangs = true;
@@ -213,10 +222,13 @@ public sealed class PdfCheckTests : IDisposable
     public void Without_a_process_to_check_with_a_good_pdf_still_opens()
     {
         var path = Good("good.pdf");
+        var log = new List<string>();
+        PdfCheck.Log = log.Add;
         PdfCheck.Worker = () => null;
         Assert.Equal(2, PdfEngine.PageCount(path));
         PdfCheck.Worker = () => new ProcessStartInfo(Path.Combine(_folder, "missing.exe"));
         Assert.Equal(2, PdfEngine.GetInfo(path).Pages);
+        Assert.Single(log);
     }
 
     [Fact]
@@ -228,7 +240,13 @@ public sealed class PdfCheckTests : IDisposable
             start.ArgumentList.Add(Path.Combine(_folder, "missing.dll"));
             return start;
         };
-        Assert.Equal(2, PdfEngine.PageCount(Good("good.pdf")));
+        var path = Good("good.pdf");
+        Assert.Equal(2, PdfEngine.PageCount(path));
+
+        // It was not checked, so it is not known as good either.
+        PdfCheck.Worker = () => { _started++; return Host(); };
+        Assert.Equal(2, PdfEngine.PageCount(path));
+        Assert.Equal(1, _started);
     }
 }
 

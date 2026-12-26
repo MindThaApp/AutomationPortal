@@ -477,6 +477,31 @@ public class RecycleRecordTests
         Assert.Equal([second + " (replaced)"], Now());
     }
 
+    /// <summary>One run replaced a.txt twice, both old ones the same. The first was kept; the second went to the bin after all.</summary>
+    [Fact]
+    public void UndoDoesNotTakeAnEarlierOldFileForALaterOne()
+    {
+        using var d = new TempDir();
+        var when = DateTime.UtcNow.AddDays(-1);
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        var target = d.File("out/a.txt", "same");
+        File.SetLastWriteTimeUtc(target, when);
+        File.Move(target, target + " (replaced)");
+        j.Renamed(target, target + " (replaced)");
+        d.File("out/a.txt", "same");
+        File.SetLastWriteTimeUtc(target, when);
+        var aside = Transfer.MoveAside(target, store);
+        j.RecycleUnfinished(aside, target);
+        j.Seal();
+        ReplacedItems.Abandon(aside);
+        File.Delete(aside);
+
+        var steps = FileUndo.Plan(store.Read("run1")!, _ => true);
+        Assert.Equal(aside, Assert.Single(steps, s => s.Change.Kind == FileChangeKind.RecycleUnfinished).Change.Path);
+        Assert.Single(steps, s => s.Automatic);
+    }
+
     [Fact]
     public void UndoFindsAnOldFileThatGotItsNewNameDuringTheSameRun()
     {

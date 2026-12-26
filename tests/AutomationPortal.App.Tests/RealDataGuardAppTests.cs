@@ -35,5 +35,5 @@ public class RealDataGuardAppTests
     public void The_store_marker_without_a_folder_throws() => Assert.Throws<RealDataAccessException>(() => new StoreLicensing());
 
     [Fact]
-    public void The_app_log_is_in_the_temp_folder() => Assert.StartsWith(Path.GetTempPath(), AppLog.FilePath);
+    public void The_app_log_is_in_the_temp_folder() => Assert.StartsWith(AutomationPortal.TestSupport.TestDataRoot.Folder, AppLog.FilePath);
 }
