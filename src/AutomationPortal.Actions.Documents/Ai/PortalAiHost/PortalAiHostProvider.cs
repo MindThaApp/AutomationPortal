@@ -17,8 +17,8 @@ public sealed class PortalAiHostProvider : IAiProvider
     private readonly AiProviderContext _ctx;
     private readonly PortalAiHostDiscovery _discovery;
 
-    /// <summary>Called when the host says the token is gone, so the owner of the secret store can delete it.</summary>
-    public Action? OnTokenRejected { get; set; }
+    /// <summary>Called when the host says the token is gone, so the owner of the secret store can delete it. It returns false when a newer one is saved.</summary>
+    public Func<bool>? OnTokenRejected { get; set; }
 
     public PortalAiHostProvider(AiProviderContext context, PortalAiHostDiscovery? discovery = null)
     {
@@ -97,8 +97,9 @@ public sealed class PortalAiHostProvider : IAiProvider
         catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException) { }
         if (cre.Status == 401 && PortalAiHostSession.IsTokenRejection(code))
         {
-            PortalAiHostSession.RejectToken(OnTokenRejected);
-            return new ActionException(PortalAiHostStatus.AccessRemovedMessage, cre);
+            return new ActionException(PortalAiHostSession.RejectToken(OnTokenRejected)
+                ? PortalAiHostStatus.AccessRemovedMessage
+                : Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn2"), cre);
         }
         return code switch
         {

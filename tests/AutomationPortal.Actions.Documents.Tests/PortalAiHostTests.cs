@@ -296,6 +296,56 @@ public sealed class PortalAiHostTests : IDisposable
         finally { if (Directory.Exists(dir)) Directory.Delete(dir, true); }
     }
 
+    /// <summary>Access was given again while the host was still answering for the old token.</summary>
+    [Fact]
+    public async Task ALateRefusalOfAnOldTokenKeepsTheNewOne()
+    {
+        InMemorySecretStore saved = null!;
+        var (session, secrets, h) = Session(r =>
+        {
+            if (r.RequestUri!.AbsolutePath == "/host/ping") return Ping();
+            if (r.Headers.Authorization?.Parameter != "pah_old") return StubHandler.Json(Caps);
+            saved.Set(PortalAiHostSession.TokenName, "pah_new");
+            return StubHandler.Json(Err("token_revoked"), HttpStatusCode.Unauthorized);
+        });
+        saved = secrets;
+        secrets.Set(PortalAiHostSession.TokenName, "pah_old");
+
+        var state = await session.GetStateAsync();
+
+        Assert.Equal("pah_new", secrets.Get(PortalAiHostSession.TokenName));
+        Assert.True(state.IsReady);
+        Assert.Null(PortalAiHostStatus.AccessRemoved);
+    }
+
+    [Fact]
+    public async Task ALateRefusalOfARequestKeepsTheNewToken()
+    {
+        var secrets = new InMemorySecretStore();
+        var h = new StubHandler
+        {
+            Respond = r =>
+            {
+                if (r.RequestUri!.AbsolutePath == "/host/ping") return Ping();
+                if (r.RequestUri!.AbsolutePath == "/host/capabilities") return StubHandler.Json(Caps);
+                secrets.Set(PortalAiHostSession.TokenName, "pah_new");
+                return StubHandler.Json(Err("token_revoked"), HttpStatusCode.Unauthorized);
+            },
+        };
+        var dir = Path.Combine(Path.GetTempPath(), "ap-store-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var store = new AiProviderStore(Path.Combine(dir, "ai-providers.json"), secrets, hostHttp: () => new HttpClient(h));
+            store.SetKey(AiProviderIds.PortalAiHost, "pah_old");
+            var ex = await Assert.ThrowsAsync<ActionException>(() => store.Create(AiProviderIds.PortalAiHost)
+                .CompleteAsync("", new AiRequest("sys", new AiPart[] { new AiPart.Text("hi") }, AiEffort.None, AiShape.Text), default));
+
+            Assert.NotEqual(PortalAiHostStatus.AccessRemovedMessage, ex.Message);
+            Assert.Equal("pah_new", secrets.Get(PortalAiHostSession.TokenName));
+        }
+        finally { if (Directory.Exists(dir)) Directory.Delete(dir, true); }
+    }
+
     // ---- provider ----------------------------------------------------------------------------------
 
     private static AiProviderContext Context(HttpClient http, string? key) =>

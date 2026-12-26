@@ -104,20 +104,39 @@ public sealed class PortalAiHostSession
         catch (LibraryException ex) { problem = ex.Message; return false; }
     }
 
-    public Task<PortalAiHostState> GetStateAsync(CancellationToken ct = default)
+    public async Task<PortalAiHostState> GetStateAsync(CancellationToken ct = default)
     {
         TryToken(out var token, out var problem);
         // Without a token the next step is asking for one, and that is no use while it couldn't be saved.
         if (string.IsNullOrWhiteSpace(token)) problem ??= _secrets.LoadError;
-        if (problem is null) return EvaluateAsync(_http, _discovery, token, RemoveToken, ct);
+        if (problem is null)
+        {
+            var newer = false;
+            var state = await EvaluateAsync(_http, _discovery, token, () => !(newer = !RemoveRefused(_secrets, token)), ct);
+            if (!newer || !TryToken(out var now, out problem)) return state;
+            // Access was given again while the old token was being refused: the answer is about the new one.
+            return await EvaluateAsync(_http, _discovery, now, () => RemoveRefused(_secrets, now), ct);
+        }
         PortalAiHostStatus.SetReady(false);
-        return Task.FromResult(new PortalAiHostState(PortalAiHostPhase.KeysUnreadable, problem));
+        return new PortalAiHostState(PortalAiHostPhase.KeysUnreadable, problem);
     }
 
-    private void RemoveToken() => _secrets.Remove(TokenName);
+    private static readonly Lock TokenGate = new();
+
+    /// <summary>Deletes the saved token if it is still <paramref name="refused"/>. False: another one was saved meanwhile, and it stays.</summary>
+    internal static bool RemoveRefused(ISecretStore secrets, string? refused)
+    {
+        lock (TokenGate)
+        {
+            var saved = secrets.Get(TokenName);
+            if (!string.IsNullOrWhiteSpace(saved) && !string.Equals(saved.Trim(), refused?.Trim(), StringComparison.Ordinal)) return false;
+            secrets.Remove(TokenName);
+            return true;
+        }
+    }
 
     /// <summary>Looks at the host and says, in plain words, what is missing before it can answer. Only reads.</summary>
-    public static async Task<PortalAiHostState> EvaluateAsync(HttpClient http, PortalAiHostDiscovery discovery, string? token, Action? removeToken, CancellationToken ct)
+    public static async Task<PortalAiHostState> EvaluateAsync(HttpClient http, PortalAiHostDiscovery discovery, string? token, Func<bool>? removeToken, CancellationToken ct)
     {
         var endpoint = await discovery.DiscoverAsync(ct);
         if (endpoint is null)
@@ -148,7 +167,8 @@ public sealed class PortalAiHostSession
         }
         if (reply.Status == 401 && IsTokenRejection(reply.ErrorCode))
         {
-            RejectToken(removeToken);
+            if (!RejectToken(removeToken))
+                return new PortalAiHostState(PortalAiHostPhase.NotAnswering, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn2"), Endpoint: endpoint);
             return new PortalAiHostState(PortalAiHostPhase.AccessRemoved, PortalAiHostStatus.AccessRemovedMessage, Endpoint: endpoint);
         }
         if (!reply.Ok)
@@ -178,12 +198,16 @@ public sealed class PortalAiHostSession
 
     public static bool IsTokenRejection(string? code) => code is "token_revoked" or "token_invalid";
 
-    /// <summary>The host no longer accepts the token: delete it and remember, for this run, to tell the user.</summary>
-    public static void RejectToken(Action? removeToken)
+    /// <summary>
+    /// The host no longer accepts the token: delete it and remember, for this run, to tell the user. False when
+    /// <paramref name="removeToken"/> says that a newer token is saved: then access isn't gone.
+    /// </summary>
+    public static bool RejectToken(Func<bool>? removeToken)
     {
-        try { removeToken?.Invoke(); }
+        try { if (removeToken?.Invoke() == false) return false; }
         catch (LibraryException) { /* secrets.dat can't be changed just now (the store says why); the access is gone either way */ }
         PortalAiHostStatus.SetRemoved(PortalAiHostStatus.AccessRemovedMessage);
+        return true;
     }
 
     /// <summary>
@@ -230,7 +254,7 @@ public sealed class PortalAiHostSession
                 switch (status)
                 {
                     case "approved" when !string.IsNullOrWhiteSpace(token):
-                        _secrets.Set(TokenName, token!);
+                        lock (TokenGate) _secrets.Set(TokenName, token!);
                         PortalAiHostStatus.SetRemoved(null);
                         return new(PortalAiHostAccessOutcome.Approved, Strings.Get("PortalAiHostSession_Message_Allowed"));
                     case "denied": return new(PortalAiHostAccessOutcome.Denied, Strings.Get("PortalAiHostSession_Message_YouSaidNoIn2"));

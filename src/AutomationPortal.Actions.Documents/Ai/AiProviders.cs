@@ -294,8 +294,9 @@ public sealed class AiProviderStore
 
     public IAiProvider Create(string id)
     {
-        var provider = AiProviderRegistry.Create(ContextFor(id));
-        if (provider is PortalAiHostProvider host) host.OnTokenRejected = () => SetKey(AiProviderIds.PortalAiHost, null);
+        var context = ContextFor(id);
+        var provider = AiProviderRegistry.Create(context);
+        if (provider is PortalAiHostProvider host) host.OnTokenRejected = () => PortalAiHostSession.RemoveRefused(_secrets, context.Key);
         return provider;
     }
 
