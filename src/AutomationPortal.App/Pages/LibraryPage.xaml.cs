@@ -271,11 +271,9 @@ public partial class LibraryPage : UserControl, IAppPage
         System.Windows.Automation.AutomationProperties.SetName(UpgradeButton, model.UpgradeButtonLabel);
         System.Windows.Automation.AutomationProperties.SetHelpText(UpgradeButton, model.UpgradeButtonTooltip);
 
-        NewButton.IsEnabled = model.CanCreateShortcut;
+        var createOff = model.CanCreateShortcut ? null : model.CreateDisabledTooltip ?? "";
+        ReadOnlyUi.Set(NewButton, createOff, Strings.Get("LibraryPage_CreateANewShortcut_Tip"));
         NewButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.NewShortcut ? ControlAppearance.Primary : ControlAppearance.Secondary;
-        var newTip = model.CanCreateShortcut ? Strings.Get("LibraryPage_CreateANewShortcut_Tip") : model.CreateDisabledTooltip ?? Strings.Get("LibraryPage_CreateANewShortcut_Tip");
-        NewButton.ToolTip = newTip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(NewButton, newTip);
 
         TileList.Visibility = model.ShowTileList ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -352,15 +350,10 @@ public partial class LibraryPage : UserControl, IAppPage
         EmptyGalleryButton.Visibility = Visibility.Visible;
         EmptyGalleryButton.Appearance = model.PrimaryAction == LibraryPrimaryAction.BrowseGallery ? ControlAppearance.Primary : ControlAppearance.Secondary;
         EmptyCreateButton.Visibility = Visibility.Visible;
-        EmptyCreateButton.IsEnabled = model.CanCreateShortcut;
-        var createTip = model.CanCreateShortcut ? Strings.Get("LibraryPage_CreateANewShortcut_Tip2") : model.CreateDisabledTooltip ?? Strings.Get("LibraryPage_CreateANewShortcut_Tip2");
-        EmptyCreateButton.ToolTip = createTip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(EmptyCreateButton, createTip);
+        var createOff = model.CanCreateShortcut ? null : model.CreateDisabledTooltip ?? "";
+        ReadOnlyUi.Set(EmptyCreateButton, createOff, Strings.Get("LibraryPage_CreateANewShortcut_Tip2"));
         EmptyDescribeButton.Visibility = Visibility.Visible;
-        EmptyDescribeButton.IsEnabled = model.CanCreateShortcut;
-        var describeTip = model.CanCreateShortcut ? Strings.Get("LibraryPage_SayWhatYouWant_Tip") : model.CreateDisabledTooltip ?? Strings.Get("LibraryPage_SayWhatYouWant_Tip");
-        EmptyDescribeButton.ToolTip = describeTip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(EmptyDescribeButton, describeTip);
+        ReadOnlyUi.Set(EmptyDescribeButton, createOff, Strings.Get("LibraryPage_SayWhatYouWant_Tip"));
 
         switch (model.State)
         {

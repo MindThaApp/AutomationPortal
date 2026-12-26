@@ -124,16 +124,12 @@ public partial class QuickPanelWindow : LightDismissWindow
         TileList.Visibility = model.ShowTileList ? Visibility.Visible : Visibility.Collapsed;
         EmptyState.Visibility = model.ShowEmptyState ? Visibility.Visible : Visibility.Collapsed;
 
-        QuickRunButton.IsEnabled = model.CanQuickRun;
-        QuickRunButton.ToolTip = model.QuickRunTooltip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(QuickRunButton, model.QuickRunTooltip);
+        ReadOnlyUi.Set(QuickRunButton, model.CanQuickRun ? null : model.QuickRunTooltip, model.QuickRunTooltip);
 
-        PauseButton.IsEnabled = model.CanPauseAutomations;
+        ReadOnlyUi.Set(PauseButton, model.CanPauseAutomations ? null : model.PauseButtonTooltip, model.PauseButtonTooltip);
         PauseButton.Content = model.PauseButtonLabel;
         System.Windows.Automation.AutomationProperties.SetName(PauseButton, model.PauseButtonLabel);
         PauseButton.Icon = new SymbolIcon(model.PauseButtonShowsResume ? SymbolRegular.Play24 : SymbolRegular.Pause24);
-        PauseButton.ToolTip = model.PauseButtonTooltip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(PauseButton, model.PauseButtonTooltip);
 
         OpenMainButton.Appearance = model.PrimaryAction == QuickPanelPrimaryAction.OpenLibrary
             ? ControlAppearance.Primary : ControlAppearance.Secondary;

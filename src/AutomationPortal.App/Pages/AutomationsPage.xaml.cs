@@ -151,10 +151,8 @@ public partial class AutomationsPage : UserControl, IAppPage
         _loading = true;
         SubtitleText.Text = model.StatusLine;
         PauseToggle.Visibility = model.ShowPauseToggle ? Visibility.Visible : Visibility.Collapsed;
-        PauseToggle.IsEnabled = model.PauseToggleEnabled;
+        ReadOnlyUi.Set(PauseToggle, model.PauseToggleEnabled ? null : model.PauseToggleTooltip, model.PauseToggleTooltip);
         PauseToggle.IsChecked = model.PauseToggleChecked;
-        PauseToggle.ToolTip = model.PauseToggleTooltip;
-        System.Windows.Automation.AutomationProperties.SetHelpText(PauseToggle, model.PauseToggleTooltip);
         NewAutomationButton.Appearance = model.NewAutomationIsPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary;
         ReadOnlyUi.Set(NewAutomationButton, model.CanChange ? null : model.StatusLine, Strings.Get("AutomationsPage_NewAutomation_Tip"));
         StatusBannerActionButton.Visibility = model.PrimaryAction == AutomationsPrimaryAction.None ? Visibility.Collapsed : Visibility.Visible;
