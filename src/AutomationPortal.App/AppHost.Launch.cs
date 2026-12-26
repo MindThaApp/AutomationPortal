@@ -74,30 +74,32 @@ public sealed partial class AppHost
     internal bool SettingsStuck { get; private set; }
 
     /// <summary>Looks for the library folder again and, when it was the settings that couldn't be read, reads those first. Not on the UI thread: a locked file takes a moment.</summary>
-    internal void LookForLibraryAgain(bool byPerson)
+    /// <returns>Why nothing could be done about it, when that isn't what the page says already; else null.</returns>
+    internal string? LookForLibraryAgain(bool byPerson)
     {
         lock (_lookGate)
         {
-            if (IsExiting) return;
-            if (Paths.SettingsProblem == SettingsLoadProblem.None) { LibraryStore.Reload(); return; }
+            if (IsExiting) return null;
+            if (Paths.SettingsProblem == SettingsLoadProblem.None) { LibraryStore.Reload(); return null; }
             _settingsStore.TryAgain();
             switch (Logic.LibraryStart.After(Paths, _basePaths.ForSettings(_settingsStore.Current, ranBefore: true), byPerson, _args))
             {
                 case Logic.LibraryStart.Next.UseLibrary: LibraryStore.SettingsWereRead(); break;
                 // Everything was built around the wrong folder. Nothing was opened, so there is nothing to lose.
                 // With settings.json gone and what is known not saved yet, the new copy would take it for a first start.
-                case Logic.LibraryStart.Next.Restart when !_settingsStore.NextStartFindsSettings(): return;
+                case Logic.LibraryStart.Next.Restart when !_settingsStore.NextStartFindsSettings(): return Strings.Get("SettingsPage_File_CantSave");
                 case Logic.LibraryStart.Next.Restart: Dispatcher.BeginInvoke(() => { if (!IsExiting) Restart(automatic: !byPerson); }); break;
                 default:
                     // Readable by now, with the one automatic restart used up: "Try again" is all it takes.
-                    if (_settingsStore.Current.LibraryUnknown != Paths.SettingsProblem) return;
-                    if (SettingsStuck || !(byPerson || Environment.TickCount64 - _settingsSince > 60_000)) return;
+                    if (_settingsStore.Current.LibraryUnknown != Paths.SettingsProblem) return null;
+                    if (SettingsStuck || !(byPerson || Environment.TickCount64 - _settingsSince > 60_000)) return null;
                     SettingsStuck = true;
                     LibraryStore.Reload();   // the page looks again and says what else can be done
-                    return;
+                    return null;
             }
             _settingsTimer?.Dispose();
             _settingsTimer = null;
+            return null;
         }
     }
 

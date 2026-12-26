@@ -406,8 +406,8 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private async void OnMissingRetry(object sender, RoutedEventArgs e)
     {
-        await Task.Run(() => _host.LookForLibraryAgain(byPerson: true));
-        if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "", null, null);
+        var problem = await Task.Run(() => _host.LookForLibraryAgain(byPerson: true));
+        if (_host.LibraryStore.IsLibraryMissing) ShowBar(BarLook.Problem, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), problem ?? _host.Library.WhyReadOnly(LibraryChange.Shortcuts) ?? "", null, null);
     }
 
     private async void OnMissingUseAnyway(object sender, RoutedEventArgs e) => await LibraryRecovery.UseAnywayAsync(_host, Main);

@@ -91,14 +91,14 @@ public static class ReplacedItems
             var folder = new DirectoryInfo(store.Folder);
             if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) return told;
             foreach (var file in folder.GetFiles(Prefix + "*" + Extension))
-                if (RecoverOne(file.FullName, renamed) is { } text) told.Add(text);
+                if (RecoverOne(store, file.FullName, renamed) is { } text) told.Add(text);
             told.AddRange(PartCopies.Name(folder));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         return told;
     }
 
-    private static string? RecoverOne(string notePath, Action<string, string>? renamed)
+    private static string? RecoverOne(FileJournal store, string notePath, Action<string, string>? renamed)
     {
         string? text = null;
         var finished = false;
@@ -119,6 +119,7 @@ public static class ReplacedItems
                     var where = Transfer.RestoreAside(note.Aside, note.Target, dir);
                     finished = where != note.Aside;
                     if (finished && where is not null) renamed?.Invoke(note.Aside, where);
+                    if (finished) NoteNewPlace(store, note.Aside, where ?? note.Target);
                     text = where is null ? Strings.Format("Transfer_Message_InterruptedPutBack", name, dir)
                         : finished ? Strings.Format("Transfer_Message_InterruptedKept", name, dir, where)
                         : note.Told ? null
@@ -132,6 +133,13 @@ public static class ReplacedItems
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ActionException) { }
         return text;
+    }
+
+    // Only the text of undo depends on it, so a journal that can't be written is no reason to stop the repair.
+    private static void NoteNewPlace(FileJournal store, string aside, string now)
+    {
+        try { store.NoteNewPlace(aside, now); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>True when the drive an item was on is there, so an item that can't be found is really gone.</summary>

@@ -521,6 +521,78 @@ public class RecycleRecordTests
         Assert.Equal(target + " (replaced)", step.Change.Path);
     }
 
+    /// <summary>The run that crashed never finished its record; the next start gives the old file a name, and undo has to know it.</summary>
+    [Theory]
+    [InlineData(FileChangeKind.RecycleUnfinished)]
+    [InlineData(FileChangeKind.Renamed)]   // giving it its name back failed before the run crashed
+    public void UndoOfACrashedRunNamesTheOldFileAsItIsCalledNow(FileChangeKind kind)
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var aside = Transfer.MoveAside(target, store);
+        d.File("out/a.txt", "new");
+        // As the crashed run left it: the change is there, the end of the run isn't.
+        store.Append("crashed", new FileChange { Kind = kind, Path = aside, From = target });
+        var journal = Path.Combine(store.Folder, "crashed.jsonl");
+        var written = DateTime.UtcNow.AddDays(-2);
+        File.SetLastWriteTimeUtc(journal, written);
+        store.Append("other", new FileChange { Kind = FileChangeKind.Created, Path = d.File("out/b.txt", "b") });
+        var other = File.ReadAllText(Path.Combine(store.Folder, "other.jsonl"));
+        ReplacedItems.End(aside);
+
+        var next = new RunFileJournal(store, "next");
+        Assert.Single(ReplacedItems.Recover(next.Store, next.NowAt));
+
+        var run = store.Read("crashed")!;
+        Assert.Null(run.Final);
+        Assert.Equal(written, File.GetLastWriteTimeUtc(journal), TimeSpan.FromSeconds(1));   // still as old, so it isn't kept longer than other runs
+        var step = Assert.Single(FileUndo.Plan(run, _ => true));
+        Assert.Equal(target + " (replaced)", step.Change.Path);
+        Assert.DoesNotContain(Path.GetFileName(aside), step.Description);
+        Assert.Equal(other, File.ReadAllText(Path.Combine(store.Folder, "other.jsonl")));
+
+        // Not knowing how the file looked at the end, undo still leaves it alone.
+        Assert.False(Assert.Single(FileUndo.Execute(run, store, _ => throw new InvalidOperationException("nothing is sent away"))).Done);
+        Assert.Equal("old", File.ReadAllText(target + " (replaced)"));
+        Assert.Equal("new", File.ReadAllText(target));
+    }
+
+    /// <summary>A line about the new name that came next to the run's own last line doesn't break what that one says.</summary>
+    [Fact]
+    public void ANewNameInTheRecordOfAFinishedRunStillLetsUndoFindTheOldFile()
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var aside = Transfer.MoveAside(target, store);
+        d.File("out/a.txt", "new");
+        store.Append("run1", new FileChange { Kind = FileChangeKind.RecycleUnfinished, Path = aside, From = target });
+        var looks = FileFingerprint.Of(aside)!;
+        ReplacedItems.End(aside);
+        Assert.Single(ReplacedItems.Recover(store));
+        store.Seal("run1", [looks]);
+
+        var step = Assert.Single(FileUndo.Plan(store.Read("run1")!, _ => true));
+        Assert.True(step.Automatic);
+        Assert.Equal(target + " (replaced)", step.Change.Path);
+    }
+
+    [Fact]
+    public void UndoOfACrashedRunSaysNothingAboutAnOldFileThatHasItsOwnNameBack()
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var aside = Transfer.MoveAside(target, store);
+        store.Append("crashed", new FileChange { Kind = FileChangeKind.RecycleUnfinished, Path = aside, From = target });
+        ReplacedItems.End(aside);
+
+        Assert.Single(ReplacedItems.Recover(store));
+        Assert.Equal("old", File.ReadAllText(target));
+        Assert.Empty(store.Read("crashed")!.Changes);
+    }
+
     [Fact]
     public void AnOldFileOnADriveThatHasGoneAwayKeepsItsNote()
     {

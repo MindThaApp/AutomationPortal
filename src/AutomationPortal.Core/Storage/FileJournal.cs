@@ -200,6 +200,13 @@ public sealed class FileJournal
         public DateTimeOffset? UndoneAt { get; set; }
         public UndoClaim? Undoing { get; set; }
         public DateTimeOffset? UndoStopped { get; set; }
+        public NewPlace? NowAt { get; set; }
+    }
+
+    private sealed class NewPlace
+    {
+        public string Path { get; set; } = "";
+        public string Now { get; set; } = "";
     }
 
     private sealed class UndoClaim
@@ -235,6 +242,32 @@ public sealed class FileJournal
     public void Append(string runId, FileChange change) => Write(runId, new Line { Change = change });
     public void Seal(string runId, IEnumerable<FileFingerprint> final) => Write(runId, new Line { Final = final.ToList() });
     public void MarkUndone(string runId, DateTimeOffset when) => Write(runId, new Line { UndoneAt = when });
+
+    /// <summary>
+    /// A replaced item that a run left at <paramref name="path"/> is at <paramref name="now"/> since. Noted for every run that never
+    /// finished and recorded it there, so undo names the item as it is called now. A run that is still going notes it itself
+    /// (<see cref="RunFileJournal.NowAt"/>), and a finished one is found by how the item looks.
+    /// </summary>
+    public void NoteNewPlace(string path, string now)
+    {
+        if (!Directory.Exists(Folder)) return;
+        foreach (var file in Directory.GetFiles(Folder, "*.jsonl"))
+        {
+            var id = Path.GetFileNameWithoutExtension(file);
+            // One journal that can't be written doesn't keep the others from being told.
+            try
+            {
+                if (!IdRx.IsMatch(id) || IsActive(id) || Read(id) is not { Final: null } run || !run.Changes.Any(c => IsLeftAt(c, path))) continue;
+                var written = File.GetLastWriteTimeUtc(file);
+                Write(id, new Line { NowAt = new NewPlace { Path = path, Now = now } });
+                File.SetLastWriteTimeUtc(file, written);   // the run is as old as it was: this decides which journals are kept
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { StoreDiagnostics.Report("Couldn't note where a replaced file is now: " + ex.Message, ex); }
+        }
+    }
+
+    private static bool IsLeftAt(FileChange c, string path) =>
+        c.Kind is FileChangeKind.RecycleUnfinished or FileChangeKind.Renamed && c.From is not null && string.Equals(c.Path, path, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Writes the run's first line if it has no journal yet, so its backup folder never exists without one.</summary>
     public void Start(string runId, DateTimeOffset at)
@@ -304,6 +337,7 @@ public sealed class FileJournal
         Dictionary<string, FileFingerprint>? final = null;
         DateTimeOffset? undone = null, stopped = null;
         UndoClaim? claim = null;
+        var places = new List<NewPlace>();
         foreach (var text in lines)
         {
             if (string.IsNullOrWhiteSpace(text)) continue;
@@ -312,12 +346,24 @@ public sealed class FileJournal
             catch (Exception ex) when (ex is JsonException or NotSupportedException or ArgumentException or InvalidOperationException) { continue; }
             if (l is null) continue;
             if (l.Change is { } c && !string.IsNullOrEmpty(c.Path)) changes.Add(c);
+            if (l.NowAt is { Path.Length: > 0, Now.Length: > 0 } place) places.Add(place);
             if (l.Final is { } f)
                 final = f.Where(x => x is not null && !string.IsNullOrEmpty(x.Path))
                     .GroupBy(x => x.Path, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Last(), StringComparer.OrdinalIgnoreCase);
             if (l.UndoneAt is { } u) undone = u;
             if (l.Undoing is { } claimed) claim = claimed;
             if (l.UndoStopped is { } s) stopped = s;
+        }
+        foreach (var place in places)
+        {
+            // Only another name in the same folder is taken from the line. A run that did finish knows the item by its old path, and undo finds it by how it looks.
+            if (final?.ContainsKey(place.Path) == true || !string.Equals(Path.GetDirectoryName(place.Path), Path.GetDirectoryName(place.Now), StringComparison.OrdinalIgnoreCase)) continue;
+            for (var i = changes.Count - 1; i >= 0; i--)
+            {
+                if (!IsLeftAt(changes[i], place.Path)) continue;
+                if (string.Equals(changes[i].From, place.Now, StringComparison.OrdinalIgnoreCase)) changes.RemoveAt(i);   // its own name is back: nothing left to undo
+                else changes[i] = changes[i] with { Path = place.Now };
+            }
         }
         return (new JournaledRun { RunId = runId, Changes = changes, Final = final, UndoneAt = undone }, claim, stopped);
     }
