@@ -398,6 +398,29 @@ public sealed class PortalAiHostTests : IDisposable
         Assert.Null(PortalAiHostStatus.AccessRemoved);
     }
 
+    /// <summary>The saved access can be read until the new one is there, and not after that.</summary>
+    private sealed class SecretsThatLock : ISecretStore
+    {
+        private int _reads;
+        public string? Get(string name) => ++_reads switch { 1 => "pah_old", 2 => "pah_new", _ => throw new LibraryException("keys are locked") };
+        public void Set(string name, string value) { }
+        public void Remove(string name) => throw new InvalidOperationException("nothing may be removed");
+        public string? LoadError => null;
+    }
+
+    [Fact]
+    public async Task NewAccessThatCantBeReadIsNamedAsThat()
+    {
+        var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json(Err("token_revoked"), HttpStatusCode.Unauthorized) };
+        var http = new HttpClient(h);
+        var session = new PortalAiHostSession(http, new SecretsThatLock(), Discovery(http), (_, _) => Task.CompletedTask);
+
+        var state = await session.GetStateAsync();
+
+        Assert.Equal(PortalAiHostPhase.KeysUnreadable, state.Phase);
+        Assert.Equal("keys are locked", state.Message);
+    }
+
     [Fact]
     public async Task ALateRefusalOfARequestKeepsTheNewToken()
     {

@@ -113,9 +113,9 @@ public sealed class PortalAiHostSession
         {
             var newer = false;
             var state = await EvaluateAsync(_http, _discovery, token, () => !(newer = !RemoveRefused(_secrets, token)), ct);
-            if (!newer || !TryToken(out var now, out problem)) return state;
-            // Access was given again while the old token was being refused: the answer is about the new one.
-            return await EvaluateAsync(_http, _discovery, now, () => RemoveRefused(_secrets, now), ct);
+            if (!newer) return state;
+            // Access was given again while the old token was being refused: the answer is about the new one, or about why it can't be read.
+            if (TryToken(out var now, out problem)) return await EvaluateAsync(_http, _discovery, now, () => RemoveRefused(_secrets, now), ct);
         }
         PortalAiHostStatus.SetReady(false);
         return new PortalAiHostState(PortalAiHostPhase.KeysUnreadable, problem);
