@@ -10,6 +10,9 @@ public sealed record PortalAiHostReply(int Status, string Body)
 {
     public bool Ok => Status is >= 200 and < 300;
 
+    /// <summary>The kind of host that answered (Store or portable); null when that wasn't checked.</summary>
+    internal Portal.AiHostGuard.AiHostTrust? From { get; init; }
+
     /// <summary>The <c>error.code</c> of an error answer, or null.</summary>
     public string? ErrorCode => ErrorField("code");
 
@@ -74,7 +77,10 @@ internal static class PortalAiHostApi
             // The answer is read through a ceiling, so a wrong program on the port can't make the app swallow gigabytes.
             await using var raw = new PortalAiHostGuardHandler.CappedStream(await response.Content.ReadAsStreamAsync(cts.Token), PortalAiHostGuardHandler.DefaultMaxResponseBytes);
             using var reader = new StreamReader(raw, Encoding.UTF8);
-            return new PortalAiHostReply((int)response.StatusCode, await reader.ReadToEndAsync(cts.Token));
+            return new PortalAiHostReply((int)response.StatusCode, await reader.ReadToEndAsync(cts.Token))
+            {
+                From = request.Options.TryGetValue(ConnectionsByHostKind.Kind, out var kind) ? kind : null,
+            };
         }
         catch (OperationCanceledException ex) when (!ct.IsCancellationRequested)
         {

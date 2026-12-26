@@ -110,32 +110,112 @@ public sealed class PortalAiHostTests : IDisposable
         finally { Directory.Delete(root, true); }
     }
 
-    private sealed class Owner(Portal.AiHostGuard.AiHostTrust verdict) : Portal.AiHostGuard.IAiHostVerifier
+    private sealed class Owner(Func<Portal.AiHostGuard.AiHostTrust> verdict, Portal.AiHostGuard.AiHostTrust? connection = null) : Portal.AiHostGuard.IAiHostVerifier
     {
-        public Portal.AiHostGuard.AiHostTrust? Verify(int port) => verdict;
-        public Portal.AiHostGuard.AiHostTrust VerifyConnection(IPEndPoint local, IPEndPoint remote) => verdict;
+        public Portal.AiHostGuard.AiHostTrust? Verify(int port) => verdict();
+        public Portal.AiHostGuard.AiHostTrust VerifyConnection(IPEndPoint local, IPEndPoint remote) => connection ?? verdict();
     }
 
     /// <summary>What decides is which program has the port, not what it says about itself.</summary>
     [Theory]
-    [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, true)]
-    [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, true)]
-    [InlineData(Portal.AiHostGuard.AiHostTrust.Refused, false)]
-    public async Task Saved_access_is_used_with_the_checked_host(Portal.AiHostGuard.AiHostTrust owner, bool used)
+    [InlineData("store-host:", Portal.AiHostGuard.AiHostTrust.Verified, PortalAiHostPhase.Ready)]
+    [InlineData("portable-host:", Portal.AiHostGuard.AiHostTrust.Portable, PortalAiHostPhase.Ready)]
+    [InlineData("", Portal.AiHostGuard.AiHostTrust.Verified, PortalAiHostPhase.Ready)]   // saved by an earlier version
+    [InlineData("", Portal.AiHostGuard.AiHostTrust.Portable, PortalAiHostPhase.NeedsAccess)]
+    [InlineData("store-host:", Portal.AiHostGuard.AiHostTrust.Portable, PortalAiHostPhase.NeedsAccess)]
+    [InlineData("portable-host:", Portal.AiHostGuard.AiHostTrust.Verified, PortalAiHostPhase.NeedsAccess)]
+    [InlineData("store-host:", Portal.AiHostGuard.AiHostTrust.Refused, PortalAiHostPhase.NotRunning)]
+    public async Task Saved_access_is_used_with_the_kind_of_host_that_gave_it(string mark, Portal.AiHostGuard.AiHostTrust owner, PortalAiHostPhase expected)
     {
         var id = Instance;
-        var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping(id) : StubHandler.Json(Caps) };
-        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(owner)));
+        var h = new StubHandler
+        {
+            Respond = r => r.RequestUri!.AbsolutePath switch
+            {
+                "/host/ping" => Ping(id),
+                "/host/capabilities" => StubHandler.Json(Caps),
+                _ => StubHandler.Json(StubHandler.Chat("Hello")),
+            },
+        };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => owner)));
         var secrets = new InMemorySecretStore();
-        secrets.Set(PortalAiHostSession.TokenName, "pah_tok");
+        secrets.Set(PortalAiHostSession.TokenName, mark + "pah_tok");
         var session = new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask);
 
-        Assert.Equal(used, (await session.GetStateAsync()).IsReady);
+        Assert.Equal(expected, (await session.GetStateAsync()).Phase);
         id = "the-id-after-a-restart";   // the host makes a new one each time it starts
-        Assert.Equal(used, (await session.GetStateAsync()).IsReady);
+        Assert.Equal(expected, (await session.GetStateAsync()).Phase);
 
-        Assert.Equal(used, h.Calls.Any());
-        Assert.Equal("pah_tok", secrets.Get(PortalAiHostSession.TokenName));
+        var provider = new PortalAiHostProvider(Context(http, mark + "pah_tok"), Discovery(http));
+        var ask = () => provider.CompleteAsync("", new AiRequest("sys", new AiPart[] { new AiPart.Text("hi") }, AiEffort.None, AiShape.Text), default);
+        if (expected == PortalAiHostPhase.Ready) Assert.Equal("Hello", await ask());
+        else await Assert.ThrowsAsync<ActionException>(ask);
+
+        Assert.Equal(owner != Portal.AiHostGuard.AiHostTrust.Refused, h.Calls.Any());
+        // The host never sees the mark, and the other kind never sees the token.
+        var tokens = h.Calls.Select(c => c.Request.Headers.Authorization?.ToString()).Where(t => t is not null).Distinct();
+        Assert.Equal(expected == PortalAiHostPhase.Ready ? ["Bearer pah_tok"] : [], tokens);
+        Assert.Equal(mark + "pah_tok", secrets.Get(PortalAiHostSession.TokenName));
+    }
+
+    [Theory]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, Portal.AiHostGuard.AiHostTrust.Portable)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, Portal.AiHostGuard.AiHostTrust.Verified)]
+    public async Task Access_is_asked_again_from_the_other_kind_of_host(Portal.AiHostGuard.AiHostTrust gives, Portal.AiHostGuard.AiHostTrust other)
+    {
+        var now = gives;
+        var h = new StubHandler
+        {
+            Respond = r => r.RequestUri!.AbsolutePath switch
+            {
+                "/host/ping" => Ping(),
+                "/host/capabilities" => StubHandler.Json(Caps),
+                "/host/auth/token" => new HttpResponseMessage(HttpStatusCode.NoContent),
+                _ => StubHandler.Json("""{"request_id":"ar_1","status":"approved","token":"pah_secret"}"""),
+            },
+        };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => now)));
+        var secrets = new InMemorySecretStore();
+        PortalAiHostSession Session() => new(http, secrets, Discovery(http), (_, _) => Task.CompletedTask);
+        Assert.Equal(PortalAiHostAccessOutcome.Approved, (await Session().RequestAccessAsync("1")).Outcome);
+        Assert.True((await Session().GetStateAsync()).IsReady);
+
+        now = other;
+        Assert.Equal(PortalAiHostPhase.NeedsAccess, (await Session().GetStateAsync()).Phase);
+        Assert.Equal(PortalAiHostAccessOutcome.Approved, (await Session().RequestAccessAsync("1")).Outcome);
+        Assert.True((await Session().GetStateAsync()).IsReady);
+
+        // Forgetting tells only the one that gave it.
+        now = gives;
+        await Session().ForgetAsync();
+        Assert.Null(secrets.Get(PortalAiHostSession.TokenName));
+        Assert.DoesNotContain(h.Calls, c => c.Request.Method == HttpMethod.Delete);
+    }
+
+    [Theory]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, true)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, false)]   // another kind took the port between the two checks
+    public async Task Every_connection_is_held_to_the_kind_that_was_checked(Portal.AiHostGuard.AiHostTrust connection, bool sent)
+    {
+        using var listener = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var received = Task.Run(async () =>
+        {
+            using var client = await listener.AcceptTcpClientAsync();
+            var buffer = new byte[4096];
+            var n = await client.GetStream().ReadAsync(buffer);
+            await client.GetStream().WriteAsync("HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}"u8.ToArray());
+            return System.Text.Encoding.ASCII.GetString(buffer, 0, n);
+        });
+        using var http = new HttpClient(PortalAiHostGuardHandler.CreateDefault(verifier: new Owner(() => Portal.AiHostGuard.AiHostTrust.Verified, connection)));
+
+        var error = await Record.ExceptionAsync(() => PortalAiHostApi.SendAsync(http, HttpMethod.Get,
+            $"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}/host/capabilities", "store-host:pah_tok", null, TimeSpan.FromSeconds(10), default));
+
+        Assert.Equal(sent, error is null);
+        var text = await received.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal(sent, text.Contains("Bearer pah_tok\r\n"));
+        if (!sent) Assert.Equal("", text);
     }
 
     [Fact]

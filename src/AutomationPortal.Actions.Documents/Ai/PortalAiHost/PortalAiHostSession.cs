@@ -151,14 +151,17 @@ public sealed class PortalAiHostSession
         if (string.IsNullOrWhiteSpace(token))
         {
             PortalAiHostStatus.SetReady(false);
-            if (PortalAiHostStatus.AccessRemoved is { } removed) return new PortalAiHostState(PortalAiHostPhase.AccessRemoved, removed, Endpoint: endpoint);
-            return PortalAiHostStatus.Pending
-                ? new PortalAiHostState(PortalAiHostPhase.WaitingForAccess, Strings.Get("PortalAiHostSession_Message_WaitingForYouTo"), Endpoint: endpoint)
-                : new PortalAiHostState(PortalAiHostPhase.NeedsAccess, Strings.Get("PortalAiHostSession_Message_AutomationPortalIsnT"), Endpoint: endpoint);
+            return PortalAiHostStatus.AccessRemoved is { } removed ? new PortalAiHostState(PortalAiHostPhase.AccessRemoved, removed, Endpoint: endpoint) : WithoutAccess(endpoint);
         }
 
         PortalAiHostReply reply;
         try { reply = await PortalAiHostApi.SendAsync(http, HttpMethod.Get, endpoint.BaseUrl + "/host/capabilities", token, null, TimeSpan.FromSeconds(10), ct); }
+        catch (OtherPortalAiHostException)
+        {
+            // The saved token stays: it still belongs to the other one.
+            PortalAiHostStatus.SetReady(false);
+            return WithoutAccess(endpoint);
+        }
         catch (HttpRequestException ex)
         {
             PortalAiHostStatus.SetReady(false);
@@ -195,6 +198,10 @@ public sealed class PortalAiHostSession
         PortalAiHostStatus.SetRemoved(null);
         return new PortalAiHostState(PortalAiHostPhase.Ready, Strings.Get("PortalAiHostSession_Message_Ready"), caps, endpoint);
     }
+
+    private static PortalAiHostState WithoutAccess(PortalAiHostEndpoint endpoint) => PortalAiHostStatus.Pending
+        ? new PortalAiHostState(PortalAiHostPhase.WaitingForAccess, Strings.Get("PortalAiHostSession_Message_WaitingForYouTo"), Endpoint: endpoint)
+        : new PortalAiHostState(PortalAiHostPhase.NeedsAccess, Strings.Get("PortalAiHostSession_Message_AutomationPortalIsnT"), Endpoint: endpoint);
 
     public static bool IsTokenRejection(string? code) => code is "token_revoked" or "token_invalid";
 
@@ -254,7 +261,7 @@ public sealed class PortalAiHostSession
                 switch (status)
                 {
                     case "approved" when !string.IsNullOrWhiteSpace(token):
-                        lock (TokenGate) _secrets.Set(TokenName, token!);
+                        lock (TokenGate) _secrets.Set(TokenName, poll.From is { } kind ? PortalAiHostToken.Mark(kind, token!.Trim()) : token!);
                         PortalAiHostStatus.SetRemoved(null);
                         return new(PortalAiHostAccessOutcome.Approved, Strings.Get("PortalAiHostSession_Message_Allowed"));
                     case "denied": return new(PortalAiHostAccessOutcome.Denied, Strings.Get("PortalAiHostSession_Message_YouSaidNoIn2"));

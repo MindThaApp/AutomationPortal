@@ -208,7 +208,8 @@ public class PortalAiHostHardeningTests
     public void The_default_handler_uses_no_proxy_and_no_redirects()
     {
         var guard = Assert.IsType<PortalAiHostGuardHandler>(PortalAiHostGuardHandler.CreateDefault());
-        var sockets = Assert.IsType<SocketsHttpHandler>(guard.InnerHandler);
+        Assert.IsType<ConnectionsByHostKind>(guard.InnerHandler);
+        using var sockets = ConnectionsByHostKind.Connections(Portal.AiHostGuard.AiHostVerifier.ForThisPc(), Portal.AiHostGuard.AiHostTrust.Verified);
         Assert.False(sockets.UseProxy);
         Assert.False(sockets.AllowAutoRedirect);
         Assert.NotNull(sockets.ConnectCallback);

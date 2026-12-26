@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Sockets;
 
 namespace AutomationPortal.Actions.Documents;
 
@@ -40,7 +39,7 @@ internal sealed class PortalAiHostGuardHandler : DelegatingHandler
     private readonly Portal.AiHostGuard.IAiHostVerifier? _verifier;
 
     /// <param name="verifier">When set, the owner of the host's port is checked before every request, so the token and the
-    /// text only go to the real Portal AI Host. Null: no check (a stand-in host in a debug build, or a test).</param>
+    /// text only go to the real Portal AI Host, and to the kind of host that gave the token. Null: no check (a test).</param>
     public PortalAiHostGuardHandler(HttpMessageHandler inner, long maxResponseBytes = DefaultMaxResponseBytes, Portal.AiHostGuard.IAiHostVerifier? verifier = null) : base(inner)
     {
         _maxBytes = maxResponseBytes;
@@ -48,39 +47,17 @@ internal sealed class PortalAiHostGuardHandler : DelegatingHandler
     }
 
     /// <summary>The handler for the app: no proxy, no redirects, 127.0.0.1 only, and the port's owner checked on every new connection.</summary>
+    /// <param name="checkOwner">False in a debug build with a stand-in host, which then counts as a portable one.</param>
     public static HttpMessageHandler CreateDefault(bool checkOwner = true, Portal.AiHostGuard.IAiHostVerifier? verifier = null)
     {
-        verifier ??= Portal.AiHostGuard.AiHostVerifier.ForThisPc();
-        var sockets = new SocketsHttpHandler
-        {
-            UseProxy = false,
-            Proxy = null,
-            AllowAutoRedirect = false,
-            UseCookies = false,
-            MaxResponseHeadersLength = 32,
-            // With the check on, the owner of the server end of exactly this connection is verified before a byte is sent.
-            ConnectCallback = (context, ct) => checkOwner
-                ? Portal.AiHostGuard.AiHostVerifier.ConnectVerifiedAsync(context.DnsEndPoint, verifier, null, ct)
-                : ConnectPlainAsync(context.DnsEndPoint, ct),
-        };
-        return new PortalAiHostGuardHandler(sockets, DefaultMaxResponseBytes, checkOwner ? verifier : null);
+        verifier = checkOwner ? verifier ?? Portal.AiHostGuard.AiHostVerifier.ForThisPc() : new StandIn();
+        return new PortalAiHostGuardHandler(new ConnectionsByHostKind(verifier), DefaultMaxResponseBytes, verifier);
     }
 
-    private static async ValueTask<Stream> ConnectPlainAsync(DnsEndPoint endpoint, CancellationToken ct)
+    private sealed class StandIn : Portal.AiHostGuard.IAiHostVerifier
     {
-        if (!IPAddress.TryParse(endpoint.Host, out var ip) || !ip.Equals(IPAddress.Loopback))
-            throw new HttpRequestException("Portal AI Host is only reached on 127.0.0.1.");
-        var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
-        try
-        {
-            await socket.ConnectAsync(new IPEndPoint(ip, endpoint.Port), ct).ConfigureAwait(false);
-            return new NetworkStream(socket, ownsSocket: true);
-        }
-        catch
-        {
-            socket.Dispose();
-            throw;
-        }
+        public Portal.AiHostGuard.AiHostTrust? Verify(int port) => Portal.AiHostGuard.AiHostTrust.Portable;
+        public Portal.AiHostGuard.AiHostTrust VerifyConnection(IPEndPoint local, IPEndPoint remote) => Portal.AiHostGuard.AiHostTrust.Portable;
     }
 
     public static bool IsAllowedUri(Uri? uri) =>
@@ -89,9 +66,19 @@ internal sealed class PortalAiHostGuardHandler : DelegatingHandler
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         if (!IsAllowedUri(request.RequestUri)) throw new HttpRequestException("Portal AI Host is only reached over http on 127.0.0.1.");
-        if (_verifier is not null && Portal.AiHostGuard.AiHostGuard.Verify(_verifier, request.RequestUri!.GetLeftPart(UriPartial.Authority))
-                is not (Portal.AiHostGuard.AiHostTrust.Verified or Portal.AiHostGuard.AiHostTrust.Portable))
-            throw new HttpRequestException("The program on that port isn't Portal AI Host, so nothing was sent.");
+        if (_verifier is not null)
+        {
+            if (Portal.AiHostGuard.AiHostGuard.Verify(_verifier, request.RequestUri!.GetLeftPart(UriPartial.Authority))
+                    is not { } kind || kind == Portal.AiHostGuard.AiHostTrust.Refused)
+                throw new HttpRequestException("The program on that port isn't Portal AI Host, so nothing was sent.");
+            if (request.Headers.Authorization is { Parameter: { Length: > 0 } saved } header)
+            {
+                var (gaveIt, token) = PortalAiHostToken.Read(saved);
+                if (gaveIt != kind) throw new OtherPortalAiHostException();
+                request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(header.Scheme, token);
+            }
+            request.Options.Set(ConnectionsByHostKind.Kind, kind);
+        }
         var response = await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
         if ((int)response.StatusCode is >= 300 and < 400)
         {
