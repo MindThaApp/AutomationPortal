@@ -73,17 +73,22 @@ public static class FileUndo
             : text;
     }
 
+    /// <summary>Where the copy of an item is that was on its way to the Recycle Bin: it matters when Windows finishes moving the item after all.</summary>
+    private static string CopyNote(FileChange c) =>
+        c.Kind == FileChangeKind.RecycleUnfinished && c.Backup is not null ? Strings.Format("FileUndo_Message_ACopyOfThe", c.Backup) : "";
+
     private static string Describe(FileChange c)
     {
         var name = Name(c.Path);
         var dir = Dir(c.Path);
+        var copy = CopyNote(c);
         return c.Kind switch
         {
             FileChangeKind.Created or FileChangeKind.MoveLeftSource => Strings.Format("FileUndo_Message_SendInToThe", name, dir),
             FileChangeKind.Moved => Strings.Format("FileUndo_Message_MoveBackToIf", name, Dir(c.From!)),
             FileChangeKind.Renamed => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir),
-            FileChangeKind.RecycleUnfinished when GoesBack(c) => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir),
-            FileChangeKind.RecycleUnfinished => Strings.Format("FileUndo_Message_RecycleUnfinished", name, dir),
+            FileChangeKind.RecycleUnfinished when GoesBack(c) => Strings.Format("FileUndo_Message_RenameBackToIn", name, Name(c.From!), dir) + copy,
+            FileChangeKind.RecycleUnfinished => Strings.Format("FileUndo_Message_RecycleUnfinished", name, dir) + copy,
             FileChangeKind.Replaced when c.Backup is not null => Strings.Format("FileUndo_Message_PutBackTheEarlier", name, dir),
             FileChangeKind.Replaced => Strings.Format("FileUndo_Message_SendTheNewIn", name, dir),
             FileChangeKind.Recycled => Strings.Format("FileUndo_Message_FromWentToThe", name, dir),
@@ -160,7 +165,7 @@ public static class FileUndo
                 var from = c.From!;
                 ProtectedPaths.Ensure(c.Path, FileVerb.Move);
                 ProtectedPaths.Ensure(from, FileVerb.Move);
-                if (!Exists(c.Path)) return Strings.Format("FileUndo_Message_ItIsnTAt", c.Path);
+                if (!Exists(c.Path)) return Strings.Format("FileUndo_Message_ItIsnTAt", c.Path) + CopyNote(c);
                 var problem = Unchanged(c.Path, expected, finished);
                 if (problem is not null) return problem;
                 var caseOnly = string.Equals(from, c.Path, StringComparison.OrdinalIgnoreCase);
@@ -232,8 +237,9 @@ public static class FileUndo
             var problem = Recycle(c.Path, recycle, out var outcome);
             if (problem is not null && Exists(c.Path))
             {
-                // Windows may still be moving the newer file to the bin, so the earlier version stays next to it.
-                if (outcome == ShellRecycle.Outcome.Unfinished) return problem + " " + Strings.Format("FileUndo_Message_TheEarlierVersionIsAt", staged);
+                // Windows may still be moving the newer file to the bin, or it is gone and what is here now is something else, whatever the
+                // outcome says; then the earlier version stays next to it.
+                if (outcome is ShellRecycle.Outcome.Unfinished or ShellRecycle.Outcome.GoneUnconfirmed || Unchanged(c.Path, expected, finished) is not null) return problem + " " + Strings.Format("FileUndo_Message_TheEarlierVersionIsAt", staged);
                 DeleteStaged(staged);
                 return problem;
             }

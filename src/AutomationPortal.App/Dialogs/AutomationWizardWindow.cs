@@ -348,15 +348,17 @@ public sealed class AutomationWizardWindow : FluentWindow
     {
         var button = new System.Windows.Controls.Button { Style = (Style)FindResource("BigCardButton"), Width = 266, Margin = new Thickness(0, 0, 10, 10), MinHeight = 76, VerticalContentAlignment = VerticalAlignment.Top };
         AutomationProperties.SetName(button, title);
+        if (hint.Length > 0) button.ToolTip = hint;
+        AutomationProperties.SetHelpText(button, hint);
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         var chip = Ui.Chip(d.Icon, CategoryColors.GetValueOrDefault(d.Category, "gray"), 36, 18);
         chip.VerticalAlignment = VerticalAlignment.Top;
         grid.Children.Add(chip);
-        var text = new StackPanel { Margin = new Thickness(12, 0, 4, 0) };
-        text.Children.Add(Ui.Text(title, weight: FontWeights.SemiBold, size: 14));
-        text.Children.Add(Ui.Text(hint, secondary: true, size: 12));
+        var text = Ui.Text(title, weight: FontWeights.SemiBold, size: 14);
+        text.Margin = new Thickness(12, 0, 4, 0);
+        text.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
         button.Content = grid;

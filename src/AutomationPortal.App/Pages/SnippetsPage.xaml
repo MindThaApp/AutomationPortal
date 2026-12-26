@@ -121,7 +121,7 @@
                                     <ComboBox x:Name="FolderBox" IsEditable="True" Text="" AutomationProperties.Name="{local:Str SnippetsPage_Folder_Name}" LostFocus="OnEditorChanged" SelectionChanged="OnEditorChangedSel" />
                                 </StackPanel>
                             </Grid>
-                            <TextBlock x:Name="AbbrError" Visibility="Collapsed" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,4,0,0" Foreground="{DynamicResource DsCriticalBrush}" TextWrapping="Wrap" />
+                            <TextBox x:Name="AbbrError" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" Visibility="Collapsed" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,4,0,0" Foreground="{DynamicResource DsCriticalBrush}" />
 
                             <TextBlock Text="{local:Str SnippetsPage_ReplaceItWith}" Style="{StaticResource SecondaryText}" FontSize="{DynamicResource DsFontSizeReadable}" Margin="0,16,0,4" />
                             <ui:TextBox x:Name="BodyBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="130" VerticalScrollBarVisibility="Auto"

@@ -602,7 +602,8 @@ public sealed class RunFileJournal
     public void Changed(string path) => Add(FileChangeKind.Changed, path);
     public void GoneUnconfirmed(string path) => Add(FileChangeKind.GoneUnconfirmed, path);
     /// <param name="from">The name a replaced item had, when it is now at <paramref name="path"/> to make room.</param>
-    public void RecycleUnfinished(string path, string? from = null) => Add(FileChangeKind.RecycleUnfinished, path, from);
+    /// <param name="backup">The copy of a replaced item that <see cref="BackUp"/> made, if any.</param>
+    public void RecycleUnfinished(string path, string? from = null, string? backup = null) => Add(FileChangeKind.RecycleUnfinished, path, from, backup);
     /// <param name="inBinAs">The path the replaced item had when it went to the Recycle Bin; its name there is the last part.</param>
     public void Replaced(string path, string? backup, string? inBinAs = null) => Add(FileChangeKind.Replaced, path, from: inBinAs, backup: backup);
 

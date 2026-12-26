@@ -274,7 +274,7 @@ internal sealed class ResultsDrawer : Border
                 b.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
                 var s = new StackPanel();
                 s.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_ItDidntFinish"), Ui.Primary, 14, FontWeights.SemiBold));
-                s.Children.Add(Ui.Text(r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"), Ui.Primary, 13.5, wrap: true));
+                s.Children.Add(Ui.SelectableText(r.ErrorMessage ?? Strings.Get("ResultsDrawer_SomethingWentWrong"), Ui.Primary, 13.5));
                 s.Children.Add(ExplainPanelFor(r));
                 b.Child = s;
                 stack.Children.Add(b);

@@ -39,6 +39,20 @@ internal static class Ui
         return t;
     }
 
+    /// <summary>Text the user can select and copy, such as an error: a read-only box that looks like plain text.</summary>
+    public static System.Windows.Controls.TextBox SelectableText(string text, string fgKey = Primary, double size = 14)
+    {
+        var box = new System.Windows.Controls.TextBox
+        {
+            Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(2), Margin = new Thickness(-2), BorderBrush = Brushes.Transparent, Background = Brushes.Transparent,
+            Padding = new Thickness(0), FontSize = size, FocusVisualStyle = null,
+        };
+        box.SetResourceReference(Control.ForegroundProperty, fgKey);
+        box.GotKeyboardFocus += (_, _) => box.SetResourceReference(Control.BorderBrushProperty, Primary);
+        box.LostKeyboardFocus += (_, _) => box.BorderBrush = Brushes.Transparent;
+        return box;
+    }
+
     public static SymbolIcon Icon(string name, double size = 16, string? fgKey = null)
     {
         var icon = new SymbolIcon { Symbol = IconNames.Resolve(name), FontSize = size, VerticalAlignment = VerticalAlignment.Center };
