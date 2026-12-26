@@ -20,6 +20,18 @@ public static class Ui
         return t;
     }
 
+    /// <summary>Text the user can select and copy, such as an error: a read-only box that looks like plain text.</summary>
+    public static System.Windows.Controls.TextBox SelectableText(string text, double size = 14, string brush = "DsTextPrimaryBrush")
+    {
+        var t = new System.Windows.Controls.TextBox
+        {
+            Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, FontSize = size,
+            BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0),
+        };
+        t.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, brush);
+        return t;
+    }
+
     public static StackPanel Labeled(string label, FrameworkElement field, double bottom = 12)
     {
         var p = new StackPanel { Margin = new Thickness(0, 0, 0, bottom) };

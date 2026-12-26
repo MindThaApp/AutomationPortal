@@ -28,7 +28,7 @@ public sealed class ExplainFixPanel : StackPanel
     private readonly TextBlock _status;
     private readonly System.Windows.Controls.TextBox _text;
     private readonly Wpf.Ui.Controls.Button _copy;
-    private readonly TextBlock _problem;
+    private readonly System.Windows.Controls.TextBox _problem;
     private readonly TextBlock _setup;
     private CancellationTokenSource? _cts;
     private bool _working;
@@ -83,8 +83,8 @@ public sealed class ExplainFixPanel : StackPanel
         _copy.Visibility = Visibility.Collapsed;
         Children.Add(_copy);
 
-        _problem = Ui.Text("", Ui.Critical, 12.5, wrap: true);
-        _problem.Margin = new Thickness(0, 8, 0, 0);
+        _problem = Ui.SelectableText("", Ui.Critical, 12.5);
+        _problem.Margin = new Thickness(-2, 6, -2, -2);
         _problem.Visibility = Visibility.Collapsed;
         Children.Add(_problem);
 

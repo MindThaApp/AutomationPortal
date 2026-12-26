@@ -540,8 +540,7 @@ internal sealed class ActionRowView : Grid
         i.VerticalAlignment = VerticalAlignment.Top;
         i.Margin = new Thickness(0, 1, 8, 0);
         g.Children.Add(i);
-        var t = Ui.Text(text, Ui.Primary, 13, wrap: true);
-        t.TextTrimming = TextTrimming.None;
+        var t = Ui.SelectableText(text, Ui.Primary, 13);
         Grid.SetColumn(t, 1);
         g.Children.Add(t);
         b.Child = g;

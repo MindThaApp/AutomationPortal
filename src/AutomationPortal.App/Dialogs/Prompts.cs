@@ -17,8 +17,7 @@ public static class Prompts
         var body = new StackPanel();
         var box = new Wpf.Ui.Controls.TextBox { Text = initial, PlaceholderText = placeholder ?? "" };
         body.Children.Add(Ui.Labeled(label, box, bottom: 4));
-        var error = Ui.Text("", size: 12);
-        error.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+        var error = Ui.SelectableText("", 12, "DsCriticalBrush");
         error.Visibility = Visibility.Collapsed;
         body.Children.Add(error);
 
@@ -132,23 +131,12 @@ public static class Prompts
         FailedAsync(owner, Strings.Get("SettingsPage_CrashReports_SaveFailedTitle"), Strings.Format("SettingsPage_CrashReports_SaveFailed", reason.Message));
 
     /// <summary>Says what failed and why. The text can be selected and copied.</summary>
-    public static Task FailedAsync(Window? owner, string title, string message)
-    {
-        var text = new TextBox
-        {
-            Text = message, IsReadOnly = true, TextWrapping = TextWrapping.Wrap,
-            BorderThickness = new Thickness(0), Background = System.Windows.Media.Brushes.Transparent, Padding = new Thickness(0), FontSize = 14,
-        };
-        text.SetResourceReference(Control.ForegroundProperty, "DsTextPrimaryBrush");
-        System.Windows.Automation.AutomationProperties.SetName(text, title);
-        return new FlowDialog(title, text, "OK", null, width: 440).ShowTopmostAsync(default, owner);
-    }
+    public static Task FailedAsync(Window? owner, string title, string message) => MessageAsync(owner, title, message);
 
     public static Task MessageAsync(Window? owner, string title, string message, string okText = "OK")
     {
-        var body = new StackPanel();
-        body.Children.Add(Ui.Text(message));
-        var dlg = new FlowDialog(title, body, okText, null, width: 440);
-        return dlg.ShowTopmostAsync(default, owner);
+        var text = Ui.SelectableText(message);
+        System.Windows.Automation.AutomationProperties.SetName(text, title);
+        return new FlowDialog(title, text, okText, null, width: 440).ShowTopmostAsync(default, owner);
     }
 }

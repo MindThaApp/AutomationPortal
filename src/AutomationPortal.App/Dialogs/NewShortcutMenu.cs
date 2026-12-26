@@ -122,8 +122,9 @@ public static class NewShortcutMenu
             var create = new Wpf.Ui.Controls.Button
             {
                 Content = Strings.Get("NewShortcutMenu_CreateDraft"), Icon = new SymbolIcon(SymbolRegular.Sparkle24), Appearance = ControlAppearance.Primary,
-                HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0),
+                HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0), IsEnabled = false,
             };
+            box.TextChanged += (_, _) => create.IsEnabled = !string.IsNullOrWhiteSpace(box.Text);
             void Go()
             {
                 if (string.IsNullOrWhiteSpace(box.Text)) return;

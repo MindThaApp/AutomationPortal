@@ -92,19 +92,6 @@
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock Text="{Binding Descriptor.Title}" FontSize="{DynamicResource DsFontSizeBody}"
                                        TextTrimming="CharacterEllipsis" Foreground="{DynamicResource DsTextPrimaryBrush}" />
-                            <TextBlock Text="{Binding OneLine}" FontSize="{DynamicResource DsFontSizeReadable}" TextTrimming="CharacterEllipsis"
-                                       Foreground="{DynamicResource DsTextSecondaryBrush}">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding ShowDescription}" Value="True">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         <Button Grid.Column="2" Content="Get" Tag="get" FontSize="{DynamicResource DsFontSizeCaption}" Padding="8,1" Margin="0,0,4,0" Focusable="False" Cursor="Hand"
                                 VerticalAlignment="Center" ToolTip="Power Plan Manager isn't installed. Get it from the Microsoft Store."
