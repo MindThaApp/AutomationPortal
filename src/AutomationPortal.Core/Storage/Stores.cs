@@ -187,8 +187,18 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// <summary>Null when the text holds no settings.</summary>
     private static AppSettings? Parse(string text)
     {
-        try { return AutomationPortalJson.Deserialize<AppSettings>(text); }
+        try { return AutomationPortalJson.Deserialize<AppSettings>(text) is { } s && HoldsSettings(text, s) ? s : null; }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException) { return null; }
+    }
+
+    /// <summary>
+    /// Whether the text has at least one setting this app knows. A file without any ("{}") is never one it wrote: whatever was chosen is lost,
+    /// which is not the same as "never chose".
+    /// </summary>
+    private static bool HoldsSettings(string text, AppSettings read)
+    {
+        using var doc = JsonDocument.Parse(text, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        return doc.RootElement.EnumerateObject().Any(p => read.ExtraFields?.ContainsKey(p.Name) != true);
     }
 
     /// <summary>
@@ -281,6 +291,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                 try
                 {
                     var loaded = AutomationPortalJson.Deserialize<AppSettings>(r.Text!) ?? throw new JsonException("The file holds no settings.");
+                    if (!HoldsSettings(r.Text!, loaded)) throw new JsonException("The file holds no settings.");
                     if (!System.Text.Unicode.Utf8.IsValid(r.Bytes))
                     {
                         // Damaged, although the rest can be used as read. Bytes that aren't text may have been the name of the choice for crash
