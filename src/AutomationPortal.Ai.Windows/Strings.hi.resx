@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>डिवाइस का AI इसका जवाब नहीं दे सका। फिर कोशिश करें।</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Windows के ऑन-डिवाइस AI की जाँच नहीं हो सकी</value></data>
 </root>

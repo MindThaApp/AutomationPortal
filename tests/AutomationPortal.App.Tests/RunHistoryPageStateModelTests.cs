@@ -5,6 +5,37 @@ namespace AutomationPortal.App.Tests;
 
 public class RunHistoryPageStateModelTests
 {
+    [Theory]
+    [InlineData(0, "The file is in use.", false)]
+    [InlineData(3, null, true)]
+    public void A_history_that_cannot_be_read_is_not_called_empty(int damaged, string? problem, bool canClear)
+    {
+        var model = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(0, 0, false, DamagedLines: damaged, FileProblem: problem));
+        Assert.Equal(RunHistoryPageState.Unreadable, model.State);
+        Assert.Equal(RunHistoryPrimaryAction.TryAgain, model.PrimaryAction);
+        Assert.True(model.ShowTryAgainButton);
+        Assert.False(model.ShowOpenShortcutsButton);
+        Assert.True(model.ShowEmptyState);
+        Assert.Equal(canClear, model.ClearHistoryEnabled);
+        Assert.Contains("Couldn't read", model.EmptyTitle);
+        Assert.Contains(problem ?? "nothing in it can be understood", model.EmptyBody);
+    }
+
+    [Fact]
+    public void Runs_that_are_missing_from_the_list_are_mentioned()
+    {
+        var whole = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(12, 12, false));
+        var part = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(12, 12, false, DamagedLines: 1));
+        Assert.Equal(whole.State, part.State);
+        Assert.Equal(whole.StatusLine + " Some runs couldn't be read.", part.StatusLine);
+        Assert.False(part.ShowTryAgainButton);
+        Assert.True(part.ClearHistoryEnabled);
+
+        var locked = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(12, 12, false, FileProblem: "in use"));
+        Assert.False(locked.ClearHistoryEnabled);
+        Assert.Contains("in use", locked.ClearHistoryTooltip);
+    }
+
     [Fact]
     public void No_runs_yet_disables_filters_and_clear_with_reason_tooltips_and_promotes_open_shortcuts()
     {

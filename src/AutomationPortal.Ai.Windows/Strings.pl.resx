@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>AI na urządzeniu nie mogło odpowiedzieć. Spróbuj ponownie.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Nie udało się sprawdzić sztucznej inteligencji systemu Windows na urządzeniu</value></data>
 </root>

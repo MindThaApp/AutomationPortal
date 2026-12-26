@@ -76,9 +76,9 @@ internal static class PortalAiHostApi
             using var reader = new StreamReader(raw, Encoding.UTF8);
             return new PortalAiHostReply((int)response.StatusCode, await reader.ReadToEndAsync(cts.Token));
         }
-        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        catch (OperationCanceledException ex) when (!ct.IsCancellationRequested)
         {
-            throw new HttpRequestException(Strings.Get("PortalAiHostApi_Error_PortalAIHostDidn"));
+            throw new HttpRequestException(Strings.Get("PortalAiHostApi_Error_PortalAIHostDidn"), ex);   // the cause tells a slow host from one that isn't there
         }
     }
 }
@@ -93,9 +93,12 @@ public sealed class PortalAiHostDiscovery
     private readonly Func<string, string?> _env;
     private readonly string? _localAppData;
     private readonly Func<Task<bool>> _installedProbe;
+    private readonly Func<string, Task<bool>> _listening;
 
-    public PortalAiHostDiscovery(HttpClient? http = null, Func<string, string?>? env = null, string? localAppData = null, Func<Task<bool>>? installedProbe = null)
+    public PortalAiHostDiscovery(HttpClient? http = null, Func<string, string?>? env = null, string? localAppData = null, Func<Task<bool>>? installedProbe = null,
+        Func<string, Task<bool>>? listening = null)
     {
+        _listening = listening ?? IsListeningAsync;
         _http = http ?? PortalAiHostApi.SharedHttp.Value;
         _env = env ?? Environment.GetEnvironmentVariable;
         _localAppData = localAppData ?? UserFolders.LocalAppData();
@@ -104,8 +107,12 @@ public sealed class PortalAiHostDiscovery
 
     internal HttpClient Http => _http;
 
+    /// <summary>After <see cref="DiscoverAsync"/> found nothing: true when something does listen at the host's address but didn't answer in time.</summary>
+    public bool FoundSilentHost { get; private set; }
+
     public async Task<PortalAiHostEndpoint?> DiscoverAsync(CancellationToken ct = default)
     {
+        FoundSilentHost = false;
         if (PortalAiHostIdentity.EnvironmentOverride(_env) is { } over && NormalizeLoopback(over) is { } overUrl
             && await PingAsync(overUrl, null, ct) is { } viaEnv)
             return viaEnv;
@@ -203,6 +210,25 @@ public sealed class PortalAiHostDiscovery
             if (expectedInstance is not null && !string.Equals(expectedInstance, instance, StringComparison.Ordinal)) return null;
             return new PortalAiHostEndpoint(baseUrl, instance, Str(root, "host_version"));
         }
+        catch (HttpRequestException ex) when (ex.InnerException is OperationCanceledException)
+        {
+            // Windows can take this long just to refuse a connection, so a timeout alone doesn't show that anything is there.
+            if (await _listening(baseUrl)) FoundSilentHost = true;
+            return null;
+        }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or InvalidOperationException) { return null; }
+    }
+
+    private static async Task<bool> IsListeningAsync(string baseUrl)
+    {
+        try
+        {
+            var uri = new Uri(baseUrl);
+            using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
+            using var client = new System.Net.Sockets.TcpClient();
+            await client.ConnectAsync(uri.Host, uri.Port, cts.Token);
+            return true;
+        }
+        catch (Exception ex) when (ex is System.Net.Sockets.SocketException or OperationCanceledException or UriFormatException) { return false; }
     }
 }

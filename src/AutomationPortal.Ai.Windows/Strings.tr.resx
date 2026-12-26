@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>Cihaz üzerindeki yapay zeka bunu yanıtlayamadı. Yeniden deneyin.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Windows'un cihaz içi yapay zekâsı denetlenemedi</value></data>
 </root>

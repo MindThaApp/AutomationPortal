@@ -3855,4 +3855,25 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>gelöscht</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersetzt in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>geändert in {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Die fertigen Verknüpfungen konnten nicht gelesen werden</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Einige konnten nicht gelesen werden.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Die fertigen Verknüpfungen erneut lesen</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Was nicht gelesen werden konnte</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Der Ausführungsverlauf konnte nicht gelesen werden</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Einige Ausführungen konnten nicht gelesen werden.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Die Verlaufsdatei ist vorhanden, aber ihr Inhalt ist nicht lesbar.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Den Ausführungsverlauf erneut lesen</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Der Ausführungsverlauf konnte nicht vollständig geleert werden: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Das Rückgängigmachen wurde wegen eines Problems abgebrochen: {0} Öffnen Sie diese Ausführung erneut, um zu sehen, was sich noch wiederherstellen lässt.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Die Aufzeichnung der Dateiänderungen dieser Ausführung konnte nicht gelesen werden. Sie können daher gerade nicht angezeigt oder rückgängig gemacht werden. Die Dateien selbst wurden nicht angerührt.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Ein Teil der Suche hat nicht funktioniert, daher fehlt vielleicht etwas</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Erneut suchen</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Portal AI Host öffnen</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host konnte nicht geprüft werden: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Keine Antwort</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows hat Automation Portal nicht erlaubt, die Beispieldateien für den Test anzulegen. Prüfen Sie die Berechtigungen Ihres Temp-Ordners.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Die Beispieldateien für den Test konnten nicht angelegt werden: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows hat Ihren Standort nicht rechtzeitig gefunden. Versuchen Sie es erneut oder geben Sie die Zahlen hier ein.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Ihr Standort wurde nicht gefunden. Versuchen Sie es erneut oder geben Sie die Zahlen hier ein. Windows meldet: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows konnte das nicht öffnen</value></data>
 </root>

@@ -149,6 +149,10 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
     private void OnOpenShortcuts(object sender, RoutedEventArgs e) => (Window.GetWindow(this) as MainWindow)?.NavigateTo(new NavTarget(AppPage.Library));
 
+    private int _damagedLines;
+
+    private void OnRetry(object sender, RoutedEventArgs e) => Reload();
+
     private void OnClearFilters(object sender, RoutedEventArgs e)
     {
         _loading = true;
@@ -174,7 +178,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         var filter = new RunHistoryFilter { Limit = 300, Text = string.IsNullOrWhiteSpace(FilterBox.Text) ? null : FilterBox.Text.Trim() };
         filter.Status = StatusBox.SelectedIndex switch { 1 => RunStatus.Succeeded, 2 => RunStatus.Failed, 3 => RunStatus.Cancelled, 4 => RunStatus.Stopped, _ => null };
         var group = (SourceGroup)Math.Max(0, SourceBox.SelectedIndex);
-        var records = _host.History.Query(filter).Where(r => RunHistoryActions.InGroup(r.Source, group)).ToList();
+        var records = _host.History.Read(filter).Runs.Where(r => RunHistoryActions.InGroup(r.Source, group)).ToList();
         var previous = (RunList.SelectedItem as HistoryRowVm)?.Record.RunId;
         var rows = records.Select(r => new HistoryRowVm(r)).ToList();
         var view = new System.Windows.Data.ListCollectionView(rows);
@@ -182,9 +186,11 @@ public partial class RunHistoryPage : UserControl, IAppPage
         RunList.ItemsSource = view;
 
         var filtered = filter.Text is not null || filter.Status is not null || group != SourceGroup.All;
-        var all = _host.History.Query(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
+        var read = _host.History.Read(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
+        var all = read.Runs;
+        _damagedLines = read.DamagedLines;
         var summaryOverride = !filtered ? RunCounts.Text(all, DateTimeOffset.Now) : null;
-        var state = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(all.Count, rows.Count, filtered, summaryOverride));
+        var state = RunHistoryPageStateModel.Evaluate(new RunHistoryPageInput(all.Count, rows.Count, filtered, summaryOverride, read.DamagedLines, read.FileProblem));
         ApplyState(state);
 
         TimeSavedText.Visibility = Visibility.Collapsed;
@@ -223,6 +229,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
             EmptyText.Text = state.EmptyBody;
             EmptyClearFiltersButton.Visibility = state.ShowClearFiltersButton ? Visibility.Visible : Visibility.Collapsed;
             EmptyOpenButton.Visibility = state.ShowOpenShortcutsButton ? Visibility.Visible : Visibility.Collapsed;
+            EmptyRetryButton.Visibility = state.ShowTryAgainButton ? Visibility.Visible : Visibility.Collapsed;
             EmptyOpenButton.Appearance = state.OpenShortcutsIsPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary;
         }
     }
@@ -321,10 +328,17 @@ public partial class RunHistoryPage : UserControl, IAppPage
     /// <summary>"Files changed": what the run did on disk, from its own record, with a link to each item. Null when it changed no files.</summary>
     private UIElement? BuildFilesChanged(RunRecord r)
     {
-        IReadOnlyList<FileChange> changes;
-        try { changes = new FileJournal(_host.Paths).Read(r.RunId)?.Changes ?? Array.Empty<FileChange>(); }
-        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException) { return null; }
-        if (changes.Count == 0) return null;
+        var journal = new FileJournal(_host.Paths);
+        if (!journal.Has(r.RunId)) return null;
+        var changes = journal.Read(r.RunId)?.Changes;
+        if (changes is { Count: 0 }) return null;
+        if (changes is null)
+        {
+            var unread = new StackPanel();
+            unread.Children.Add(Heading(Strings.Get("RunHistoryPage_FilesChanged")));
+            unread.Children.Add(Ui.Text(Strings.Get("RunUndo_CantRead"), secondary: true, size: 13));
+            return unread;
+        }
 
         var panel = new StackPanel();
         panel.Children.Add(Heading(Strings.Get("RunHistoryPage_FilesChanged")));
@@ -349,19 +363,13 @@ public partial class RunHistoryPage : UserControl, IAppPage
             var path = row.Path;
             var show = new Wpf.Ui.Controls.HyperlinkButton { Content = Strings.Get("ResultView_ShowInFolder"), Padding = new Thickness(0), IsEnabled = File.Exists(path) || Directory.Exists(path) };
             AutomationProperties.SetName(show, "Show " + row.Name + " in its folder");
-            show.Click += (_, _) => ShowInFolder(path);
+            show.Click += (_, _) => OpenOutside.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = false }, Window.GetWindow(this));
             Grid.SetColumn(show, 2);
             g.Children.Add(show);
             panel.Children.Add(g);
         }
         if (more > 0) panel.Children.Add(Ui.Text($"and {more} more", secondary: true, size: 12));
         return panel;
-    }
-
-    private static void ShowInFolder(string path)
-    {
-        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = false }); }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { AppLog.Write("Show in folder failed: " + ex.Message); }
     }
 
     private async void RunAgainAsync(Guid shortcutId, bool askForFiles = false) =>
@@ -373,7 +381,11 @@ public partial class RunHistoryPage : UserControl, IAppPage
         button.IsEnabled = false;
         var reload = false;
         try { reload = await RunUndo.RunAsync(Window.GetWindow(this), _host.Paths, r.RunId); }
-        catch (Exception ex) { AppLog.Write("Undo file changes failed: " + ex.Message); }
+        catch (Exception ex)
+        {
+            AppLog.Write("Undo file changes failed: " + ex.Message);
+            await Prompts.MessageAsync(Window.GetWindow(this), Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Format("RunHistoryPage_UndoFailed", ex.Message));
+        }
         finally { button.IsEnabled = true; }
         if (reload) Reload();
     }
@@ -454,8 +466,14 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
     private async void OnClear(object sender, RoutedEventArgs e)
     {
-        if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("RunHistoryPage_ClearRunHistory"), Strings.Get("RunHistoryPage_DeleteTheWholeRun"), Strings.Get("RunHistoryPage_ClearHistory2"), danger: true)) return;
-        _host.History.Clear();
+        if (!await Prompts.ConfirmAsync(Window.GetWindow(this), Strings.Get("RunHistoryPage_ClearRunHistory"),
+            Strings.Get("RunHistoryPage_DeleteTheWholeRun") + (_damagedLines > 0 ? " " + Strings.Get("RunHistoryPage_State_SomeUnread") : ""), Strings.Get("RunHistoryPage_ClearHistory2"), danger: true)) return;
+        try { _host.History.Clear(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Write("Clear run history: " + ex.Message);
+            await Prompts.MessageAsync(Window.GetWindow(this), Strings.Get("RunHistoryPage_ClearRunHistory"), Strings.Format("RunHistoryPage_ClearFailed", ex.Message));
+        }
         Reload();
     }
 }

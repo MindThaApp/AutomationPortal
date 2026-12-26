@@ -3855,4 +3855,25 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>हटाया गया</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} में नए से बदला गया</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} में बदलाव किया गया</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>तैयार शॉर्टकट पढ़े नहीं जा सके</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>कुछ पढ़े नहीं जा सके।</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>तैयार शॉर्टकट फिर से पढ़ें</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>क्या पढ़ा नहीं जा सका</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>रन इतिहास पढ़ा नहीं जा सका</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>कुछ रन पढ़े नहीं जा सके।</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>इतिहास फ़ाइल मौजूद है, लेकिन उसमें कुछ भी समझा नहीं जा सकता।</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>रन इतिहास फिर से पढ़ें</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>रन इतिहास पूरी तरह साफ़ नहीं हो सका: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>एक समस्या के कारण पूर्ववत करना रुक गया: {0} अब भी क्या वापस लाया जा सकता है, यह देखने के लिए इस रन को फिर से खोलें।</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>इस रन के फ़ाइल बदलावों का रिकॉर्ड पढ़ा नहीं जा सका, इसलिए अभी उन्हें दिखाया या पूर्ववत नहीं किया जा सकता। फ़ाइलों को छुआ नहीं गया।</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>खोज का एक हिस्सा काम नहीं किया, इसलिए कुछ छूट सकता है</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>फिर से खोजें</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Portal AI Host खोलें</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host की जाँच नहीं हो सकी: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>जवाब नहीं मिला</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows ने Automation Portal को टेस्ट की नमूना फ़ाइलें बनाने नहीं दीं। अपने Temp फ़ोल्डर की अनुमतियाँ जाँचें।</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>टेस्ट की नमूना फ़ाइलें नहीं बन सकीं: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows समय पर आपका स्थान नहीं ढूँढ पाया। फिर से कोशिश करें या संख्याएँ यहाँ लिखें।</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>आपका स्थान नहीं मिला। फिर से कोशिश करें या संख्याएँ यहाँ लिखें। Windows का संदेश: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows इसे खोल नहीं सका</value></data>
 </root>

@@ -3855,4 +3855,25 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="RunHistory_Deleted" xml:space="preserve"><value>borttagen</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ersatt i {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>ändrad i {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Det gick inte att läsa de färdiga genvägarna</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Några kunde inte läsas.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Läs de färdiga genvägarna igen</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Det som inte kunde läsas</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Det gick inte att läsa körningshistoriken</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Några körningar kunde inte läsas.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Historikfilen finns, men innehållet går inte att tolka.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Läs körningshistoriken igen</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Körningshistoriken kunde inte rensas helt: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Ångrandet stoppades av ett problem: {0} Öppna körningen igen för att se vad som fortfarande kan återställas.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Det gick inte att läsa anteckningen om körningens filändringar, så de kan inte visas eller ångras just nu. Själva filerna har inte rörts.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>En del av sökningen fungerade inte, så något kan saknas</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Sök igen</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Öppna Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Det gick inte att kontrollera Portal AI Host: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Svarade inte</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows lät inte Automation Portal skapa exempelfilerna för testet. Kontrollera behörigheterna för mappen Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Exempelfilerna för testet kunde inte skapas: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows hittade inte din plats i tid. Försök igen eller skriv siffrorna här.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Din plats hittades inte. Försök igen eller skriv siffrorna här. Windows säger: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows kunde inte öppna det</value></data>
 </root>

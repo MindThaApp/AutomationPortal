@@ -3855,4 +3855,25 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="RunHistory_Deleted" xml:space="preserve"><value>dihapus</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>ditimpa di {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>diubah di {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Pintasan siap pakai tidak dapat dibaca</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Beberapa tidak dapat dibaca.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Baca lagi pintasan siap pakai</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Yang tidak dapat dibaca</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Riwayat proses tidak dapat dibaca</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Beberapa eksekusi tidak dapat dibaca.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>File riwayat ada, tetapi isinya tidak dapat dipahami.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Baca lagi riwayat proses</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Riwayat proses tidak dapat dihapus sepenuhnya: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Pengurungan berhenti karena ada masalah: {0} Buka lagi eksekusi ini untuk melihat apa yang masih bisa dikembalikan.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Catatan perubahan file dari eksekusi ini tidak dapat dibaca, jadi saat ini tidak bisa ditampilkan atau diurungkan. File itu sendiri tidak disentuh.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Sebagian pencarian tidak berhasil, jadi mungkin ada yang kurang</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Cari lagi</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Buka Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host tidak dapat diperiksa: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Tidak menjawab</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows tidak mengizinkan Automation Portal membuat file contoh untuk uji coba. Periksa izin folder Temp Anda.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>File contoh untuk uji coba tidak dapat dibuat: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows tidak menemukan lokasi Anda tepat waktu. Coba lagi, atau ketik angkanya di sini.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Lokasi Anda tidak ditemukan. Coba lagi, atau ketik angkanya di sini. Pesan Windows: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows tidak dapat membukanya</value></data>
 </root>

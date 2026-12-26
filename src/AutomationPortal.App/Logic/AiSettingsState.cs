@@ -15,6 +15,8 @@ public enum HostCardPhase
     ReadyDefault,
     /// <summary>The saved keys can't be read or changed, so access can't be used or asked for.</summary>
     KeysUnreadable,
+    /// <summary>It is there but gave no usable answer; "Check again" is all there is to do.</summary>
+    NotAnswering,
 }
 
 public enum HostPrimaryAction
@@ -22,6 +24,8 @@ public enum HostPrimaryAction
     None,
     Get,
     Start,
+    /// <summary>It runs already; its own window is where a model is chosen.</summary>
+    Open,
     Allow,
     UseAsDefault,
 }
@@ -155,6 +159,7 @@ public static class AiSettingsState
             PortalAiHostPhase.AccessRemoved => HostCardPhase.AccessRemoved,
             PortalAiHostPhase.Ready => isDefault ? HostCardPhase.ReadyDefault : HostCardPhase.Ready,
             PortalAiHostPhase.KeysUnreadable => HostCardPhase.KeysUnreadable,
+            PortalAiHostPhase.NotAnswering => HostCardPhase.NotAnswering,
             _ => HostCardPhase.NotRunning,
         };
         // Access that couldn't be saved is not worth asking for.
@@ -167,7 +172,8 @@ public static class AiSettingsState
         var (action, label) = phase switch
         {
             HostCardPhase.NotInstalled => (HostPrimaryAction.Get, Strings.Get("GetAiReady_Get")),
-            HostCardPhase.NotRunning or HostCardPhase.NoModel => (HostPrimaryAction.Start, Strings.Get("GetAiReady_Start")),
+            HostCardPhase.NotRunning => (HostPrimaryAction.Start, Strings.Get("GetAiReady_Start")),
+            HostCardPhase.NoModel => (HostPrimaryAction.Open, Strings.Get("GetAiReady_Open")),
             HostCardPhase.NeedsAccess or HostCardPhase.AccessRemoved => (HostPrimaryAction.Allow, Strings.Get("GetAiReady_Allow")),
             HostCardPhase.Ready => (HostPrimaryAction.UseAsDefault, Strings.Get("AiSettingsPanel_UseAsDefault")),
             _ => (HostPrimaryAction.None, (string?)null),
@@ -176,7 +182,7 @@ public static class AiSettingsState
         return new HostCardModel(
             phase,
             status,
-            ShowHint: !state.IsReady && note is null && phase != HostCardPhase.KeysUnreadable,
+            ShowHint: !state.IsReady && note is null && phase is not (HostCardPhase.KeysUnreadable or HostCardPhase.NotAnswering),
             action,
             label,
             PrimaryEnabled: !busy,
@@ -185,6 +191,10 @@ public static class AiSettingsState
             SecondaryEnabled: !busy,
             DisabledReason: busy ? status : null);
     }
+
+    /// <summary>The check itself went wrong: nothing is known about the host, so it isn't called stopped or missing.</summary>
+    public static PortalAiHostState HostCheckFailed(Exception ex) =>
+        new(PortalAiHostPhase.NotAnswering, Strings.Format("GetAiReady_CheckFailed", ex.Message));
 
     public static string HostStatus(PortalAiHostState state) => state.Phase switch
     {

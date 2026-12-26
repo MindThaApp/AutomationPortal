@@ -43,7 +43,9 @@ public sealed record PortalAiHostCapabilities(int Revision, bool ChatAvailable, 
 }
 
 /// <summary><see cref="KeysUnreadable"/>: the saved keys can't be read or changed, so access can't be used or asked for.</summary>
-public enum PortalAiHostPhase { NotInstalled, NotRunning, NeedsAccess, WaitingForAccess, AccessRemoved, NoModel, Ready, KeysUnreadable }
+public enum PortalAiHostPhase { NotInstalled, NotRunning, NeedsAccess, WaitingForAccess, AccessRemoved, NoModel, Ready, KeysUnreadable,
+    /// <summary>It is there, but gave no usable answer in time, or the check itself failed. Starting it again doesn't help.</summary>
+    NotAnswering }
 
 public sealed record PortalAiHostState(PortalAiHostPhase Phase, string Message, PortalAiHostCapabilities? Capabilities = null, PortalAiHostEndpoint? Endpoint = null)
 {
@@ -121,6 +123,8 @@ public sealed class PortalAiHostSession
         if (endpoint is null)
         {
             PortalAiHostStatus.SetReady(false);
+            if (discovery.FoundSilentHost && await discovery.IsInstalledAsync())
+                return new PortalAiHostState(PortalAiHostPhase.NotAnswering, Strings.Get("PortalAiHostApi_Error_PortalAIHostDidn"));
             return await discovery.IsInstalledAsync()
                 ? new PortalAiHostState(PortalAiHostPhase.NotRunning, Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn"))
                 : new PortalAiHostState(PortalAiHostPhase.NotInstalled, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn"));
@@ -136,9 +140,10 @@ public sealed class PortalAiHostSession
 
         PortalAiHostReply reply;
         try { reply = await PortalAiHostApi.SendAsync(http, HttpMethod.Get, endpoint.BaseUrl + "/host/capabilities", token, null, TimeSpan.FromSeconds(10), ct); }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
             PortalAiHostStatus.SetReady(false);
+            if (ex.InnerException is OperationCanceledException) return new PortalAiHostState(PortalAiHostPhase.NotAnswering, ex.Message, Endpoint: endpoint);
             return new PortalAiHostState(PortalAiHostPhase.NotRunning, Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn"));
         }
         if (reply.Status == 401 && IsTokenRejection(reply.ErrorCode))
@@ -149,14 +154,14 @@ public sealed class PortalAiHostSession
         if (!reply.Ok)
         {
             PortalAiHostStatus.SetReady(false);
-            return new PortalAiHostState(PortalAiHostPhase.NotRunning, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn2"), Endpoint: endpoint);
+            return new PortalAiHostState(PortalAiHostPhase.NotAnswering, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn2"), Endpoint: endpoint);
         }
         PortalAiHostCapabilities caps;
         try { caps = PortalAiHostCapabilities.Parse(reply.Body); }
         catch (JsonException)
         {
             PortalAiHostStatus.SetReady(false);
-            return new PortalAiHostState(PortalAiHostPhase.NotRunning, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn2"), Endpoint: endpoint);
+            return new PortalAiHostState(PortalAiHostPhase.NotAnswering, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn2"), Endpoint: endpoint);
         }
         if (!caps.ChatAvailable)
         {
@@ -254,7 +259,7 @@ public sealed class PortalAiHostSession
         {
             await _delay(TimeSpan.FromMilliseconds(500), ct);
             state = await GetStateAsync(ct);
-        } while (state.Phase is PortalAiHostPhase.NotRunning or PortalAiHostPhase.NotInstalled && clock.Elapsed < TimeSpan.FromSeconds(10));
+        } while (state.Phase is PortalAiHostPhase.NotRunning or PortalAiHostPhase.NotInstalled or PortalAiHostPhase.NotAnswering && clock.Elapsed < TimeSpan.FromSeconds(10));
         return state;
     }
 

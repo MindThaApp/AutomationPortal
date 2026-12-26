@@ -5,6 +5,46 @@ namespace AutomationPortal.App.Tests;
 
 public class GalleryPageStateModelTests
 {
+    private static GalleryPageInput Full => new(TotalItems: 12, AddedCount: 3, CanAddMoreShortcuts: true, LibraryCount: 3, ShortcutCap: 10);
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_library_that_cannot_be_changed_names_the_reason_and_offers_no_adding(bool roomLeft)
+    {
+        var model = GalleryPageStateModel.Evaluate(Full with { CanAddMoreShortcuts = roomLeft, ReadOnlyReason = "The library folder is missing." });
+        Assert.Equal(GalleryPageState.CantAdd, model.State);
+        Assert.Equal("The library folder is missing.", model.StatusLine);
+        Assert.Equal("The library folder is missing.", model.AddDisabledTooltip);
+        Assert.False(model.CanAddFromGallery);
+        Assert.False(model.ShowHeaderPrimaryAction);
+        Assert.Equal(GalleryPrimaryAction.None, model.PrimaryAction);
+        Assert.True(model.ShowSections);
+    }
+
+    [Fact]
+    public void An_empty_gallery_still_says_why_an_opened_file_cannot_be_added()
+    {
+        Assert.Null(GalleryPageStateModel.Evaluate(Full with { TotalItems = 0 }).AddDisabledTooltip);
+        Assert.Equal("Why", GalleryPageStateModel.Evaluate(Full with { TotalItems = 0, ReadOnlyReason = "Why" }).AddDisabledTooltip);
+    }
+
+    [Fact]
+    public void Unreadable_files_are_not_called_an_empty_gallery()
+    {
+        var model = GalleryPageStateModel.Evaluate(Full with { TotalItems = 0, ReadProblems = ["a.autoportal: in use"] });
+        Assert.Equal(GalleryPageState.Unreadable, model.State);
+        Assert.Equal(GalleryPrimaryAction.TryAgain, model.PrimaryAction);
+        Assert.Contains("Couldn't read", model.StatusLine);
+        Assert.Equal("a.autoportal: in use", model.ReadProblemDetails);
+
+        var some = GalleryPageStateModel.Evaluate(Full with { ReadProblems = ["a.autoportal: in use"] });
+        Assert.Equal(GalleryPageState.Ready, some.State);
+        Assert.True(some.CanAddFromGallery);
+        Assert.EndsWith("Some couldn't be read.", some.StatusLine);
+        Assert.Null(GalleryPageStateModel.Evaluate(Full).ReadProblemDetails);
+    }
+
     [Fact]
     public void Empty_gallery_shows_empty_state_and_create_primary_action()
     {

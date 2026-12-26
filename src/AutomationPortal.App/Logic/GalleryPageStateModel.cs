@@ -5,7 +5,11 @@ public enum GalleryPageState
     NoTemplatesAvailable,
     ShortcutCapReached,
     AllAdded,
-    Ready
+    Ready,
+    /// <summary>The library can't be changed or isn't there, so nothing can be added.</summary>
+    CantAdd,
+    /// <summary>The files are there but none of them could be read.</summary>
+    Unreadable
 }
 
 public enum GalleryPrimaryAction
@@ -13,7 +17,8 @@ public enum GalleryPrimaryAction
     None,
     CreateShortcut,
     UpgradePlan,
-    OpenShortcuts
+    OpenShortcuts,
+    TryAgain
 }
 
 public sealed record GalleryPageInput(
@@ -21,7 +26,9 @@ public sealed record GalleryPageInput(
     int AddedCount,
     bool CanAddMoreShortcuts,
     int LibraryCount,
-    int? ShortcutCap);
+    int? ShortcutCap,
+    string? ReadOnlyReason = null,
+    IReadOnlyList<string>? ReadProblems = null);
 
 public sealed record GalleryPageModel(
     GalleryPageState State,
@@ -34,7 +41,8 @@ public sealed record GalleryPageModel(
     bool ShowEmptyState,
     bool CanAddFromGallery,
     string? AddDisabledTooltip,
-    string ComingSoonTooltip);
+    string ComingSoonTooltip,
+    string? ReadProblemDetails = null);
 
 /// <summary>
 /// Explicit state model for <see cref="Pages.GalleryPage"/>: one honest status line,
@@ -42,7 +50,29 @@ public sealed record GalleryPageModel(
 /// </summary>
 public static class GalleryPageStateModel
 {
+    /// <remarks><see cref="GalleryPageModel.AddDisabledTooltip"/> is null when adding works, also for a file the person opened while the Gallery itself is empty.</remarks>
     public static GalleryPageModel Evaluate(GalleryPageInput input)
+    {
+        var model = EvaluateReadable(input);
+        var problems = input.ReadProblems ?? [];
+        if (problems.Count > 0)
+        {
+            model = model with { ReadProblemDetails = string.Join("\n", problems) };
+            model = model.ShowEmptyState
+                ? model with
+                {
+                    State = GalleryPageState.Unreadable, StatusLine = Strings.Get("GalleryPage_State_Unread"), PrimaryAction = GalleryPrimaryAction.TryAgain,
+                    PrimaryActionLabel = Strings.Get("LibraryPage_Missing_Retry"), PrimaryActionTooltip = Strings.Get("GalleryPage_TryAgain_Tip"),
+                }
+                : model with { StatusLine = model.StatusLine + " " + Strings.Get("GalleryPage_State_SomeUnread") };
+        }
+        if (input.ReadOnlyReason is not { } why) return model;
+        model = model with { CanAddFromGallery = false, AddDisabledTooltip = why };
+        return model.ShowEmptyState ? model
+            : model with { State = GalleryPageState.CantAdd, StatusLine = why, PrimaryAction = GalleryPrimaryAction.None, PrimaryActionLabel = "", PrimaryActionTooltip = "", ShowHeaderPrimaryAction = false };
+    }
+
+    private static GalleryPageModel EvaluateReadable(GalleryPageInput input)
     {
         var total = Math.Max(0, input.TotalItems);
         var added = Math.Clamp(input.AddedCount, 0, total);

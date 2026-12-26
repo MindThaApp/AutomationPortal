@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>裝置端 AI 無法回答。請再試一次。</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>無法檢查 Windows 的裝置端 AI</value></data>
 </root>

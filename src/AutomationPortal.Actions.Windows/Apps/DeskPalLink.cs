@@ -14,7 +14,7 @@ public interface IDeskPalTransport
     Task<string?> SendAsync(string line, TimeSpan readTimeout, CancellationToken ct);
 }
 
-public enum DeskPalLinkState { NotRunning, Running, ControlOff }
+public enum DeskPalLinkState { NotRunning, Running, ControlOff, NoAnswer }
 
 /// <summary>What Desk Pal's <c>status</c> command says. Missing fields stay null.</summary>
 public sealed record DeskPalStatus(
@@ -56,11 +56,11 @@ internal static class DeskPalLink
     {
         string? line;
         try { line = await Transport.SendAsync(BuildRequest(cmd, args), changesState ? ChangeTimeout : ReadTimeout, ct).ConfigureAwait(false); }
-        catch (TimeoutException)
+        catch (TimeoutException ex)
         {
             throw new ActionException(changesState
                 ? Strings.Get("DeskPalLink_Error_NoAnswerAsk")
-                : Strings.Get("DeskPalLink_Error_NoAnswer"));
+                : Strings.Get("DeskPalLink_Error_NoAnswer"), ex);
         }
         catch (IOException) { throw new ActionException(Strings.Get("DeskPalLink_Error_Desk_Pal_Closed_The_Connection")); }
         if (line is null) throw new ActionException(NotRunning);
@@ -156,7 +156,7 @@ internal static class DeskPalLink
             if (!string.Equals(status.App, "DeskPal", StringComparison.Ordinal)) return DeskPalLinkState.NotRunning;
             return status.AllowExternalControl ? DeskPalLinkState.Running : DeskPalLinkState.ControlOff;
         }
-        catch (ActionException) { return DeskPalLinkState.NotRunning; }
+        catch (ActionException ex) { return ex.InnerException is TimeoutException ? DeskPalLinkState.NoAnswer : DeskPalLinkState.NotRunning; }
     }
 
     private static string? Str(JsonElement e, string name) =>

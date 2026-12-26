@@ -25,6 +25,7 @@ public sealed class GalleryService
 
     public string Folder { get; }
     public bool FolderExists => Directory.Exists(Folder);
+    /// <summary>What <see cref="Load"/> couldn't read, one line each, for the Gallery page.</summary>
     public List<string> Problems { get; } = new();
 
     public IReadOnlyList<GallerySection> Load()
@@ -32,11 +33,13 @@ public sealed class GalleryService
         Problems.Clear();
         if (!FolderExists) return Array.Empty<GallerySection>();
 
-        var files = Directory.EnumerateFiles(Folder, "*.autoportal", SearchOption.TopDirectoryOnly).ToList();
+        List<string> files;
+        try { files = Directory.EnumerateFiles(Folder, "*.autoportal", SearchOption.TopDirectoryOnly).ToList(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Problems.Add(ex.Message); return Array.Empty<GallerySection>(); }
         string? indexJson = null;
         var indexPath = Path.Combine(Folder, "index.json");
         try { if (File.Exists(indexPath)) indexJson = File.ReadAllText(indexPath); }
-        catch (IOException ex) { Problems.Add("index.json: " + ex.Message); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { AppLog.Write("Gallery index: " + ex.Message); }   // only the order and headings are lost
 
         var plan = GalleryIndex.Arrange(files, GalleryIndex.Parse(indexJson));
         var sections = new List<GallerySection>();
@@ -46,7 +49,7 @@ public sealed class GalleryService
             foreach (var file in section.Files)
             {
                 try { items.Add(new GalleryItem { FilePath = file, Shortcut = ShortcutPackage.Parse(File.ReadAllText(file)) }); }
-                catch (Exception ex) when (ex is LibraryException or IOException) { Problems.Add($"{Path.GetFileName(file)}: {ex.Message}"); }
+                catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException) { Problems.Add($"{Path.GetFileName(file)}: {ex.Message}"); }
             }
             if (items.Count > 0) sections.Add(new GallerySection { Title = section.Title, Items = items });
         }

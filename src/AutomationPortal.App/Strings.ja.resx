@@ -3855,4 +3855,25 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>削除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} で置き換え</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} で変更</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>既成のショートカットを読み取れませんでした</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>一部は読み取れませんでした。</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>既成のショートカットをもう一度読み取ります</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>読み取れなかったもの</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>実行履歴を読み取れませんでした</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>一部の実行は読み取れませんでした。</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>履歴ファイルはありますが、内容を解釈できません。</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>実行履歴をもう一度読み取ります</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>実行履歴を完全には消去できませんでした: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>問題が起きたため、元に戻す処理が止まりました: {0} まだ戻せるものは、この実行をもう一度開くと確認できます。</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>この実行によるファイル変更の記録を読み取れなかったため、今は表示も取り消しもできません。ファイル自体には触れていません。</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>検索の一部がうまくいかなかったため、足りないものがあるかもしれません</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>もう一度検索します</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Portal AI Host を開く</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host を確認できませんでした: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>応答がありません</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows の許可がなく、テスト用のサンプルファイルを作成できませんでした。Temp フォルダーのアクセス許可を確認してください。</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>テスト用のサンプルファイルを作成できませんでした: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>時間内に位置情報が見つかりませんでした。もう一度試すか、ここに数値を入力してください。</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>位置情報が見つかりませんでした。もう一度試すか、ここに数値を入力してください。Windows からのメッセージ: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows で開けませんでした</value></data>
 </root>

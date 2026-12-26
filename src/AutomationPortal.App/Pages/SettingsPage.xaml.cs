@@ -291,7 +291,7 @@ public partial class SettingsPage : UserControl, IAppPage
         catch (Exception ex)
         {
             AppLog.Write("Use my location: " + ex.Message);
-            ShowHomeProblem("Couldn't find your location just now. Try again, or type the numbers here.");
+            ShowHomeProblem(PlainCause.Location(ex));
         }
         finally
         {
@@ -662,17 +662,7 @@ public partial class SettingsPage : UserControl, IAppPage
         // Opening it must not make an empty library where the real one should be.
         if (_host.LibraryStore.IsLibraryMissing) await Prompts.MessageAsync(Owner, LibraryPageStateModel.MissingTitle(_host.LibraryStore.FolderState), _host.Library.WhyReadOnly(LibraryChange.Shortcuts)
             + (_host.LibraryStore.FolderState == LibraryFolderState.SettingsUnreadable ? "" : "\n\n" + _host.Paths.LibraryFolder));
-        else OpenFolder(_host.Paths.LibraryFolder);
-    }
-
-    internal static void OpenFolder(string path)
-    {
-        try
-        {
-            Directory.CreateDirectory(path);
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-        }
-        catch (Exception) { }
+        else OpenOutside.Folder(_host.Paths.LibraryFolder, Owner);
     }
 
     private async void OnBackUpLibrary(object sender, RoutedEventArgs e)
@@ -937,15 +927,14 @@ public partial class SettingsPage : UserControl, IAppPage
         var mode = (LinkMode)LinksModeBox.SelectedIndex;
         _host.Settings.Update(s => s.LinksMode = mode);
     }
-    private void OnOpenData(object sender, RoutedEventArgs e) => OpenFolder(_host.Paths.RoamingRoot);
-    private void OnOpenLogs(object sender, RoutedEventArgs e) => OpenFolder(_host.Paths.LogsFolder);
+    private void OnOpenData(object sender, RoutedEventArgs e) => OpenOutside.Folder(_host.Paths.RoamingRoot, Owner);
+    private void OnOpenLogs(object sender, RoutedEventArgs e) => OpenOutside.Folder(_host.Paths.LogsFolder, Owner);
     private void OnShowWelcome(object sender, RoutedEventArgs e) => _host.ShowWelcome();
     private void OnShowWhatsNew(object sender, RoutedEventArgs e) => _host.ShowWhatsNew();
     private void OnSendFeedback(object sender, RoutedEventArgs e)
     {
         var uri = FeedbackLink.BuildMailtoUri(Assembly.GetEntryAssembly()?.GetName().Version);
-        try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
-        catch (Exception) { }
+        OpenOutside.Link(uri, Owner);
     }
     private void OnShowTour(object sender, RoutedEventArgs e) => _host.ShowTour();
 }

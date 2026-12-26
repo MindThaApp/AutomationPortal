@@ -19,4 +19,5 @@
   <data name="PhiSilicaBackend_Error_Policy" xml:space="preserve"><value>Your organisation's policy blocks on-device AI.</value></data>
   <data name="PhiSilicaBackend_Error_Language" xml:space="preserve"><value>The on-device AI doesn't support that language yet.</value></data>
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve"><value>The on-device AI couldn't answer that. Try again.</value></data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Couldn't check Windows' on-device AI</value></data>
 </root>

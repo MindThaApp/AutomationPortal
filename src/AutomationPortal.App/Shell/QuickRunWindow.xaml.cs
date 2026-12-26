@@ -142,16 +142,18 @@ public partial class QuickRunWindow : LightDismissWindow
         var ct = cts.Token;
         var query = Box.Text;
         var context = new QuickRunContext { PresetInput = _preset };
+        var failed = 0;
         try
         {
             var tasks = _host.QuickRunProviders.Select(async p =>
             {
                 try { return await p.QueryAsync(query, context, ct); }
-                catch (OperationCanceledException) { throw; }
-                catch (Exception ex) { AppLog.Write("Quick Run provider failed: " + ex.Message); return Array.Empty<QuickRunItem>(); }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+                catch (Exception ex) { AppLog.Write("Quick Run provider failed: " + ex.Message); Interlocked.Exchange(ref failed, 1); return Array.Empty<QuickRunItem>(); }
             }).ToList();
             var all = (await Task.WhenAll(tasks)).SelectMany(x => x).OrderByDescending(i => i.Score).Take(8).ToList();
             if (ct.IsCancellationRequested) return;
+            _searchFailed = failed != 0;
 
             _rows.Clear();
             foreach (var item in all)
@@ -212,6 +214,7 @@ public partial class QuickRunWindow : LightDismissWindow
     }
 
     private string? _hint;
+    private bool _searchFailed;
 
     private void UpdateChrome()
     {
@@ -243,7 +246,8 @@ public partial class QuickRunWindow : LightDismissWindow
             HasAnswer: _hasAnswer,
             AnswerSucceeded: _answerSucceeded,
             AnswerErrorMessage: _answerErrorMessage,
-            AiProviderName: _aiProviderName));
+            AiProviderName: _aiProviderName,
+            SearchFailed: _searchFailed));
         _stateModel = model;
 
         Chip.Visibility = model.ShowChip ? Visibility.Visible : Visibility.Collapsed;
@@ -255,9 +259,12 @@ public partial class QuickRunWindow : LightDismissWindow
         if (model.ShowEmptyState)
         {
             EmptyStateAction.Content = model.EmptyStateActionLabel;
-            EmptyStateAction.Icon = new SymbolIcon(model.PrimaryAction == QuickRunPrimaryAction.CreateShortcut
-                ? SymbolRegular.Add24
-                : SymbolRegular.Dismiss24);
+            EmptyStateAction.Icon = new SymbolIcon(model.PrimaryAction switch
+            {
+                QuickRunPrimaryAction.CreateShortcut => SymbolRegular.Add24,
+                QuickRunPrimaryAction.TryAgain => SymbolRegular.ArrowClockwise24,
+                _ => SymbolRegular.Dismiss24,
+            });
             EmptyStateAction.ToolTip = model.EmptyStateActionTooltip;
             AutomationProperties.SetHelpText(EmptyStateAction, model.EmptyStateActionTooltip);
         }
@@ -283,6 +290,10 @@ public partial class QuickRunWindow : LightDismissWindow
             case QuickRunPrimaryAction.CreateShortcut:
                 HideFlyout(FlyoutDismissReason.ProgrammaticHide);
                 _host.EditorLauncher.OpenNew(null);
+                break;
+            case QuickRunPrimaryAction.TryAgain:
+                _ = RefreshAsync();
+                Box.Focus();
                 break;
             case QuickRunPrimaryAction.ClearSearch:
                 Box.Text = "";

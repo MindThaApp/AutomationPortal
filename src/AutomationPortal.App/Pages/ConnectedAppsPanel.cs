@@ -55,18 +55,18 @@ public sealed class ConnectedAppsPanel : StackPanel
         setBusy: busy => _refresh.IsEnabled = !busy,
         workAsync: async _ =>
         {
-            // Registry reads and the status pipe run off the UI thread; the pipe gets a short deadline.
+            // Registry reads and the status pipes run off the UI thread; each pipe gets its own short deadline, so a slow app isn't blamed on the next one.
             var results = await Task.Run(async () =>
             {
-                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
                 var list = new List<(Row Row, SiblingStatus Status)>();
                 foreach (var row in Rows)
                 {
+                    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(4));
                     if (row.Probe == Probe.DeskPal)
                     {
                         DeskPalLinkState probe;
                         try { probe = await SiblingApps.ProbeDeskPalAsync(cts.Token); }
-                        catch (OperationCanceledException) { probe = DeskPalLinkState.NotRunning; }
+                        catch (OperationCanceledException) { probe = DeskPalLinkState.NoAnswer; }
                         list.Add((row, ConnectedApps.MapDeskPal(row.Schemes.Any(SiblingApps.IsRegistered), probe)));
                         continue;
                     }
@@ -75,7 +75,7 @@ public sealed class ConnectedAppsPanel : StackPanel
                     if (installed && row.Probe == Probe.PowerPlanManager)
                     {
                         try { ppm = await SiblingApps.ProbePowerPlanManagerAsync(cts.Token); }
-                        catch (OperationCanceledException) { ppm = PpmLinkState.NotRunning; }
+                        catch (OperationCanceledException) { ppm = PpmLinkState.NoAnswer; }
                     }
                     list.Add((row, ConnectedApps.Map(row.Released, installed, ppm)));
                 }
@@ -106,7 +106,7 @@ public sealed class ConnectedAppsPanel : StackPanel
             get.Click += (_, _) => OpenLink(store);
             buttons.Children.Add(get);
         }
-        else if (row.HasOpen && status is SiblingStatus.Installed or SiblingStatus.Running)
+        else if (row.HasOpen && status is SiblingStatus.Installed or SiblingStatus.Running or SiblingStatus.NotAnswering)
         {
             var open = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_Open") };
             AutomationProperties.SetName(open, Strings.Format("ConnectedAppsPanel_OpenApp", row.Name));
@@ -132,20 +132,12 @@ public sealed class ConnectedAppsPanel : StackPanel
     }
 
     /// <summary>Starts a packaged app by its app user model id (opens or focuses it).</summary>
-    private static void OpenApp(string appUserModelId)
+    private void OpenApp(string appUserModelId)
     {
-        try
-        {
-            var psi = new ProcessStartInfo("explorer.exe") { UseShellExecute = false };
-            psi.ArgumentList.Add(@"shell:AppsFolder\" + appUserModelId);
-            Process.Start(psi)?.Dispose();
-        }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+        var psi = new ProcessStartInfo("explorer.exe") { UseShellExecute = false };
+        psi.ArgumentList.Add(@"shell:AppsFolder\" + appUserModelId);
+        OpenOutside.Start(psi, Window.GetWindow(this));
     }
 
-    private static void OpenLink(string uri)
-    {
-        try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true })?.Dispose(); }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
-    }
+    private void OpenLink(string uri) => OpenOutside.Link(uri, Window.GetWindow(this));
 }

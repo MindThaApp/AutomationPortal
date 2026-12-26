@@ -3855,4 +3855,25 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="RunHistory_Deleted" xml:space="preserve"><value>verwijderd</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>vervangen in {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>gewijzigd in {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>De kant-en-klare snelkoppelingen konden niet worden gelezen</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Sommige konden niet worden gelezen.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>De kant-en-klare snelkoppelingen opnieuw lezen</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Wat niet kon worden gelezen</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>De uitvoeringsgeschiedenis kon niet worden gelezen</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Sommige uitvoeringen konden niet worden gelezen.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Het geschiedenisbestand is er, maar de inhoud is onleesbaar.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>De uitvoeringsgeschiedenis opnieuw lezen</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>De uitvoeringsgeschiedenis kon niet helemaal worden gewist: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Het ongedaan maken is gestopt door een probleem: {0} Open deze uitvoering opnieuw om te zien wat nog kan worden teruggezet.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Het overzicht van de bestandswijzigingen van deze uitvoering kon niet worden gelezen, dus ze kunnen nu niet worden getoond of ongedaan gemaakt. De bestanden zelf zijn niet aangeraakt.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Een deel van het zoeken lukte niet, dus er kan iets ontbreken</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Opnieuw zoeken</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Portal AI Host openen</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host kon niet worden gecontroleerd: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Geen antwoord</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Automation Portal mocht van Windows de voorbeeldbestanden voor de test niet maken. Controleer de machtigingen van je Temp-map.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>De voorbeeldbestanden voor de test konden niet worden gemaakt: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows heeft je locatie niet op tijd gevonden. Probeer het opnieuw of typ de getallen hier.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Je locatie is niet gevonden. Probeer het opnieuw of typ de getallen hier. Windows meldt: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows kon dit niet openen</value></data>
 </root>

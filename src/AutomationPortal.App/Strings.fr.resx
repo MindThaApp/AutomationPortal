@@ -3855,4 +3855,25 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="RunHistory_Deleted" xml:space="preserve"><value>supprimé</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>remplacé dans {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modifié dans {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Impossible de lire les raccourcis tout prêts</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Certains n'ont pas pu être lus.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Relire les raccourcis tout prêts</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Ce qui n'a pas pu être lu</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Impossible de lire l'historique des exécutions</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Certaines exécutions n'ont pas pu être lues.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Le fichier d'historique est là, mais son contenu est illisible.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Relire l'historique des exécutions</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>L'historique des exécutions n'a pas pu être entièrement effacé : {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>L'annulation s'est arrêtée à cause d'un problème : {0} Rouvrez cette exécution pour voir ce qui peut encore être rétabli.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Le relevé des modifications de fichiers de cette exécution n'a pas pu être lu ; elles ne peuvent donc être ni affichées ni annulées pour le moment. Les fichiers eux-mêmes n'ont pas été touchés.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Une partie de la recherche a échoué, il manque peut-être quelque chose</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Relancer la recherche</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Ouvrir Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Impossible de vérifier Portal AI Host : {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Pas de réponse</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows n'a pas laissé Automation Portal créer les fichiers d'exemple pour le test. Vérifiez les autorisations de votre dossier Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Les fichiers d'exemple pour le test n'ont pas pu être créés : {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows n'a pas trouvé votre position à temps. Réessayez ou saisissez les nombres ici.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Impossible de trouver votre position. Réessayez ou saisissez les nombres ici. Windows indique : {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows n'a pas pu ouvrir cet élément</value></data>
 </root>

@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>AI trên thiết bị không thể trả lời câu đó. Hãy thử lại.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Không kiểm tra được AI trên thiết bị của Windows</value></data>
 </root>

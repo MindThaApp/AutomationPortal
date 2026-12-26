@@ -22,7 +22,7 @@ public sealed class AiSettingsStateTests
     [Theory]
     [InlineData(PortalAiHostPhase.NotInstalled, HostCardPhase.NotInstalled, HostPrimaryAction.Get)]
     [InlineData(PortalAiHostPhase.NotRunning, HostCardPhase.NotRunning, HostPrimaryAction.Start)]
-    [InlineData(PortalAiHostPhase.NoModel, HostCardPhase.NoModel, HostPrimaryAction.Start)]
+    [InlineData(PortalAiHostPhase.NoModel, HostCardPhase.NoModel, HostPrimaryAction.Open)]
     [InlineData(PortalAiHostPhase.NeedsAccess, HostCardPhase.NeedsAccess, HostPrimaryAction.Allow)]
     [InlineData(PortalAiHostPhase.AccessRemoved, HostCardPhase.AccessRemoved, HostPrimaryAction.Allow)]
     [InlineData(PortalAiHostPhase.Ready, HostCardPhase.Ready, HostPrimaryAction.UseAsDefault)]
@@ -40,6 +40,21 @@ public sealed class AiSettingsStateTests
         Assert.True(model.PrimaryEnabled);
         Assert.True(model.ShowRefresh);
         Assert.False(string.IsNullOrWhiteSpace(model.StatusLine));
+    }
+
+    [Fact]
+    public void A_host_that_does_not_answer_is_not_called_stopped_and_can_be_checked_again()
+    {
+        var state = AiSettingsState.HostCheckFailed(new TaskCanceledException("too slow"));
+        Assert.Equal(PortalAiHostPhase.NotAnswering, state.Phase);
+        Assert.Contains("too slow", state.Message);
+
+        var model = AiSettingsState.EvaluateHost(state, isDefault: false, hasHostToken: true, busy: false, note: null);
+        Assert.Equal(HostCardPhase.NotAnswering, model.Phase);
+        Assert.Equal(HostPrimaryAction.None, model.PrimaryAction);
+        Assert.True(model.ShowRefresh);
+        Assert.False(model.ShowHint);
+        Assert.DoesNotContain("isn't running", model.StatusLine);
     }
 
     [Fact]

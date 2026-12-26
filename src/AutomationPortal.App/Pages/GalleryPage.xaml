@@ -19,6 +19,7 @@
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str GalleryPage_Gallery}" Style="{StaticResource PageTitle}" />
                 <TextBlock x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+                <TextBox x:Name="ReadProblems" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" Margin="2,4,0,0" MaxHeight="72" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str GalleryPage_ReadProblems_Name}" Visibility="Collapsed" />
             </StackPanel>
             <ui:Button x:Name="PrimaryActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Appearance="Primary" Visibility="Collapsed" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnPrimaryAction" />
         </Grid>
@@ -49,11 +50,12 @@
                     <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                         <ui:SymbolIcon Symbol="Library24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="{local:Str GalleryPage_NoReadyMadeShortcuts}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                    <TextBlock Text="{local:Str GalleryPage_StarterShortcutsWillShow}"
+                    <TextBlock x:Name="EmptyTitle" Text="{local:Str GalleryPage_NoReadyMadeShortcuts}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock x:Name="EmptyText" Text="{local:Str GalleryPage_StarterShortcutsWillShow}"
                                Style="{StaticResource SecondaryText}" TextAlignment="Center" />
                     <WrapPanel HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <ui:Button Content="{local:Str GalleryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str GalleryPage_CreateAShortcut_Name}" ToolTip="{local:Str GalleryPage_CreateAShortcut_Tip}" AutomationProperties.HelpText="{local:Str GalleryPage_CreateAShortcut_Tip}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Add24}" Click="OnCreate" />
+                        <ui:Button x:Name="EmptyRetryButton" Content="{local:Str LibraryPage_Missing_Retry}" AutomationProperties.Name="{local:Str LibraryPage_Missing_Retry}" ToolTip="{local:Str GalleryPage_TryAgain_Tip}" AutomationProperties.HelpText="{local:Str GalleryPage_TryAgain_Tip}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon ArrowClockwise24}" Click="OnRetry" Visibility="Collapsed" />
+                        <ui:Button x:Name="EmptyCreateButton" Content="{local:Str GalleryPage_CreateAShortcut}" AutomationProperties.Name="{local:Str GalleryPage_CreateAShortcut_Name}" ToolTip="{local:Str GalleryPage_CreateAShortcut_Tip}" AutomationProperties.HelpText="{local:Str GalleryPage_CreateAShortcut_Tip}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Add24}" Click="OnCreate" />
                         <ui:Button Content="{local:Str GalleryPage_OpenAnAutoportalFile}" AutomationProperties.Name="{local:Str GalleryPage_OpenAnAutoportalFile_Name}" ToolTip="{local:Str GalleryPage_OpenAnAutoportalFile_Tip}" AutomationProperties.HelpText="{local:Str GalleryPage_OpenAnAutoportalFile_Tip}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="5,0,5,8" Click="OnOpenFile" />
                     </WrapPanel>
                 </StackPanel>

@@ -3855,4 +3855,25 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="RunHistory_Deleted" xml:space="preserve"><value>đã xóa</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>đã thay thế trong {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>đã thay đổi trong {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Không đọc được các phím tắt có sẵn</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Không đọc được một số mục.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Đọc lại các phím tắt có sẵn</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Những gì không đọc được</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Không đọc được lịch sử chạy</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Không đọc được một số lần chạy.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Tệp lịch sử vẫn còn, nhưng không thể hiểu nội dung bên trong.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Đọc lại lịch sử chạy</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Không xóa hết được lịch sử chạy: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Việc hoàn tác đã dừng vì có sự cố: {0} Mở lại lần chạy này để xem những gì vẫn có thể khôi phục.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Không đọc được bản ghi thay đổi tệp của lần chạy này nên hiện chưa thể hiển thị hoặc hoàn tác. Bản thân các tệp không bị động đến.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Một phần tìm kiếm không thành công nên có thể thiếu kết quả</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Tìm lại</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Mở Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Không kiểm tra được Portal AI Host: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Không trả lời</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows không cho Automation Portal tạo các tệp mẫu để thử. Hãy kiểm tra quyền của thư mục Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Không tạo được các tệp mẫu để thử: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows không tìm được vị trí của bạn kịp thời. Hãy thử lại hoặc nhập các con số tại đây.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Không tìm được vị trí của bạn. Hãy thử lại hoặc nhập các con số tại đây. Windows báo: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows không mở được mục đó</value></data>
 </root>

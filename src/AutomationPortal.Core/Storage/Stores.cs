@@ -924,7 +924,7 @@ public sealed class JsonlRunHistory : IRunHistory
     private IEnumerable<string> Files() =>
         Directory.Exists(_paths.HistoryFolder) ? Directory.EnumerateFiles(_paths.HistoryFolder, "runs-*.jsonl").OrderBy(f => f, StringComparer.Ordinal) : Enumerable.Empty<string>();
 
-    private static IEnumerable<RunRecord> ReadFile(string file)
+    private static IEnumerable<RunRecord> ReadFile(string file, Action? damaged = null)
     {
         foreach (var line in File.ReadLines(file))
         {
@@ -932,6 +932,7 @@ public sealed class JsonlRunHistory : IRunHistory
             RunRecord? r = null;
             try { r = AutomationPortalJson.Deserialize<RunRecord>(line); } catch (Exception ex) when (ex is JsonException or InvalidOperationException) { }
             if (r is not null) yield return r;
+            else damaged?.Invoke();
         }
     }
 
@@ -971,23 +972,43 @@ public sealed class JsonlRunHistory : IRunHistory
 
     public IReadOnlyList<RunRecord> Query(RunHistoryFilter? filter = null)
     {
-        filter ??= new RunHistoryFilter();
+        lock (_gate) return Select(Files().Reverse().SelectMany(f => ReadFile(f).Reverse()), filter ?? new RunHistoryFilter());
+    }
+
+    /// <summary>What can be read is there also when another file can't be opened.</summary>
+    public RunHistoryRead Read(RunHistoryFilter? filter = null)
+    {
         lock (_gate)
         {
-            var result = new List<RunRecord>();
-            foreach (var file in Files().Reverse())
+            var all = new List<RunRecord>();
+            var damaged = 0;
+            string? problem = null;
+            try
             {
-                foreach (var r in ReadFile(file).Reverse())
+                foreach (var file in Files().Reverse())
                 {
-                    if (filter.ShortcutId is { } id && r.ShortcutId != id) continue;
-                    if (filter.Status is { } st && r.Status != st) continue;
-                    if (filter.Since is { } since && r.Started < since) continue;
-                    if (!string.IsNullOrWhiteSpace(filter.Text) && !r.ShortcutName.Contains(filter.Text, StringComparison.CurrentCultureIgnoreCase)) continue;
-                    result.Add(r);
+                    var before = damaged;
+                    try { all.AddRange(ReadFile(file, () => damaged++).Reverse()); }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { damaged = before; problem ??= ex.Message; }
                 }
             }
-            return result.OrderByDescending(r => r.Started).Take(Math.Min(filter.Limit, MaxRecords)).ToList();
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problem ??= ex.Message; }
+            return new RunHistoryRead(Select(all, filter ?? new RunHistoryFilter()), damaged, problem);
         }
+    }
+
+    private static List<RunRecord> Select(IEnumerable<RunRecord> all, RunHistoryFilter filter)
+    {
+        var result = new List<RunRecord>();
+        foreach (var r in all)
+        {
+            if (filter.ShortcutId is { } id && r.ShortcutId != id) continue;
+            if (filter.Status is { } st && r.Status != st) continue;
+            if (filter.Since is { } since && r.Started < since) continue;
+            if (!string.IsNullOrWhiteSpace(filter.Text) && !r.ShortcutName.Contains(filter.Text, StringComparison.CurrentCultureIgnoreCase)) continue;
+            result.Add(r);
+        }
+        return result.OrderByDescending(r => r.Started).Take(Math.Min(filter.Limit, MaxRecords)).ToList();
     }
 
     public void Clear()

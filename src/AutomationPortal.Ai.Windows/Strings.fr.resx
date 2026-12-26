@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>L'IA sur l'appareil n'a pas pu répondre. Réessayez.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Impossible de vérifier l'IA intégrée à l'appareil de Windows</value></data>
 </root>

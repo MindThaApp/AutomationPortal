@@ -9,7 +9,9 @@ public enum QuickRunState
     LibraryEmpty,
     NoMatches,
     PresetReady,
-    Ready
+    Ready,
+    /// <summary>A part of the search failed and nothing else was found, so "nothing matched" may be wrong.</summary>
+    SearchFailed
 }
 
 public enum QuickRunPrimaryAction
@@ -17,7 +19,8 @@ public enum QuickRunPrimaryAction
     Run,
     CopyAnswer,
     CreateShortcut,
-    ClearSearch
+    ClearSearch,
+    TryAgain
 }
 
 public sealed record QuickRunInput(
@@ -30,7 +33,8 @@ public sealed record QuickRunInput(
     bool HasAnswer,
     bool AnswerSucceeded,
     string? AnswerErrorMessage,
-    string? AiProviderName);
+    string? AiProviderName,
+    bool SearchFailed = false);
 
 public sealed record QuickRunModel(
     QuickRunState State,
@@ -57,6 +61,18 @@ public static class QuickRunStateModel
     public const int MaxPresetChipLength = 28;
 
     public static QuickRunModel Evaluate(QuickRunInput input)
+    {
+        var model = EvaluateSearched(input);
+        if (!input.SearchFailed || model.State is not (QuickRunState.LibraryEmpty or QuickRunState.NoMatches or QuickRunState.PresetReady or QuickRunState.Ready)) return model;
+        model = model with { StatusLine = Strings.Get("QuickRunWindow_State_SearchFailed"), IsCautionStatus = true };
+        return model.ShowResults ? model : model with
+        {
+            State = QuickRunState.SearchFailed, PrimaryAction = QuickRunPrimaryAction.TryAgain,
+            EmptyStateActionLabel = Strings.Get("LibraryPage_Missing_Retry"), EmptyStateActionTooltip = Strings.Get("QuickRunWindow_TryAgain_Tip"),
+        };
+    }
+
+    private static QuickRunModel EvaluateSearched(QuickRunInput input)
     {
         var totalLibrary = Math.Max(0, input.TotalLibraryCount);
         var resultCount = Math.Max(0, input.ResultCount);

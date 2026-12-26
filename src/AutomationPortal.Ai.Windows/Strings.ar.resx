@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>تعذّر على الذكاء الاصطناعي على الجهاز الإجابة عن هذا الطلب. حاول مرة أخرى.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>تعذّر التحقق من الذكاء الاصطناعي على الجهاز في Windows</value></data>
 </root>

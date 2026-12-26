@@ -3855,4 +3855,25 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="RunHistory_Deleted" xml:space="preserve"><value>eliminado</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>reemplazado en {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>modificado en {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>No se pudieron leer los accesos directos ya hechos</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Algunos no se pudieron leer.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Volver a leer los accesos directos ya hechos</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Lo que no se pudo leer</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>No se pudo leer el historial de ejecuciones</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Algunas ejecuciones no se pudieron leer.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>El archivo del historial está ahí, pero no se entiende nada de su contenido.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Volver a leer el historial de ejecuciones</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>No se pudo borrar todo el historial de ejecuciones: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>La acción de deshacer se detuvo por un problema: {0} Vuelve a abrir esta ejecución para ver qué se puede restaurar todavía.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>No se pudo leer el registro de los cambios de archivos de esta ejecución, así que ahora no se pueden mostrar ni deshacer. Los archivos no se han tocado.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Una parte de la búsqueda no funcionó, así que puede faltar algo</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Buscar de nuevo</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Abrir Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>No se pudo comprobar Portal AI Host: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>No respondió</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows no dejó que Automation Portal creara los archivos de ejemplo para la prueba. Revisa los permisos de tu carpeta Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>No se pudieron crear los archivos de ejemplo para la prueba: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows no encontró tu ubicación a tiempo. Inténtalo de nuevo o escribe los números aquí.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>No se pudo encontrar tu ubicación. Inténtalo de nuevo o escribe los números aquí. Windows dice: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows no pudo abrirlo</value></data>
 </root>

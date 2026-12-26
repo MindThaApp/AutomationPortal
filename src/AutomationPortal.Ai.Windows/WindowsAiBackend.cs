@@ -11,6 +11,8 @@ public enum WindowsAiState
     DisabledByUser,
     /// <summary>The Windows AI components couldn't be loaded at all.</summary>
     Unavailable,
+    /// <summary>Asking Windows went wrong, so nothing is known about this PC.</summary>
+    CheckFailed,
 }
 
 public enum RewriteTone { General, Casual, Concise, Formal }

@@ -47,7 +47,7 @@ public static class FirstRun
     }
 }
 
-public enum SiblingStatus { NotInstalled, Installed, Running, ControlOff, ComingSoon }
+public enum SiblingStatus { NotInstalled, Installed, Running, ControlOff, ComingSoon, NotAnswering }
 
 /// <summary>Status text and button rules for the "Connected apps" card.</summary>
 public static class ConnectedApps
@@ -60,6 +60,7 @@ public static class ConnectedApps
         {
             PpmLinkState.Running => SiblingStatus.Running,
             PpmLinkState.LinksOff => SiblingStatus.ControlOff,
+            PpmLinkState.NoAnswer => SiblingStatus.NotAnswering,
             _ => SiblingStatus.Installed,
         };
     }
@@ -72,6 +73,7 @@ public static class ConnectedApps
     {
         DeskPalLinkState.Running => SiblingStatus.Running,
         DeskPalLinkState.ControlOff => SiblingStatus.ControlOff,
+        DeskPalLinkState.NoAnswer => SiblingStatus.NotAnswering,
         _ => registered ? SiblingStatus.Installed : SiblingStatus.ComingSoon,
     };
 
@@ -81,6 +83,7 @@ public static class ConnectedApps
         SiblingStatus.Installed => "Installed",
         SiblingStatus.Running => "Running",
         SiblingStatus.ControlOff => "Control off",
+        SiblingStatus.NotAnswering => Strings.Get("ConnectedApps_NotAnswering"),
         _ => "Coming soon",
     };
 

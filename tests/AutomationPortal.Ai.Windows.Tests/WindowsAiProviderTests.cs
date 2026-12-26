@@ -65,6 +65,17 @@ public class WindowsAiProviderTests
     }
 
     [Fact]
+    public async Task Another_error_is_not_blamed_on_the_PC()
+    {
+        var p = Make(new FakeBackend { StateThrows = new System.Runtime.InteropServices.COMException("The RPC server is unavailable", unchecked((int)0x800706BA)) });
+        var a = await p.IsAvailableAsync();
+        Assert.False(a.IsAvailable);
+        Assert.Equal(WindowsAiProvider.CheckFailedReason, a.Reason);
+        Assert.NotEqual(WindowsAiProvider.NotSupportedReason, a.Reason);
+        Assert.False(WindowsAiProvider.CanGetReady(a));
+    }
+
+    [Fact]
     public async Task Only_the_still_setting_up_state_offers_Get_it_ready()
     {
         var b = new FakeBackend { State = WindowsAiState.NotReady };

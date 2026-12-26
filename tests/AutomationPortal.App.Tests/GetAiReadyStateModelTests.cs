@@ -101,12 +101,22 @@ public sealed class GetAiReadyStateModelTests
         AssertSinglePrimary(p);
     }
 
+    [Fact]
+    public void A_failed_Windows_check_is_named_and_can_be_repeated()
+    {
+        var p = GetAiReadyStateModel.Evaluate(new GetAiReadySnapshot(null, new AiAvailability(false, WindowsAiProvider.CheckFailedReason), null, null, false));
+        Assert.True(p.ShowWindowsRow);
+        Assert.Equal(WindowsAiProvider.CheckFailedReason, p.WindowsStatusLine);
+        Assert.Equal(GetAiReadyAction.CheckAgain, p.WindowsAction);
+    }
+
     [Theory]
     [InlineData(PortalAiHostPhase.NotInstalled, GetAiReadySheetState.HostNotInstalled, GetAiReadyAction.GetHost)]
     [InlineData(PortalAiHostPhase.NotRunning, GetAiReadySheetState.HostNotRunning, GetAiReadyAction.StartHost)]
     [InlineData(PortalAiHostPhase.NeedsAccess, GetAiReadySheetState.HostNeedsAccess, GetAiReadyAction.AllowHost)]
     [InlineData(PortalAiHostPhase.AccessRemoved, GetAiReadySheetState.HostNeedsAccess, GetAiReadyAction.AllowHost)]
-    [InlineData(PortalAiHostPhase.NoModel, GetAiReadySheetState.HostNoModel, GetAiReadyAction.StartHost)]
+    [InlineData(PortalAiHostPhase.NoModel, GetAiReadySheetState.HostNoModel, GetAiReadyAction.OpenHost)]
+    [InlineData(PortalAiHostPhase.NotAnswering, GetAiReadySheetState.HostNotAnswering, GetAiReadyAction.CheckAgain)]
     [InlineData(PortalAiHostPhase.Ready, GetAiReadySheetState.HostReady, GetAiReadyAction.UseHost)]
     public void HostPhase_ResolvesExpectedStateAndPrimaryAction(
         PortalAiHostPhase phase,

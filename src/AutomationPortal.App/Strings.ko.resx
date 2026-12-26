@@ -3855,4 +3855,25 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>삭제됨</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0}에서 대체됨</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0}에서 변경됨</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>만들어진 바로 가기를 읽지 못했습니다</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>일부는 읽지 못했습니다.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>만들어진 바로 가기를 다시 읽습니다</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>읽지 못한 항목</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>실행 기록을 읽지 못했습니다</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>일부 실행 기록을 읽지 못했습니다.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>기록 파일은 있지만 내용을 이해할 수 없습니다.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>실행 기록을 다시 읽습니다</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>실행 기록을 모두 지우지 못했습니다: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>문제가 생겨 실행 취소가 중단되었습니다: {0} 아직 되돌릴 수 있는 항목을 보려면 이 실행을 다시 여세요.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>이 실행의 파일 변경 기록을 읽지 못해 지금은 표시하거나 되돌릴 수 없습니다. 파일 자체는 건드리지 않았습니다.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>검색 일부가 실패해 빠진 항목이 있을 수 있습니다</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>다시 검색</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Portal AI Host 열기</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host를 확인하지 못했습니다: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>응답 없음</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows에서 Automation Portal이 테스트용 샘플 파일을 만들도록 허용하지 않았습니다. Temp 폴더의 권한을 확인하세요.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>테스트용 샘플 파일을 만들지 못했습니다: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows가 제시간에 위치를 찾지 못했습니다. 다시 시도하거나 여기에 숫자를 입력하세요.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>위치를 찾지 못했습니다. 다시 시도하거나 여기에 숫자를 입력하세요. Windows 메시지: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows에서 열지 못했습니다</value></data>
 </root>

@@ -22,6 +22,11 @@ public static class RunUndo
         JournaledRun? run;
         try { run = store.Read(runId); }
         catch (ArgumentException) { run = null; }
+        if (run is null && store.Has(runId))
+        {
+            await Prompts.MessageAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_CantRead"));
+            return false;
+        }
         if (!FileUndo.CanUndo(run))
         {
             await Prompts.MessageAsync(owner, Strings.Get("RunUndo_NothingToUndo"), run?.UndoneAt is not null
@@ -81,6 +86,7 @@ public static class RunUndo
         JournaledRun? run;
         try { run = store.Read(runId); }
         catch (ArgumentException) { run = null; }
+        if (run is null && store.Has(runId)) return (Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_CantRead"), false);
         if (!FileUndo.CanUndo(run))
             return (Strings.Get("RunUndo_NothingToUndo"), run?.UndoneAt is not null
                 ? Strings.Get("RunUndo_ThisRunsFileChanges")

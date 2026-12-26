@@ -15,6 +15,7 @@ public sealed class WindowsAiProvider : IAiProvider
     public static string NotSupportedReason => Strings.Get("WindowsAiProvider_Reason_NotSupported");
     public static string NotReadyReason => Strings.Get("WindowsAiProvider_Reason_NotReady");
     public static string DisabledReason => Strings.Get("WindowsAiProvider_Reason_Disabled");
+    public static string CheckFailedReason => Strings.Get("WindowsAiProvider_Reason_CheckFailed");
     public const string ModelName = "Phi Silica";
 
     public static AiProviderInfo Info { get; } = new(
@@ -49,14 +50,24 @@ public sealed class WindowsAiProvider : IAiProvider
     private WindowsAiState SafeState()
     {
         try { return _backend.Value.GetReadyState(); }
-        catch (Exception) { return WindowsAiState.Unavailable; }   // missing runtime, class not registered, old Windows …
+        catch (Exception ex) when (IsMissing(ex)) { return WindowsAiState.Unavailable; }   // missing runtime, class not registered, old Windows …
+        catch (Exception) { return WindowsAiState.CheckFailed; }
     }
+
+    /// <summary>The Windows AI components aren't on this PC. Any other error says nothing about what this PC can do.</summary>
+    private static bool IsMissing(Exception ex) => ex switch
+    {
+        TypeInitializationException { InnerException: { } inner } => IsMissing(inner),
+        TypeLoadException or DllNotFoundException or FileNotFoundException or BadImageFormatException or NotSupportedException or NotImplementedException => true,
+        _ => (uint)ex.HResult is 0x80040154 or 0x80040111 or 0x8007007E or 0x80004002,   // not registered, class or module not found, no such interface
+    };
 
     internal static AiAvailability Describe(WindowsAiState state) => state switch
     {
         WindowsAiState.Ready => AiAvailability.Yes,
         WindowsAiState.NotReady => new AiAvailability(false, NotReadyReason),
         WindowsAiState.DisabledByUser => new AiAvailability(false, DisabledReason),
+        WindowsAiState.CheckFailed => new AiAvailability(false, CheckFailedReason),
         _ => new AiAvailability(false, NotSupportedReason),
     };
 
@@ -69,7 +80,8 @@ public sealed class WindowsAiProvider : IAiProvider
         if (!_isPackaged()) return UnpackagedReason + ".";
         try { return await Task.Run(() => _backend.Value.EnsureReadyAsync(progress, ct), ct); }
         catch (OperationCanceledException) { throw; }
-        catch (Exception) { return NotSupportedReason + "."; }
+        catch (Exception ex) when (IsMissing(ex)) { return NotSupportedReason + "."; }
+        catch (Exception) { return Strings.Get("PhiSilicaBackend_Error_SetupFailed"); }
     }
 
     public async Task<IReadOnlyList<string>> ListModelsAsync(CancellationToken ct) =>

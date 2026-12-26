@@ -23,6 +23,39 @@ public class RunHistoryTrimTests : IDisposable
         Directory.EnumerateFiles(Paths.HistoryFolder).ToDictionary(f => f, File.ReadAllBytes);
 
     [Fact]
+    public void Read_counts_damaged_lines_and_changes_nothing()
+    {
+        var h = Fill(300);
+        var file = Directory.EnumerateFiles(Paths.HistoryFolder).Order().First();
+        File.AppendAllText(file, "{half a line\n");
+        var before = Snapshot();
+
+        var read = h.Read(new RunHistoryFilter { Limit = 5000 });
+
+        Assert.Equal(300, read.Runs.Count);
+        Assert.Equal(1, read.DamagedLines);
+        Assert.Null(read.FileProblem);
+        Assert.False(read.Complete);
+        foreach (var (f, bytes) in before) Assert.Equal(bytes, File.ReadAllBytes(f));
+    }
+
+    [Fact]
+    public void Read_keeps_what_it_can_when_one_file_is_locked()
+    {
+        var h = Fill(300);
+        var file = Directory.EnumerateFiles(Paths.HistoryFolder).Order().First();
+        var inFile = File.ReadAllLines(file).Length;
+        using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var read = h.Read(new RunHistoryFilter { Limit = 5000 });
+            Assert.Equal(300 - inFile, read.Runs.Count);
+            Assert.False(string.IsNullOrWhiteSpace(read.FileProblem));
+            Assert.Equal(0, read.DamagedLines);
+        }
+        Assert.True(h.Read(new RunHistoryFilter { Limit = 5000 }).Complete);
+    }
+
+    [Fact]
     public void Trim_FailureWhileWritingTemp_LeavesOriginalHistoryUntouched()
     {
         var h = Fill(1050); // below the automatic trim threshold

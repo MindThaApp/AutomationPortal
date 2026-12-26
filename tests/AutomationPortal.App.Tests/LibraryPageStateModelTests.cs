@@ -7,6 +7,16 @@ namespace AutomationPortal.App.Tests;
 public class LibraryPageStateModelTests
 {
     [Fact]
+    public void Start_here_is_only_shown_when_its_Add_button_works()
+    {
+        var ready = new LibraryPageInput(AppPage.Library, null, 3, 3, 0, 0, CanAddMoreShortcuts: true, ShortcutCap: 10, RecentlyDeletedCount: 0, HideStartHere: false);
+        Assert.True(LibraryPageStateModel.Evaluate(ready) is { ShowStartHere: true, CanCreateShortcut: true });
+        Assert.False(LibraryPageStateModel.Evaluate(ready with { CanAddMoreShortcuts = false }).ShowStartHere);
+        Assert.False(LibraryPageStateModel.Evaluate(ready with { ReadOnlyReason = "why" }).ShowStartHere);
+        Assert.False(LibraryPageStateModel.Evaluate(ready with { LibraryMissing = true, ReadOnlyReason = "why" }).ShowStartHere);
+    }
+
+    [Fact]
     public void Search_with_no_matches_shows_empty_state_and_clear_search_primary()
     {
         var model = LibraryPageStateModel.Evaluate(new LibraryPageInput(

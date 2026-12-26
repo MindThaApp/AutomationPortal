@@ -68,4 +68,20 @@ public class UndoLookTests : IDisposable
         finally { CultureInfo.CurrentUICulture = old; }
         Assert.True(File.Exists(Path.Combine(inDir, "a.txt")));
     }
+
+    [Fact]
+    public async Task A_record_that_cannot_be_read_is_not_called_a_run_without_changes()
+    {
+        const string runId = "0123456789abcdef0123456789abcdef";
+        var none = await RunUndo.UndoWithoutAskingAsync(Paths, runId);
+        new FileJournal(Paths).Append(runId, new FileChange { Kind = FileChangeKind.Created, Path = Path.Combine(Paths.TempRoot, "a.txt") });
+        var file = Directory.EnumerateFiles(Paths.LocalRoot, "*" + runId + "*", SearchOption.AllDirectories).Single();
+        using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var (_, message, done) = await RunUndo.UndoWithoutAskingAsync(Paths, runId);
+            Assert.False(done);
+            Assert.Equal(Strings.Get("RunUndo_CantRead"), message);
+            Assert.NotEqual(none.Item2, message);
+        }
+    }
 }

@@ -38,7 +38,11 @@ public partial class AutomationsPage : UserControl, IAppPage
         _onSettingsChanged = (_, _) => Dispatcher.BeginInvoke(RefreshPaused);
         _onAutomationRan = (_, _) => Dispatcher.BeginInvoke(Reload);
         _onStatusChanged = (_, _) => Dispatcher.BeginInvoke(Reload);
-        _onRunStateChanged = (_, e) => { if (e.Source == RunSource.Automation && e.State is TileRunState.Succeeded or TileRunState.Failed) Dispatcher.BeginInvoke(Reload); };
+        _onRunStateChanged = (_, e) =>
+        {
+            Dispatcher.BeginInvoke(UpdateTestButtons);
+            if (e.Source == RunSource.Automation && e.State is TileRunState.Succeeded or TileRunState.Failed) Dispatcher.BeginInvoke(Reload);
+        };
         Loaded += (_, _) => { Subscribe(); UpdateResponsiveLayout(); };
         Unloaded += (_, _) => Unsubscribe();
         SizeChanged += (_, _) => UpdateResponsiveLayout();
@@ -137,7 +141,8 @@ public partial class AutomationsPage : UserControl, IAppPage
             AutomationsPausedUntil: settings.AutomationsPausedUntil,
             Now: DateTimeOffset.Now,
             FirstProblemAutomationId: firstProblemId,
-            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Automations)));
+            ReadOnlyReason: _host.Library.WhyReadOnly(LibraryChange.Automations),
+            CanEnableAny: automations.Any(a => !a.Enabled && !IsReadOnly(a))));
     }
 
     private void ApplyPageState(AutomationsPageModel model)
@@ -190,7 +195,7 @@ public partial class AutomationsPage : UserControl, IAppPage
             case AutomationsPrimaryAction.EnableAll:
                 foreach (var a in _host.Library.Automations.ToList())
                 {
-                    if (!a.Enabled) SetEnabled(a, true);
+                    if (!a.Enabled && !IsReadOnly(a)) SetEnabled(a, true);
                 }
                 break;
             case AutomationsPrimaryAction.FixFirstProblem:
@@ -210,11 +215,25 @@ public partial class AutomationsPage : UserControl, IAppPage
         var model = EvaluateState(automations);
         ApplyPageState(model);
         RowsHost.Children.Clear();
+        _testButtons.Clear();
         if (!model.ShowList) return;
 
-        var all = _host.History.Query(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords }).Where(r => r.Source == RunSource.Automation).ToList();
+        var history = _host.History.Read(new RunHistoryFilter { Limit = JsonlRunHistory.MaxRecords });
+        _historyComplete = history.Complete;
+        var all = history.Runs.Where(r => r.Source == RunSource.Automation).ToList();
         var recent = all.Take(400).ToList();
         foreach (var a in automations) RowsHost.Children.Add(BuildRow(a, recent, all));
+        UpdateTestButtons();
+    }
+
+    private readonly List<(Wpf.Ui.Controls.Button Button, Guid ShortcutId)> _testButtons = new();
+    private bool _historyComplete = true;
+
+    /// <summary>A shortcut runs once at a time, so its "Test now" waits until it is done.</summary>
+    private void UpdateTestButtons()
+    {
+        foreach (var (button, id) in _testButtons)
+            ReadOnlyUi.Set(button, _host.Runs.IsRunning(id) ? Strings.Get("AutomationsPage_AlreadyRunning") : null, Strings.Get("AutomationsPage_RunTheShortcutOnce"));
     }
 
     private UIElement BuildRow(Automation a, IReadOnlyList<RunRecord> recent, IReadOnlyList<RunRecord> all)
@@ -251,6 +270,8 @@ public partial class AutomationsPage : UserControl, IAppPage
         var last = recent.FirstOrDefault(r => r.ShortcutId == a.ShortcutId);
         var (ranCount, ranLast) = RanTimes.For(a.ShortcutId, all);
         var lastLine = AutomationSentence.LastRunText(a.LastRun ?? (last is { Status: RunStatus.Succeeded or RunStatus.Failed } ? last.Started : null), DateTimeOffset.Now);
+        // "Hasn't run yet" is only said when the whole history could be read.
+        if (a.LastRun is null && last is null && !_historyComplete) lastLine = Strings.Get("RunHistoryPage_State_Unread");
         var lastTb = Ui.Text(lastLine, secondary: true, size: 12);
         System.Windows.Documents.Typography.SetNumeralAlignment(lastTb, FontNumeralAlignment.Tabular);
         text.Children.Add(lastTb);
@@ -311,6 +332,7 @@ public partial class AutomationsPage : UserControl, IAppPage
         };
         var test = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationsPage_TestNow"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(0, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_RunTheShortcutOnce"), IsEnabled = !model.ShortcutMissing };
         test.Click += (_, _) => _ = TestAsync(a);
+        if (!model.ShortcutMissing) _testButtons.Add((test, a.ShortcutId));
         var more = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.MoreHorizontal24), Appearance = ControlAppearance.Transparent, Margin = new Thickness(6, 2, 0, 2), ToolTip = Strings.Get("AutomationsPage_MoreOptions") };
         System.Windows.Automation.AutomationProperties.SetName(more, Strings.Get("AutomationsPage_MoreOptions"));
         more.Click += (_, _) => ShowMenu(a, more);
@@ -411,6 +433,7 @@ public partial class AutomationsPage : UserControl, IAppPage
     private async Task TestAsync(Automation a)
     {
         if (_host.Library.GetById(a.ShortcutId) is not { } shortcut) return;
+        if (_host.Runs.IsRunning(shortcut.Id)) { UpdateTestButtons(); return; }
         if (!await Prompts.ConfirmAsync(Owner, Strings.Get("AutomationsPage_TestNow"), TestPrompt(shortcut), Strings.Get("AutomationsPage_TestNow"))) return;
 
         // Sample files, pictures and folders live in a fresh temp sandbox, never in Documents or on a drive.
@@ -419,7 +442,7 @@ public partial class AutomationsPage : UserControl, IAppPage
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             AppLog.Write("Test now could not make the sample files: " + ex.Message);
-            ShowTest(Strings.Get("AutomationsPage_TheTestDidntStart"), Strings.Get("AutomationsPage_CouldntMakeSampleFiles"), null, SymbolRegular.ErrorCircle24, failed: true);
+            ShowTest(Strings.Get("AutomationsPage_TheTestDidntStart"), PlainCause.SampleFiles(ex), null, SymbolRegular.ErrorCircle24, failed: true);
             return;
         }
         RunResult? result;

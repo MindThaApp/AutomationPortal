@@ -302,5 +302,14 @@ public interface IRunHistory
     void Add(RunRecord record);
     /// <summary>Newest first.</summary>
     IReadOnlyList<RunRecord> Query(RunHistoryFilter? filter = null);
+    /// <summary>Like <see cref="Query"/>, but says what couldn't be read instead of throwing or leaving it out in silence. For pages.</summary>
+    RunHistoryRead Read(RunHistoryFilter? filter = null) => new(Query(filter), 0, null);
     void Clear();
+}
+
+/// <param name="DamagedLines">Runs that are in a file but can't be understood.</param>
+/// <param name="FileProblem">Why a whole history file couldn't be opened (the first one), or null.</param>
+public sealed record RunHistoryRead(IReadOnlyList<RunRecord> Runs, int DamagedLines, string? FileProblem)
+{
+    public bool Complete => DamagedLines == 0 && FileProblem is null;
 }

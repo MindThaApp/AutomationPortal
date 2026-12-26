@@ -197,14 +197,14 @@ public class DeskPalTests : IDisposable
     }
 
     [Fact]
-    public async Task Probe_treats_no_answer_or_another_app_as_not_running()
+    public async Task Probe_tells_a_slow_app_from_one_that_is_not_running()
     {
         _pipe.Reply = _ => null;
         Assert.Equal(DeskPalLinkState.NotRunning, await SiblingApps.ProbeDeskPalAsync(default));
         _pipe.Reply = _ => Ok("status", "{\"app\":\"Other\",\"allowExternalControl\":true}");
         Assert.Equal(DeskPalLinkState.NotRunning, await SiblingApps.ProbeDeskPalAsync(default));
         _pipe.Throw = new TimeoutException();
-        Assert.Equal(DeskPalLinkState.NotRunning, await SiblingApps.ProbeDeskPalAsync(default));
+        Assert.Equal(DeskPalLinkState.NoAnswer, await SiblingApps.ProbeDeskPalAsync(default));
     }
 
     [Fact]

@@ -23,9 +23,9 @@ public sealed class PortalAiHostTests : IDisposable
     private static HttpResponseMessage Ping(string instance = Instance) =>
         StubHandler.Json($"{{\"service\":\"portal-ai-host\",\"api_version\":\"1\",\"host_version\":\"1.0.0\",\"instance_id\":\"{instance}\"}}");
 
-    private static PortalAiHostDiscovery Discovery(HttpClient http, string? env = null, string? localAppData = null) =>
+    private static PortalAiHostDiscovery Discovery(HttpClient http, string? env = null, string? localAppData = null, bool listening = false) =>
         new(http, name => name == PortalAiHostConstants.UrlEnvironmentVariable ? env : null,
-            localAppData ?? Path.Combine(Path.GetTempPath(), "ap-no-such-" + Guid.NewGuid().ToString("N")), () => Task.FromResult(true));
+            localAppData ?? Path.Combine(Path.GetTempPath(), "ap-no-such-" + Guid.NewGuid().ToString("N")), () => Task.FromResult(true), _ => Task.FromResult(listening));
 
     private static string TempPackages(string json)
     {
@@ -34,6 +34,32 @@ public sealed class PortalAiHostTests : IDisposable
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, "host.json"), json);
         return root;
+    }
+
+    [Theory]
+    [InlineData(true, PortalAiHostPhase.NotAnswering)]
+    [InlineData(false, PortalAiHostPhase.NotRunning)]   // Windows can take as long as the timeout to refuse a connection
+    public async Task A_ping_that_times_out_only_counts_as_silent_when_something_listens(bool listening, PortalAiHostPhase expected)
+    {
+        var http = new HttpClient(new StubHandler { Respond = _ => throw new TaskCanceledException() });
+        var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http, env: "http://127.0.0.1:50000", listening: listening), "token", null, default);
+        Assert.Equal(expected, state.Phase);
+    }
+
+    [Theory]
+    [InlineData("slow")]
+    [InlineData("error")]
+    [InlineData("garbage")]
+    public async Task A_running_host_without_a_usable_answer_is_not_called_stopped(string how)
+    {
+        var http = new HttpClient(new StubHandler
+        {
+            Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping()
+                : how == "slow" ? throw new TaskCanceledException()
+                : how == "error" ? new HttpResponseMessage(HttpStatusCode.InternalServerError) : StubHandler.Json("{oops"),
+        });
+        var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http, env: "http://127.0.0.1:50000"), "token", null, default);
+        Assert.Equal(PortalAiHostPhase.NotAnswering, state.Phase);
     }
 
     // ---- discovery ---------------------------------------------------------------------------------

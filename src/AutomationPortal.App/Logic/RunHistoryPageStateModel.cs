@@ -5,21 +5,26 @@ public enum RunHistoryPageState
     NoRunsYet,
     FilteredEmpty,
     ShowingFiltered,
-    ShowingAll
+    ShowingAll,
+    /// <summary>No run could be read, so the page can't say whether there are any.</summary>
+    Unreadable
 }
 
 public enum RunHistoryPrimaryAction
 {
     None,
     OpenShortcuts,
-    ClearFilters
+    ClearFilters,
+    TryAgain
 }
 
 public sealed record RunHistoryPageInput(
     int TotalCount,
     int VisibleCount,
     bool HasActiveFilters,
-    string? SummaryOverride = null);
+    string? SummaryOverride = null,
+    int DamagedLines = 0,
+    string? FileProblem = null);
 
 public sealed record RunHistoryPageModel(
     RunHistoryPageState State,
@@ -37,7 +42,8 @@ public sealed record RunHistoryPageModel(
     bool ClearHistoryEnabled,
     string ClearHistoryTooltip,
     string EmptyTitle,
-    string EmptyBody);
+    string EmptyBody,
+    bool ShowTryAgainButton = false);
 
 /// <summary>
 /// Explicit state model for <see cref="Pages.RunHistoryPage"/>: one honest status line,
@@ -46,6 +52,28 @@ public sealed record RunHistoryPageModel(
 public static class RunHistoryPageStateModel
 {
     public static RunHistoryPageModel Evaluate(RunHistoryPageInput input)
+    {
+        var model = EvaluateReadable(input);
+        if (input.DamagedLines <= 0 && input.FileProblem is null) return model;
+        var unread = Strings.Get("RunHistoryPage_State_Unread");
+        // Nothing is cleared while a file can't be opened: it would go unseen, or the clearing would stop halfway. Damaged lines can be cleared away.
+        var canClear = input.FileProblem is null;
+        if (model.State != RunHistoryPageState.NoRunsYet)
+        {
+            model = model with { StatusLine = model.StatusLine + " " + Strings.Get("RunHistoryPage_State_SomeUnread") };
+            return canClear ? model : model with { ClearHistoryEnabled = false, ClearHistoryTooltip = unread + ": " + input.FileProblem };
+        }
+        return model with
+        {
+            State = RunHistoryPageState.Unreadable, StatusLine = unread, PrimaryAction = RunHistoryPrimaryAction.TryAgain,
+            PrimaryActionLabel = Strings.Get("LibraryPage_Missing_Retry"), PrimaryActionTooltip = Strings.Get("RunHistoryPage_TryAgain_Tip"),
+            ShowOpenShortcutsButton = false, OpenShortcutsIsPrimary = false, ShowTryAgainButton = true, FiltersTooltip = unread,
+            ClearHistoryEnabled = canClear, ClearHistoryTooltip = canClear ? Strings.Get("RunHistoryPage_More_Tip") : unread,
+            EmptyTitle = unread, EmptyBody = input.FileProblem ?? Strings.Get("RunHistoryPage_State_Damaged"),
+        };
+    }
+
+    private static RunHistoryPageModel EvaluateReadable(RunHistoryPageInput input)
     {
         var total = Math.Max(0, input.TotalCount);
         var visible = Math.Clamp(input.VisibleCount, 0, total);

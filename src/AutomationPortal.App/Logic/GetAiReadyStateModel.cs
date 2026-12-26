@@ -15,6 +15,7 @@ public enum GetAiReadySheetState
     HostNoModel,
     HostNotInstalled,
     HostKeysUnreadable,
+    HostNotAnswering,
 }
 
 /// <summary>Actions offered by the "Get AI ready" setup sheet.</summary>
@@ -23,6 +24,10 @@ public enum GetAiReadyAction
     None,
     GetHost,
     StartHost,
+    /// <summary>It runs already; its own window is where a model is chosen.</summary>
+    OpenHost,
+    /// <summary>Looks at everything on the sheet again.</summary>
+    CheckAgain,
     AllowHost,
     UseHost,
     PrepareWindowsAi,
@@ -72,8 +77,8 @@ public static class GetAiReadyStateModel
         var showHostAction = hostAction != GetAiReadyAction.None;
 
         var showWindowsRow = snapshot.WindowsState is { } w
-            && (w.IsAvailable || WindowsAiProvider.CanGetReady(w));
-        var windowsStatusLine = snapshot.WindowsNote ?? Strings.Get("GetAiReady_WindowsAbout");
+            && (w.IsAvailable || WindowsAiProvider.CanGetReady(w) || CheckFailed(w));
+        var windowsStatusLine = snapshot.WindowsNote ?? (snapshot.WindowsState is { } s && CheckFailed(s) ? s.Reason : null) ?? Strings.Get("GetAiReady_WindowsAbout");
         var (windowsAction, windowsActionLabel) = ResolveWindowsAction(snapshot, showWindowsRow);
         var showWindowsAction = windowsAction != GetAiReadyAction.None;
 
@@ -129,6 +134,7 @@ public static class GetAiReadyStateModel
             PortalAiHostPhase.NoModel => GetAiReadySheetState.HostNoModel,
             PortalAiHostPhase.NotInstalled => GetAiReadySheetState.HostNotInstalled,
             PortalAiHostPhase.KeysUnreadable => GetAiReadySheetState.HostKeysUnreadable,
+            PortalAiHostPhase.NotAnswering => GetAiReadySheetState.HostNotAnswering,
             _ => GetAiReadySheetState.HostNotRunning,
         };
     }
@@ -159,17 +165,21 @@ public static class GetAiReadyStateModel
             PortalAiHostPhase.NotInstalled => (GetAiReadyAction.GetHost, Strings.Get("GetAiReady_Get")),
             PortalAiHostPhase.NotRunning => (GetAiReadyAction.StartHost, Strings.Get("GetAiReady_Start")),
             PortalAiHostPhase.NeedsAccess or PortalAiHostPhase.AccessRemoved => (GetAiReadyAction.AllowHost, Strings.Get("GetAiReady_Allow")),
-            PortalAiHostPhase.NoModel => (GetAiReadyAction.StartHost, Strings.Get("GetAiReady_Start")),
+            PortalAiHostPhase.NoModel => (GetAiReadyAction.OpenHost, Strings.Get("GetAiReady_Open")),
+            PortalAiHostPhase.NotAnswering => (GetAiReadyAction.CheckAgain, Strings.Get("AiSettingsPanel_HostRefresh")),
             PortalAiHostPhase.Ready => (GetAiReadyAction.UseHost, Strings.Get("GetAiReady_UseHost")),
             _ => (GetAiReadyAction.None, null),
         };
     }
+
+    private static bool CheckFailed(AiAvailability a) => !a.IsAvailable && a.Reason == WindowsAiProvider.CheckFailedReason;
 
     private static (GetAiReadyAction Action, string? Label) ResolveWindowsAction(GetAiReadySnapshot snapshot, bool showWindowsRow)
     {
         if (!showWindowsRow || snapshot.IsBusy || snapshot.WindowsState is null)
             return (GetAiReadyAction.None, null);
 
+        if (CheckFailed(snapshot.WindowsState)) return (GetAiReadyAction.CheckAgain, Strings.Get("AiSettingsPanel_HostRefresh"));
         return WindowsAiProvider.CanGetReady(snapshot.WindowsState)
             ? (GetAiReadyAction.PrepareWindowsAi, Strings.Get("AiSettingsPanel_GetItReady"))
             : (GetAiReadyAction.UseWindowsAi, Strings.Get("GetAiReady_UseWindows"));

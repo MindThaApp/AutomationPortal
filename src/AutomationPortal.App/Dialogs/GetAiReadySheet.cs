@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -44,11 +43,11 @@ public sealed class GetAiReadySheet
     private async Task RefreshAsync()
     {
         try { _hostState = await Store.Host.GetStateAsync(); }
-        catch (Exception) { _hostState = new PortalAiHostState(PortalAiHostPhase.NotRunning, "Portal AI Host isn't running"); }
+        catch (Exception ex) { _hostState = AiSettingsState.HostCheckFailed(ex); }
         if (AiProviderRegistry.Get(AiProviderIds.WindowsAi) is not null)
         {
             try { _windowsState = await _windows.IsAvailableAsync(); }
-            catch (Exception) { _windowsState = new AiAvailability(false, WindowsAiProvider.NotSupportedReason); }
+            catch (Exception) { _windowsState = new AiAvailability(false, WindowsAiProvider.CheckFailedReason); }
         }
         Rebuild();
     }
@@ -95,10 +94,19 @@ public sealed class GetAiReadySheet
         switch (action)
         {
             case GetAiReadyAction.GetHost:
-                OpenStore();
+                OpenOutside.Link(PortalAiHostConstants.StoreUri, _dialog);
                 break;
             case GetAiReadyAction.StartHost:
                 _ = StartAsync();
+                break;
+            case GetAiReadyAction.OpenHost:
+                if (!OpenOutside.Link(PortalAiHostConstants.StartUri, _dialog)) break;
+                _hostState = _hostState! with { Phase = PortalAiHostPhase.NotAnswering };   // what is chosen there shows after "Check again"
+                Rebuild();
+                break;
+            case GetAiReadyAction.CheckAgain:
+                _hostState = null; _note = null; _windowsNote = null; Rebuild();
+                _ = RefreshAsync();
                 break;
             case GetAiReadyAction.AllowHost:
                 _ = AllowAsync();
@@ -145,17 +153,11 @@ public sealed class GetAiReadySheet
         return card;
     }
 
-    private static void OpenStore()
-    {
-        try { Process.Start(new ProcessStartInfo(PortalAiHostConstants.StoreUri) { UseShellExecute = true }); }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
-    }
-
     private async Task StartAsync()
     {
         _busy = true; _note = Strings.Get("GetAiReady_Starting"); Rebuild();
         try { _hostState = await Store.Host.StartAsync(); }
-        catch (Exception) { _hostState = new PortalAiHostState(PortalAiHostPhase.NotRunning, "Portal AI Host isn't running"); }
+        catch (Exception ex) { _hostState = AiSettingsState.HostCheckFailed(ex); }
         _busy = false; _note = null; Rebuild();
     }
 
@@ -180,7 +182,7 @@ public sealed class GetAiReadySheet
         try { problem = await _windows.EnsureReadyAsync(); }
         catch (Exception ex) { problem = ex.Message; }
         try { _windowsState = await _windows.IsAvailableAsync(); }
-        catch (Exception) { _windowsState = new AiAvailability(false, WindowsAiProvider.NotSupportedReason); }
+        catch (Exception) { _windowsState = new AiAvailability(false, WindowsAiProvider.CheckFailedReason); }
         _busy = false; _windowsNote = problem; Rebuild();
     }
 

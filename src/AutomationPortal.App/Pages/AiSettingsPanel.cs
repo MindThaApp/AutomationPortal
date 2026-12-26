@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using AutomationPortal.Actions.Documents;
 using AutomationPortal.Ai.Windows;
+using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 using Wpf.Ui.Controls;
@@ -142,7 +143,8 @@ public sealed class AiSettingsPanel : UserControl
     private async Task RefreshHostAsync()
     {
         try { _hostState = await Store.Host.GetStateAsync(); }
-        catch (Exception) { _hostState = new PortalAiHostState(PortalAiHostPhase.NotRunning, "Portal AI Host isn't running"); }
+        catch (Exception ex) { _hostState = AiSettingsState.HostCheckFailed(ex); }
+        if (!_hostBusy) _hostNote = null;   // it was about the state before this look
         Rebuild();
     }
 
@@ -194,11 +196,10 @@ public sealed class AiSettingsPanel : UserControl
             switch (model.PrimaryAction)
             {
                 case HostPrimaryAction.Get:
-                    Add(model.PrimaryLabel, () =>
-                    {
-                        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(PortalAiHostConstants.StoreUri) { UseShellExecute = true }); }
-                        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
-                    }, primary: true, enabled: model.PrimaryEnabled);
+                    Add(model.PrimaryLabel, () => OpenOutside.Link(PortalAiHostConstants.StoreUri, Window.GetWindow(this)), primary: true, enabled: model.PrimaryEnabled);
+                    break;
+                case HostPrimaryAction.Open:
+                    Add(model.PrimaryLabel, () => OpenOutside.Link(PortalAiHostConstants.StartUri, Window.GetWindow(this)), primary: true, enabled: model.PrimaryEnabled);
                     break;
                 case HostPrimaryAction.Start:
                     Add(model.PrimaryLabel, () => _ = HostRunAsync(Strings.Get("GetAiReady_Starting"), () => Store.Host.StartAsync()), primary: true, enabled: model.PrimaryEnabled);
@@ -255,7 +256,7 @@ public sealed class AiSettingsPanel : UserControl
     private async Task RefreshWindowsAiAsync()
     {
         try { _windowsAiState = await _windowsAi.IsAvailableAsync(); }
-        catch (Exception) { _windowsAiState = new AiAvailability(false, WindowsAiProvider.NotSupportedReason); }
+        catch (Exception) { _windowsAiState = new AiAvailability(false, WindowsAiProvider.CheckFailedReason); }
         Rebuild();
     }
 

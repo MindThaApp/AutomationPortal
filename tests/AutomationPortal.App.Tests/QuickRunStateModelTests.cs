@@ -18,6 +18,21 @@ public sealed class QuickRunStateModelTests
         AiProviderName: null);
 
     [Fact]
+    public void A_failed_search_is_not_called_no_match()
+    {
+        var none = QuickRunStateModel.Evaluate(BaseInput() with { ResultCount = 0, Query = "tidy", SearchFailed = true });
+        Assert.Equal(QuickRunState.SearchFailed, none.State);
+        Assert.Equal(QuickRunPrimaryAction.TryAgain, none.PrimaryAction);
+        Assert.True(none.ShowEmptyState);
+        Assert.True(none.IsCautionStatus);
+
+        var some = QuickRunStateModel.Evaluate(BaseInput() with { Query = "tidy", SearchFailed = true });
+        Assert.True(some.ShowResults);
+        Assert.Equal(none.StatusLine, some.StatusLine);
+        Assert.NotEqual(none.StatusLine, QuickRunStateModel.Evaluate(BaseInput() with { ResultCount = 0, Query = "tidy" }).StatusLine);
+    }
+
+    [Fact]
     public void InputLocked_ShowsChipAndLockedHints()
     {
         var model = QuickRunStateModel.Evaluate(BaseInput() with

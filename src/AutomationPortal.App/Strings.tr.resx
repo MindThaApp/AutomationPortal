@@ -3855,4 +3855,25 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="RunHistory_Deleted" xml:space="preserve"><value>silindi</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>{0} içinde yenisiyle değiştirildi</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>{0} içinde düzenlendi</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Hazır kısayollar okunamadı</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Bazıları okunamadı.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Hazır kısayolları yeniden oku</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Okunamayanlar</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Çalıştırma geçmişi okunamadı</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Bazı çalıştırmalar okunamadı.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Geçmiş dosyası yerinde, ama içindekiler anlaşılamıyor.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Çalıştırma geçmişini yeniden oku</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Çalıştırma geçmişi tamamen temizlenemedi: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Geri alma bir sorun nedeniyle durdu: {0} Hâlâ nelerin geri konabileceğini görmek için bu çalıştırmayı yeniden açın.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Bu çalıştırmanın dosya değişikliği kaydı okunamadı; bu yüzden şu anda gösterilemiyor ve geri alınamıyor. Dosyaların kendisine dokunulmadı.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Aramanın bir bölümü çalışmadı, bu yüzden eksik olabilir</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Yeniden ara</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Portal AI Host uygulamasını aç</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Portal AI Host denetlenemedi: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Yanıt vermedi</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows, Automation Portal'ın test için örnek dosyalar oluşturmasına izin vermedi. Temp klasörünüzün izinlerini denetleyin.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Test için örnek dosyalar oluşturulamadı: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows konumunuzu zamanında bulamadı. Yeniden deneyin veya sayıları buraya yazın.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Konumunuz bulunamadı. Yeniden deneyin veya sayıları buraya yazın. Windows iletisi: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows bunu açamadı</value></data>
 </root>

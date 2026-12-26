@@ -38,7 +38,8 @@ public sealed record AutomationsPageInput(
     DateTimeOffset? AutomationsPausedUntil,
     DateTimeOffset Now,
     Guid? FirstProblemAutomationId = null,
-    string? ReadOnlyReason = null);
+    string? ReadOnlyReason = null,
+    bool CanEnableAny = true);
 
 public sealed record AutomationsPageModel(
     AutomationsPageState State,
@@ -67,6 +68,9 @@ public static class AutomationsPageStateModel
     public static AutomationsPageModel Evaluate(AutomationsPageInput input)
     {
         var model = EvaluateWritable(input);
+        // Automations from a newer version can't be turned on here, so there may be nothing the button could do.
+        if (model.PrimaryAction == AutomationsPrimaryAction.EnableAll && !input.CanEnableAny)
+            model = model with { PrimaryAction = AutomationsPrimaryAction.None, PrimaryActionLabel = "", PrimaryActionTooltip = "" };
         if (input.ReadOnlyReason is not { } why) return model;
         // The reason is the status line, and there is no button for it: nothing on this page can fix it. Pausing is a setting, so it still works.
         return model with

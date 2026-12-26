@@ -3855,4 +3855,25 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>ลบแล้ว</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>แทนที่ใน {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>เปลี่ยนแปลงใน {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>อ่านทางลัดสำเร็จรูปไม่ได้</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>บางรายการอ่านไม่ได้</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>อ่านทางลัดสำเร็จรูปอีกครั้ง</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>สิ่งที่อ่านไม่ได้</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>อ่านประวัติการเรียกใช้ไม่ได้</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>อ่านการเรียกใช้บางรายการไม่ได้</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>มีไฟล์ประวัติอยู่ แต่อ่านเนื้อหาไม่เข้าใจ</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>อ่านประวัติการเรียกใช้อีกครั้ง</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>ล้างประวัติการเรียกใช้ได้ไม่หมด: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>การเลิกทำหยุดลงเพราะเกิดปัญหา: {0} เปิดการเรียกใช้นี้อีกครั้งเพื่อดูว่ายังคืนค่าอะไรได้บ้าง</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>อ่านบันทึกการเปลี่ยนแปลงไฟล์ของการเรียกใช้นี้ไม่ได้ จึงยังแสดงหรือเลิกทำไม่ได้ในตอนนี้ ตัวไฟล์เองไม่ได้ถูกแตะต้อง</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>การค้นหาบางส่วนไม่สำเร็จ จึงอาจมีบางอย่างขาดไป</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>ค้นหาอีกครั้ง</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>เปิด Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>ตรวจสอบ Portal AI Host ไม่ได้: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>ไม่ตอบสนอง</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows ไม่อนุญาตให้ Automation Portal สร้างไฟล์ตัวอย่างสำหรับทดสอบ ตรวจสอบสิทธิ์ของโฟลเดอร์ Temp</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>สร้างไฟล์ตัวอย่างสำหรับทดสอบไม่ได้: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows หาตำแหน่งของคุณไม่ทันเวลา ลองอีกครั้งหรือพิมพ์ตัวเลขที่นี่</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>หาตำแหน่งของคุณไม่พบ ลองอีกครั้งหรือพิมพ์ตัวเลขที่นี่ Windows แจ้งว่า: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows เปิดรายการนั้นไม่ได้</value></data>
 </root>

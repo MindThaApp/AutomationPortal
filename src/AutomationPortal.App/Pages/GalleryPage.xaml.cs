@@ -47,13 +47,16 @@ public partial class GalleryPage : UserControl, IAppPage
 
     private Window? Owner => Window.GetWindow(this);
 
+    /// <summary>Why nothing can be added right now (the library or the plan), or null.</summary>
+    private string? AddBlocked => _stateModel?.AddDisabledTooltip;
+
     public void Navigated(NavTarget target)
     {
         Load();
         if (target.Item is { Length: > 0 } file)
         {
             var item = _host.GallerySections().SelectMany(s => s.Items).FirstOrDefault(i => string.Equals(Path.GetFileName(i.FilePath), file, StringComparison.OrdinalIgnoreCase));
-            if (item is not null) _ = TemplateCatalog.ForFile(item.FilePath) is { } template ? SetUpAsync(item, template) : ShowDetailsAsync(item);
+            if (item is not null) _ = TemplateCatalog.ForFile(item.FilePath) is { } template && AddBlocked is null ? SetUpAsync(item, template) : ShowDetailsAsync(item);
         }
     }
 
@@ -71,9 +74,19 @@ public partial class GalleryPage : UserControl, IAppPage
             AddedCount: addedCount,
             CanAddMoreShortcuts: _host.Plan.CanAddShortcuts(libraryCount, 1),
             LibraryCount: libraryCount,
-            ShortcutCap: _host.Plan.ShortcutCap));
+            ShortcutCap: _host.Plan.ShortcutCap,
+            ReadOnlyReason: LibraryPageStateModel.AwayReason(_host.Library.WhyReadOnly(LibraryChange.Shortcuts), _host.LibraryStore.IsLibraryMissing, _host.LibraryStore.FolderState),
+            ReadProblems: _host.Gallery.Problems.ToList()));
 
         StatusText.Text = _stateModel.StatusLine;
+        var unread = _stateModel.State == GalleryPageState.Unreadable;
+        ReadProblems.Text = _stateModel.ReadProblemDetails ?? "";
+        ReadProblems.Visibility = _stateModel.ReadProblemDetails is null ? Visibility.Collapsed : Visibility.Visible;
+        EmptyTitle.Text = Strings.Get(unread ? "GalleryPage_State_Unread" : "GalleryPage_NoReadyMadeShortcuts");
+        EmptyText.Visibility = unread ? Visibility.Collapsed : Visibility.Visible;
+        EmptyRetryButton.Visibility = unread ? Visibility.Visible : Visibility.Collapsed;
+        EmptyCreateButton.Appearance = unread ? ControlAppearance.Secondary : ControlAppearance.Primary;
+        ReadOnlyUi.Set(EmptyCreateButton, AddBlocked, Strings.Get("GalleryPage_CreateAShortcut_Tip"));
         PrimaryActionButton.Visibility = _stateModel.ShowHeaderPrimaryAction ? Visibility.Visible : Visibility.Collapsed;
         PrimaryActionButton.Content = _stateModel.PrimaryActionLabel;
         PrimaryActionButton.ToolTip = _stateModel.PrimaryActionTooltip;
@@ -157,8 +170,7 @@ public partial class GalleryPage : UserControl, IAppPage
             AutomationProperties.SetName(quick, "Add " + s.Name);
             if (!canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
             {
-                quick.ToolTip = _stateModel.AddDisabledTooltip;
-                AutomationProperties.SetHelpText(quick, _stateModel.AddDisabledTooltip);
+                ReadOnlyUi.Disable(quick, _stateModel.AddDisabledTooltip);
             }
             quick.Click += (_, e) => { e.Handled = true; if (risky) _ = ShowDetailsAsync(item); else _ = AddAsync(item, withAutomation: false); };
             Grid.SetColumn(quick, 1);
@@ -239,8 +251,7 @@ public partial class GalleryPage : UserControl, IAppPage
         }
         else if (!t.ComingSoon && !canAdd && !string.IsNullOrEmpty(_stateModel?.AddDisabledTooltip))
         {
-            button.ToolTip = _stateModel.AddDisabledTooltip;
-            AutomationProperties.SetHelpText(button, _stateModel.AddDisabledTooltip);
+            ReadOnlyUi.Disable(button, _stateModel.AddDisabledTooltip);
         }
         if (item is not null) button.Click += (_, _) => _ = SetUpAsync(item, t);
         stack.Children.Add(button);
@@ -312,7 +323,12 @@ public partial class GalleryPage : UserControl, IAppPage
         }
 
         var dlg = new FlowDialog(s.Name, body, Strings.Get("GalleryPage_AddShortcut"), "Close", width: 560);
-        dlg.AddLeftButton(Strings.Get("GalleryPage_AddAndSchedule"), () => { dlg.Close(); _ = AddAsync(item, withAutomation: true); });
+        var schedule = dlg.AddLeftButton(Strings.Get("GalleryPage_AddAndSchedule"), () => { dlg.Close(); _ = AddAsync(item, withAutomation: true); });
+        if (AddBlocked is { } why)
+        {
+            ReadOnlyUi.Disable(schedule, why);
+            dlg.DisablePrimary(why);
+        }
         if (await dlg.ShowTopmostAsync(default, Owner)) await AddAsync(item, withAutomation: false);
     }
 
@@ -399,6 +415,8 @@ public partial class GalleryPage : UserControl, IAppPage
         }
     }
 
+    private void OnRetry(object sender, RoutedEventArgs e) => Load();
+
     private void OnCreate(object sender, RoutedEventArgs e) => _host.EditorLauncher.OpenNew(null);
 
     private async void OnOpenFile(object sender, RoutedEventArgs e)
@@ -409,7 +427,7 @@ public partial class GalleryPage : UserControl, IAppPage
             var shortcut = ShortcutPackage.Parse(File.ReadAllText(file));
             await ShowDetailsAsync(new GalleryItem { FilePath = file, Shortcut = shortcut });
         }
-        catch (Exception ex) when (ex is LibraryException or IOException)
+        catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException)
         {
             await Prompts.MessageAsync(Owner, "Couldn't open that file", ex.Message);
         }

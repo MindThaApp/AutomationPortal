@@ -64,6 +64,7 @@ public class FirstRunTests
     [InlineData(true, true, null, SiblingStatus.Installed)]
     [InlineData(true, true, PpmLinkState.NotRunning, SiblingStatus.Installed)]
     [InlineData(true, true, PpmLinkState.Running, SiblingStatus.Running)]
+    [InlineData(true, true, PpmLinkState.NoAnswer, SiblingStatus.NotAnswering)]
     [InlineData(true, true, PpmLinkState.LinksOff, SiblingStatus.ControlOff)]
     [InlineData(true, false, PpmLinkState.Running, SiblingStatus.NotInstalled)]
     public void Status_mapping(bool released, bool installed, PpmLinkState? ppm, SiblingStatus expected)
@@ -72,6 +73,7 @@ public class FirstRunTests
     [Theory]
     [InlineData(false, DeskPalLinkState.NotRunning, SiblingStatus.ComingSoon)]
     [InlineData(true, DeskPalLinkState.NotRunning, SiblingStatus.Installed)]
+    [InlineData(true, DeskPalLinkState.NoAnswer, SiblingStatus.NotAnswering)]
     [InlineData(false, DeskPalLinkState.Running, SiblingStatus.Running)]
     [InlineData(true, DeskPalLinkState.Running, SiblingStatus.Running)]
     [InlineData(false, DeskPalLinkState.ControlOff, SiblingStatus.ControlOff)]

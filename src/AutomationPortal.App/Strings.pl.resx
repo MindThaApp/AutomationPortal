@@ -3855,4 +3855,25 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="RunHistory_Deleted" xml:space="preserve"><value>usunięto</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>zastąpiono w {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>zmieniono w {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Nie udało się odczytać gotowych skrótów</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Niektórych nie udało się odczytać.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Odczytaj gotowe skróty ponownie</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Czego nie udało się odczytać</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Nie udało się odczytać historii uruchomień</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Niektórych uruchomień nie udało się odczytać.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Plik historii istnieje, ale nie da się zrozumieć jego zawartości.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Odczytaj historię uruchomień ponownie</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Nie udało się całkowicie wyczyścić historii uruchomień: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Cofanie zostało przerwane z powodu problemu: {0} Otwórz to uruchomienie ponownie, aby zobaczyć, co jeszcze można przywrócić.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Nie udało się odczytać zapisu zmian w plikach z tego uruchomienia, więc nie można ich teraz pokazać ani cofnąć. Same pliki nie zostały naruszone.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Część wyszukiwania nie zadziałała, więc czegoś może brakować</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Szukaj ponownie</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Otwórz Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Nie udało się sprawdzić Portal AI Host: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Brak odpowiedzi</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>System Windows nie pozwolił aplikacji Automation Portal utworzyć przykładowych plików do testu. Sprawdź uprawnienia folderu Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Nie udało się utworzyć przykładowych plików do testu: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>System Windows nie znalazł Twojej lokalizacji na czas. Spróbuj ponownie lub wpisz liczby tutaj.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Nie udało się znaleźć Twojej lokalizacji. Spróbuj ponownie lub wpisz liczby tutaj. Komunikat systemu Windows: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>System Windows nie mógł tego otworzyć</value></data>
 </root>

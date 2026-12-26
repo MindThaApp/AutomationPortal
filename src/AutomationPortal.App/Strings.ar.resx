@@ -3855,4 +3855,25 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>حُذف</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>استُبدل في {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>غُيّر في {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>تعذّرت قراءة الاختصارات الجاهزة</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>تعذّرت قراءة بعضها.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>قراءة الاختصارات الجاهزة مرة أخرى</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>ما تعذّرت قراءته</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>تعذّرت قراءة محفوظات التشغيل</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>تعذّرت قراءة بعض عمليات التشغيل.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>ملف المحفوظات موجود، لكن لا يمكن فهم أي شيء فيه.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>قراءة محفوظات التشغيل مرة أخرى</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>تعذّر مسح محفوظات التشغيل بالكامل: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>توقّف التراجع بسبب مشكلة: {0} افتح عملية التشغيل هذه مرة أخرى لمعرفة ما لا يزال يمكن استرجاعه.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>تعذّرت قراءة سجل تغييرات الملفات لعملية التشغيل هذه، لذا لا يمكن عرضها أو التراجع عنها الآن. لم تُمَس الملفات نفسها.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>لم ينجح جزء من البحث، لذا قد يكون هناك شيء ناقص</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>البحث مرة أخرى</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>فتح Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>تعذّر التحقق من Portal AI Host: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>لم يستجب</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>لم يسمح Windows لتطبيق Automation Portal بإنشاء ملفات العينة للاختبار. تحقق من أذونات مجلد Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>تعذّر إنشاء ملفات العينة للاختبار: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>لم يعثر Windows على موقعك في الوقت المناسب. حاول مرة أخرى، أو اكتب الأرقام هنا.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>تعذّر العثور على موقعك. حاول مرة أخرى، أو اكتب الأرقام هنا. رسالة Windows: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>تعذّر على Windows فتح ذلك</value></data>
 </root>

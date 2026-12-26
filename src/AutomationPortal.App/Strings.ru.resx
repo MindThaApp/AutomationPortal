@@ -3855,4 +3855,25 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>удалён</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>заменён в {0}</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>изменён в {0}</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>Не удалось прочитать готовые ярлыки</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>Некоторые не удалось прочитать.</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>Прочитать готовые ярлыки ещё раз</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>Что не удалось прочитать</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>Не удалось прочитать журнал запусков</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>Некоторые запуски не удалось прочитать.</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>Файл журнала на месте, но его содержимое не удаётся разобрать.</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>Прочитать журнал запусков ещё раз</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>Не удалось полностью очистить журнал запусков: {0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>Отмена остановилась из-за ошибки: {0} Откройте этот запуск ещё раз, чтобы увидеть, что ещё можно вернуть.</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>Не удалось прочитать запись об изменениях файлов в этом запуске, поэтому сейчас их нельзя показать или отменить. Сами файлы не затронуты.</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>Часть поиска не сработала, поэтому чего-то может не хватать</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>Искать ещё раз</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>Открыть Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>Не удалось проверить Portal AI Host: {0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>Нет ответа</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows не позволила Automation Portal создать образцы файлов для проверки. Проверьте права доступа к папке Temp.</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>Не удалось создать образцы файлов для проверки: {0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows не успела определить ваше местоположение. Попробуйте ещё раз или введите числа здесь.</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Не удалось определить местоположение. Попробуйте ещё раз или введите числа здесь. Сообщение Windows: {0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows не удалось это открыть</value></data>
 </root>

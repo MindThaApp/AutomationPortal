@@ -414,7 +414,7 @@ public partial class LibraryPage : UserControl, IAppPage
 
     private void OnMissingUpdate(object sender, RoutedEventArgs e) => _host.OpenStorePage();
 
-    private void OnMissingOpenSettings(object sender, RoutedEventArgs e) => SettingsPage.OpenFolder(_host.Paths.RoamingRoot);
+    private void OnMissingOpenSettings(object sender, RoutedEventArgs e) => OpenOutside.Folder(_host.Paths.RoamingRoot, Main);
 
     private async void OnMissingUse(object sender, RoutedEventArgs e) => await LibraryRecovery.UseFolderAsync(_host, Main, _host.Paths.LibraryFolder);
 

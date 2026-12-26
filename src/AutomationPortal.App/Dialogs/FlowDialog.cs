@@ -103,6 +103,9 @@ public class FlowDialog : FluentWindow
 
     public void SetPrimaryEnabled(bool enabled) => _primary.IsEnabled = enabled;
 
+    /// <summary>Turns the main button off and lets its tooltip say why.</summary>
+    public void DisablePrimary(string reason) => ReadOnlyUi.Disable(_primary, reason);
+
     public void SetPrimaryText(string text) { _primary.Content = text; RefreshAccessKeys(); }
 
     public void SetSecondaryText(string text) { if (_secondary is not null) { _secondary.Content = text; RefreshAccessKeys(); } }

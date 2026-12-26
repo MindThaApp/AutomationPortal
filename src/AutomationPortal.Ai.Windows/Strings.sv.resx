@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>AI på enheten kunde inte svara på det. Försök igen.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Det gick inte att kontrollera Windows AI på enheten</value></data>
 </root>

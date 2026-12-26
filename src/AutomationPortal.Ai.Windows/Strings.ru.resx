@@ -57,4 +57,5 @@
   <data name="PhiSilicaBackend_Error_Generic" xml:space="preserve">
     <value>ИИ на устройстве не смог ответить. Попробуйте ещё раз.</value>
   </data>
+  <data name="WindowsAiProvider_Reason_CheckFailed" xml:space="preserve"><value>Не удалось проверить встроенный в устройство ИИ Windows</value></data>
 </root>

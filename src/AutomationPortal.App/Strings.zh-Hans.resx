@@ -3855,4 +3855,25 @@
   <data name="RunHistory_Deleted" xml:space="preserve"><value>已删除</value></data>
   <data name="RunHistory_ReplacedIn" xml:space="preserve"><value>在 {0} 中被替换</value></data>
   <data name="RunHistory_ChangedIn" xml:space="preserve"><value>在 {0} 中被更改</value></data>
+  <data name="GalleryPage_State_Unread" xml:space="preserve"><value>无法读取现成的快捷方式</value></data>
+  <data name="GalleryPage_State_SomeUnread" xml:space="preserve"><value>有些无法读取。</value></data>
+  <data name="GalleryPage_TryAgain_Tip" xml:space="preserve"><value>重新读取现成的快捷方式</value></data>
+  <data name="GalleryPage_ReadProblems_Name" xml:space="preserve"><value>无法读取的内容</value></data>
+  <data name="RunHistoryPage_State_Unread" xml:space="preserve"><value>无法读取运行历史记录</value></data>
+  <data name="RunHistoryPage_State_SomeUnread" xml:space="preserve"><value>有些运行记录无法读取。</value></data>
+  <data name="RunHistoryPage_State_Damaged" xml:space="preserve"><value>历史记录文件存在，但其中的内容无法识别。</value></data>
+  <data name="RunHistoryPage_TryAgain_Tip" xml:space="preserve"><value>重新读取运行历史记录</value></data>
+  <data name="RunHistoryPage_ClearFailed" xml:space="preserve"><value>无法完全清除运行历史记录：{0}</value></data>
+  <data name="RunHistoryPage_UndoFailed" xml:space="preserve"><value>撤消因出现问题而停止：{0} 请重新打开此次运行，查看还能恢复什么。</value></data>
+  <data name="RunUndo_CantRead" xml:space="preserve"><value>无法读取此次运行的文件更改记录，因此暂时无法显示或撤消这些更改。文件本身未受影响。</value></data>
+  <data name="QuickRunWindow_State_SearchFailed" xml:space="preserve"><value>部分搜索未成功，结果可能不完整</value></data>
+  <data name="QuickRunWindow_TryAgain_Tip" xml:space="preserve"><value>重新搜索</value></data>
+  <data name="GetAiReady_Open" xml:space="preserve"><value>打开 Portal AI Host</value></data>
+  <data name="GetAiReady_CheckFailed" xml:space="preserve"><value>无法检查 Portal AI Host：{0}</value></data>
+  <data name="ConnectedApps_NotAnswering" xml:space="preserve"><value>没有响应</value></data>
+  <data name="AutomationsPage_SampleFilesDenied" xml:space="preserve"><value>Windows 不允许 Automation Portal 创建测试用的示例文件。请检查 Temp 文件夹的权限。</value></data>
+  <data name="AutomationsPage_SampleFilesFailed" xml:space="preserve"><value>无法创建测试用的示例文件：{0}</value></data>
+  <data name="SettingsPage_LocationTimeout" xml:space="preserve"><value>Windows 未能及时找到你的位置。请重试，或在此输入数字。</value></data>
+  <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>找不到你的位置。请重试，或在此输入数字。Windows 提示：{0}</value></data>
+  <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows 无法打开</value></data>
 </root>
