@@ -329,14 +329,17 @@ public static class Transfer
     /// <summary>The new item is in place; the old one goes to the Recycle Bin, or stays next to it when that isn't possible.</summary>
     internal static OldItem DiscardAside(string aside, string destDir, Func<string, ShellRecycle.Outcome>? recycle = null)
     {
-        var outcome = ShellRecycle.Outcome.Failed;
-        try { outcome = (recycle ?? (p => RecycleBin.Try(p).Outcome))(aside); } catch (ActionException) { }
-        if (outcome == ShellRecycle.Outcome.Recycled) return new(true, null);
-        var unfinished = outcome == ShellRecycle.Outcome.Unfinished;
-        try { return new(false, KeepAside(aside, destDir), unfinished); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        try
         {
-            return new(false, File.Exists(aside) || Directory.Exists(aside) ? aside : null, unfinished);
+            var outcome = ShellRecycle.Outcome.Failed;
+            try { outcome = (recycle ?? (p => RecycleBin.Try(p).Outcome))(aside); } catch (ActionException) { }
+            if (outcome == ShellRecycle.Outcome.Recycled) return new(true, null);
+            var unfinished = outcome == ShellRecycle.Outcome.Unfinished;
+            try { return new(false, KeepAside(aside, destDir), unfinished); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return new(false, File.Exists(aside) || Directory.Exists(aside) ? aside : null, unfinished);
+            }
         }
         finally { ReplacedItems.End(aside); }
     }
@@ -357,7 +360,7 @@ public static class Transfer
     {
         if (old is { Unfinished: true, KeptAt: { } last }) { journal?.RecycleUnfinished(last, target, backup); return false; }
         if (old.KeptAt is { } kept) { journal?.Renamed(target, kept); return false; }
-        if (!old.Recycled && backup is null) { journal?.GoneUnconfirmed(target); return false; }
+        if (!old.Recycled && backup is null) { journal?.GoneUnconfirmed(target, aside); return false; }
         journal?.Replaced(target, backup, aside);
         return true;
     }
@@ -418,7 +421,7 @@ public static class Transfer
         }
     }
 
-    private const string KeptSuffix = " (replaced)";
+    internal const string KeptSuffix = " (replaced)";
 
     /// <summary>Gives the item its old name with "(replaced)" and returns where it is.</summary>
     private static string KeepAside(string aside, string destDir)

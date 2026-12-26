@@ -38,6 +38,9 @@ public sealed class JsonSettingsStore : ISettingsStore
     /// <summary>The copy kept next to settings.json when it was saved by a newer version; null when no copy was made.</summary>
     public string? NewerVersionBackup { get; private set; }
 
+    /// <summary>What to tell the person when settings.json is from a newer version, so changes are not saved; null when it isn't.</summary>
+    public string? NewerVersionMessage { get { lock (_gate) return LoadProblem == SettingsLoadProblem.NewerVersion ? StoreGuard.MessageFor(LoadProblem, Path.GetFileName(_paths.SettingsFile)) : null; } }
+
     private bool _newerBackupTried;
     /// <summary>settings.json holds settings that were read, or written and read back. Only then may it take the place of the backup.</summary>
     private bool _mainIsGood = true;
@@ -452,6 +455,18 @@ public sealed class JsonSettingsStore : ISettingsStore
         lock (_gate) return !_unsaved;
     }
 
+    /// <summary>
+    /// Before a restart: true when the next start finds settings.json or its backup, after a try to save when neither is there. Without them
+    /// it would take itself for the very first start, with automations running, the default library and no choice about crash reports.
+    /// </summary>
+    public bool NextStartFindsSettings()
+    {
+        bool Found() => File.Exists(_paths.SettingsFile) || File.Exists(BackupFile);
+        if (Found()) return true;
+        SaveWaiting();
+        return Found();
+    }
+
     private void Apply(Action<AppSettings>? change)
     {
         AppSettings? tell = null;
@@ -492,6 +507,23 @@ public sealed class JsonSettingsStore : ISettingsStore
         }
     }
 
+    /// <summary>What the line in Settings says once the settings in use stay although settings.json is gone or damaged.</summary>
+    /// <param name="was">What it said about the settings in use.</param>
+    /// <param name="now">What it would say about the file that is there now.</param>
+    private static SettingsFileNotice NoticeWhenKept(SettingsFileNotice was, SettingsFileNotice now)
+    {
+        if (now is SettingsFileNotice.NotSaved or SettingsFileNotice.NotSavedFromBackup)
+            return was == SettingsFileNotice.NotSavedFromBackup ? was : SettingsFileNotice.NotSaved;
+        return was switch
+        {
+            // They are saved again, so only where they came from is left to say.
+            SettingsFileNotice.NotSavedFromBackup => SettingsFileNotice.DamagedFromBackup,
+            SettingsFileNotice.NotSaved => now == SettingsFileNotice.DamagedInPart ? now : SettingsFileNotice.Defaults,
+            SettingsFileNotice.CantOpen => SettingsFileNotice.Defaults,
+            _ => was,
+        };
+    }
+
     /// <summary>The person had switched crash reports off here before a newer version's file came.</summary>
     private bool _reportsOffHere;
 
@@ -526,8 +558,12 @@ public sealed class JsonSettingsStore : ISettingsStore
         {
             // Real settings are in use, and what is there now is gone, damaged or an older backup: they stay, with every change in them.
             _current = _current.Copy();
+            _current.FileNotice = NoticeWhenKept(_current.FileNotice, again.FileNotice);
+            if (!_unreadable) _unsaved = true;   // the file doesn't hold them
             return true;
         }
+        // Gone since it couldn't be opened. Saved at once, so that the next start doesn't take itself for the very first one.
+        if (_seen is null) _unsaved = true;
         if (_reportsOffHere) again.CrashReportsChoice = false;   // may not be in the file yet, and can't be set again below
         if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
         else if (taken is not null && _current.CrashChoiceProblem == CrashChoiceProblem.None)

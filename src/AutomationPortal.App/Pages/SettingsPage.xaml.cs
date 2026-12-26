@@ -749,12 +749,7 @@ public partial class SettingsPage : UserControl, IAppPage
             await Prompts.MessageAsync(Owner, "Couldn't copy your shortcuts", $"{ex.Message}\n\nAutomation Portal keeps using your current library.");
             return;
         }
-        var notSaved = WaitingSettings.OnlyIfSaved(_host.Settings, s =>
-        {
-            s.LibraryFolder = next;
-            // An adopted library's automations never start on their own: the user turns them on after looking at them.
-            if (targetHasLibrary) { s.AutomationsPaused = true; s.AutomationsPausedUntil = null; }   // an earlier "pause for an hour" must not end this one
-        });
+        var notSaved = targetHasLibrary ? LibraryChoice.TakeOver(_host.Settings, next) : WaitingSettings.OnlyIfSaved(_host.Settings, s => s.LibraryFolder = next);
         if (notSaved is not null)
         {
             await Prompts.FailedAsync(Owner, Strings.Get("SettingsPage_ChangeLibraryLocation"), LibraryNotMoved(notSaved, current, copied ? next : null));

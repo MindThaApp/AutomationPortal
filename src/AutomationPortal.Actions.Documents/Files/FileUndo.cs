@@ -20,6 +20,43 @@ public static class FileUndo
 
     public static IReadOnlyList<UndoStep> Plan(JournaledRun run) => PlanWith(run, QuickCheck);
 
+    /// <summary>
+    /// The run stopped while the replaced item still had its temporary name; since then <see cref="ReplacedItems.Recover"/> has called it
+    /// "name (replaced)", which the journal doesn't know. It is taken for the same item only when exactly one there has its fingerprint.
+    /// </summary>
+    private static JournaledRun WithNewNames(JournaledRun run)
+    {
+        if (run.Final is not { } final) return run;
+        var changes = run.Changes.ToArray();
+        var known = new Dictionary<string, FileFingerprint>(final, StringComparer.OrdinalIgnoreCase);
+        var found = false;
+        for (var i = 0; i < changes.Length; i++)
+        {
+            var c = changes[i];
+            if (c.Kind is not (FileChangeKind.Renamed or FileChangeKind.RecycleUnfinished) || !SafePath(c.Path) || !SafePath(c.From)
+                || !c.Path.StartsWith(c.From + ReplacedItems.Marker, StringComparison.OrdinalIgnoreCase) || Exists(c.Path)
+                || !known.TryGetValue(c.Path, out var fp) || NewName(c.From!, fp) is not { } now) continue;
+            changes[i] = c with { Path = now };
+            known[now] = fp with { Path = now };
+            found = true;
+        }
+        return found ? new JournaledRun { RunId = run.RunId, Changes = changes, Final = known, UndoneAt = run.UndoneAt } : run;
+    }
+
+    /// <summary>Where the item is that was at <paramref name="target"/>, also when it had to be called "a (2).txt (replaced)"; null when that isn't certain.</summary>
+    private static string? NewName(string target, FileFingerprint fp)
+    {
+        try
+        {
+            var stem = Path.GetFileNameWithoutExtension(target);
+            var same = Directory.EnumerateFileSystemEntries(Dir(target)!)
+                .Where(p => Path.GetFileName(p) is var n && n.StartsWith(stem, StringComparison.OrdinalIgnoreCase) && n.Contains(Transfer.KeptSuffix, StringComparison.OrdinalIgnoreCase))
+                .Where(fp.Matches).Take(2).ToList();
+            return same.Count == 1 ? same[0] : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+    }
+
     /// <summary>What can be told without adding up folders; undoing itself checks again, folders included.</summary>
     private static RecycleBin.BinCheck QuickCheck(string path) => RecycleBin.CheckItem(path, lookInside: false);
 
@@ -31,6 +68,7 @@ public static class FileUndo
 
     private static IReadOnlyList<UndoStep> PlanWith(JournaledRun run, Func<string, RecycleBin.BinCheck> check)
     {
+        run = WithNewNames(run);
         var steps = new List<UndoStep>();
         var stuck = new List<string>();   // moved items that can't be moved back
         foreach (var c in run.Changes.Reverse())
@@ -102,7 +140,7 @@ public static class FileUndo
             FileChangeKind.Replaced => Strings.Format("FileUndo_Message_SendTheNewIn", name, dir) + InBinAs(c),
             FileChangeKind.Recycled => Strings.Format("FileUndo_Message_FromWentToThe", name, dir),
             FileChangeKind.Deleted => Strings.Format("FileUndo_Message_InWasDeletedPermanently", name, dir),
-            FileChangeKind.GoneUnconfirmed => Strings.Format("FileUndo_Message_GoneUnconfirmed", name, dir),
+            FileChangeKind.GoneUnconfirmed => Strings.Format("FileUndo_Message_GoneUnconfirmed", name, dir) + InBinAs(c),
             FileChangeKind.MovedPartly => Strings.Format("FileUndo_Message_MovedPartly", name, Dir(c.From!), c.Stayed ?? 0),
             _ => Strings.Format("FileUndo_Message_InWasChangedIn", name, dir),
         };
@@ -125,6 +163,7 @@ public static class FileUndo
         var finished = false;
         try
         {
+            run = WithNewNames(run);
             var expected = new Dictionary<string, FileFingerprint>(run.Final ?? new Dictionary<string, FileFingerprint>(), StringComparer.OrdinalIgnoreCase);
             var results = new List<UndoOutcome>();
             var stuck = new List<string>();

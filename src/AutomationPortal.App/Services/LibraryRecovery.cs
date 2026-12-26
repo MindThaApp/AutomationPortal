@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using AutomationPortal.App.Dialogs;
+using AutomationPortal.App.Logic;
 using AutomationPortal.Core;
 
 namespace AutomationPortal.App.Services;
@@ -31,8 +32,7 @@ public static class LibraryRecovery
         if (onlyLists && !await ConfirmAnywayAsync(owner, folder)) return;
         if (!await Prompts.ConfirmAsync(owner, Strings.Get("LibraryPage_Missing_Choose"), Strings.Format("LibraryPage_Missing_Choose_Message", folder), Strings.Get("LibraryPage_Missing_Choose_Ok"))) return;
         if (onlyLists && !await MakeShortcutsAsync(owner, () => Directory.CreateDirectory(Path.Combine(folder, "shortcuts")))) return;
-        // As in Settings: automations of a library that is taken over never start on their own.
-        host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; s.AutomationsPaused = true; });
+        if (await NotSavedAsync(owner, LibraryChoice.TakeOver(host.Settings, folder))) return;
         host.Restart();
     }
 
@@ -68,14 +68,22 @@ public static class LibraryRecovery
         {
             if (here) { host.LibraryStore.CreateLibraryFolder(); return; }
             Directory.CreateDirectory(Path.Combine(folder, "shortcuts"));
-            host.Settings.Update(s => { s.LibraryFolder = folder; s.LibraryUnknown = SettingsLoadProblem.None; });
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
         {
             await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_Missing_New_Title"), ex.Message);
             return;
         }
+        if (await NotSavedAsync(owner, LibraryChoice.Use(host.Settings, folder))) return;
         host.Restart();
+    }
+
+    /// <summary>The choice wasn't made: a restart would only ask again.</summary>
+    private static async Task<bool> NotSavedAsync(Window? owner, string? why)
+    {
+        if (why is null) return false;
+        await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_NotReady_Title"), why);
+        return true;
     }
 
     /// <summary>With settings that can't be saved the choice would be forgotten by the restart: say so instead.</summary>

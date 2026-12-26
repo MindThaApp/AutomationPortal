@@ -84,6 +84,8 @@ public sealed partial class AppHost
             {
                 case Logic.LibraryStart.Next.UseLibrary: LibraryStore.SettingsWereRead(); break;
                 // Everything was built around the wrong folder. Nothing was opened, so there is nothing to lose.
+                // With settings.json gone and what is known not saved yet, the new copy would take it for a first start.
+                case Logic.LibraryStart.Next.Restart when !_settingsStore.NextStartFindsSettings(): return;
                 case Logic.LibraryStart.Next.Restart: Dispatcher.BeginInvoke(() => { if (!IsExiting) Restart(automatic: !byPerson); }); break;
                 default:
                     // Readable by now, with the one automatic restart used up: "Try again" is all it takes.

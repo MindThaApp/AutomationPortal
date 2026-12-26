@@ -211,7 +211,8 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
 
         Settings.Changed += (_, s) =>
         {
-            LogSettingsProblem();
+            // A newer version's file that came while the app runs: from here on changes are not saved, so that isn't only for the log.
+            if (LogSettingsProblem() && _settingsStore.NewerVersionMessage is { } newer) StoreDiagnostics.Report(newer);
             Dispatcher.BeginInvoke(() => Theme.Apply(s));
             if (_started) Task.Run(ApplyAppHotkeys);
         };

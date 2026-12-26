@@ -374,4 +374,97 @@ public class RecycleRecordTests
             return Task.CompletedTask;
         });
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]    // "a.txt (replaced)" was taken, so the old one got another name
+    public void TheUndoPlanNamesTheOldFileAsTheNextStartCalledIt(bool nameTaken)
+    {
+        using var d = new TempDir();
+        var (_, run, target) = StoppedReplace(d, nameTaken);
+        var plan = FileUndo.Plan(run, _ => true);
+        Assert.All(plan, step => Assert.True(step.Automatic));
+        var old = Assert.Single(plan, step => step.Change.Kind == FileChangeKind.RecycleUnfinished).Change.Path;
+        Assert.Equal("old", File.ReadAllText(old));
+        Assert.NotEqual(target, old);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UndoFindsTheOldFileUnderTheNameTheNextStartGaveIt(bool nameTaken)
+    {
+        using var d = new TempDir();
+        var (store, run, target) = StoppedReplace(d, nameTaken);
+        var done = FileUndo.Execute(run, store, p => { File.Delete(p); return true; }, default, _ => true);
+        Assert.All(done, o => Assert.True(o.Done, o.Problem));
+        Assert.Equal("old", File.ReadAllText(target));
+        Assert.Equal(nameTaken, File.Exists(target + " (replaced)"));
+        if (nameTaken) Assert.Equal("something else", File.ReadAllText(target + " (replaced)"));
+    }
+
+    /// <summary>A run that replaced out/a.txt and stopped before the old one was in the bin; the next start has given that one its new name.</summary>
+    private static (FileJournal Store, JournaledRun Run, string Target) StoppedReplace(TempDir d, bool nameTaken)
+    {
+        var src = d.File("in/a.txt", "new");
+        var target = d.File("out/a.txt", "old");
+        if (nameTaken) d.File("out/a.txt (replaced)", "something else");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        // Windows still held the old file when the run stopped waiting, so it kept its temporary name.
+        var aside = Transfer.MoveAside(target, store);
+        File.Copy(src, target);
+        j.RecycleUnfinished(aside, target);
+        j.Copied(src, target);
+        j.Seal();
+        ReplacedItems.Abandon(aside);
+        Assert.Single(ReplacedItems.Recover(store));
+        Assert.False(File.Exists(aside));
+        return (store, store.Read("run1")!, target);
+    }
+
+    [Fact]
+    public void UndoDoesNotTakeAnotherFileForTheOldOne()
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        var aside = Transfer.MoveAside(target, store);
+        j.RecycleUnfinished(aside, target);
+        j.Seal();
+        ReplacedItems.Abandon(aside);
+        File.Delete(aside);
+        var other = d.File("out/a.txt (replaced)", "not it");
+
+        var step = Assert.Single(FileUndo.Plan(store.Read("run1")!, _ => true));
+        Assert.False(step.Automatic);
+        Assert.Equal(aside, step.Change.Path);
+        Assert.Equal("not it", File.ReadAllText(other));
+    }
+
+    [Fact]
+    public void AReplaceThatWentWellLeavesNoNoteBehind()
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var aside = Transfer.MoveAside(target, store);
+        Assert.Single(Directory.GetFiles(store.Folder, "aside-*"));
+        Assert.True(Transfer.DiscardAside(aside, Path.GetDirectoryName(target)!, p => { File.Delete(p); return ShellRecycle.Outcome.Recycled; }).Recycled);
+        Assert.Empty(Directory.GetFiles(store.Folder, "aside-*"));
+    }
+
+    [Fact]
+    public void AnOldItemThatWentUnconfirmedIsNamedAsItIsInTheBin()
+    {
+        using var d = new TempDir();
+        var target = d.File("out/a.txt", "old");
+        var store = new FileJournal(Path.Combine(d.Path, "journal"));
+        var j = new RunFileJournal(store, "run1");
+        var aside = target + ".autoportal-old-1a2b3c4d";
+        Assert.False(Transfer.RecordOld(j, target, null, new Transfer.OldItem(false, null), aside));
+        j.Seal();
+        Assert.Contains("a.txt.autoportal-old-1a2b3c4d", Assert.Single(FileUndo.Plan(store.Read("run1")!, _ => true)).Description);
+    }
 }
