@@ -935,7 +935,8 @@ public sealed class JsonlRunHistory : IRunHistory
             if (string.IsNullOrWhiteSpace(line)) continue;
             RunRecord? r = null;
             try { r = AutomationPortalJson.Deserialize<RunRecord>(line); } catch (Exception ex) when (ex is JsonException or InvalidOperationException) { }
-            if (r is not null) yield return r;
+            // Without a start time it is no run this version understands (the trim leaves such lines alone too).
+            if (r is not null && r.Started != default) yield return r;
             else damaged?.Invoke();
         }
     }
@@ -1109,7 +1110,7 @@ public sealed class JsonlRunHistory : IRunHistory
         lock (_gate)
         {
             using var turn = Turn.Take(_paths.HistoryFolder);
-            if (!turn.Mine) throw new IOException("Another copy of Automation Portal is changing the run history. Try again in a moment.");
+            if (!turn.Mine) throw new IOException(Strings.Get("RunHistory_ClearBusy"));
             foreach (var f in Files()) File.Delete(f);
             _count = 0;
         }

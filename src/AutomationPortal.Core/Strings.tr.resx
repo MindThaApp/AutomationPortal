@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" bu sırada başka bir bilgisayar veya program tarafından değiştirildi, bu yüzden değişikliğiniz kaydedilmedi. Şimdi yeni sürüm gösteriliyor. Kontrol edip yeniden deneyin.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>"{0}" Automation Portal'ın daha yeni bir sürümüyle kaydedildiği için otomasyonlarınız bu bilgisayarda duraklatıldı. Burada kullanmak için Automation Portal'ı güncelleyin.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Daha yeni bir sürümün kaydettiği dosyadaki gecikmiş anımsatıcılar: {0}. Görmek için Automation Portal'ı güncelleyin.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Automation Portal’ın başka bir kopyası şu anda geçmişi değiştiriyor. Birazdan yeniden deneyin.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Kayıtlı anahtarlarınız okunabiliyor, yeniden başlamaya gerek yok.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": bu öğe bu sırada başka bir bilgisayarda veya programda silindi, bu yüzden değişikliğiniz kaydedilmedi.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Kitaplık klasörünüz bulunamadı, bu yüzden kısayollarınız gösterilemiyor ve hiçbir şey kaydedilmiyor. Sürücüyü yeniden bağlayın veya klasörü yerine koyun ya da Tüm Kısayollar'da ne yapılacağını seçin.</value></data>

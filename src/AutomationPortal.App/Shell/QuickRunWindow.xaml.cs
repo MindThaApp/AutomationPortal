@@ -173,7 +173,7 @@ public partial class QuickRunWindow : LightDismissWindow
             }
             if (_locked is null && QuickRunFallbacks.RetryAt(_searchFailed, _rows.Select(r => r.Item).ToList()) is { } retryAt)
                 _rows.Insert(retryAt, new QuickRunRow(QuickRunFallbacks.Retry(RefreshAsync)));
-            if (_rows.Count > 0) ResultList.SelectedIndex = 0;
+            if (_rows.Count > 0) ResultList.SelectedIndex = QuickRunFallbacks.SelectedAtFirst(_rows.Select(r => r.Item).ToList());
             ApplyStateModel();
             if (_locked is null) _ = AddRelatedAsync(typed, context, ct);
         }

@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" è stato modificato nel frattempo da un altro PC o programma, quindi la tua modifica non è stata salvata. Ora è mostrata la nuova versione. Controllala e riprova.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Le automazioni sono in pausa su questo PC, perché "{0}" è stato salvato da una versione più recente di Automation Portal. Aggiorna Automation Portal per usarle qui.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Promemoria scaduti in un file salvato da una versione più recente: {0}. Aggiorna Automation Portal per vederli.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Un’altra copia di Automation Portal sta modificando la cronologia in questo momento. Riprova tra poco.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Le chiavi salvate sono leggibili, quindi non serve ricominciare.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": questo elemento è stato eliminato nel frattempo su un altro PC o da un altro programma, quindi la tua modifica non è stata salvata.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>La cartella della libreria non è stata trovata, quindi le scorciatoie non possono essere mostrate e non viene salvato nulla. Ricollega l'unità o rimetti la cartella al suo posto, oppure scegli cosa fare in Tutte le scorciatoie.</value></data>

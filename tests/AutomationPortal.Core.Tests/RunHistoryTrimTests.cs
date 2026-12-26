@@ -12,7 +12,9 @@ public class RunHistoryTrimTests : IDisposable
     private JsonlRunHistory Fill(int count)
     {
         var h = new JsonlRunHistory(Paths);
-        var t0 = DateTimeOffset.Now.AddDays(-60);
+        // From the 10th, so the oldest runs share their month with newer ones on whatever day the tests run.
+        var now = DateTimeOffset.Now;
+        var t0 = new DateTimeOffset(now.Year, now.Month, 10, 12, 0, 0, now.Offset).AddMonths(-2);
         // Spread over several months so more than one history file exists.
         for (var i = 0; i < count; i++)
             h.Add(new RunRecord { RunId = i.ToString(), ShortcutName = "S" + i, Started = t0.AddHours(i * 2), Status = RunStatus.Succeeded });
@@ -37,6 +39,21 @@ public class RunHistoryTrimTests : IDisposable
         Assert.Null(read.FileProblem);
         Assert.False(read.Complete);
         foreach (var (f, bytes) in before) Assert.Equal(bytes, File.ReadAllBytes(f));
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("{\"shape\":2,\"what\":\"newer\"}")]
+    public void A_line_without_a_start_time_is_not_shown_as_a_run(string line)
+    {
+        var h = Fill(3);
+        File.AppendAllText(Directory.EnumerateFiles(Paths.HistoryFolder).Order().Last(), line + "\n");
+
+        var read = h.Read(new RunHistoryFilter { Limit = 5000 });
+
+        Assert.Equal(3, read.Runs.Count);
+        Assert.Equal(1, read.DamagedLines);
+        Assert.Equal(3, h.Query(new RunHistoryFilter { Limit = 5000 }).Count);
     }
 
     [Fact]

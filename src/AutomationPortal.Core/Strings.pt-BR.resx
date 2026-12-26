@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" foi alterado por outro PC ou programa nesse meio-tempo, então sua mudança não foi salva. A nova versão está sendo mostrada. Confira e tente de novo.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Suas automações estão pausadas neste PC, porque "{0}" foi salvo por uma versão mais recente do Automation Portal. Atualize o Automation Portal para usá-las aqui.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Lembretes atrasados em um arquivo salvo por uma versão mais recente: {0}. Atualize o Automation Portal para vê-los.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Outra cópia do Automation Portal está alterando o histórico agora. Tente novamente daqui a pouco.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Suas chaves salvas podem ser lidas, então não é preciso recomeçar.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": este item foi excluído nesse meio-tempo em outro PC ou por outro programa, então sua mudança não foi salva.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>A pasta da sua biblioteca não foi encontrada, então seus atalhos não podem ser mostrados e nada é salvo. Reconecte a unidade ou coloque a pasta de volta, ou escolha o que fazer em Todos os atalhos.</value></data>

@@ -27,6 +27,12 @@ public class QuickRunFallbacksTests
         Assert.Null(QuickRunFallbacks.RetryAt(true, Array.Empty<QuickRunItem>()));   // the empty state has the button
         Assert.Null(QuickRunFallbacks.RetryAt(false, web));
 
+        // Enter goes to the best result, also when "Try again" stands above it.
+        var retry = Item(QuickRunFallbacks.RetryId);
+        Assert.Equal(1, QuickRunFallbacks.SelectedAtFirst(web.Prepend(retry).ToList()));
+        Assert.Equal(0, QuickRunFallbacks.SelectedAtFirst(own.Append(retry).ToList()));
+        Assert.Equal(0, QuickRunFallbacks.SelectedAtFirst(new[] { retry }));
+
         var searched = 0;
         var row = QuickRunFallbacks.Retry(() => { searched++; return Task.CompletedTask; });
         await row.ExecuteAsync(new QuickRunInvocation());

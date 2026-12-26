@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" sementara itu diubah oleh PC atau program lain, jadi perubahan Anda tidak disimpan. Versi baru kini ditampilkan. Periksa lalu coba lagi.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Otomasi Anda dijeda di PC ini, karena "{0}" disimpan oleh Automation Portal versi yang lebih baru. Perbarui Automation Portal untuk memakainya di sini.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Pengingat yang terlewat dalam berkas yang disimpan versi lebih baru: {0}. Perbarui Automation Portal untuk melihatnya.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Salinan lain Automation Portal sedang mengubah riwayat. Coba lagi sebentar lagi.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Kunci tersimpan Anda dapat dibaca, jadi tidak perlu memulai lagi.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": item ini sementara itu dihapus di PC lain atau oleh program lain, jadi perubahan Anda tidak disimpan.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Folder pustaka Anda tidak ditemukan, jadi pintasan tidak dapat ditampilkan dan tidak ada yang disimpan. Sambungkan lagi drive atau kembalikan foldernya, atau pilih tindakan di Semua Pintasan.</value></data>

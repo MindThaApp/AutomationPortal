@@ -23,6 +23,9 @@ public static class QuickRunFallbacks
     public static int? RetryAt(bool searchFailed, IReadOnlyList<QuickRunItem> rows) =>
         !searchFailed || rows.Count == 0 ? null : rows.Any(r => r.ShortcutId is not null) ? rows.Count : 0;
 
+    /// <summary>The row Enter runs at first: the best result, not "Try again" above it, so a part that keeps failing never blocks the rest.</summary>
+    public static int SelectedAtFirst(IReadOnlyList<QuickRunItem> rows) => rows.Count > 1 && rows[0].Id == RetryId ? 1 : 0;
+
     public static QuickRunItem Retry(Func<Task> searchAgain) => new()
     {
         Id = RetryId, Title = Strings.Get("LibraryPage_Missing_Retry"), Subtitle = Strings.Get("QuickRunWindow_TryAgain_Tip"), Icon = "ArrowClockwise24", Color = "blue",

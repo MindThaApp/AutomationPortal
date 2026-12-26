@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>غيّر كمبيوتر أو برنامج آخر "{0}" في هذه الأثناء، لذلك لم يُحفظ تغييرك. تظهر الآن النسخة الجديدة. راجعها ثم حاول مرة أخرى.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>عمليات الأتمتة متوقفة مؤقتًا على هذا الكمبيوتر، لأن "{0}" حُفظ بواسطة إصدار أحدث من Automation Portal. حدّث Automation Portal لاستخدامها هنا.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>تذكيرات متأخرة في ملف حفظه إصدار أحدث: {0}. حدّث Automation Portal لرؤيتها.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>تقوم نسخة أخرى من Automation Portal بتغيير سجل التشغيل الآن. حاول مرة أخرى بعد قليل.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>يمكن قراءة مفاتيحك المحفوظة، فلا حاجة للبدء من جديد.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": حُذف هذا العنصر في هذه الأثناء على كمبيوتر آخر أو بواسطة برنامج آخر، لذلك لم يُحفظ تغييرك.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>لم يُعثر على مجلد مكتبتك، لذلك لا يمكن عرض اختصاراتك ولا يُحفظ أي شيء. أعد توصيل محرك الأقراص أو أعد المجلد إلى مكانه، أو اختر ما تريد فعله في «كل الاختصارات».</value></data>

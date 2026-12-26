@@ -55,6 +55,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>"{0}" was changed by another PC or program meanwhile, so your change wasn't saved. The new version is shown now. Check it and try again.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Your automations are paused on this PC, because "{0}" was saved by a newer version of Automation Portal. Update Automation Portal to use them here.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Overdue reminders in a file a newer version saved: {0}. Update Automation Portal to see them.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Another copy of Automation Portal is changing the run history right now. Try again in a moment.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Your saved keys can be read, so there is nothing to start again.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": this item was deleted on another PC or by another program meanwhile, so your change wasn't saved.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Your library folder wasn't found, so your shortcuts can't be shown and nothing is saved. Reconnect the drive or put the folder back, or choose what to do in All Shortcuts.</value></data>

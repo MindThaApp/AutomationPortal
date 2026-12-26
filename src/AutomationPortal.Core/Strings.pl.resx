@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>W międzyczasie inny komputer lub program zmienił „{0}”, więc Twoja zmiana nie została zapisana. Teraz widać nową wersję. Sprawdź ją i spróbuj ponownie.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Automatyzacje na tym komputerze są wstrzymane, ponieważ plik „{0}” zapisała nowsza wersja Automation Portal. Aby używać ich tutaj, zaktualizuj Automation Portal.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Zaległe przypomnienia w pliku zapisanym przez nowszą wersję: {0}. Aby je zobaczyć, zaktualizuj Automation Portal.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Inna uruchomiona kopia Automation Portal właśnie zmienia historię. Spróbuj ponownie za chwilę.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Zapisane klucze można odczytać, więc nie trzeba zaczynać od nowa.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>„{0}”: ten element został w międzyczasie usunięty na innym komputerze lub przez inny program, więc zmiana nie została zapisana.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Nie znaleziono folderu biblioteki, więc nie można pokazać skrótów i nic nie jest zapisywane. Podłącz ponownie dysk lub przywróć folder na miejsce albo wybierz, co zrobić, w sekcji Wszystkie skróty.</value></data>

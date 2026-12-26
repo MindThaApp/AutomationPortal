@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>Otro PC o programa cambió "{0}" mientras tanto, así que tu cambio no se guardó. Ahora se muestra la versión nueva. Revísala y vuelve a intentarlo.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Tus automatizaciones están en pausa en este PC porque "{0}" lo guardó una versión más reciente de Automation Portal. Actualiza Automation Portal para usarlas aquí.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Recordatorios atrasados en un archivo guardado por una versión más reciente: {0}. Actualiza Automation Portal para verlos.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Otra copia de Automation Portal está cambiando el historial en este momento. Inténtalo de nuevo enseguida.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Tus claves guardadas se pueden leer, así que no hay que empezar de nuevo.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>"{0}": este elemento se eliminó mientras tanto en otro PC o por otro programa, así que tu cambio no se guardó.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>No se encontró la carpeta de tu biblioteca, así que no se pueden mostrar tus accesos directos y no se guarda nada. Vuelve a conectar la unidad o pon la carpeta en su sitio, o elige qué hacer en Todos los accesos directos.</value></data>

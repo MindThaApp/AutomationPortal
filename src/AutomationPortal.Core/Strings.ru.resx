@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>Тем временем «{0}» изменил другой компьютер или программа, поэтому ваше изменение не сохранено. Сейчас показана новая версия. Проверьте её и попробуйте снова.</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>Автоматизации на этом компьютере приостановлены, потому что файл «{0}» сохранён более новой версией Automation Portal. Чтобы использовать их здесь, обновите Automation Portal.</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>Просроченные напоминания в файле, сохранённом более новой версией: {0}. Чтобы увидеть их, обновите Automation Portal.</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>Другая копия Automation Portal сейчас изменяет журнал запусков. Повторите попытку чуть позже.</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>Сохранённые ключи читаются, начинать заново не нужно.</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>«{0}»: этот элемент тем временем удалён на другом компьютере или другой программой, поэтому ваше изменение не сохранено.</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>Папка библиотеки не найдена, поэтому ярлыки не показаны и ничего не сохраняется. Подключите диск снова или верните папку на место либо выберите, что делать, в разделе «Все ярлыки».</value></data>

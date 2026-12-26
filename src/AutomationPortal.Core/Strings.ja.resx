@@ -131,6 +131,7 @@
   <data name="StoreGuard_ChangedElsewhere" xml:space="preserve"><value>「{0}」は別の PC またはプログラムによって変更されたため、あなたの変更は保存されませんでした。今は新しい内容が表示されています。確認してからもう一度お試しください。</value></data>
   <data name="StoreGuard_AutomationsPaused" xml:space="preserve"><value>「{0}」が新しいバージョンの Automation Portal で保存されたため、この PC ではオートメーションが一時停止しています。ここで使うには Automation Portal を更新してください。</value></data>
   <data name="StoreGuard_RemindersWaiting" xml:space="preserve"><value>新しいバージョンが保存したファイルに、期限を過ぎたリマインダーが {0} 件あります。見るには Automation Portal を更新してください。</value></data>
+  <data name="RunHistory_ClearBusy" xml:space="preserve"><value>別の Automation Portal が実行履歴を変更しています。少し待ってからもう一度お試しください。</value></data>
   <data name="StoreGuard_SecretsFine" xml:space="preserve"><value>保存したキーは読み取れるため、やり直す必要はありません。</value></data>
   <data name="StoreGuard_DeletedElsewhere" xml:space="preserve"><value>「{0}」: この項目は別の PC またはプログラムで削除されたため、変更は保存されませんでした。</value></data>
   <data name="StoreGuard_LibraryMissing" xml:space="preserve"><value>ライブラリのフォルダーが見つからないため、ショートカットを表示できず、何も保存されません。ドライブを接続し直すかフォルダーを元に戻すか、「すべてのショートカット」で操作を選んでください。</value></data>
