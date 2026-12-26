@@ -453,6 +453,46 @@ public sealed class SettingsChangesKeptTests : IDisposable
         Assert.Equal(Newer, File.ReadAllText(SettingsFile));
     }
 
+    [Fact]
+    public void Crash_reports_switched_off_but_not_saved_stay_off_after_a_newer_file_came_and_went()
+    {
+        var full = false;
+        var store = new JsonSettingsStore(Paths, null, null, null, (path, text, backup) => { if (full) throw new IOException("disk full"); StoreFile.WriteText(path, text, backup); });
+        store.Update(s => s.SendCrashReports = true);
+        full = true;
+        Assert.IsType<IOException>(Record.Exception(() => store.Update(s => s.SendCrashReports = false)));
+        full = false;
+        File.WriteAllText(SettingsFile, Newer);
+        store.Update(s => s.HideStartHere = true);
+        File.WriteAllText(SettingsFile, Good);   // says on
+        Assert.True(store.SaveWaiting());
+        Assert.False(store.Current.SendCrashReports);
+        Assert.False(Restarted().Current.SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData(null, true)]   // locked in between
+    [InlineData(Damaged, false)]
+    public void After_a_newer_file_a_missing_or_damaged_one_leaves_the_settings_in_use(string? then, bool locked)
+    {
+        var store = Restarted();
+        store.Update(s => { s.AutomationsPaused = true; s.LibraryFolder = @"X:\MyLibrary"; });
+        File.WriteAllText(SettingsFile, Newer);
+        store.Update(s => s.HideStartHere = true);
+        if (locked) using (Lock(SettingsFile)) store.Update(s => s.KeepRunningInTray = false);
+        File.Delete(BackupFile);
+        if (then is null) File.Delete(SettingsFile); else File.WriteAllText(SettingsFile, then);
+        store.Update(s => s.Theme = ThemeSetting.Dark);
+        foreach (var now in new[] { store.Current, Restarted().Current })
+        {
+            Assert.True(now.AutomationsPaused);
+            Assert.True(now.HideStartHere);
+            Assert.Equal((@"X:\MyLibrary", ThemeSetting.Dark), (now.LibraryFolder, now.Theme));
+        }
+        Assert.False(store.Current.SendCrashReports);
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

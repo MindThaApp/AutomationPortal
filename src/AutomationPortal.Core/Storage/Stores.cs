@@ -492,6 +492,9 @@ public sealed class JsonSettingsStore : ISettingsStore
         }
     }
 
+    /// <summary>The person had switched crash reports off here before a newer version's file came.</summary>
+    private bool _reportsOffHere;
+
     /// <summary>
     /// Loads settings.json again and makes the waiting changes on what it holds. False when it is still locked: then everything stays as it is,
     /// and the same when a try without a new change finds it still damaged and not copied, so that such tries can go on without a word.
@@ -509,6 +512,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         if (_found == Found.Newer)
         {
             // Nothing in it is used, so what is in use stays: defaults would, for one, start automations the person has paused.
+            if (_current is { CrashChoiceProblem: CrashChoiceProblem.None, CrashChoiceLost: false, CrashReportsChoice: false }) _reportsOffHere = true;
             if (before == SettingsLoadProblem.NewerVersion) return false;
             again = _current.Copy();
             again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
@@ -518,6 +522,13 @@ public sealed class JsonSettingsStore : ISettingsStore
             return true;
         }
         if (how == Reading.Once && HasNoCopy(again) && again.FileNotice == _current.FileNotice) return false;
+        if (!_mainIsGood && _current.LibraryUnknown == SettingsLoadProblem.None)
+        {
+            // Real settings are in use, and what is there now is gone, damaged or an older backup: they stay, with every change in them.
+            _current = _current.Copy();
+            return true;
+        }
+        if (_reportsOffHere) again.CrashReportsChoice = false;   // may not be in the file yet, and can't be set again below
         if (_current.CrashChoiceProblem == CrashChoiceProblem.CantOpen) again.CrashChoiceProblem = CrashChoiceProblem.CantOpen;
         else if (taken is not null && _current.CrashChoiceProblem == CrashChoiceProblem.None)
         {

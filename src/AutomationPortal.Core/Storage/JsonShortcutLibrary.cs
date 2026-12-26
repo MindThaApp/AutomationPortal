@@ -565,6 +565,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
         }
         if (c.Problem == SettingsLoadProblem.NewerVersion) snap.Explained++;
         snap.Unsafe[file] = new(c.Problem, name);
+        if (c.Problem == SettingsLoadProblem.Damaged) snap.Known.Remove(file);   // still news when the copy is made after all
         return c.Problem == SettingsLoadProblem.NewerVersion ? items : null;
     }
 

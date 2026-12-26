@@ -255,6 +255,26 @@ public sealed class DamagedFileBackupTests : IDisposable
     }
 
     [Fact]
+    public void A_list_that_could_only_be_copied_later_is_told_about_then()
+    {
+        DamageWithGoodBackup("automations");
+        var said = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        void Listen(string message, Exception? ex) => said.Enqueue(message);
+        StoreDiagnostics.Error += Listen;
+        try
+        {
+            using var library = Lock(FileOf("automations") + ".bak") is var held ? new JsonShortcutLibrary(Paths) : null!;
+            Assert.Empty(KeptBackups("automations"));
+            held.Dispose();
+            library.Reload();
+            library.Reload();
+        }
+        finally { StoreDiagnostics.Error -= Listen; }
+        var name = Path.GetFileName(Assert.Single(KeptBackups("automations")));
+        Assert.Single(said, m => m.Contains(name, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Removing_the_data_takes_the_kept_backups_along_and_leaves_the_keys_with_a_word_about_them()
     {
         string[] kinds = ["values", "reminders", "folders", "automations", "snippets"];
