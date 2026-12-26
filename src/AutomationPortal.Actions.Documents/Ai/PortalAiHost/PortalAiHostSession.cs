@@ -135,10 +135,15 @@ public sealed class PortalAiHostSession
         }
     }
 
+    private static Portal.AiHostGuard.AiHostTrust? WantedKind(string? token) =>
+        string.IsNullOrWhiteSpace(token) ? null
+        : PortalAiHostToken.Read(token.Trim()) is { } kept && !string.IsNullOrWhiteSpace(kept.Token) ? kept.Kind
+        : null;
+
     /// <summary>Looks at the host and says, in plain words, what is missing before it can answer. Only reads.</summary>
     public static async Task<PortalAiHostState> EvaluateAsync(HttpClient http, PortalAiHostDiscovery discovery, string? token, Func<bool>? removeToken, CancellationToken ct)
     {
-        var endpoint = await discovery.DiscoverAsync(ct);
+        var endpoint = await discovery.DiscoverAsync(ct, WantedKind(token));
         if (endpoint is null)
         {
             PortalAiHostStatus.SetReady(false);
@@ -310,7 +315,7 @@ public sealed class PortalAiHostSession
         {
             try
             {
-                if (await _discovery.DiscoverAsync(ct) is { } endpoint)
+                if (await _discovery.DiscoverAsync(ct, WantedKind(token)) is { } endpoint)
                     revoked = (await PortalAiHostApi.SendAsync(_http, HttpMethod.Delete, endpoint.BaseUrl + "/host/auth/token", token, null, TimeSpan.FromSeconds(5), ct)).Ok;
             }
             catch (HttpRequestException) { /* the host is gone: the local token goes either way */ }

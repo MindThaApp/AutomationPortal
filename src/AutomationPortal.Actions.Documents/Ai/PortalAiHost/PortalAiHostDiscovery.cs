@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace AutomationPortal.Actions.Documents;
 
-public sealed record PortalAiHostEndpoint(string BaseUrl, string? InstanceId, string? HostVersion);
+public sealed record PortalAiHostEndpoint(string BaseUrl, string? InstanceId, string? HostVersion, Portal.AiHostGuard.AiHostTrust? Kind = null);
 
 public sealed record PortalAiHostReply(int Status, string Body)
 {
@@ -117,22 +117,31 @@ public sealed class PortalAiHostDiscovery
     /// <summary>After <see cref="DiscoverAsync"/> found nothing: true when something does listen at the host's address but didn't answer in time.</summary>
     public bool FoundSilentHost { get; private set; }
 
-    public async Task<PortalAiHostEndpoint?> DiscoverAsync(CancellationToken ct = default)
+    public async Task<PortalAiHostEndpoint?> DiscoverAsync(CancellationToken ct = default, Portal.AiHostGuard.AiHostTrust? preferredKind = null)
     {
         FoundSilentHost = false;
         if (PortalAiHostIdentity.EnvironmentOverride(_env) is { } over && NormalizeLoopback(over) is { } overUrl
             && await PingAsync(overUrl, null, ct) is { } viaEnv)
             return viaEnv;
 
+        PortalAiHostEndpoint? otherKind = null;
         foreach (var file in DiscoveryFiles())
         {
             if (ReadDiscoveryFile(file) is not { } info || NormalizeLoopback(info.BaseUrl) is not { } url) continue;
-            if (await PingAsync(url, info.InstanceId, ct) is { } viaFile) return viaFile;
+            if (await PingAsync(url, info.InstanceId, ct) is not { } viaFile) continue;
+            if (preferredKind is null || viaFile.Kind == preferredKind) return viaFile;
+            otherKind ??= viaFile;
         }
 
         // A test data root only trusts the env override and its own copy of the discovery file.
-        if (UserFolders.IsSandboxed) return null;
-        return await PingAsync($"http://127.0.0.1:{PortalAiHostConstants.DefaultPort}", null, ct);
+        if (UserFolders.IsSandboxed) return otherKind;
+
+        var defaultUrl = $"http://127.0.0.1:{PortalAiHostConstants.DefaultPort}";
+        if (otherKind?.BaseUrl != defaultUrl && await PingAsync(defaultUrl, null, ct) is { } viaDefault
+            && (preferredKind is null || otherKind is null || viaDefault.Kind == preferredKind))
+            return viaDefault;
+
+        return otherKind;
     }
 
     public Task<bool> IsInstalledAsync() => _installedProbe();
@@ -203,7 +212,7 @@ public sealed class PortalAiHostDiscovery
             if (Str(root, "service") != PortalAiHostConstants.ServiceName) return null;
             var instance = Str(root, "instance_id");
             if (expectedInstance is not null && !string.Equals(expectedInstance, instance, StringComparison.Ordinal)) return null;
-            return new PortalAiHostEndpoint(baseUrl, instance, Str(root, "host_version"));
+            return new PortalAiHostEndpoint(baseUrl, instance, Str(root, "host_version"), reply.From);
         }
         catch (HttpRequestException ex) when (ex.InnerException is OperationCanceledException)
         {

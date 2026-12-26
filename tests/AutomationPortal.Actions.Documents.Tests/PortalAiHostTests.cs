@@ -313,6 +313,214 @@ public sealed class PortalAiHostTests : IDisposable
         Assert.Null(await Discovery(new HttpClient(other)).DiscoverAsync());
     }
 
+    private sealed class PortOwner(Func<int, Portal.AiHostGuard.AiHostTrust?> verdict) : Portal.AiHostGuard.IAiHostVerifier
+    {
+        public Portal.AiHostGuard.AiHostTrust? Verify(int port) => verdict(port);
+        public Portal.AiHostGuard.AiHostTrust VerifyConnection(IPEndPoint local, IPEndPoint remote) =>
+            verdict(remote.Port) ?? Portal.AiHostGuard.AiHostTrust.Refused;
+    }
+
+    [Theory]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, Portal.AiHostGuard.AiHostTrust.Verified, true, true)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, Portal.AiHostGuard.AiHostTrust.Portable, true, true)]
+    [InlineData(null, Portal.AiHostGuard.AiHostTrust.Verified, true, true)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Portable, Portal.AiHostGuard.AiHostTrust.Verified, true, false)]
+    [InlineData(Portal.AiHostGuard.AiHostTrust.Verified, Portal.AiHostGuard.AiHostTrust.Portable, false, true)]
+    public async Task With_both_kinds_running_the_one_that_gave_access_is_found(
+        Portal.AiHostGuard.AiHostTrust? kept, Portal.AiHostGuard.AiHostTrust expected, bool storeRuns, bool portableRuns)
+    {
+        const int storePort = 41875;
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        var root = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{storePort}\",\"port\":{storePort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h = new StubHandler { Respond = _ => Ping() };
+            var verifier = new PortOwner(p =>
+                p == storePort && storeRuns ? Portal.AiHostGuard.AiHostTrust.Verified
+                : p == defaultPort && portableRuns ? Portal.AiHostGuard.AiHostTrust.Portable
+                : null);
+            var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: verifier));
+
+            var found = await Discovery(http, localAppData: root).DiscoverAsync(default, kept);
+
+            Assert.NotNull(found);
+            Assert.Equal(expected, found.Kind);
+            Assert.Equal(expected == Portal.AiHostGuard.AiHostTrust.Verified ? storePort : defaultPort, new Uri(found.BaseUrl).Port);
+            Assert.DoesNotContain(h.Calls, c => c.Request.Headers.Authorization is not null);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public async Task Evaluate_uses_the_kind_that_gave_the_saved_token_when_both_run()
+    {
+        const int storePort = 41875;
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        var root = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{storePort}\",\"port\":{storePort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json(Caps) };
+            var verifier = new PortOwner(p => p == storePort ? Portal.AiHostGuard.AiHostTrust.Verified : p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Portable : null);
+            var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: verifier));
+
+            var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http, localAppData: root), "portable-host:pah_tok", null, default);
+
+            Assert.Equal(PortalAiHostPhase.Ready, state.Phase);
+            Assert.Equal($"http://127.0.0.1:{defaultPort}", state.Endpoint?.BaseUrl);
+            Assert.Equal(Portal.AiHostGuard.AiHostTrust.Portable, state.Endpoint?.Kind);
+            Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.Port == storePort && c.Request.Headers.Authorization is not null);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public async Task Forget_with_both_kinds_running_tells_only_the_one_that_gave_access()
+    {
+        const int storePort = 41875;
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        var root = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{storePort}\",\"port\":{storePort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : new HttpResponseMessage(HttpStatusCode.NoContent) };
+            var verifier = new PortOwner(p => p == storePort ? Portal.AiHostGuard.AiHostTrust.Verified : p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Portable : null);
+            var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: verifier));
+            var secrets = new InMemorySecretStore();
+            secrets.Set(PortalAiHostSession.TokenName, "portable-host:pah_tok");
+
+            await new PortalAiHostSession(http, secrets, Discovery(http, localAppData: root), (_, _) => Task.CompletedTask).ForgetAsync();
+
+            Assert.Null(secrets.Get(PortalAiHostSession.TokenName));
+            Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.Port == storePort && c.Request.Method == HttpMethod.Delete);
+            Assert.Contains(h.Calls, c => c.Request.RequestUri!.Port == defaultPort && c.Request.Method == HttpMethod.Delete
+                && c.Request.RequestUri.AbsolutePath == "/host/auth/token" && c.Request.Headers.Authorization?.ToString() == "Bearer pah_tok");
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public async Task Old_unprefixed_token_prefers_the_store_host_when_both_run()
+    {
+        const int portablePort = 41875;
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        var root = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{portablePort}\",\"port\":{portablePort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json(Caps) };
+            var verifier = new PortOwner(p => p == portablePort ? Portal.AiHostGuard.AiHostTrust.Portable : p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Verified : null);
+            var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: verifier));
+
+            var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http, localAppData: root), "pah_tok", null, default);
+
+            Assert.Equal(PortalAiHostPhase.Ready, state.Phase);
+            Assert.Equal($"http://127.0.0.1:{defaultPort}", state.Endpoint?.BaseUrl);
+            Assert.Equal(Portal.AiHostGuard.AiHostTrust.Verified, state.Endpoint?.Kind);
+            Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.Port == portablePort && c.Request.Headers.Authorization is not null);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public async Task Default_port_is_not_pinged_twice_and_sandbox_returns_other_kind_fallback()
+    {
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        var samePortRoot = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{defaultPort}\",\"port\":{defaultPort},\"instance_id\":\"{Instance}\"}}");
+        const int otherPort = 41875;
+        var sandboxRoot = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{otherPort}\",\"port\":{otherPort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h1 = new StubHandler { Respond = _ => Ping() };
+            var http1 = new HttpClient(new PortalAiHostGuardHandler(h1, verifier: new PortOwner(p => p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Verified : null)));
+            var found1 = await Discovery(http1, localAppData: samePortRoot).DiscoverAsync(default, Portal.AiHostGuard.AiHostTrust.Portable);
+            Assert.Equal($"http://127.0.0.1:{defaultPort}", found1?.BaseUrl);
+            Assert.Equal(Portal.AiHostGuard.AiHostTrust.Verified, found1?.Kind);
+            Assert.Single(h1.Calls);
+
+            var h2 = new StubHandler { Respond = _ => Ping() };
+            var http2 = new HttpClient(new PortalAiHostGuardHandler(h2, verifier: new PortOwner(p => p == otherPort ? Portal.AiHostGuard.AiHostTrust.Verified : p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Portable : null)));
+            using (UserFolders.Scope(sandboxRoot))
+            {
+                var found2 = await Discovery(http2, localAppData: sandboxRoot).DiscoverAsync(default, Portal.AiHostGuard.AiHostTrust.Portable);
+                Assert.Equal($"http://127.0.0.1:{otherPort}", found2?.BaseUrl);
+                Assert.Equal(Portal.AiHostGuard.AiHostTrust.Verified, found2?.Kind);
+                Assert.DoesNotContain(h2.Calls, c => c.Request.RequestUri!.Port == defaultPort);
+            }
+        }
+        finally
+        {
+            Directory.Delete(samePortRoot, true);
+            Directory.Delete(sandboxRoot, true);
+        }
+    }
+
+    [Fact]
+    public async Task Provider_and_embedder_follow_the_preferred_host_when_both_run()
+    {
+        const int storePort = 41875;
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        const string capsWithEmbeddings = """
+            {"api_version":"1","capabilities_revision":7,"chat":{"available":true,
+             "model":{"id":"qwen3","display_name":"Qwen3 30B"},"context_tokens":32768,"max_output_tokens":8192,
+             "features":{"streaming":true,"json_object":true,"json_schema":false,"tools":true}},
+             "embeddings":{"available":true,"max_batch_inputs":16,"max_input_tokens":512}}
+            """;
+        var root = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{storePort}\",\"port\":{storePort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h = new StubHandler
+            {
+                Respond = r => r.RequestUri!.AbsolutePath switch
+                {
+                    "/host/ping" => Ping(),
+                    "/host/capabilities" => StubHandler.Json(capsWithEmbeddings),
+                    "/v1/models" => StubHandler.Json("""{"data":[{"id":"qwen3","kind":"chat"}]}"""),
+                    "/v1/embeddings" => StubHandler.Json("""{"model":"bge","data":[{"index":0,"embedding":[1.0,0.0]}]}"""),
+                    _ => new HttpResponseMessage(HttpStatusCode.NotFound),
+                },
+            };
+            var verifier = new PortOwner(p => p == storePort ? Portal.AiHostGuard.AiHostTrust.Verified : p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Portable : null);
+            var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: verifier));
+            var discovery = Discovery(http, localAppData: root);
+            var secrets = new InMemorySecretStore();
+            secrets.Set(PortalAiHostSession.TokenName, "portable-host:pah_tok");
+
+            var provider = new PortalAiHostProvider(Context(http, "portable-host:pah_tok"), discovery);
+            Assert.Equal(["qwen3"], await provider.ListModelsAsync(default));
+
+            var session = new PortalAiHostSession(http, secrets, discovery, (_, _) => Task.CompletedTask);
+            var embedder = new PortalAiHostEmbedder(ct => session.GetStateAsync(ct), () => secrets.Get(PortalAiHostSession.TokenName), http);
+            var batch = await embedder.EmbedAsync(["hello"], default);
+            Assert.NotNull(batch);
+            Assert.Equal("bge", batch.Model);
+
+            Assert.Contains(h.Calls, c => c.Request.RequestUri!.Port == defaultPort && c.Request.RequestUri.AbsolutePath == "/v1/models");
+            Assert.Contains(h.Calls, c => c.Request.RequestUri!.Port == defaultPort && c.Request.RequestUri.AbsolutePath == "/v1/embeddings");
+            Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.Port == storePort && c.Request.Headers.Authorization is not null);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public async Task Bare_prefix_does_not_prefer_a_host_when_both_run()
+    {
+        const int storePort = 41875;
+        var defaultPort = PortalAiHostConstants.DefaultPort;
+        var root = TempPackages($"{{\"schema\":1,\"service\":\"portal-ai-host\",\"base_url\":\"http://127.0.0.1:{storePort}\",\"port\":{storePort},\"instance_id\":\"{Instance}\"}}");
+        try
+        {
+            var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json(Caps) };
+            var verifier = new PortOwner(p => p == storePort ? Portal.AiHostGuard.AiHostTrust.Verified : p == defaultPort ? Portal.AiHostGuard.AiHostTrust.Portable : null);
+            var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: verifier));
+
+            var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http, localAppData: root), "portable-host:", null, default);
+
+            Assert.Equal(PortalAiHostPhase.NeedsAccess, state.Phase);
+            Assert.Equal($"http://127.0.0.1:{storePort}", state.Endpoint?.BaseUrl);
+            Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.Port == defaultPort);
+            Assert.DoesNotContain(h.Calls, c => c.Request.Headers.Authorization is not null);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
     // ---- capabilities ------------------------------------------------------------------------------
 
     [Fact]
