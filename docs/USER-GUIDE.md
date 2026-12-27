@@ -419,7 +419,7 @@ Settings > **AI** (the AI section; the command palette command "ai" jumps there)
 
 ### Ways to get an AI
 
-- **Portal AI Host (on this PC)**: a free app from the same maker that runs AI on your PC and shares it with all Portal apps. Nothing leaves your PC. Choose **Get Portal AI Host**, then **Allow** once so Automation Portal can use it. Use **Check again** if you just installed it, and **Forget** to remove the permission.
+- **Portal AI Host (on this PC)**: a free app from the same maker that runs AI on your PC and shares it with all Portal apps. Nothing leaves your PC. Choose **Get Portal AI Host**, then **Allow** once so Automation Portal can use it. Use **Check again** if you just installed it, and **Forget** to remove the permission. When both Store and portable Portal AI Host are running, Automation Portal prefers the one that gave the saved access.
 - **Windows on-device AI (Windows AI)**: built into Copilot+ PCs. Free, private and works offline. Needs the Microsoft Store version of Automation Portal. If Windows is still preparing it, choose **Get it ready**. The on-device model is small, so long documents may be refused as too much text.
 - **Your own AI account (API key)**: use your own account with ChatGPT (OpenAI), Claude, Gemini, DeepSeek, Moonshot (Kimi), Microsoft Azure OpenAI and others. Paste your key and choose **Find models** (or type a model name). You can also use local services such as Ollama or LM Studio.
 
@@ -587,7 +587,7 @@ Open with Ctrl+, or the sidebar. Use **Search settings** (Ctrl+F) at the top to 
 
 ### AI
 
-See [AI steps](#14-ai-steps). **Model level**: Fast, Smart, Best (default Best).
+See [AI steps](#14-ai-steps). **Model level**: Fast, Smart, Best (default Best). Unchanged provider fields never overwrite a newer saved value, and a failed connection check replaces the previous result.
 
 ### Advanced
 
@@ -728,6 +728,9 @@ Sign in to the Microsoft Store with the same account, then choose **Restore purc
 
 **Where are the logs?**
 Settings > About > **Open log folder**. The app log is `Logs\app.log` inside the local data folder.
+
+**Can I copy error or status messages, or see why a control is disabled?**
+Error, status and dialog messages can be selected and copied. Controls that are turned off show why on hover and to screen readers.
 
 ## 24. Support
 
