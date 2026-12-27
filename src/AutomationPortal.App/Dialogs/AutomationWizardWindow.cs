@@ -515,6 +515,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         }
 
         _searchBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_SearchAllWaysTo"), Icon = new SymbolIcon(SymbolRegular.Search20), Text = _search, Margin = new Thickness(0, 14, 0, 12) };
+        AutomationProperties.SetName(_searchBox, Strings.Get("AutomationWizardWindow_SearchAllWaysTo"));
         _pillsPanel = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
         foreach (var c in Categories())
         {
@@ -609,6 +610,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         _shortcutPicker.DropDownOpened += (_, _) => SyncRunSection();
         AutomationProperties.SetName(_shortcutPicker, "Shortcut to run");
         _newShortcutNameBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_NameTheNewShortcut"), Text = _state.NewShortcutName, Margin = new Thickness(28, 8, 0, 8), Width = 380, HorizontalAlignment = HorizontalAlignment.Left };
+        AutomationProperties.SetName(_newShortcutNameBox, Strings.Get("AutomationWizardWindow_NameTheNewShortcut"));
 
         _existingRadio.Checked += (_, _) =>
         {
