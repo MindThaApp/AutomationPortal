@@ -448,7 +448,7 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     {
         var name = Path.GetInvalidFileNameChars().Aggregate(s.Name, (n, c) => n.Replace(c, '_'));
         if (PickerHost.Current.PickPath(new PickRequest(PickKind.SaveFile, Strings.Get("LibraryPage_ExportShortcut"), "Automation Portal shortcut (*.autoportal)|*.autoportal", SuggestedName: name + ".autoportal", Owner: owner)) is not { } file) return;
-        try { TestRootGuard.Check(file); File.WriteAllText(file, Library.Export(s.Id)); }
+        try { TestRootGuard.Check(file); AtomicFile.WriteAllText(Path.GetFullPath(file), Library.Export(s.Id)); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
         { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
     }

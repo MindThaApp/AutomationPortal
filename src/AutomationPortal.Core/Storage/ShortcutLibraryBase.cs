@@ -70,20 +70,16 @@ public static class ShortcutPackage
         writer.Write(Serialize(shortcut));
     }
 
-    /// <summary>Writes to a temporary file next to <paramref name="path"/> and then replaces it, so a failed save never leaves half a file.</summary>
+    /// <summary>Writes to a temporary file next to <paramref name="path"/>, flushes it to disk, and then replaces it, so a failed save never leaves half a file.</summary>
     public static void Save(Shortcut shortcut, string path)
     {
         var full = Path.GetFullPath(path);
-        var temp = $"{full}.{Guid.NewGuid().ToString("N")[..8]}.tmp";
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(full)!);
-            File.WriteAllText(temp, Serialize(shortcut), new System.Text.UTF8Encoding(false));
-            File.Move(temp, full, overwrite: true);
+            AtomicFile.WriteAllText(full, Serialize(shortcut));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            try { File.Delete(temp); } catch { }
             throw new LibraryException($"Couldn't save '{Path.GetFileName(path)}'. Check the folder exists and you can save there.", ex);
         }
     }
