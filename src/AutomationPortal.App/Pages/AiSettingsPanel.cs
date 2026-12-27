@@ -586,8 +586,11 @@ public sealed class AiSettingsPanel : UserControl
         public Button? SaveButton;
         public Button? RemoveButton;
         public TextBox? EndpointBox;
+        public EditBaseline? EndpointShown;
         public TextBox? DeploymentBox;
+        public EditBaseline? DeploymentShown;
         public System.Windows.Controls.ComboBox? ModelCombo;
+        public EditBaseline? ModelShown;
         public Button? FindModelsButton;
         public TextBlock? ModelNote;
         public Button? TestButton;
@@ -714,7 +717,8 @@ public sealed class AiSettingsPanel : UserControl
         {
             var box = new TextBox { Text = store.EffectiveEndpoint(id), PlaceholderText = info.DefaultEndpoint ?? "https://", Margin = new Thickness(0, 4, 0, 0), FlowDirection = FlowDirection.LeftToRight };
             System.Windows.Automation.AutomationProperties.SetName(box, info.Name + " address");
-            box.LostFocus += (_, _) => Store.Update(c => { var s = Store.Get(id); s.Endpoint = box.Text.Trim(); c.Providers[id] = s; });
+            var shown = handle.EndpointShown = new EditBaseline(box.Text);
+            box.LostFocus += (_, _) => SaveIfEdited(shown, box.Text, () => Store.Update(c => { var s = Store.Get(id); s.Endpoint = box.Text.Trim(); c.Providers[id] = s; }), handle);
             var label = Text("Address", true, 12, FontWeights.SemiBold);
             label.Margin = new Thickness(0, 10, 0, 0);
             form.Children.Add(label);
@@ -726,7 +730,8 @@ public sealed class AiSettingsPanel : UserControl
         {
             var box = new TextBox { Text = settings.Deployment ?? "", PlaceholderText = Strings.Get("AiSettingsPanel_ForExampleGpt4o") };
             System.Windows.Automation.AutomationProperties.SetName(box, "Deployment name");
-            box.LostFocus += (_, _) => Store.Update(c => { var s = Store.Get(id); s.Deployment = box.Text.Trim(); c.Providers[id] = s; });
+            var shown = handle.DeploymentShown = new EditBaseline(box.Text);
+            box.LostFocus += (_, _) => SaveIfEdited(shown, box.Text, () => Store.Update(c => { var s = Store.Get(id); s.Deployment = box.Text.Trim(); c.Providers[id] = s; }), handle);
             var label = Text(Strings.Get("AiSettingsPanel_DeploymentName"), true, 12, FontWeights.SemiBold);
             label.Margin = new Thickness(0, 10, 0, 4);
             form.Children.Add(label);
@@ -743,7 +748,8 @@ public sealed class AiSettingsPanel : UserControl
         modelRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var model = new System.Windows.Controls.ComboBox { IsEditable = true, Text = settings.Model ?? "" };
         System.Windows.Automation.AutomationProperties.SetName(model, info.Name + " model");
-        void SaveModel() => Store.Update(c => { var s = Store.Get(id); s.Model = string.IsNullOrWhiteSpace(model.Text) ? null : model.Text.Trim(); c.Providers[id] = s; });
+        var modelShown = handle.ModelShown = new EditBaseline(settings.Model);
+        void SaveModel() => SaveIfEdited(modelShown, model.Text, () => Store.Update(c => { var s = Store.Get(id); s.Model = string.IsNullOrWhiteSpace(model.Text) ? null : model.Text.Trim(); c.Providers[id] = s; }), handle);
         model.LostFocus += (_, _) => SaveModel();
         model.SelectionChanged += (_, _) => { if (model.SelectedItem is string) Dispatcher.BeginInvoke(SaveModel); };
         modelRow.Children.Add(model);
@@ -796,7 +802,7 @@ public sealed class AiSettingsPanel : UserControl
                 var r = await Store.TestConnectionAsync(id);
                 _status[id] = result.Text = (r.Ok ? "It works. " : "") + r.Message;
             }
-            catch (Exception ex) { result.Text = "Couldn't check. " + ex.Message; }
+            catch (Exception ex) { _status[id] = result.Text = "Couldn't check. " + ex.Message; }
             finally
             {
                 handle.TestBusy = false;
@@ -825,6 +831,42 @@ public sealed class AiSettingsPanel : UserControl
         (System.Windows.Input.FocusManager.GetFocusScope(box) is { } scope &&
          System.Windows.Input.FocusManager.GetFocusedElement(scope) is System.Windows.Media.Visual focused &&
          (ReferenceEquals(focused, box) || box.IsAncestorOf(focused)));
+
+    /// <summary>A box that is left saves only what was typed in it; an unchanged one takes over what was stored meanwhile.</summary>
+    private void SaveIfEdited(EditBaseline shown, string text, Action save, ProviderCardHandle handle)
+    {
+        if (shown.IsEdited(text))
+        {
+            save();
+            shown.Set(text);
+        }
+        else ShowStoredFields(handle, Store);
+    }
+
+    private static void ShowStoredFields(ProviderCardHandle handle, AiProviderStore store)
+    {
+        var settings = store.Get(handle.Info.Id);
+        if (handle.EndpointBox is { } endpointBox && handle.EndpointShown is { } endpointShown && endpointShown.MayFollowStore(endpointBox.Text, IsBeingEdited(endpointBox)))
+        {
+            var endpoint = store.EffectiveEndpoint(handle.Info.Id);
+            endpointShown.Set(endpoint);
+            if (endpointBox.Text != endpoint) endpointBox.Text = endpoint;
+        }
+
+        if (handle.DeploymentBox is { } deploymentBox && handle.DeploymentShown is { } deploymentShown && deploymentShown.MayFollowStore(deploymentBox.Text, IsBeingEdited(deploymentBox)))
+        {
+            var deployment = settings.Deployment ?? "";
+            deploymentShown.Set(deployment);
+            if (deploymentBox.Text != deployment) deploymentBox.Text = deployment;
+        }
+
+        if (handle.ModelCombo is { IsDropDownOpen: false } model && handle.ModelShown is { } modelShown && modelShown.MayFollowStore(model.Text, IsBeingEdited(model)))
+        {
+            var modelText = settings.Model ?? "";
+            modelShown.Set(modelText);
+            if (model.Text != modelText) model.Text = modelText;
+        }
+    }
 
     private void UpdateProviderCard(ProviderCardHandle handle, AiProviderStore store, string defaultId)
     {
@@ -858,23 +900,7 @@ public sealed class AiSettingsPanel : UserControl
             handle.RemoveButton.Visibility = store.HasKey(id) ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        if (handle.EndpointBox is not null && !IsBeingEdited(handle.EndpointBox))
-        {
-            var endpoint = store.EffectiveEndpoint(id);
-            if (handle.EndpointBox.Text != endpoint) handle.EndpointBox.Text = endpoint;
-        }
-
-        if (handle.DeploymentBox is not null && !IsBeingEdited(handle.DeploymentBox))
-        {
-            var deployment = settings.Deployment ?? "";
-            if (handle.DeploymentBox.Text != deployment) handle.DeploymentBox.Text = deployment;
-        }
-
-        if (handle.ModelCombo is not null && !IsBeingEdited(handle.ModelCombo) && !handle.ModelCombo.IsDropDownOpen)
-        {
-            var modelText = settings.Model ?? "";
-            if (handle.ModelCombo.Text != modelText) handle.ModelCombo.Text = modelText;
-        }
+        ShowStoredFields(handle, store);
 
         if (handle.FindModelsButton is not null && !handle.ModelsBusy)
         {
