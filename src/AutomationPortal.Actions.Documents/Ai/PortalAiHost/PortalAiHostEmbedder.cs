@@ -45,6 +45,11 @@ public sealed class PortalAiHostEmbedder : ITextEmbedder
         if (_cached is { } c && _now() - c.At < (c.State.IsReady ? TimeSpan.FromSeconds(30) : TimeSpan.FromSeconds(10))) return c.State;
         PortalAiHostState state;
         try { state = await _state(ct); }
+        catch (Exception ex) when (OtherPortalAiHostException.IsBehind(ex))
+        {
+            PortalAiHostStatus.SetReady(false);
+            state = new PortalAiHostState(PortalAiHostPhase.NeedsAccess, Strings.Get("PortalAiHostProvider_Message_AutomationPortalIsnT"));
+        }
         catch (Exception ex) when (ex is HttpRequestException or ActionException) { state = new PortalAiHostState(PortalAiHostPhase.NotRunning, Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn")); }
         _cached = (state, _now());
         return state;
@@ -77,7 +82,13 @@ public sealed class PortalAiHostEmbedder : ITextEmbedder
                 ["encoding_format"] = "float",
             }.ToJsonString();
             PortalAiHostReply reply;
-            try { reply = await PortalAiHostApi.SendAsync(_http, HttpMethod.Post, state.Endpoint!.BaseUrl + "/v1/embeddings", token, body, TimeSpan.FromSeconds(60), ct, priority: "batch"); }
+            try { reply = await PortalAiHostApi.SendAsync(_http, HttpMethod.Post, state.Endpoint!.BaseUrl + "/v1/embeddings", token, body, TimeSpan.FromSeconds(60), ct, priority: "batch", onlyKind: state.Endpoint.Kind); }
+            catch (Exception ex) when (OtherPortalAiHostException.IsBehind(ex))
+            {
+                Forget();
+                PortalAiHostStatus.SetReady(false);
+                throw new ActionException(Strings.Get("PortalAiHostProvider_Message_AutomationPortalIsnT"), ex);
+            }
             catch (HttpRequestException) { Forget(); return null; }
             if (!reply.Ok) { Forget(); return null; }
             if (Parse(reply.Body, chunk.Count) is not { } parsed) return null;

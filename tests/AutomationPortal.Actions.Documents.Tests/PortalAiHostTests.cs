@@ -218,6 +218,53 @@ public sealed class PortalAiHostTests : IDisposable
         Assert.Equal(2, h.Calls.Count);   // nothing went to the other one
     }
 
+    [Theory]
+    [InlineData("store-host:pah_tok", Portal.AiHostGuard.AiHostTrust.Verified, Portal.AiHostGuard.AiHostTrust.Portable)]
+    [InlineData("pah_tok", Portal.AiHostGuard.AiHostTrust.Verified, Portal.AiHostGuard.AiHostTrust.Portable)]
+    public async Task Embedder_tells_the_other_kind_of_host_taking_over_apart_from_not_running(
+        string token, Portal.AiHostGuard.AiHostTrust first, Portal.AiHostGuard.AiHostTrust second)
+    {
+        const string capsWithEmbeddings = """
+            {"api_version":"1","capabilities_revision":7,"chat":{"available":true,
+             "model":{"id":"qwen3","display_name":"Qwen3 30B"},"context_tokens":32768,"max_output_tokens":8192,
+             "features":{"streaming":true,"json_object":true,"json_schema":false,"tools":true}},
+             "embeddings":{"available":true,"max_batch_inputs":16,"max_input_tokens":512}}
+            """;
+        var now = first;
+        var h = new StubHandler
+        {
+            Respond = r =>
+            {
+                if (r.RequestUri!.AbsolutePath == "/host/ping") return Ping();
+                now = second;   // right after capabilities, before /v1/embeddings
+                return StubHandler.Json(capsWithEmbeddings);
+            },
+        };
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => now)));
+        var discovery = Discovery(http);
+        var embedder = new PortalAiHostEmbedder(
+            ct => PortalAiHostSession.EvaluateAsync(http, discovery, token, null, ct),
+            () => token, http);
+
+        var error = await Assert.ThrowsAsync<ActionException>(() => embedder.EmbedAsync(["hello"], default));
+
+        Assert.Equal(PortalAiHostProvider.Describe(new PortalAiHostState(PortalAiHostPhase.NeedsAccess, "")), error.Message);
+        Assert.False(PortalAiHostStatus.ReadyHint);
+        Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.AbsolutePath == "/v1/embeddings");
+    }
+
+    [Fact]
+    public async Task Embedder_treats_other_kind_error_from_state_check_as_not_ready()
+    {
+        PortalAiHostStatus.SetReady(true);
+        var embedder = new PortalAiHostEmbedder(
+            _ => Task.FromException<PortalAiHostState>(new InvalidOperationException("wrapped", new OtherPortalAiHostException())),
+            () => "store-host:pah_tok");
+
+        Assert.False(await embedder.IsAvailableAsync(default));
+        Assert.False(PortalAiHostStatus.ReadyHint);
+    }
+
     [Fact]
     public async Task Asking_for_access_stays_with_the_kind_of_host_that_was_asked()
     {
