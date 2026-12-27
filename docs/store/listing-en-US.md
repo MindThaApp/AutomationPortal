@@ -1,6 +1,6 @@
 # Store listing: en-US (version 1.0)
 
-Localized prices for Plus, Pro and the Pro upgrade are supplied by Partner Center. Prices are not final until the owner confirms them (ledger 279). No other product names appear in the copy.
+Placeholders in braces are filled at submission from the Store: `{PlusPrice}`, `{ProPrice}`, `{ProUpgradePrice}`. Prices are not final until the owner confirms them (ledger 279). No other product names appear in the copy.
 
 ## Title
 
@@ -54,8 +54,8 @@ PRIVATE BY DESIGN
 
 PLANS
 - Free: up to 5 shortcuts and everything above except new automations.
-- Plus (one-time purchase): up to 25 shortcuts.
-- Pro (one-time purchase, discounted upgrade if you own Plus): as many shortcuts as you like, plus automations.
+- Plus ({PlusPrice}): up to 25 shortcuts.
+- Pro ({ProPrice}, or {ProUpgradePrice} if you own Plus): as many shortcuts as you like, plus automations.
 - Try Pro free for 14 days from inside the app. No card needed. When it ends nothing you made is removed.
 
 Requires Windows 11 (build 22000 or later). x64 and Arm64. The Microsoft Store version has a few limits: no Explorer right-click entries, and the Set Light/Dark Mode step opens Windows Settings instead of switching.

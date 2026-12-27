@@ -73,6 +73,18 @@ public sealed class KeepPlaceContractTests
     }
 
     [Fact]
+    public void AiSettingsPanel_uses_those_rules_for_every_box_and_the_check()
+    {
+        var code = ReadAppFile("Pages", "AiSettingsPanel.cs");
+
+        Assert.DoesNotContain("box.LostFocus += (_, _) => Store.Update(", code);
+        Assert.DoesNotContain("void SaveModel() => Store.Update(", code);
+        // Three boxes, the method they call and the shared rule behind it.
+        Assert.Equal(5, code.Split("SaveIfEdited(", StringSplitOptions.None).Length - 1);
+        Assert.Contains("text => _status[id] = text);", code);
+    }
+
+    [Fact]
     public void Kept_controls_follow_the_library()
     {
         var wizard = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");
