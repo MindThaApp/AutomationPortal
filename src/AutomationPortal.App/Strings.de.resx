@@ -3172,7 +3172,7 @@
     <value>Klicken Sie eine Verknüpfung an, um sie auszuwählen. Enter führt sie aus, Strg+E bearbeitet sie.</value>
   </data>
   <data name="Launchpad_DescribeNeedsAi_Tip" xml:space="preserve">
-    <value>„Beschreiben“ braucht KI. Richte zuerst KI ein.</value>
+    <value>„Beschreiben“ braucht KI. Richten Sie zuerst KI ein.</value>
   </data>
   <data name="Launchpad_Family_Files" xml:space="preserve">
     <value>Dateien</value>

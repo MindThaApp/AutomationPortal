@@ -973,7 +973,7 @@
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Führen Sie die Verknüpfung aus, um hier jeden Schritt beim Start und Ende zu sehen.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Aktivitätsprotokoll kopieren</value></data>
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
-    <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
+    <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuchen Sie es erneut.</value>
   </data>
   <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Die Vorschau konnte nicht erstellt werden: {0}</value></data>
   <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Es wurde nichts geändert.</value></data>
