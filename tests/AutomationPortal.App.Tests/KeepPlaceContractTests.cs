@@ -39,6 +39,28 @@ public sealed class KeepPlaceContractTests
     }
 
     [Fact]
+    public void AiSettingsPanel_boxes_save_only_what_was_typed_and_a_failed_check_replaces_the_old_result()
+    {
+        var code = ReadAppFile("Pages", "AiSettingsPanel.cs");
+
+        Assert.DoesNotContain("box.LostFocus += (_, _) => Store.Update(", code);
+        Assert.DoesNotContain("void SaveModel() => Store.Update(", code);
+        Assert.Equal(4, code.Split("SaveIfEdited(", StringSplitOptions.None).Length - 1);
+        Assert.Contains("catch (Exception ex) { _status[id] = result.Text = \"Couldn't check. \" + ex.Message; }", code);
+    }
+
+    [Fact]
+    public void Kept_controls_follow_the_library()
+    {
+        var wizard = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");
+        Assert.Contains("_shortcutPicker.DropDownOpened += (_, _) => SyncRunSection();", wizard);
+        Assert.Contains("_shortcutPicker.ItemsSource = shortcuts;", wizard);
+
+        var stream = ReadAppFile("Controls", "DayStream.xaml.cs");
+        Assert.Contains("e.When, e.ShortcutName, e.Family, readOnly)", stream);
+    }
+
+    [Fact]
     public void AutomationWizardWindow_keeps_step_containers_and_syncs_children_in_place()
     {
         var code = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");

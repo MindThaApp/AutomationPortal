@@ -71,6 +71,7 @@ public sealed class AutomationWizardWindow : FluentWindow
     private RadioButton _existingRadio = null!;
     private RadioButton _createRadio = null!;
     private System.Windows.Controls.ComboBox _shortcutPicker = null!;
+    private List<(Shortcut Shortcut, string Name)>? _listedShortcuts;
     private Wpf.Ui.Controls.TextBox _newShortcutNameBox = null!;
     private bool _syncingRun;
 
@@ -589,8 +590,8 @@ public sealed class AutomationWizardWindow : FluentWindow
         _existingRadio = new RadioButton { Content = Strings.Get("AutomationWizardWindow_AShortcutIAlready"), GroupName = "which", IsChecked = !_state.CreateNewShortcut, Margin = new Thickness(0, 0, 0, 6), FontSize = 14 };
         _createRadio = new RadioButton { Content = Strings.Get("AutomationWizardWindow_ANewShortcutIll"), GroupName = "which", IsChecked = _state.CreateNewShortcut, FontSize = 14 };
         _shortcutPicker = new System.Windows.Controls.ComboBox { Margin = new Thickness(28, 0, 0, 12), HorizontalAlignment = HorizontalAlignment.Left, Width = 380, DisplayMemberPath = nameof(Shortcut.Name) };
-        _shortcutPicker.ItemsSource = _host.Library.All;
-        _shortcutPicker.SelectedItem = _host.Library.All.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
+        // Shortcuts can be added, renamed or deleted while this window is open.
+        _shortcutPicker.DropDownOpened += (_, _) => SyncRunSection();
         AutomationProperties.SetName(_shortcutPicker, "Shortcut to run");
         _newShortcutNameBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_NameTheNewShortcut"), Text = _state.NewShortcutName, Margin = new Thickness(28, 8, 0, 8), Width = 380, HorizontalAlignment = HorizontalAlignment.Left };
 
@@ -647,7 +648,14 @@ public sealed class AutomationWizardWindow : FluentWindow
             if (_existingRadio.IsChecked != !createNew) _existingRadio.IsChecked = !createNew;
             if (_createRadio.IsChecked != createNew) _createRadio.IsChecked = createNew;
 
-            var selected = _host.Library.All.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
+            var shortcuts = _host.Library.All;
+            var listed = shortcuts.Select(s => (s, s.Name)).ToList();
+            if (_listedShortcuts is null || !listed.SequenceEqual(_listedShortcuts))
+            {
+                _listedShortcuts = listed;
+                _shortcutPicker.ItemsSource = shortcuts;
+            }
+            var selected = shortcuts.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
             if (!ReferenceEquals(_shortcutPicker.SelectedItem, selected))
                 _shortcutPicker.SelectedItem = selected;
 

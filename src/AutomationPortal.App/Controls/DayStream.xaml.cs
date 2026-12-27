@@ -748,10 +748,12 @@ public partial class DayStream : UserControl
         _eventRows ??= new KeyedRows(EventRows);
         if (!model.ShowEvents || _host is null) { _eventRows.Sync(Array.Empty<object>()); return; }
         EventsCount.Text = Strings.Format("DayStream_EventsOn", events.Count(e => e.Item.Enabled));
+        // The reason why the library can't be changed is part of the signature: the switch goes off, or on again, with it.
+        var readOnly = _host.Library.WhyReadOnly(LibraryChange.Automations);
         // Patched in place by automation: after a click the switch the user used is the same control (it keeps focus); its value and the sentence are updated.
         var sequence = new List<object>();
         foreach (var (automation, e) in events)
-            sequence.Add(new KeyedRow("event:" + automation.Id, string.Join("\u001f", e.When, e.ShortcutName, e.Family), () => EventRow(automation, e),
+            sequence.Add(new KeyedRow("event:" + automation.Id, string.Join("\u001f", e.When, e.ShortcutName, e.Family, readOnly), () => EventRow(automation, e),
                 el => { if (((Grid)el).Tag is ToggleSwitch t && t.IsChecked != e.Enabled) t.IsChecked = e.Enabled; }));
         _eventRows.Sync(sequence);
     }
