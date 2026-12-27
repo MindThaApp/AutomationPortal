@@ -98,4 +98,30 @@ public class TempSweeperTests : IDisposable
         Assert.False(File.Exists(oldPng));
         Assert.True(File.Exists(newPng));
     }
+
+    [Theory]
+    [InlineData("root")]
+    [InlineData("shared")]
+    [InlineData("inShared")]
+    [InlineData("inRun")]
+    public void Sweep_NeverDeletesWhatALinkLeadsTo(string where)
+    {
+        var paths = AutomationPortalPaths.ForRoot(_root);
+        var elsewhere = Directory.CreateDirectory(Path.Combine(_root, "elsewhere")).FullName;
+        var ago = DateTime.UtcNow.AddDays(-3);
+        var mine = Path.Combine(elsewhere, "mine.txt"); File.WriteAllText(mine, "x"); File.SetLastWriteTimeUtc(mine, ago);
+        var link = where switch
+        {
+            "root" => paths.TempRoot,
+            "shared" => Path.Combine(paths.TempRoot, "clipboard"),
+            "inShared" => Path.Combine(paths.TempRoot, "clipboard", "link"),
+            _ => Path.Combine(paths.TempRoot, "oldrun", "link"),
+        };
+        Directory.CreateDirectory(Path.GetDirectoryName(link)!);
+        try { Directory.CreateSymbolicLink(link, elsewhere); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }   // this account may not make links
+        if (where == "inRun") Directory.SetLastWriteTimeUtc(Path.GetDirectoryName(link)!, ago);
+        TempSweeper.Sweep(paths);
+        Assert.True(File.Exists(mine));
+    }
 }
