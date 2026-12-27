@@ -345,4 +345,27 @@ public static class AiSettingsState
         var i = info.Name.IndexOf(" (", StringComparison.Ordinal);
         return i > 0 ? info.Name[..i] : info.Name;
     }
+
+    /// <summary>Saves a text box value only when it differs from the baseline; otherwise refreshes from the store.</summary>
+    public static bool SaveIfEdited(EditBaseline shown, string text, Action save, Action refresh)
+    {
+        if (shown.IsEdited(text))
+        {
+            save();
+            shown.Set(text);
+            return true;
+        }
+        refresh();
+        return false;
+    }
+
+    /// <summary>Runs a provider connection check and records either the formatted result or the failure message, replacing any prior status.</summary>
+    public static async Task<string> RunConnectionCheckAsync(Func<Task<string>> checkAsync, Action<string> record)
+    {
+        string text;
+        try { text = await checkAsync(); }
+        catch (Exception ex) { text = "Couldn't check. " + ex.Message; }
+        record(text);
+        return text;
+    }
 }

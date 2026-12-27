@@ -1,4 +1,5 @@
 using System.IO;
+using AutomationPortal.App.Logic;
 using Xunit;
 
 namespace AutomationPortal.App.Tests;
@@ -39,14 +40,36 @@ public sealed class KeepPlaceContractTests
     }
 
     [Fact]
-    public void AiSettingsPanel_boxes_save_only_what_was_typed_and_a_failed_check_replaces_the_old_result()
+    public async Task AiSettingsPanel_boxes_save_only_what_was_typed_and_a_failed_check_replaces_the_old_result()
     {
-        var code = ReadAppFile("Pages", "AiSettingsPanel.cs");
+        var baseline = new EditBaseline("https://api.example.com");
+        var writes = new List<string>();
+        var refreshes = 0;
 
-        Assert.DoesNotContain("box.LostFocus += (_, _) => Store.Update(", code);
-        Assert.DoesNotContain("void SaveModel() => Store.Update(", code);
-        Assert.Equal(4, code.Split("SaveIfEdited(", StringSplitOptions.None).Length - 1);
-        Assert.Contains("catch (Exception ex) { _status[id] = result.Text = \"Couldn't check. \" + ex.Message; }", code);
+        // Focus loss without edits: 0 writes, refreshes from store instead.
+        var saved = AiSettingsState.SaveIfEdited(baseline, "https://api.example.com", () => writes.Add("old"), () => refreshes++);
+        Assert.False(saved);
+        Assert.Empty(writes);
+        Assert.Equal(1, refreshes);
+
+        // Edited focus loss: 1 write with the new value, and baseline advances so a second focus loss does not write again.
+        saved = AiSettingsState.SaveIfEdited(baseline, "https://new.example.com", () => writes.Add("https://new.example.com"), () => refreshes++);
+        Assert.True(saved);
+        Assert.Equal(["https://new.example.com"], writes);
+        saved = AiSettingsState.SaveIfEdited(baseline, "https://new.example.com", () => writes.Add("duplicate"), () => refreshes++);
+        Assert.False(saved);
+        Assert.Single(writes);
+        Assert.Equal(2, refreshes);
+
+        // Connection check: a failure after a previous success replaces both stored and displayed status.
+        var status = new Dictionary<string, string>();
+        var first = await AiSettingsState.RunConnectionCheckAsync(() => Task.FromResult("It works. Connected."), text => status["claude"] = text);
+        Assert.Equal("It works. Connected.", first);
+        Assert.Equal("It works. Connected.", status["claude"]);
+
+        var second = await AiSettingsState.RunConnectionCheckAsync(() => Task.FromException<string>(new InvalidOperationException("network down")), text => status["claude"] = text);
+        Assert.Equal("Couldn't check. network down", second);
+        Assert.Equal("Couldn't check. network down", status["claude"]);
     }
 
     [Fact]
