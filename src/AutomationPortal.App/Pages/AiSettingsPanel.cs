@@ -799,10 +799,10 @@ public sealed class AiSettingsPanel : UserControl
             result.Text = Strings.Get("AiSettingsPanel_Checking");
             try
             {
-                var r = await Store.TestConnectionAsync(id);
-                _status[id] = result.Text = (r.Ok ? "It works. " : "") + r.Message;
+                result.Text = await AiSettingsState.RunConnectionCheckAsync(
+                    async () => { var r = await Store.TestConnectionAsync(id); return (r.Ok ? "It works. " : "") + r.Message; },
+                    text => _status[id] = text);
             }
-            catch (Exception ex) { _status[id] = result.Text = "Couldn't check. " + ex.Message; }
             finally
             {
                 handle.TestBusy = false;
@@ -833,15 +833,8 @@ public sealed class AiSettingsPanel : UserControl
          (ReferenceEquals(focused, box) || box.IsAncestorOf(focused)));
 
     /// <summary>A box that is left saves only what was typed in it; an unchanged one takes over what was stored meanwhile.</summary>
-    private void SaveIfEdited(EditBaseline shown, string text, Action save, ProviderCardHandle handle)
-    {
-        if (shown.IsEdited(text))
-        {
-            save();
-            shown.Set(text);
-        }
-        else ShowStoredFields(handle, Store);
-    }
+    private void SaveIfEdited(EditBaseline shown, string text, Action save, ProviderCardHandle handle) =>
+        AiSettingsState.SaveIfEdited(shown, text, save, () => ShowStoredFields(handle, Store));
 
     private static void ShowStoredFields(ProviderCardHandle handle, AiProviderStore store)
     {
