@@ -3911,4 +3911,13 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>先にオートメーションを一時停止できませんでした ({0})。何も削除されていません。</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows がドキュメント フォルダーの場所を返さなかったため、バックアップの保存先がありません。何も削除されていません。</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>予期しない問題が発生しました ({0})。再試行する前に、ドキュメント フォルダーにバックアップがあるか確認し、アプリのデータ フォルダーに残っている内容も見てください。</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>このショートカットは Web リクエストでヘッダーを送信します。ヘッダーにはキーやパスワードが含まれることがあり、ファイルを受け取った人は誰でも読むことができます。</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>ヘッダーの値を含めない</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
 </root>

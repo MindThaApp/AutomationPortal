@@ -3911,4 +3911,13 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Nie udało się najpierw wstrzymać automatyzacji ({0}). Nic nie zostało usunięte.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>System Windows nie wskazał folderu Dokumenty, więc nie ma gdzie zapisać kopii zapasowej. Nic nie zostało usunięte.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Wystąpił nieoczekiwany błąd ({0}). Sprawdź folder Dokumenty pod kątem kopii zapasowej i zobacz, co pozostało w folderze danych aplikacji przed ponowną próbą.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Ten skrót wysyła nagłówki z żądaniem internetowym. Mogą one zawierać klucz lub hasło, a każdy, kto otrzyma plik, może je odczytać.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Pomiń wartości nagłówków</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Eksportuj</value>
+  </data>
 </root>

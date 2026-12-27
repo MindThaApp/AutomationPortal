@@ -262,6 +262,12 @@ public static class Program
             return CliExit.Problem;
         }
         Console.Error.WriteLine($"Saved \"{target}\".");
+        try
+        {
+            if (ShortcutPackage.HasTypedHeaders(ShortcutPackage.Parse(response.Output ?? "")))
+                Console.Error.WriteLine("The file holds the headers of a web request, which can include a key or a password. Anyone who gets the file can read them.");
+        }
+        catch (LibraryException) { }   // the file is saved; only the advice can't be given
         return CliExit.Ok;
     }
 

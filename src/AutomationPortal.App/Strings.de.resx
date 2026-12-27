@@ -3911,4 +3911,13 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Ihre Automatisierungen konnten nicht zuerst pausiert werden ({0}). Es wurde nichts entfernt.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows hat nicht angegeben, wo sich Ihr Ordner Dokumente befindet, daher gibt es keinen Ort für die Sicherung. Es wurde nichts entfernt.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Etwas Unerwartetes ist passiert ({0}). Prüfen Sie den Ordner Dokumente auf eine Sicherung und sehen Sie nach, was sich noch im Datenordner der App befindet, bevor Sie es erneut versuchen.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Diese Verknüpfung sendet Header mit einer Webanfrage. Sie können einen Schlüssel oder ein Passwort enthalten, und jeder, der die Datei bekommt, kann sie lesen.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Header-Werte weglassen</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
 </root>

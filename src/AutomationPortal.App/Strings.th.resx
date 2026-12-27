@@ -3911,4 +3911,13 @@
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>ไม่สามารถหยุดการทำงานอัตโนมัติชั่วคราวก่อนได้ ({0}) ไม่ได้ลบอะไรออก</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows ไม่ได้ระบุตำแหน่งโฟลเดอร์ Documents จึงไม่มีที่สำหรับเก็บไฟล์สำรอง ไม่ได้ลบอะไรออก</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>เกิดข้อผิดพลาดที่ไม่คาดคิด ({0}) ตรวจสอบโฟลเดอร์ Documents เพื่อหาไฟล์สำรอง และตรวจดูสิ่งที่ยังอยู่ในโฟลเดอร์ข้อมูลของแอปก่อนลองอีกครั้ง</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>ทางลัดนี้ส่งส่วนหัวไปกับคำขอเว็บ ส่วนหัวอาจมีคีย์หรือรหัสผ่าน และทุกคนที่ได้รับไฟล์จะอ่านได้</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>ไม่รวมค่าของส่วนหัว</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>ส่งออก</value>
+  </data>
 </root>

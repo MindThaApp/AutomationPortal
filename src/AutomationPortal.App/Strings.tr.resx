@@ -3911,4 +3911,13 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Otomasyonlarınız önce duraklatılamadı ({0}). Hiçbir şey kaldırılmadı.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows Belgeler klasörünüzün yerini bildirmediği için yedeğin konacağı bir yer yok. Hiçbir şey kaldırılmadı.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Beklenmeyen bir sorun oluştu ({0}). Tekrar denemeden önce Belgeler klasöründe bir yedek olup olmadığını ve uygulamanın veri klasöründe nelerin kaldığını kontrol edin.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Bu kısayol bir web isteğiyle birlikte üst bilgiler gönderir. Bunlar bir anahtar veya parola içerebilir ve dosyayı alan herkes bunları okuyabilir.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Üst bilgi değerlerini dahil etme</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
 </root>

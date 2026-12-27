@@ -3911,4 +3911,13 @@
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>無法先暫停您的自動化（{0}）。未移除任何內容。</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows 未說明「文件」資料夾的位置，因此沒有地方放置備份。未移除任何內容。</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>發生意外情況（{0}）。重試前請檢查「文件」資料夾中是否有備份，並查看應用程式資料資料夾中仍有哪些內容。</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>此捷徑會隨 Web 要求傳送標頭。標頭中可能包含金鑰或密碼，任何取得該檔案的人都能讀取。</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>不包含標頭的值</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>匯出</value>
+  </data>
 </root>

@@ -3911,4 +3911,13 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Det gick inte att pausa dina automatiseringar först ({0}). Inget togs bort.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows angav inte var mappen Dokument finns, så det finns ingenstans att lägga säkerhetskopian. Inget togs bort.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Något oväntat hände ({0}). Kontrollera om det finns en säkerhetskopia i mappen Dokument och titta på vad som finns kvar i appens datamapp innan du försöker igen.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Den här genvägen skickar rubriker med en webbegäran. De kan innehålla en nyckel eller ett lösenord, och alla som får filen kan läsa dem.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Utelämna rubrikernas värden</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Exportera</value>
+  </data>
 </root>

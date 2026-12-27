@@ -3911,4 +3911,13 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Tidak dapat menjeda otomatisasi Anda terlebih dahulu ({0}). Tidak ada yang dihapus.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows tidak memberi tahu lokasi folder Dokumen Anda, sehingga tidak ada tempat untuk menyimpan cadangan. Tidak ada yang dihapus.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Terjadi sesuatu yang tidak terduga ({0}). Periksa folder Dokumen untuk cadangan, dan lihat apa yang masih ada di folder data aplikasi sebelum mencoba lagi.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Pintasan ini mengirim header bersama permintaan web. Header dapat berisi kunci atau kata sandi, dan siapa pun yang mendapat file ini dapat membacanya.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Jangan sertakan nilai header</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Ekspor</value>
+  </data>
 </root>

@@ -45,6 +45,20 @@ public static class Prompts
     }
 
     /// <summary>
+    /// Before a shortcut with typed web request headers is saved to a file. True: leave their values out (ticked at first), false:
+    /// keep them, null: don't export.
+    /// </summary>
+    public static async Task<bool?> AskExportHeadersAsync(Window? owner)
+    {
+        var body = new StackPanel();
+        body.Children.Add(Ui.SelectableText(Strings.Get("Prompts_ExportHeaders"), isTabStop: false));
+        var leaveOut = new CheckBox { Content = Strings.Get("Prompts_ExportHeadersLeaveOut"), IsChecked = true, Margin = new Thickness(0, 14, 0, 0) };
+        body.Children.Add(leaveOut);
+        var dlg = new FlowDialog(Strings.Get("LibraryPage_ExportShortcut"), body, Strings.Get("Prompts_ExportHeadersGo"), "Cancel", width: 440);
+        return await dlg.ShowTopmostAsync(default, owner) ? leaveOut.IsChecked == true : null;
+    }
+
+    /// <summary>
     /// Another app wants to run a shortcut. The headline is the question itself, then the file-change badge, the items and text it
     /// would get (full paths) and what it would do. Buttons: Run, and Don't run with the seconds left in its label (no answer means
     /// no). Don't run is the default and has the focus, so Enter and Esc both press it: the sheet can appear while the user is typing.

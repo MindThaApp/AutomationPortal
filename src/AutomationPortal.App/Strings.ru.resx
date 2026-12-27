@@ -3911,4 +3911,13 @@
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Не удалось сначала приостановить автоматизации ({0}). Ничего не удалено.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows не указала путь к папке «Документы», поэтому некуда сохранить резервную копию. Ничего не удалено.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Произошло что-то непредвиденное ({0}). Проверьте папку «Документы» на наличие резервной копии и посмотрите, что осталось в папке данных приложения, прежде чем пробовать снова.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Этот ярлык отправляет заголовки с веб-запросом. В них может быть ключ или пароль, и любой, кто получит файл, сможет их прочитать.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Не включать значения заголовков</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Экспортировать</value>
+  </data>
 </root>

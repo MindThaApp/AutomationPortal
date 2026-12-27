@@ -3911,4 +3911,13 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Impossible de suspendre d'abord vos automatisations ({0}). Rien n'a été supprimé.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows n'a pas indiqué où se trouve votre dossier Documents ; il n'y a donc aucun endroit pour placer la sauvegarde. Rien n'a été supprimé.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Une erreur inattendue s'est produite ({0}). Vérifiez le dossier Documents pour une sauvegarde et regardez ce qui reste dans le dossier de données de l'application avant de réessayer.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Ce raccourci envoie des en-têtes avec une requête web. Ils peuvent contenir une clé ou un mot de passe, et toute personne qui reçoit le fichier peut les lire.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Ne pas inclure les valeurs des en-têtes</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Exporter</value>
+  </data>
 </root>

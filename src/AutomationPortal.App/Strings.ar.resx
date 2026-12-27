@@ -3911,4 +3911,13 @@
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>تعذر إيقاف الأتمتات مؤقتًا أولًا ({0}). لم يُحذف شيء.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>لم يحدد Windows مكان مجلد المستندات، لذا لا يوجد مكان لحفظ النسخة الاحتياطية. لم يُحذف شيء.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>حدث أمر غير متوقع ({0}). تحقق من مجلد المستندات للبحث عن نسخة احتياطية، وراجع ما لا يزال في مجلد بيانات التطبيق قبل المحاولة مجددًا.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>يرسل هذا الاختصار ترويسات مع طلب ويب. قد تحتوي على مفتاح أو كلمة مرور، ويمكن لأي شخص يحصل على الملف قراءتها.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>عدم تضمين قيم الترويسات</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
 </root>

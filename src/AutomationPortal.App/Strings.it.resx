@@ -3911,4 +3911,13 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Impossibile mettere prima in pausa le automazioni ({0}). Non è stato rimosso nulla.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows non ha indicato dove si trova la cartella Documenti, quindi non c'è posto per il backup. Non è stato rimosso nulla.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Si è verificato un problema imprevisto ({0}). Controlla nella cartella Documenti se c'è un backup e guarda cosa resta nella cartella dati dell'app prima di riprovare.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Questa scorciatoia invia intestazioni con una richiesta web. Possono contenere una chiave o una password e chiunque riceva il file può leggerle.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Escludi i valori delle intestazioni</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Esporta</value>
+  </data>
 </root>

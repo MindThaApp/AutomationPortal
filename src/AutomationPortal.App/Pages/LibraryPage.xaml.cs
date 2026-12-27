@@ -929,19 +929,7 @@ public partial class LibraryPage : UserControl, IAppPage
         catch (Exception ex) { await Prompts.MessageAsync(Main, "Couldn't add it to the desktop", ex.Message); }
     }
 
-    private void Export(Shortcut s)
-    {
-        if (PickerHost.Current.PickPath(new PickRequest(PickKind.SaveFile, Strings.Get("LibraryPage_ExportShortcut"), "Automation Portal shortcut (*.autoportal)|*.autoportal", SuggestedName: Sanitize(s.Name) + ".autoportal", Owner: Main)) is not { } file) return;
-        try { TestRootGuard.Check(file); AtomicFile.WriteAllText(Path.GetFullPath(file), _host.Library.Export(s.Id)); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
-        { _ = Prompts.MessageAsync(Main, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
-    }
-
-    private static string Sanitize(string name)
-    {
-        foreach (var c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
-        return name;
-    }
+    private void Export(Shortcut s) => _host.ExportShortcut(s, Main);
 
     private async Task DeleteAsync(Shortcut s)
     {

@@ -17,6 +17,30 @@ public static class ShortcutPackage
     public static bool HasPackageExtension(string? path) =>
         path is not null && (path.EndsWith(Extension, StringComparison.OrdinalIgnoreCase) || path.EndsWith(LegacyExtension, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>
+    /// True when a web request in the shortcut has header values typed into it. They can hold a key or a password, and whoever gets
+    /// an exported file can read them.
+    /// </summary>
+    public static bool HasTypedHeaders(Shortcut shortcut) => shortcut.Actions.Any(a => TypedHeaders(a) is not null);
+
+    /// <summary>A copy without the typed header values. Header names, and values that are only a variable, stay.</summary>
+    public static Shortcut WithoutTypedHeaders(Shortcut shortcut)
+    {
+        var copy = shortcut.Clone();
+        foreach (var a in copy.Actions)
+            if (TypedHeaders(a) is { } cleaned) a.Parameters["headers"] = cleaned;
+        return copy;
+    }
+
+    /// <summary>The headers of a web request without what was typed into their values, or null when nothing was.</summary>
+    private static ParamValue? TypedHeaders(ActionInstance a)
+    {
+        if (a.ActionId != "web.fetch" || !a.Parameters.TryGetValue("headers", out var headers)) return null;
+        if (headers is not DictValue dict) return headers is VarValue or AskValue ? null : ParamValue.Dict();
+        static bool Safe(ParamValue v) => v is VarValue or AskValue || v is TextValue t && t.Parts.All(p => string.IsNullOrEmpty(p.Literal));
+        return dict.Items.All(i => Safe(i.Value)) ? null : new DictValue(dict.Items.Select(i => Safe(i.Value) ? i : new DictEntry(i.Key, ParamValue.Text(""))).ToList());
+    }
+
     public static string Serialize(Shortcut shortcut)
     {
         var obj = new Dictionary<string, object> { ["format"] = Format, ["version"] = Version, ["shortcut"] = shortcut };

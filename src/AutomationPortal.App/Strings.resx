@@ -1649,4 +1649,13 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Couldn't pause your automations first ({0}). Nothing was removed.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows didn't say where your Documents folder is, so there is nowhere to put the backup. Nothing was removed.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Something unexpected went wrong ({0}). Check the Documents folder for a backup, and look at what is still in the app's data folder before trying again.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>This shortcut sends headers with a web request. They can hold a key or a password, and anyone who gets the file can read them.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Leave out the header values</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Export</value>
+  </data>
 </root>

@@ -3911,4 +3911,13 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Không thể tạm dừng các tự động hóa trước ({0}). Chưa có gì bị xóa.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows không cho biết thư mục Documents ở đâu nên không có chỗ lưu bản sao lưu. Chưa có gì bị xóa.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Đã xảy ra sự cố bất ngờ ({0}). Hãy kiểm tra thư mục Documents để tìm bản sao lưu và xem còn gì trong thư mục dữ liệu của ứng dụng trước khi thử lại.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Phím tắt này gửi tiêu đề cùng với một yêu cầu web. Tiêu đề có thể chứa khóa hoặc mật khẩu, và bất kỳ ai có được tệp đều có thể đọc chúng.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Không đưa vào giá trị của tiêu đề</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Xuất</value>
+  </data>
 </root>

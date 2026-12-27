@@ -18,6 +18,25 @@ public sealed class ShortcutPackageSaveTests : IDisposable
         return b.Build();
     }
 
+    [Fact]
+    public void An_export_can_leave_typed_header_values_out()
+    {
+        var s = Make("Fetch");
+        Assert.False(ShortcutPackage.HasTypedHeaders(s));
+        s.Actions.Add(ActionInstance.Create("web.fetch", ("url", ParamValue.Text("https://a.test")), ("headers", ParamValue.Dict(
+            ("X-Api-Key", ParamValue.Text("k-123")), ("Authorization", ParamValue.Text("Bearer k-456", VarRef.Named("x"))), ("X-Var", ParamValue.Named("token"))))));
+        Assert.True(ShortcutPackage.HasTypedHeaders(s));
+
+        var clean = ShortcutPackage.WithoutTypedHeaders(s);
+        var file = ShortcutPackage.Serialize(clean);
+        Assert.DoesNotContain("k-123", file);
+        Assert.DoesNotContain("k-456", file);
+        Assert.Contains("X-Api-Key", file);
+        Assert.Contains("token", file);
+        Assert.False(ShortcutPackage.HasTypedHeaders(clean));
+        Assert.Contains("k-123", ShortcutPackage.Serialize(s));   // the user's own shortcut is not changed
+    }
+
     private string[] Entries(string dir) =>
         Directory.GetFileSystemEntries(dir).Select(f => Path.GetFileName(f)!).OrderBy(n => n, StringComparer.Ordinal).ToArray();
 

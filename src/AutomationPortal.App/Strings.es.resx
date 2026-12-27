@@ -3911,4 +3911,13 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>No se pudieron pausar sus automatizaciones primero ({0}). No se eliminó nada.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows no indicó dónde está su carpeta Documentos, así que no hay dónde guardar la copia de seguridad. No se eliminó nada.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Ocurrió algo inesperado ({0}). Revise la carpeta Documentos para ver si hay una copia de seguridad y compruebe qué queda en la carpeta de datos de la aplicación antes de intentarlo de nuevo.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Este acceso directo envía encabezados con una solicitud web. Pueden contener una clave o una contraseña, y cualquiera que reciba el archivo puede leerlos.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Omitir los valores de los encabezados</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
 </root>

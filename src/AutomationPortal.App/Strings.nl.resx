@@ -3911,4 +3911,13 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Kan je automatiseringen niet eerst pauzeren ({0}). Er is niets verwijderd.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows heeft niet doorgegeven waar je map Documenten staat, dus er is geen plek voor de back-up. Er is niets verwijderd.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Er ging iets onverwachts mis ({0}). Controleer de map Documenten op een back-up en bekijk wat er nog in de gegevensmap van de app staat voordat je het opnieuw probeert.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Deze snelkoppeling stuurt headers mee met een webverzoek. Die kunnen een sleutel of wachtwoord bevatten, en iedereen die het bestand krijgt, kan ze lezen.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Headerwaarden weglaten</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Exporteren</value>
+  </data>
 </root>

@@ -3911,4 +3911,13 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Não foi possível pausar suas automações primeiro ({0}). Nada foi removido.</value></data>
   <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>O Windows não informou onde fica sua pasta Documentos, então não há onde colocar o backup. Nada foi removido.</value></data>
   <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Algo inesperado aconteceu ({0}). Verifique a pasta Documentos em busca de um backup e veja o que ainda está na pasta de dados do aplicativo antes de tentar novamente.</value></data>
+  <data name="Prompts_ExportHeaders" xml:space="preserve">
+    <value>Este atalho envia cabeçalhos com uma solicitação da web. Eles podem conter uma chave ou senha, e qualquer pessoa que receber o arquivo pode lê-los.</value>
+  </data>
+  <data name="Prompts_ExportHeadersLeaveOut" xml:space="preserve">
+    <value>Não incluir os valores dos cabeçalhos</value>
+  </data>
+  <data name="Prompts_ExportHeadersGo" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
 </root>
