@@ -46,17 +46,19 @@ public sealed class AutomationPortalServices
     /// <summary>Shared client, User-Agent "AutomationPortal/1.0", 100 s timeout. Don't dispose.</summary>
     public HttpClient Http
     {
-        get => _http ??= CreateHttpClient();
+        get => _http ??= CreateHttpClient(cookies: _cookies);
         set { _http = value; _httpNoRedirects = value; }
     }
 
     /// <summary>The same without following redirects, for requests that carry headers of the user's own.</summary>
-    public HttpClient HttpNoRedirects => _httpNoRedirects ??= CreateHttpClient(followRedirects: false);
+    public HttpClient HttpNoRedirects => _httpNoRedirects ??= CreateHttpClient(followRedirects: false, _cookies);
+    /// <summary>One jar for both, so a sign-in with one action still counts for a download with another.</summary>
+    private readonly System.Net.CookieContainer _cookies = new();
     private HttpClient? _httpNoRedirects;
 
-    public static HttpClient CreateHttpClient(bool followRedirects = true)
+    public static HttpClient CreateHttpClient(bool followRedirects = true, System.Net.CookieContainer? cookies = null)
     {
-        var c = new HttpClient(new SocketsHttpHandler { AutomaticDecompression = System.Net.DecompressionMethods.All, AllowAutoRedirect = followRedirects })
+        var c = new HttpClient(new SocketsHttpHandler { AutomaticDecompression = System.Net.DecompressionMethods.All, AllowAutoRedirect = followRedirects, CookieContainer = cookies ?? new() })
         { Timeout = TimeSpan.FromSeconds(100) };
         c.DefaultRequestHeaders.UserAgent.ParseAdd("AutomationPortal/1.0");
         return c;
