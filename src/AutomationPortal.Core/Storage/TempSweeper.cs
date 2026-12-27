@@ -19,7 +19,7 @@ public static class TempSweeper
                     {
                         // "clipboard" and "trigger-samples" are long-lived folders: sweep their old files, keep the folder.
                         if (IsSharedFolder(entry)) { if (!IsLink(entry)) removed += SweepFiles(entry, cutoff); }
-                        else if (Directory.GetLastWriteTimeUtc(entry) < cutoff && !HasNewer(entry, cutoff)) { Directory.Delete(entry, true); removed++; }
+                        else if (!IsLink(entry) && Directory.GetLastWriteTimeUtc(entry) < cutoff && !HasNewer(entry, cutoff)) { Directory.Delete(entry, true); removed++; }
                     }
                     else if (File.GetLastWriteTimeUtc(entry) < cutoff) { File.Delete(entry); removed++; }
                 }
