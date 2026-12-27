@@ -11,7 +11,6 @@ namespace AutomationPortal.Editor;
 /// <summary>"Describe it", "Describe a change", the note above the steps, and recording a macro into the shortcut.</summary>
 internal sealed partial class ShortcutEditorWindow
 {
-    private CancellationTokenSource? _describeCts;
     private bool _recording;
 
     private sealed record NoteSpec(SymbolRegular Icon, string Headline, string? Detail, IReadOnlyList<(string Text, string BrushKey)> Extras,

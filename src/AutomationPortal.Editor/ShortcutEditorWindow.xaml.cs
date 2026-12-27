@@ -692,7 +692,6 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
             if (_vm.HasUnkeptDraft) _vm.DiscardDraft();
             _vm.Stop();
             _vm.SaveNow();
-            _describeCts?.Cancel();
             UnwireHandlers();
             _vm.Detach();
             return;
@@ -706,7 +705,6 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
                 Strings.Get("ShortcutEditorWindow_CloseAndLoseThem"), Strings.Get("ShortcutEditorWindow_KeepEditing"), danger: true);
             if (answer != DialogChoice.Primary) { e.Cancel = true; return; }
         }
-        _describeCts?.Cancel();
         UnwireHandlers();
         _vm.Detach();
     }
