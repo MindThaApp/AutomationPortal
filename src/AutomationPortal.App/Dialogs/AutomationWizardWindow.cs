@@ -34,7 +34,8 @@ public sealed class AutomationWizardWindow : FluentWindow
 
     private readonly ContentControl _body = new();
     private readonly ContentControl _sentenceHost = new();
-    private readonly System.Windows.Controls.TextBlock _sentenceText;
+    private readonly System.Windows.Controls.RichTextBox _sentenceText;
+    private readonly System.Windows.Documents.Paragraph _sentenceParagraph = new() { Margin = new Thickness(0) };
     private readonly System.Windows.Controls.TextBox _message;
     private readonly Wpf.Ui.Controls.Button _turnOn;
     private string _category = "";
@@ -99,8 +100,22 @@ public sealed class AutomationWizardWindow : FluentWindow
         if (_host.Library.All.Count == 0) _state.CreateNewShortcut = true;
         else if (editing is null && _state.ExistingShortcutId is null && _host.Library.All.Count == 1) _state.ExistingShortcutId = _host.Library.All[0].Id;
 
-        _sentenceText = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 17, Margin = new Thickness(0, 0, 0, 4) };
-        _sentenceText.SetResourceReference(TextBlock.ForegroundProperty, "DsTextPrimaryBrush");
+        _sentenceText = new System.Windows.Controls.RichTextBox
+        {
+            Style = null,
+            FocusVisualStyle = null,
+            IsReadOnly = true,
+            IsTabStop = false,
+            BorderThickness = new Thickness(0),
+            Background = Brushes.Transparent,
+            Padding = new Thickness(0),
+            FontSize = 17,
+            Margin = new Thickness(0, 0, 0, 4),
+            VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Document = new System.Windows.Documents.FlowDocument(_sentenceParagraph) { PagePadding = new Thickness(0) },
+        };
+        _sentenceText.SetResourceReference(Control.ForegroundProperty, "DsTextPrimaryBrush");
         _sentenceHost.Content = _sentenceText;
 
         Title = editing is null ? Strings.Get("AutomationWizardWindow_NewAutomation") : Strings.Get("AutomationWizardWindow_EditAutomation");
@@ -272,7 +287,7 @@ public sealed class AutomationWizardWindow : FluentWindow
 
     private void RefreshSentence()
     {
-        _sentenceText.Inlines.Clear();
+        _sentenceParagraph.Inlines.Clear();
         string whenText = "";
         if (_state.TriggerId is { } id) whenText = WhenSummary.Text(id, _state.TriggerValues, _host.Triggers);
         var runText = _state.CreateNewShortcut
@@ -284,11 +299,11 @@ public sealed class AutomationWizardWindow : FluentWindow
             var run = new System.Windows.Documents.Run(empty ? placeholder : text) { FontWeight = FontWeights.SemiBold };
             if (empty) run.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "DsTextTertiaryBrush");
             else run.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "DsAccentTextBrush");
-            _sentenceText.Inlines.Add(run);
+            _sentenceParagraph.Inlines.Add(run);
         }
-        _sentenceText.Inlines.Add(new System.Windows.Documents.Run("When: "));
+        _sentenceParagraph.Inlines.Add(new System.Windows.Documents.Run("When: "));
         Token(whenText, "choose what starts it");
-        _sentenceText.Inlines.Add(new System.Windows.Documents.Run(",  run: "));
+        _sentenceParagraph.Inlines.Add(new System.Windows.Documents.Run(",  run: "));
         Token(runText, "choose a shortcut");
     }
 
