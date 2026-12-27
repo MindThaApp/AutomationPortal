@@ -57,7 +57,7 @@ public class ExternalRunRequestTests
             return Task.FromResult<RunResult?>(new RunResult { ShortcutId = s.Id, ShortcutName = s.Name, Status = RunStatus.Succeeded, Output = ContentValue.Text("ok") });
         })
         {
-            Actions = Registry,
+            Actions = Registry, ClientProgram = _ => "package:Files",
             Consent = withConsent ? new CallerConsent(Settings, (p, ct) => { lock (Asked) Asked.Add(p); return Answer(p, ct); }, TimeSpan.FromSeconds(5)) : null,
             LogRequest = e => { lock (Log) Log.Add(e); },
         };
@@ -76,7 +76,7 @@ public class ExternalRunRequestTests
     }
 
     internal static PipeRequest Run(string name, CallerInfo? caller = null, bool json = false, string? source = "cli", params string[] files) =>
-        new() { Kind = "run", Name = name, Wait = true, Json = json, Source = source, Caller = caller, Files = files };
+        new() { Kind = "run", Name = name, Wait = true, Json = json, Source = source, Caller = caller, Files = files, ClientProcessId = 7 };
 
     internal static readonly CallerInfo Ai = new() { App = "AI Portal", Kind = "ai" };
 

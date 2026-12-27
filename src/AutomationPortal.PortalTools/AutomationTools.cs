@@ -29,7 +29,7 @@ public static class AutomationTools
     public static string PipeName(string? userSid = null) => PipeNames.For(AppId, userSid);
 
     /// <summary>
-    /// The only caller allowed: AI Portal from the Store (its package family name), or a portable AIPortal.exe that has
+    /// The only caller allowed: AI Portal from the Store (its package family name), or a signed portable AIPortal.exe that has
     /// its portable.flag marker beside it. Anything else is refused by the pipe server.
     /// </summary>
     public static IdentityPolicy CallerPolicy { get; } = new("AI Portal", ["34458MindtheApp.AIPortal_24e29cj9741rt"], "AIPortal.exe", "portable.flag");

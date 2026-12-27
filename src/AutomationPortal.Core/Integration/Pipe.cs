@@ -89,6 +89,31 @@ public static class PipeClients
         finally { CloseHandle(handle); }
     }
 
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern int GetPackageFamilyName(IntPtr process, ref uint length, StringBuilder? name);
+
+    /// <summary>
+    /// What the process is: "package:" and the family name of a Store app (the same after an update), else the full path of its
+    /// program file; null when neither can be read.
+    /// </summary>
+    public static string? ProgramOf(int processId)
+    {
+        if (processId <= 0 || !OperatingSystem.IsWindows()) return null;
+        const int noPackage = 15700, tooSmall = 122;
+        var handle = OpenProcess(QueryLimitedInformation, false, (uint)processId);
+        if (handle == IntPtr.Zero) return null;
+        try
+        {
+            uint length = 0;
+            var rc = GetPackageFamilyName(handle, ref length, null);
+            if (rc == noPackage) return ImagePathOf(processId);
+            if (rc != tooSmall || length is 0 or > 1024) return null;
+            var name = new StringBuilder((int)length);
+            return GetPackageFamilyName(handle, ref length, name) == 0 && name.Length > 0 ? "package:" + name : null;
+        }
+        finally { CloseHandle(handle); }
+    }
+
     [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
     private static extern IntPtr CreateToolhelp32Snapshot(uint flags, uint processId);
 

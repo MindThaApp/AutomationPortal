@@ -57,6 +57,14 @@ public sealed class AutomationToolProviderTests
     }
 
     [Fact]
+    public void A_program_that_only_has_the_name_and_marker_of_the_portable_app_is_refused()
+    {
+        string? Check(bool signed) => PeerVerifier.Evaluate(new PeerIdentity(1, "me", null, "/x/AIPortal.exe", AuthenticodeTrusted: signed), AutomationTools.CallerPolicy, "me", _ => true);
+        Assert.Equal(PeerRejection.UntrustedSignature, Check(signed: false));
+        Assert.Null(Check(signed: true));
+    }
+
+    [Fact]
     public void Pipe_name_and_caller_policy_name_AI_Portal_only()
     {
         Assert.StartsWith("PortalTools.2.automation.", AutomationTools.PipeName("S-1-5-21-1"));

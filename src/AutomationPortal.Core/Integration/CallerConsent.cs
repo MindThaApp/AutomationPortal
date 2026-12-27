@@ -56,6 +56,9 @@ public sealed record CallerPrompt(string CallerId, string ShortcutName, IReadOnl
     /// <summary>The request came through ap.exe, which any program can start with any caller id: "Don't ask again" given earlier doesn't count.</summary>
     public bool IgnoreAlwaysAllow { get; init; }
 
+    /// <summary>The program that asked, as Windows reports it (<see cref="PipeClients.ProgramOf"/>): "Don't ask again" holds for this program only.</summary>
+    public string? Program { get; init; }
+
     /// <summary>What the shortcut does to files, for the badge.</summary>
     public ShortcutEffect Effect { get; init; }
 
@@ -187,7 +190,8 @@ public sealed class CallerConsent
     public bool IsAlwaysAllowed(CallerPrompt prompt) =>
         !prompt.IsAi && !prompt.IgnoreAlwaysAllow && (IsAlwaysAllowed(prompt.CallerId)
         || prompt.ShortcutId is { } id && _settings.Current.AllowedCallerShortcuts?.Contains(PairKey(prompt.CallerId, id), StringComparer.Ordinal) == true
-           && LinkPolicy.SameSteps(_settings.Current, PairKey(prompt.CallerId, id), prompt.StepsHash));
+           && LinkPolicy.SameSteps(_settings.Current, PairKey(prompt.CallerId, id), prompt.StepsHash)
+           && string.Equals(_settings.Current.AllowedCallerPrograms?.GetValueOrDefault(PairKey(prompt.CallerId, id)), prompt.Program, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
     /// Earlier versions could allow a caller for every shortcut, including ones made later. Turns each such caller into one
@@ -274,7 +278,7 @@ public sealed class CallerConsent
                 case CallerDecision.AlwaysAllow when prompt.IsAi || !prompt.CanRemember:
                     return CallerVerdict.Allowed;
                 case CallerDecision.AlwaysAllow:
-                    if (prompt.ShortcutId is { } sid) Allow(prompt.CallerId, sid, prompt.StepsHash);
+                    if (prompt.ShortcutId is { } sid) Allow(prompt.CallerId, sid, prompt.StepsHash, prompt.Program);
                     else Allow(prompt.CallerId);
                     return CallerVerdict.Allowed;
                 case CallerDecision.AllowOnce:
@@ -293,8 +297,8 @@ public sealed class CallerConsent
         _settings.Update(s => { s.AllowedCallers ??= new(); if (!s.AllowedCallers.Contains(callerId, StringComparer.Ordinal)) s.AllowedCallers.Add(callerId); });
     }
 
-    /// <summary>Lets the caller run this one shortcut, with these steps, without asking (once in the list).</summary>
-    public void Allow(string callerId, Guid shortcutId, string? stepsHash = null)
+    /// <summary>Lets the caller, as this program, run this one shortcut, with these steps, without asking (once in the list).</summary>
+    public void Allow(string callerId, Guid shortcutId, string? stepsHash = null, string? program = null)
     {
         if (!Callers.IsValidId(callerId)) return;
         var key = PairKey(callerId, shortcutId);
@@ -304,6 +308,8 @@ public sealed class CallerConsent
             if (!s.AllowedCallerShortcuts.Contains(key, StringComparer.Ordinal)) s.AllowedCallerShortcuts.Add(key);
             s.TrustedStepHashes ??= new();
             if (stepsHash is null) s.TrustedStepHashes.Remove(key); else s.TrustedStepHashes[key] = stepsHash;
+            s.AllowedCallerPrograms ??= new();
+            if (program is null) s.AllowedCallerPrograms.Remove(key); else s.AllowedCallerPrograms[key] = program;
         });
     }
 
@@ -313,6 +319,7 @@ public sealed class CallerConsent
         {
             s.AllowedCallerShortcuts?.RemoveAll(x => string.Equals(x, key, StringComparison.Ordinal));
             s.TrustedStepHashes?.Remove(key);
+            s.AllowedCallerPrograms?.Remove(key);
         });
 
     /// <summary>Takes the caller off the always-allowed list.</summary>

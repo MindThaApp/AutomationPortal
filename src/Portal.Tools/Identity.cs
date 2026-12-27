@@ -15,7 +15,8 @@ public sealed record IdentityPolicy(
     string DisplayName,
     IReadOnlyList<string> PackageFamilyNames,
     string? PortableExeName = null,
-    string? PortableMarker = null)
+    string? PortableMarker = null,
+    bool RequireAuthenticode = true)
 {
     public bool MatchesExe(string fileName)
     {
@@ -30,14 +31,21 @@ public sealed record IdentityPolicy(
     }
 
     /// <summary>Accepts any process of the current user. Only for development overrides.</summary>
-    public static IdentityPolicy SameUserOnly(string displayName) => new(displayName, [], null) { AnyProcessOfUser = true };
+    public static IdentityPolicy SameUserOnly(string displayName) => new(displayName, [], null, RequireAuthenticode: false) { AnyProcessOfUser = true };
 
     public bool AnyProcessOfUser { get; init; }
 }
 
 /// <summary>Facts about a peer process, read while its handle was held open.</summary>
 /// <param name="Sandboxed">Below medium integrity, an AppContainer token, or unreadable: never trusted.</param>
-public sealed record PeerIdentity(int ProcessId, string? UserSid, string? PackageFamilyName, string? ImagePath, bool Sandboxed = false);
+/// <param name="AuthenticodeTrusted">True when the executable has a valid OS-trusted Authenticode signature.</param>
+public sealed record PeerIdentity(
+    int ProcessId,
+    string? UserSid,
+    string? PackageFamilyName,
+    string? ImagePath,
+    bool Sandboxed = false,
+    bool AuthenticodeTrusted = false);
 
 public static class PeerRejection
 {
@@ -48,6 +56,7 @@ public static class PeerRejection
     public const string Gone = "gone";
     public const string Sandboxed = "sandboxed";
     public const string WrongSession = "wrong_session";
+    public const string UntrustedSignature = "untrusted_signature";
 }
 
 public sealed class PeerRejectedException(string reason, string appName)
@@ -75,7 +84,9 @@ public static class PeerVerifier
         if (policy.PortableExeName is null || policy.PortableMarker is null || string.IsNullOrEmpty(peer.ImagePath)) return PeerRejection.NotPortable;
         if (!policy.MatchesExe(Path.GetFileName(peer.ImagePath))) return PeerRejection.UnknownApp;
         var folder = Path.GetDirectoryName(peer.ImagePath);
-        return folder is not null && fileExists(Path.Combine(folder, policy.PortableMarker)) ? null : PeerRejection.NotPortable;
+        if (folder is null || !fileExists(Path.Combine(folder, policy.PortableMarker))) return PeerRejection.NotPortable;
+        if (policy.RequireAuthenticode && !peer.AuthenticodeTrusted) return PeerRejection.UntrustedSignature;
+        return null;
     }
 }
 
@@ -98,7 +109,16 @@ public static partial class ProcessIdentityVerifier
     {
         using var process = Native.OpenProcess(Native.ProcessQueryLimitedInformation, false, (uint)pid);
         if (process.IsInvalid) throw new PeerRejectedException(PeerRejection.Gone, policy.DisplayName);
-        var identity = new PeerIdentity(pid, ReadUserSid(process), ReadPackageFamilyName(process), ReadImagePath(process), IsSandboxed(process));
+        var userSid = ReadUserSid(process);
+        var packageFamilyName = ReadPackageFamilyName(process);
+        var imagePath = ReadImagePath(process);
+        var sandboxed = IsSandboxed(process);
+        var authenticodeTrusted = string.IsNullOrEmpty(packageFamilyName)
+            && !policy.AnyProcessOfUser
+            && policy.RequireAuthenticode
+            && !string.IsNullOrEmpty(imagePath)
+            && VerifyAuthenticodeSignature(imagePath);
+        var identity = new PeerIdentity(pid, userSid, packageFamilyName, imagePath, sandboxed, authenticodeTrusted);
         if (!Native.GetExitCodeProcess(process, out var code) || code != Native.StillActive || (requeryPid is not null && requeryPid() != pid))
             throw new PeerRejectedException(PeerRejection.Gone, policy.DisplayName);
         if (!Native.ProcessIdToSessionId((uint)pid, out var peerSession) || peerSession != CurrentSessionId)
@@ -106,6 +126,55 @@ public static partial class ProcessIdentityVerifier
         if (PeerVerifier.Evaluate(identity, policy, CurrentUserSid, File.Exists) is { } reason)
             throw new PeerRejectedException(reason, policy.DisplayName);
         return identity;
+    }
+
+    /// <summary>Verifies that <paramref name="filePath"/> carries an OS-trusted Authenticode signature without network fetches.</summary>
+    public static unsafe bool VerifyAuthenticodeSignature(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+            return false;
+
+        var actionId = Native.WinTrustActionGenericVerifyV2;
+        fixed (char* pathPtr = filePath)
+        {
+            var fileInfo = new Native.WinTrustFileInfo
+            {
+                CbStruct = (uint)sizeof(Native.WinTrustFileInfo),
+                PcwszFilePath = pathPtr,
+                HFile = IntPtr.Zero,
+                PgKnownSubject = IntPtr.Zero,
+            };
+
+            var data = new Native.WinTrustData
+            {
+                CbStruct = (uint)sizeof(Native.WinTrustData),
+                PPolicyCallbackData = IntPtr.Zero,
+                PSIPClientData = IntPtr.Zero,
+                DwUIChoice = Native.WtdUiNone,
+                FdwRevocationChecks = Native.WtdRevokeNone,
+                DwUnionChoice = Native.WtdChoiceFile,
+                PFile = &fileInfo,
+                DwStateAction = Native.WtdStateActionVerify,
+                HWvtStateData = IntPtr.Zero,
+                PwszUrlReference = IntPtr.Zero,
+                DwProvFlags = Native.WtdCacheOnlyUrlRetrieval,
+                DwUIContext = 0,
+                PSignatureSettings = IntPtr.Zero,
+            };
+
+            try
+            {
+                return Native.WinVerifyTrust(Native.InvalidHandleValue, ref actionId, ref data) == 0;
+            }
+            finally
+            {
+                if (data.HWvtStateData != IntPtr.Zero)
+                {
+                    data.DwStateAction = Native.WtdStateActionClose;
+                    _ = Native.WinVerifyTrust(Native.InvalidHandleValue, ref actionId, ref data);
+                }
+            }
+        }
     }
 
     internal static string? ReadUserSid(SafeProcessHandle process)
@@ -215,5 +284,44 @@ public static partial class ProcessIdentityVerifier
         [LibraryImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static partial bool ProcessIdToSessionId(uint pid, out uint sessionId);
+
+        public static readonly IntPtr InvalidHandleValue = new(-1);
+        public static readonly Guid WinTrustActionGenericVerifyV2 = new("00AAC56B-CD44-11d0-8CC2-00C04FC295EE");
+        public const uint WtdUiNone = 2;
+        public const uint WtdRevokeNone = 0;
+        public const uint WtdChoiceFile = 1;
+        public const uint WtdStateActionVerify = 1;
+        public const uint WtdStateActionClose = 2;
+        public const uint WtdCacheOnlyUrlRetrieval = 0x00001000;
+
+        [StructLayout(LayoutKind.Sequential)]
+        public unsafe struct WinTrustFileInfo
+        {
+            public uint CbStruct;
+            public char* PcwszFilePath;
+            public IntPtr HFile;
+            public IntPtr PgKnownSubject;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public unsafe struct WinTrustData
+        {
+            public uint CbStruct;
+            public IntPtr PPolicyCallbackData;
+            public IntPtr PSIPClientData;
+            public uint DwUIChoice;
+            public uint FdwRevocationChecks;
+            public uint DwUnionChoice;
+            public WinTrustFileInfo* PFile;
+            public uint DwStateAction;
+            public IntPtr HWvtStateData;
+            public IntPtr PwszUrlReference;
+            public uint DwProvFlags;
+            public uint DwUIContext;
+            public IntPtr PSignatureSettings;
+        }
+
+        [LibraryImport("wintrust.dll")]
+        public static partial int WinVerifyTrust(IntPtr hwnd, ref Guid pgActionId, ref WinTrustData pWvtData);
     }
 }

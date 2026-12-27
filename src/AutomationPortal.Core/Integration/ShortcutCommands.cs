@@ -294,6 +294,9 @@ public sealed class ShortcutCommands
     /// <summary>The program file of a pipe client (by process id), or null. Replaceable for tests.</summary>
     public Func<int, string?> ClientImagePath { get; init; } = PipeClients.ImagePathOf;
 
+    /// <summary>What a pipe client is (by process id): its Store package or its program file, or null. Replaceable for tests.</summary>
+    public Func<int, string?> ClientProgram { get; init; } = PipeClients.ProgramOf;
+
     /// <summary>
     /// True when the request came through ap.exe: its source is "cli" (what ap sends unless told otherwise), or the pipe client's
     /// program is called ap.exe. Any program can start ap.exe with any --from, so earlier "Don't ask again" answers don't count.
@@ -319,13 +322,15 @@ public sealed class ShortcutCommands
             var isAi = r.Caller?.IsAi == true;
             var validId = Callers.IsValidId(r.Source);
             var viaAp = CameThroughAp(r);
+            var program = r.ClientProcessId > 0 ? ClientProgram(r.ClientProcessId) : null;
             var prompt = new CallerPrompt(validId ? r.Source! : "", shortcut.Name, r.Files, !string.IsNullOrEmpty(r.Input))
             {
                 ShortcutId = shortcut.Id, StepsHash = LinkPolicy.StepsHash(shortcut), ChangesFiles = ChangesFiles?.Invoke(shortcut) == true, ControlsApps = ControlsApps?.Invoke(shortcut) == true,
                 DisplayName = r.Caller?.SafeAppName, IsAi = isAi, Effect = effect,
                 // "Don't ask again" only for a caller id whose request doesn't name some other app, and never through ap.exe.
-                CanRemember = validId && !isAi && !viaAp && Callers.NameMatches(r.Source, r.Caller?.SafeAppName),
-                IgnoreAlwaysAllow = viaAp,
+                CanRemember = validId && !isAi && !viaAp && program is not null && Callers.NameMatches(r.Source, r.Caller?.SafeAppName),
+                IgnoreAlwaysAllow = viaAp || program is null,
+                Program = program,
                 PreviewText = DryRun(shortcut, r.Input, r.Files).Describe(), InputText = WithoutFormatCharacters(r.Input),
                 RateKey = RateKeyOf(r),
             };

@@ -182,6 +182,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         last.LinkTrustedShortcutIds = new();
         last.AllowedCallers = new();
         last.AllowedCallerShortcuts = new();
+        last.AllowedCallerPrograms = new();
         last.FileNotice = SettingsFileNotice.FromBackup;
         last.LibraryUnknown = SettingsLoadProblem.Damaged;
         last.SettingsVersion = AppSettings.CurrentVersion;   // a newer one stays in the .bak, which is never replaced; what is saved from here is this version's

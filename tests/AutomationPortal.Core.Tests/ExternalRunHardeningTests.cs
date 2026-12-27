@@ -176,9 +176,10 @@ public class ExternalRunHardeningTests
         var tidy = rig.Add("Tidy", "test.change");
         rig.Settings.Current.AllowedCallerShortcuts = new() { CallerConsent.PairKey("filesportal", tidy.Id) };
         rig.Settings.Current.TrustedStepHashes = new() { [CallerConsent.PairKey("filesportal", tidy.Id)] = LinkPolicy.StepsHash(tidy) };
+        rig.Settings.Current.AllowedCallerPrograms = new() { [CallerConsent.PairKey("filesportal", tidy.Id)] = "package:Files" };
         var cmds = new ShortcutCommands(rig.Library, (s, _, _, _) => Task.FromResult<RunResult?>(new RunResult { Status = RunStatus.Succeeded }))
         {
-            Actions = Registry, ClientImagePath = pid => pid == 42 ? @"C:\Program Files\AutomationPortal\ap.exe" : @"C:\Program Files\FilesPortal\FilesPortal.exe",
+            Actions = Registry, ClientProgram = _ => "package:Files", ClientImagePath = pid => pid == 42 ? @"C:\Program Files\AutomationPortal\ap.exe" : @"C:\Program Files\FilesPortal\FilesPortal.exe",
             Consent = new CallerConsent(rig.Settings, (p, _) => { rig.Asked.Add(p); return Task.FromResult(CallerDecision.AlwaysAllow); }),
         };
 
@@ -192,6 +193,33 @@ public class ExternalRunHardeningTests
         Assert.Equal(2, rig.Asked.Count);
         Assert.All(rig.Asked, p => { Assert.True(p.IgnoreAlwaysAllow); Assert.False(p.CanRemember); });
         Assert.Single(rig.Settings.Current.AllowedCallerShortcuts!);
+    }
+
+    [Fact]
+    public async Task Dont_ask_again_holds_only_for_the_program_it_was_given_to()
+    {
+        var rig = new Rig();
+        rig.Add("Tidy", "test.change");
+        var cmds = new ShortcutCommands(rig.Library, (_, _, _, _) => Task.FromResult<RunResult?>(new RunResult { Status = RunStatus.Succeeded }))
+        {
+            Actions = Registry, ClientImagePath = _ => null, ClientProgram = pid => pid switch { 7 => "package:Files", 8 => @"C:\Temp\other.exe", _ => null },
+            Consent = new CallerConsent(rig.Settings, (p, _) => { rig.Asked.Add(p); return Task.FromResult(p.Program == "package:Files" ? CallerDecision.AlwaysAllow : CallerDecision.DontRun); }),
+        };
+        async Task<int> Ask(int pid) => (await cmds.ExecuteAsync(new PipeRequest { Kind = "run", Name = "Tidy", Wait = true, Source = "filesportal", Ask = true, ClientProcessId = pid }, default)).ExitCode;
+
+        Assert.Equal(CliExit.Ok, await Ask(7));
+        Assert.Equal(CliExit.Ok, await Ask(7));
+        Assert.Single(rig.Asked);
+        Assert.Equal(CliExit.Declined, await Ask(8));    // another program that gives the same name
+        Assert.Equal(CliExit.Declined, await Ask(9));    // one that can't be read
+        Assert.Equal(CliExit.Declined, await Ask(0));
+        Assert.Equal(4, rig.Asked.Count);
+        Assert.False(rig.Asked[3].CanRemember);
+
+        // An answer from an earlier version names no program, so it is asked once more.
+        rig.Settings.Current.AllowedCallerPrograms = new();
+        await Ask(7);
+        Assert.Equal(5, rig.Asked.Count);
     }
 
     [Fact]

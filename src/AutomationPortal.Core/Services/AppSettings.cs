@@ -191,6 +191,8 @@ public sealed class AppSettings
     /// trusted. When the steps change, the trust no longer applies and the user is asked again.
     /// </summary>
     public Dictionary<string, string> TrustedStepHashes { get; set; } = new();
+    /// <summary>The program each entry of <see cref="AllowedCallerShortcuts"/> was given to. An entry without one is asked again.</summary>
+    public Dictionary<string, string> AllowedCallerPrograms { get; set; } = new();
     // Automations
     public bool AutomationsPaused { get; set; }
     /// <summary>When a timed pause ends. Null means paused until the user resumes.</summary>
