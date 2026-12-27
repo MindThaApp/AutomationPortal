@@ -20,8 +20,9 @@ public sealed class PlanSettingsPanel : Border
     private readonly TextBlock _overCap;
     private readonly WrapPanel _offers = new();
     private readonly Wpf.Ui.Controls.Button _restore;
-    private readonly Wpf.Ui.Controls.InfoBar _catalogBanner;
-    private readonly TextBlock _status;
+    private readonly Border _catalogBanner;
+    private readonly System.Windows.Controls.TextBox _catalogBannerText;
+    private readonly System.Windows.Controls.TextBox _status;
     private PlanSettingsPhase _activityPhase = PlanSettingsPhase.Idle;
     private string? _statusMessage;
 
@@ -63,18 +64,44 @@ public sealed class PlanSettingsPanel : Border
         _restore.Click += async (_, _) => await RestoreAsync();
         stack.Children.Add(_restore);
 
-        _catalogBanner = new Wpf.Ui.Controls.InfoBar
+        _catalogBannerText = Ui.SelectableText("", size: 13);
+        _catalogBannerText.VerticalAlignment = VerticalAlignment.Center;
+        AutomationProperties.SetLiveSetting(_catalogBannerText, System.Windows.Automation.AutomationLiveSetting.Polite);
+        _catalogBanner = new Border
         {
-            Severity = InfoBarSeverity.Informational,
-            IsClosable = true,
-            IsOpen = false,
+            Padding = new Thickness(12, 8, 8, 8),
+            CornerRadius = AutomationPortal.Editor.Radius.Card,
+            BorderThickness = new Thickness(1),
             Visibility = Visibility.Collapsed,
             Margin = new Thickness(0, 6, 0, 0),
         };
-        AutomationProperties.SetLiveSetting(_catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
+        _catalogBanner.SetResourceReference(Border.BackgroundProperty, "DsCardBrush");
+        _catalogBanner.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
+        var bannerGrid = new Grid();
+        bannerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        bannerGrid.ColumnDefinitions.Add(new ColumnDefinition());
+        bannerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var bannerIcon = new SymbolIcon(SymbolRegular.Info24) { FontSize = 18, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
+        bannerIcon.SetResourceReference(Control.ForegroundProperty, "DsAccentTextBrush");
+        bannerGrid.Children.Add(bannerIcon);
+        Grid.SetColumn(_catalogBannerText, 1);
+        bannerGrid.Children.Add(_catalogBannerText);
+        var bannerClose = new Wpf.Ui.Controls.Button
+        {
+            Appearance = ControlAppearance.Transparent,
+            Icon = new SymbolIcon(SymbolRegular.Dismiss16),
+            Margin = new Thickness(6, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = Strings.Get("AutomationsPage_Dismiss_Tip"),
+        };
+        AutomationProperties.SetName(bannerClose, Strings.Get("AutomationsPage_Dismiss_Name"));
+        bannerClose.Click += (_, _) => _catalogBanner.Visibility = Visibility.Collapsed;
+        Grid.SetColumn(bannerClose, 2);
+        bannerGrid.Children.Add(bannerClose);
+        _catalogBanner.Child = bannerGrid;
         stack.Children.Add(_catalogBanner);
 
-        _status = Ui.Text("", secondary: true, size: 13);
+        _status = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush");
         _status.Visibility = Visibility.Collapsed;
         AutomationProperties.SetLiveSetting(_status, System.Windows.Automation.AutomationLiveSetting.Polite);
         stack.Children.Add(_status);
@@ -176,13 +203,11 @@ public sealed class PlanSettingsPanel : Border
         {
             _status.Text = "";
             _status.Visibility = Visibility.Collapsed;
-            _catalogBanner.Message = Strings.Get("Plan_CatalogUnavailable");
+            _catalogBannerText.Text = Strings.Get("Plan_CatalogUnavailable");
             _catalogBanner.Visibility = Visibility.Visible;
-            _catalogBanner.IsOpen = true;
         }
         else
         {
-            _catalogBanner.IsOpen = false;
             _catalogBanner.Visibility = Visibility.Collapsed;
             var statusLine = busyTip ?? state.StatusMessage ?? "";
             _status.Text = statusLine;

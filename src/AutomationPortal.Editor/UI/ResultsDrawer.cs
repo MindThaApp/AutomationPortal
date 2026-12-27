@@ -258,12 +258,14 @@ internal sealed class ResultsDrawer : Border
                 banner.SetResourceReference(Border.BackgroundProperty, Ui.CardFill);
                 banner.SetResourceReference(Border.BorderBrushProperty, "DsAccentBrush");
                 var bs = new StackPanel();
-                bs.Children.Add(Ui.Text(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5, FontWeights.SemiBold, wrap: true));
+                var dryHead = Ui.SelectableText(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5);
+                dryHead.FontWeight = FontWeights.SemiBold;
+                bs.Children.Add(dryHead);
                 if (r.DryRunPlan is { } plan)
                 {
-                    bs.Children.Add(Ui.Text(plan.Summary(), Ui.Secondary, 13, wrap: true));
+                    bs.Children.Add(Ui.SelectableText(plan.Summary(), Ui.Secondary, 13));
                     foreach (var c in plan.Changes.Where(c => c.ChangesFiles).Take(20))
-                        bs.Children.Add(Ui.Text("• " + c.Describe(), Ui.Primary, 12.5, wrap: true));
+                        bs.Children.Add(Ui.SelectableText("• " + c.Describe(), Ui.Primary, 12.5));
                 }
                 banner.Child = bs;
                 stack.Children.Add(banner);
@@ -293,7 +295,7 @@ internal sealed class ResultsDrawer : Border
                 stack.Children.Add(ContentView.Build(r.Output));
             }
             else if (r.Status != RunStatus.Failed && !r.IsDryRun)
-                stack.Children.Add(Ui.Text(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5, wrap: true));
+                stack.Children.Add(Ui.SelectableText(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5));
         }
         _content.Content = stack;
     }

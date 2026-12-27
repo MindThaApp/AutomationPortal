@@ -18,7 +18,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{local:Str GalleryPage_Gallery}" Style="{StaticResource PageTitle}" />
-                <TextBlock x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{StaticResource SecondaryText}" Margin="2,2,0,0" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+                <TextBox x:Name="StatusText" Text="{local:Str GalleryPage_ReadyMadeShortcutsAdd}" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" Margin="2,2,0,0" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                 <TextBox x:Name="ReadProblems" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" Margin="2,4,0,0" MaxHeight="72" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str GalleryPage_ReadProblems_Name}" Visibility="Collapsed" />
             </StackPanel>
             <ui:Button x:Name="PrimaryActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Appearance="Primary" Visibility="Collapsed" VerticalAlignment="Center" Margin="12,0,0,0" Click="OnPrimaryAction" />

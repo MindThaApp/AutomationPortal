@@ -32,22 +32,48 @@ public static class UpgradeDialog
         string? feedbackMessage = null;
 
         var body = new StackPanel();
-        var bodyText = Ui.Text(initialState.BodyMessage, size: 14);
+        var bodyText = Ui.SelectableText(initialState.BodyMessage, size: 14);
         body.Children.Add(bodyText);
 
         var offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(offers);
-        var catalogBanner = new Wpf.Ui.Controls.InfoBar
+        var catalogBannerText = Ui.SelectableText("", size: 13);
+        catalogBannerText.VerticalAlignment = VerticalAlignment.Center;
+        AutomationProperties.SetLiveSetting(catalogBannerText, System.Windows.Automation.AutomationLiveSetting.Polite);
+        var catalogBanner = new Border
         {
-            Severity = InfoBarSeverity.Informational,
-            IsClosable = true,
-            IsOpen = false,
+            Padding = new Thickness(12, 8, 8, 8),
+            CornerRadius = AutomationPortal.Editor.Radius.Card,
+            BorderThickness = new Thickness(1),
             Visibility = Visibility.Collapsed,
             Margin = new Thickness(0, 10, 0, 0),
         };
-        AutomationProperties.SetLiveSetting(catalogBanner, System.Windows.Automation.AutomationLiveSetting.Polite);
+        catalogBanner.SetResourceReference(Border.BackgroundProperty, "DsCardBrush");
+        catalogBanner.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
+        var bannerGrid = new Grid();
+        bannerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        bannerGrid.ColumnDefinitions.Add(new ColumnDefinition());
+        bannerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var bannerIcon = new SymbolIcon(SymbolRegular.Info24) { FontSize = 18, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
+        bannerIcon.SetResourceReference(Control.ForegroundProperty, "DsAccentTextBrush");
+        bannerGrid.Children.Add(bannerIcon);
+        Grid.SetColumn(catalogBannerText, 1);
+        bannerGrid.Children.Add(catalogBannerText);
+        var bannerClose = new Wpf.Ui.Controls.Button
+        {
+            Appearance = ControlAppearance.Transparent,
+            Icon = new SymbolIcon(SymbolRegular.Dismiss16),
+            Margin = new Thickness(6, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = Strings.Get("AutomationsPage_Dismiss_Tip"),
+        };
+        AutomationProperties.SetName(bannerClose, Strings.Get("AutomationsPage_Dismiss_Name"));
+        bannerClose.Click += (_, _) => catalogBanner.Visibility = Visibility.Collapsed;
+        Grid.SetColumn(bannerClose, 2);
+        bannerGrid.Children.Add(bannerClose);
+        catalogBanner.Child = bannerGrid;
         body.Children.Add(catalogBanner);
-        var status = Ui.Text("", secondary: true, size: 13);
+        var status = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush");
         status.Margin = new Thickness(0, 10, 0, 0);
         status.Visibility = Visibility.Collapsed;
         AutomationProperties.SetLiveSetting(status, System.Windows.Automation.AutomationLiveSetting.Polite);
@@ -70,9 +96,8 @@ public static class UpgradeDialog
             bodyText.Text = viewState.BodyMessage;
             dlg.SetSecondaryText(viewState.SecondaryButtonText);
 
-            catalogBanner.Message = viewState.CatalogBannerMessage ?? "";
+            catalogBannerText.Text = viewState.CatalogBannerMessage ?? "";
             catalogBanner.Visibility = viewState.ShowCatalogBanner ? Visibility.Visible : Visibility.Collapsed;
-            catalogBanner.IsOpen = viewState.ShowCatalogBanner;
 
             status.Text = viewState.FeedbackLine ?? "";
             status.Visibility = viewState.ShowFeedbackLine ? Visibility.Visible : Visibility.Collapsed;

@@ -11,7 +11,7 @@ public static class AutomationActivityDialog
     public static Task ShowAsync(Window? owner, AutomationActivityLog log, Guid automationId, string title)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(Strings.Get("AutomationActivityDialog_WhatThisAutomationDid"), secondary: true));
+        body.Children.Add(Ui.SelectableText(Strings.Get("AutomationActivityDialog_WhatThisAutomationDid"), brush: "DsTextSecondaryBrush"));
         var list = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
         var scroll = new ScrollViewer { MaxHeight = 420, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = list };
         AutomationProperties.SetName(scroll, "Activity list");
@@ -25,14 +25,14 @@ public static class AutomationActivityDialog
             var entries = log.Get(automationId);
             if (entries.Count == 0)
             {
-                list.Children.Add(Ui.Text(Strings.Get("AutomationActivityDialog_NothingHasHappenedYet"), secondary: true));
+                list.Children.Add(Ui.SelectableText(Strings.Get("AutomationActivityDialog_NothingHasHappenedYet"), brush: "DsTextSecondaryBrush"));
                 return;
             }
             foreach (var e in entries)
             {
                 var row = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
-                row.Children.Add(Ui.Text($"{Label(e.Kind)}  ·  {e.Time.LocalDateTime:G}", secondary: true, size: 12));
-                row.Children.Add(Ui.Text(e.Text, wrap: true));
+                row.Children.Add(Ui.SelectableText($"{Label(e.Kind)}  ·  {e.Time.LocalDateTime:G}", size: 12, brush: "DsTextSecondaryBrush"));
+                row.Children.Add(Ui.SelectableText(e.Text));
                 list.Children.Add(row);
             }
         }

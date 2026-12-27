@@ -248,7 +248,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         head.Children.Add(status);
         var titles = new StackPanel();
         titles.Children.Add(Ui.Text(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
-        var meta = Ui.Text($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", secondary: true, size: 13);
+        var meta = Ui.SelectableText($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", size: 13, brush: "DsTextSecondaryBrush");
         System.Windows.Documents.Typography.SetNumeralAlignment(meta, FontNumeralAlignment.Tabular);
         titles.Children.Add(meta);
         head.Children.Add(titles);
@@ -262,7 +262,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         // Problem
         if (r.Status == RunStatus.Failed && !string.IsNullOrWhiteSpace(r.ErrorMessage))
         {
-            var err = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(r.ErrorMessage!, size: 14) };
+            var err = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.SelectableText(r.ErrorMessage!, size: 14) };
             err.SetResourceReference(Border.BackgroundProperty, "DsCriticalBackgroundBrush");
             DetailsPanel.Children.Add(err);
         }
@@ -438,8 +438,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         text.Children.Add(title);
         if (failedStep && !string.IsNullOrWhiteSpace(s.Error))
         {
-            var e = Ui.Text(s.Error!, size: 13);
-            e.SetResourceReference(TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var e = Ui.SelectableText(s.Error!, size: 13, brush: "DsCriticalBrush");
             text.Children.Add(e);
         }
         else if (!string.IsNullOrWhiteSpace(s.OutputPreview))

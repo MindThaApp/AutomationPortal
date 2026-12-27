@@ -34,7 +34,7 @@ public sealed class AutomationWizardWindow : FluentWindow
 
     private readonly ContentControl _body = new();
     private readonly ContentControl _sentenceHost = new();
-    private readonly TextBlock _message;
+    private readonly System.Windows.Controls.TextBox _message;
     private readonly Wpf.Ui.Controls.Button _turnOn;
     private string _category = "";
     private string _search = "";
@@ -95,8 +95,9 @@ public sealed class AutomationWizardWindow : FluentWindow
         var footer = new Grid { Margin = new Thickness(28, 8, 28, 20) };
         footer.ColumnDefinitions.Add(new ColumnDefinition());
         footer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        _message = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(0, 0, 16, 0) };
-        _message.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
+        _message = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush");
+        _message.VerticalAlignment = VerticalAlignment.Center;
+        _message.Margin = new Thickness(0, 0, 16, 0);
         footer.Children.Add(_message);
         var buttons = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right };
         var cancel = new Wpf.Ui.Controls.Button { Content = "Cancel", MinWidth = 90, IsCancel = true };

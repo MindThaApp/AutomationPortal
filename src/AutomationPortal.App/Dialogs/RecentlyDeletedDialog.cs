@@ -15,7 +15,7 @@ public static class RecentlyDeletedDialog
         var trash = library.RecentlyDeleted;
         var days = RecentlyDeleted.KeepFor.Days;
         var body = new StackPanel();
-        var statusLine = Ui.Text("", secondary: true);
+        var statusLine = Ui.SelectableText("", size: 14, brush: "DsTextSecondaryBrush");
         statusLine.Margin = new Thickness(0, 0, 0, 6);
         body.Children.Add(statusLine);
         body.Children.Add(Ui.Text($"Shortcuts you delete are kept on this PC for {days} days. After that they're removed for good. If your library is synced, other PCs don't have these copies."));

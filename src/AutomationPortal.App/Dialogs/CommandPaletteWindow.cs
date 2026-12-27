@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.Logic;
 using AutomationPortal.Editor;
 using Portal.Shell.Flyouts;
@@ -22,7 +23,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
     private readonly Wpf.Ui.Controls.TextBox _box;
     private readonly ListBox _list;
     private readonly StackPanel _emptyPanel;
-    private readonly TextBlock _empty;
+    private readonly System.Windows.Controls.TextBox _empty;
     private readonly Wpf.Ui.Controls.Button _emptyAction;
     private readonly TranslateTransform _slide;
     private CommandPaletteModel? _state;
@@ -80,8 +81,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         root.Children.Add(_list);
 
         _emptyPanel = new StackPanel { Margin = new Thickness(24, 12, 24, 0), Visibility = Visibility.Collapsed };
-        _empty = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap };
-        _empty.SetResourceReference(TextBlock.ForegroundProperty, "DsTextSecondaryBrush");
+        _empty = Ui.SelectableText("", size: 14, brush: "DsTextSecondaryBrush");
         _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
         _emptyAction.Click += (_, _) =>
         {
@@ -101,8 +101,8 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         Grid.SetRow(_emptyPanel, 2);
         root.Children.Add(_emptyPanel);
 
-        var hint = new TextBlock { Text = Strings.Get("CommandPaletteWindow_EnterRunOrOpen"), FontSize = 13, Margin = new Thickness(18, 8, 18, 12) };
-        hint.SetResourceReference(TextBlock.ForegroundProperty, "DsTextTertiaryBrush");
+        var hint = Ui.SelectableText(Strings.Get("CommandPaletteWindow_EnterRunOrOpen"), size: 13, brush: "DsTextTertiaryBrush");
+        hint.Margin = new Thickness(18, 8, 18, 12);
         Grid.SetRow(hint, 3);
         root.Children.Add(hint);
         _slide = new TranslateTransform();

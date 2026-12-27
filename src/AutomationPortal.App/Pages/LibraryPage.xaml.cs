@@ -535,7 +535,7 @@ public partial class LibraryPage : UserControl, IAppPage
         var s = tile.Shortcut;
         var dontShow = new System.Windows.Controls.CheckBox { Content = Strings.Get("LibraryPage_DontShowThisAgain"), Margin = new Thickness(0, 14, 0, 0) };
         var body = new StackPanel();
-        body.Children.Add(Ui.Text(FileChangeCheck.Message(s.Name, steps, FileChangeCheck.ControlsApps(s, _host.Actions),
+        body.Children.Add(Ui.SelectableText(FileChangeCheck.Message(s.Name, steps, FileChangeCheck.ControlsApps(s, _host.Actions),
             FileChangeCheck.FileChangingSteps(s, _host.Actions).Count > 0)));
         var preview = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
         body.Children.Add(preview);

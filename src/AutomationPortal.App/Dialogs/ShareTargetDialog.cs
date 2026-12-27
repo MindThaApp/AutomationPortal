@@ -53,7 +53,7 @@ public static class ShareTargetDialog
 
         if (state.ShowEmptyMessage && state.EmptyMessage is not null)
         {
-            var empty = Ui.Text(state.EmptyMessage, secondary: true);
+            var empty = Ui.SelectableText(state.EmptyMessage, size: 14, brush: "DsTextSecondaryBrush");
             empty.Margin = new Thickness(0, 12, 0, 0);
             body.Children.Add(empty);
         }

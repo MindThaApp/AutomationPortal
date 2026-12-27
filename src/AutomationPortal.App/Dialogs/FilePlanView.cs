@@ -17,12 +17,12 @@ public static class FilePlanView
         var changes = plan.Changes;
         foreach (var c in changes.Take(MaxLines))
         {
-            var line = Ui.Text(c.Describe(), secondary: !c.ChangesFiles, size: 13);
+            var line = Ui.SelectableText(c.Describe(), size: 13, brush: !c.ChangesFiles ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush");
             line.Margin = new Thickness(0, 0, 0, 4);
             lines.Children.Add(line);
         }
-        if (changes.Count > MaxLines) lines.Children.Add(Ui.Text($"… and {changes.Count - MaxLines} more", secondary: true, size: 13));
-        if (changes.Count == 0) lines.Children.Add(Ui.Text("Nothing would change right now.", secondary: true, size: 13));
+        if (changes.Count > MaxLines) lines.Children.Add(Ui.SelectableText($"… and {changes.Count - MaxLines} more", size: 13, brush: "DsTextSecondaryBrush"));
+        if (changes.Count == 0) lines.Children.Add(Ui.SelectableText("Nothing would change right now.", size: 13, brush: "DsTextSecondaryBrush"));
         var scroll = new ScrollViewer { Content = lines, MaxHeight = maxHeight, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = true };
         AutomationProperties.SetName(scroll, "Planned file changes");
         return new Border
@@ -46,17 +46,18 @@ public static class FilePlanView
     public static async Task<FileChangePlan?> ShowPreviewAsync(Panel host, IShortcutRunner runner, Shortcut shortcut, ContentValue input)
     {
         host.Children.Clear();
-        host.Children.Add(Ui.Text(Strings.Get("FilePlanView_WorkingOutWhatIt"), secondary: true, size: 13));
+        host.Children.Add(Ui.SelectableText(Strings.Get("FilePlanView_WorkingOutWhatIt"), size: 13, brush: "DsTextSecondaryBrush"));
         FileChangePlan plan;
         try { plan = await FilePreview.RunAsync(runner, shortcut, input); }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             host.Children.Clear();
-            host.Children.Add(Ui.Text("Couldn't make the preview: " + ex.Message, size: 13));
+            host.Children.Add(Ui.SelectableText("Couldn't make the preview: " + ex.Message, size: 13));
             return null;
         }
         host.Children.Clear();
-        var summary = Ui.Text(plan.Summary() + " Nothing has been changed.", size: 13, weight: FontWeights.SemiBold);
+        var summary = Ui.SelectableText(plan.Summary() + " Nothing has been changed.", size: 13);
+        summary.FontWeight = FontWeights.SemiBold;
         AutomationProperties.SetLiveSetting(summary, AutomationLiveSetting.Polite);
         host.Children.Add(summary);
         host.Children.Add(Build(plan));

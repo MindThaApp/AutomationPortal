@@ -43,8 +43,8 @@ public static class ImportRestore
         }
 
         var body = new StackPanel();
-        body.Children.Add(Ui.Text("Ticked shortcuts are added next to the ones you have now. A name you already use gets a number, like \"Name (2)\". Nothing is replaced.", secondary: true, size: 13));
-        var statusText = Ui.Text("", secondary: true, size: 12);
+        body.Children.Add(Ui.SelectableText("Ticked shortcuts are added next to the ones you have now. A name you already use gets a number, like \"Name (2)\". Nothing is replaced.", size: 13, brush: "DsTextSecondaryBrush"));
+        var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush");
         statusText.Margin = new Thickness(0, 6, 0, 0);
         body.Children.Add(statusText);
 
