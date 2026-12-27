@@ -819,6 +819,13 @@ public sealed class AiSettingsPanel : UserControl
         handle.ResultText = result;
     }
 
+    /// <summary>True until the box is left. While another window is in front the box has no keyboard focus, but what was typed isn't saved yet.</summary>
+    private static bool IsBeingEdited(FrameworkElement box) =>
+        box.IsKeyboardFocusWithin ||
+        (System.Windows.Input.FocusManager.GetFocusScope(box) is { } scope &&
+         System.Windows.Input.FocusManager.GetFocusedElement(scope) is System.Windows.Media.Visual focused &&
+         (ReferenceEquals(focused, box) || box.IsAncestorOf(focused)));
+
     private void UpdateProviderCard(ProviderCardHandle handle, AiProviderStore store, string defaultId)
     {
         var info = handle.Info;
@@ -851,19 +858,19 @@ public sealed class AiSettingsPanel : UserControl
             handle.RemoveButton.Visibility = store.HasKey(id) ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        if (handle.EndpointBox is not null && !handle.EndpointBox.IsKeyboardFocusWithin)
+        if (handle.EndpointBox is not null && !IsBeingEdited(handle.EndpointBox))
         {
             var endpoint = store.EffectiveEndpoint(id);
             if (handle.EndpointBox.Text != endpoint) handle.EndpointBox.Text = endpoint;
         }
 
-        if (handle.DeploymentBox is not null && !handle.DeploymentBox.IsKeyboardFocusWithin)
+        if (handle.DeploymentBox is not null && !IsBeingEdited(handle.DeploymentBox))
         {
             var deployment = settings.Deployment ?? "";
             if (handle.DeploymentBox.Text != deployment) handle.DeploymentBox.Text = deployment;
         }
 
-        if (handle.ModelCombo is not null && !handle.ModelCombo.IsKeyboardFocusWithin && !handle.ModelCombo.IsDropDownOpen)
+        if (handle.ModelCombo is not null && !IsBeingEdited(handle.ModelCombo) && !handle.ModelCombo.IsDropDownOpen)
         {
             var modelText = settings.Model ?? "";
             if (handle.ModelCombo.Text != modelText) handle.ModelCombo.Text = modelText;
