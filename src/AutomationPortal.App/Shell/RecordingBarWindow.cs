@@ -93,6 +93,7 @@ public sealed class RecordingBarWindow : Window
 
         _tick.Tick += (_, _) => Refresh();
         _tick.Start();
+        AutomationPortal.Editor.Motion.ReducedChanged += OnMotionChanged;
         Closing += (_, _) => TearDownVisuals();
         Closed += (_, _) =>
         {
@@ -118,15 +119,37 @@ public sealed class RecordingBarWindow : Window
     }
 
     private bool? _wasPaused;
+    private bool _tornDown;
+
+    private void OnMotionChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(() =>
+    {
+        if (_tornDown) return;
+        if (AutomationPortal.Editor.Motion.Effective != AutomationPortal.Editor.MotionMode.FollowWindows)
+        {
+            _dot.BeginAnimation(OpacityProperty, null);
+            _dot.Opacity = _session.IsPaused ? 0.4 : 1;
+        }
+        else if (!_session.IsPaused)
+        {
+            StartPulse();
+        }
+    });
 
     private void StartPulse()
     {
-        if (AutomationPortal.Editor.Motion.Reduced) return;
+        if (AutomationPortal.Editor.Motion.Effective != AutomationPortal.Editor.MotionMode.FollowWindows)
+        {
+            _dot.BeginAnimation(OpacityProperty, null);
+            _dot.Opacity = 1;
+            return;
+        }
         AutomationPortal.Editor.Motion.Begin(_dot, OpacityProperty, new DoubleAnimation(1, 0.25, TimeSpan.FromMilliseconds(700)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever });
     }
 
     private void TearDownVisuals()
     {
+        _tornDown = true;
+        AutomationPortal.Editor.Motion.ReducedChanged -= OnMotionChanged;
         _tick.Stop();
         _dot.BeginAnimation(OpacityProperty, null);
         _dot.Opacity = 1;

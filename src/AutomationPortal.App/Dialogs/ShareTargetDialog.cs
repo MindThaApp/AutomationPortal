@@ -61,11 +61,11 @@ public static class ShareTargetDialog
         {
             body.Children.Add(box);
             box.SelectedIndex = 0;
-            // A gentle fade-in, skipped when the system has animations turned off.
-            if (SystemParameters.ClientAreaAnimation)
+            // A gentle fade-in routed through Motion so both Motion.Mode and the Windows setting apply.
+            if (!Motion.Reduced)
             {
                 box.Opacity = 0;
-                box.Loaded += (_, _) => box.BeginAnimation(UIElement.OpacityProperty,
+                box.Loaded += (_, _) => Motion.Begin(box, UIElement.OpacityProperty,
                     new DoubleAnimation(1, TimeSpan.FromMilliseconds(220)) { EasingFunction = Motion.Settle });
             }
         }

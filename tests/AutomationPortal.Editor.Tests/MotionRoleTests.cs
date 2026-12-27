@@ -75,27 +75,27 @@ public class MotionRoleTests
     }
 
     [Fact]
-    public void ReducedMotionMakesSlidesInstantAndFadesAtMostOneHundred()
+    public void WindowsAnimationsOffMakesSlidesAndFadesInstant()
     {
         Motion.SetReducedForTests(true);
         try
         {
-            Assert.Equal(100, BeginMs(System.Windows.Media.Brush.OpacityProperty, 300));
-            Assert.Equal(83, BeginMs(System.Windows.Media.Brush.OpacityProperty, 83));
+            Assert.Equal(0, BeginMs(System.Windows.Media.Brush.OpacityProperty, 300));
+            Assert.Equal(0, BeginMs(System.Windows.Media.Brush.OpacityProperty, 83));
             Assert.Equal(0, BeginMs(System.Windows.Media.TranslateTransform.XProperty, 250));
         }
         finally { Motion.SetReducedForTests(null); }
     }
 
     [Fact]
-    public void ModeOffMakesEverythingInstantAndModeReducedBehavesLikeWindowsAnimationsOff()
+    public void ModeOffMakesEverythingInstantAndModeReducedRespectsWindowsAnimations()
     {
         try
         {
             Motion.Mode = MotionMode.Off;
             Assert.Equal(0, BeginMs(System.Windows.Media.Brush.OpacityProperty, 300));
             Motion.Mode = MotionMode.Reduced;
-            Assert.Equal(100, BeginMs(System.Windows.Media.Brush.OpacityProperty, 300));
+            Assert.Equal(SystemParameters.ClientAreaAnimation ? 100 : 0, BeginMs(System.Windows.Media.Brush.OpacityProperty, 300));
             Assert.Equal(0, BeginMs(System.Windows.Media.TranslateTransform.YProperty, 300));
         }
         finally { Motion.Mode = MotionMode.FollowWindows; }

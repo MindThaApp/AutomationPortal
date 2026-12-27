@@ -85,6 +85,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         ActionList.Drop += OnDrop;
         PreviewKeyDown += OnKeyDown;
         Closing += OnClosing;
+        IsVisibleChanged += OnHostIsVisibleChanged;
+        StateChanged += OnHostStateChanged;
         Unloaded += (_, _) => UnwireHandlers();
         Loaded += (_, _) =>
         {
@@ -709,10 +711,18 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         _vm.Detach();
     }
 
+    private void OnHostIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) =>
+        _vm.SetHostVisible(IsVisible && WindowState != WindowState.Minimized);
+
+    private void OnHostStateChanged(object? sender, EventArgs e) =>
+        _vm.SetHostVisible(IsVisible && WindowState != WindowState.Minimized);
+
     private void UnwireHandlers()
     {
         if (_unwired) return;
         _unwired = true;
+        IsVisibleChanged -= OnHostIsVisibleChanged;
+        StateChanged -= OnHostStateChanged;
         _vm.MetadataChanged -= ApplyMetadata;
         _vm.PropertyChanged -= OnVmChanged;
         _vm.RequestScrollTo -= ScrollTo;

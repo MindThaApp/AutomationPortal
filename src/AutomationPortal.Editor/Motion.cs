@@ -158,10 +158,11 @@ public static class Motion
         }
         var ms = animation.Duration.HasTimeSpan ? animation.Duration.TimeSpan.TotalMilliseconds : 0;
         var isFade = property.Name == nameof(UIElement.Opacity);
+        var systemOff = _testReduced is bool t ? t : !SystemParameters.ClientAreaAnimation;
         var allowed = effective switch
         {
-            MotionMode.FollowWindows => MaxMs,
-            MotionMode.Reduced => isFade ? ReducedFadeMs : 0,
+            MotionMode.FollowWindows => systemOff ? 0 : MaxMs,
+            MotionMode.Reduced => systemOff || !isFade ? 0 : ReducedFadeMs,
             _ => 0,
         };
         animation.Duration = new Duration(TimeSpan.FromMilliseconds(Math.Min(ms, allowed)));

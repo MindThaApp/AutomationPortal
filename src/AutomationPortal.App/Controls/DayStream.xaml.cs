@@ -41,6 +41,7 @@ public partial class DayStream : UserControl
     private KeyedRows? _eventRows;
     private readonly Dictionary<string, string> _notes = new();
     private readonly DispatcherTimer _minute = new(DispatcherPriority.Background);
+    private Window? _hostWindow;
     private Grid? _nowLine;
     private TextBlock? _nowText;
     private bool _narrow;
@@ -263,6 +264,7 @@ public partial class DayStream : UserControl
         _host.Runs.StateChanged += OnRunStateChanged;
         _host.Library.Changed += OnLibraryChanged;
         _host.Settings.Changed += OnSettingsChanged;
+        AttachHostWindow();
         ArmMinute();
     }
 
@@ -273,7 +275,46 @@ public partial class DayStream : UserControl
         _host.Runs.StateChanged -= OnRunStateChanged;
         _host.Library.Changed -= OnLibraryChanged;
         _host.Settings.Changed -= OnSettingsChanged;
+        DetachHostWindow();
         _minute.Stop();
+    }
+
+    private bool IsHostWindowVisible =>
+        _hostWindow is null || (_hostWindow.IsVisible && _hostWindow.WindowState != WindowState.Minimized);
+
+    private void AttachHostWindow()
+    {
+        var window = Window.GetWindow(this);
+        if (ReferenceEquals(_hostWindow, window)) return;
+        DetachHostWindow();
+        _hostWindow = window;
+        if (_hostWindow is null) return;
+        _hostWindow.IsVisibleChanged += OnHostIsVisibleChanged;
+        _hostWindow.StateChanged += OnHostStateChanged;
+    }
+
+    private void DetachHostWindow()
+    {
+        if (_hostWindow is null) return;
+        _hostWindow.IsVisibleChanged -= OnHostIsVisibleChanged;
+        _hostWindow.StateChanged -= OnHostStateChanged;
+        _hostWindow = null;
+    }
+
+    private void OnHostIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => OnHostVisibilityChanged();
+
+    private void OnHostStateChanged(object? sender, EventArgs e) => OnHostVisibilityChanged();
+
+    private void OnHostVisibilityChanged()
+    {
+        if (!IsHostWindowVisible)
+        {
+            _minute.Stop();
+            return;
+        }
+        if (_nowText is not null) _nowText.Text = NowLabel(DateTime.Now);
+        Refresh();
+        if (_subscribed) ArmMinute();
     }
 
     private void OnRunStateChanged(object? sender, RunStateChangedEventArgs e)
@@ -288,6 +329,7 @@ public partial class DayStream : UserControl
     /// <summary>Wakes on the next minute: the Now bubble's time, items that have come due, and midnight.</summary>
     private void ArmMinute()
     {
+        if (!IsHostWindowVisible) return;
         var now = DateTime.Now;
         _minute.Interval = TimeSpan.FromSeconds(60 - now.Second) - TimeSpan.FromMilliseconds(now.Millisecond) + TimeSpan.FromMilliseconds(80);
         _minute.Start();

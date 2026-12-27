@@ -166,6 +166,7 @@ public sealed class WelcomeWindow : FluentWindow
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Finish(false); e.Handled = true; } };
         Closed += (_, _) =>
         {
+            _heroMotionChanged?.Invoke();
             _host.Settings.Changed -= OnSettingsChanged;
             try
             {
@@ -400,7 +401,9 @@ public sealed class WelcomeWindow : FluentWindow
     }
 
     /// <summary>The lightning bolt on a disc, ringed by six category squares. They pop in and bob gently; with reduced motion or high contrast everything stands still.</summary>
-    private static FrameworkElement BuildHero()
+    private Action? _heroMotionChanged;
+
+    private FrameworkElement BuildHero()
     {
         const double size = 240, orbit = 96, chipSize = 44;
         var hc = HighContrast.Active;
@@ -434,13 +437,37 @@ public sealed class WelcomeWindow : FluentWindow
             ring.Children.Add(chip);
             var seconds = 2.2 + 0.25 * index++;
             if (!hc)
+            {
+                var drift = new DoubleAnimation(-3, 3, TimeSpan.FromSeconds(seconds)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = Motion.Settle };
+                EventHandler onMotionChanged = (_, _) => Dispatcher.BeginInvoke(() =>
+                {
+                    if (Motion.Effective != MotionMode.FollowWindows)
+                    {
+                        bob.BeginAnimation(TranslateTransform.YProperty, null);
+                        bob.Y = 0;
+                    }
+                    else
+                    {
+                        Motion.Begin(bob, TranslateTransform.YProperty, drift);
+                    }
+                });
+                void UnhookHero()
+                {
+                    Motion.ReducedChanged -= onMotionChanged;
+                }
+                var prior = _heroMotionChanged;
+                _heroMotionChanged = () => { prior?.Invoke(); UnhookHero(); };
                 grid.Loaded += (_, _) =>
                 {
                     Motion.Animate(scale, ScaleTransform.ScaleXProperty, 0.4, 1, MotionRole.Emphasis, Motion.EaseOut);
                     Motion.Animate(scale, ScaleTransform.ScaleYProperty, 0.4, 1, MotionRole.Emphasis, Motion.EaseOut);
-                    var drift = new DoubleAnimation(-3, 3, TimeSpan.FromSeconds(seconds)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = Motion.Settle };
-                    Motion.Begin(bob, TranslateTransform.YProperty, drift);   // an idle loop: only runs when motion is full
+                    Motion.ReducedChanged -= onMotionChanged;
+                    Motion.ReducedChanged += onMotionChanged;
+                    if (Motion.Effective == MotionMode.FollowWindows)
+                        Motion.Begin(bob, TranslateTransform.YProperty, drift);   // an idle loop: only runs when motion is full
                 };
+                grid.Unloaded += (_, _) => UnhookHero();
+            }
         }
         grid.Children.Add(ring);
 

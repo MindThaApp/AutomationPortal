@@ -34,6 +34,7 @@ internal sealed partial class EditorViewModel : ObservableObject
     private bool _dirty;
     private bool _saving;
     private bool _existsInLibrary;
+    private bool _hostVisible = true;
 
     public EditorViewModel(EditorContext context, Shortcut shortcut, bool isNew)
     {
@@ -675,6 +676,20 @@ internal sealed partial class EditorViewModel : ObservableObject
         return RunDryRunAsync(fromIndex, input);
     }
 
+    /// <summary>Pauses the 70 ms UI flush timer while the editor window is hidden or minimised, and flushes on restore.</summary>
+    public void SetHostVisible(bool visible)
+    {
+        if (_hostVisible == visible) return;
+        _hostVisible = visible;
+        if (!visible)
+        {
+            _runTimer.Stop();
+            return;
+        }
+        FlushRunUpdates();
+        if (Run.IsRunning) _runTimer.Start();
+    }
+
     private async Task RunCoreAsync(int? fromIndex, ContentValue? input, PreviewPicks? previewPicks, bool dryRun)
     {
         if (Run.IsRunning) return;
@@ -685,7 +700,7 @@ internal sealed partial class EditorViewModel : ObservableObject
         StatusText = dryRun
             ? Strings.Get("DryRun_Running")
             : fromIndex is null ? Strings.Get("EditorViewModel_Running") : Strings.Get("EditorViewModel_RunningFromHere");
-        _runTimer.Start();
+        if (_hostVisible) _runTimer.Start();
         try { await Run.RunAsync(working, Context.Runner, fromIndex, input ?? SampleInput, previewPicks, dryRun).ConfigureAwait(true); }
         finally
         {
