@@ -659,11 +659,8 @@ public sealed class AutomationWizardWindow : FluentWindow
             var selected = shortcuts.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
             if (!ReferenceEquals(_shortcutPicker.SelectedItem, selected))
                 _shortcutPicker.SelectedItem = selected;
-            if (selected is null && _state.ExistingShortcutId is not null)
-            {
-                _state.ExistingShortcutId = null;
+            if (_state.SyncExistingShortcut(shortcuts))
                 clearedDeleted = true;
-            }
 
             if (!_newShortcutNameBox.IsKeyboardFocusWithin && _newShortcutNameBox.Text != _state.NewShortcutName)
                 _newShortcutNameBox.Text = _state.NewShortcutName;
@@ -858,7 +855,7 @@ public sealed class AutomationWizardWindow : FluentWindow
                 _state.ExistingShortcutId = s.Id;
                 _state.CreateNewShortcut = false;
             }
-            else shortcutId = _state.ExistingShortcutId is { } existing && _host.Library.GetById(existing) is not null
+            else shortcutId = _state.ResolveExistingShortcutId(_host.Library.GetById) is { } existing
                 ? existing
                 : throw new LibraryException("Choose a shortcut to run.");
 

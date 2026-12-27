@@ -753,7 +753,7 @@ public partial class DayStream : UserControl
         // Patched in place by automation: after a click the switch the user used is the same control (it keeps focus); its value and the sentence are updated.
         var sequence = new List<object>();
         foreach (var (automation, e) in events)
-            sequence.Add(new KeyedRow("event:" + automation.Id, string.Join("\u001f", e.When, e.ShortcutName, e.Family, readOnly), () => EventRow(automation, e),
+            sequence.Add(new KeyedRow("event:" + automation.Id, DayStreamStateModel.EventRowSignature(e.When, e.ShortcutName, e.Family, readOnly), () => EventRow(automation, e),
                 el => { if (((Grid)el).Tag is ToggleSwitch t && t.IsChecked != e.Enabled) t.IsChecked = e.Enabled; }));
         _eventRows.Sync(sequence);
     }

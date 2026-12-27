@@ -166,6 +166,19 @@ public sealed class AutomationWizardState
         return a;
     }
 
+    /// <summary>Clears <see cref="ExistingShortcutId"/> when it no longer exists in the library. Returns true if cleared.</summary>
+    public bool SyncExistingShortcut(IReadOnlyList<Shortcut> available)
+    {
+        if (ExistingShortcutId is not { } id) return false;
+        if (available.Any(s => s.Id == id)) return false;
+        ExistingShortcutId = null;
+        return true;
+    }
+
+    /// <summary>Returns <see cref="ExistingShortcutId"/> only while it still exists in the library; otherwise null.</summary>
+    public Guid? ResolveExistingShortcutId(Func<Guid, Shortcut?> findById)
+        => ExistingShortcutId is { } existing && findById(existing) is not null ? existing : null;
+
     public static AutomationWizardState FromAutomation(Automation a)
     {
         var s = new AutomationWizardState { ExistingShortcutId = a.ShortcutId, RunMode = a.RunMode, NotifyWhenRun = a.NotifyWhenRun, CooldownMinutes = a.CooldownSeconds / 60, AllowFrequentRuns = a.AllowFrequentRuns, RunIfMissed = a.RunIfMissed };

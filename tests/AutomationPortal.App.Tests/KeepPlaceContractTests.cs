@@ -87,15 +87,31 @@ public sealed class KeepPlaceContractTests
     [Fact]
     public void Kept_controls_follow_the_library()
     {
-        var wizard = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");
-        Assert.Contains("_shortcutPicker.DropDownOpened += (_, _) => SyncRunSection();", wizard);
-        Assert.Contains("_shortcutPicker.ItemsSource = shortcuts;", wizard);
-        Assert.Contains("if (selected is null && _state.ExistingShortcutId is not null)", wizard);
-        Assert.Contains("_state.ExistingShortcutId = null;", wizard);
-        Assert.Contains("_host.Library.GetById(existing) is not null", wizard);
+        var kept = new AutomationPortal.Core.Shortcut { Name = "Morning" };
+        var other = new AutomationPortal.Core.Shortcut { Name = "Evening" };
+        var byId = new Dictionary<Guid, AutomationPortal.Core.Shortcut> { [kept.Id] = kept, [other.Id] = other };
 
-        var stream = ReadAppFile("Controls", "DayStream.xaml.cs");
-        Assert.Contains("e.When, e.ShortcutName, e.Family, readOnly)", stream);
+        var state = new AutomationWizardState { ExistingShortcutId = kept.Id };
+        // While the shortcut is in the library, it stays selected and resolves.
+        Assert.False(state.SyncExistingShortcut([kept, other]));
+        Assert.Equal(kept.Id, state.ExistingShortcutId);
+        Assert.Equal(kept.Id, state.ResolveExistingShortcutId(id => byId.GetValueOrDefault(id)));
+
+        // Once deleted from the library, resolve rejects it and sync clears the stale id.
+        byId.Remove(kept.Id);
+        Assert.Null(state.ResolveExistingShortcutId(id => byId.GetValueOrDefault(id)));
+        Assert.True(state.SyncExistingShortcut([other]));
+        Assert.Null(state.ExistingShortcutId);
+        // Syncing again when already cleared is a no-op.
+        Assert.False(state.SyncExistingShortcut([other]));
+
+        // Day stream event row signature changes whenever schedule text, shortcut name, family, or read-only reason changes.
+        var baseSig = DayStreamStateModel.EventRowSignature("Every day", "Morning", AutomationPortal.App.Logic.ShortcutFamily.Files, null);
+        Assert.Equal(baseSig, DayStreamStateModel.EventRowSignature("Every day", "Morning", AutomationPortal.App.Logic.ShortcutFamily.Files, null));
+        Assert.NotEqual(baseSig, DayStreamStateModel.EventRowSignature("Weekdays", "Morning", AutomationPortal.App.Logic.ShortcutFamily.Files, null));
+        Assert.NotEqual(baseSig, DayStreamStateModel.EventRowSignature("Every day", "Renamed", AutomationPortal.App.Logic.ShortcutFamily.Files, null));
+        Assert.NotEqual(baseSig, DayStreamStateModel.EventRowSignature("Every day", "Morning", AutomationPortal.App.Logic.ShortcutFamily.Pc, null));
+        Assert.NotEqual(baseSig, DayStreamStateModel.EventRowSignature("Every day", "Morning", AutomationPortal.App.Logic.ShortcutFamily.Files, "Read-only"));
     }
 
     [Fact]

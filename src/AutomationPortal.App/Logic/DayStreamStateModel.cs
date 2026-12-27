@@ -180,4 +180,8 @@ public static class DayStreamStateModel
         DayStreamAction.OpenStream => (Strings.Get("DayStream_Action_Open"), Strings.Get("DayStream_Action_Open_Tip")),
         _ => ("", ""),
     };
+
+    /// <summary>Change-detection key for an event automation row in the day stream.</summary>
+    public static string EventRowSignature(string when, string shortcutName, ShortcutFamily? family, string? readOnlyReason)
+        => string.Join("\u001f", when, shortcutName, family, readOnlyReason);
 }
