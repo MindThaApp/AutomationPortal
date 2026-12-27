@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Tu archivo de configuración faltaba o estaba dañado, así que Automation Portal no sabe con seguridad dónde está tu biblioteca. No se ejecuta ninguna automatización y no se guarda nada hasta que la elijas en Todos los accesos directos.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Parece que tu biblioteca se cambió en dos PC a la vez y tu aplicación de sincronización hizo una copia: {0}. Automation Portal no la toca. Si falta algo que guardaste, puede estar en esa copia.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Estos accesos directos no volvieron con la carpeta de tu biblioteca, así que ahora están en Eliminados recientemente: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Mover {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Copiar {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Cambiar nombre de {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Archivo nuevo {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Archivo nuevo {0} (desde {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Carpeta nueva {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Enviar {0} a la Papelera de reciclaje</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Eliminar {0} permanentemente</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Dejar {0} como está</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: no se puede obtener vista previa de este paso</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: no se puede obtener vista previa de {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: se omitió en la vista previa (no cambia archivos)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: la vista previa se detiene aquí</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 elemento</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} elementos</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>se movería: {0}</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>se copiaría: {0}</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>cambiaría de nombre: {0}</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>se crearía como archivos nuevos: {0}</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>se crearía como carpetas nuevas: {0}</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>iría a la Papelera de reciclaje: {0}</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>se eliminaría permanentemente: {0}</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>No cambiaría nada ahora mismo.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>No se eliminaría nada.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Algunos pasos no se pueden previsualizar, así que esto podría no ser todo.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Un paso</value></data>
 </root>

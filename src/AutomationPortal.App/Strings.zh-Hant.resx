@@ -3877,4 +3877,38 @@
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>找不到你的位置。請再試一次，或在此輸入數字。Windows 表示：{0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows 無法開啟</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>請在 Portal AI Host 中選擇一個模型，然後重新檢查</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… 還有 {0} 項</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>目前不會有任何變更。</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>無法產生預覽：{0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>未做任何變更。</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>上次執行未完成：{0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>已暫停：{0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>問題：{0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>上次已略過：{0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>測試中…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>正在範例檔案上執行一次「{0}」。</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>已保留留在測試資料夾中的檔案：{0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>「{0}」已在執行中。完成後再試。</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>「{0}」已順利執行，沒有問題。</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>無法還原此捷徑</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>無法刪除</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>無法清空「最近刪除」</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>有 {0} 項無法移除。它們可能正由其他程式開啟，或在您確認後已變更。請稍後再試。</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>「{0}」已不在「最近刪除」中。</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>已還原「{0}」。</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>無法開啟備份</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>有一項無法加入</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>未加入「{0}」。{1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>已還原備份</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>已暫停，直到 {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>停止執行中的捷徑（{0}）</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>未完成：{0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>備份未執行：{0}（「{1}」）</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>執行此捷徑時發生問題。{0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>「{0}」已完成</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>復原時發生問題：{0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>復原時發生問題：{0} 請查看詳細資料以了解已還原的內容。</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>無法先暫停您的自動化（{0}）。未移除任何內容。</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows 未說明「文件」資料夾的位置，因此沒有地方放置備份。未移除任何內容。</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>發生意外情況（{0}）。重試前請檢查「文件」資料夾中是否有備份，並查看應用程式資料資料夾中仍有哪些內容。</value></data>
 </root>

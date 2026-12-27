@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Det gick inte att spara genvägen. Försök igen.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Det gick inte att skapa förhandsgranskningen: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Inget har ändrats.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… och {0} till</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Kör på riktigt</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Det gick inte att spara den här genvägen</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Stäng ändå och förlora dina senaste ändringar?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Släng dina osparade ändringar och läs in den återställda versionen?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Om du behåller ändringarna finns de kvar här och sparas över den återställda versionen. Den återställda versionen finns kvar i Versionshistorik.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Det gick inte att skapa ett utkast av det. Prova andra ord eller börja tomt.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Det gick inte att nå AI:n: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Kör… resultatet visas här när det är klart.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Du stoppade det innan det var klart.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Det slutfördes utan resultat. Lägg till "Visa resultat" i slutet för att se något här.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Version återställd</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Det fungerade inte. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Utkast, inte sparat ännu</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Sparar…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Sparat</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>En körning pågår redan.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Något gick fel under körningen: {0}</value></data>
 </root>

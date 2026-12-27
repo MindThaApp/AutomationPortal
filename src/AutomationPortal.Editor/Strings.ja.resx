@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>このショートカットを保存できませんでした。もう一度お試しください。</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>プレビューを作成できませんでした: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>何も変更されていません。</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… 他 {0} 件</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>実際に実行</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>このショートカットを保存できませんでした</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>このまま閉じて最新の変更を破棄しますか？</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>未保存の変更を破棄して、復元したバージョンを読み込みますか？</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>変更を保持すると、そのまま残り、復元したバージョンに上書き保存されます。復元したバージョンはバージョン履歴に残ります。</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>その内容から下書きを作成できませんでした。別の言葉を試すか、空白から始めてください。</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>AI に接続できませんでした: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>実行中… 完了するとここに結果が表示されます。</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>完了する前に停止しました。</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>結果なしで終了しました。ここに表示するには最後に「結果を表示」を追加してください。</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>バージョンを復元しました</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>うまくいきませんでした。{0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>下書き (未保存)</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>保存中…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>保存済み</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>すでに実行中です。</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>実行中に問題が発生しました: {0}</value></data>
 </root>

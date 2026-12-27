@@ -3877,4 +3877,38 @@
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>위치를 찾지 못했습니다. 다시 시도하거나 여기에 숫자를 입력하세요. Windows 메시지: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows에서 열지 못했습니다</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Portal AI Host에서 모델을 선택한 다음 다시 확인하세요</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… 외 {0}개 더 있음</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>지금은 바뀌는 것이 없습니다.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>미리 보기를 만들 수 없습니다: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>변경된 내용이 없습니다.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>마지막 실행이 끝나지 않았습니다: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>일시 중지됨: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>문제: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>지난번 건너뜀: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>테스트 중…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>샘플 파일로 "{0}"을(를) 한 번 실행하고 있습니다.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>테스트 폴더에 남은 파일은 그대로 보관되었습니다: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}"이(가) 이미 실행 중입니다. 끝나면 다시 시도하세요.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}"이(가) 문제없이 실행되었습니다.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>단축어를 복원할 수 없습니다</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>삭제할 수 없습니다</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>최근 삭제한 항목을 비울 수 없습니다</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0}개를 제거할 수 없습니다. 다른 프로그램에서 열려 있거나 확인 후 변경되었을 수 있습니다. 잠시 후 다시 시도하세요.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}"은(는) 더 이상 최근 삭제한 항목에 없습니다.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}"을(를) 복원했습니다.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>백업을 열 수 없습니다</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>하나를 추가할 수 없습니다</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}"이(가) 추가되지 않았습니다. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>백업 복원됨</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>{0}까지 일시 중지됨</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>실행 중인 단축어 중지 ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>완료되지 않음: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>백업이 실행되지 않았습니다: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>이 단축어를 실행하는 중 문제가 발생했습니다. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" 완료</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>실행 취소하는 중 문제가 발생했습니다: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>실행 취소하는 중 문제가 발생했습니다: {0} 되돌려진 항목은 세부 정보를 확인하세요.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>먼저 자동화를 일시 중지할 수 없습니다 ({0}). 아무것도 제거되지 않았습니다.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows에서 문서 폴더 위치를 알려 주지 않아 백업을 저장할 곳이 없습니다. 아무것도 제거되지 않았습니다.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>예기치 않은 문제가 발생했습니다 ({0}). 다시 시도하기 전에 문서 폴더에서 백업을 확인하고 앱 데이터 폴더에 남아 있는 항목을 살펴보세요.</value></data>
 </root>

@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Ihre Einstellungsdatei fehlte oder war beschädigt, daher weiß Automation Portal nicht sicher, wo Ihre Bibliothek ist. Bis Sie sie unter „Alle Verknüpfungen“ auswählen, laufen keine Automatisierungen und nichts wird gespeichert.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Ihre Bibliothek wurde anscheinend auf zwei PCs gleichzeitig geändert, und Ihre Synchronisierungs-App hat eine Kopie angelegt: {0}. Automation Portal lässt sie unverändert. Wenn etwas fehlt, das Sie gespeichert haben, ist es vielleicht in dieser Kopie.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Diese Verknüpfungen sind mit Ihrem Bibliotheksordner nicht zurückgekommen und liegen jetzt unter „Zuletzt gelöscht“: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>{0} verschieben → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>{0} kopieren → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>{0} umbenennen → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Neue Datei {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Neue Datei {0} (aus {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Neuer Ordner {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>{0} in den Papierkorb verschieben</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>{0} endgültig löschen</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>{0} unverändert lassen</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: dieser Schritt kann nicht in der Vorschau angezeigt werden</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: {1} kann nicht in der Vorschau angezeigt werden</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: in der Vorschau übersprungen (ändert keine Dateien)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: die Vorschau endet hier</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 Element</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} Elemente</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} würden verschoben</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} würden kopiert</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} würden umbenannt</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} würden als neue Dateien erstellt</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} würden als neue Ordner erstellt</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} würden in den Papierkorb verschoben</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} würden endgültig gelöscht</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Derzeit würde sich nichts ändern.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Nichts würde gelöscht.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Einige Schritte können nicht in der Vorschau angezeigt werden, daher ist dies möglicherweise nicht alles.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Ein Schritt</value></data>
 </root>

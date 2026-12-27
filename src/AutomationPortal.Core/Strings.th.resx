@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>ไฟล์การตั้งค่าของคุณหายไปหรือเสียหาย Automation Portal จึงไม่แน่ใจว่าคลังของคุณอยู่ที่ไหน จะไม่มีการทำงานอัตโนมัติและไม่มีการบันทึกสิ่งใดจนกว่าคุณจะเลือกคลังในทางลัดทั้งหมด</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>ดูเหมือนว่าคลังของคุณถูกเปลี่ยนบนพีซีสองเครื่องพร้อมกัน และแอปซิงค์สร้างสำเนาไว้: {0} Automation Portal จะไม่แตะต้องสำเนานี้ หากสิ่งที่คุณบันทึกไว้หายไป อาจอยู่ในสำเนานั้น</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>ทางลัดเหล่านี้ไม่ได้กลับมาพร้อมโฟลเดอร์คลังของคุณ ตอนนี้จึงอยู่ในรายการที่ลบล่าสุด: {0}</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>ย้าย {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>คัดลอก {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>เปลี่ยนชื่อ {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>ไฟล์ใหม่ {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>ไฟล์ใหม่ {0} (จาก {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>โฟลเดอร์ใหม่ {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>ส่ง {0} ไปยังถังรีไซเคิล</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>ลบ {0} อย่างถาวร</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>คง {0} ไว้เหมือนเดิม</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: ไม่สามารถดูตัวอย่างขั้นตอนนี้ได้</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: ไม่สามารถดูตัวอย่าง {1} ได้</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: ข้ามในตัวอย่าง (ไม่เปลี่ยนไฟล์)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: ตัวอย่างหยุดตรงนี้</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 รายการ</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} รายการ</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>จะย้าย {0}</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>จะคัดลอก {0}</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>จะเปลี่ยนชื่อ {0}</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>จะสร้างเป็นไฟล์ใหม่ {0}</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>จะสร้างเป็นโฟลเดอร์ใหม่ {0}</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>จะส่งไปยังถังรีไซเคิล {0}</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>จะลบอย่างถาวร {0}</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>ยังไม่มีอะไรจะเปลี่ยนในตอนนี้</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>จะไม่มีอะไรถูกลบ</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>บางขั้นตอนไม่สามารถดูตัวอย่างได้ ดังนั้นนี่อาจยังไม่ใช่ทั้งหมด</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>ขั้นตอนหนึ่ง</value></data>
 </root>

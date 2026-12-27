@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ هذا الاختصار. حاول مرة أخرى.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>تعذر إنشاء المعاينة: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>لم يتغير شيء.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… و{0} أخرى</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>التشغيل فعليًا</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>تعذر حفظ هذا الاختصار</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>هل تريد الإغلاق على أي حال وفقدان أحدث تغييراتك؟</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>هل تريد تجاهل تغييراتك غير المحفوظة وتحميل الإصدار المستعاد؟</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>إذا احتفظت بتغييراتك، فستبقى هنا وتُحفظ فوق الإصدار المستعاد. يبقى الإصدار المستعاد في محفوظات الإصدارات.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>تعذر إنشاء مسودة من ذلك. جرّب كلمات أخرى، أو ابدأ من الصفر.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>تعذر الوصول إلى الذكاء الاصطناعي: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>جارٍ التشغيل… ستظهر النتيجة هنا عند الانتهاء.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>أوقفته قبل أن ينتهي.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>انتهى دون نتيجة. أضف "إظهار النتيجة" في النهاية لرؤية شيء هنا.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>تمت استعادة الإصدار</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>لم ينجح ذلك. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>مسودة، لم تُحفظ بعد</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>تم الحفظ</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>هناك تشغيل قيد التقدم بالفعل.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>حدث خطأ أثناء التشغيل: {0}</value></data>
 </root>

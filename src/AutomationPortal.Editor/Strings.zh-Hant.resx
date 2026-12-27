@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>無法儲存此捷徑。請再試一次。</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>無法產生預覽：{0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>未做任何變更。</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… 還有 {0} 項</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>實際執行</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>無法儲存此捷徑</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>仍要關閉並遺失最新變更嗎？</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>捨棄未儲存的變更並載入已還原的版本？</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>如果保留變更，它們會留在這裡並覆寫儲存已還原的版本。已還原的版本仍會保留在版本歷程記錄中。</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>無法據此產生草稿。請換個說法再試，或從空白開始。</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>無法連線至 AI：{0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>執行中… 完成後結果會顯示在此處。</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>你在完成前停止了它。</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>已完成但沒有結果。在結尾加入「顯示結果」即可在此處查看內容。</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>已還原版本</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>無法完成。{0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>草稿，尚未儲存</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>正在儲存…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>已儲存</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>目前已有執行正在進行。</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>執行時發生問題：{0}</value></data>
 </root>

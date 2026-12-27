@@ -3877,4 +3877,38 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Konumunuz bulunamadı. Yeniden deneyin veya sayıları buraya yazın. Windows iletisi: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows bunu açamadı</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Portal AI Host'ta bir model seçin, sonra yeniden denetleyin</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… ve {0} tane daha</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Şu anda hiçbir şey değişmez.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Önizleme oluşturulamadı: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Hiçbir şey değiştirilmedi.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>Son çalıştırma tamamlanmadı: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Duraklatıldı: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Sorun: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Son seferde atlandı: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Test ediliyor…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>"{0}" örnek dosyalar üzerinde bir kez çalıştırılıyor.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Test klasöründe bıraktığı dosyalar korundu: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" zaten çalışıyor. Bittiğinde tekrar deneyin.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" sorunsuz çalıştı.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Kısayol geri yüklenemedi</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Silinemedi</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Yakında silinenler boşaltılamadı</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} öğe kaldırılamadı. Başka bir programda açık olabilirler veya onayınızdan sonra değişmiş olabilirler. Biraz sonra tekrar deneyin.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" artık Yakında silinenler içinde değil.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}" geri yüklendi.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Yedek açılamadı</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Biri eklenemedi</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" eklenmedi. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Yedek geri yüklendi</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>{0} zamanına kadar duraklatıldı</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Çalışan kısayolları durdur ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Tamamlanmadı: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Yedekleme çalışmadı: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Bu kısayol çalıştırılırken bir sorun oluştu. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" tamamlandı</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Geri alınırken bir sorun oluştu: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Geri alınırken bir sorun oluştu: {0} Neyin geri konduğunu görmek için ayrıntılara bakın.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Otomasyonlarınız önce duraklatılamadı ({0}). Hiçbir şey kaldırılmadı.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows Belgeler klasörünüzün yerini bildirmediği için yedeğin konacağı bir yer yok. Hiçbir şey kaldırılmadı.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Beklenmeyen bir sorun oluştu ({0}). Tekrar denemeden önce Belgeler klasöründe bir yedek olup olmadığını ve uygulamanın veri klasöründe nelerin kaldığını kontrol edin.</value></data>
 </root>

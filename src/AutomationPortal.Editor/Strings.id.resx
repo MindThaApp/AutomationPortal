@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Pintasan ini tidak dapat disimpan. Coba lagi.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Tidak dapat membuat pratinjau: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Tidak ada yang berubah.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… dan {0} lainnya</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Jalankan sungguhan</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Tidak dapat menyimpan pintasan ini</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Tetap tutup dan kehilangan perubahan terbaru Anda?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Buang perubahan yang belum disimpan dan muat versi yang dipulihkan?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Jika Anda menyimpan perubahan, perubahan tersebut tetap di sini dan disimpan menimpa versi yang dipulihkan. Versi yang dipulihkan tetap ada di Riwayat versi.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Tidak dapat membuat draf dari itu. Coba kata lain, atau mulai dari kosong.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Tidak dapat menghubungi AI: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Berjalan… hasilnya muncul di sini setelah selesai.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Anda menghentikannya sebelum selesai.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Selesai tanpa hasil. Tambahkan "Tampilkan Hasil" di akhir untuk melihat sesuatu di sini.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Versi dipulihkan</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Itu tidak berhasil. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Draf, belum disimpan</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Menyimpan…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Tersimpan</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Eksekusi sudah sedang berlangsung.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Ada yang tidak beres saat menjalankan: {0}</value></data>
 </root>

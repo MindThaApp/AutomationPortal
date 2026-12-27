@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Seu arquivo de configurações estava ausente ou danificado, então o Automation Portal não sabe ao certo onde está sua biblioteca. Nenhuma automação é executada e nada é salvo até você escolhê-la em Todos os atalhos.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Parece que sua biblioteca foi alterada em dois PCs ao mesmo tempo e o app de sincronização criou uma cópia: {0}. O Automation Portal não mexe nela. Se faltar algo que você salvou, pode estar nessa cópia.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Estes atalhos não voltaram com a pasta da sua biblioteca, então agora estão em Excluídos recentemente: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Mover {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Copiar {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Renomear {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Novo arquivo {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Novo arquivo {0} (de {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Nova pasta {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Enviar {0} para a Lixeira</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Excluir {0} permanentemente</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Deixar {0} como está</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: não é possível visualizar esta etapa</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: não é possível visualizar {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: ignorado na prévia (não altera arquivos)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: a prévia para aqui</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 item</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} itens</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} seriam movidos</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} seriam copiados</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} receberiam novo nome</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} seriam criados como novos arquivos</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} seriam criados como novas pastas</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} iriam para a Lixeira</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} seriam excluídos permanentemente</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Nada mudaria agora.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Nada seria excluído.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Algumas etapas não podem ser visualizadas, então isso pode não ser tudo.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Uma etapa</value></data>
 </root>

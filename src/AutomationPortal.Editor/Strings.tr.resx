@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Bu kısayol kaydedilemedi. Tekrar deneyin.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Önizleme oluşturulamadı: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Hiçbir şey değiştirilmedi.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… ve {0} tane daha</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Gerçekten çalıştır</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Bu kısayol kaydedilemedi</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Yine de kapatılsın ve son değişiklikleriniz kaybolsun mu?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Kaydedilmemiş değişiklikleriniz silinip geri yüklenen sürüm yüklensin mi?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Değişikliklerinizi korursanız burada kalır ve geri yüklenen sürümün üzerine kaydedilir. Geri yüklenen sürüm Sürüm geçmişi içinde kalır.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Bundan taslak oluşturulamadı. Başka sözcükler deneyin veya boş başlayın.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Yapay zekâya ulaşılamadı: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Çalışıyor… tamamlandığında sonuç burada görünür.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Bitmeden durdurdunuz.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Sonuç olmadan tamamlandı. Burada bir şey görmek için sona "Sonucu Göster" ekleyin.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Sürüm geri yüklendi</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Bu işe yaramadı. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Taslak, henüz kaydedilmedi</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Kaydediliyor…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Kaydedildi</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Zaten devam eden bir çalıştırma var.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Çalıştırılırken bir sorun oluştu: {0}</value></data>
 </root>

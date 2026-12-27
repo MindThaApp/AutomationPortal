@@ -3877,4 +3877,38 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Lokasi Anda tidak ditemukan. Coba lagi, atau ketik angkanya di sini. Pesan Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows tidak dapat membukanya</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Pilih model di Portal AI Host, lalu periksa lagi</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… dan {0} lainnya</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Tidak ada yang akan berubah saat ini.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Tidak dapat membuat pratinjau: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Tidak ada yang berubah.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>Eksekusi terakhir tidak selesai: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Dijeda: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Masalah: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Dilewati terakhir kali: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Menguji…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Menjalankan "{0}" sekali pada file contoh.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>File yang tertinggal di folder uji tetap disimpan: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" sudah sedang berjalan. Coba lagi setelah selesai.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" berjalan tanpa masalah.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Tidak dapat memulihkan pintasan</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Tidak dapat menghapusnya</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Tidak dapat mengosongkan Baru dihapus</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} tidak dapat dihapus. Mungkin sedang dibuka di program lain, atau berubah sejak Anda mengonfirmasi. Coba lagi sebentar lagi.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" sudah tidak ada lagi di Baru dihapus.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}" dipulihkan.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Tidak dapat membuka cadangan</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Tidak dapat menambahkan satu</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" tidak ditambahkan. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Cadangan dipulihkan</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Dijeda hingga {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Hentikan pintasan yang berjalan ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Tidak selesai: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Cadangan tidak berjalan: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Ada yang tidak beres saat menjalankan pintasan ini. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" selesai</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Ada yang tidak beres saat mengurungkan: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Ada yang tidak beres saat mengurungkan: {0} Lihat detail untuk mengetahui apa yang dikembalikan.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Tidak dapat menjeda otomatisasi Anda terlebih dahulu ({0}). Tidak ada yang dihapus.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows tidak memberi tahu lokasi folder Dokumen Anda, sehingga tidak ada tempat untuk menyimpan cadangan. Tidak ada yang dihapus.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Terjadi sesuatu yang tidak terduga ({0}). Periksa folder Dokumen untuk cadangan, dan lihat apa yang masih ada di folder data aplikasi sebelum mencoba lagi.</value></data>
 </root>

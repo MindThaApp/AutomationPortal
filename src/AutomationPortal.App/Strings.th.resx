@@ -3877,4 +3877,38 @@
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>หาตำแหน่งของคุณไม่พบ ลองอีกครั้งหรือพิมพ์ตัวเลขที่นี่ Windows แจ้งว่า: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows เปิดรายการนั้นไม่ได้</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>เลือกโมเดลใน Portal AI Host แล้วตรวจสอบอีกครั้ง</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… และอีก {0} รายการ</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>ยังไม่มีอะไรจะเปลี่ยนในตอนนี้</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>ไม่สามารถสร้างตัวอย่างได้: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>ไม่มีอะไรเปลี่ยนแปลง</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>การทำงานล่าสุดไม่เสร็จสมบูรณ์: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>หยุดชั่วคราว: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>ปัญหา: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>ข้ามไปเมื่อครั้งก่อน: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>กำลังทดสอบ…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>กำลังเรียกใช้ "{0}" หนึ่งครั้งบนไฟล์ตัวอย่าง</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>ไฟล์ที่เหลือในโฟลเดอร์ทดสอบถูกเก็บไว้: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" กำลังทำงานอยู่แล้ว ลองอีกครั้งเมื่อเสร็จสิ้น</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" ทำงานได้โดยไม่มีปัญหา</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>ไม่สามารถกู้คืนทางลัดได้</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>ไม่สามารถลบได้</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>ไม่สามารถล้างที่ลบล่าสุดได้</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>ไม่สามารถลบ {0} รายการได้ อาจเปิดอยู่ในโปรแกรมอื่น หรือมีการเปลี่ยนแปลงตั้งแต่คุณยืนยัน ลองอีกครั้งในอีกสักครู่</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" ไม่อยู่ในที่ลบล่าสุดแล้ว</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>กู้คืน "{0}" แล้ว</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>ไม่สามารถเปิดไฟล์สำรองข้อมูลได้</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>ไม่สามารถเพิ่มหนึ่งรายการได้</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>ไม่ได้เพิ่ม "{0}" {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>กู้คืนข้อมูลสำรองแล้ว</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>หยุดชั่วคราวจนถึง {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>หยุดทางลัดที่กำลังทำงาน ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>ไม่เสร็จสิ้น: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>การสำรองข้อมูลไม่ได้ทำงาน: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>เกิดข้อผิดพลาดขณะเรียกใช้ทางลัดนี้ {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" เสร็จสิ้น</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>เกิดข้อผิดพลาดขณะเลิกทำ: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>เกิดข้อผิดพลาดขณะเลิกทำ: {0} ดูรายละเอียดเพื่อตรวจสอบสิ่งที่ถูกนำกลับมา</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>ไม่สามารถหยุดการทำงานอัตโนมัติชั่วคราวก่อนได้ ({0}) ไม่ได้ลบอะไรออก</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows ไม่ได้ระบุตำแหน่งโฟลเดอร์ Documents จึงไม่มีที่สำหรับเก็บไฟล์สำรอง ไม่ได้ลบอะไรออก</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>เกิดข้อผิดพลาดที่ไม่คาดคิด ({0}) ตรวจสอบโฟลเดอร์ Documents เพื่อหาไฟล์สำรอง และตรวจดูสิ่งที่ยังอยู่ในโฟลเดอร์ข้อมูลของแอปก่อนลองอีกครั้ง</value></data>
 </root>

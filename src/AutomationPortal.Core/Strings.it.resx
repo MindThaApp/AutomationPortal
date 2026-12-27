@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Il file delle impostazioni mancava o era danneggiato, quindi Automation Portal non sa con certezza dove si trova la libreria. Nessuna automazione viene eseguita e non viene salvato nulla finché non la scegli in Tutte le scorciatoie.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Sembra che la libreria sia stata modificata su due PC contemporaneamente e che l'app di sincronizzazione abbia creato una copia: {0}. Automation Portal non la tocca. Se manca qualcosa che hai salvato, potrebbe essere in quella copia.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Queste scorciatoie non sono tornate con la cartella della libreria, quindi ora sono in Eliminati di recente: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Sposta {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Copia {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Rinomina {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Nuovo file {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Nuovo file {0} (da {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Nuova cartella {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Invia {0} nel Cestino</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Elimina {0} definitivamente</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Lascia {0} com'è</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: impossibile visualizzare l'anteprima di questo passaggio</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: impossibile visualizzare l'anteprima di {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: saltato nell'anteprima (non modifica file)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: l'anteprima si ferma qui</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 elemento</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} elementi</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} verrebbero spostati</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} verrebbero copiati</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} cambierebbero nome</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} verrebbero creati come nuovi file</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} verrebbero creati come nuove cartelle</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} finirebbero nel Cestino</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} verrebbero eliminati definitivamente</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Al momento non cambierebbe nulla.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Non verrebbe eliminato nulla.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Alcuni passaggi non possono essere visualizzati in anteprima, quindi potrebbe non essere tutto.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Un passaggio</value></data>
 </root>

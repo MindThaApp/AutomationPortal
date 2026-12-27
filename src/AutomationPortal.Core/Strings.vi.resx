@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Tệp cài đặt của bạn bị thiếu hoặc bị hỏng, nên Automation Portal không biết chắc thư viện của bạn ở đâu. Không tự động hóa nào chạy và không có gì được lưu cho đến khi bạn chọn thư viện trong Tất cả phím tắt.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Có vẻ thư viện của bạn đã được thay đổi trên hai PC cùng lúc và ứng dụng đồng bộ đã tạo một bản sao: {0}. Automation Portal không động đến bản sao đó. Nếu thiếu thứ gì bạn đã lưu, có thể nó nằm trong bản sao ấy.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Các phím tắt này không trở lại cùng thư mục thư viện, nên giờ nằm trong Đã xóa gần đây: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Di chuyển {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Sao chép {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Đổi tên {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Tệp mới {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Tệp mới {0} (từ {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Thư mục mới {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Chuyển {0} vào Thùng rác</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Xóa vĩnh viễn {0}</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Giữ nguyên {0}</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: không thể xem trước bước này</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: không thể xem trước {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: bỏ qua khi xem trước (không thay đổi tệp)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: xem trước dừng tại đây</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 mục</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} mục</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>sẽ di chuyển {0}</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>sẽ sao chép {0}</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>sẽ đổi tên {0}</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>sẽ tạo {0} làm tệp mới</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>sẽ tạo {0} làm thư mục mới</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>sẽ chuyển {0} vào Thùng rác</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>sẽ xóa vĩnh viễn {0}</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Hiện tại không có gì thay đổi.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Sẽ không có gì bị xóa.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Một số bước không thể xem trước nên đây có thể chưa phải tất cả.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Một bước</value></data>
 </root>

@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Deze snelkoppeling kon niet worden opgeslagen. Probeer het opnieuw.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Kan het voorbeeld niet maken: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Er is niets gewijzigd.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… en {0} meer</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Echt uitvoeren</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Kan deze snelkoppeling niet opslaan</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Toch sluiten en je laatste wijzigingen verliezen?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Je niet-opgeslagen wijzigingen verwerpen en de herstelde versie laden?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Als je je wijzigingen behoudt, blijven ze hier en worden ze over de herstelde versie opgeslagen. De herstelde versie blijft in Versiegeschiedenis.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Hiervan kon geen concept worden gemaakt. Probeer andere woorden of begin leeg.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Kan de AI niet bereiken: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Bezig… het resultaat verschijnt hier zodra het klaar is.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Je hebt het gestopt voordat het klaar was.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Klaar zonder resultaat. Voeg aan het einde "Resultaat tonen" toe om hier iets te zien.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Versie hersteld</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Dat werkte niet. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Concept, nog niet opgeslagen</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Opslaan…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Opgeslagen</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Er wordt al iets uitgevoerd.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Er ging iets mis tijdens het uitvoeren: {0}</value></data>
 </root>

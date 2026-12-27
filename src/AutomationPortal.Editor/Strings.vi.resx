@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Không thể lưu lối tắt này. Hãy thử lại.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Không thể tạo bản xem trước: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Chưa có gì thay đổi.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… và {0} mục nữa</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Chạy thật</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Không thể lưu phím tắt này</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Vẫn đóng và mất các thay đổi mới nhất của bạn?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Bỏ các thay đổi chưa lưu và tải phiên bản đã khôi phục?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Nếu bạn giữ lại thay đổi, chúng vẫn ở đây và được lưu đè lên phiên bản đã khôi phục. Phiên bản đã khôi phục vẫn nằm trong Lịch sử phiên bản.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Không thể tạo bản nháp từ nội dung đó. Hãy thử từ khác hoặc bắt đầu trống.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Không thể kết nối AI: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Đang chạy… kết quả sẽ hiện ở đây khi xong.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Bạn đã dừng trước khi hoàn tất.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Đã xong nhưng không có kết quả. Thêm "Hiển thị kết quả" ở cuối để xem ở đây.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Đã khôi phục phiên bản</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Không thành công. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Bản nháp, chưa lưu</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Đang lưu…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Đã lưu</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Đang có một lần chạy khác.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Đã xảy ra lỗi khi chạy: {0}</value></data>
 </root>

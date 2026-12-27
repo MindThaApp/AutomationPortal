@@ -3877,4 +3877,38 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>No se pudo encontrar tu ubicación. Inténtalo de nuevo o escribe los números aquí. Windows dice: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows no pudo abrirlo</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Elija un modelo en Portal AI Host y vuelva a comprobar</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… y {0} más</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>No cambiaría nada ahora mismo.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>No se pudo crear la vista previa: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>No se ha cambiado nada.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>La última ejecución no terminó: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>En pausa: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Problema: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Se omitió la última vez: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Probando…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Ejecutando "{0}" una vez en archivos de ejemplo.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Se conservaron los archivos que dejó en la carpeta de prueba: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" ya se está ejecutando. Inténtelo de nuevo cuando termine.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" se ejecutó sin problemas.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>No se pudo restaurar el acceso directo</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>No se pudo eliminar</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>No se pudo vaciar Eliminados recientemente</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} no se pudieron eliminar. Puede que estén abiertos en otro programa o hayan cambiado desde que confirmó. Inténtelo de nuevo en un momento.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" ya no está en Eliminados recientemente.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>Se restauró "{0}".</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>No se pudo abrir la copia de seguridad</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>No se pudo agregar uno</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>No se agregó "{0}". {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Copia de seguridad restaurada</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>En pausa hasta {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Detener accesos directos en ejecución ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>No terminó: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>La copia de seguridad no se ejecutó: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Algo salió mal al ejecutar este acceso directo. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" terminó</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Algo salió mal al deshacer: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Algo salió mal al deshacer: {0} Vea los detalles para saber qué se restauró.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>No se pudieron pausar sus automatizaciones primero ({0}). No se eliminó nada.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows no indicó dónde está su carpeta Documentos, así que no hay dónde guardar la copia de seguridad. No se eliminó nada.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Ocurrió algo inesperado ({0}). Revise la carpeta Documentos para ver si hay una copia de seguridad y compruebe qué queda en la carpeta de datos de la aplicación antes de intentarlo de nuevo.</value></data>
 </root>

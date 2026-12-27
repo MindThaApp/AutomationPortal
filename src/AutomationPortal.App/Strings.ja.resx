@@ -3877,4 +3877,38 @@ Automation Portal は再起動します。オートメーションは、「オ�
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>位置情報が見つかりませんでした。もう一度試すか、ここに数値を入力してください。Windows からのメッセージ: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows で開けませんでした</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Portal AI Host でモデルを選んでから、再確認してください</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… 他 {0} 件</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>今のところ何も変更されません。</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>プレビューを作成できませんでした: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>何も変更されていません。</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>前回の実行は完了しませんでした: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>一時停止中: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>問題: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>前回スキップ: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>テスト中…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>サンプル ファイルで「{0}」を 1 回実行しています。</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>テスト フォルダーに残されたファイルは保持されました: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>「{0}」はすでに実行中です。終わってからもう一度お試しください。</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>「{0}」は問題なく実行されました。</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>ショートカットを復元できませんでした</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>削除できませんでした</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>最近削除した項目を空にできませんでした</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} 件を削除できませんでした。別のプログラムで開いているか、確認後に変更された可能性があります。しばらくしてからもう一度お試しください。</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>「{0}」はもう最近削除した項目にありません。</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>「{0}」を復元しました。</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>バックアップを開けませんでした</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>1 件を追加できませんでした</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>「{0}」は追加されませんでした。{1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>バックアップを復元しました</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>{0} まで一時停止中</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>実行中のショートカットを停止 ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>未完了: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>バックアップが実行されませんでした: {0} (「{1}」)</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>このショートカットの実行中に問題が発生しました。{0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>「{0}」が完了しました</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>元に戻す途中で問題が発生しました: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>元に戻す途中で問題が発生しました: {0} 復元された内容は詳細を確認してください。</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>先にオートメーションを一時停止できませんでした ({0})。何も削除されていません。</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows がドキュメント フォルダーの場所を返さなかったため、バックアップの保存先がありません。何も削除されていません。</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>予期しない問題が発生しました ({0})。再試行する前に、ドキュメント フォルダーにバックアップがあるか確認し、アプリのデータ フォルダーに残っている内容も見てください。</value></data>
 </root>

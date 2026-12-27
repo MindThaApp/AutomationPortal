@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossible d&apos;enregistrer ce raccourci. Réessayez.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Impossible de créer l'aperçu : {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Rien n'a été modifié.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… et {0} de plus</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Exécuter pour de vrai</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Impossible d'enregistrer ce raccourci</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Fermer quand même et perdre vos dernières modifications ?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Ignorer vos modifications non enregistrées et charger la version restaurée ?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Si vous conservez vos modifications, elles restent ici et sont enregistrées par-dessus la version restaurée. La version restaurée reste dans l'Historique des versions.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Impossible de créer un brouillon à partir de cela. Essayez d'autres mots ou commencez à vide.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Impossible de joindre l'IA : {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>En cours… le résultat apparaîtra ici à la fin.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Vous l'avez arrêté avant la fin.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Terminé sans résultat. Ajoutez « Afficher le résultat » à la fin pour voir quelque chose ici.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Version restaurée</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Cela n'a pas fonctionné. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Brouillon, pas encore enregistré</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Enregistrement…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Enregistré</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Une exécution est déjà en cours.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Un problème est survenu pendant l'exécution : {0}</value></data>
 </root>

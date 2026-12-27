@@ -3877,4 +3877,38 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Không tìm được vị trí của bạn. Hãy thử lại hoặc nhập các con số tại đây. Windows báo: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows không mở được mục đó</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Chọn một mô hình trong Portal AI Host, rồi kiểm tra lại</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… và {0} mục nữa</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Hiện tại không có gì thay đổi.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Không thể tạo bản xem trước: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Chưa có gì thay đổi.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>Lần chạy trước chưa hoàn tất: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Đã tạm dừng: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Sự cố: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Đã bỏ qua lần trước: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Đang thử nghiệm…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Đang chạy "{0}" một lần trên các tệp mẫu.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Các tệp còn lại trong thư mục thử nghiệm đã được giữ lại: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" đang chạy rồi. Hãy thử lại khi hoàn tất.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" đã chạy không gặp sự cố.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Không thể khôi phục phím tắt</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Không thể xóa</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Không thể dọn mục Đã xóa gần đây</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>Không thể xóa {0} mục. Chúng có thể đang mở trong chương trình khác hoặc đã thay đổi sau khi bạn xác nhận. Hãy thử lại sau ít phút.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" không còn trong mục Đã xóa gần đây nữa.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>Đã khôi phục "{0}".</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Không thể mở bản sao lưu</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Không thể thêm một mục</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>Chưa thêm "{0}". {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Đã khôi phục bản sao lưu</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Tạm dừng đến {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Dừng các phím tắt đang chạy ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Chưa hoàn tất: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Sao lưu không chạy: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Đã xảy ra lỗi khi chạy phím tắt này. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" đã xong</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Đã xảy ra lỗi khi hoàn tác: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Đã xảy ra lỗi khi hoàn tác: {0} Xem chi tiết để biết những gì đã được khôi phục.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Không thể tạm dừng các tự động hóa trước ({0}). Chưa có gì bị xóa.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows không cho biết thư mục Documents ở đâu nên không có chỗ lưu bản sao lưu. Chưa có gì bị xóa.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Đã xảy ra sự cố bất ngờ ({0}). Hãy kiểm tra thư mục Documents để tìm bản sao lưu và xem còn gì trong thư mục dữ liệu của ứng dụng trước khi thử lại.</value></data>
 </root>

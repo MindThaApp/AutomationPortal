@@ -3877,4 +3877,38 @@
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Не удалось определить местоположение. Попробуйте ещё раз или введите числа здесь. Сообщение Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows не удалось это открыть</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Выберите модель в Portal AI Host, затем проверьте снова</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… и ещё {0}</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Сейчас ничего не изменилось бы.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Не удалось создать предпросмотр: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Ничего не изменено.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>Последний запуск не завершился: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>На паузе: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Проблема: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>В прошлый раз пропущено: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Проверка…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Однократный запуск «{0}» на тестовых файлах.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Файлы, оставшиеся в тестовой папке, сохранены: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>«{0}» уже выполняется. Попробуйте снова после завершения.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>«{0}» выполнен без проблем.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Не удалось восстановить команду</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Не удалось удалить</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Не удалось очистить «Недавно удалённые»</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>Не удалось удалить: {0}. Возможно, они открыты в другой программе или изменились после подтверждения. Попробуйте ещё раз через минуту.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>«{0}» больше нет в «Недавно удалённых».</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>Восстановлено: «{0}».</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Не удалось открыть резервную копию</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Не удалось добавить элемент</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>«{0}» не добавлена. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Резервная копия восстановлена</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>На паузе до {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Остановить выполняемые команды ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Не завершилось: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Резервная копия не выполнена: {0} («{1}»)</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Во время выполнения этой команды что-то пошло не так. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>«{0}» завершена</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Во время отмены что-то пошло не так: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Во время отмены что-то пошло не так: {0} Подробности о том, что удалось вернуть, см. в деталях.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Не удалось сначала приостановить автоматизации ({0}). Ничего не удалено.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows не указала путь к папке «Документы», поэтому некуда сохранить резервную копию. Ничего не удалено.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Произошло что-то непредвиденное ({0}). Проверьте папку «Документы» на наличие резервной копии и посмотрите, что осталось в папке данных приложения, прежде чем пробовать снова.</value></data>
 </root>

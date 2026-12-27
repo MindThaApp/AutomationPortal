@@ -3877,4 +3877,38 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Impossibile trovare la tua posizione. Riprova o scrivi i numeri qui. Windows dice: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows non è riuscito ad aprirlo</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Scegli un modello in Portal AI Host, poi controlla di nuovo</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… e altri {0}</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Al momento non cambierebbe nulla.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Impossibile creare l'anteprima: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Non è stato modificato nulla.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>L'ultima esecuzione non è terminata: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>In pausa: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Problema: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Saltata l'ultima volta: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Test in corso…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Esecuzione singola di "{0}" su file di esempio.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>I file lasciati nella cartella di test sono stati conservati: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" è già in esecuzione. Riprova al termine.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" è stato eseguito senza problemi.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Impossibile ripristinare il comando rapido</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Impossibile eliminarlo</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Impossibile svuotare Eliminati di recente</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} non sono stati rimossi. Potrebbero essere aperti in un altro programma o essere cambiati dalla tua conferma. Riprova tra un momento.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" non è più in Eliminati di recente.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}" ripristinato.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Impossibile aprire il backup</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Impossibile aggiungerne uno</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" non è stato aggiunto. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Backup ripristinato</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>In pausa fino alle {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Interrompi comandi rapidi in esecuzione ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Non terminato: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Il backup non è stato eseguito: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Qualcosa è andato storto durante l'esecuzione di questo comando rapido. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" terminato</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Qualcosa è andato storto durante l'annullamento: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Qualcosa è andato storto durante l'annullamento: {0} Vedi i dettagli per sapere cosa è stato ripristinato.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Impossibile mettere prima in pausa le automazioni ({0}). Non è stato rimosso nulla.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows non ha indicato dove si trova la cartella Documenti, quindi non c'è posto per il backup. Non è stato rimosso nulla.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Si è verificato un problema imprevisto ({0}). Controlla nella cartella Documenti se c'è un backup e guarda cosa resta nella cartella dati dell'app prima di riprovare.</value></data>
 </root>

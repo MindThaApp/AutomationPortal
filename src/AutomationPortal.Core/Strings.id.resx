@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>File pengaturan Anda hilang atau rusak, jadi Automation Portal tidak tahu pasti di mana pustaka Anda. Tidak ada otomasi yang berjalan dan tidak ada yang disimpan sampai Anda memilihnya di Semua Pintasan.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Sepertinya pustaka Anda diubah di dua PC pada saat yang sama, dan aplikasi sinkronisasi membuat salinan: {0}. Automation Portal membiarkannya. Jika ada yang Anda simpan tetapi hilang, mungkin ada di salinan itu.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Pintasan ini tidak kembali bersama folder pustaka Anda, jadi sekarang ada di Baru saja dihapus: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Pindahkan {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Salin {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Ganti nama {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>File baru {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>File baru {0} (dari {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Folder baru {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Kirim {0} ke Keranjang Sampah</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Hapus {0} secara permanen</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Biarkan {0} seperti semula</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: tidak dapat mempratinjau langkah ini</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: tidak dapat mempratinjau {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: dilewati dalam pratinjau (tidak mengubah file)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: pratinjau berhenti di sini</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 item</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} item</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} akan dipindahkan</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} akan disalin</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} akan diganti namanya</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} akan dibuat sebagai file baru</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} akan dibuat sebagai folder baru</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} akan masuk ke Keranjang Sampah</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} akan dihapus permanen</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Tidak ada yang akan berubah saat ini.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Tidak ada yang akan dihapus.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Beberapa langkah tidak dapat dipratinjau, jadi ini mungkin belum semuanya.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Satu langkah</value></data>
 </root>

@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>您的設定檔遺失或已損壞，因此 Automation Portal 無法確定您的資料庫在哪裡。在「所有捷徑」中選擇它之前，不會執行自動化，也不會儲存任何內容。</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>您的資料庫似乎在兩台電腦上同時被變更，同步應用程式建立了一個複本：{0}。Automation Portal 不會動它。如果缺少您儲存過的內容，可能就在該複本中。</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>以下捷徑沒有隨資料庫資料夾一起恢復，現在位於「最近刪除」中：{0}。</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>移動 {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>複製 {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>重新命名 {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>新檔案 {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>新檔案 {0}（來自 {1}）</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>新資料夾 {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>將 {0} 移至資源回收筒</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>永久刪除 {0}</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>保留 {0} 原狀</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}：無法預覽此步驟</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}：無法預覽 {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}：已在預覽中略過（不會變更檔案）</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}：預覽在此停止</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 個項目</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} 個項目</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0}將移動</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0}將複製</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0}將重新命名</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0}將建立為新檔案</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0}將建立為新資料夾</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0}將移至資源回收筒</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0}將永久刪除</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>目前不會有任何變更。</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>不會刪除任何內容。</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>部分步驟無法預覽，因此這可能不是全部內容。</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>一個步驟</value></data>
 </root>

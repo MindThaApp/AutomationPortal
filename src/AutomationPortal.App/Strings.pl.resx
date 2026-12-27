@@ -3877,4 +3877,38 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Nie udało się znaleźć Twojej lokalizacji. Spróbuj ponownie lub wpisz liczby tutaj. Komunikat systemu Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>System Windows nie mógł tego otworzyć</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Wybierz model w Portal AI Host, a potem sprawdź ponownie</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… i jeszcze {0}</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Teraz nic by się nie zmieniło.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Nie udało się utworzyć podglądu: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Nic nie zostało zmienione.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>Ostatnie uruchomienie nie zostało zakończone: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Wstrzymano: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Problem: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Pominięto ostatnio: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Testowanie…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Jednorazowe uruchamianie „{0}” na przykładowych plikach.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Pliki pozostawione w folderze testowym zostały zachowane: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>„{0}” jest już uruchomiony. Spróbuj ponownie, gdy się zakończy.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>„{0}” został uruchomiony bez problemów.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Nie udało się przywrócić skrótu</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Nie udało się usunąć</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Nie udało się opróżnić Ostatnio usuniętych</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>Nie udało się usunąć: {0}. Mogą być otwarte w innym programie lub zmienione od czasu potwierdzenia. Spróbuj ponownie za chwilę.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>„{0}” nie ma już w Ostatnio usuniętych.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>Przywrócono „{0}”.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Nie udało się otworzyć kopii zapasowej</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Nie udało się dodać jednego elementu</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>Nie dodano „{0}”. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Przywrócono kopię zapasową</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Wstrzymano do {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Zatrzymaj uruchomione skróty ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Nie ukończono: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Kopia zapasowa się nie uruchomiła: {0} („{1}”)</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Coś poszło nie tak podczas uruchamiania tego skrótu. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>Ukończono „{0}”</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Coś poszło nie tak podczas cofania: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Coś poszło nie tak podczas cofania: {0} Zobacz szczegóły, aby sprawdzić, co zostało przywrócone.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Nie udało się najpierw wstrzymać automatyzacji ({0}). Nic nie zostało usunięte.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>System Windows nie wskazał folderu Dokumenty, więc nie ma gdzie zapisać kopii zapasowej. Nic nie zostało usunięte.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Wystąpił nieoczekiwany błąd ({0}). Sprawdź folder Dokumenty pod kątem kopii zapasowej i zobacz, co pozostało w folderze danych aplikacji przed ponowną próbą.</value></data>
 </root>

@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>No se pudo guardar este atajo. Inténtalo de nuevo.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>No se pudo crear la vista previa: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>No se ha cambiado nada.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… y {0} más</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Ejecutar de verdad</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>No se pudo guardar este acceso directo</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>¿Cerrar de todos modos y perder los últimos cambios?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>¿Descartar los cambios sin guardar y cargar la versión restaurada?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Si conserva sus cambios, se quedan aquí y se guardan sobre la versión restaurada. La versión restaurada permanece en el Historial de versiones.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>No se pudo crear un borrador con eso. Pruebe con otras palabras o empiece en blanco.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>No se pudo conectar con la IA: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Ejecutando… el resultado aparecerá aquí cuando termine.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Lo detuvo antes de que terminara.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Terminó sin resultado. Agregue "Mostrar resultado" al final para ver algo aquí.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Versión restaurada</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Eso no funcionó. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Borrador, aún sin guardar</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Guardando…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Guardado</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Ya hay una ejecución en curso.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Algo salió mal durante la ejecución: {0}</value></data>
 </root>

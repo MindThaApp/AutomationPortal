@@ -3877,4 +3877,38 @@
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>आपका स्थान नहीं मिला। फिर से कोशिश करें या संख्याएँ यहाँ लिखें। Windows का संदेश: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows इसे खोल नहीं सका</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Portal AI Host में कोई मॉडल चुनें, फिर दोबारा जाँचें</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… और {0} अन्य</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>अभी कुछ नहीं बदलेगा।</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>पूर्वावलोकन नहीं बन सका: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>कुछ भी बदला नहीं गया है।</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>पिछला रन पूरा नहीं हुआ: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>रुका हुआ: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>समस्या: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>पिछली बार छोड़ा गया: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>परीक्षण हो रहा है…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>नमूना फ़ाइलों पर "{0}" को एक बार चलाया जा रहा है।</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>परीक्षण फ़ोल्डर में छोड़ी गई फ़ाइलें रखी गईं: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" पहले से चल रहा है। पूरा होने पर फिर से प्रयास करें।</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" बिना किसी समस्या के चला।</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>शॉर्टकट पुनर्स्थापित नहीं हो सका</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>इसे हटाया नहीं जा सका</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>हाल में हटाए गए खाली नहीं हो सके</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} हटाए नहीं जा सके। हो सकता है वे किसी अन्य प्रोग्राम में खुले हों, या आपकी पुष्टि के बाद बदल गए हों। थोड़ी देर में फिर से प्रयास करें।</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" अब हाल में हटाए गए में नहीं है।</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}" पुनर्स्थापित किया गया।</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>बैकअप नहीं खोला जा सका</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>एक को जोड़ा नहीं जा सका</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" नहीं जोड़ा गया। {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>बैकअप पुनर्स्थापित</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>{0} तक रुका हुआ</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>चल रहे शॉर्टकट रोकें ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>पूरा नहीं हुआ: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>बैकअप नहीं चला: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>यह शॉर्टकट चलाते समय कुछ गलत हो गया। {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" पूरा हुआ</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>पूर्ववत करते समय कुछ गलत हो गया: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>पूर्ववत करते समय कुछ गलत हो गया: {0} क्या वापस रखा गया, इसके लिए विवरण देखें।</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>पहले आपके ऑटोमेशन रोके नहीं जा सके ({0})। कुछ भी हटाया नहीं गया।</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows ने नहीं बताया कि आपका Documents फ़ोल्डर कहाँ है, इसलिए बैकअप रखने की कोई जगह नहीं है। कुछ भी हटाया नहीं गया।</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>कुछ अप्रत्याशित हुआ ({0})। बैकअप के लिए Documents फ़ोल्डर जाँचें और फिर से प्रयास करने से पहले देखें कि ऐप के डेटा फ़ोल्डर में अभी क्या है।</value></data>
 </root>

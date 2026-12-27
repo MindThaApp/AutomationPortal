@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Impossibile salvare questa scorciatoia. Riprova.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Impossibile creare l'anteprima: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Non è stato modificato nulla.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… e altri {0}</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Esegui davvero</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Impossibile salvare questo comando rapido</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Chiudere comunque e perdere le ultime modifiche?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Scartare le modifiche non salvate e caricare la versione ripristinata?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Se mantieni le modifiche, restano qui e vengono salvate sopra la versione ripristinata. La versione ripristinata resta in Cronologia versioni.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Impossibile creare una bozza da questo. Prova con altre parole o inizia da zero.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Impossibile raggiungere l'IA: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>In esecuzione… il risultato apparirà qui al termine.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Lo hai interrotto prima che finisse.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Terminato senza risultati. Aggiungi "Mostra risultato" alla fine per vedere qualcosa qui.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Versione ripristinata</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Non ha funzionato. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Bozza, non ancora salvata</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Salvataggio…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Salvato</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Un'esecuzione è già in corso.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Qualcosa è andato storto durante l'esecuzione: {0}</value></data>
 </root>

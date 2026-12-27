@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać tego skrótu. Spróbuj ponownie.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Nie udało się utworzyć podglądu: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Nic nie zostało zmienione.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… i jeszcze {0}</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Uruchom naprawdę</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Nie udało się zapisać tego skrótu</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Zamknąć mimo to i utracić ostatnie zmiany?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Odrzucić niezapisane zmiany i wczytać przywróconą wersję?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Jeśli zachowasz zmiany, pozostaną tutaj i zostaną zapisane na przywróconej wersji. Przywrócona wersja pozostanie w Historii wersji.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Nie udało się utworzyć z tego szkicu. Użyj innych słów lub zacznij od pustego.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Nie udało się połączyć z AI: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Uruchamianie… wynik pojawi się tutaj po zakończeniu.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Zatrzymano przed zakończeniem.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Zakończono bez wyniku. Dodaj na końcu „Pokaż wynik”, aby coś tu zobaczyć.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Przywrócono wersję</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>To nie zadziałało. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Szkic, jeszcze niezapisany</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Zapisywanie…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Zapisano</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Uruchomienie jest już w toku.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Coś poszło nie tak podczas uruchamiania: {0}</value></data>
 </root>

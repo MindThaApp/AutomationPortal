@@ -3877,4 +3877,38 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Je locatie is niet gevonden. Probeer het opnieuw of typ de getallen hier. Windows meldt: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows kon dit niet openen</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Kies een model in Portal AI Host en controleer dan opnieuw</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… en {0} meer</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Er zou nu niets veranderen.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Kan het voorbeeld niet maken: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Er is niets gewijzigd.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>De laatste uitvoering is niet voltooid: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Gepauzeerd: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Probleem: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Vorige keer overgeslagen: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Testen…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>"{0}" wordt eenmaal uitgevoerd op voorbeeldbestanden.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Bestanden in de testmap zijn bewaard: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" wordt al uitgevoerd. Probeer het opnieuw als deze klaar is.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" is zonder problemen uitgevoerd.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Kan de snelkoppeling niet herstellen</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Kan dit niet verwijderen</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Kan Recent verwijderd niet leegmaken</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} konden niet worden verwijderd. Ze zijn mogelijk geopend in een ander programma of gewijzigd sinds je bevestiging. Probeer het over een moment opnieuw.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" staat niet meer in Recent verwijderd.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}" hersteld.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Kan de back-up niet openen</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Kan er één niet toevoegen</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" is niet toegevoegd. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Back-up hersteld</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Gepauzeerd tot {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Actieve snelkoppelingen stoppen ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Niet voltooid: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Back-up is niet uitgevoerd: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Er ging iets mis bij het uitvoeren van deze snelkoppeling. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" voltooid</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Er ging iets mis bij het ongedaan maken: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Er ging iets mis bij het ongedaan maken: {0} Bekijk de details om te zien wat is teruggezet.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Kan je automatiseringen niet eerst pauzeren ({0}). Er is niets verwijderd.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows heeft niet doorgegeven waar je map Documenten staat, dus er is geen plek voor de back-up. Er is niets verwijderd.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Er ging iets onverwachts mis ({0}). Controleer de map Documenten op een back-up en bekijk wat er nog in de gegevensmap van de app staat voordat je het opnieuw probeert.</value></data>
 </root>

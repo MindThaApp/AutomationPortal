@@ -3877,4 +3877,38 @@ S'il est encore en cours de synchronisation, annulez et attendez la fin. Si vous
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Impossible de trouver votre position. Réessayez ou saisissez les nombres ici. Windows indique : {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows n'a pas pu ouvrir cet élément</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Choisissez un modèle dans Portal AI Host, puis vérifiez à nouveau</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… et {0} de plus</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Rien ne changerait pour le moment.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Impossible de créer l'aperçu : {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Rien n'a été modifié.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>La dernière exécution ne s'est pas terminée : {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Suspendu : {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Problème : {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Ignoré la dernière fois : {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Test en cours…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Exécution unique de « {0} » sur des fichiers d'exemple.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Les fichiers laissés dans le dossier de test ont été conservés : {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>« {0} » est déjà en cours d'exécution. Réessayez quand ce sera terminé.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>« {0} » s'est exécuté sans problème.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Impossible de restaurer le raccourci</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Impossible de le supprimer</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Impossible de vider Supprimés récemment</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} n'ont pas pu être supprimés. Ils sont peut-être ouverts dans un autre programme ou ont été modifiés depuis votre confirmation. Réessayez dans un instant.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>« {0} » n'est plus dans Supprimés récemment.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>« {0} » restauré.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Impossible d'ouvrir la sauvegarde</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Impossible d'en ajouter un</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>« {0} » n'a pas été ajouté. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Sauvegarde restaurée</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Suspendu jusqu'à {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Arrêter les raccourcis en cours ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Inachevé : {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>La sauvegarde ne s'est pas exécutée : {0} (« {1} »)</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Un problème est survenu lors de l'exécution de ce raccourci. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>« {0} » terminé</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Un problème est survenu lors de l'annulation : {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Un problème est survenu lors de l'annulation : {0} Consultez les détails pour voir ce qui a été remis en place.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Impossible de suspendre d'abord vos automatisations ({0}). Rien n'a été supprimé.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows n'a pas indiqué où se trouve votre dossier Documents ; il n'y a donc aucun endroit pour placer la sauvegarde. Rien n'a été supprimé.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Une erreur inattendue s'est produite ({0}). Vérifiez le dossier Documents pour une sauvegarde et regardez ce qui reste dans le dossier de données de l'application avant de réessayer.</value></data>
 </root>

@@ -3877,4 +3877,38 @@
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>تعذّر العثور على موقعك. حاول مرة أخرى، أو اكتب الأرقام هنا. رسالة Windows: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>تعذّر على Windows فتح ذلك</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>اختر نموذجًا في Portal AI Host، ثم تحقق مرة أخرى</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… و{0} أخرى</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>لن يتغير شيء الآن.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>تعذر إنشاء المعاينة: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>لم يتغير شيء.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>لم يكتمل التشغيل الأخير: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>متوقف مؤقتًا: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>مشكلة: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>تم التخطي في المرة السابقة: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>جارٍ الاختبار…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>جارٍ تشغيل "{0}" مرة واحدة على ملفات تجريبية.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>تم الاحتفاظ بالملفات التي تركها في مجلد الاختبار: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" قيد التشغيل بالفعل. حاول مجددًا عند انتهائه.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>تم تشغيل "{0}" دون مشاكل.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>تعذر استعادة الاختصار</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>تعذر حذفه</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>تعذر إفراغ المحذوفة مؤخرًا</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>تعذر حذف {0}. قد تكون مفتوحة في برنامج آخر، أو تغيرت منذ تأكيدك. حاول مجددًا بعد لحظة.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>لم يعد "{0}" موجودًا في المحذوفة مؤخرًا.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>تمت استعادة "{0}".</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>تعذر فتح النسخة الاحتياطية</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>تعذر إضافة عنصر</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>لم تتم إضافة "{0}". {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>تمت استعادة النسخة الاحتياطية</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>متوقف مؤقتًا حتى {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>إيقاف الاختصارات قيد التشغيل ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>لم يكتمل: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>لم يعمل النسخ الاحتياطي: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>حدث خطأ أثناء تشغيل هذا الاختصار. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>اكتمل "{0}"</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>حدث خطأ أثناء التراجع: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>حدث خطأ أثناء التراجع: {0} راجع التفاصيل لمعرفة ما تمت إعادته.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>تعذر إيقاف الأتمتات مؤقتًا أولًا ({0}). لم يُحذف شيء.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>لم يحدد Windows مكان مجلد المستندات، لذا لا يوجد مكان لحفظ النسخة الاحتياطية. لم يُحذف شيء.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>حدث أمر غير متوقع ({0}). تحقق من مجلد المستندات للبحث عن نسخة احتياطية، وراجع ما لا يزال في مجلد بيانات التطبيق قبل المحاولة مجددًا.</value></data>
 </root>

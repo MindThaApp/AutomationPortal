@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>บันทึกทางลัดนี้ไม่ได้ ลองอีกครั้ง</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>ไม่สามารถสร้างตัวอย่างได้: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>ไม่มีอะไรเปลี่ยนแปลง</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… และอีก {0} รายการ</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>เรียกใช้จริง</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>ไม่สามารถบันทึกทางลัดนี้ได้</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>ปิดต่อไปและยอมเสียการเปลี่ยนแปลงล่าสุดหรือไม่?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>ละทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกและโหลดเวอร์ชันที่กู้คืนหรือไม่?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>หากเก็บการเปลี่ยนแปลงไว้ การเปลี่ยนแปลงจะอยู่ที่นี่และบันทึกทับเวอร์ชันที่กู้คืน เวอร์ชันที่กู้คืนจะยังอยู่ในประวัติเวอร์ชัน</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>ไม่สามารถสร้างฉบับร่างจากข้อความนั้นได้ ลองใช้คำอื่น หรือเริ่มจากว่าง</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>ไม่สามารถติดต่อ AI ได้: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>กำลังทำงาน… ผลลัพธ์จะปรากฏที่นี่เมื่อเสร็จสิ้น</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>คุณหยุดการทำงานก่อนที่จะเสร็จสิ้น</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>เสร็จสิ้นโดยไม่มีผลลัพธ์ เพิ่ม "แสดงผลลัพธ์" ที่ท้ายทางลัดเพื่อดูผลที่นี่</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>กู้คืนเวอร์ชันแล้ว</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>ไม่สำเร็จ {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>ฉบับร่าง ยังไม่ได้บันทึก</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>กำลังบันทึก…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>บันทึกแล้ว</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>มีการทำงานกำลังดำเนินอยู่แล้ว</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>เกิดข้อผิดพลาดขณะทำงาน: {0}</value></data>
 </root>

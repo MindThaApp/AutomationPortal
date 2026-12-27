@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Je instellingenbestand ontbrak of was beschadigd, dus Automation Portal weet niet zeker waar je bibliotheek is. Tot je die kiest in Alle snelkoppelingen, worden er geen automatiseringen uitgevoerd en wordt er niets opgeslagen.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Het lijkt erop dat je bibliotheek op twee pc's tegelijk is gewijzigd en dat je synchronisatie-app een kopie heeft gemaakt: {0}. Automation Portal laat die met rust. Mis je iets wat je hebt opgeslagen, dan staat het misschien in die kopie.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Deze snelkoppelingen zijn niet teruggekomen met de map van je bibliotheek en staan nu in Onlangs verwijderd: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>{0} verplaatsen → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>{0} kopiëren → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>{0} hernoemen → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Nieuw bestand {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Nieuw bestand {0} (van {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Nieuwe map {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>{0} naar de Prullenbak verplaatsen</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>{0} definitief verwijderen</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>{0} ongewijzigd laten</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: kan geen voorbeeld van deze stap tonen</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: kan geen voorbeeld van {1} tonen</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: overgeslagen in het voorbeeld (wijzigt geen bestanden)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: het voorbeeld stopt hier</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 item</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} items</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} zouden worden verplaatst</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} zouden worden gekopieerd</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} zouden een nieuwe naam krijgen</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} zouden als nieuwe bestanden worden gemaakt</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} zouden als nieuwe mappen worden gemaakt</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} zouden naar de Prullenbak gaan</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} zouden definitief worden verwijderd</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Er zou nu niets veranderen.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Er zou niets worden verwijderd.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Sommige stappen kunnen niet in het voorbeeld worden getoond, dus dit is mogelijk niet alles.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Een stap</value></data>
 </root>

@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Не удалось сохранить этот ярлык. Повторите попытку.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Не удалось создать предпросмотр: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Ничего не изменено.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… и ещё {0}</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Выполнить по-настоящему</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Не удалось сохранить эту команду</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Всё равно закрыть и потерять последние изменения?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Отбросить несохранённые изменения и загрузить восстановленную версию?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Если оставить изменения, они останутся здесь и сохранятся поверх восстановленной версии. Восстановленная версия останется в Истории версий.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Не удалось создать черновик по этому описанию. Попробуйте другие слова или начните с пустого.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Не удалось связаться с ИИ: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Выполняется… результат появится здесь по завершении.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Вы остановили выполнение до завершения.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Завершено без результата. Добавьте «Показать результат» в конце, чтобы увидеть его здесь.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Версия восстановлена</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Не получилось. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Черновик, ещё не сохранён</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Сохранение…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Запуск уже выполняется.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Во время выполнения что-то пошло не так: {0}</value></data>
 </root>

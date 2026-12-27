@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>이 바로 가기를 저장하지 못했습니다. 다시 시도하세요.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>미리 보기를 만들 수 없습니다: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>변경된 내용이 없습니다.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… 외 {0}개 더 있음</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>실제로 실행</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>이 단축어를 저장할 수 없습니다</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>그래도 닫고 최신 변경 내용을 잃으시겠습니까?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>저장되지 않은 변경 내용을 버리고 복원된 버전을 불러올까요?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>변경 내용을 유지하면 여기에 남아 복원된 버전 위에 저장됩니다. 복원된 버전은 버전 기록에 남습니다.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>그 내용으로 초안을 만들 수 없습니다. 다른 표현을 시도하거나 빈 상태로 시작하세요.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>AI에 연결할 수 없습니다: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>실행 중… 완료되면 여기에 결과가 표시됩니다.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>완료되기 전에 중지했습니다.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>결과 없이 끝났습니다. 여기에 표시하려면 끝에 "결과 표시"를 추가하세요.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>버전 복원됨</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>작동하지 않았습니다. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>초안, 아직 저장되지 않음</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>저장 중…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>저장됨</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>이미 실행 중입니다.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>실행하는 중 문제가 발생했습니다: {0}</value></data>
 </root>

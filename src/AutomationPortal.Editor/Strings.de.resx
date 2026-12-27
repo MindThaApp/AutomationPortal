@@ -975,4 +975,24 @@
   <data name="EditorViewModel_SaveFailed" xml:space="preserve">
     <value>Dieser Kurzbefehl konnte nicht gespeichert werden. Versuche es erneut.</value>
   </data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Die Vorschau konnte nicht erstellt werden: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Es wurde nichts geändert.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… und {0} weitere</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Wirklich ausführen</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Dieser Kurzbefehl konnte nicht gespeichert werden</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Trotzdem schließen und Ihre letzten Änderungen verwerfen?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Ihre ungespeicherten Änderungen verwerfen und die wiederhergestellte Version laden?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>Wenn Sie Ihre Änderungen behalten, bleiben sie hier und werden über die wiederhergestellte Version gespeichert. Die wiederhergestellte Version bleibt im Versionsverlauf.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Daraus konnte kein Entwurf erstellt werden. Versuchen Sie andere Worte oder starten Sie leer.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Die KI war nicht erreichbar: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Läuft… das Ergebnis erscheint hier, sobald es fertig ist.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>Sie haben es vor dem Ende gestoppt.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>Ohne Ergebnis beendet. Fügen Sie am Ende "Ergebnis anzeigen" hinzu, um hier etwas zu sehen.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Version wiederhergestellt</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>Das hat nicht funktioniert. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Entwurf, noch nicht gespeichert</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Speichert…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Gespeichert</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>Es läuft bereits eine Ausführung.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Beim Ausführen ist etwas schiefgelaufen: {0}</value></data>
 </root>

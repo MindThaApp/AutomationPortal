@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Votre fichier de paramètres était absent ou endommagé ; Automation Portal ne sait donc pas avec certitude où se trouve votre bibliothèque. Aucune automatisation ne s'exécute et rien n'est enregistré tant que vous ne l'avez pas choisie dans Tous les raccourcis.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Votre bibliothèque semble avoir été modifiée sur deux PC en même temps, et votre application de synchronisation a créé une copie : {0}. Automation Portal n'y touche pas. S'il manque quelque chose que vous avez enregistré, c'est peut-être dans cette copie.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Ces raccourcis ne sont pas revenus avec le dossier de votre bibliothèque ; ils sont maintenant dans Supprimés récemment : {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Déplacer {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Copier {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Renommer {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Nouveau fichier {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Nouveau fichier {0} (à partir de {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Nouveau dossier {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Envoyer {0} dans la Corbeille</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Supprimer définitivement {0}</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Laisser {0} tel quel</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0} : impossible d'afficher un aperçu de cette étape</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0} : impossible d'afficher un aperçu de {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0} : ignorée dans l'aperçu (ne modifie aucun fichier)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0} : l'aperçu s'arrête ici</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 élément</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} éléments</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} à déplacer</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} à copier</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} à renommer</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} à créer comme nouveaux fichiers</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} à créer comme nouveaux dossiers</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} vers la Corbeille</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} à supprimer définitivement</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Rien ne changerait pour le moment.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Rien ne serait supprimé.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Certaines étapes ne peuvent pas être prévisualisées ; cette liste peut donc être incomplète.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Une étape</value></data>
 </root>

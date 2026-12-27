@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>설정 파일이 없거나 손상되어 Automation Portal이 라이브러리 위치를 확실히 알 수 없습니다. 모든 바로 가기에서 선택할 때까지 자동화가 실행되지 않고 아무것도 저장되지 않습니다.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>라이브러리가 두 PC에서 동시에 변경되어 동기화 앱이 사본을 만든 것 같습니다: {0}. Automation Portal은 이 사본을 그대로 둡니다. 저장한 항목이 없다면 그 사본에 있을 수 있습니다.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>다음 바로 가기는 라이브러리 폴더와 함께 돌아오지 않아 이제 최근 삭제된 항목에 있습니다: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>{0} 이동 → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>{0} 복사 → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>{0} 이름 바꾸기 → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>새 파일 {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>새 파일 {0} ({1}에서)</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>새 폴더 {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>{0}을(를) 휴지통으로 보내기</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>{0} 영구 삭제</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>{0} 그대로 두기</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: 이 단계는 미리 볼 수 없습니다</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: {1}을(를) 미리 볼 수 없습니다</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: 미리 보기에서 건너뜀 (파일을 바꾸지 않음)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: 미리 보기가 여기서 멈춥니다</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1개 항목</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0}개 항목</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} 이동 예정</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} 복사 예정</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} 이름 변경 예정</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} 새 파일로 생성 예정</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} 새 폴더로 생성 예정</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} 휴지통으로 이동 예정</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} 영구 삭제 예정</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>지금은 바뀌는 것이 없습니다.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>삭제되는 항목은 없습니다.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>일부 단계는 미리 볼 수 없으므로 전체 내용이 아닐 수 있습니다.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>단계</value></data>
 </root>

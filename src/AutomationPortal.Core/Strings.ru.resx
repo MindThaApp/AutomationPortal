@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Файл настроек отсутствовал или был повреждён, поэтому Automation Portal не знает точно, где находится библиотека. Пока вы не выберете её в разделе «Все ярлыки», автоматизации не запускаются и ничего не сохраняется.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Похоже, библиотека была изменена на двух компьютерах одновременно, и приложение синхронизации создало копию: {0}. Automation Portal её не трогает. Если не хватает чего-то сохранённого, оно может быть в этой копии.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Эти ярлыки не вернулись вместе с папкой библиотеки, поэтому теперь они в «Недавно удалённых»: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Переместить {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Копировать {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Переименовать {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Новый файл {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Новый файл {0} (из {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Новая папка {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Отправить {0} в Корзину</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Удалить {0} навсегда</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Оставить {0} как есть</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: предпросмотр этого шага невозможен</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: предпросмотр {1} невозможен</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: пропущено в предпросмотре (не меняет файлы)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: предпросмотр останавливается здесь</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 элемент</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>элементов: {0}</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>будет перемещено — {0}</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>будет скопировано — {0}</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>будет переименовано — {0}</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>будет создано новых файлов — {0}</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>будет создано новых папок — {0}</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>отправится в Корзину — {0}</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>будет удалено навсегда — {0}</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Сейчас ничего не изменилось бы.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Ничего не было бы удалено.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Некоторые шаги нельзя просмотреть заранее, поэтому это может быть не всё.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Шаг</value></data>
 </root>

@@ -3877,4 +3877,38 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Din plats hittades inte. Försök igen eller skriv siffrorna här. Windows säger: {0}</value></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows kunde inte öppna det</value></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Välj en modell i Portal AI Host och kontrollera sedan igen</value></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… och {0} till</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Inget skulle ändras just nu.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Det gick inte att skapa förhandsgranskningen: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Inget har ändrats.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>Senaste körningen slutfördes inte: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Pausad: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Problem: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Hoppades över senast: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Testar…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Kör "{0}" en gång på exempelfiler.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Filer som lämnades i testmappen behölls: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" körs redan. Försök igen när den är klar.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" kördes utan problem.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Det gick inte att återställa genvägen</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Det gick inte att ta bort den</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Det gick inte att tömma Nyligen borttagna</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} kunde inte tas bort. De kan vara öppna i ett annat program eller ha ändrats sedan du bekräftade. Försök igen om en stund.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" finns inte längre i Nyligen borttagna.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>"{0}" återställd.</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Det gick inte att öppna säkerhetskopian</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Det gick inte att lägga till en</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" lades inte till. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Säkerhetskopia återställd</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Pausad till {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Stoppa genvägar som körs ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Slutfördes inte: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Säkerhetskopieringen kördes inte: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Något gick fel när den här genvägen kördes. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" slutförd</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Något gick fel vid ångra: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Något gick fel vid ångra: {0} Se detaljer för vad som återställdes.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Det gick inte att pausa dina automatiseringar först ({0}). Inget togs bort.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows angav inte var mappen Dokument finns, så det finns ingenstans att lägga säkerhetskopian. Inget togs bort.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Något oväntat hände ({0}). Kontrollera om det finns en säkerhetskopia i mappen Dokument och titta på vad som finns kvar i appens datamapp innan du försöker igen.</value></data>
 </root>

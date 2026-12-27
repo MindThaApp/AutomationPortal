@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Pliku ustawień brakowało lub był uszkodzony, więc Automation Portal nie wie na pewno, gdzie jest biblioteka. Dopóki nie wybierzesz jej w sekcji Wszystkie skróty, żadne automatyzacje się nie uruchamiają i nic nie jest zapisywane.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Wygląda na to, że biblioteka została zmieniona na dwóch komputerach jednocześnie i aplikacja synchronizująca utworzyła kopię: {0}. Automation Portal jej nie rusza. Jeśli brakuje czegoś, co zapisano, może to być w tej kopii.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Te skróty nie wróciły razem z folderem biblioteki, więc są teraz w Ostatnio usuniętych: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Przenieś {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Kopiuj {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Zmień nazwę {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Nowy plik {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Nowy plik {0} (z {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Nowy folder {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Wyślij {0} do Kosza</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Usuń {0} trwale</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Pozostaw {0} bez zmian</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: nie można wyświetlić podglądu tego kroku</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: nie można wyświetlić podglądu {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: pominięto w podglądzie (nie zmienia plików)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: podgląd zatrzymuje się tutaj</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 element</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>elementy ({0})</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>do przeniesienia: {0}</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>do skopiowania: {0}</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>do zmiany nazwy: {0}</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>jako nowe pliki: {0}</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>jako nowe foldery: {0}</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>do Kosza: {0}</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>do trwałego usunięcia: {0}</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Teraz nic by się nie zmieniło.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Nic nie zostałoby usunięte.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Niektórych kroków nie można podejrzeć, więc lista może być niepełna.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Krok</value></data>
 </root>

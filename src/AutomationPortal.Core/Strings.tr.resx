@@ -149,4 +149,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Ayar dosyanız eksik veya hasarlıydı, bu yüzden Automation Portal kitaplığınızın nerede olduğunu kesin olarak bilmiyor. Tüm Kısayollar'da seçene kadar hiçbir otomasyon çalışmaz ve hiçbir şey kaydedilmez.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>Kitaplığınız iki bilgisayarda aynı anda değiştirilmiş ve eşitleme uygulamanız bir kopya oluşturmuş gibi görünüyor: {0}. Automation Portal ona dokunmaz. Kaydettiğiniz bir şey eksikse o kopyada olabilir.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>Bu kısayollar kitaplık klasörünüzle birlikte geri gelmedi, bu yüzden artık Son silinenler'de: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>{0} taşı → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>{0} kopyala → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>{0} yeniden adlandır → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>Yeni dosya {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>Yeni dosya {0} ({1} kaynağından)</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>Yeni klasör {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>{0} öğesini Geri Dönüşüm Kutusu'na gönder</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>{0} öğesini kalıcı olarak sil</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>{0} öğesini olduğu gibi bırak</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: bu adım önizlenemiyor</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: {1} önizlenemiyor</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: önizlemede atlandı (dosyaları değiştirmez)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: önizleme burada durur</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 öğe</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} öğe</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} taşınacak</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} kopyalanacak</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} yeniden adlandırılacak</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} yeni dosya olarak oluşturulacak</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} yeni klasör olarak oluşturulacak</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} Geri Dönüşüm Kutusu'na gidecek</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} kalıcı olarak silinecek</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Şu anda hiçbir şey değişmez.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Hiçbir şey silinmez.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Bazı adımlar önizlenemediği için bu liste eksik olabilir.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>Bir adım</value></data>
 </root>
