@@ -907,6 +907,28 @@ public sealed class PortalAiHostTests : IDisposable
         Assert.False(PortalAiHostStatus.ReadyHint);
     }
 
+    /// <summary>A keys file that can't be read at all.</summary>
+    private sealed class UnreadableSecrets(string message) : ISecretStore
+    {
+        public string? LoadError => message;
+        public string? Get(string name) => throw new LibraryException(message);
+        public void Set(string name, string value) => throw new LibraryException(message);
+        public void Remove(string name) => throw new LibraryException(message);
+    }
+
+    [Fact]
+    public async Task Forget_clears_ready_hint_and_keeps_the_message_when_the_keys_cant_be_read()
+    {
+        var h = new StubHandler { Respond = _ => Ping() };
+        var http = new HttpClient(h);
+        PortalAiHostStatus.SetReady(true);
+        var session = new PortalAiHostSession(http, new UnreadableSecrets("keys can't be read"), Discovery(http), (_, _) => Task.CompletedTask);
+
+        Assert.Equal("keys can't be read", (await Assert.ThrowsAsync<LibraryException>(() => session.ForgetAsync())).Message);
+        Assert.False(PortalAiHostStatus.ReadyHint);
+        Assert.Empty(h.Calls);
+    }
+
     [Fact]
     public async Task Forget_keeps_access_that_was_given_meanwhile()
     {

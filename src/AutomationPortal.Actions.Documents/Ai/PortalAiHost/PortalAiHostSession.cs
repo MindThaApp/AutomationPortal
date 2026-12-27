@@ -309,7 +309,13 @@ public sealed class PortalAiHostSession
     /// <exception cref="LibraryException">The saved token couldn't be read or deleted. The host was told if it could be read.</exception>
     public async Task ForgetAsync(CancellationToken ct = default)
     {
-        var token = _secrets.Get(TokenName);
+        string? token;
+        try { lock (TokenGate) token = _secrets.Get(TokenName); }
+        catch (LibraryException)
+        {
+            PortalAiHostStatus.SetReady(false);
+            throw;
+        }
         var revoked = false;
         if (!string.IsNullOrWhiteSpace(token))
         {
