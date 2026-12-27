@@ -74,9 +74,8 @@ internal sealed class PortalAiHostGuardHandler : DelegatingHandler
             if (request.Options.TryGetValue(ConnectionsByHostKind.OnlyKind, out var only) && only != kind) throw new OtherPortalAiHostException();
             if (request.Headers.Authorization is { Parameter: { Length: > 0 } saved } header)
             {
-                var (gaveIt, token) = PortalAiHostToken.Read(saved);
-                if (gaveIt != kind || token.Length == 0) throw new OtherPortalAiHostException();
-                request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(header.Scheme, token);
+                if (PortalAiHostToken.Read(saved) is not { } read || read.Kind != kind) throw new OtherPortalAiHostException();
+                request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(header.Scheme, read.Token);
             }
             request.Options.Set(ConnectionsByHostKind.Kind, kind);
         }

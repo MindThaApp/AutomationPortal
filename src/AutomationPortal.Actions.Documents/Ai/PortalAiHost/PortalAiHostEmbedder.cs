@@ -41,7 +41,7 @@ public sealed class PortalAiHostEmbedder : ITextEmbedder
     /// <summary>One look at the host serves a burst of searches; a failure is remembered for a short while too.</summary>
     private async Task<PortalAiHostState?> GetStateAsync(CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(_token())) return null;
+        if (PortalAiHostToken.Read(_token()) is null) return null;
         if (_cached is { } c && _now() - c.At < (c.State.IsReady ? TimeSpan.FromSeconds(30) : TimeSpan.FromSeconds(10))) return c.State;
         PortalAiHostState state;
         try { state = await _state(ct); }
@@ -67,7 +67,7 @@ public sealed class PortalAiHostEmbedder : ITextEmbedder
         var state = await GetStateAsync(ct);
         if (!CanEmbed(state)) return null;
         var token = _token();
-        if (string.IsNullOrWhiteSpace(token)) return null;
+        if (PortalAiHostToken.Read(token) is null) return null;
         var batchSize = state!.Capabilities!.EmbeddingsMaxBatch is > 0 and var m ? Math.Min(m, 64) : DefaultBatch;
 
         var all = new List<float[]>(texts.Count);

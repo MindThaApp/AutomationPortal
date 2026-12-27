@@ -301,15 +301,48 @@ public sealed class PortalAiHostTests : IDisposable
     }
 
     [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("store-host:")]
+    [InlineData("store-host:   ")]
+    [InlineData("portable-host:")]
+    [InlineData("portable-host:   ")]
+    public void Bare_or_empty_token_reads_as_none(string? saved)
+    {
+        Assert.Null(PortalAiHostToken.Read(saved));
+    }
+
+    [Theory]
+    [InlineData("store-host:pah_tok", Portal.AiHostGuard.AiHostTrust.Verified, "pah_tok")]
+    [InlineData("  portable-host: pah_tok  ", Portal.AiHostGuard.AiHostTrust.Portable, "pah_tok")]
+    [InlineData("  pah_tok  ", Portal.AiHostGuard.AiHostTrust.Verified, "pah_tok")]
+    public void Saved_token_reads_kind_and_trimmed_value(string saved, Portal.AiHostGuard.AiHostTrust kind, string token)
+    {
+        var read = PortalAiHostToken.Read(saved);
+        Assert.NotNull(read);
+        Assert.Equal(kind, read.Value.Kind);
+        Assert.Equal(token, read.Value.Token);
+    }
+
+    [Theory]
     [InlineData("store-host:", Portal.AiHostGuard.AiHostTrust.Verified)]
+    [InlineData("store-host:   ", Portal.AiHostGuard.AiHostTrust.Verified)]
     [InlineData("portable-host:", Portal.AiHostGuard.AiHostTrust.Portable)]
+    [InlineData("portable-host:   ", Portal.AiHostGuard.AiHostTrust.Portable)]
     public async Task A_mark_without_a_token_is_no_access(string saved, Portal.AiHostGuard.AiHostTrust owner)
     {
         var h = new StubHandler { Respond = r => r.RequestUri!.AbsolutePath == "/host/ping" ? Ping() : StubHandler.Json(Caps) };
         var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => owner)));
+        var secrets = new InMemorySecretStore();
+        secrets.Set(PortalAiHostSession.TokenName, saved);
+        var session = new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask);
+        Assert.False(session.HasToken);
         var state = await PortalAiHostSession.EvaluateAsync(http, Discovery(http), saved, null, default);
         Assert.Equal(PortalAiHostPhase.NeedsAccess, state.Phase);
         Assert.DoesNotContain(h.Calls, c => c.Request.RequestUri!.AbsolutePath == "/host/capabilities");
+        var embedder = new PortalAiHostEmbedder(ct => session.GetStateAsync(ct), () => saved, http);
+        Assert.False(await embedder.IsAvailableAsync(default));
     }
 
     [Theory]

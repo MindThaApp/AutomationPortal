@@ -18,9 +18,15 @@ internal static class PortalAiHostToken
         _ => throw new InvalidOperationException("A token of an unchecked host is not saved."),
     };
 
-    public static (AiHostTrust Kind, string Token) Read(string saved) =>
-        saved.StartsWith(Portable, StringComparison.Ordinal) ? (AiHostTrust.Portable, saved[Portable.Length..])
-        : (AiHostTrust.Verified, saved.StartsWith(Store, StringComparison.Ordinal) ? saved[Store.Length..] : saved);
+    public static (AiHostTrust Kind, string Token)? Read(string? saved)
+    {
+        if (string.IsNullOrWhiteSpace(saved)) return null;
+        var text = saved.Trim();
+        var (kind, token) = text.StartsWith(Portable, StringComparison.Ordinal) ? (AiHostTrust.Portable, text[Portable.Length..])
+            : (AiHostTrust.Verified, text.StartsWith(Store, StringComparison.Ordinal) ? text[Store.Length..] : text);
+        token = token.Trim();
+        return token.Length == 0 ? null : (kind, token);
+    }
 }
 
 /// <summary>Portal AI Host is there, but not the kind (Store or portable) that gave the saved access. Nothing was sent.</summary>

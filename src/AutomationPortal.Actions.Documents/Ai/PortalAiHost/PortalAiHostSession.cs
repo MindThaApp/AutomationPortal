@@ -95,7 +95,7 @@ public sealed class PortalAiHostSession
 
     public static string TokenName => AiProviderStore.KeyName(AiProviderIds.PortalAiHost);
 
-    public bool HasToken => TryToken(out var token, out _) && !string.IsNullOrWhiteSpace(token);
+    public bool HasToken => TryToken(out var token, out _) && PortalAiHostToken.Read(token) is not null;
 
     private bool TryToken(out string? token, out string? problem)
     {
@@ -108,7 +108,7 @@ public sealed class PortalAiHostSession
     {
         TryToken(out var token, out var problem);
         // Without a token the next step is asking for one, and that is no use while it couldn't be saved.
-        if (string.IsNullOrWhiteSpace(token)) problem ??= _secrets.LoadError;
+        if (PortalAiHostToken.Read(token) is null) problem ??= _secrets.LoadError;
         if (problem is null)
         {
             var newer = false;
@@ -136,9 +136,7 @@ public sealed class PortalAiHostSession
     }
 
     private static Portal.AiHostGuard.AiHostTrust? WantedKind(string? token) =>
-        string.IsNullOrWhiteSpace(token) ? null
-        : PortalAiHostToken.Read(token.Trim()) is { } kept && !string.IsNullOrWhiteSpace(kept.Token) ? kept.Kind
-        : null;
+        PortalAiHostToken.Read(token)?.Kind;
 
     /// <summary>Looks at the host and says, in plain words, what is missing before it can answer. Only reads.</summary>
     public static async Task<PortalAiHostState> EvaluateAsync(HttpClient http, PortalAiHostDiscovery discovery, string? token, Func<bool>? removeToken, CancellationToken ct)
@@ -153,7 +151,7 @@ public sealed class PortalAiHostSession
                 ? new PortalAiHostState(PortalAiHostPhase.NotRunning, Strings.Get("PortalAiHostEmbedder_Message_PortalAIHostIsn"))
                 : new PortalAiHostState(PortalAiHostPhase.NotInstalled, Strings.Get("PortalAiHostSession_Message_PortalAIHostIsn"));
         }
-        if (string.IsNullOrWhiteSpace(token))
+        if (PortalAiHostToken.Read(token) is null)
         {
             PortalAiHostStatus.SetReady(false);
             return PortalAiHostStatus.AccessRemoved is { } removed ? new PortalAiHostState(PortalAiHostPhase.AccessRemoved, removed, Endpoint: endpoint) : WithoutAccess(endpoint);
@@ -317,7 +315,7 @@ public sealed class PortalAiHostSession
             throw;
         }
         var revoked = false;
-        if (!string.IsNullOrWhiteSpace(token))
+        if (PortalAiHostToken.Read(token) is not null)
         {
             try
             {
