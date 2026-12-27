@@ -341,4 +341,24 @@
   <data name="ResultsDrawer_ActivityEmpty" xml:space="preserve"><value>Run the shortcut to see each step here as it starts and finishes.</value></data>
   <data name="ResultsDrawer_CopyActivity" xml:space="preserve"><value>Copy the activity log</value></data>
   <data name="EditorViewModel_SaveFailed" xml:space="preserve"><value>Couldn&apos;t save this shortcut. Try again.</value></data>
+  <data name="ShortcutEditorWindow_CouldntMakePreview" xml:space="preserve"><value>Couldn't make the preview: {0}</value></data>
+  <data name="ShortcutEditorWindow_NothingChanged" xml:space="preserve"><value>Nothing has been changed.</value></data>
+  <data name="ShortcutEditorWindow_PreviewMore" xml:space="preserve"><value>… and {0} more</value></data>
+  <data name="ShortcutEditorWindow_RunForReal" xml:space="preserve"><value>Run for real</value></data>
+  <data name="ShortcutEditorWindow_CouldntSaveTitle" xml:space="preserve"><value>Couldn't save this shortcut</value></data>
+  <data name="ShortcutEditorWindow_CloseLoseChanges" xml:space="preserve"><value>Close anyway and lose your latest changes?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line1" xml:space="preserve"><value>Discard your unsaved changes and load the restored version?</value></data>
+  <data name="ShortcutEditorWindow_DiscardForRestore_Line2" xml:space="preserve"><value>If you keep your changes, they stay here and are saved over the restored version. The restored version stays in Version history.</value></data>
+  <data name="ShortcutEditorWindow_AiDraftFailed" xml:space="preserve"><value>Couldn't make a draft from that. Try other words, or start blank.</value></data>
+  <data name="ShortcutEditorWindow_CouldntReachAi" xml:space="preserve"><value>Couldn't reach the AI: {0}</value></data>
+  <data name="ResultsDrawer_RunningHint" xml:space="preserve"><value>Running… the result appears here when it's done.</value></data>
+  <data name="ResultsDrawer_StoppedBeforeFinished" xml:space="preserve"><value>You stopped it before it finished.</value></data>
+  <data name="ResultsDrawer_FinishedNoResult" xml:space="preserve"><value>It finished without a result. Add "Show Result" at the end to see something here.</value></data>
+  <data name="VersionHistory_RestoredTitle" xml:space="preserve"><value>Version restored</value></data>
+  <data name="VersionHistory_ThatDidntWork" xml:space="preserve"><value>That didn't work. {0}</value></data>
+  <data name="EditorViewModel_DraftNotSaved" xml:space="preserve"><value>Draft, not saved yet</value></data>
+  <data name="EditorViewModel_Saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="EditorViewModel_Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="RunController_AlreadyRunning" xml:space="preserve"><value>A run is already in progress.</value></data>
+  <data name="RunController_SomethingWentWrong" xml:space="preserve"><value>Something went wrong while running: {0}</value></data>
 </root>

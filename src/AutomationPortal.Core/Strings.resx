@@ -73,4 +73,30 @@
   <data name="StoreGuard_LibraryUnknownDamaged" xml:space="preserve"><value>Your settings file was missing or damaged, so Automation Portal doesn't know for sure where your library is. No automations run and nothing is saved until you choose it in All Shortcuts.</value></data>
   <data name="StoreGuard_ConflictCopies" xml:space="preserve"><value>It looks like your library was changed on two PCs at the same time, and your sync app made a copy: {0}. Automation Portal leaves it alone. If something you saved is missing, it may be in that copy.</value></data>
   <data name="StoreGuard_ShortcutsNotBack" xml:space="preserve"><value>These shortcuts didn't come back with your library folder, so they are in Recently deleted now: {0}.</value></data>
+  <data name="FilePreview_Move" xml:space="preserve"><value>Move {0} → {1}</value></data>
+  <data name="FilePreview_Copy" xml:space="preserve"><value>Copy {0} → {1}</value></data>
+  <data name="FilePreview_Rename" xml:space="preserve"><value>Rename {0} → {1}</value></data>
+  <data name="FilePreview_NewFile" xml:space="preserve"><value>New file {0}</value></data>
+  <data name="FilePreview_NewFileFrom" xml:space="preserve"><value>New file {0} (from {1})</value></data>
+  <data name="FilePreview_NewFolder" xml:space="preserve"><value>New folder {0}</value></data>
+  <data name="FilePreview_Recycle" xml:space="preserve"><value>Send {0} to the Recycle Bin</value></data>
+  <data name="FilePreview_Delete" xml:space="preserve"><value>Delete {0} permanently</value></data>
+  <data name="FilePreview_Skip" xml:space="preserve"><value>Leave {0} as it is</value></data>
+  <data name="FilePreview_CantPreviewStep" xml:space="preserve"><value>{0}: can't preview this step</value></data>
+  <data name="FilePreview_CantPreviewItem" xml:space="preserve"><value>{0}: can't preview {1}</value></data>
+  <data name="FilePreview_NotRun" xml:space="preserve"><value>{0}: skipped in the preview (doesn't change files)</value></data>
+  <data name="FilePreview_Stopped" xml:space="preserve"><value>{0}: the preview stops here</value></data>
+  <data name="FilePreview_OneItem" xml:space="preserve"><value>1 item</value></data>
+  <data name="FilePreview_ManyItems" xml:space="preserve"><value>{0} items</value></data>
+  <data name="FilePreview_Summary_Move" xml:space="preserve"><value>{0} would move</value></data>
+  <data name="FilePreview_Summary_Copy" xml:space="preserve"><value>{0} would be copied</value></data>
+  <data name="FilePreview_Summary_Rename" xml:space="preserve"><value>{0} would get a new name</value></data>
+  <data name="FilePreview_Summary_NewFile" xml:space="preserve"><value>{0} would be made as new files</value></data>
+  <data name="FilePreview_Summary_NewFolder" xml:space="preserve"><value>{0} would be made as new folders</value></data>
+  <data name="FilePreview_Summary_Recycle" xml:space="preserve"><value>{0} would go to the Recycle Bin</value></data>
+  <data name="FilePreview_Summary_Delete" xml:space="preserve"><value>{0} would be deleted permanently</value></data>
+  <data name="FilePreview_NothingWouldChange" xml:space="preserve"><value>Nothing would change right now.</value></data>
+  <data name="FilePreview_NothingWouldBeDeleted" xml:space="preserve"><value>Nothing would be deleted.</value></data>
+  <data name="FilePreview_SomeCantPreview" xml:space="preserve"><value>Some steps can't be previewed, so this may not be everything.</value></data>
+  <data name="FilePreview_DefaultStep" xml:space="preserve"><value>A step</value></data>
 </root>

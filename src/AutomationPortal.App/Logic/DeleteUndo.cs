@@ -21,15 +21,15 @@ public static class DeleteUndo
     public static (bool Ok, string Title, string? Message) Undo(JsonShortcutLibrary library, Guid shortcutId, string name, DateTimeOffset since)
     {
         var entry = FindEntry(library.RecentlyDeleted.List(), shortcutId, since);
-        if (entry is null) return (false, "Couldn't undo", $"\"{name}\" isn't in Recently deleted any more.");
+        if (entry is null) return (false, Strings.Get("LibraryPage_CouldntUndo"), Strings.Format("DeleteUndo_GoneFromDeleted", name));
         RestoreResult r;
         try { r = library.Restore(entry); }
         catch (Exception ex) when (ex is LibraryException or IOException or UnauthorizedAccessException)
         {
-            return (false, "Couldn't restore the shortcut", ex.Message);
+            return (false, Strings.Get("RecentlyDeletedDialog_CouldntRestore"), ex.Message);
         }
         var notes = Notes(r, library.Automations.Any(a => a.ShortcutId == r.Shortcut.Id));
-        return (true, $"Restored \"{r.Shortcut.Name}\".", notes.Count == 0 ? null : string.Join(" ", notes));
+        return (true, Strings.Format("DeleteUndo_RestoredTitle", r.Shortcut.Name), notes.Count == 0 ? null : string.Join(" ", notes));
     }
 
     /// <summary>What the restore had to change so that nothing was overwritten.</summary>

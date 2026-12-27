@@ -50,7 +50,7 @@ public static class TrayMenuLogic
     public static string PauseStatus(bool paused, DateTimeOffset? until, DateTimeOffset now)
     {
         if (!paused) return "";
-        return until is null ? Strings.Get("TrayMenuModel_PausedUntilYouResume") : "Paused until " + DescribeUntil(until.Value, now);
+        return until is null ? Strings.Get("TrayMenuModel_PausedUntilYouResume") : Strings.Format("TrayMenuModel_PausedUntil", DescribeUntil(until.Value, now));
     }
 
     public static TrayMenuModel Build(bool paused, DateTimeOffset? until, DateTimeOffset now, int running,
@@ -59,8 +59,8 @@ public static class TrayMenuLogic
         var status = PauseStatus(paused, until, now);
         return new TrayMenuModel(
             paused, status, running,
-            running > 0 ? $"Stop running shortcuts ({running})" : null,
-            failure is null ? null : $"Didn't finish: {failure.Name}",
+            running > 0 ? Strings.Format("TrayMenuModel_StopRunning", running) : null,
+            failure is null ? null : Strings.Format("TrayMenuModel_DidntFinish", failure.Name),
             pinned.Take(MaxPinned).ToList(),
             pinned.Count > MaxPinned,
             paused ? "Automation Portal - " + status :Strings.Get("App_AutomationPortal"));

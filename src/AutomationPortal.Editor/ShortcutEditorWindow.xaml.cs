@@ -281,16 +281,16 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         try { plan = await _vm.PreviewFileChangesAsync(); }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            EditorDialog.Tell(this, Strings.Get("ShortcutEditorWindow_PreviewFileChanges"), "Couldn't make the preview: " + ex.Message);
+            EditorDialog.Tell(this, Strings.Get("ShortcutEditorWindow_PreviewFileChanges"), Strings.Format("ShortcutEditorWindow_CouldntMakePreview", ex.Message));
             return;
         }
         var lines = plan.Changes.Select(c => "• " + c.Describe()).ToList();
         const int max = 200;
-        var list = string.Join("\n", lines.Take(max)) + (lines.Count > max ? $"\n… and {lines.Count - max} more" : "");
-        var message = plan.Summary() + (lines.Count > 0 ? "\n\n" + list : "") + "\n\nNothing has been changed.";
+        var list = string.Join("\n", lines.Take(max)) + (lines.Count > max ? "\n" + Strings.Format("ShortcutEditorWindow_PreviewMore", lines.Count - max) : "");
+        var message = plan.Summary() + (lines.Count > 0 ? "\n\n" + list : "") + "\n\n" + Strings.Get("ShortcutEditorWindow_NothingChanged");
         // "Run for real" uses the files and folders picked for the preview (the shortcut's own and each step's), so it does what the
         // preview showed; anything picked that changed since is asked for again.
-        if (EditorDialog.Ask(this, "Preview file changes", message, "Run for real", "Close") == DialogChoice.Primary && !_vm.IsRunning)
+        if (EditorDialog.Ask(this, Strings.Get("ShortcutEditorWindow_PreviewFileChanges"), message, Strings.Get("ShortcutEditorWindow_RunForReal"), Strings.Get("ExplainFix_Close")) == DialogChoice.Primary && !_vm.IsRunning)
             await _vm.RunAsync(previewPicks: plan.Picks);
     }
 
@@ -360,7 +360,7 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
 
     private bool ConfirmDiscardForRestore() =>
         EditorDialog.Ask(this, Strings.Get("ShortcutEditorWindow_UnsavedChanges"),
-            "Discard your unsaved changes and load the restored version?\n\nIf you keep your changes, they stay here and are saved over the restored version. The restored version stays in Version history.",
+            Strings.Get("ShortcutEditorWindow_DiscardForRestore_Line1") + "\n\n" + Strings.Get("ShortcutEditorWindow_DiscardForRestore_Line2"),
             Strings.Get("ShortcutEditorWindow_DiscardMyChanges"), Strings.Get("ShortcutEditorWindow_KeepMyChanges"), danger: true)
         == DialogChoice.Primary;
 
@@ -699,8 +699,8 @@ internal sealed partial class ShortcutEditorWindow : FluentWindow
         _vm.Stop();
         if (!_vm.SaveNow())
         {
-            var answer = EditorDialog.Ask(this, "Couldn't save this shortcut",
-                (_vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")) + "\n\nClose anyway and lose your latest changes?",
+            var answer = EditorDialog.Ask(this, Strings.Get("ShortcutEditorWindow_CouldntSaveTitle"),
+                (_vm.SaveError ?? Strings.Get("ShortcutEditorWindow_YourChangesCouldntBe")) + "\n\n" + Strings.Get("ShortcutEditorWindow_CloseLoseChanges"),
                 Strings.Get("ShortcutEditorWindow_CloseAndLoseThem"), Strings.Get("ShortcutEditorWindow_KeepEditing"), danger: true);
             if (answer != DialogChoice.Primary) { e.Cancel = true; return; }
         }

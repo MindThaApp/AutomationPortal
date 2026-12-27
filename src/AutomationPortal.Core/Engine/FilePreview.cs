@@ -40,17 +40,17 @@ public sealed record PlannedChange(PlannedChangeKind Kind, string Step, string? 
         var name = Source is null ? "" : NameOf(Source);
         var text = Kind switch
         {
-            PlannedChangeKind.Move => $"Move {name} → {Target}",
-            PlannedChangeKind.Copy => $"Copy {name} → {Target}",
-            PlannedChangeKind.Rename => $"Rename {name} → {(Target is null ? "" : NameOf(Target))}",
-            PlannedChangeKind.NewFile => Source is null ? $"New file {Target}" : $"New file {Target} (from {name})",
-            PlannedChangeKind.NewFolder => $"New folder {Target}",
-            PlannedChangeKind.Recycle => $"Send {Source} to the Recycle Bin",
-            PlannedChangeKind.Delete => $"Delete {Source} permanently",
-            PlannedChangeKind.Skip => $"Leave {name} as it is",
-            PlannedChangeKind.CantPreview => Source is null ? $"{Step}: can't preview this step" : $"{Step}: can't preview {Source}",
-            PlannedChangeKind.NotRun => $"{Step}: skipped in the preview (doesn't change files)",
-            PlannedChangeKind.Stopped => $"{Step}: the preview stops here",
+            PlannedChangeKind.Move => Strings.Format("FilePreview_Move", name, Target),
+            PlannedChangeKind.Copy => Strings.Format("FilePreview_Copy", name, Target),
+            PlannedChangeKind.Rename => Strings.Format("FilePreview_Rename", name, Target is null ? "" : NameOf(Target)),
+            PlannedChangeKind.NewFile => Source is null ? Strings.Format("FilePreview_NewFile", Target) : Strings.Format("FilePreview_NewFileFrom", Target, name),
+            PlannedChangeKind.NewFolder => Strings.Format("FilePreview_NewFolder", Target),
+            PlannedChangeKind.Recycle => Strings.Format("FilePreview_Recycle", Source),
+            PlannedChangeKind.Delete => Strings.Format("FilePreview_Delete", Source),
+            PlannedChangeKind.Skip => Strings.Format("FilePreview_Skip", name),
+            PlannedChangeKind.CantPreview => Source is null ? Strings.Format("FilePreview_CantPreviewStep", Step) : Strings.Format("FilePreview_CantPreviewItem", Step, Source),
+            PlannedChangeKind.NotRun => Strings.Format("FilePreview_NotRun", Step),
+            PlannedChangeKind.Stopped => Strings.Format("FilePreview_Stopped", Step),
             _ => Step,
         };
         return string.IsNullOrEmpty(Note) ? text : $"{text} ({Note})";
@@ -102,23 +102,23 @@ public sealed class FileChangePlan
     {
         List<PlannedChange> all;
         lock (_gate) all = _changes.ToList();
-        static string Files(int n) => n == 1 ? "1 item" : $"{n} items";
+        static string Files(int n) => n == 1 ? Strings.Get("FilePreview_OneItem") : Strings.Format("FilePreview_ManyItems", n);
         var parts = new List<string>();
-        void Count(PlannedChangeKind kind, string verb)
+        void Count(PlannedChangeKind kind, string key)
         {
             var n = all.Count(c => c.Kind == kind);
-            if (n > 0) parts.Add($"{Files(n)} would {verb}");
+            if (n > 0) parts.Add(Strings.Format(key, Files(n)));
         }
-        Count(PlannedChangeKind.Move, "move");
-        Count(PlannedChangeKind.Copy, "be copied");
-        Count(PlannedChangeKind.Rename, "get a new name");
-        Count(PlannedChangeKind.NewFile, "be made as new files");
-        Count(PlannedChangeKind.NewFolder, "be made as new folders");
-        Count(PlannedChangeKind.Recycle, "go to the Recycle Bin");
-        Count(PlannedChangeKind.Delete, "be deleted permanently");
-        var text = parts.Count == 0 ? "Nothing would change right now." : string.Join(", ", parts) + ".";
-        if (parts.Count > 0 && !all.Any(c => c.Kind is PlannedChangeKind.Recycle or PlannedChangeKind.Delete)) text += " Nothing would be deleted.";
-        if (all.Any(c => c.Kind is PlannedChangeKind.CantPreview or PlannedChangeKind.Stopped)) text += " Some steps can't be previewed, so this may not be everything.";
+        Count(PlannedChangeKind.Move, "FilePreview_Summary_Move");
+        Count(PlannedChangeKind.Copy, "FilePreview_Summary_Copy");
+        Count(PlannedChangeKind.Rename, "FilePreview_Summary_Rename");
+        Count(PlannedChangeKind.NewFile, "FilePreview_Summary_NewFile");
+        Count(PlannedChangeKind.NewFolder, "FilePreview_Summary_NewFolder");
+        Count(PlannedChangeKind.Recycle, "FilePreview_Summary_Recycle");
+        Count(PlannedChangeKind.Delete, "FilePreview_Summary_Delete");
+        var text = parts.Count == 0 ? Strings.Get("FilePreview_NothingWouldChange") : string.Join(", ", parts) + ".";
+        if (parts.Count > 0 && !all.Any(c => c.Kind is PlannedChangeKind.Recycle or PlannedChangeKind.Delete)) text += " " + Strings.Get("FilePreview_NothingWouldBeDeleted");
+        if (all.Any(c => c.Kind is PlannedChangeKind.CantPreview or PlannedChangeKind.Stopped)) text += " " + Strings.Get("FilePreview_SomeCantPreview");
         return char.ToUpperInvariant(text[0]) + text[1..];
     }
 
@@ -416,5 +416,5 @@ public static class FilePreview
     }
 
     private static string StepTitle(RunResult result, string actionId) =>
-        result.Steps.LastOrDefault(s => s.Error is not null)?.Title is { Length: > 0 } t ? t : actionId.Length > 0 ? actionId : "A step";
+        result.Steps.LastOrDefault(s => s.Error is not null)?.Title is { Length: > 0 } t ? t : actionId.Length > 0 ? actionId : Strings.Get("FilePreview_DefaultStep");
 }

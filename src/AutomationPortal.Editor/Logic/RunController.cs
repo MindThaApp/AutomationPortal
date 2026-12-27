@@ -117,7 +117,7 @@ public sealed class RunController : IRunObserver
 
     public async Task<RunResult> RunAsync(Shortcut working, IShortcutRunner runner, int? startIndex = null, ContentValue? input = null, PreviewPicks? previewPicks = null, bool dryRun = false)
     {
-        if (IsRunning) throw new InvalidOperationException("A run is already in progress.");
+        if (IsRunning) throw new InvalidOperationException(Strings.Get("RunController_AlreadyRunning"));
         Dictionary<string, ContentValue>? seed = null, seedVars = null;
         string? startUid = null;
         List<string> resetUids;
@@ -175,7 +175,7 @@ public sealed class RunController : IRunObserver
             result = new RunResult
             {
                 Status = RunStatus.Failed, ShortcutId = working.Id, ShortcutName = working.Name,
-                ErrorMessage = "Something went wrong while running: " + ex.Message, Started = DateTimeOffset.Now,
+                ErrorMessage = Strings.Format("RunController_SomethingWentWrong", ex.Message), Started = DateTimeOffset.Now,
                 IsDryRun = dryRun,
             };
         }

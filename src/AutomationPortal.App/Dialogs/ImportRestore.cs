@@ -32,7 +32,7 @@ public static class ImportRestore
         catch (LibraryException ex)
         {
             var errState = ImportRestoreStateModel.Evaluate(new ImportRestoreInput(HasBackup: true, ReadError: ex.Message));
-            await Prompts.MessageAsync(owner, "Couldn't open the backup", errState.StatusLine);
+            await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_CouldntOpen"), errState.StatusLine);
             return;
         }
         if (found.Count == 0)
@@ -98,7 +98,7 @@ public static class ImportRestore
             {
                 failed++;
                 lastError = ex.Message;
-                await Prompts.MessageAsync(owner, "Couldn't add one", $"\"{shortcut.Name}\" wasn't added. {ex.Message}");
+                await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_CouldntAddOne"), Strings.Format("ImportRestore_NotAdded", shortcut.Name, ex.Message));
             }
         }
         if (added > 0 || failed > 0)
@@ -109,7 +109,7 @@ public static class ImportRestore
                 RestoredCount: added,
                 FailedCount: failed,
                 LastError: lastError));
-            if (added > 0) host.Notifications.Show("Backup restored", doneState.StatusLine);
+            if (added > 0) host.Notifications.Show(Strings.Get("ImportRestore_BackupRestored"), doneState.StatusLine);
         }
     }
 

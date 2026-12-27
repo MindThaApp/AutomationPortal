@@ -154,7 +154,7 @@ internal sealed class VersionHistoryWindow : FluentWindow
             if (result.ClearedHotkey is { } hk) notes.Add($"Its old hotkey {hk} is used by another shortcut, so it was left off.");
             if (result.ClearedAlias is { } alias) notes.Add($"Its old Quick Run name \"{alias}\" is used by another shortcut, so it was left off.");
             if (notes.Count > 0)
-                EditorDialog.Tell(this, "Version restored", string.Join("\n\n", notes));
+                EditorDialog.Tell(this, Strings.Get("VersionHistory_RestoredTitle"), string.Join("\n\n", notes));
             Close();
         }
         catch (Exception ex) when (IsExpected(ex)) { ShowError(Message(ex)); }
@@ -163,7 +163,7 @@ internal sealed class VersionHistoryWindow : FluentWindow
     private static bool IsExpected(Exception ex) => ex is LibraryException or System.IO.IOException or UnauthorizedAccessException
         or System.Security.SecurityException or System.Text.Json.JsonException or InvalidOperationException or ArgumentException or NotSupportedException;
 
-    private static string Message(Exception ex) => ex is LibraryException ? ex.Message : $"That didn't work. {ex.Message}";
+    private static string Message(Exception ex) => ex is LibraryException ? ex.Message : Strings.Format("VersionHistory_ThatDidntWork", ex.Message);
 
     private void ShowError(string message)
     {

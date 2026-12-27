@@ -281,16 +281,16 @@ public partial class AutomationsPage : UserControl, IAppPage
         }
         if (last is { Status: RunStatus.Failed, ErrorMessage: { Length: > 0 } err } && (a.LastRun is null || last.Started >= a.LastRun.Value.AddMinutes(-1)))
         {
-            var e = Ui.SelectableText("The last run didn't finish: " + err, size: 12, brush: "DsCriticalBrush");
+            var e = Ui.SelectableText(Strings.Format("AutomationsPage_LastRunDidntFinish", err), size: 12, brush: "DsCriticalBrush");
             text.Children.Add(e);
             text.Children.Add(FixButton(Strings.Get("AutomationsPage_SeeWhatHappened"), SymbolRegular.History24, () => _host.OpenRunHistory(last.RunId)));
         }
         if (!a.Enabled && a.PausedReason is { Length: > 0 } paused)
         {
             var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
-            var p = Ui.SelectableText("Paused: " + paused, size: 12, brush: "DsCautionBrush");
+            var p = Ui.SelectableText(Strings.Format("AutomationsPage_PausedReason", paused), size: 12, brush: "DsCautionBrush");
             p.VerticalAlignment = VerticalAlignment.Center;
-            var resume = new Wpf.Ui.Controls.Button { Content = "Resume", Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(10, 0, 0, 0),
+            var resume = new Wpf.Ui.Controls.Button { Content = Strings.Get("DayStream_Action_Resume"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(10, 0, 0, 0),
                 ToolTip = Strings.Get("AutomationsPage_TurnThisAutomationBack") };
             resume.Click += (_, _) => SetEnabled(a, true);
             row.Children.Add(p);
@@ -300,11 +300,11 @@ public partial class AutomationsPage : UserControl, IAppPage
         var status = _host.TriggerHost.Automations.GetStatus(a.Id);
         if (status.Error is { Length: > 0 })
         {
-            var err2 = Ui.SelectableText("Problem: " + status.Error, size: 12, brush: "DsCriticalBrush");
+            var err2 = Ui.SelectableText(Strings.Format("AutomationsPage_ProblemReason", status.Error), size: 12, brush: "DsCriticalBrush");
             text.Children.Add(err2);
             text.Children.Add(FixButton(Strings.Get("AutomationsPage_EditAutomation"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerError)));
         }
-        else if (status.LastSkipReason is { Length: > 0 }) text.Children.Add(Ui.SelectableText("Skipped last time: " + status.LastSkipReason, size: 12, brush: "DsTextSecondaryBrush"));
+        else if (status.LastSkipReason is { Length: > 0 }) text.Children.Add(Ui.SelectableText(Strings.Format("AutomationsPage_SkippedLastTime", status.LastSkipReason), size: 12, brush: "DsTextSecondaryBrush"));
         if (model.TriggerMissing)
         {
             text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_ThisAutomationCantRun"), secondary: true, size: 12));
@@ -441,17 +441,17 @@ public partial class AutomationsPage : UserControl, IAppPage
             return;
         }
         RunResult? result;
-        ShowTest("Testing…", $"Running \"{shortcut.Name}\" once on sample files.", null, SymbolRegular.Play24, running: true);
+        ShowTest(Strings.Get("AutomationsPage_Testing"), Strings.Format("AutomationsPage_TestingRunning", shortcut.Name), null, SymbolRegular.Play24, running: true);
         try { result = await _host.Runs.RunAsync(shortcut, SampleInputs.For(a, _host.Triggers, sandbox), RunSource.Automation); }
         finally { sandbox.Dispose(); }
-        var kept = sandbox.HasLeftovers ? $" Files it left in the test folder were kept: {sandbox.Folder}" : "";
+        var kept = sandbox.HasLeftovers ? " " + Strings.Format("AutomationsPage_TestingLeftovers", sandbox.Folder) : "";
 
         _testResult = result;
-        if (result is null) { ShowTest(Strings.Get("AutomationsPage_AlreadyRunning"), $"\"{shortcut.Name}\" is already running. Try again when it finishes.", null, SymbolRegular.Info24); return; }
+        if (result is null) { ShowTest(Strings.Get("AutomationsPage_AlreadyRunning"), Strings.Format("AutomationsPage_TestingAlreadyRunning", shortcut.Name), null, SymbolRegular.Info24); return; }
         switch (result.Status)
         {
             case RunStatus.Succeeded or RunStatus.Stopped:
-                ShowTest(Strings.Get("AutomationsPage_TheTestWorked"), $"\"{shortcut.Name}\" ran without problems." + kept, result, SymbolRegular.CheckmarkCircle24, success: true);
+                ShowTest(Strings.Get("AutomationsPage_TheTestWorked"), Strings.Format("AutomationsPage_TestingNoProblems", shortcut.Name) + kept, result, SymbolRegular.CheckmarkCircle24, success: true);
                 break;
             case RunStatus.Cancelled:
                 ShowTest(Strings.Get("AutomationsPage_TheTestWasCancelled"), Strings.Get("AutomationsPage_YouStoppedTheShortcut") + kept, null, SymbolRegular.DismissCircle24);

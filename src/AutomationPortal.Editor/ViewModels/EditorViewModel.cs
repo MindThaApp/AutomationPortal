@@ -410,8 +410,8 @@ internal sealed partial class EditorViewModel : ObservableObject
     private void MarkDirty()
     {
         _dirty = true;
-        if (DraftPending) { SaveStatus = "Draft, not saved yet"; return; }
-        SaveStatus = "Saving…";
+        if (DraftPending) { SaveStatus = Strings.Get("EditorViewModel_DraftNotSaved"); return; }
+        SaveStatus = Strings.Get("EditorViewModel_Saving");
         _saveTimer.Stop();
         _saveTimer.Start();
     }
@@ -434,7 +434,7 @@ internal sealed partial class EditorViewModel : ObservableObject
             _dirty = false;
             _existsInLibrary = true;
             SaveError = null;
-            SaveStatus = "Saved";
+            SaveStatus = Strings.Get("EditorViewModel_Saved");
             return true;
         }
         catch (LibraryException ex) { SaveError = ex.Message; SaveStatus = Strings.Get("EditorViewModel_NotSaved"); return false; }
@@ -518,7 +518,7 @@ internal sealed partial class EditorViewModel : ObservableObject
         OnPropertyChanged(nameof(Name)); OnPropertyChanged(nameof(Icon)); OnPropertyChanged(nameof(Color));
         MetadataChanged?.Invoke();
         _dirty = false;
-        SaveStatus = "Saved";
+        SaveStatus = Strings.Get("EditorViewModel_Saved");
     }
 
     // ---- AI drafts ------------------------------------------------------------------------------

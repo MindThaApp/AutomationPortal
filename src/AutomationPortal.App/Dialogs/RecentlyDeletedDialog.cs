@@ -117,7 +117,7 @@ public static class RecentlyDeletedDialog
             {
                 isBusy = false;
                 if (ex is not LibraryException) AppLog.Write("Restore from Recently deleted failed: " + ex);
-                await Prompts.MessageAsync(dlg, "Couldn't restore the shortcut", ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
+                await Prompts.MessageAsync(dlg, Strings.Get("RecentlyDeletedDialog_CouldntRestore"), ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
                 Refresh();
                 return;
             }
@@ -146,7 +146,7 @@ public static class RecentlyDeletedDialog
             isBusy = true;
             Refresh();
             try { trash.DeletePermanently(item); }
-            catch (LibraryException ex) { isBusy = false; await Prompts.MessageAsync(dlg, "Couldn't delete it", ex.Message); }
+            catch (LibraryException ex) { isBusy = false; await Prompts.MessageAsync(dlg, Strings.Get("RecentlyDeletedDialog_CouldntDelete"), ex.Message); }
             finally { isBusy = false; }
             Refresh();
         }
@@ -168,7 +168,7 @@ public static class RecentlyDeletedDialog
                 isBusy = false;
                 Refresh();
                 if (removed < count)
-                    await Prompts.MessageAsync(dlg, Strings.Get("RecentlyDeletedDialog_SomeShortcutsAreStill"), $"{count - removed} couldn't be removed. They may be open in another program, or changed since you confirmed. Try again in a moment.");
+                    await Prompts.MessageAsync(dlg, Strings.Get("RecentlyDeletedDialog_SomeShortcutsAreStill"), Strings.Format("RecentlyDeletedDialog_EmptyPartialFailed", count - removed));
             }
             catch (Exception ex)
             {
@@ -177,7 +177,7 @@ public static class RecentlyDeletedDialog
                 {
                     if (ex is not LibraryException) AppLog.Write("Empty Recently deleted failed: " + ex);
                     Refresh();
-                    await Prompts.MessageAsync(dlg, "Couldn't empty Recently deleted", ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
+                    await Prompts.MessageAsync(dlg, Strings.Get("RecentlyDeletedDialog_CouldntEmpty"), ex is LibraryException ? ex.Message : Strings.Get("Error_SomethingWentWrong"));
                 }
                 catch (Exception) { }
             }

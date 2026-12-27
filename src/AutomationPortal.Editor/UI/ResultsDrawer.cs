@@ -248,7 +248,7 @@ internal sealed class ResultsDrawer : Border
         var stack = new StackPanel();
         if (r is null)
         {
-            stack.Children.Add(Ui.Text(_vm.IsRunning ? "Running… the result appears here when it's done." : Strings.Get("ResultsDrawer_RunTheShortcutTo"), Ui.Secondary, 13.5, wrap: true));
+            stack.Children.Add(Ui.Text(_vm.IsRunning ? Strings.Get("ResultsDrawer_RunningHint") : Strings.Get("ResultsDrawer_RunTheShortcutTo"), Ui.Secondary, 13.5, wrap: true));
         }
         else
         {
@@ -295,7 +295,7 @@ internal sealed class ResultsDrawer : Border
                 stack.Children.Add(ContentView.Build(r.Output));
             }
             else if (r.Status != RunStatus.Failed && !r.IsDryRun)
-                stack.Children.Add(Ui.SelectableText(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5, isTabStop: false));
+                stack.Children.Add(Ui.SelectableText(r.Status == RunStatus.Cancelled ? Strings.Get("ResultsDrawer_StoppedBeforeFinished") : Strings.Get("ResultsDrawer_FinishedNoResult"), Ui.Secondary, 13.5, isTabStop: false));
         }
         _content.Content = stack;
     }

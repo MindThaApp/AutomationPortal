@@ -21,8 +21,8 @@ public static class FilePlanView
             line.Margin = new Thickness(0, 0, 0, 4);
             lines.Children.Add(line);
         }
-        if (changes.Count > MaxLines) lines.Children.Add(Ui.SelectableText($"… and {changes.Count - MaxLines} more", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
-        if (changes.Count == 0) lines.Children.Add(Ui.SelectableText("Nothing would change right now.", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
+        if (changes.Count > MaxLines) lines.Children.Add(Ui.SelectableText(Strings.Format("FilePlanView_AndMore", changes.Count - MaxLines), size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
+        if (changes.Count == 0) lines.Children.Add(Ui.SelectableText(Strings.Get("FilePlanView_NothingWouldChange"), size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
         var scroll = new ScrollViewer { Content = lines, MaxHeight = maxHeight, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = true, IsTabStop = true };
         AutomationProperties.SetName(scroll, "Planned file changes");
         return new Border
@@ -52,11 +52,11 @@ public static class FilePlanView
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             host.Children.Clear();
-            host.Children.Add(Ui.SelectableText("Couldn't make the preview: " + ex.Message, size: 13));
+            host.Children.Add(Ui.SelectableText(Strings.Format("FilePlanView_CouldntMakePreview", ex.Message), size: 13));
             return null;
         }
         host.Children.Clear();
-        var summary = Ui.SelectableText(plan.Summary() + " Nothing has been changed.", size: 13, isTabStop: false);
+        var summary = Ui.SelectableText(plan.Summary() + " " + Strings.Get("FilePlanView_NothingChanged"), size: 13, isTabStop: false);
         summary.FontWeight = FontWeights.SemiBold;
         AutomationProperties.SetLiveSetting(summary, AutomationLiveSetting.Polite);
         host.Children.Add(summary);

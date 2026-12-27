@@ -76,7 +76,7 @@ public sealed partial class AppHost
         }
         // The state to go back to is noted in here, so it is the one in the file if this is made again on a file that couldn't be opened before.
         try { Settings.Update(s => { wasPaused = (s.AutomationsPaused, s.AutomationsPausedUntil); s.AutomationsPaused = true; s.AutomationsPausedUntil = null; }); }
-        catch (Exception ex) { Undo(); return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Couldn't pause your automations first ({ex.Message}). Nothing was removed." }); }
+        catch (Exception ex) { Undo(); return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { Strings.Format("AppHost_CouldntPauseAutomations", ex.Message) }); }
         DataRemovalResult result;
         try
         {
@@ -84,14 +84,14 @@ public sealed partial class AppHost
             if (string.IsNullOrWhiteSpace(docs))
             {
                 Undo();
-                return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { "Windows didn't say where your Documents folder is, so there is nowhere to put the backup. Nothing was removed." });
+                return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { Strings.Get("AppHost_NoDocumentsFolder") });
             }
             result = DataRemoval.BackupAndRemove(Paths, docs, DateTime.Now);
         }
         catch (Exception ex)
         {
             Undo();
-            return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { $"Something unexpected went wrong ({ex.Message}). Check the Documents folder for a backup, and look at what is still in the app's data folder before trying again." });
+            return new DataRemovalResult(null, 0, 0, Array.Empty<string>(), new[] { Strings.Format("AppHost_RemoveDataUnexpected", ex.Message) });
         }
         if (result.Completed)
         {

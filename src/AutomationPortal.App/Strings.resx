@@ -1615,4 +1615,38 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="SettingsPage_LocationFailed" xml:space="preserve"><value>Couldn't find your location. Try again, or type the numbers here. Windows says: {0}</value><comment>{0} = the reason Windows gave</comment></data>
   <data name="OpenOutside_Failed" xml:space="preserve"><value>Windows couldn't open that</value><comment>Title of a message; the reason stands below it</comment></data>
   <data name="GetAiReady_ChooseModelThenCheck" xml:space="preserve"><value>Choose a model in Portal AI Host, then check again</value><comment>After the window of Portal AI Host was opened from here. Portal AI Host is a product name</comment></data>
+  <data name="FilePlanView_AndMore" xml:space="preserve"><value>… and {0} more</value></data>
+  <data name="FilePlanView_NothingWouldChange" xml:space="preserve"><value>Nothing would change right now.</value></data>
+  <data name="FilePlanView_CouldntMakePreview" xml:space="preserve"><value>Couldn't make the preview: {0}</value></data>
+  <data name="FilePlanView_NothingChanged" xml:space="preserve"><value>Nothing has been changed.</value></data>
+  <data name="AutomationsPage_LastRunDidntFinish" xml:space="preserve"><value>The last run didn't finish: {0}</value></data>
+  <data name="AutomationsPage_PausedReason" xml:space="preserve"><value>Paused: {0}</value></data>
+  <data name="AutomationsPage_ProblemReason" xml:space="preserve"><value>Problem: {0}</value></data>
+  <data name="AutomationsPage_SkippedLastTime" xml:space="preserve"><value>Skipped last time: {0}</value></data>
+  <data name="AutomationsPage_Testing" xml:space="preserve"><value>Testing…</value></data>
+  <data name="AutomationsPage_TestingRunning" xml:space="preserve"><value>Running "{0}" once on sample files.</value></data>
+  <data name="AutomationsPage_TestingLeftovers" xml:space="preserve"><value>Files it left in the test folder were kept: {0}</value></data>
+  <data name="AutomationsPage_TestingAlreadyRunning" xml:space="preserve"><value>"{0}" is already running. Try again when it finishes.</value></data>
+  <data name="AutomationsPage_TestingNoProblems" xml:space="preserve"><value>"{0}" ran without problems.</value></data>
+  <data name="RecentlyDeletedDialog_CouldntRestore" xml:space="preserve"><value>Couldn't restore the shortcut</value></data>
+  <data name="RecentlyDeletedDialog_CouldntDelete" xml:space="preserve"><value>Couldn't delete it</value></data>
+  <data name="RecentlyDeletedDialog_CouldntEmpty" xml:space="preserve"><value>Couldn't empty Recently deleted</value></data>
+  <data name="RecentlyDeletedDialog_EmptyPartialFailed" xml:space="preserve"><value>{0} couldn't be removed. They may be open in another program, or changed since you confirmed. Try again in a moment.</value></data>
+  <data name="DeleteUndo_GoneFromDeleted" xml:space="preserve"><value>"{0}" isn't in Recently deleted any more.</value></data>
+  <data name="DeleteUndo_RestoredTitle" xml:space="preserve"><value>Restored "{0}".</value></data>
+  <data name="ImportRestore_CouldntOpen" xml:space="preserve"><value>Couldn't open the backup</value></data>
+  <data name="ImportRestore_CouldntAddOne" xml:space="preserve"><value>Couldn't add one</value></data>
+  <data name="ImportRestore_NotAdded" xml:space="preserve"><value>"{0}" wasn't added. {1}</value></data>
+  <data name="ImportRestore_BackupRestored" xml:space="preserve"><value>Backup restored</value></data>
+  <data name="TrayMenuModel_PausedUntil" xml:space="preserve"><value>Paused until {0}</value></data>
+  <data name="TrayMenuModel_StopRunning" xml:space="preserve"><value>Stop running shortcuts ({0})</value></data>
+  <data name="TrayMenuModel_DidntFinish" xml:space="preserve"><value>Didn't finish: {0}</value></data>
+  <data name="UnattendedFailure_BackupDidntRunBody" xml:space="preserve"><value>Backup didn't run: {0} ("{1}")</value></data>
+  <data name="ShortcutRunService_SomethingWentWrong" xml:space="preserve"><value>Something went wrong while running this shortcut. {0}</value></data>
+  <data name="ShortcutRunService_Finished" xml:space="preserve"><value>"{0}" finished</value></data>
+  <data name="RunUndo_SomethingWentWrong" xml:space="preserve"><value>Something went wrong while undoing: {0}</value></data>
+  <data name="RunUndo_SomethingWentWrongSeeDetails" xml:space="preserve"><value>Something went wrong while undoing: {0} See details for what was put back.</value></data>
+  <data name="AppHost_CouldntPauseAutomations" xml:space="preserve"><value>Couldn't pause your automations first ({0}). Nothing was removed.</value></data>
+  <data name="AppHost_NoDocumentsFolder" xml:space="preserve"><value>Windows didn't say where your Documents folder is, so there is nowhere to put the backup. Nothing was removed.</value></data>
+  <data name="AppHost_RemoveDataUnexpected" xml:space="preserve"><value>Something unexpected went wrong ({0}). Check the Documents folder for a backup, and look at what is still in the app's data folder before trying again.</value></data>
 </root>

@@ -51,7 +51,7 @@ public static class RunUndo
         catch (Exception ex)
         {
             AppLog.Write("Undo file changes failed: " + ex.Message);
-            await Prompts.MessageAsync(owner, "Couldn't undo", "Something went wrong while undoing: " + ex.Message);
+            await Prompts.MessageAsync(owner, Strings.Get("LibraryPage_CouldntUndo"), Strings.Format("RunUndo_SomethingWentWrong", ex.Message));
             return true;
         }
         await Prompts.MessageAsync(owner, Strings.Get("RunHistoryPage_UndoFileChanges"), RunHistoryActions.UndoReportText(results));
@@ -93,11 +93,11 @@ public static class RunUndo
                 : Strings.Get("RunUndo_ThisRunDidntChange"), false);
         if (store.IsUndoing(runId)) return (Strings.Get("RunHistoryPage_UndoFileChanges"), Strings.Get("RunUndo_ThisRunsFileChanges2"), false);
         try { return RunResultText.UndoReport(await Task.Run(() => FileUndo.Execute(run!, store))); }
-        catch (ActionException ex) { return ("Couldn't undo", ex.Message, false); }
+        catch (ActionException ex) { return (Strings.Get("LibraryPage_CouldntUndo"), ex.Message, false); }
         catch (Exception ex)
         {
             AppLog.Write("Undo file changes failed: " + ex.Message);
-            return ("Couldn't undo", "Something went wrong while undoing: " + ex.Message + " See details for what was put back.", false);
+            return (Strings.Get("LibraryPage_CouldntUndo"), Strings.Format("RunUndo_SomethingWentWrongSeeDetails", ex.Message), false);
         }
     }
 }

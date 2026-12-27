@@ -78,9 +78,9 @@ public class UiRuleFixTests
 
         var filePlan = Source("AutomationPortal.App", "Dialogs", "FilePlanView.cs");
         Assert.Contains("var line = Ui.SelectableText(c.Describe(), size: 13, brush: !c.ChangesFiles ? \"DsTextSecondaryBrush\" : \"DsTextPrimaryBrush\", isTabStop: false);", filePlan);
-        Assert.Contains("Ui.SelectableText(\"Nothing would change right now.\", size: 13, brush: \"DsTextSecondaryBrush\", isTabStop: false)", filePlan);
+        Assert.Contains("Ui.SelectableText(Strings.Get(\"FilePlanView_NothingWouldChange\"), size: 13, brush: \"DsTextSecondaryBrush\", isTabStop: false)", filePlan);
         Assert.Contains("Focusable = true, IsTabStop = true", filePlan);
-        Assert.Contains("Ui.SelectableText(\"Couldn't make the preview: \" + ex.Message, size: 13)", filePlan);
+        Assert.Contains("Ui.SelectableText(Strings.Format(\"FilePlanView_CouldntMakePreview\", ex.Message), size: 13)", filePlan);
 
         var runHistory = Source("AutomationPortal.App", "Pages", "RunHistoryPage.xaml.cs");
         Assert.Contains("var meta = Ui.SelectableText(", runHistory);

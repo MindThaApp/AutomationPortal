@@ -293,10 +293,10 @@ internal sealed partial class ShortcutEditorWindow
             {
                 var result = await _vm.Context.Host.DescribeWithAiAsync(box.Text.Trim(), isEmpty ? null : _vm.Shortcut.Clone(), cts.Token);
                 if (result.Success) { outcome = result; dialog.Close(); return; }
-                status.Text = result.Error ?? "Couldn't make a draft from that. Try other words, or start blank.";
+                status.Text = result.Error ?? Strings.Get("ShortcutEditorWindow_AiDraftFailed");
             }
             catch (OperationCanceledException) { return; }
-            catch (Exception ex) { status.Text = "Couldn't reach the AI: " + ex.Message; }
+            catch (Exception ex) { status.Text = Strings.Format("ShortcutEditorWindow_CouldntReachAi", ex.Message); }
             running = false; go.IsEnabled = true; box.IsEnabled = true; busy.Visibility = Visibility.Collapsed;
         };
         dialog.Loaded += (_, _) => box.Focus();
