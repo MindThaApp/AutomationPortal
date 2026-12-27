@@ -44,6 +44,8 @@ public sealed class ParameterForm : UserControl
     private EditorEnv? _env;
     private Func<IReadOnlyList<VariableOption>> _vars = () => Array.Empty<VariableOption>();
     private readonly StackPanel _stack = new();
+    private readonly List<(ParameterDescriptor Parameter, FrameworkElement Row)> _rowEntries = new();
+    private readonly Dictionary<string, FrameworkElement> _rowsByKey = new();
     private HashSet<string> _controllers = new();
     private bool _built;
 
@@ -79,8 +81,12 @@ public sealed class ParameterForm : UserControl
         _env = env;
         _vars = variables;
         _controllers = parameters.Where(p => p.VisibleWhen is not null).Select(p => p.VisibleWhen!.Key).ToHashSet();
-        Rebuild();
+        BuildRows();
     }
+
+    internal FrameworkElement? RowFor(string key) => _rowsByKey.GetValueOrDefault(key);
+
+    internal void RefreshVisibility() => UpdateVisibility();
 
     private string? CurrentText(string key)
     {
@@ -96,15 +102,30 @@ public sealed class ParameterForm : UserControl
         };
     }
 
-    private void Rebuild()
+    private void BuildRows()
     {
         if (_env is null) return;
-        _stack.Children.Clear();
+        if (_stack.Children.Count > 0) _stack.Children.Clear();
+        _rowEntries.Clear();
+        _rowsByKey.Clear();
         _built = true;
         foreach (var p in _parameters)
         {
-            if (!p.IsVisible(CurrentText)) continue;
-            _stack.Children.Add(Row(p));
+            var row = Row(p);
+            _rowEntries.Add((p, row));
+            _rowsByKey[p.Key] = row;
+            _stack.Children.Add(row);
+        }
+        UpdateVisibility();
+    }
+
+    private void UpdateVisibility()
+    {
+        if (_env is null) return;
+        foreach (var (p, row) in _rowEntries)
+        {
+            var target = p.IsVisible(CurrentText) ? Visibility.Visible : Visibility.Collapsed;
+            if (row.Visibility != target) row.Visibility = target;
         }
     }
 
@@ -152,6 +173,6 @@ public sealed class ParameterForm : UserControl
             if (value is null) _values.Remove(p.Key); else _values[p.Key] = value;
         }
         ParameterChanged?.Invoke(this, new ParameterChangedEventArgs(p.Key, value));
-        if (_controllers.Contains(p.Key)) Dispatcher.BeginInvoke(new Action(() => { if (_built) Rebuild(); }), System.Windows.Threading.DispatcherPriority.Background);
+        if (_controllers.Contains(p.Key)) Dispatcher.BeginInvoke(new Action(() => { if (_built) UpdateVisibility(); }), System.Windows.Threading.DispatcherPriority.Background);
     }
 }
