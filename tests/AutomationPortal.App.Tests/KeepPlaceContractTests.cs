@@ -85,6 +85,19 @@ public sealed class KeepPlaceContractTests
     }
 
     [Fact]
+    public void The_wizard_and_the_day_stream_use_the_tested_rules()
+    {
+        var wizard = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");
+        Assert.Contains("_shortcutPicker.DropDownOpened += (_, _) => SyncRunSection();", wizard);
+        Assert.Contains("_shortcutPicker.ItemsSource = shortcuts;", wizard);
+        Assert.Contains("if (_state.SyncExistingShortcut(shortcuts))", wizard);
+        Assert.Contains("_state.ResolveExistingShortcutId(_host.Library.GetById) is { } existing", wizard);
+
+        var stream = ReadAppFile("Controls", "DayStream.xaml.cs");
+        Assert.Contains("DayStreamStateModel.EventRowSignature(e.When, e.ShortcutName, e.Family, readOnly)", stream);
+    }
+
+    [Fact]
     public void Kept_controls_follow_the_library()
     {
         var kept = new AutomationPortal.Core.Shortcut { Name = "Morning" };
