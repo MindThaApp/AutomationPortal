@@ -752,9 +752,8 @@ public sealed class WelcomeWindow : FluentWindow
         _stepStatus.Text = state.StatusLine;
         _back.Visibility = state.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
         _next.Content = Strings.Get(i == 0 ? "Welcome2_LetsGo" : _flow.IsLast ? "Welcome2_StartUsing" : "Welcome2_Next");
-        _next.IsEnabled = state.PrimaryEnabled;
-        _next.ToolTip = state.PrimaryDisabledReason ?? state.PrimaryActionLabel;
-        AutomationProperties.SetHelpText(_next, state.PrimaryDisabledReason ?? state.StatusLine);
+        ReadOnlyUi.Set(_next, state.PrimaryEnabled ? null : state.PrimaryDisabledReason ?? state.PrimaryActionLabel, state.PrimaryActionLabel);
+        if (state.PrimaryEnabled) AutomationProperties.SetHelpText(_next, state.StatusLine);
         _back.Content = Strings.Get("Welcome2_Back");
         _back.ToolTip = "Return to the previous step";
         AutomationProperties.SetHelpText(_back, "Return to the previous step");

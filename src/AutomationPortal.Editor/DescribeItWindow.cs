@@ -321,10 +321,13 @@ internal sealed class DescribeItWindow : Window
         open.IsDefault = confirm is null;
         if (confirm is not null)
         {
+            var needsConfirm = Strings.Get("DescribeIt_OpenNeedsConfirm");
+            ToolTipService.SetShowOnDisabled(open, true);
             open.IsEnabled = false;
-            open.ToolTip = Strings.Get("DescribeIt_OpenNeedsConfirm");
-            confirm.Checked += (_, _) => { open.IsEnabled = true; open.ToolTip = null; };
-            confirm.Unchecked += (_, _) => { open.IsEnabled = false; open.ToolTip = Strings.Get("DescribeIt_OpenNeedsConfirm"); };
+            open.ToolTip = needsConfirm;
+            AutomationProperties.SetHelpText(open, needsConfirm);
+            confirm.Checked += (_, _) => { open.IsEnabled = true; open.ToolTip = null; AutomationProperties.SetHelpText(open, ""); };
+            confirm.Unchecked += (_, _) => { open.IsEnabled = false; open.ToolTip = needsConfirm; AutomationProperties.SetHelpText(open, needsConfirm); };
         }
         stack.Children.Add(ButtonRow(startOver, open));
         _page.Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = stack };

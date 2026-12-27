@@ -407,7 +407,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         create.Checked += (_, _) => { Sync(); Rebuild(); };
         picker.SelectionChanged += (_, _) => { _state.ExistingShortcutId = (picker.SelectedItem as Shortcut)?.Id; Rebuild(); };
         nameBox.TextChanged += (_, _) => { _state.NewShortcutName = nameBox.Text; _sentenceHost.Content = BuildSentence(); RefreshFooter(); };
-        if (_host.Library.All.Count == 0) { existing.IsEnabled = false; existing.ToolTip = Strings.Get("AutomationWizardWindow_YouDontHaveAny"); }
+        if (_host.Library.All.Count == 0) ReadOnlyUi.Disable(existing, Strings.Get("AutomationWizardWindow_YouDontHaveAny"));
 
         _shortcutField = picker;
         root.Children.Add(existing);

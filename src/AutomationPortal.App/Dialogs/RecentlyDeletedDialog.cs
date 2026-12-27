@@ -68,11 +68,7 @@ public static class RecentlyDeletedDialog
             statusLine.Text = model.StatusLine;
             statusLine.FontWeight = model.IsCautionStatus ? FontWeights.SemiBold : FontWeights.Normal;
             if (emptyButton is not null)
-            {
-                emptyButton.IsEnabled = model.CanEmptyAll;
-                emptyButton.ToolTip = model.EmptyAllTooltip;
-                AutomationProperties.SetHelpText(emptyButton, model.EmptyAllTooltip);
-            }
+                ReadOnlyUi.Set(emptyButton, model.CanEmptyAll ? null : model.EmptyAllTooltip, model.EmptyAllTooltip);
 
             if (model.ShowEmptyState) { list.Children.Add(EmptyNote()); return; }
             foreach (var item in items) list.Children.Add(Row(item, isBusy));
