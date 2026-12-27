@@ -81,7 +81,9 @@ public sealed class AutomationWizardState
             if (library?.IsNameTaken(NewShortcutName) == true) return "A shortcut with that name already exists. Pick another name.";
             return null;
         }
-        return ExistingShortcutId is null ? Strings.Get("AutomationWizardState_ChooseAShortcutTo") : null;
+        return ExistingShortcutId is not { } id || (library is not null && library.GetById(id) is null)
+            ? Strings.Get("AutomationWizardState_ChooseAShortcutTo")
+            : null;
     }
 
     public ConditionDraft AddCondition(string conditionId)
@@ -117,7 +119,9 @@ public sealed class AutomationWizardState
                     if (library?.IsNameTaken(NewShortcutName) == true) return "A shortcut with that name already exists. Pick another name.";
                     return null;
                 }
-                return ExistingShortcutId is null ? Strings.Get("AutomationWizardState_ChooseAShortcutTo") : null;
+                return ExistingShortcutId is not { } id || (library is not null && library.GetById(id) is null)
+                    ? Strings.Get("AutomationWizardState_ChooseAShortcutTo")
+                    : null;
             default:
                 return null;
         }

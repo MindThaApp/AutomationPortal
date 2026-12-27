@@ -55,6 +55,9 @@ public sealed class KeepPlaceContractTests
         var wizard = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");
         Assert.Contains("_shortcutPicker.DropDownOpened += (_, _) => SyncRunSection();", wizard);
         Assert.Contains("_shortcutPicker.ItemsSource = shortcuts;", wizard);
+        Assert.Contains("if (selected is null && _state.ExistingShortcutId is not null)", wizard);
+        Assert.Contains("_state.ExistingShortcutId = null;", wizard);
+        Assert.Contains("_host.Library.GetById(existing) is not null", wizard);
 
         var stream = ReadAppFile("Controls", "DayStream.xaml.cs");
         Assert.Contains("e.When, e.ShortcutName, e.Family, readOnly)", stream);

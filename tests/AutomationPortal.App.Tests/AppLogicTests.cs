@@ -164,6 +164,25 @@ public class WizardTests
         Assert.Null(s.BlockingMessage(t, c, lib));
     }
 
+    [Fact] public void DeletedExistingShortcutBlocksWizardAndReadyMessage()
+    {
+        var (t, c) = Registries();
+        var lib = new AutomationPortal.Core.Testing.InMemoryShortcutLibrary();
+        var sc = new Shortcut { Name = "Focus" };
+        lib.Save(sc);
+
+        var s = new AutomationWizardState { ExistingShortcutId = sc.Id };
+        s.SelectTrigger("system.signIn");
+        Assert.Null(s.ReadyMessage(t, c, lib));
+        Assert.True(s.TryNext(t, c, lib));
+        Assert.True(s.TryNext(t, c, lib));
+        Assert.Null(s.BlockingMessage(t, c, lib));
+
+        lib.Delete(sc.Id);
+        Assert.NotNull(s.ReadyMessage(t, c, lib));
+        Assert.NotNull(s.BlockingMessage(t, c, lib));
+    }
+
     [Fact] public void SentenceReadsNaturally()
     {
         var (t, c) = Registries();
