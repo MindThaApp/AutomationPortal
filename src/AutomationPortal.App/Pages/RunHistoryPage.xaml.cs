@@ -248,7 +248,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         head.Children.Add(status);
         var titles = new StackPanel();
         titles.Children.Add(Ui.Text(r.ShortcutName, size: 20, weight: FontWeights.SemiBold));
-        var meta = Ui.SelectableText($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", size: 13, brush: "DsTextSecondaryBrush");
+        var meta = Ui.SelectableText($"{HistoryRowVm.StatusName(r.Status)}  ·  {row.When}  ·  {row.Duration}", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false);
         System.Windows.Documents.Typography.SetNumeralAlignment(meta, FontNumeralAlignment.Tabular);
         titles.Children.Add(meta);
         head.Children.Add(titles);

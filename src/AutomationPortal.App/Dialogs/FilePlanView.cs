@@ -17,13 +17,13 @@ public static class FilePlanView
         var changes = plan.Changes;
         foreach (var c in changes.Take(MaxLines))
         {
-            var line = Ui.SelectableText(c.Describe(), size: 13, brush: !c.ChangesFiles ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush");
+            var line = Ui.SelectableText(c.Describe(), size: 13, brush: !c.ChangesFiles ? "DsTextSecondaryBrush" : "DsTextPrimaryBrush", isTabStop: false);
             line.Margin = new Thickness(0, 0, 0, 4);
             lines.Children.Add(line);
         }
-        if (changes.Count > MaxLines) lines.Children.Add(Ui.SelectableText($"… and {changes.Count - MaxLines} more", size: 13, brush: "DsTextSecondaryBrush"));
-        if (changes.Count == 0) lines.Children.Add(Ui.SelectableText("Nothing would change right now.", size: 13, brush: "DsTextSecondaryBrush"));
-        var scroll = new ScrollViewer { Content = lines, MaxHeight = maxHeight, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = true };
+        if (changes.Count > MaxLines) lines.Children.Add(Ui.SelectableText($"… and {changes.Count - MaxLines} more", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
+        if (changes.Count == 0) lines.Children.Add(Ui.SelectableText("Nothing would change right now.", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
+        var scroll = new ScrollViewer { Content = lines, MaxHeight = maxHeight, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = true, IsTabStop = true };
         AutomationProperties.SetName(scroll, "Planned file changes");
         return new Border
         {
@@ -46,7 +46,7 @@ public static class FilePlanView
     public static async Task<FileChangePlan?> ShowPreviewAsync(Panel host, IShortcutRunner runner, Shortcut shortcut, ContentValue input)
     {
         host.Children.Clear();
-        host.Children.Add(Ui.SelectableText(Strings.Get("FilePlanView_WorkingOutWhatIt"), size: 13, brush: "DsTextSecondaryBrush"));
+        host.Children.Add(Ui.SelectableText(Strings.Get("FilePlanView_WorkingOutWhatIt"), size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
         FileChangePlan plan;
         try { plan = await FilePreview.RunAsync(runner, shortcut, input); }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -56,7 +56,7 @@ public static class FilePlanView
             return null;
         }
         host.Children.Clear();
-        var summary = Ui.SelectableText(plan.Summary() + " Nothing has been changed.", size: 13);
+        var summary = Ui.SelectableText(plan.Summary() + " Nothing has been changed.", size: 13, isTabStop: false);
         summary.FontWeight = FontWeights.SemiBold;
         AutomationProperties.SetLiveSetting(summary, AutomationLiveSetting.Polite);
         host.Children.Add(summary);

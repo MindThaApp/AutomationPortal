@@ -21,11 +21,11 @@ public static class Ui
     }
 
     /// <summary>Text the user can select and copy, such as an error: a read-only box that looks like plain text.</summary>
-    public static System.Windows.Controls.TextBox SelectableText(string text, double size = 14, string brush = "DsTextPrimaryBrush")
+    public static System.Windows.Controls.TextBox SelectableText(string text, double size = 14, string brush = "DsTextPrimaryBrush", bool isTabStop = true)
     {
         var t = new System.Windows.Controls.TextBox
         {
-            Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, FontSize = size,
+            Text = text, IsReadOnly = true, IsTabStop = isTabStop, TextWrapping = TextWrapping.Wrap, FontSize = size,
             BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0),
         };
         t.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, brush);

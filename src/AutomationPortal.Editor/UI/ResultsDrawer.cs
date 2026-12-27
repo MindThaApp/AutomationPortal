@@ -99,7 +99,7 @@ internal sealed class ResultsDrawer : Border
         tabs.Children.Add(_varsTab);
         tabs.Children.Add(_activityTab);
         bodyGrid.Children.Add(tabs);
-        _scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(16, 4, 16, 12), Content = _content, Height = OpenHeight - 46 };
+        _scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(16, 4, 16, 12), Content = _content, Height = OpenHeight - 46, Focusable = true, IsTabStop = true };
         Grid.SetRow(_scroll, 1);
         bodyGrid.Children.Add(_scroll);
         _body.Child = bodyGrid;
@@ -258,14 +258,14 @@ internal sealed class ResultsDrawer : Border
                 banner.SetResourceReference(Border.BackgroundProperty, Ui.CardFill);
                 banner.SetResourceReference(Border.BorderBrushProperty, "DsAccentBrush");
                 var bs = new StackPanel();
-                var dryHead = Ui.SelectableText(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5);
+                var dryHead = Ui.SelectableText(Strings.Get("ResultsDrawer_DryRunBanner"), Ui.Primary, 13.5, isTabStop: false);
                 dryHead.FontWeight = FontWeights.SemiBold;
                 bs.Children.Add(dryHead);
                 if (r.DryRunPlan is { } plan)
                 {
-                    bs.Children.Add(Ui.SelectableText(plan.Summary(), Ui.Secondary, 13));
+                    bs.Children.Add(Ui.SelectableText(plan.Summary(), Ui.Secondary, 13, isTabStop: false));
                     foreach (var c in plan.Changes.Where(c => c.ChangesFiles).Take(20))
-                        bs.Children.Add(Ui.SelectableText("• " + c.Describe(), Ui.Primary, 12.5));
+                        bs.Children.Add(Ui.SelectableText("• " + c.Describe(), Ui.Primary, 12.5, isTabStop: false));
                 }
                 banner.Child = bs;
                 stack.Children.Add(banner);
@@ -295,7 +295,7 @@ internal sealed class ResultsDrawer : Border
                 stack.Children.Add(ContentView.Build(r.Output));
             }
             else if (r.Status != RunStatus.Failed && !r.IsDryRun)
-                stack.Children.Add(Ui.SelectableText(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5));
+                stack.Children.Add(Ui.SelectableText(r.Status == RunStatus.Cancelled ? "You stopped it before it finished." : "It finished without a result. Add \"Show Result\" at the end to see something here.", Ui.Secondary, 13.5, isTabStop: false));
         }
         _content.Content = stack;
     }
