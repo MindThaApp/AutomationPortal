@@ -102,6 +102,7 @@ public class TempSweeperTests : IDisposable
     [Theory]
     [InlineData("root")]
     [InlineData("shared")]
+    [InlineData("run")]
     [InlineData("inShared")]
     [InlineData("inRun")]
     public void Sweep_NeverDeletesWhatALinkLeadsTo(string where)
@@ -114,6 +115,7 @@ public class TempSweeperTests : IDisposable
         {
             "root" => paths.TempRoot,
             "shared" => Path.Combine(paths.TempRoot, "clipboard"),
+            "run" => Path.Combine(paths.TempRoot, "oldrun"),
             "inShared" => Path.Combine(paths.TempRoot, "clipboard", "link"),
             _ => Path.Combine(paths.TempRoot, "oldrun", "link"),
         };
@@ -121,6 +123,7 @@ public class TempSweeperTests : IDisposable
         try { Directory.CreateSymbolicLink(link, elsewhere); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }   // this account may not make links
         if (where == "inRun") Directory.SetLastWriteTimeUtc(Path.GetDirectoryName(link)!, ago);
+        if (where == "run") Directory.SetLastWriteTimeUtc(link, ago);
         TempSweeper.Sweep(paths);
         Assert.True(File.Exists(mine));
     }
