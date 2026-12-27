@@ -975,10 +975,20 @@ public sealed class PortalAiHostTests : IDisposable
                 return new HttpResponseMessage(HttpStatusCode.NoContent);
             },
         };
-        var http = new HttpClient(h);
+        var http = new HttpClient(new PortalAiHostGuardHandler(h, verifier: new Owner(() => Portal.AiHostGuard.AiHostTrust.Verified)));
+        PortalAiHostStatus.SetReady(true);
         secrets.Set(PortalAiHostSession.TokenName, "store-host:pah_old");
         await new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask).ForgetAsync();
         Assert.Equal("store-host:pah_new", secrets.Get(PortalAiHostSession.TokenName));
+        Assert.True(PortalAiHostStatus.ReadyHint);
+
+        // AccessRemoved is also left alone when a newer token is kept.
+        PortalAiHostStatus.Reset();
+        PortalAiHostStatus.SetRemoved("previous status");
+        secrets.Set(PortalAiHostSession.TokenName, "store-host:pah_old");
+        await new PortalAiHostSession(http, secrets, Discovery(http), (_, _) => Task.CompletedTask).ForgetAsync();
+        Assert.Equal("store-host:pah_new", secrets.Get(PortalAiHostSession.TokenName));
+        Assert.Equal("previous status", PortalAiHostStatus.AccessRemoved);
     }
 
     // ---- default choice and privacy ----------------------------------------------------------------

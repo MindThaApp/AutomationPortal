@@ -324,13 +324,16 @@ public sealed class PortalAiHostSession
             }
             catch (HttpRequestException) { /* the host is gone: the local token goes either way */ }
         }
-        PortalAiHostStatus.SetReady(false);
-        try { RemoveRefused(_secrets, token); }
+        bool removed;
+        try { removed = RemoveRefused(_secrets, token); }
         catch (LibraryException)
         {
+            PortalAiHostStatus.SetReady(false);
             if (revoked) PortalAiHostStatus.SetRemoved(PortalAiHostStatus.AccessRemovedMessage);
             throw;
         }
+        if (!removed) return;
+        PortalAiHostStatus.SetReady(false);
         PortalAiHostStatus.SetRemoved(null);
     }
 }
