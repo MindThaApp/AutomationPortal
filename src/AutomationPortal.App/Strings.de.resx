@@ -3136,7 +3136,7 @@
     <value>Alle Verknüpfungen (Strg+2)</value>
   </data>
   <data name="Launchpad_Tip_Snippets" xml:space="preserve">
-    <value>Kürzel, die längeren Text für dich tippen (Strg+3)</value>
+    <value>Kürzel, die längeren Text für Sie tippen (Strg+3)</value>
   </data>
   <data name="Launchpad_Tip_Gallery" xml:space="preserve">
     <value>Fertige Verknüpfungen zum Hinzufügen (Strg+4)</value>
@@ -3154,7 +3154,7 @@
     <value>{0} Textbausteine</value>
   </data>
   <data name="Launchpad_Status_Gallery" xml:space="preserve">
-    <value>Fertige Verknüpfungen. „Hinzufügen“ legt eine in deine Bibliothek.</value>
+    <value>Fertige Verknüpfungen. „Hinzufügen“ legt eine in Ihre Bibliothek.</value>
   </data>
   <data name="Launchpad_Status_Searching" xml:space="preserve">
     <value>Treffer für „{0}“.</value>
@@ -3190,7 +3190,7 @@
     <value>Text und Zwischenablage: Diese Verknüpfung arbeitet mit Text und der Zwischenablage.</value>
   </data>
   <data name="Launchpad_FamilyTip_Pc" xml:space="preserve">
-    <value>PC, Apps und Web: Diese Verknüpfung steuert deinen PC, Apps oder das Web.</value>
+    <value>PC, Apps und Web: Diese Verknüpfung steuert Ihren PC, Apps oder das Web.</value>
   </data>
   <data name="Launchpad_Ask_Placeholder" xml:space="preserve">
     <value>Fragen, ausführen oder beschreiben …</value>
@@ -3265,7 +3265,7 @@
     <value>Für {0} ist nichts geplant</value>
   </data>
   <data name="DayStream_Status_Paused" xml:space="preserve">
-    <value>{0}. Geplante Automatisierungen laufen erst wieder, wenn du fortsetzt.</value>
+    <value>{0}. Geplante Automatisierungen laufen erst wieder, wenn Sie fortsetzen.</value>
   </data>
   <data name="DayStream_Empty_Today" xml:space="preserve">
     <value>Heute nichts geplant</value>
@@ -3349,7 +3349,7 @@
     <value>Nicht abgeschlossen</value>
   </data>
   <data name="DayStream_YouStopped" xml:space="preserve">
-    <value>Von dir gestoppt</value>
+    <value>Von Ihnen gestoppt</value>
   </data>
   <data name="DayStream_StoppedItself" xml:space="preserve">
     <value>Selbst gestoppt</value>
@@ -3415,7 +3415,7 @@
     <value>Kacheln färben nach</value>
   </data>
   <data name="SettingsPage_TileColour_Desc" xml:space="preserve">
-    <value>Familie zeigt, was eine Verknüpfung berührt: Dateien, Text oder deinen PC</value>
+    <value>Familie zeigt, was eine Verknüpfung berührt: Dateien, Text oder Ihren PC</value>
   </data>
   <data name="SettingsPage_TileColour_Name" xml:space="preserve">
     <value>Kacheln färben nach</value>
@@ -3487,16 +3487,16 @@
     <value>Tarife ansehen</value>
   </data>
   <data name="Schedule_Action_Plans_Tip" xml:space="preserve">
-    <value>Dein Tarif hat keinen Platz für eine weitere Automatisierung; sieh, wie du mehr bekommst</value>
+    <value>Ihr Tarif hat keinen Platz für eine weitere Automatisierung; sehen Sie, wie Sie mehr bekommen</value>
   </data>
   <data name="Schedule_Status_Missing" xml:space="preserve">
-    <value>Diese Verknüpfung ist nicht mehr in deiner Bibliothek und kann nicht geplant werden.</value>
+    <value>Diese Verknüpfung ist nicht mehr in Ihrer Bibliothek und kann nicht geplant werden.</value>
   </data>
   <data name="Schedule_Status_Paused" xml:space="preserve">
-    <value>{0}. Ein neuer Zeitplan würde erst laufen, wenn du die Automatisierungen fortsetzt.</value>
+    <value>{0}. Ein neuer Zeitplan würde erst laufen, wenn Sie die Automatisierungen fortsetzen.</value>
   </data>
   <data name="Schedule_Status_PlanFull" xml:space="preserve">
-    <value>Dein Tarif hat keinen Platz für eine weitere Automatisierung.</value>
+    <value>Ihr Tarif hat keinen Platz für eine weitere Automatisierung.</value>
   </data>
   <data name="Schedule_Status_PastDay" xml:space="preserve">
     <value>{0} ist vorbei, daher kann nichts darauf geplant werden.</value>
@@ -3727,7 +3727,7 @@
     <value>Ordner</value>
   </data>
   <data name="Nav_NoFolders_Tip" xml:space="preserve">
-    <value>Noch keine Ordner. Erstelle einen, um deine Verknüpfungen zu gruppieren, und ziehe dann eine Verknüpfung darauf, um sie hineinzulegen.</value>
+    <value>Noch keine Ordner. Erstellen Sie einen, um Ihre Verknüpfungen zu gruppieren, und ziehen Sie dann eine Verknüpfung darauf, um sie hineinzulegen.</value>
   </data>
   <data name="Nav_Current" xml:space="preserve">
     <value>Aktuelle Seite</value>
