@@ -274,7 +274,7 @@ public static class Program
         var bytes = new UTF8Encoding(false).GetBytes(text);
         if (force)
         {
-            await File.WriteAllBytesAsync(target, bytes);
+            AtomicFile.WriteAllBytes(target, bytes);
             return target;
         }
         var folder = Path.GetDirectoryName(target) ?? "";
