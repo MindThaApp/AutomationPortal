@@ -39,13 +39,41 @@ public sealed class WindowLayoutStore
 
     public WindowLayoutStore(string roamingRoot) => FilePath = Path.Combine(roamingRoot, "window-layouts.json");
 
+    private enum ReadState { Missing, Ok, Damaged, Unreadable }
+
+    private (ReadState State, List<SavedLayout> Layouts, string? Error) ReadAll()
+    {
+        var read = StoreFile.ReadText(FilePath);
+        if (read.Status == StoreReadStatus.Missing) return (ReadState.Missing, new(), null);
+        if (read.Status == StoreReadStatus.Unreadable) return (ReadState.Unreadable, new(), read.Error);
+        try
+        {
+            var model = JsonSerializer.Deserialize<FileModel>(read.Text!, Json);
+            if (model is null || model.Layouts is null) return (ReadState.Damaged, new(), "Invalid or null window-layouts.json.");
+            return (ReadState.Ok, model.Layouts, null);
+        }
+        catch (JsonException ex)
+        {
+            return (ReadState.Damaged, new(), ex.Message);
+        }
+    }
+
     public IReadOnlyList<SavedLayout> Load()
     {
         lock (Gate)
         {
-            if (!File.Exists(FilePath)) return Array.Empty<SavedLayout>();
-            try { return JsonSerializer.Deserialize<FileModel>(File.ReadAllText(FilePath), Json)?.Layouts ?? new(); }
-            catch (JsonException) { return Array.Empty<SavedLayout>(); }
+            var (state, layouts, error) = ReadAll();
+            if (state == ReadState.Damaged)
+            {
+                StoreDiagnostics.Report($"Window layouts file is damaged and could not be read: {FilePath} ({error})");
+                return Array.Empty<SavedLayout>();
+            }
+            if (state == ReadState.Unreadable)
+            {
+                StoreDiagnostics.Report($"Window layouts file could not be read: {FilePath} ({error})");
+                return Array.Empty<SavedLayout>();
+            }
+            return layouts;
         }
     }
 
@@ -57,9 +85,18 @@ public sealed class WindowLayoutStore
     {
         lock (Gate)
         {
-            var all = Load().Where(l => !l.Name.Equals(layout.Name, StringComparison.OrdinalIgnoreCase)).ToList();
+            var (state, existing, error) = ReadAll();
+            if (state == ReadState.Unreadable)
+                throw new IOException($"Could not read window layouts file before saving: {FilePath} ({error})");
+            if (state == ReadState.Damaged)
+            {
+                if (!StoreFile.Quarantine(FilePath))
+                    throw new IOException($"Window layouts file is damaged and a backup copy could not be verified: {FilePath}");
+                StoreDiagnostics.Report($"Damaged window layouts file was copied aside before saving: {FilePath} ({error})");
+            }
+            var all = existing.Where(l => !l.Name.Equals(layout.Name, StringComparison.OrdinalIgnoreCase)).ToList();
             all.Add(layout);
-            AtomicFile.WriteAllText(FilePath, JsonSerializer.Serialize(new FileModel { Layouts = all.OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase).ToList() }, Json));
+            StoreFile.WriteText(FilePath, JsonSerializer.Serialize(new FileModel { Layouts = all.OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase).ToList() }, Json));
         }
     }
 }

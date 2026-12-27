@@ -212,8 +212,48 @@ public class WindowLayoutTests
         Directory.CreateDirectory(root);
         try
         {
-            File.WriteAllText(Path.Combine(root, "window-layouts.json"), "{ not json");
+            var file = Path.Combine(root, "window-layouts.json");
+            File.WriteAllText(file, "{ not json");
             Assert.Empty(new WindowLayoutStore(root).Load());
+            Assert.Equal("{ not json", File.ReadAllText(file));
+        }
+        finally { try { Directory.Delete(root, true); } catch { } }
+    }
+
+    [Fact]
+    public void Saving_over_a_broken_file_keeps_a_verified_corrupt_copy_first()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(root);
+        try
+        {
+            var file = Path.Combine(root, "window-layouts.json");
+            File.WriteAllText(file, "{ not json");
+            var store = new WindowLayoutStore(root);
+            store.Save(new SavedLayout { Name = "Fresh" });
+
+            var corruptCopy = Assert.Single(Directory.GetFiles(root, "window-layouts.json.corrupt-*"));
+            Assert.Equal("{ not json", File.ReadAllText(corruptCopy));
+            Assert.Equal(new[] { "Fresh" }, store.Load().Select(l => l.Name).ToArray());
+        }
+        finally { try { Directory.Delete(root, true); } catch { } }
+    }
+
+    [Fact]
+    public void Saving_when_the_file_is_locked_throws_and_leaves_it_untouched()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(root);
+        try
+        {
+            var file = Path.Combine(root, "window-layouts.json");
+            File.WriteAllText(file, "{ not json");
+            using (new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                Assert.Throws<IOException>(() => new WindowLayoutStore(root).Save(new SavedLayout { Name = "Fresh" }));
+            }
+            Assert.Equal("{ not json", File.ReadAllText(file));
+            Assert.Empty(Directory.GetFiles(root, "window-layouts.json.corrupt-*"));
         }
         finally { try { Directory.Delete(root, true); } catch { } }
     }
