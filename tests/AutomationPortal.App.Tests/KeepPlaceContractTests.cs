@@ -37,4 +37,19 @@ public sealed class KeepPlaceContractTests
         // Only a card's own successful Save clears its PasswordBox input.
         Assert.Equal(1, code.Split("key.Password = string.Empty;", StringSplitOptions.None).Length - 1);
     }
+
+    [Fact]
+    public void AutomationWizardWindow_keeps_step_containers_and_syncs_children_in_place()
+    {
+        var code = ReadAppFile("Dialogs", "AutomationWizardWindow.cs");
+
+        Assert.DoesNotContain(".Children.Clear()", code);
+        Assert.Contains("private void EnsureBuilt()", code);
+        Assert.Contains("private static void SyncChildren(Panel panel, IReadOnlyList<UIElement> desired)", code);
+        Assert.Contains("private readonly Dictionary<string, Wpf.Ui.Controls.Button> _categoryPills = new();", code);
+        Assert.Contains("private readonly Dictionary<string, FrameworkElement> _triggerCards = new();", code);
+        Assert.Contains("private readonly Dictionary<ConditionDraft, (Border Card, IParameterForm? Form)> _conditionCards = new();", code);
+        Assert.Contains("_newShortcutNameBox.Visibility = createNew ? Visibility.Visible : Visibility.Collapsed;", code);
+        Assert.Contains("_shortcutPicker.Visibility = createNew ? Visibility.Collapsed : Visibility.Visible;", code);
+    }
 }

@@ -34,14 +34,51 @@ public sealed class AutomationWizardWindow : FluentWindow
 
     private readonly ContentControl _body = new();
     private readonly ContentControl _sentenceHost = new();
+    private readonly System.Windows.Controls.TextBlock _sentenceText;
     private readonly System.Windows.Controls.TextBox _message;
     private readonly Wpf.Ui.Controls.Button _turnOn;
     private string _category = "";
     private string _search = "";
     private bool _showAll;
     private bool _optionsOpen;
-    private readonly List<IParameterForm> _forms = new();
+    private bool _built;
+
     private FrameworkElement? _whenSection, _runSection, _shortcutField;
+    private StackPanel _pickerPanel = null!;
+    private Wpf.Ui.Controls.Button? _moreButton;
+    private StackPanel _morePanel = null!;
+    private Wpf.Ui.Controls.TextBox _searchBox = null!;
+    private WrapPanel _pillsPanel = null!;
+    private WrapPanel _cardsPanel = null!;
+    private TextBlock _emptyCardsText = null!;
+    private readonly Dictionary<string, Wpf.Ui.Controls.Button> _categoryPills = new();
+    private readonly Dictionary<string, FrameworkElement> _triggerCards = new();
+
+    private StackPanel _selectedTriggerPanel = null!;
+    private ContentControl _triggerChipHost = null!;
+    private TextBlock _triggerTitle = null!;
+    private TextBlock _triggerDesc = null!;
+    private ContentControl _triggerFormHost = null!;
+    private IParameterForm? _triggerForm;
+    private string? _builtTriggerId;
+    private string? _shownTriggerHeaderId;
+    private WrapPanel _scheduleChipsPanel = null!;
+    private readonly List<(ScheduleChip Chip, Wpf.Ui.Controls.Button Button)> _scheduleButtons = new();
+    private TextBlock _nextRunText = null!;
+    private Wpf.Ui.Controls.Button _testNowButton = null!;
+    private TextBlock _outputDescText = null!;
+
+    private RadioButton _existingRadio = null!;
+    private RadioButton _createRadio = null!;
+    private System.Windows.Controls.ComboBox _shortcutPicker = null!;
+    private Wpf.Ui.Controls.TextBox _newShortcutNameBox = null!;
+    private bool _syncingRun;
+
+    private Expander _optionsExpander = null!;
+    private StackPanel _conditionHost = null!;
+    private readonly Dictionary<ConditionDraft, (Border Card, IParameterForm? Form)> _conditionCards = new();
+    private StackPanel _missedPanel = null!;
+
     private readonly WizardFocus _focus;
 
     private AutomationWizardWindow(AppHost host, Automation? editing, Guid? presetShortcutId, string? presetTriggerId = null, IReadOnlyDictionary<string, ParamValue>? presetValues = null, WizardFocus focus = WizardFocus.None)
@@ -60,6 +97,10 @@ public sealed class AutomationWizardWindow : FluentWindow
         if (_category.Length == 0) _category = Categories().FirstOrDefault() ?? "";
         if (_host.Library.All.Count == 0) _state.CreateNewShortcut = true;
         else if (editing is null && _state.ExistingShortcutId is null && _host.Library.All.Count == 1) _state.ExistingShortcutId = _host.Library.All[0].Id;
+
+        _sentenceText = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 17, Margin = new Thickness(0, 0, 0, 4) };
+        _sentenceText.SetResourceReference(TextBlock.ForegroundProperty, "DsTextPrimaryBrush");
+        _sentenceHost.Content = _sentenceText;
 
         Title = editing is null ? Strings.Get("AutomationWizardWindow_NewAutomation") : Strings.Get("AutomationWizardWindow_EditAutomation");
         Width = Math.Min(640, SystemParameters.WorkArea.Width * 0.95);
@@ -129,8 +170,9 @@ public sealed class AutomationWizardWindow : FluentWindow
         var section = _focus == WizardFocus.Shortcut ? _runSection : _whenSection;
         section?.BringIntoView();
         var first = new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First);
+        var firstForm = _triggerForm ?? _conditionCards.Values.Select(v => v.Form).FirstOrDefault(f => f is not null);
         if (_focus == WizardFocus.Shortcut) _shortcutField?.Focus();
-        else if (_forms.Count > 0) _forms[0].Element.MoveFocus(first);
+        else if (firstForm is not null) firstForm.Element.MoveFocus(first);
         else section?.MoveFocus(first);
     }
 
@@ -170,16 +212,25 @@ public sealed class AutomationWizardWindow : FluentWindow
         return CategoryOrder.Where(cats.Contains).Concat(cats.Where(c => !CategoryOrder.Contains(c))).ToList();
     }
 
-    private void Rebuild()
+    private void EnsureBuilt()
     {
-        _forms.Clear();
+        if (_built) return;
+        _built = true;
         var root = new StackPanel();
-        _sentenceHost.Content = BuildSentence();
         root.Children.Add(_sentenceHost);
         root.Children.Add(_whenSection = BuildWhenSection());
         root.Children.Add(_runSection = BuildRunSection());
-        if (_state.TriggerId is not null) root.Children.Add(BuildOptionsRow());
+        root.Children.Add(_optionsExpander = BuildOptionsRow());
         _body.Content = root;
+    }
+
+    private void Rebuild()
+    {
+        EnsureBuilt();
+        RefreshSentence();
+        RefreshWhenSection();
+        SyncRunSection();
+        RefreshOptionsSection();
         RefreshFooter();
     }
 
@@ -198,12 +249,29 @@ public sealed class AutomationWizardWindow : FluentWindow
         return t;
     }
 
+    private static void SyncChildren(Panel panel, IReadOnlyList<UIElement> desired)
+    {
+        var keep = new HashSet<UIElement>(desired);
+        for (var i = panel.Children.Count - 1; i >= 0; i--)
+        {
+            if (!keep.Contains(panel.Children[i]))
+                panel.Children.RemoveAt(i);
+        }
+        for (var i = 0; i < desired.Count; i++)
+        {
+            var el = desired[i];
+            if (i < panel.Children.Count && ReferenceEquals(panel.Children[i], el)) continue;
+            var existing = panel.Children.IndexOf(el);
+            if (existing >= 0) panel.Children.RemoveAt(existing);
+            panel.Children.Insert(i, el);
+        }
+    }
+
     // ---- the sentence ----------------------------------------------------------------------
 
-    private FrameworkElement BuildSentence()
+    private void RefreshSentence()
     {
-        var tb = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 17, Margin = new Thickness(0, 0, 0, 4) };
-        tb.SetResourceReference(TextBlock.ForegroundProperty, "DsTextPrimaryBrush");
+        _sentenceText.Inlines.Clear();
         string whenText = "";
         if (_state.TriggerId is { } id) whenText = WhenSummary.Text(id, _state.TriggerValues, _host.Triggers);
         var runText = _state.CreateNewShortcut
@@ -215,13 +283,12 @@ public sealed class AutomationWizardWindow : FluentWindow
             var run = new System.Windows.Documents.Run(empty ? placeholder : text) { FontWeight = FontWeights.SemiBold };
             if (empty) run.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "DsTextTertiaryBrush");
             else run.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "DsAccentTextBrush");
-            tb.Inlines.Add(run);
+            _sentenceText.Inlines.Add(run);
         }
-        tb.Inlines.Add(new System.Windows.Documents.Run("When: "));
+        _sentenceText.Inlines.Add(new System.Windows.Documents.Run("When: "));
         Token(whenText, "choose what starts it");
-        tb.Inlines.Add(new System.Windows.Documents.Run(",  run: "));
+        _sentenceText.Inlines.Add(new System.Windows.Documents.Run(",  run: "));
         Token(runText, "choose a shortcut");
-        return tb;
     }
 
     // ---- when ------------------------------------------------------------------------------
@@ -230,19 +297,22 @@ public sealed class AutomationWizardWindow : FluentWindow
     {
         var root = new StackPanel();
         root.Children.Add(SectionLabel("When"));
-        var trigger = _state.TriggerId is null ? null : _host.Triggers.Get(_state.TriggerId)?.Descriptor;
-        if (trigger is null || _showAll) { root.Children.Add(BuildPicker()); return root; }
 
+        _pickerPanel = BuildPicker();
+        root.Children.Add(_pickerPanel);
+
+        _selectedTriggerPanel = new StackPanel { Visibility = Visibility.Collapsed };
         var head = new Grid { Margin = new Thickness(0, 0, 0, 6) };
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         head.ColumnDefinitions.Add(new ColumnDefinition());
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var chip = Ui.Chip(trigger.Icon, CategoryColors.GetValueOrDefault(trigger.Category, "gray"), 40, 20);
-        chip.VerticalAlignment = VerticalAlignment.Top;
-        head.Children.Add(chip);
+        _triggerChipHost = new ContentControl { VerticalAlignment = VerticalAlignment.Top };
+        head.Children.Add(_triggerChipHost);
         var titles = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        titles.Children.Add(Ui.Text(trigger.Title, weight: FontWeights.SemiBold, size: 15));
-        titles.Children.Add(Ui.Text(trigger.Description, secondary: true, size: 12));
+        _triggerTitle = Ui.Text("", weight: FontWeights.SemiBold, size: 15);
+        _triggerDesc = Ui.Text("", secondary: true, size: 12);
+        titles.Children.Add(_triggerTitle);
+        titles.Children.Add(_triggerDesc);
         Grid.SetColumn(titles, 1);
         head.Children.Add(titles);
         var change = new Wpf.Ui.Controls.Button { Content = "Change", VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(10, 0, 0, 0) };
@@ -250,53 +320,155 @@ public sealed class AutomationWizardWindow : FluentWindow
         AutomationProperties.SetName(change, "Change what starts it");
         Grid.SetColumn(change, 2);
         head.Children.Add(change);
-        root.Children.Add(head);
+        _selectedTriggerPanel.Children.Add(head);
 
-        if (trigger.Parameters.Count > 0)
+        _triggerFormHost = new ContentControl();
+        _selectedTriggerPanel.Children.Add(_triggerFormHost);
+
+        _scheduleChipsPanel = new WrapPanel { Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
+        foreach (var sc in ScheduleChip.All)
         {
-            var form = _host.ParameterForms.Create(trigger.Parameters, _state.TriggerValues, _host.Services);
-            form.Changed += (_, _) => { _sentenceHost.Content = BuildSentence(); RefreshFooter(); };
-            _forms.Add(form);
-            root.Children.Add(form.Element);
-        }
-        if (ScheduleChip.AppliesTo(_state.TriggerId))
-        {
-            var chips = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
-            foreach (var sc in ScheduleChip.All)
+            var b = new Wpf.Ui.Controls.Button
             {
-                var b = new Wpf.Ui.Controls.Button
-                {
-                    Content = sc.Label, Margin = new Thickness(0, 0, 6, 6), Padding = new Thickness(12, 4, 12, 4),
-                    Appearance = sc.IsOn(_state.TriggerValues) ? ControlAppearance.Primary : ControlAppearance.Secondary,
-                };
-                AutomationProperties.SetName(b, sc.Days is null ? "Set the time to " + sc.Label : "Set the days to " + sc.Label.ToLowerInvariant());
-                var picked = sc;
-                b.Click += (_, _) => { picked.Apply(_state.TriggerValues); Rebuild(); };
-                chips.Children.Add(b);
-            }
-            root.Children.Add(chips);
+                Content = sc.Label, Margin = new Thickness(0, 0, 6, 6), Padding = new Thickness(12, 4, 12, 4),
+                Appearance = ControlAppearance.Secondary,
+            };
+            AutomationProperties.SetName(b, sc.Days is null ? "Set the time to " + sc.Label : "Set the days to " + sc.Label.ToLowerInvariant());
+            var picked = sc;
+            b.Click += (_, _) =>
+            {
+                picked.Apply(_state.TriggerValues);
+                RefreshSentence();
+                RefreshWhenSection(forceReloadForm: true);
+                RefreshFooter();
+            };
+            _scheduleButtons.Add((sc, b));
+            _scheduleChipsPanel.Children.Add(b);
         }
-        if (_state.TriggerId is { } tid && NextRunText.For(tid, _state.TriggerValues, DateTime.Now) is { } nextRun)
-            root.Children.Add(Ui.Text(nextRun, secondary: true, size: 12));
-        if (!_state.CreateNewShortcut && _state.ExistingShortcutId is { } testId && _host.Library.GetById(testId) is { } testShortcut)
+        _selectedTriggerPanel.Children.Add(_scheduleChipsPanel);
+
+        _nextRunText = Ui.Text("", secondary: true, size: 12);
+        _nextRunText.Visibility = Visibility.Collapsed;
+        _selectedTriggerPanel.Children.Add(_nextRunText);
+
+        _testNowButton = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationWizardWindow_TestItNow"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed };
+        AutomationProperties.SetName(_testNowButton, "Test it now: run this shortcut once");
+        _testNowButton.Click += (_, _) =>
         {
-            var test = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationWizardWindow_TestItNow"), Icon = new SymbolIcon(SymbolRegular.Play20), Margin = new Thickness(0, 8, 0, 0) };
-            AutomationProperties.SetName(test, "Test it now: run this shortcut once");
-            test.Click += (_, _) => _ = _host.Runs.RunAsync(testShortcut, null, RunSource.Library);
-            root.Children.Add(test);
-        }
-        if (!string.IsNullOrWhiteSpace(trigger.OutputDescription))
-            root.Children.Add(Ui.Text("Your shortcut receives: " + trigger.OutputDescription, secondary: true, size: 12));
+            if (!_state.CreateNewShortcut && _state.ExistingShortcutId is { } testId && _host.Library.GetById(testId) is { } testShortcut)
+                _ = _host.Runs.RunAsync(testShortcut, null, RunSource.Library);
+        };
+        _selectedTriggerPanel.Children.Add(_testNowButton);
+
+        _outputDescText = Ui.Text("", secondary: true, size: 12);
+        _outputDescText.Visibility = Visibility.Collapsed;
+        _selectedTriggerPanel.Children.Add(_outputDescText);
+
+        root.Children.Add(_selectedTriggerPanel);
         return root;
     }
 
+    private void RefreshWhenSection(bool forceReloadForm = false)
+    {
+        var trigger = _state.TriggerId is null ? null : _host.Triggers.Get(_state.TriggerId)?.Descriptor;
+        var showPicker = trigger is null || _showAll;
+
+        _pickerPanel.Visibility = showPicker ? Visibility.Visible : Visibility.Collapsed;
+        _selectedTriggerPanel.Visibility = showPicker ? Visibility.Collapsed : Visibility.Visible;
+
+        if (showPicker)
+        {
+            var hasPopular = WhenSummary.AvailablePopular(_host.Triggers).Count > 0;
+            if (!hasPopular) _showAll = true;
+            if (_moreButton is not null) _moreButton.Visibility = !_showAll && hasPopular ? Visibility.Visible : Visibility.Collapsed;
+            _morePanel.Visibility = _showAll ? Visibility.Visible : Visibility.Collapsed;
+            if (_showAll) FillTriggerFilter();
+            return;
+        }
+
+        if (_shownTriggerHeaderId != trigger!.Id)
+        {
+            _shownTriggerHeaderId = trigger.Id;
+            var chip = Ui.Chip(trigger.Icon, CategoryColors.GetValueOrDefault(trigger.Category, "gray"), 40, 20);
+            chip.VerticalAlignment = VerticalAlignment.Top;
+            _triggerChipHost.Content = chip;
+            _triggerTitle.Text = trigger.Title;
+            _triggerDesc.Text = trigger.Description;
+        }
+
+        if (trigger.Parameters.Count > 0)
+        {
+            if (forceReloadForm || _builtTriggerId != trigger.Id)
+            {
+                _builtTriggerId = trigger.Id;
+                _triggerForm = _host.ParameterForms.Create(trigger.Parameters, _state.TriggerValues, _host.Services);
+                _triggerForm.Changed += (_, _) =>
+                {
+                    RefreshSentence();
+                    RefreshScheduleAndNextRun();
+                    RefreshFooter();
+                };
+                _triggerFormHost.Content = _triggerForm.Element;
+            }
+            _triggerFormHost.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _builtTriggerId = trigger.Id;
+            _triggerForm = null;
+            _triggerFormHost.Content = null;
+            _triggerFormHost.Visibility = Visibility.Collapsed;
+        }
+
+        RefreshScheduleAndNextRun();
+        UpdateTestNowButton();
+
+        if (!string.IsNullOrWhiteSpace(trigger.OutputDescription))
+        {
+            _outputDescText.Text = "Your shortcut receives: " + trigger.OutputDescription;
+            _outputDescText.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _outputDescText.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void RefreshScheduleAndNextRun()
+    {
+        var showSchedule = ScheduleChip.AppliesTo(_state.TriggerId);
+        _scheduleChipsPanel.Visibility = showSchedule ? Visibility.Visible : Visibility.Collapsed;
+        if (showSchedule)
+        {
+            foreach (var (sc, button) in _scheduleButtons)
+                button.Appearance = sc.IsOn(_state.TriggerValues) ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        }
+
+        if (_state.TriggerId is { } tid && NextRunText.For(tid, _state.TriggerValues, DateTime.Now) is { } nextRun)
+        {
+            _nextRunText.Text = nextRun;
+            _nextRunText.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _nextRunText.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void UpdateTestNowButton()
+    {
+        var canTest = !_state.CreateNewShortcut && _state.ExistingShortcutId is { } testId && _host.Library.GetById(testId) is not null;
+        _testNowButton.Visibility = canTest ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     /// <summary>The Popular row, with "More…" for the full grouped list and search.</summary>
-    private FrameworkElement BuildPicker()
+    private StackPanel BuildPicker()
     {
         var root = new StackPanel();
         var popular = WhenSummary.AvailablePopular(_host.Triggers);
-        var cards = new WrapPanel();
-        var more = new StackPanel { Visibility = _showAll ? Visibility.Visible : Visibility.Collapsed };
+        _cardsPanel = new WrapPanel();
+        _morePanel = new StackPanel { Visibility = _showAll ? Visibility.Visible : Visibility.Collapsed };
+        _emptyCardsText = Ui.Text("", secondary: true);
 
         if (popular.Count > 0)
         {
@@ -310,47 +482,74 @@ public sealed class AutomationWizardWindow : FluentWindow
                 row.Children.Add(TriggerCard(d, p.Title, p.Hint));
             }
             root.Children.Add(row);
-        }
 
-        var moreButton = new Wpf.Ui.Controls.Button { Content = _showAll || popular.Count == 0 ? "All ways to start" : "More…", Icon = new SymbolIcon(SymbolRegular.ChevronDown20), Margin = new Thickness(0, 4, 0, 0) };
-        moreButton.Click += (_, _) => { _showAll = true; Rebuild(); };
-        if (!_showAll && popular.Count > 0) root.Children.Add(moreButton);
-        else if (popular.Count == 0) _showAll = true;
-        more.Visibility = _showAll ? Visibility.Visible : Visibility.Collapsed;
-
-        var search = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_SearchAllWaysTo"), Icon = new SymbolIcon(SymbolRegular.Search20), Text = _search, Margin = new Thickness(0, 14, 0, 12) };
-        var pills = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
-        void Fill()
-        {
-            pills.Children.Clear();
-            cards.Children.Clear();
-            var searching = _search.Trim().Length > 0;
-            pills.Visibility = searching ? Visibility.Collapsed : Visibility.Visible;
-            foreach (var c in Categories())
+            _moreButton = new Wpf.Ui.Controls.Button { Content = "More…", Icon = new SymbolIcon(SymbolRegular.ChevronDown20), Margin = new Thickness(0, 4, 0, 0) };
+            _moreButton.Click += (_, _) =>
             {
-                var cat = c;
-                var pill = new Wpf.Ui.Controls.Button
-                {
-                    Content = cat, Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(14, 6, 14, 6),
-                    Appearance = cat == _category ? ControlAppearance.Primary : ControlAppearance.Secondary,
-                };
-                AutomationProperties.SetName(pill, cat == _category ? cat + ", selected" : cat);
-                AutomationProperties.SetItemStatus(pill, cat == _category ? "Selected" : "");
-                pill.Click += (_, _) => { _category = cat; Fill(); };
-                pills.Children.Add(pill);
-            }
-            var list = searching ? _host.Triggers.Search(_search) : _host.Triggers.ByCategory(_category);
-            foreach (var d in list) cards.Children.Add(TriggerCard(d, d.Title, d.Description));
-            if (list.Count == 0)
-                cards.Children.Add(Ui.Text(searching ? Strings.Get("AutomationWizardWindow_NothingMatchesYourSearch") : Strings.Get("AutomationWizardWindow_ThereIsNothingIn"), secondary: true));
+                _showAll = true;
+                _moreButton.Visibility = Visibility.Collapsed;
+                _morePanel.Visibility = Visibility.Visible;
+                FillTriggerFilter();
+            };
+            root.Children.Add(_moreButton);
         }
-        search.TextChanged += (_, _) => { _search = search.Text; Fill(); };
-        more.Children.Add(search);
-        more.Children.Add(pills);
-        more.Children.Add(cards);
-        root.Children.Add(more);
-        if (_showAll) Fill();
+        else
+        {
+            _showAll = true;
+        }
+
+        _searchBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_SearchAllWaysTo"), Icon = new SymbolIcon(SymbolRegular.Search20), Text = _search, Margin = new Thickness(0, 14, 0, 12) };
+        _pillsPanel = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
+        foreach (var c in Categories())
+        {
+            var cat = c;
+            var pill = new Wpf.Ui.Controls.Button
+            {
+                Content = cat, Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(14, 6, 14, 6),
+                Appearance = cat == _category ? ControlAppearance.Primary : ControlAppearance.Secondary,
+            };
+            pill.Click += (_, _) => { _category = cat; FillTriggerFilter(); };
+            _categoryPills[cat] = pill;
+            _pillsPanel.Children.Add(pill);
+        }
+
+        _searchBox.TextChanged += (_, _) => { _search = _searchBox.Text; FillTriggerFilter(); };
+        _morePanel.Children.Add(_searchBox);
+        _morePanel.Children.Add(_pillsPanel);
+        _morePanel.Children.Add(_cardsPanel);
+        root.Children.Add(_morePanel);
         return root;
+    }
+
+    private void FillTriggerFilter()
+    {
+        var searching = _search.Trim().Length > 0;
+        _pillsPanel.Visibility = searching ? Visibility.Collapsed : Visibility.Visible;
+        foreach (var (cat, pill) in _categoryPills)
+        {
+            var selected = cat == _category;
+            pill.Appearance = selected ? ControlAppearance.Primary : ControlAppearance.Secondary;
+            AutomationProperties.SetName(pill, selected ? cat + ", selected" : cat);
+            AutomationProperties.SetItemStatus(pill, selected ? "Selected" : "");
+        }
+
+        var list = searching ? _host.Triggers.Search(_search) : _host.Triggers.ByCategory(_category);
+        var desired = new List<UIElement>(Math.Max(1, list.Count));
+        foreach (var d in list)
+        {
+            if (!_triggerCards.TryGetValue(d.Id, out var card))
+            {
+                card = TriggerCard(d, d.Title, d.Description);
+                _triggerCards[d.Id] = card;
+            }
+            desired.Add(card);
+        }
+        if (desired.Count == 0)
+        {
+            _emptyCardsText.Text = searching ? Strings.Get("AutomationWizardWindow_NothingMatchesYourSearch") : Strings.Get("AutomationWizardWindow_ThereIsNothingIn");
+            desired.Add(_emptyCardsText);
+        }
+        SyncChildren(_cardsPanel, desired);
     }
 
     private FrameworkElement TriggerCard(TriggerDescriptor d, string title, string hint)
@@ -374,6 +573,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         button.Click += (_, _) =>
         {
             _state.ChooseTrigger(d.Id);
+            _builtTriggerId = null;
             _showAll = false;
             Rebuild();
         };
@@ -386,45 +586,93 @@ public sealed class AutomationWizardWindow : FluentWindow
     {
         var root = new StackPanel();
         root.Children.Add(SectionLabel("Run"));
-        var existing = new RadioButton { Content = Strings.Get("AutomationWizardWindow_AShortcutIAlready"), GroupName = "which", IsChecked = !_state.CreateNewShortcut, Margin = new Thickness(0, 0, 0, 6), FontSize = 14 };
-        var create = new RadioButton { Content = Strings.Get("AutomationWizardWindow_ANewShortcutIll"), GroupName = "which", IsChecked = _state.CreateNewShortcut, FontSize = 14 };
-        var picker = new System.Windows.Controls.ComboBox { Margin = new Thickness(28, 0, 0, 12), HorizontalAlignment = HorizontalAlignment.Left, Width = 380, DisplayMemberPath = nameof(Shortcut.Name) };
-        picker.ItemsSource = _host.Library.All;
-        picker.SelectedItem = _host.Library.All.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
-        AutomationProperties.SetName(picker, "Shortcut to run");
-        var nameBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_NameTheNewShortcut"), Text = _state.NewShortcutName, Margin = new Thickness(28, 8, 0, 8), Width = 380, HorizontalAlignment = HorizontalAlignment.Left };
+        _existingRadio = new RadioButton { Content = Strings.Get("AutomationWizardWindow_AShortcutIAlready"), GroupName = "which", IsChecked = !_state.CreateNewShortcut, Margin = new Thickness(0, 0, 0, 6), FontSize = 14 };
+        _createRadio = new RadioButton { Content = Strings.Get("AutomationWizardWindow_ANewShortcutIll"), GroupName = "which", IsChecked = _state.CreateNewShortcut, FontSize = 14 };
+        _shortcutPicker = new System.Windows.Controls.ComboBox { Margin = new Thickness(28, 0, 0, 12), HorizontalAlignment = HorizontalAlignment.Left, Width = 380, DisplayMemberPath = nameof(Shortcut.Name) };
+        _shortcutPicker.ItemsSource = _host.Library.All;
+        _shortcutPicker.SelectedItem = _host.Library.All.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
+        AutomationProperties.SetName(_shortcutPicker, "Shortcut to run");
+        _newShortcutNameBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Strings.Get("AutomationWizardWindow_NameTheNewShortcut"), Text = _state.NewShortcutName, Margin = new Thickness(28, 8, 0, 8), Width = 380, HorizontalAlignment = HorizontalAlignment.Left };
 
-        void Sync()
+        _existingRadio.Checked += (_, _) =>
         {
-            _state.CreateNewShortcut = create.IsChecked == true;
-            picker.IsEnabled = !_state.CreateNewShortcut;
-            nameBox.IsEnabled = _state.CreateNewShortcut;
-            nameBox.Visibility = _state.CreateNewShortcut ? Visibility.Visible : Visibility.Collapsed;
-            picker.Visibility = _state.CreateNewShortcut ? Visibility.Collapsed : Visibility.Visible;
+            if (_syncingRun) return;
+            _state.CreateNewShortcut = false;
+            SyncRunSection();
+            RefreshSentence();
+            UpdateTestNowButton();
             RefreshFooter();
-        }
-        existing.Checked += (_, _) => { Sync(); Rebuild(); };
-        create.Checked += (_, _) => { Sync(); Rebuild(); };
-        picker.SelectionChanged += (_, _) => { _state.ExistingShortcutId = (picker.SelectedItem as Shortcut)?.Id; Rebuild(); };
-        nameBox.TextChanged += (_, _) => { _state.NewShortcutName = nameBox.Text; _sentenceHost.Content = BuildSentence(); RefreshFooter(); };
-        if (_host.Library.All.Count == 0) ReadOnlyUi.Disable(existing, Strings.Get("AutomationWizardWindow_YouDontHaveAny"));
+        };
+        _createRadio.Checked += (_, _) =>
+        {
+            if (_syncingRun) return;
+            _state.CreateNewShortcut = true;
+            SyncRunSection();
+            RefreshSentence();
+            UpdateTestNowButton();
+            RefreshFooter();
+        };
+        _shortcutPicker.SelectionChanged += (_, _) =>
+        {
+            if (_syncingRun) return;
+            _state.ExistingShortcutId = (_shortcutPicker.SelectedItem as Shortcut)?.Id;
+            RefreshSentence();
+            UpdateTestNowButton();
+            RefreshFooter();
+        };
+        _newShortcutNameBox.TextChanged += (_, _) =>
+        {
+            if (_syncingRun) return;
+            _state.NewShortcutName = _newShortcutNameBox.Text;
+            RefreshSentence();
+            RefreshFooter();
+        };
+        if (_host.Library.All.Count == 0) ReadOnlyUi.Disable(_existingRadio, Strings.Get("AutomationWizardWindow_YouDontHaveAny"));
 
-        _shortcutField = picker;
-        root.Children.Add(existing);
-        root.Children.Add(picker);
-        root.Children.Add(create);
-        root.Children.Add(nameBox);
-        Sync();
+        _shortcutField = _shortcutPicker;
+        root.Children.Add(_existingRadio);
+        root.Children.Add(_shortcutPicker);
+        root.Children.Add(_createRadio);
+        root.Children.Add(_newShortcutNameBox);
+        SyncRunSection();
         return root;
+    }
+
+    private void SyncRunSection()
+    {
+        _syncingRun = true;
+        try
+        {
+            var createNew = _state.CreateNewShortcut;
+            if (_existingRadio.IsChecked != !createNew) _existingRadio.IsChecked = !createNew;
+            if (_createRadio.IsChecked != createNew) _createRadio.IsChecked = createNew;
+
+            var selected = _host.Library.All.FirstOrDefault(s => s.Id == _state.ExistingShortcutId);
+            if (!ReferenceEquals(_shortcutPicker.SelectedItem, selected))
+                _shortcutPicker.SelectedItem = selected;
+
+            if (!_newShortcutNameBox.IsKeyboardFocusWithin && _newShortcutNameBox.Text != _state.NewShortcutName)
+                _newShortcutNameBox.Text = _state.NewShortcutName;
+
+            _shortcutPicker.IsEnabled = !createNew;
+            _newShortcutNameBox.IsEnabled = createNew;
+            _newShortcutNameBox.Visibility = createNew ? Visibility.Visible : Visibility.Collapsed;
+            _shortcutPicker.Visibility = createNew ? Visibility.Collapsed : Visibility.Visible;
+        }
+        finally
+        {
+            _syncingRun = false;
+        }
     }
 
     // ---- options (collapsed) ---------------------------------------------------------------
 
-    private FrameworkElement BuildOptionsRow()
+    private Expander BuildOptionsRow()
     {
         var expander = new Expander
         {
             Header = "Options", IsExpanded = _optionsOpen, Margin = new Thickness(0, 22, 0, 0), HorizontalAlignment = HorizontalAlignment.Stretch,
+            Visibility = _state.TriggerId is not null ? Visibility.Visible : Visibility.Collapsed,
         };
         AutomationProperties.SetName(expander, "Options");
         expander.Expanded += (_, _) => _optionsOpen = true;
@@ -436,48 +684,9 @@ public sealed class AutomationWizardWindow : FluentWindow
         onlyIf.Margin = new Thickness(0, 4, 0, 4);
         root.Children.Add(onlyIf);
         root.Children.Add(Ui.Text(Strings.Get("AutomationWizardWindow_AddConditionsToRun"), secondary: true, size: 12));
-        var conditionHost = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
-        root.Children.Add(conditionHost);
-
-        void FillConditions()
-        {
-            conditionHost.Children.Clear();
-            foreach (var draft in _state.Conditions.ToList())
-            {
-                var d = _host.Conditions.Get(draft.ConditionId)?.Descriptor;
-                if (d is null) continue;
-                var card = new Border { Style = (Style)FindResource("SurfaceCard"), Margin = new Thickness(0, 0, 0, 8) };
-                var inner = new StackPanel();
-                var top = new Grid();
-                top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                top.ColumnDefinitions.Add(new ColumnDefinition());
-                top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                top.Children.Add(Ui.Icon(d.Icon, 20));
-                var name = Ui.Text(d.Title, weight: FontWeights.SemiBold);
-                name.Margin = new Thickness(10, 0, 0, 0);
-                name.VerticalAlignment = VerticalAlignment.Center;
-                Grid.SetColumn(name, 1);
-                top.Children.Add(name);
-                var remove = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.Dismiss16), Appearance = ControlAppearance.Transparent, ToolTip = Strings.Get("AutomationWizardWindow_RemoveThisCondition") };
-        System.Windows.Automation.AutomationProperties.SetName(remove, Strings.Get("AutomationWizardWindow_RemoveThisCondition"));
-                remove.Click += (_, _) => { _state.Conditions.Remove(draft); FillConditions(); RefreshFooter(); };
-                AutomationProperties.SetName(remove, "Remove condition");
-                Grid.SetColumn(remove, 2);
-                top.Children.Add(remove);
-                inner.Children.Add(top);
-                if (d.Parameters.Count > 0)
-                {
-                    var form = _host.ParameterForms.Create(d.Parameters, draft.Values, _host.Services);
-                    form.Element.Margin = new Thickness(0, 10, 0, -10);
-                    form.Changed += (_, _) => RefreshFooter();
-                    _forms.Add(form);
-                    inner.Children.Add(form.Element);
-                }
-                card.Child = inner;
-                conditionHost.Children.Add(card);
-            }
-        }
-        FillConditions();
+        _conditionHost = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
+        root.Children.Add(_conditionHost);
+        SyncConditions();
 
         var add = new Wpf.Ui.Controls.Button { Content = Strings.Get("AutomationWizardWindow_AddACondition"), Icon = new SymbolIcon(SymbolRegular.Add20), Margin = new Thickness(0, 4, 0, 0) };
         add.Click += (_, _) =>
@@ -487,7 +696,7 @@ public sealed class AutomationWizardWindow : FluentWindow
             {
                 var desc = d;
                 var item = new Wpf.Ui.Controls.MenuItem { Header = d.Title, Icon = new SymbolIcon(Icons.Parse(d.Icon)), ToolTip = d.Description };
-                item.Click += (_, _) => { _state.AddCondition(desc.Id); FillConditions(); RefreshFooter(); };
+                item.Click += (_, _) => { _state.AddCondition(desc.Id); SyncConditions(); RefreshFooter(); };
                 menu.Items.Add(item);
             }
             menu.PlacementTarget = add;
@@ -497,8 +706,9 @@ public sealed class AutomationWizardWindow : FluentWindow
         root.Children.Add(add);
 
         // How it runs
-        root.Children.Add(Ui.Text(Strings.Get("AutomationWizardWindow_WhenItHappens"), size: 14, weight: FontWeights.SemiBold, wrap: false));
-        ((TextBlock)root.Children[^1]).Margin = new Thickness(0, 20, 0, 0);
+        var whenHeading = Ui.Text(Strings.Get("AutomationWizardWindow_WhenItHappens"), size: 14, weight: FontWeights.SemiBold, wrap: false);
+        whenHeading.Margin = new Thickness(0, 20, 0, 0);
+        root.Children.Add(whenHeading);
         var now = new RadioButton { Content = Strings.Get("AutomationWizardWindow_RunItRightAway"), GroupName = "mode", IsChecked = _state.RunMode == RunMode.Immediately, Margin = new Thickness(0, 8, 0, 4) };
         var ask = new RadioButton { Content = Strings.Get("AutomationWizardWindow_AskMeFirstA"), GroupName = "mode", IsChecked = _state.RunMode == RunMode.AskFirst };
         now.Checked += (_, _) => _state.RunMode = RunMode.Immediately;
@@ -532,16 +742,76 @@ public sealed class AutomationWizardWindow : FluentWindow
         root.Children.Add(frequent);
         root.Children.Add(Ui.Text(Strings.Get("AutomationWizardWindow_NormallyAutomationPortalPauses"), secondary: true, size: 12));
 
-        if (AutomationWizardState.IsScheduleTrigger(_state.TriggerId))
-        {
-            var missed = new ToggleSwitch { Content = Strings.Get("AutomationWizardWindow_IfMissedRunWhen"), IsChecked = _state.RunIfMissed, Margin = new Thickness(0, 14, 0, 0) };
-            missed.Click += (_, _) => _state.RunIfMissed = missed.IsChecked == true;
-            AutomationProperties.SetName(missed, "If missed, run when Automation Portal next starts or the PC wakes");
-            root.Children.Add(missed);
-            root.Children.Add(Ui.Text(Strings.Get("AutomationWizardWindow_IfThePCWas"), secondary: true, size: 12));
-        }
+        _missedPanel = new StackPanel();
+        var missed = new ToggleSwitch { Content = Strings.Get("AutomationWizardWindow_IfMissedRunWhen"), IsChecked = _state.RunIfMissed, Margin = new Thickness(0, 14, 0, 0) };
+        missed.Click += (_, _) => _state.RunIfMissed = missed.IsChecked == true;
+        AutomationProperties.SetName(missed, "If missed, run when Automation Portal next starts or the PC wakes");
+        _missedPanel.Children.Add(missed);
+        _missedPanel.Children.Add(Ui.Text(Strings.Get("AutomationWizardWindow_IfThePCWas"), secondary: true, size: 12));
+        root.Children.Add(_missedPanel);
+
         expander.Content = root;
         return expander;
+    }
+
+    private void RefreshOptionsSection()
+    {
+        _optionsExpander.Visibility = _state.TriggerId is not null ? Visibility.Visible : Visibility.Collapsed;
+        _optionsExpander.IsExpanded = _optionsOpen;
+        _missedPanel.Visibility = AutomationWizardState.IsScheduleTrigger(_state.TriggerId) ? Visibility.Visible : Visibility.Collapsed;
+        SyncConditions();
+    }
+
+    private void SyncConditions()
+    {
+        var active = new HashSet<ConditionDraft>(_state.Conditions);
+        foreach (var stale in _conditionCards.Keys.Where(k => !active.Contains(k)).ToList())
+        {
+            _conditionHost.Children.Remove(_conditionCards[stale].Card);
+            _conditionCards.Remove(stale);
+        }
+
+        var desired = new List<UIElement>();
+        foreach (var draft in _state.Conditions)
+        {
+            if (!_conditionCards.TryGetValue(draft, out var entry))
+            {
+                var d = _host.Conditions.Get(draft.ConditionId)?.Descriptor;
+                if (d is null) continue;
+                var card = new Border { Style = (Style)FindResource("SurfaceCard"), Margin = new Thickness(0, 0, 0, 8) };
+                var inner = new StackPanel();
+                var top = new Grid();
+                top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                top.ColumnDefinitions.Add(new ColumnDefinition());
+                top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                top.Children.Add(Ui.Icon(d.Icon, 20));
+                var name = Ui.Text(d.Title, weight: FontWeights.SemiBold);
+                name.Margin = new Thickness(10, 0, 0, 0);
+                name.VerticalAlignment = VerticalAlignment.Center;
+                Grid.SetColumn(name, 1);
+                top.Children.Add(name);
+                var remove = new Wpf.Ui.Controls.Button { Icon = new SymbolIcon(SymbolRegular.Dismiss16), Appearance = ControlAppearance.Transparent, ToolTip = Strings.Get("AutomationWizardWindow_RemoveThisCondition") };
+                System.Windows.Automation.AutomationProperties.SetName(remove, Strings.Get("AutomationWizardWindow_RemoveThisCondition"));
+                remove.Click += (_, _) => { _state.Conditions.Remove(draft); SyncConditions(); RefreshFooter(); };
+                AutomationProperties.SetName(remove, "Remove condition");
+                Grid.SetColumn(remove, 2);
+                top.Children.Add(remove);
+                inner.Children.Add(top);
+                IParameterForm? form = null;
+                if (d.Parameters.Count > 0)
+                {
+                    form = _host.ParameterForms.Create(d.Parameters, draft.Values, _host.Services);
+                    form.Element.Margin = new Thickness(0, 10, 0, -10);
+                    form.Changed += (_, _) => RefreshFooter();
+                    inner.Children.Add(form.Element);
+                }
+                card.Child = inner;
+                entry = (card, form);
+                _conditionCards[draft] = entry;
+            }
+            desired.Add(entry.Card);
+        }
+        SyncChildren(_conditionHost, desired);
     }
 
     // ---- save ------------------------------------------------------------------------------
