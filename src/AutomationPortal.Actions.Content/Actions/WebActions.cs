@@ -51,7 +51,6 @@ public sealed class GetContentsOfUrlAction : ShortcutAction
         var timeout = TimeSpan.FromSeconds(Math.Clamp(await ctx.GetNumberAsync("timeout", 60), 1, 600));
         var headers = (await ctx.GetContentAsync("headers")).AsDictionary();
 
-        using var request = new HttpRequestMessage(new HttpMethod(method), url);
         HttpContent? body = null;
         FileStream? fileStream = null;
         try
@@ -88,17 +87,8 @@ public sealed class GetContentsOfUrlAction : ShortcutAction
             if (body is not null)
             {
                 if (method is "GET" or "HEAD") throw new ActionException($"A {method} request can't have a body. Choose POST, PUT or PATCH, or set the body to None.");
-                request.Content = body;
             }
-            if (headers is not null)
-            {
-                foreach (var (name, value) in headers.Entries)
-                {
-                    var text = value.AsText(", ");
-                    if (!request.Headers.TryAddWithoutValidation(name, text) && request.Content is not null)
-                        request.Content.Headers.TryAddWithoutValidation(name, text);
-                }
-            }
+            var own = headers?.Entries.Select(e => (e.Key, e.Value.AsText(", "))).ToList() ?? new();
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ctx.CancellationToken);
             cts.CancelAfter(timeout);
@@ -106,7 +96,7 @@ public sealed class GetContentsOfUrlAction : ShortcutAction
             {
                 return await HttpHelpers.GuardAsync(url, ctx.CancellationToken, async () =>
                 {
-                    using var response = await ctx.Services.Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cts.Token).ConfigureAwait(false);
+                    using var response = await SendAsync(ctx.Services.HttpNoRedirects, url, method, body, own, cts.Token).ConfigureAwait(false);
                     if (!response.IsSuccessStatusCode) throw new ActionException(HttpHelpers.StatusMessage(response.StatusCode, url));
                     return await ReadResponseAsync(ctx, response, url, method, cts.Token).ConfigureAwait(false);
                 }).ConfigureAwait(false);
@@ -120,6 +110,40 @@ public sealed class GetContentsOfUrlAction : ShortcutAction
         {
             body?.Dispose();
             fileStream?.Dispose();
+        }
+    }
+
+    private const int MaxRedirects = 20;
+
+    /// <summary>
+    /// Sends the request and follows redirects by hand. The headers the user typed can hold a key, so they go only to the site the
+    /// user named; a body never goes to another one.
+    /// </summary>
+    private static async Task<HttpResponseMessage> SendAsync(HttpClient http, Uri first, string method, HttpContent? body, List<(string Name, string Value)> own, CancellationToken ct)
+    {
+        var url = first;
+        for (var hop = 0; ; hop++)
+        {
+            var request = new HttpRequestMessage(new HttpMethod(method), url) { Content = body };   // not disposed: the body is used again after a redirect
+            foreach (var (name, value) in own)
+            {
+                if (!request.Headers.TryAddWithoutValidation(name, value) && body is not null && !body.Headers.Contains(name))
+                    body.Headers.TryAddWithoutValidation(name, value);
+            }
+            var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+            var code = (int)response.StatusCode;
+            if (code is not (300 or 301 or 302 or 303 or 307 or 308) || response.Headers.Location is not { } to || hop == MaxRedirects) return response;
+            var next = to.IsAbsoluteUri ? to : new Uri(url, to);
+            // As browsers do: never from https to http.
+            if (next.Scheme != Uri.UriSchemeHttps && (next.Scheme != Uri.UriSchemeHttp || url.Scheme == Uri.UriSchemeHttps)) return response;
+            response.Dispose();
+            if (code == 303 ? method is not ("GET" or "HEAD") : code <= 302 && method == "POST") (method, body) = ("GET", null);
+            if (Uri.Compare(url, next, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) != 0)
+            {
+                if (body is not null) throw new ActionException($"{url.Host} sent this request on to {next.Host}. For safety, what you're sending was not sent there. If you trust {next.Host}, use its address instead.");
+                own = new();
+            }
+            url = next;
         }
     }
 

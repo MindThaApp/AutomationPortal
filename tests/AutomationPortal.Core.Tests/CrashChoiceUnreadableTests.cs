@@ -323,6 +323,26 @@ public sealed class CrashChoiceUnreadableTests : IDisposable
     }
 
     [Theory]
+    [InlineData("perShortcut", LinkMode.Ask)]
+    [InlineData("never", LinkMode.Never)]
+    public void A_backup_does_not_bring_back_access_that_may_have_been_taken_away(string links, LinkMode expected)
+    {
+        var (never, trusted) = (Guid.NewGuid(), Guid.NewGuid());
+        File.WriteAllText(SettingsFile + ".bak", $$"""
+            {"shareWithPortalApps":true,"linksMode":"{{links}}","linkTrustedShortcutIds":["{{trusted}}"],"allowedCallers":["filesportal"],
+             "allowedCallerShortcuts":["filesportal|x"],"shortcutLinkModes":{"{{never}}":"never","{{trusted}}":"perShortcut"},"homeCity":"Zzyzx","settingsVersion":1}
+            """);
+        var s = new JsonSettingsStore(Paths).Current;
+        Assert.Equal("Zzyzx", s.HomeCity);
+        Assert.False(s.ShareWithPortalApps);
+        Assert.Equal(expected, s.LinksMode);
+        Assert.Equal([never.ToString("D")], s.ShortcutLinkModes.Keys);
+        Assert.Empty(s.LinkTrustedShortcutIds);
+        Assert.Empty(s.AllowedCallers);
+        Assert.Empty(s.AllowedCallerShortcuts);
+    }
+
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public void A_damaged_file_goes_on_from_its_backup_with_reports_off(bool copyWorksAtStart)

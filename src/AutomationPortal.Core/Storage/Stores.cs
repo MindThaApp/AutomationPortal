@@ -175,6 +175,13 @@ public sealed class JsonSettingsStore : ISettingsStore
         last.CrashReportsChoice = false;
         last.CrashChoiceLost = true;
         last.CrashChoiceProblem = CrashChoiceProblem.DamagedOrMissing;
+        // That change may also have taken access away from an app or from links, so nothing keeps it without being asked again.
+        last.ShareWithPortalApps = false;
+        last.LinksMode = last.LinksMode == LinkMode.Never ? LinkMode.Never : LinkMode.Ask;
+        last.ShortcutLinkModes = (last.ShortcutLinkModes ?? new()).Where(m => m.Value == LinkMode.Never).ToDictionary(m => m.Key, m => m.Value);
+        last.LinkTrustedShortcutIds = new();
+        last.AllowedCallers = new();
+        last.AllowedCallerShortcuts = new();
         last.FileNotice = SettingsFileNotice.FromBackup;
         last.LibraryUnknown = SettingsLoadProblem.Damaged;
         last.SettingsVersion = AppSettings.CurrentVersion;   // a newer one stays in the .bak, which is never replaced; what is saved from here is this version's

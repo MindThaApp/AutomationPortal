@@ -405,6 +405,41 @@ public class FetchTests
         Assert.Equal("héllo", (await Run(host, new GetContentsOfUrlAction(), null, ("url", "https://example.test/other"))).AsText());
     }
 
+    private static HttpResponseMessage To(HttpStatusCode status, string address)
+    {
+        var r = new HttpResponseMessage(status) { Content = new StringContent("") };
+        r.Headers.Location = new Uri(address, UriKind.RelativeOrAbsolute);
+        return r;
+    }
+
+    [Fact]
+    public async Task A_redirect_takes_the_users_headers_along_only_on_the_same_site()
+    {
+        using var host = HostFor(req => req.RequestUri!.AbsoluteUri switch
+        {
+            "https://a.test/1" => To(HttpStatusCode.Found, "/2"),
+            "https://a.test/2" => To(HttpStatusCode.Found, "https://b.test/3"),
+            "https://b.test/3" => To(HttpStatusCode.Found, "https://a.test/4"),
+            _ => Resp(HttpStatusCode.OK, "done"),
+        }, out var handler);
+        Assert.Equal("done", (await Run(host, new GetContentsOfUrlAction(), null, ("url", "https://a.test/1"), ("headers", ParamValue.Dict(("X-Api-Key", ParamValue.Text("k1")))))).AsText());
+        Assert.Equal(new[] { true, true, false, false }, handler.Requests.Select(r => r.Headers.Contains("X-Api-Key")));
+    }
+
+    [Fact]
+    public async Task A_body_is_sent_again_on_the_same_site_and_never_to_another()
+    {
+        using var host = HostFor(req => req.RequestUri!.AbsoluteUri switch
+        {
+            "https://a.test/1" => To(HttpStatusCode.TemporaryRedirect, "/2"),
+            "https://a.test/2" => To(HttpStatusCode.TemporaryRedirect, "https://b.test/3"),
+            _ => Resp(HttpStatusCode.OK, "done"),
+        }, out var handler);
+        var problem = await Fails(Run(host, new GetContentsOfUrlAction(), null, ("url", "https://a.test/1"), ("method", C("POST")), ("bodyType", C("text")), ("bodyText", ParamValue.Text("secret"))));
+        Assert.Contains("b.test", problem.Message);
+        Assert.Equal(new[] { "secret", "secret" }, handler.Bodies);
+    }
+
     [Fact]
     public async Task Binary_responses_are_saved_to_the_run_folder_with_the_right_name()
     {

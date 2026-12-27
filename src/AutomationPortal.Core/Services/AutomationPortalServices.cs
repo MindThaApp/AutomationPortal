@@ -47,12 +47,16 @@ public sealed class AutomationPortalServices
     public HttpClient Http
     {
         get => _http ??= CreateHttpClient();
-        set => _http = value;
+        set { _http = value; _httpNoRedirects = value; }
     }
 
-    public static HttpClient CreateHttpClient()
+    /// <summary>The same without following redirects, for requests that carry headers of the user's own.</summary>
+    public HttpClient HttpNoRedirects => _httpNoRedirects ??= CreateHttpClient(followRedirects: false);
+    private HttpClient? _httpNoRedirects;
+
+    public static HttpClient CreateHttpClient(bool followRedirects = true)
     {
-        var c = new HttpClient(new SocketsHttpHandler { AutomaticDecompression = System.Net.DecompressionMethods.All, AllowAutoRedirect = true })
+        var c = new HttpClient(new SocketsHttpHandler { AutomaticDecompression = System.Net.DecompressionMethods.All, AllowAutoRedirect = followRedirects })
         { Timeout = TimeSpan.FromSeconds(100) };
         c.DefaultRequestHeaders.UserAgent.ParseAdd("AutomationPortal/1.0");
         return c;
