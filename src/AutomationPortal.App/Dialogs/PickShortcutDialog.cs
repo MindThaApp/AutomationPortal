@@ -30,10 +30,10 @@ public static class PickShortcutDialog
             SelectedShortcutName: list.Count > 0 ? list[0].Name : null));
 
         var body = new StackPanel();
-        var statusText = Ui.SelectableText(initialState.StatusLine);
+        var statusText = Ui.SelectableText(initialState.StatusLine, isTabStop: false);
         body.Children.Add(statusText);
 
-        var summaryText = Ui.SelectableText(initialState.ItemsSummaryLine ?? string.Empty, size: 12, brush: "DsTextSecondaryBrush");
+        var summaryText = Ui.SelectableText(initialState.ItemsSummaryLine ?? string.Empty, size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         summaryText.Visibility = initialState.ShowItemsSummary ? Visibility.Visible : Visibility.Collapsed;
         body.Children.Add(summaryText);
 

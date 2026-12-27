@@ -81,7 +81,7 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         root.Children.Add(_list);
 
         _emptyPanel = new StackPanel { Margin = new Thickness(24, 12, 24, 0), Visibility = Visibility.Collapsed };
-        _empty = Ui.SelectableText("", size: 14, brush: "DsTextSecondaryBrush");
+        _empty = Ui.SelectableText("", size: 14, brush: "DsTextSecondaryBrush", isTabStop: false);
         _emptyAction = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Focusable = false };
         _emptyAction.Click += (_, _) =>
         {

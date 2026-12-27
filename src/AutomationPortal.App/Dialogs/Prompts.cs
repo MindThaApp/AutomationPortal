@@ -38,7 +38,7 @@ public static class Prompts
     public static Task<bool> ConfirmAsync(Window? owner, string title, string message, string okText = "OK", bool danger = false, string cancelText = "Cancel", bool cancelIsDefault = false)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.SelectableText(message));
+        body.Children.Add(Ui.SelectableText(message, isTabStop: false));
         var dlg = new FlowDialog(title, body, okText, cancelText, width: 440, danger: danger);
         if (cancelIsDefault) dlg.MakeSecondaryDefault();
         return dlg.ShowTopmostAsync(default, owner);
@@ -117,7 +117,7 @@ public static class Prompts
     public static async Task<(bool Run, bool Remember)> AskLinkAsync(string message, bool offerRemember)
     {
         var body = new StackPanel();
-        body.Children.Add(Ui.SelectableText(message));
+        body.Children.Add(Ui.SelectableText(message, isTabStop: false));
         var remember = new CheckBox { Content = Strings.Get("Prompts_DontAskAgainFor"), Margin = new Thickness(0, 14, 0, 0) };
         if (offerRemember) body.Children.Add(remember);
         var dlg = new FlowDialog(Strings.Get("Prompts_RunThisShortcut"), body, "Run", "Don't run", width: 480);

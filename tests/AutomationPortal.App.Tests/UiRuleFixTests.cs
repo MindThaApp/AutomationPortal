@@ -99,4 +99,44 @@ public class UiRuleFixTests
         Assert.Contains("Ui.SelectableText(\"• \" + c.Describe(), Ui.Primary, 12.5, isTabStop: false)", drawer);
         Assert.Contains("Ui.SelectableText(r.ErrorMessage ??", drawer);
     }
+
+    [Fact]
+    public void Dialog_messages_stay_out_of_initial_focus_and_tab_order()
+    {
+        var prompts = Source("AutomationPortal.App", "Dialogs", "Prompts.cs");
+        Assert.Equal(2, Regex.Matches(prompts, @"Ui\.SelectableText\(message, isTabStop: false\)").Count);
+        Assert.DoesNotContain("body.Children.Add(Ui.SelectableText(message));", prompts);
+        Assert.Contains("dlg.MakeSecondaryDefault();", prompts);
+
+        var editorDialog = Source("AutomationPortal.Editor", "UI", "EditorDialog.cs");
+        Assert.Contains("var body = Ui.SelectableText(message, Ui.Primary, 14, isTabStop: false);", editorDialog);
+
+        var library = Source("AutomationPortal.App", "Pages", "LibraryPage.xaml.cs");
+        Assert.Contains("FileChangeCheck.FileChangingSteps(s, _host.Actions).Count > 0), isTabStop: false));", library);
+
+        var wizard = Source("AutomationPortal.App", "Dialogs", "AutomationWizardWindow.cs");
+        Assert.Contains("_message = Ui.SelectableText(\"\", size: 13, brush: \"DsTextSecondaryBrush\", isTabStop: false);", wizard);
+
+        var palette = Source("AutomationPortal.App", "Dialogs", "CommandPaletteWindow.cs");
+        Assert.Contains("_empty = Ui.SelectableText(\"\", size: 14, brush: \"DsTextSecondaryBrush\", isTabStop: false);", palette);
+
+        var importRestore = Source("AutomationPortal.App", "Dialogs", "ImportRestore.cs");
+        Assert.Contains("Nothing is replaced.\", size: 13, brush: \"DsTextSecondaryBrush\", isTabStop: false));", importRestore);
+        Assert.Contains("var statusText = Ui.SelectableText(\"\", size: 12, brush: \"DsTextSecondaryBrush\", isTabStop: false);", importRestore);
+
+        var pickShortcut = Source("AutomationPortal.App", "Dialogs", "PickShortcutDialog.cs");
+        Assert.Contains("var statusText = Ui.SelectableText(initialState.StatusLine, isTabStop: false);", pickShortcut);
+        Assert.Contains("var summaryText = Ui.SelectableText(initialState.ItemsSummaryLine ?? string.Empty, size: 12, brush: \"DsTextSecondaryBrush\", isTabStop: false);", pickShortcut);
+
+        var recentlyDeleted = Source("AutomationPortal.App", "Dialogs", "RecentlyDeletedDialog.cs");
+        Assert.Contains("var statusLine = Ui.SelectableText(\"\", size: 14, brush: \"DsTextSecondaryBrush\", isTabStop: false);", recentlyDeleted);
+
+        var shareTarget = Source("AutomationPortal.App", "Dialogs", "ShareTargetDialog.cs");
+        Assert.Contains("var empty = Ui.SelectableText(state.EmptyMessage, size: 14, brush: \"DsTextSecondaryBrush\", isTabStop: false);", shareTarget);
+
+        var upgrade = Source("AutomationPortal.App", "Dialogs", "UpgradeDialog.cs");
+        Assert.Contains("var bodyText = Ui.SelectableText(initialState.BodyMessage, size: 14, isTabStop: false);", upgrade);
+        Assert.Contains("var catalogBannerText = Ui.SelectableText(\"\", size: 13, isTabStop: false);", upgrade);
+        Assert.Contains("var status = Ui.SelectableText(\"\", size: 13, brush: \"DsTextSecondaryBrush\", isTabStop: false);", upgrade);
+    }
 }

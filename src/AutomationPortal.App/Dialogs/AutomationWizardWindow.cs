@@ -95,7 +95,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         var footer = new Grid { Margin = new Thickness(28, 8, 28, 20) };
         footer.ColumnDefinitions.Add(new ColumnDefinition());
         footer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        _message = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush");
+        _message = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false);
         _message.VerticalAlignment = VerticalAlignment.Center;
         _message.Margin = new Thickness(0, 0, 16, 0);
         footer.Children.Add(_message);

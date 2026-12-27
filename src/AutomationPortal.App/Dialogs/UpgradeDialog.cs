@@ -32,12 +32,12 @@ public static class UpgradeDialog
         string? feedbackMessage = null;
 
         var body = new StackPanel();
-        var bodyText = Ui.SelectableText(initialState.BodyMessage, size: 14);
+        var bodyText = Ui.SelectableText(initialState.BodyMessage, size: 14, isTabStop: false);
         body.Children.Add(bodyText);
 
         var offers = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         body.Children.Add(offers);
-        var catalogBannerText = Ui.SelectableText("", size: 13);
+        var catalogBannerText = Ui.SelectableText("", size: 13, isTabStop: false);
         catalogBannerText.VerticalAlignment = VerticalAlignment.Center;
         AutomationProperties.SetLiveSetting(catalogBannerText, System.Windows.Automation.AutomationLiveSetting.Polite);
         var catalogBanner = new Border
@@ -73,7 +73,7 @@ public static class UpgradeDialog
         bannerGrid.Children.Add(bannerClose);
         catalogBanner.Child = bannerGrid;
         body.Children.Add(catalogBanner);
-        var status = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush");
+        var status = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false);
         status.Margin = new Thickness(0, 10, 0, 0);
         status.Visibility = Visibility.Collapsed;
         AutomationProperties.SetLiveSetting(status, System.Windows.Automation.AutomationLiveSetting.Polite);
