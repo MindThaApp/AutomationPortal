@@ -139,4 +139,12 @@ public class UiRuleFixTests
         Assert.Contains("var catalogBannerText = Ui.SelectableText(\"\", size: 13, isTabStop: false);", upgrade);
         Assert.Contains("var status = Ui.SelectableText(\"\", size: 13, brush: \"DsTextSecondaryBrush\", isTabStop: false);", upgrade);
     }
+
+    [Fact]
+    public void Command_palette_hint_is_plain_text()
+    {
+        var palette = Source("AutomationPortal.App", "Dialogs", "CommandPaletteWindow.cs");
+        Assert.Contains("var hint = new TextBlock { Text = Strings.Get(\"CommandPaletteWindow_EnterRunOrOpen\")", palette);
+        Assert.DoesNotContain("var hint = Ui.SelectableText(", palette);
+    }
 }

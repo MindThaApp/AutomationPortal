@@ -101,8 +101,8 @@ public sealed class CommandPaletteWindow : LightDismissWindow
         Grid.SetRow(_emptyPanel, 2);
         root.Children.Add(_emptyPanel);
 
-        var hint = Ui.SelectableText(Strings.Get("CommandPaletteWindow_EnterRunOrOpen"), size: 13, brush: "DsTextTertiaryBrush");
-        hint.Margin = new Thickness(18, 8, 18, 12);
+        var hint = new TextBlock { Text = Strings.Get("CommandPaletteWindow_EnterRunOrOpen"), FontSize = 13, Margin = new Thickness(18, 8, 18, 12) };
+        hint.SetResourceReference(TextBlock.ForegroundProperty, "DsTextTertiaryBrush");
         Grid.SetRow(hint, 3);
         root.Children.Add(hint);
         _slide = new TranslateTransform();
