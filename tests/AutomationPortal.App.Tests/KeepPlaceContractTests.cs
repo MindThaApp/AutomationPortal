@@ -52,4 +52,19 @@ public sealed class KeepPlaceContractTests
         Assert.Contains("_newShortcutNameBox.Visibility = createNew ? Visibility.Visible : Visibility.Collapsed;", code);
         Assert.Contains("_shortcutPicker.Visibility = createNew ? Visibility.Collapsed : Visibility.Visible;", code);
     }
+
+    [Fact]
+    public void GetAiReadySheet_keeps_rows_and_buttons_alive_on_updates()
+    {
+        var code = ReadAppFile("Dialogs", "GetAiReadySheet.cs");
+
+        Assert.DoesNotContain("_body.Children.Clear()", code);
+        Assert.DoesNotContain(".Children.Clear()", code);
+        Assert.Contains("private void EnsureBuilt()", code);
+        Assert.Contains("private RowHandle _hostRow = null!;", code);
+        Assert.Contains("private RowHandle _windowsRow = null!;", code);
+        Assert.Contains("private RowHandle _apiKeyRow = null!;", code);
+        Assert.Contains("else if (isBusy && row.ActionButton.Visibility == Visibility.Visible)", code);
+        Assert.Contains("row.ActionButton.IsEnabled = false;", code);
+    }
 }

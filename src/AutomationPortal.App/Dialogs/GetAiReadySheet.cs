@@ -25,6 +25,20 @@ public sealed class GetAiReadySheet
     private string? _windowsNote;
     private bool _busy;
     private bool _hostOpened;
+    private bool _built;
+    private RowHandle _hostRow = null!;
+    private RowHandle _windowsRow = null!;
+    private RowHandle _apiKeyRow = null!;
+
+    private sealed class RowHandle
+    {
+        public required Border Card;
+        public required string Title;
+        public required TextBlock StatusText;
+        public required Wpf.Ui.Controls.Button ActionButton;
+        public GetAiReadyAction CurrentAction;
+        public string? LastActionLabel;
+    }
 
     private GetAiReadySheet(AppHost host) { _host = host; }
 
@@ -53,9 +67,11 @@ public sealed class GetAiReadySheet
         Rebuild();
     }
 
-    private void Rebuild()
+    private void EnsureBuilt()
     {
-        _body.Children.Clear();
+        if (_built) return;
+        _built = true;
+
         var heading = Ui.Text(Strings.Get("GetAiReady_Title"), weight: FontWeights.SemiBold);
         heading.SetResourceReference(TextBlock.FontSizeProperty, "DsFontSizeSubtitle");
         heading.Margin = new Thickness(0, 0, 0, 4);
@@ -63,6 +79,18 @@ public sealed class GetAiReadySheet
         var intro = Ui.Text(Strings.Get("GetAiReady_Intro"), secondary: true, size: 13);
         intro.Margin = new Thickness(0, 0, 0, 12);
         _body.Children.Add(intro);
+
+        _hostRow = CreateRow(Strings.Get("GetAiReady_HostName"));
+        _windowsRow = CreateRow(Strings.Get("GetAiReady_WindowsName"));
+        _apiKeyRow = CreateRow(Strings.Get("GetAiReady_ApiKeyName"));
+        _body.Children.Add(_hostRow.Card);
+        _body.Children.Add(_windowsRow.Card);
+        _body.Children.Add(_apiKeyRow.Card);
+    }
+
+    private void Rebuild()
+    {
+        EnsureBuilt();
 
         var presentation = GetAiReadyStateModel.Evaluate(new GetAiReadySnapshot(
             HostState: _hostState,
@@ -72,23 +100,46 @@ public sealed class GetAiReadySheet
             IsBusy: _busy,
             HostOpened: _hostOpened));
 
-        var hostButtons = presentation.ShowHostAction && presentation.HostActionLabel is not null
-            ? new[] { Button(presentation.HostActionLabel, Strings.Get("GetAiReady_HostName"), () => Dispatch(presentation.HostAction), presentation.IsHostActionPrimary) }
-            : Array.Empty<Wpf.Ui.Controls.Button>();
-        _body.Children.Add(Row(Strings.Get("GetAiReady_HostName"), presentation.HostStatusLine, hostButtons));
+        UpdateRow(_hostRow, visible: true, presentation.HostStatusLine, presentation.ShowHostAction,
+            presentation.HostAction, presentation.HostActionLabel, presentation.IsHostActionPrimary, _busy);
+        UpdateRow(_windowsRow, presentation.ShowWindowsRow, presentation.WindowsStatusLine, presentation.ShowWindowsAction,
+            presentation.WindowsAction, presentation.WindowsActionLabel, presentation.IsWindowsActionPrimary, _busy);
+        UpdateRow(_apiKeyRow, visible: true, Strings.Get("GetAiReady_ApiKeyAbout"), presentation.ShowApiKeyAction,
+            presentation.ApiKeyAction, presentation.ApiKeyActionLabel, presentation.IsApiKeyActionPrimary, isBusy: false);
+    }
 
-        if (presentation.ShowWindowsRow)
+    private void UpdateRow(RowHandle row, bool visible, string statusLine, bool showAction,
+        GetAiReadyAction action, string? actionLabel, bool isPrimary, bool isBusy)
+    {
+        row.Card.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        if (row.StatusText.Text != statusLine)
+            row.StatusText.Text = statusLine;
+
+        if (showAction && actionLabel is not null)
         {
-            var windowsButtons = presentation.ShowWindowsAction && presentation.WindowsActionLabel is not null
-                ? new[] { Button(presentation.WindowsActionLabel, Strings.Get("GetAiReady_WindowsName"), () => Dispatch(presentation.WindowsAction), presentation.IsWindowsActionPrimary) }
-                : Array.Empty<Wpf.Ui.Controls.Button>();
-            _body.Children.Add(Row(Strings.Get("GetAiReady_WindowsName"), presentation.WindowsStatusLine, windowsButtons));
+            row.CurrentAction = action;
+            row.ActionButton.Visibility = Visibility.Visible;
+            row.ActionButton.IsEnabled = true;
+            if (row.LastActionLabel != actionLabel)
+            {
+                row.LastActionLabel = actionLabel;
+                row.ActionButton.Content = actionLabel;
+                AutomationProperties.SetName(row.ActionButton, actionLabel + ", " + row.Title);
+            }
+            var appearance = isPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary;
+            if (row.ActionButton.Appearance != appearance)
+                row.ActionButton.Appearance = appearance;
         }
-
-        var keyButtons = presentation.ShowApiKeyAction
-            ? new[] { Button(presentation.ApiKeyActionLabel, Strings.Get("GetAiReady_ApiKeyName"), () => Dispatch(presentation.ApiKeyAction), presentation.IsApiKeyActionPrimary) }
-            : Array.Empty<Wpf.Ui.Controls.Button>();
-        _body.Children.Add(Row(Strings.Get("GetAiReady_ApiKeyName"), Strings.Get("GetAiReady_ApiKeyAbout"), keyButtons));
+        else if (isBusy && row.ActionButton.Visibility == Visibility.Visible)
+        {
+            row.CurrentAction = GetAiReadyAction.None;
+            row.ActionButton.IsEnabled = false;
+        }
+        else
+        {
+            row.CurrentAction = GetAiReadyAction.None;
+            row.ActionButton.Visibility = Visibility.Collapsed;
+        }
     }
 
     private void Dispatch(GetAiReadyAction action)
@@ -129,15 +180,7 @@ public sealed class GetAiReadySheet
         }
     }
 
-    private static Wpf.Ui.Controls.Button Button(string text, string forName, Action click, bool isPrimary)
-    {
-        var b = new Wpf.Ui.Controls.Button { Content = text, Margin = new Thickness(8, 0, 0, 0), Appearance = isPrimary ? ControlAppearance.Primary : ControlAppearance.Secondary };
-        AutomationProperties.SetName(b, text + ", " + forName);
-        b.Click += (_, _) => click();
-        return b;
-    }
-
-    private static UIElement Row(string title, string line, IEnumerable<Wpf.Ui.Controls.Button> buttons)
+    private RowHandle CreateRow(string title)
     {
         var card = new Border { Style = Application.Current.TryFindResource("SurfaceCard") as Style, Margin = new Thickness(0, 0, 0, 8) };
         var grid = new Grid();
@@ -145,14 +188,18 @@ public sealed class GetAiReadySheet
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var texts = new StackPanel();
         texts.Children.Add(Ui.Text(title, weight: FontWeights.SemiBold));
-        texts.Children.Add(Ui.Text(line, secondary: true, size: 12));
+        var statusText = Ui.Text("", secondary: true, size: 12);
+        texts.Children.Add(statusText);
         grid.Children.Add(texts);
         var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        foreach (var b in buttons) right.Children.Add(b);
+        var button = new Wpf.Ui.Controls.Button { Margin = new Thickness(8, 0, 0, 0), Visibility = Visibility.Collapsed };
+        var row = new RowHandle { Card = card, Title = title, StatusText = statusText, ActionButton = button };
+        button.Click += (_, _) => { if (row.ActionButton.IsEnabled && row.CurrentAction != GetAiReadyAction.None) Dispatch(row.CurrentAction); };
+        right.Children.Add(button);
         Grid.SetColumn(right, 1);
         grid.Children.Add(right);
         card.Child = grid;
-        return card;
+        return row;
     }
 
     private async Task StartAsync()
