@@ -48,4 +48,39 @@ public class SwallowedExceptionDiagnosticsTests : IDisposable
             StoreDiagnostics.Error -= OnError;
         }
     }
+
+    [Fact]
+    public async Task ReminderStore_ReportsListenerFailure_ViaStoreDiagnostics()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", "rem-diag-" + Guid.NewGuid().ToString("N")[..8]);
+        var paths = AutomationPortalPaths.ForRoot(root);
+        var failure = new InvalidOperationException("listener boom");
+        var reported = new TaskCompletionSource<(string Message, Exception? Ex)>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        void OnError(string message, Exception? ex)
+        {
+            if (ReferenceEquals(ex, failure))
+                reported.TrySetResult((message, ex));
+        }
+
+        StoreDiagnostics.Error += OnError;
+        try
+        {
+            using var store = new ReminderStore(paths);
+            store.Due += (_, _) => throw failure;
+            store.Schedule(new Reminder { Title = "Due now", When = DateTimeOffset.Now.AddSeconds(-1) });
+            store.Start();
+
+            var completed = await Task.WhenAny(reported.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+            Assert.Same(reported.Task, completed);
+            var (message, ex) = await reported.Task;
+            Assert.Same(failure, ex);
+            Assert.Contains("reminder listener", message, StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            StoreDiagnostics.Error -= OnError;
+            try { Directory.Delete(root, true); } catch { }
+        }
+    }
 }
