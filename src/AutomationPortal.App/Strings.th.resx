@@ -1949,13 +1949,13 @@
     <value>Fast มีค่าใช้จ่ายต่ำสุดและตอบเร็วที่สุด Best มีค่าใช้จ่ายสูงสุดและใช้เวลานานที่สุด ใช้โดยทุกผู้ให้บริการ เว้นแต่คุณจะพิมพ์ชื่อโมเดลสำหรับผู้ให้บริการนั้น</value>
   </data>
   <data name="SettingsPage_Fast" xml:space="preserve">
-    <value>Fast</value>
+    <value>เร็ว</value>
   </data>
   <data name="SettingsPage_Smart" xml:space="preserve">
-    <value>Smart</value>
+    <value>อัจฉริยะ</value>
   </data>
   <data name="SettingsPage_Best" xml:space="preserve">
-    <value>Best</value>
+    <value>ดีที่สุด</value>
   </data>
   <data name="SettingsPage_Advanced" xml:space="preserve">
     <value>ขั้นสูง</value>
