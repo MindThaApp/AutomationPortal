@@ -403,7 +403,7 @@ public sealed class FileJournal
                     {
                         Undoing = new UndoClaim { At = DateTimeOffset.Now, ProcessId = Environment.ProcessId, ProcessStarted = ProcessStarted.Value },
                     }, Json);
-                    var bytes = new UTF8Encoding(false).GetBytes((text.Length > 0 && text[^1] != '\n' ? "\n" : "") + line + "\n");
+                    var bytes = AutomationPortalJson.Utf8NoBom.GetBytes((text.Length > 0 && text[^1] != '\n' ? "\n" : "") + line + "\n");
                     fs.Seek(0, SeekOrigin.End);
                     fs.Write(bytes);
                     fs.Flush(flushToDisk: true);
@@ -599,7 +599,7 @@ public sealed class FileJournal
             var file = new Dictionary<string, object>();
             foreach (var (k, v) in state.Marks) file[k] = v;
             foreach (var (k, v) in state.Other) file.TryAdd(k, v);
-            fs.Write(new UTF8Encoding(false).GetBytes(JsonSerializer.Serialize(file, Json)));
+            fs.Write(AutomationPortalJson.Utf8NoBom.GetBytes(JsonSerializer.Serialize(file, Json)));
             fs.Flush(flushToDisk: true);
         }
         // Replaces only this class's own state file (a fixed name that is never a journal or backup).

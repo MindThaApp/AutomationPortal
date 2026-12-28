@@ -86,7 +86,7 @@ public sealed class ActionRegistry
         var best = 0;
         if (d.Title.Equals(q, cmp)) best = 100;
         else if (d.Title.StartsWith(q, cmp)) best = 80;
-        else if (d.Title.Split(' ').Any(w => w.StartsWith(q, cmp))) best = 70;
+        else if (HasWordStartingWith(d.Title, q, cmp)) best = 70;
         else if (d.Title.Contains(q, cmp)) best = 60;
         if (d.Keywords.Any(k => k.Equals(q, cmp))) best = Math.Max(best, 65);
         else if (d.Keywords.Any(k => k.StartsWith(q, cmp))) best = Math.Max(best, 55);
@@ -95,6 +95,21 @@ public sealed class ActionRegistry
         if (d.Id.Contains(q, cmp)) best = Math.Max(best, 25);
         if (d.Description.Contains(q, cmp)) best = Math.Max(best, 10);
         return best;
+    }
+
+    private static bool HasWordStartingWith(string text, string prefix, StringComparison comparison)
+    {
+        var span = text.AsSpan();
+        var start = 0;
+        while (start <= span.Length)
+        {
+            var space = span[start..].IndexOf(' ');
+            var word = space < 0 ? span[start..] : span.Slice(start, space);
+            if (word.StartsWith(prefix, comparison)) return true;
+            if (space < 0) break;
+            start += space + 1;
+        }
+        return false;
     }
 }
 

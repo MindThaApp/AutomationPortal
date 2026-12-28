@@ -496,9 +496,11 @@ public sealed class WindowsShellIntegration : IShellIntegration
         return new State();
     }
 
+    private static readonly JsonSerializerOptions StateJsonOptions = new() { WriteIndented = true };
+
     private void SaveState(State state)
     {
-        try { AtomicFile.WriteAllText(_o.StateFile, JsonSerializer.Serialize(state, new JsonSerializerOptions { WriteIndented = true })); }
+        try { AtomicFile.WriteAllText(_o.StateFile, JsonSerializer.Serialize(state, StateJsonOptions)); }
         catch (IOException) { }
     }
 

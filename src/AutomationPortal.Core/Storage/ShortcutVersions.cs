@@ -53,7 +53,7 @@ public sealed class ShortcutVersions
     private const string DataExtension = ".json";
     private const string StampFormat = "yyyyMMdd'T'HHmmssfff'Z'";
     private const string StateFileName = "purge-state.dat";
-    private static readonly string[] IgnoredKeys = { "modifiedAt", "sortOrder", "folderId", "pinned" };
+    private static readonly HashSet<string> IgnoredKeys = new(StringComparer.OrdinalIgnoreCase) { "modifiedAt", "sortOrder", "folderId", "pinned" };
 
     private readonly object _gate = new();
     /// <summary>The version this app instance kept last for each shortcut, and when (for merging quick saves).</summary>
@@ -332,7 +332,7 @@ public sealed class ShortcutVersions
         {
             if (JsonNode.Parse(b, null, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip }) is JsonObject o)
             {
-                foreach (var key in o.Select(p => p.Key).Where(k => IgnoredKeys.Contains(k, StringComparer.OrdinalIgnoreCase)).ToList()) o.Remove(key);
+                foreach (var key in o.Select(p => p.Key).Where(IgnoredKeys.Contains).ToList()) o.Remove(key);
                 return Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(o.ToJsonString())));
             }
         }
@@ -352,7 +352,7 @@ public sealed class ShortcutVersions
         if (r.Status != StoreReadStatus.Ok) return null;
         var b = r.Bytes!;
         if (b.Length >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF) b = b[3..];
-        try { return AutomationPortalJson.Deserialize<Shortcut>(new System.Text.UTF8Encoding(false).GetString(b)); }
+        try { return AutomationPortalJson.Deserialize<Shortcut>(AutomationPortalJson.Utf8NoBom.GetString(b)); }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException) { return null; }
     }
 

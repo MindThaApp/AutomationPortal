@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace AutomationPortal.Core.AppControl;
 
@@ -109,10 +108,37 @@ public static class UiTitlePattern
 
     public static bool Matches(string? pattern, string? title)
     {
-        var p = (pattern ?? "").Trim();
+        var p = (pattern ?? "").AsSpan().Trim();
         if (p.Length == 0) return true;
-        var regex = "^" + Regex.Escape(p).Replace("\\*", ".*", StringComparison.Ordinal) + "$";
-        return Regex.IsMatch((title ?? "").Trim(), regex, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Singleline, TimeSpan.FromSeconds(1));
+        var t = (title ?? "").AsSpan().Trim();
+
+        int pi = 0, ti = 0, star = -1, mark = 0;
+        while (ti < t.Length)
+        {
+            if (pi < p.Length && p[pi] == '*')
+            {
+                while (pi < p.Length && p[pi] == '*') pi++;
+                if (pi == p.Length) return true;
+                star = pi;
+                mark = ti;
+            }
+            else if (pi < p.Length && char.ToUpperInvariant(p[pi]) == char.ToUpperInvariant(t[ti]))
+            {
+                pi++;
+                ti++;
+            }
+            else if (star >= 0)
+            {
+                pi = star;
+                ti = ++mark;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        while (pi < p.Length && p[pi] == '*') pi++;
+        return pi == p.Length;
     }
 }
 
