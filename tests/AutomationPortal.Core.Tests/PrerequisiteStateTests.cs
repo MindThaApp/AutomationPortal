@@ -23,6 +23,41 @@ public sealed class PrerequisiteStateTests
     }
 
     [Fact]
+    public void Unavailable_and_unknown_status_produce_not_available_with_optional_retry()
+    {
+        var noRetry = PrerequisiteState.Evaluate(PrerequisiteStatus.Unavailable, detail: "Driver missing.");
+        Assert.Equal("Not available. Driver missing.", noRetry.StatusLine);
+        Assert.Equal(PrerequisiteAction.None, noRetry.Action);
+        Assert.Null(noRetry.ActionLabel);
+
+        var withRetry = PrerequisiteState.Evaluate((PrerequisiteStatus)999, canRetry: true);
+        Assert.Equal("Not available", withRetry.StatusLine);
+        Assert.Equal(PrerequisiteAction.Retry, withRetry.Action);
+        Assert.Equal("Check again", withRetry.ActionLabel);
+    }
+
+    [Fact]
+    public void Not_answering_prefers_retry_then_open()
+    {
+        var retry = PrerequisiteState.Evaluate(PrerequisiteStatus.NotAnswering, detail: "Timed out.", canRetry: true, canOpen: true);
+        Assert.Equal("Didn't answer. Timed out.", retry.StatusLine);
+        Assert.Equal(PrerequisiteAction.Retry, retry.Action);
+        Assert.Equal("Check again", retry.ActionLabel);
+
+        var open = PrerequisiteState.Evaluate(PrerequisiteStatus.NotAnswering, canOpen: true);
+        Assert.Equal(PrerequisiteAction.Open, open.Action);
+        Assert.Equal("Open", open.ActionLabel);
+    }
+
+    [Fact]
+    public void BuildStatusLine_handles_blank_and_punctuated_details()
+    {
+        Assert.Equal("Ready", PrerequisiteState.BuildStatusLine(PrerequisiteStatus.Ready, "Ready.", "   ", null));
+        Assert.Equal("Ready. Connected.", PrerequisiteState.BuildStatusLine(PrerequisiteStatus.Ready, "Ready", "Connected.", null));
+        Assert.Equal("Control off. Enable link", PrerequisiteState.BuildStatusLine(PrerequisiteStatus.ControlOff, "Control off", "Ignored detail.", "Enable link"));
+    }
+
+    [Fact]
     public void Ready_offers_open_only_when_supported()
     {
         var withoutOpen = PrerequisiteState.Evaluate(PrerequisiteStatus.Ready, detail: "Connected to the helper app.");
