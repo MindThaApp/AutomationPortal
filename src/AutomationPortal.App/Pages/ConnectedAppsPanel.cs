@@ -92,21 +92,21 @@ public sealed class ConnectedAppsPanel : StackPanel
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var text = new StackPanel();
         text.Children.Add(Ui.Text(row.Name, size: 14));
-        var statusLine = ConnectedApps.StatusText(status);
-        text.Children.Add(Ui.SelectableText(statusLine == "Control off" ? statusLine + ". " + ConnectedApps.FixText(status, row.Name) : $"{statusLine}. {row.Blurb}", size: 12, brush: "DsTextSecondaryBrush"));
+        var store = ConnectedApps.StoreUri(row.StoreId);
+        var model = ConnectedApps.Evaluate(status, row.Name, row.Blurb, store is not null, row.HasOpen);
+        text.Children.Add(Ui.SelectableText(model.StatusLine, size: 12, brush: "DsTextSecondaryBrush"));
         grid.Children.Add(text);
 
         var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(buttons, 1);
-        var store = ConnectedApps.StoreUri(row.StoreId);
-        if (status == SiblingStatus.NotInstalled && store is not null)
+        if (model.Action == PrerequisiteAction.Install && store is not null)
         {
             var get = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_GetIt"), Appearance = ControlAppearance.Primary };
             AutomationProperties.SetName(get, Strings.Format("ConnectedAppsPanel_GetFromStore", row.Name));
             get.Click += (_, _) => OpenLink(store);
             buttons.Children.Add(get);
         }
-        else if (row.HasOpen && status is SiblingStatus.Installed or SiblingStatus.Running or SiblingStatus.NotAnswering)
+        else if (model.Action is PrerequisiteAction.Open or PrerequisiteAction.OpenSettings)
         {
             var open = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_Open") };
             AutomationProperties.SetName(open, Strings.Format("ConnectedAppsPanel_OpenApp", row.Name));
@@ -115,20 +115,29 @@ public sealed class ConnectedAppsPanel : StackPanel
             else open.Click += async (_, _) => await OpenPpmAsync();
             buttons.Children.Add(open);
         }
+        else if (model.Action == PrerequisiteAction.Retry)
+        {
+            var retry = new Wpf.Ui.Controls.Button { Content = Strings.Get("ConnectedAppsPanel_Refresh"), Icon = new SymbolIcon(SymbolRegular.ArrowClockwise24) };
+            AutomationProperties.SetName(retry, Strings.Get("ConnectedAppsPanel_RefreshConnectedApps"));
+            retry.Click += async (_, _) => await RefreshAsync();
+            buttons.Children.Add(retry);
+        }
         grid.Children.Add(buttons);
 
         var card = new Border { Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 0, 6), CornerRadius = AutomationPortal.Editor.Radius.Card, BorderThickness = new Thickness(1), Child = grid };
         card.SetResourceReference(Border.BackgroundProperty, "DsCardBrush");
         card.SetResourceReference(Border.BorderBrushProperty, "DsStrokeBrush");
-        AutomationProperties.SetName(card, row.Name + ": " + ConnectedApps.StatusText(status));
+        AutomationProperties.SetName(card, row.Name + ": " + model.StatusLine);
         return card;
     }
 
     private async Task OpenPpmAsync()
     {
         try { await SiblingApps.OpenPowerPlanManagerAsync(default); }
-        catch (Exception ex) when (ex is ActionException or InvalidOperationException)
+        catch (ActionException ex)
         { await Prompts.MessageAsync(Window.GetWindow(this), Strings.Get("ConnectedAppsPanel_CouldntOpenPowerPlan"), ex.Message); }
+        catch (InvalidOperationException)
+        { await Prompts.MessageAsync(Window.GetWindow(this), Strings.Get("ConnectedAppsPanel_CouldntOpenPowerPlan"), Strings.Get("ConnectedAppsPanel_CouldntOpenPowerPlan")); }
     }
 
     /// <summary>Starts a packaged app by its app user model id (opens or focuses it).</summary>

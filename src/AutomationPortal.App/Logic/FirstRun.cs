@@ -93,6 +93,31 @@ public static class ConnectedApps
         _ => "Turn on \"Allow links from other apps\" in Power Plan Manager.",
     };
 
+    /// <summary>Evaluates a connected app row into one honest status line and one next-step action.</summary>
+    public static PrerequisiteEvaluation Evaluate(SiblingStatus status, string appName, string blurb, bool hasStoreLink, bool hasOpen)
+    {
+        var prereq = status switch
+        {
+            SiblingStatus.NotInstalled => PrerequisiteStatus.NotInstalled,
+            SiblingStatus.Installed or SiblingStatus.Running => PrerequisiteStatus.Ready,
+            SiblingStatus.ControlOff => PrerequisiteStatus.ControlOff,
+            SiblingStatus.NotAnswering => PrerequisiteStatus.NotAnswering,
+            _ => PrerequisiteStatus.ComingSoon,
+        };
+
+        var eval = PrerequisiteState.Evaluate(
+            prereq,
+            detail: blurb,
+            fixDetail: FixText(status, appName),
+            canInstall: hasStoreLink,
+            canOpen: hasOpen,
+            canOpenSettings: hasOpen,
+            canRetry: status == SiblingStatus.NotAnswering && !hasOpen);
+
+        var statusLine = PrerequisiteState.BuildStatusLine(prereq, StatusText(status), blurb, FixText(status, appName));
+        return eval with { StatusLine = statusLine };
+    }
+
     /// <summary>The Store page link, or null when the product id isn't known yet.</summary>
     public static string? StoreUri(string? productId) =>
         string.IsNullOrWhiteSpace(productId) ? null : "ms-windows-store://pdp/?productid=" + Uri.EscapeDataString(productId);
