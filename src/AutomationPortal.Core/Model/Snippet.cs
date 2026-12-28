@@ -31,12 +31,14 @@ public sealed class Snippet
 /// <summary>Pure placeholder expansion for snippets.</summary>
 public static class SnippetExpander
 {
-    private static readonly Regex Placeholder = new(@"\{(date|time|clipboard|cursor|input)(?::([^}]*))?\}", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex Placeholder = new(@"\{(date|time|clipboard|cursor|input)(?::([^}]*))?\}", RegexOptions.Compiled | RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1));
 
     /// <summary>Labels of the {input:Label} fill-ins in order of appearance (distinct).</summary>
     public static IReadOnlyList<string> FillInLabels(string text) =>
-        Placeholder.Matches(text).Where(m => m.Groups[1].Value.Equals("input", StringComparison.OrdinalIgnoreCase))
-            .Select(m => m.Groups[2].Value).Distinct().ToList();
+        string.IsNullOrEmpty(text)
+            ? Array.Empty<string>()
+            : Placeholder.Matches(text).Where(m => m.Groups[1].Value.Equals("input", StringComparison.OrdinalIgnoreCase))
+                .Select(m => m.Groups[2].Value).Distinct().ToList();
 
     /// <summary>
     /// Expands placeholders. <c>CursorOffsetFromEnd</c> is how many characters the caret must move left from the end of
@@ -44,6 +46,7 @@ public static class SnippetExpander
     /// </summary>
     public static (string Result, int? CursorOffsetFromEnd) Expand(string text, DateTimeOffset now, string? clipboardText, IReadOnlyDictionary<string, string>? fillIns = null)
     {
+        if (string.IsNullOrEmpty(text)) return ("", null);
         var sb = new StringBuilder();
         var last = 0;
         int? cursorAt = null;
@@ -79,7 +82,7 @@ public static class SnippetExpander
     /// <summary>Applies the typed case to the expansion when the snippet isn't case-sensitive: "Hi"→capitalised first letter, "HI"→upper-case.</summary>
     public static string ApplyTypedCase(string typedAbbreviation, string expansion)
     {
-        if (expansion.Length == 0 || typedAbbreviation.Length == 0) return expansion;
+        if (string.IsNullOrEmpty(expansion) || string.IsNullOrEmpty(typedAbbreviation)) return expansion ?? "";
         var letters = typedAbbreviation.Where(char.IsLetter).ToArray();
         if (letters.Length == 0) return expansion;
         if (letters.Length > 1 && letters.All(char.IsUpper)) return expansion.ToUpperInvariant();

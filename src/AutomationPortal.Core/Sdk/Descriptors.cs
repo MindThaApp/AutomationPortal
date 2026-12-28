@@ -93,6 +93,7 @@ public readonly record struct SummarySegment(string Text, string? ParamKey)
     /// <summary>"Resize {images} to {width} wide" → ["Resize ", {images}, " to ", {width}, " wide"].</summary>
     public static IReadOnlyList<SummarySegment> Parse(string summary)
     {
+        if (string.IsNullOrEmpty(summary)) return Array.Empty<SummarySegment>();
         var list = new List<SummarySegment>();
         var i = 0;
         while (i < summary.Length)

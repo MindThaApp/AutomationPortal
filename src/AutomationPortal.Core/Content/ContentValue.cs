@@ -14,9 +14,11 @@ namespace AutomationPortal.Core;
 [JsonConverter(typeof(ContentValueJsonConverter))]
 public sealed class ContentValue : IReadOnlyList<ContentItem>
 {
-    private static readonly Regex NumberRx = new(@"-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|-?\.\d+", RegexOptions.Compiled);
-    private static readonly Regex UrlRx = new(@"\b(?:https?://|www\.)[^\s<>""']+", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    private static readonly Regex BareDomainRx = new(@"^[\w-]+(\.[\w-]+)+(/\S*)?$", RegexOptions.Compiled);
+    private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
+    private const int MaxJsonDepth = 64;
+    private static readonly Regex NumberRx = new(@"-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|-?\.\d+", RegexOptions.Compiled, RegexTimeout);
+    private static readonly Regex UrlRx = new(@"\b(?:https?://|www\.)[^\s<>""']+", RegexOptions.Compiled | RegexOptions.IgnoreCase, RegexTimeout);
+    private static readonly Regex BareDomainRx = new(@"^[\w-]+(\.[\w-]+)+(/\S*)?$", RegexOptions.Compiled, RegexTimeout);
 
     private readonly ContentItem[] _items;
 
@@ -388,13 +390,14 @@ public sealed class ContentValue : IReadOnlyList<ContentItem>
     /// <summary>Parses JSON text: object → dictionary, array → list of items, scalars → text/number/bool.</summary>
     public static ContentValue FromJson(string json)
     {
-        using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+        using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip, MaxDepth = MaxJsonDepth });
         return FromJsonElement(doc.RootElement);
     }
 
     public static bool TryParseJson(string text, out ContentValue value)
     {
         value = Empty;
+        if (string.IsNullOrEmpty(text)) return false;
         var t = text.TrimStart();
         if (t.Length == 0 || (t[0] != '{' && t[0] != '[')) return false;
         try { value = FromJson(text); return true; }
@@ -421,19 +424,24 @@ public sealed class ContentValue : IReadOnlyList<ContentItem>
 /// <summary>Typed (lossless) JSON for persisting content: saved values, history. [{"kind":"Number","v":5}, …].</summary>
 internal sealed class ContentValueJsonConverter : JsonConverter<ContentValue>
 {
+    private const int MaxDepth = 64;
+
     public override ContentValue Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         using var doc = JsonDocument.ParseValue(ref reader);
-        try
-        {
-            var items = new List<ContentItem>();
-            foreach (var e in doc.RootElement.EnumerateArray()) items.Add(ReadItem(e, options));
-            return new ContentValue(items);
-        }
+        try { return ReadValue(doc.RootElement, 0); }
         catch (Exception ex) when (DamagedValue.Is(ex)) { throw DamagedValue.Error(ex); }
     }
 
-    private static ContentItem ReadItem(JsonElement e, JsonSerializerOptions options)
+    private static ContentValue ReadValue(JsonElement arrayElement, int depth)
+    {
+        if (depth > MaxDepth) throw new JsonException($"Value is nested deeper than {MaxDepth} levels.");
+        var items = new List<ContentItem>();
+        foreach (var e in arrayElement.EnumerateArray()) items.Add(ReadItem(e, depth));
+        return new ContentValue(items);
+    }
+
+    private static ContentItem ReadItem(JsonElement e, int depth)
     {
         string S(string n) => e.TryGetProperty(n, out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() ?? "" : "";
         string? SN(string n) => e.TryGetProperty(n, out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;
@@ -450,7 +458,7 @@ internal sealed class ContentValueJsonConverter : JsonConverter<ContentValue>
             "Folder" => new FolderItem(S("v")),
             "Image" => new ImageItem(S("v"), IN("w"), IN("h")),
             "Dictionary" => new DictionaryItem(e.GetProperty("v").EnumerateObject()
-                .Select(p => new KeyValuePair<string, ContentValue>(p.Name, JsonSerializer.Deserialize<ContentValue>(p.Value.GetRawText(), options)!)).ToList()),
+                .Select(p => new KeyValuePair<string, ContentValue>(p.Name, ReadValue(p.Value, depth + 1))).ToList()),
             "Location" => new LocationItem(D("lat"), D("lon"), SN("name"), SN("city"), SN("country")),
             "App" => new AppItem(S("id"), S("name"), SN("path")),
             "Window" => new WindowItem((long)D("handle"), S("title"), S("app")),

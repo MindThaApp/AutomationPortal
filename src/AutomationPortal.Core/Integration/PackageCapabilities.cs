@@ -21,20 +21,35 @@ public static class PackageCapabilities
         return ManifestDeclaresUnvirtualizedResources(Path.Combine(AppContext.BaseDirectory, "AppxManifest.xml"));
     }
 
-    /// <summary>True when the manifest file declares the capability. Missing, unreadable or malformed file: false (fail safe).</summary>
+    private const int MaxManifestChars = 2 * 1024 * 1024;
+
+    /// <summary>True when the manifest file declares the capability. Missing, unreadable, oversized or malformed file: false (fail safe).</summary>
     public static bool ManifestDeclaresUnvirtualizedResources(string manifestPath)
     {
-        try { return ManifestTextDeclaresUnvirtualizedResources(File.ReadAllText(manifestPath)); }
+        try
+        {
+            var info = new FileInfo(manifestPath);
+            if (!info.Exists || info.Length > MaxManifestChars) return false;
+            return ManifestTextDeclaresUnvirtualizedResources(File.ReadAllText(manifestPath));
+        }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return false; }
     }
 
     /// <summary>True when the manifest text has a Capability element named unvirtualizedResources (comments are ignored).</summary>
     public static bool ManifestTextDeclaresUnvirtualizedResources(string? manifestText)
     {
-        if (string.IsNullOrWhiteSpace(manifestText)) return false;
+        if (string.IsNullOrWhiteSpace(manifestText) || manifestText.Length > MaxManifestChars) return false;
         try
         {
-            var doc = System.Xml.Linq.XDocument.Parse(manifestText);
+            var settings = new System.Xml.XmlReaderSettings
+            {
+                DtdProcessing = System.Xml.DtdProcessing.Prohibit,
+                XmlResolver = null,
+                MaxCharactersInDocument = MaxManifestChars,
+                MaxCharactersFromEntities = 1024,
+            };
+            using var reader = System.Xml.XmlReader.Create(new StringReader(manifestText), settings);
+            var doc = System.Xml.Linq.XDocument.Load(reader);
             return doc.Descendants().Any(e => e.Name.LocalName == "Capability"
                 && string.Equals((string?)e.Attribute("Name"), "unvirtualizedResources", StringComparison.Ordinal));
         }

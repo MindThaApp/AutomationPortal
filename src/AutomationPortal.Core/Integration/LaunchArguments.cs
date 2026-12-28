@@ -53,7 +53,7 @@ public static class LaunchArguments
     /// Windows hands the whole link over unescaped, so a quote inside it can split it into several arguments in any position.
     /// </summary>
     public static bool IsLinkLaunch(IReadOnlyList<string> args) =>
-        args.Any(IsLink) || args.Any(a => a.Equals(LinkSwitch, StringComparison.OrdinalIgnoreCase));
+        args is not null && (args.Any(IsLink) || args.Any(a => a is not null && a.Equals(LinkSwitch, StringComparison.OrdinalIgnoreCase)));
 
     /// <summary>
     /// The arguments Automation Portal may act on. For a link launch that is the first automationportal: link alone (nothing at all when the
@@ -69,6 +69,7 @@ public static class LaunchArguments
 
     public static LaunchCommand Parse(IReadOnlyList<string> args)
     {
+        if (args is null || args.Count == 0) return new LaunchCommand();
         args = Trusted(args);
         var background = false;
         var unregister = false;
@@ -86,6 +87,7 @@ public static class LaunchArguments
         for (var i = 0; i < args.Count; i++)
         {
             var a = args[i];
+            if (a is null) continue;
             switch (a.ToLowerInvariant())
             {
                 case "--background": background = true; continue;
@@ -332,6 +334,7 @@ public static class LaunchArguments
     public static List<KeyValuePair<string, string>> ParseQueryAll(string query)
     {
         var result = new List<KeyValuePair<string, string>>();
+        if (string.IsNullOrEmpty(query)) return result;
         foreach (var part in query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
         {
             var eq = part.IndexOf('=');
@@ -358,6 +361,7 @@ public static class LaunchArguments
     public static Dictionary<string, string> ParseQuery(string query)
     {
         var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrEmpty(query)) return result;
         foreach (var part in query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
         {
             var eq = part.IndexOf('=');

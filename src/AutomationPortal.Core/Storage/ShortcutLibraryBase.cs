@@ -47,15 +47,22 @@ public static class ShortcutPackage
         return AutomationPortalJson.Serialize(obj, indented: true);
     }
 
+    internal const int MaxPackageChars = 4 * 1024 * 1024;
+    private const int MaxPackageDepth = 64;
+
     public static Shortcut Parse(string json)
     {
+        if (string.IsNullOrEmpty(json))
+            throw new LibraryException("This shortcut file is empty.");
+        if (json.Length > MaxPackageChars)
+            throw new LibraryException("This shortcut file is too large to open.");
         try
         {
-            using var doc = JsonDocument.Parse(json);
+            using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = MaxPackageDepth });
             var root = doc.RootElement;
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("format", out var f) || f.GetString() is not (Format or LegacyFormat))
                 throw new LibraryException("This file isn't an Automation Portal shortcut.");
-            if (root.TryGetProperty("version", out var v) && v.TryGetInt32(out var ver) && ver > Version)
+            if (root.TryGetProperty("version", out var v) && v.ValueKind == JsonValueKind.Number && v.GetDouble() > Version)
                 throw new LibraryException("This shortcut was made with a newer version of Automation Portal. Update Automation Portal to open it.");
             var stored = root.GetProperty("shortcut");
             if (stored.ValueKind == JsonValueKind.Object && stored.EnumerateObject().Any(p => StoreGuard.IsVersion(p) && p.Value.GetDouble() > Shortcut.CurrentSchemaVersion))
@@ -63,7 +70,7 @@ public static class ShortcutPackage
             return stored.Deserialize<Shortcut>(AutomationPortalJson.Options)
                    ?? throw new LibraryException("This shortcut file is empty.");
         }
-        catch (Exception ex) when (ex is JsonException or InvalidOperationException) { throw new LibraryException("This file is damaged and can't be opened as an Automation Portal shortcut.", ex); }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException or OverflowException) { throw new LibraryException("This file is damaged and can't be opened as an Automation Portal shortcut.", ex); }
         catch (KeyNotFoundException ex) { throw new LibraryException("This file isn't an Automation Portal shortcut.", ex); }
     }
 
@@ -71,7 +78,16 @@ public static class ShortcutPackage
     public static Shortcut Load(Stream stream)
     {
         using var reader = new StreamReader(stream, leaveOpen: true);
-        return Parse(reader.ReadToEnd());
+        var buf = new char[8192];
+        var sb = new System.Text.StringBuilder();
+        int read;
+        while ((read = reader.Read(buf, 0, buf.Length)) > 0)
+        {
+            if (sb.Length + read > MaxPackageChars)
+                throw new LibraryException("This shortcut file is too large to open.");
+            sb.Append(buf, 0, read);
+        }
+        return Parse(sb.ToString());
     }
 
     public static Shortcut Load(string path)

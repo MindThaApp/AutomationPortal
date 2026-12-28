@@ -17,13 +17,15 @@ public static class PluralAgreement
         ["shortcuts"] = "shortcut", ["actions"] = "action", ["pixels"] = "pixel", ["events"] = "event", ["emails"] = "email",
     };
 
+    private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
+
     private static readonly Regex OneThenUnit = new(
         @"(?<![\d.,])(?<n>1)(?<sp>\s+)(?<u>" + string.Join("|", Singulars.Keys.OrderByDescending(k => k.Length)) + @")\b",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        RegexOptions.IgnoreCase | RegexOptions.Compiled, RegexTimeout);
 
     private static readonly Regex LeadingUnit = new(
         @"^(?<lead>\s*)(?<u>" + string.Join("|", Singulars.Keys.OrderByDescending(k => k.Length)) + @")\b",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        RegexOptions.IgnoreCase | RegexOptions.Compiled, RegexTimeout);
 
     /// <summary>"1 minutes" becomes "1 minute" anywhere in the sentence ("Every 1 hours" → "Every 1 hour"). Other numbers are untouched.</summary>
     public static string Fix(string sentence) =>
@@ -31,11 +33,11 @@ public static class PluralAgreement
 
     /// <summary>"minutes" becomes "minute" for the known unit words; anything else comes back unchanged.</summary>
     public static string Singular(string word) =>
-        Singulars.TryGetValue(word, out var s) ? MatchCase(word, s) : word;
+        word is not null && Singulars.TryGetValue(word, out var s) ? MatchCase(word, s) : word!;
 
     /// <summary>The unit word at the start of <paramref name="text"/> (after spaces) made singular: " minutes before an event" → " minute before an event".</summary>
     public static string SingularLeadingUnit(string text) =>
-        LeadingUnit.Replace(text, m => m.Groups["lead"].Value + Singular(m.Groups["u"].Value), 1);
+        string.IsNullOrEmpty(text) ? text : LeadingUnit.Replace(text, m => m.Groups["lead"].Value + Singular(m.Groups["u"].Value), 1);
 
     /// <summary>True when the value is exactly the number one (a number, or text that is just "1").</summary>
     public static bool IsOne(ParamValue? value) => value switch
