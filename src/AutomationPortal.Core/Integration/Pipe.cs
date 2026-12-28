@@ -56,6 +56,12 @@ public static class PipeClients
     private static extern bool GetNamedPipeClientProcessId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint processId);
 
     [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetNamedPipeClientSessionId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint sessionId);
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool ProcessIdToSessionId(uint processId, out uint sessionId);
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
     private static extern IntPtr OpenProcess(uint access, bool inherit, uint processId);
 
     [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
@@ -72,6 +78,19 @@ public static class PipeClients
         if (!OperatingSystem.IsWindows()) return 0;
         try { return GetNamedPipeClientProcessId(pipe.SafePipeHandle, out var pid) ? (int)pid : 0; }
         catch (Exception ex) when (ex is ObjectDisposedException or InvalidOperationException) { return 0; }
+    }
+
+    /// <summary>True when the connected pipe client runs in the same Windows session as this process (fails closed on Windows).</summary>
+    public static bool IsSameSession(NamedPipeServerStream pipe)
+    {
+        if (!OperatingSystem.IsWindows()) return true;
+        try
+        {
+            return GetNamedPipeClientSessionId(pipe.SafePipeHandle, out var clientSession)
+                && ProcessIdToSessionId((uint)Environment.ProcessId, out var currentSession)
+                && clientSession == currentSession;
+        }
+        catch (Exception ex) when (ex is ObjectDisposedException or InvalidOperationException) { return false; }
     }
 
     /// <summary>The full path of the process's program file, or null when it can't be read.</summary>
@@ -257,16 +276,16 @@ public sealed class PipeServer : IDisposable
         _handler = handler;
     }
 
-    /// <summary>Creates the pipe right away (so a client that connects after this returns finds it) and starts accepting.</summary>
+    /// <summary>Creates the pipe right away with FirstPipeInstance (so a squatter fails Start instead of sharing the name) and starts accepting.</summary>
     public void Start()
     {
-        var first = Create();
+        var first = Create(first: true);
         _loop = Task.Run(() => AcceptLoopAsync(first));
     }
 
-    private NamedPipeServerStream Create() =>
+    private NamedPipeServerStream Create(bool first) =>
         new(_name, PipeDirection.InOut, NamedPipeServerStream.MaxAllowedServerInstances, PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None));
 
     private async Task AcceptLoopAsync(NamedPipeServerStream pipe)
     {
@@ -274,10 +293,10 @@ public sealed class PipeServer : IDisposable
         {
             try { await pipe.WaitForConnectionAsync(_stop.Token).ConfigureAwait(false); }
             catch (OperationCanceledException) { pipe.Dispose(); return; }
-            catch (IOException) { pipe.Dispose(); pipe = Create(); continue; }
+            catch (IOException) { pipe.Dispose(); pipe = Create(first: false); continue; }
 
             var connected = pipe;
-            try { pipe = Create(); }
+            try { pipe = Create(first: false); }
             catch (IOException) { connected.Dispose(); return; }
             _ = Task.Run(() => ServeAsync(connected));
         }
@@ -289,6 +308,11 @@ public sealed class PipeServer : IDisposable
         await using var owned = pipe;
         try
         {
+            if (!PipeClients.IsSameSession(pipe))
+            {
+                await ReplyAndCloseAsync(pipe, PipeResponse.Error(CliExit.Declined, "Automation Portal only accepts connections from this Windows session.")).ConfigureAwait(false);
+                return;
+            }
             var (line, problem) = await ReadRequestLineAsync(pipe).ConfigureAwait(false);
             if (problem is not null)
             {
