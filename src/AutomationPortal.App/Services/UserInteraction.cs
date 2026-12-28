@@ -28,7 +28,7 @@ public sealed class UserInteraction : IUserInteraction
         OnUi(async () =>
         {
             var body = new StackPanel();
-            body.Children.Add(Ui.Text(message, size: 14));
+            body.Children.Add(Ui.SelectableText(message, size: 14, isTabStop: false));
             var dlg = new FlowDialog(string.IsNullOrWhiteSpace(title) ? Strings.Get("App_AutomationPortal") : title, body, "OK", showCancel ? "Cancel" : null);
             var ok = await dlg.ShowTopmostAsync(ct);
             if (showCancel && !ok) return false;
@@ -42,8 +42,7 @@ public sealed class UserInteraction : IUserInteraction
         {
             var body = new StackPanel();
             body.Children.Add(Ui.Text(prompt, size: 14));
-            var error = Ui.Text("", size: 12);
-            error.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var error = Ui.SelectableText("", size: 12, brush: "DsCriticalBrush");
             error.Margin = new Thickness(0, 6, 0, 0);
             error.Visibility = Visibility.Collapsed;
 
@@ -78,8 +77,7 @@ public sealed class UserInteraction : IUserInteraction
                 inputs.Add((f, input));
                 body.Children.Add(Ui.Labeled(f.Label, input.Element, bottom: 14));
             }
-            var error = Ui.Text("", size: 12);
-            error.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "DsCriticalBrush");
+            var error = Ui.SelectableText("", size: 12, brush: "DsCriticalBrush");
             error.Visibility = Visibility.Collapsed;
             body.Children.Add(error);
 

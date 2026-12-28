@@ -34,7 +34,7 @@ public sealed class GetAiReadySheet
     {
         public required Border Card;
         public required string Title;
-        public required TextBlock StatusText;
+        public required System.Windows.Controls.TextBox StatusText;
         public required Wpf.Ui.Controls.Button ActionButton;
         public GetAiReadyAction CurrentAction;
         public string? LastActionLabel;
@@ -188,7 +188,7 @@ public sealed class GetAiReadySheet
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var texts = new StackPanel();
         texts.Children.Add(Ui.Text(title, weight: FontWeights.SemiBold));
-        var statusText = Ui.Text("", secondary: true, size: 12);
+        var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         texts.Children.Add(statusText);
         grid.Children.Add(texts);
         var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };

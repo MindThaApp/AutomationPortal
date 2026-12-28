@@ -273,14 +273,14 @@ public partial class RunHistoryPage : UserControl, IAppPage
         if (!string.IsNullOrWhiteSpace(r.OutputPreview))
         {
             DetailsPanel.Children.Add(Heading("Result"));
-            var box = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text(r.OutputPreview, size: 13) };
+            var box = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.SelectableText(r.OutputPreview, size: 13) };
             box.SetResourceReference(Border.BackgroundProperty, "ControlFillColorDefaultBrush");
             DetailsPanel.Children.Add(box);
         }
 
         // Steps
         DetailsPanel.Children.Add(Heading(r.Steps.Count == 0 ? "Steps" : $"Steps ({r.Steps.Count})"));
-        if (r.Steps.Count == 0) DetailsPanel.Children.Add(Ui.Text("No steps were recorded for this run.", secondary: true, size: 13));
+        if (r.Steps.Count == 0) DetailsPanel.Children.Add(Ui.SelectableText("No steps were recorded for this run.", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
         var n = 0;
         foreach (var s in r.Steps)
         {
@@ -339,7 +339,7 @@ public partial class RunHistoryPage : UserControl, IAppPage
         {
             var unread = new StackPanel();
             unread.Children.Add(Heading(Strings.Get("RunHistoryPage_FilesChanged")));
-            unread.Children.Add(Ui.Text(Strings.Get("RunUndo_CantRead"), secondary: true, size: 13));
+            unread.Children.Add(Ui.SelectableText(Strings.Get("RunUndo_CantRead"), size: 13, brush: "DsTextSecondaryBrush"));
             return unread;
         }
 

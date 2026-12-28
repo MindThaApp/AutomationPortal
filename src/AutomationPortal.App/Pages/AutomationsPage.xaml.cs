@@ -307,12 +307,12 @@ public partial class AutomationsPage : UserControl, IAppPage
         else if (status.LastSkipReason is { Length: > 0 }) text.Children.Add(Ui.SelectableText(Strings.Format("AutomationsPage_SkippedLastTime", status.LastSkipReason), size: 12, brush: "DsTextSecondaryBrush"));
         if (model.TriggerMissing)
         {
-            text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_ThisAutomationCantRun"), secondary: true, size: 12));
+            text.Children.Add(Ui.SelectableText(Strings.Get("AutomationsPage_ThisAutomationCantRun"), size: 12, brush: "DsTextSecondaryBrush"));
             text.Children.Add(FixButton(Strings.Get("AutomationsPage_PickAnotherTrigger"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.TriggerMissing)));
         }
         if (model.ShortcutMissing)
         {
-            text.Children.Add(Ui.Text(Strings.Get("AutomationsPage_TheShortcutItRuns"), secondary: true, size: 12));
+            text.Children.Add(Ui.SelectableText(Strings.Get("AutomationsPage_TheShortcutItRuns"), size: 12, brush: "DsTextSecondaryBrush"));
             text.Children.Add(FixButton(Strings.Get("AutomationsPage_ChooseAnotherShortcut"), SymbolRegular.Edit24, () => _ = EditAsync(a, AutomationProblem.ShortcutMissing)));
         }
         Grid.SetColumn(text, 1);

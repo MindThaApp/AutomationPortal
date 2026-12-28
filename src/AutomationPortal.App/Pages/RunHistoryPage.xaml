@@ -103,9 +103,8 @@
                 <Border Width="84" Height="84" CornerRadius="24" HorizontalAlignment="Center" Background="{DynamicResource FlowEmptyGradient}">
                     <ui:SymbolIcon Symbol="History24" FontSize="42" Foreground="{DynamicResource FlowChipForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
-                <TextBlock x:Name="EmptyTitle" Text="{local:Str RunHistoryPage_NothingHasRunYet2}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                <TextBlock x:Name="EmptyText" Text="{local:Str RunHistoryPage_WhenYouRunA2}"
-                           Style="{StaticResource SecondaryText}" TextAlignment="Center" />
+                <TextBox x:Name="EmptyTitle" Text="{local:Str RunHistoryPage_NothingHasRunYet2}" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,6" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource DsTextPrimaryBrush}" AutomationProperties.HeadingLevel="Level2" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
+                <TextBox x:Name="EmptyText" Text="{local:Str RunHistoryPage_WhenYouRunA2}" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                 <WrapPanel HorizontalAlignment="Center" Margin="0,16,0,0">
                     <ui:Button x:Name="EmptyClearFiltersButton" Content="{local:Str RunHistoryPage_ClearFilters}" Appearance="Primary" Margin="5,0,5,8" Icon="{ui:SymbolIcon Dismiss20}" Click="OnClearFilters" Visibility="Collapsed"
                                ToolTip="{local:Str RunHistoryPage_ClearFilters_Tip}" AutomationProperties.Name="{local:Str RunHistoryPage_ClearFilters}" AutomationProperties.HelpText="{local:Str RunHistoryPage_ClearFilters_Tip}" />

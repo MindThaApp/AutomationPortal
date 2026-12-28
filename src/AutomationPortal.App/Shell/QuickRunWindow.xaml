@@ -90,8 +90,8 @@
                 </ListBox.ItemTemplate>
             </ListBox>
             <StackPanel x:Name="EmptyStatePanel" Visibility="Collapsed" Margin="24,18,24,18" HorizontalAlignment="Left">
-                <TextBlock x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" TextWrapping="Wrap"
-                           Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" />
+                <TextBox x:Name="NoMatches" Text="{local:Str QuickRunWindow_NothingFoundTryAnother}" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" TextWrapping="Wrap"
+                           Foreground="{DynamicResource DsTextSecondaryBrush}" FontSize="{DynamicResource DsFontSizeBody}" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                 <ui:Button x:Name="EmptyStateAction" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Margin="0,12,0,0" Appearance="Primary" Click="OnEmptyStateAction" />
             </StackPanel>
         </Grid>

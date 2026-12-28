@@ -49,8 +49,8 @@
                 </Grid>
             </Border>
             <StackPanel x:Name="EmptySettingsState" Visibility="Collapsed" Margin="0,24,0,24" HorizontalAlignment="Left">
-                <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch}" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                <TextBlock Text="{local:Str SettingsPage_NoSettingsMatch_Desc}" Style="{StaticResource SecondaryText}" Margin="0,4,0,12" />
+                <TextBox Text="{local:Str SettingsPage_NoSettingsMatch}" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" FontSize="{DynamicResource DsFontSizeSubtitle}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource DsTextPrimaryBrush}" AutomationProperties.HeadingLevel="Level2" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
+                <TextBox Text="{local:Str SettingsPage_NoSettingsMatch_Desc}" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" TextWrapping="Wrap" Margin="0,4,0,12" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                 <ui:Button x:Name="ClearSettingsSearchButton" Content="{local:Str SettingsPage_ClearSearch}" Appearance="Primary"
                            AutomationProperties.Name="{local:Str SettingsPage_ClearSearch}" Click="OnClearSettingsSearch" />
             </StackPanel>
@@ -509,7 +509,7 @@
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{local:Str SettingsPage_AutomationPortal}" FontSize="{DynamicResource DsFontSizePanelTitle}" FontWeight="SemiBold" />
                             <TextBox x:Name="VersionText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{local:Str SettingsPage_AutomationPortal}" Typography.NumeralAlignment="Tabular" />
-                            <TextBlock x:Name="TrialText" Style="{StaticResource CardDescription}" Typography.NumeralAlignment="Tabular" Visibility="Collapsed" />
+                            <TextBox x:Name="TrialText" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" TextWrapping="Wrap" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" Typography.NumeralAlignment="Tabular" Visibility="Collapsed" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Text="{local:Str SettingsPage_AutomationPortalWorksOn}" Style="{StaticResource CardDescription}" Margin="0,12,0,0" />

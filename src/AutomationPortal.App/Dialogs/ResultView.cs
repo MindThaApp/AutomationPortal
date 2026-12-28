@@ -15,7 +15,7 @@ public static class ResultView
     public static FrameworkElement Build(ContentValue value)
     {
         if (value.IsEmpty)
-            return Ui.Text("There's nothing to show.", secondary: true);
+            return Ui.SelectableText("There's nothing to show.", brush: "DsTextSecondaryBrush", isTabStop: false);
 
         // One block of text: show it large and selectable.
         if (value.Count == 1 && value[0] is TextItem or NumberItem or BooleanItem or DateItem or UrlItem)
@@ -78,7 +78,7 @@ public static class ResultView
             bmp.Freeze();
             panel.Children.Add(new System.Windows.Controls.Image { Source = bmp, MaxHeight = 360, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left });
         }
-        catch { panel.Children.Add(Ui.Text(Strings.Get("ResultView_ThisPictureCouldntBe"), secondary: true)); }
+        catch { panel.Children.Add(Ui.SelectableText(Strings.Get("ResultView_ThisPictureCouldntBe"), brush: "DsTextSecondaryBrush")); }
         var imgName = Ui.Text(img.FullName, secondary: true, size: 12);
         AutomationPortal.Editor.RtlLayout.KeepLtr(imgName);
         panel.Children.Add(imgName);
@@ -135,7 +135,7 @@ public static class ResultView
             grid.Children.Add(key); grid.Children.Add(val);
             r++;
         }
-        if (d.Count == 0) return Ui.Text("(empty)", secondary: true);
+        if (d.Count == 0) return Ui.SelectableText("(empty)", brush: "DsTextSecondaryBrush", isTabStop: false);
         return grid;
     }
 
