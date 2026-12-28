@@ -25,6 +25,14 @@ public class UiRuleFixTests
     [InlineData("Pages/SnippetsPage.xaml", "AbbrError")]
     [InlineData("Pages/LibraryPage.xaml", "ResultTitle")]
     [InlineData("Pages/LibraryPage.xaml", "ResultMessage")]
+    [InlineData("Pages/LibraryPage.xaml", "EmptyTitle")]
+    [InlineData("Pages/LibraryPage.xaml", "EmptyText")]
+    [InlineData("Pages/AutomationsPage.xaml", "TestTitle")]
+    [InlineData("Pages/GalleryPage.xaml", "AddedText")]
+    [InlineData("Pages/RunHistoryPage.xaml", "EmptyTitle")]
+    [InlineData("Pages/RunHistoryPage.xaml", "EmptyText")]
+    [InlineData("Pages/SettingsPage.xaml", "TrialText")]
+    [InlineData("Shell/QuickRunWindow.xaml", "NoMatches")]
     [InlineData("Shell/QuickPanelWindow.xaml", "StatusLineText")]
     [InlineData("Shell/QuickRunWindow.xaml", "StatusLineText")]
     public void Errors_and_status_lines_can_be_selected(string file, string name)
@@ -44,6 +52,16 @@ public class UiRuleFixTests
         var prompts = Source("AutomationPortal.App", "Dialogs", "Prompts.cs");
         Assert.Contains("var error = Ui.SelectableText(", prompts);
         Assert.Contains("var text = Ui.SelectableText(message);", prompts);
+        var interaction = Source("AutomationPortal.App", "Services", "UserInteraction.cs");
+        Assert.Equal(2, Regex.Matches(interaction, @"var error = Ui\.SelectableText\(").Count);
+        Assert.Contains("Ui.SelectableText(message, size: 14, isTabStop: false)", interaction);
+        var aiPanel = Source("AutomationPortal.App", "Pages", "AiSettingsPanel.cs");
+        Assert.Contains("var modelNote = Ui.SelectableText(", aiPanel);
+        Assert.Contains("var result = Ui.SelectableText(", aiPanel);
+        var planPanel = Source("AutomationPortal.App", "Pages", "PlanSettingsPanel.cs");
+        Assert.Contains("_overCap = Ui.SelectableText(", planPanel);
+        var getAiReady = Source("AutomationPortal.App", "Dialogs", "GetAiReadySheet.cs");
+        Assert.Contains("var statusText = Ui.SelectableText(", getAiReady);
     }
 
     [Fact]

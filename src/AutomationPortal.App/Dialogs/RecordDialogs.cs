@@ -49,7 +49,7 @@ public static class RecordAppPicker
             grid.Children.Add(tile);
         }
         if (windows.Count == 0)
-            body.Children.Add(Ui.Text(Strings.Get("RecordDialogs_NoAppWindowsAre"), size: 13));
+            body.Children.Add(Ui.SelectableText(Strings.Get("RecordDialogs_NoAppWindowsAre"), size: 13, isTabStop: false));
         else
             body.Children.Add(new ScrollViewer { Content = grid, MaxHeight = 360, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         var note = Ui.Text("Starts after a 3, 2, 1 countdown. Stop with the bar's Stop button or Ctrl+Alt+S. Passwords are never recorded.", secondary: true, size: 12);
@@ -80,8 +80,8 @@ public static class RecordingReviewDialog
         body.Children.Add(new ScrollViewer { Content = rows, MaxHeight = 440, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         if (review.LeftOut.Count > 0)
         {
-            var left = Ui.Text("Not recorded: " + string.Join("; ", review.LeftOut) + ". These can't be repeated without pressing keys or moving the mouse. "
-                               + Strings.Get("RecordDialogs_AddAClickOn"), secondary: true, size: 12);
+            var left = Ui.SelectableText("Not recorded: " + string.Join("; ", review.LeftOut) + ". These can't be repeated without pressing keys or moving the mouse. "
+                               + Strings.Get("RecordDialogs_AddAClickOn"), size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
             left.Margin = new Thickness(0, 10, 0, 0);
             body.Children.Add(left);
         }
@@ -93,7 +93,7 @@ public static class RecordingReviewDialog
             head.Text = $"Recorded in {appName} · {(review.Count == 1 ? "1 step" : $"{review.Count} steps")} · {seconds} seconds";
             rows.Children.Clear();
             for (var i = 0; i < review.Count; i++) rows.Children.Add(Row(review, i, Rebuild));
-            if (review.Count == 0) rows.Children.Add(Ui.Text("No steps left. Discard, or record again.", secondary: true, size: 13));
+            if (review.Count == 0) rows.Children.Add(Ui.SelectableText("No steps left. Discard, or record again.", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
             dlg?.SetPrimaryEnabled(review.Result().Count > 0);
         }
 

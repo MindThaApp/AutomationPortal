@@ -51,7 +51,7 @@ public sealed class AutomationWizardWindow : FluentWindow
     private Wpf.Ui.Controls.TextBox _searchBox = null!;
     private WrapPanel _pillsPanel = null!;
     private WrapPanel _cardsPanel = null!;
-    private TextBlock _emptyCardsText = null!;
+    private System.Windows.Controls.TextBox _emptyCardsText = null!;
     private readonly Dictionary<string, Wpf.Ui.Controls.Button> _categoryPills = new();
     private readonly Dictionary<string, FrameworkElement> _triggerCards = new();
 
@@ -484,7 +484,7 @@ public sealed class AutomationWizardWindow : FluentWindow
         var popular = WhenSummary.AvailablePopular(_host.Triggers);
         _cardsPanel = new WrapPanel();
         _morePanel = new StackPanel { Visibility = _showAll ? Visibility.Visible : Visibility.Collapsed };
-        _emptyCardsText = Ui.Text("", secondary: true);
+        _emptyCardsText = Ui.SelectableText("", brush: "DsTextSecondaryBrush", isTabStop: false);
 
         if (popular.Count > 0)
         {

@@ -235,7 +235,7 @@ public sealed class AiSettingsPanel : UserControl
     {
         public required Border Card;
         public required Border DefaultBadge;
-        public required TextBlock StatusText;
+        public required System.Windows.Controls.TextBox StatusText;
         public required TextBlock HintText;
         public required WrapPanel RightPanel;
         public required Button PrimaryButton;
@@ -275,7 +275,7 @@ public sealed class AiSettingsPanel : UserControl
         nameLine.Children.Add(badge);
 
         texts.Children.Add(nameLine);
-        var statusText = Text("");
+        var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         texts.Children.Add(statusText);
         var hintText = Text(Strings.Get("AiSettingsPanel_HostHint"));
         texts.Children.Add(hintText);
@@ -419,7 +419,7 @@ public sealed class AiSettingsPanel : UserControl
         public required Border Card;
         public required Border Badge;
         public required TextBlock BadgeText;
-        public required TextBlock StatusText;
+        public required System.Windows.Controls.TextBox StatusText;
         public required WrapPanel RightPanel;
         public required Button ReadyButton;
         public required Button DefaultButton;
@@ -454,7 +454,7 @@ public sealed class AiSettingsPanel : UserControl
         nameLine.Children.Add(badge);
 
         texts.Children.Add(nameLine);
-        var statusText = Text("");
+        var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         texts.Children.Add(statusText);
         grid.Children.Add(texts);
 
@@ -577,7 +577,7 @@ public sealed class AiSettingsPanel : UserControl
         public required Border Card;
         public required StackPanel Body;
         public required Border DefaultBadge;
-        public required TextBlock StatusText;
+        public required System.Windows.Controls.TextBox StatusText;
         public ToggleSwitch? Toggle;
         public required Button ExpandButton;
         public StackPanel? Form;
@@ -592,11 +592,11 @@ public sealed class AiSettingsPanel : UserControl
         public System.Windows.Controls.ComboBox? ModelCombo;
         public EditBaseline? ModelShown;
         public Button? FindModelsButton;
-        public TextBlock? ModelNote;
+        public System.Windows.Controls.TextBox? ModelNote;
         public Button? TestButton;
         public Button? MakeDefaultButton;
         public ProgressRing? TestBusyRing;
-        public TextBlock? ResultText;
+        public System.Windows.Controls.TextBox? ResultText;
         public bool ModelsBusy;
         public bool TestBusy;
     }
@@ -625,7 +625,7 @@ public sealed class AiSettingsPanel : UserControl
         nameLine.Children.Add(badge);
 
         title.Children.Add(nameLine);
-        var statusText = Text("");
+        var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         title.Children.Add(statusText);
         head.Children.Add(title);
 
@@ -754,7 +754,7 @@ public sealed class AiSettingsPanel : UserControl
         model.SelectionChanged += (_, _) => { if (model.SelectedItem is string) Dispatcher.BeginInvoke(SaveModel); };
         modelRow.Children.Add(model);
         var refresh = new Button { Content = Strings.Get("AiSettingsPanel_FindModels"), Margin = new Thickness(8, 0, 0, 0) };
-        var modelNote = Text("");
+        var modelNote = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         refresh.Click += async (_, _) =>
         {
             if (Store.SetupProblem(id) is { } why) { modelNote.Text = why; return; }
@@ -788,7 +788,7 @@ public sealed class AiSettingsPanel : UserControl
         var test = new Button { Content = "Test", Margin = new Thickness(0, 2, 0, 2) };
         System.Windows.Automation.AutomationProperties.SetName(test, $"Test, {info.Name}");
         var busy = new ProgressRing { IsIndeterminate = true, Width = 16, Height = 16, Visibility = Visibility.Collapsed, Margin = new Thickness(10, 0, 0, 0) };
-        var result = Text(_status.GetValueOrDefault(id) ?? "");
+        var result = Ui.SelectableText(_status.GetValueOrDefault(id) ?? "", size: 12, brush: "DsTextSecondaryBrush");
         result.VerticalAlignment = VerticalAlignment.Center;
         result.Margin = new Thickness(10, 0, 0, 0);
         test.Click += async (_, _) =>

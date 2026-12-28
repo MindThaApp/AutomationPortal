@@ -475,7 +475,7 @@ public partial class SettingsPage : UserControl, IAppPage
             secondary: true, size: 12));
         if (callers.Count == 0 && pairs.Count == 0)
         {
-            var none = Infrastructure.Ui.Text(Strings.Get("SettingsPage_NoAppsYet"), secondary: true, size: 12);
+            var none = Infrastructure.Ui.SelectableText(Strings.Get("SettingsPage_NoAppsYet"), size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
             none.Margin = new Thickness(0, 6, 0, 0);
             AllowedCallersHost.Children.Add(none);
             return;

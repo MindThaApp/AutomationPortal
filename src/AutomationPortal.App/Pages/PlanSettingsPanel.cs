@@ -16,8 +16,8 @@ namespace AutomationPortal.App.Pages;
 public sealed class PlanSettingsPanel : Border
 {
     private readonly AppHost _host;
-    private readonly TextBlock _youHave;
-    private readonly TextBlock _overCap;
+    private readonly System.Windows.Controls.TextBox _youHave;
+    private readonly System.Windows.Controls.TextBox _overCap;
     private readonly WrapPanel _offers = new();
     private readonly Wpf.Ui.Controls.Button _restore;
     private readonly Border _catalogBanner;
@@ -47,9 +47,9 @@ public sealed class PlanSettingsPanel : Border
         Grid.SetColumn(stack, 1);
         grid.Children.Add(stack);
         stack.Children.Add(Ui.Text(Strings.Get("Plan_CardTitle"), size: 14));
-        _youHave = Ui.Text("", secondary: true, size: 13);
+        _youHave = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false);
         stack.Children.Add(_youHave);
-        _overCap = Ui.Text("", secondary: true, size: 13);
+        _overCap = Ui.SelectableText("", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false);
         stack.Children.Add(_overCap);
         _offers.Margin = new Thickness(0, 8, 0, 0);
         stack.Children.Add(_offers);

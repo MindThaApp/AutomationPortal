@@ -291,7 +291,7 @@ public partial class GalleryPage : UserControl, IAppPage
         if (warnings.Count > 0)
         {
             var kinds = warnings.Select(w => w.Kind == ImportWarningKind.Unknown ? $"{w.ActionId} (not available on this PC)" : w.Describe()).Distinct();
-            var warn = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(12, 10, 12, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.Text("Heads up: this shortcut includes " + string.Join(", ", kinds) + ".", size: 13) };
+            var warn = new Border { Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(12, 10, 12, 10), CornerRadius = AutomationPortal.Editor.Radius.Card, Child = Ui.SelectableText("Heads up: this shortcut includes " + string.Join(", ", kinds) + ".", size: 13) };
             warn.SetResourceReference(Border.BackgroundProperty, "DsCautionBackgroundBrush");
             body.Children.Add(warn);
         }
@@ -301,7 +301,7 @@ public partial class GalleryPage : UserControl, IAppPage
         stepsHeading.Margin = new Thickness(0, 20, 0, 8);
         body.Children.Add(stepsHeading);
         var steps = s.Actions.Where(a => a.Flow is null or { Role: FlowRole.Start }).ToList();
-        if (steps.Count == 0) body.Children.Add(Ui.Text("This shortcut has no steps yet.", secondary: true));
+        if (steps.Count == 0) body.Children.Add(Ui.SelectableText("This shortcut has no steps yet.", brush: "DsTextSecondaryBrush", isTabStop: false));
         var n = 0;
         foreach (var a in steps)
         {

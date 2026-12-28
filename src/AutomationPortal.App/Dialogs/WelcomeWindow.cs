@@ -31,7 +31,7 @@ public sealed class WelcomeWindow : FluentWindow
     /// <summary>The one left/right inset shared by the stepper, the content and the footer.</summary>
     private const double Inset = 40;
     private readonly StackPanel _dotRow = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(Inset, 4, Inset, 8) };
-    private readonly System.Windows.Controls.TextBlock _stepStatus = new() { Margin = new Thickness(Inset, 0, Inset, 6), Opacity = 0.78, TextWrapping = TextWrapping.Wrap };
+    private readonly System.Windows.Controls.TextBox _stepStatus = new() { Style = null, FocusVisualStyle = null, IsReadOnly = true, IsTabStop = false, BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0), Margin = new Thickness(Inset, 0, Inset, 6), Opacity = 0.78, TextWrapping = TextWrapping.Wrap };
     private readonly Wpf.Ui.Controls.Button _next = new(), _back = new(), _skip = new(), _recommended = new(), _tour = new();
     private readonly ScrollViewer _scroll = new();
     private System.Windows.Controls.Primitives.ToggleButton? _crash;

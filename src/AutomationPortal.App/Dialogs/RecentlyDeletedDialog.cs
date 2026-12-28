@@ -36,7 +36,7 @@ public static class RecentlyDeletedDialog
             glyph.HorizontalAlignment = HorizontalAlignment.Center;
             glyph.VerticalAlignment = VerticalAlignment.Center;
             chip.Child = glyph;
-            var text = Ui.Text(Strings.Get("RecentlyDeletedDialog_Empty"), secondary: true);
+            var text = Ui.SelectableText(Strings.Get("RecentlyDeletedDialog_Empty"), brush: "DsTextSecondaryBrush", isTabStop: false);
             text.TextAlignment = TextAlignment.Center;
             text.Margin = new Thickness(0, 12, 0, 0);
             var panel = new StackPanel { Margin = new Thickness(0, 8, 0, 8) };
