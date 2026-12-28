@@ -456,7 +456,11 @@ public partial class LibraryPage : UserControl, IAppPage
             }
             finally { _sheets.Release(s.Id); }
         }
-        catch (Exception ex) { AppLog.Write("Run with dropped files failed: " + ex); }
+        catch (Exception ex)
+        {
+            AppLog.Write("Run with dropped files failed: " + ex);
+            ShowBar(BarLook.Problem, Strings.Get("DropRun_FailedTitle"), PlainCause.DroppedFiles(ex), null, null);
+        }
     }
 
     /// <summary>Asks before a run with dropped items: what was dropped (and left out), a preview, Run or Cancel. No "don't ask again".</summary>
@@ -926,7 +930,7 @@ public partial class LibraryPage : UserControl, IAppPage
     {
         try { await Task.Run(() => _host.Shell.AddToDesktop(s)); }   // the link is written off the UI thread
         catch (NotSupportedException ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_NotAvailableYet"), ex.Message); }
-        catch (Exception ex) { await Prompts.MessageAsync(Main, "Couldn't add it to the desktop", ex.Message); }
+        catch (Exception ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_AddToDesktopFailedTitle"), PlainCause.DesktopShortcut(ex)); }
     }
 
     private void Export(Shortcut s) => _host.ExportShortcut(s, Main);
@@ -944,7 +948,7 @@ public partial class LibraryPage : UserControl, IAppPage
         }
         var since = DateTimeOffset.Now;
         try { _host.Library.Delete(s.Id); }
-        catch (LibraryException ex) { await Prompts.MessageAsync(Main, "Couldn't delete the shortcut", ex.Message); return; }
+        catch (LibraryException ex) { await Prompts.MessageAsync(Main, Strings.Get("LibraryPage_DeleteFailedTitle"), PlainCause.DeleteShortcut(ex)); return; }
         RefreshRecentlyDeletedButton();
         var id = s.Id;
         var name = s.Name;
