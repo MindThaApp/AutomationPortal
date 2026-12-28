@@ -52,7 +52,7 @@ public sealed class WindowLayoutStore
             if (model is null || model.Layouts is null) return (ReadState.Damaged, new(), "Invalid or null window-layouts.json.");
             return (ReadState.Ok, model.Layouts, null);
         }
-        catch (JsonException ex)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
             return (ReadState.Damaged, new(), ex.Message);
         }
@@ -96,7 +96,7 @@ public sealed class WindowLayoutStore
             }
             var all = existing.Where(l => !l.Name.Equals(layout.Name, StringComparison.OrdinalIgnoreCase)).ToList();
             all.Add(layout);
-            StoreFile.WriteText(FilePath, JsonSerializer.Serialize(new FileModel { Layouts = all.OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase).ToList() }, Json));
+            StoreFile.WriteText(FilePath, JsonSerializer.Serialize(new FileModel { Layouts = all.OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase).ToList() }, Json), backup: state == ReadState.Ok);
         }
     }
 }

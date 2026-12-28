@@ -258,6 +258,33 @@ public class WindowLayoutTests
         finally { try { Directory.Delete(root, true); } catch { } }
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("   \r\n  ")]
+    [InlineData("{ \"layouts\": [ { \"name\": \"\\uD800\" } ] }")]
+    public void Saving_over_an_empty_or_damaged_file_preserves_the_last_good_backup(string damaged)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "automationportal-tests", Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(root);
+        try
+        {
+            var store = new WindowLayoutStore(root);
+            store.Save(new SavedLayout { Name = "Good" });
+            var good = File.ReadAllBytes(store.FilePath);
+            File.WriteAllBytes(store.FilePath + ".bak", good);
+            File.WriteAllText(store.FilePath, damaged);
+
+            store.Save(new SavedLayout { Name = "Recovered" });
+
+            var corruptCopy = Assert.Single(Directory.GetFiles(root, "window-layouts.json.corrupt-*"));
+            Assert.Equal(damaged, File.ReadAllText(corruptCopy));
+            Assert.Equal(good, File.ReadAllBytes(store.FilePath + ".bak"));
+            Assert.Equal(good, File.ReadAllBytes(Assert.Single(Directory.GetFiles(root, "window-layouts.json.before-damage-*"))));
+            Assert.Equal(new[] { "Recovered" }, store.Load().Select(l => l.Name).ToArray());
+        }
+        finally { try { Directory.Delete(root, true); } catch { } }
+    }
+
     [Fact]
     public void Matching_prefers_same_program_and_title_and_uses_each_window_once()
     {
