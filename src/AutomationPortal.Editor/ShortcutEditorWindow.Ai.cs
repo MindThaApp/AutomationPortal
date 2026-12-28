@@ -228,7 +228,7 @@ internal sealed partial class ShortcutEditorWindow
 
     // ---- Describe a change ---------------------------------------------------------------------------
 
-    private async void DescribeChange()
+    private void DescribeChange()
     {
         if (!_vm.Context.Host.CanDescribeWithAi) return;
         CommitName();

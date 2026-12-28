@@ -446,23 +446,30 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
     /// <summary>Saves a shortcut as an .autoportal file the user chooses.</summary>
     public async void ExportShortcut(Shortcut s, Window? owner)
     {
-        var leaveOut = false;
-        if (ShortcutPackage.HasTypedHeaders(s))
-        {
-            if (await Dialogs.Prompts.AskExportHeadersAsync(owner) is not { } answer) return;
-            leaveOut = answer;
-        }
-        var name = Path.GetInvalidFileNameChars().Aggregate(s.Name, (n, c) => n.Replace(c, '_'));
-        if (PickerHost.Current.PickPath(new PickRequest(PickKind.SaveFile, Strings.Get("LibraryPage_ExportShortcut"), "Automation Portal shortcut (*.autoportal)|*.autoportal", SuggestedName: name + ".autoportal", Owner: owner)) is not { } file) return;
         try
         {
-            TestRootGuard.Check(file);
-            var text = Library.Export(s.Id);
-            if (leaveOut) text = ShortcutPackage.Serialize(ShortcutPackage.WithoutTypedHeaders(ShortcutPackage.Parse(text)));
-            AtomicFile.WriteAllText(Path.GetFullPath(file), text);
+            var leaveOut = false;
+            if (ShortcutPackage.HasTypedHeaders(s))
+            {
+                if (await Dialogs.Prompts.AskExportHeadersAsync(owner) is not { } answer) return;
+                leaveOut = answer;
+            }
+            var name = Path.GetInvalidFileNameChars().Aggregate(s.Name, (n, c) => n.Replace(c, '_'));
+            if (PickerHost.Current.PickPath(new PickRequest(PickKind.SaveFile, Strings.Get("LibraryPage_ExportShortcut"), "Automation Portal shortcut (*.autoportal)|*.autoportal", SuggestedName: name + ".autoportal", Owner: owner)) is not { } file) return;
+            try
+            {
+                TestRootGuard.Check(file);
+                var text = Library.Export(s.Id);
+                if (leaveOut) text = ShortcutPackage.Serialize(ShortcutPackage.WithoutTypedHeaders(ShortcutPackage.Parse(text)));
+                AtomicFile.WriteAllText(Path.GetFullPath(file), text);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
+            { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
-        { _ = Dialogs.Prompts.MessageAsync(owner, "Couldn't export", $"Automation Portal couldn't save the file. {ex.Message}"); }
+        catch (Exception ex)
+        {
+            AppLog.Write("Export shortcut failed: " + ex);
+        }
     }
 
     /// <summary>

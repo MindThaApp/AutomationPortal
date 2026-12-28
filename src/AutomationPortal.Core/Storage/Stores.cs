@@ -1297,7 +1297,7 @@ public sealed class ReminderStore : IReminderService, IDisposable
         catch (Exception ex) { StoreDiagnostics.Report("Reminder timer failed.", ex); }
         foreach (var r in due)
         {
-            try { Due?.Invoke(this, r); } catch { }
+            try { Due?.Invoke(this, r); } catch (Exception ex) { StoreDiagnostics.Report("A reminder listener failed.", ex); }
         }
     }
     public void Dispose() { lock (_gate) { _timer?.Dispose(); _timer = null; } }
