@@ -56,8 +56,8 @@
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon x:Name="ResultIcon" Symbol="ErrorCircle24" FontSize="22" Foreground="{DynamicResource DsCriticalBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBox x:Name="ResultTitle" IsTabStop="False" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" />
-                    <TextBox x:Name="ResultMessage" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                    <TextBox x:Name="ResultTitle" IsTabStop="False" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" FontWeight="SemiBold" />
+                    <TextBox x:Name="ResultMessage" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" Foreground="{DynamicResource DsTextSecondaryBrush}" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                     <ContentControl x:Name="ResultExplain" Focusable="False" IsTabStop="False" Visibility="Collapsed" />
                 </StackPanel>
                 <ui:Button Grid.Column="2" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Click="OnDismissResult" Margin="4,0,0,0" VerticalAlignment="Top" ToolTip="{local:Str LibraryPage_Dismiss_Tip}" AutomationProperties.Name="{local:Str LibraryPage_Dismiss_Name}" />

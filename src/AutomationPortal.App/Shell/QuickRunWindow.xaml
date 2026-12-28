@@ -117,7 +117,7 @@
         <Border Grid.Row="4" Padding="22,9" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DsDividerBrush}">
             <StackPanel>
                 <TextBox x:Name="StatusLineText" IsTabStop="False" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}"
-                           AutomationProperties.LiveSetting="Polite" />
+                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                 <TextBlock x:Name="Hints" Margin="0,2,0,0" FontSize="{DynamicResource DsFontSizeCaption}" Foreground="{DynamicResource DsTextTertiaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
         </Border>

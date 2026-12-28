@@ -8,6 +8,7 @@
     <UserControl.Resources>
         <Style x:Key="CardTitle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="{DynamicResource DsFontSizeBody}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style x:Key="CardDescription" TargetType="TextBlock" BasedOn="{StaticResource SecondaryText}">
             <Setter Property="FontSize" Value="{DynamicResource DsFontSizeReadable}" />
@@ -43,7 +44,8 @@
                     <!-- A read-only box, so the status line (cause and all) can be selected and copied -->
                     <TextBox x:Name="SettingsStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0"
                              VerticalAlignment="Center" TextWrapping="Wrap" FocusVisualStyle="{x:Null}"
-                             FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                             FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextPrimaryBrush}"
+                             AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                     <ui:Button x:Name="SettingsStatusActionButton" AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Content}" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Grid.Column="1" Margin="12,0,0,0" Visibility="Collapsed"
                                Appearance="Primary" VerticalAlignment="Center" Click="OnSettingsStatusAction" />
                 </Grid>
@@ -64,7 +66,8 @@
                     <StackPanel>
                         <TextBlock Text="{local:Str SettingsPage_Revert}" Style="{StaticResource CardTitle}" />
                         <TextBox x:Name="RevertStatusText" Style="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0" Margin="-2,0,0,0" TextWrapping="Wrap"
-                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}" />
+                                 FocusVisualStyle="{x:Null}" FontSize="{DynamicResource DsFontSizeReadable}" Foreground="{DynamicResource DsTextSecondaryBrush}"
+                                 AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                     </StackPanel>
                 </ui:CardControl.Header>
                 <ui:Button x:Name="RevertButton" Content="{local:Str SettingsPage_Revert_Button}" Icon="{ui:SymbolIcon ArrowUndo24}" Appearance="Primary" MinWidth="170" MinHeight="44"

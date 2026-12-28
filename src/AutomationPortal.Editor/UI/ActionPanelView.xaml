@@ -32,7 +32,8 @@
             </Grid.Resources>
             <ListBox x:Name="PanelList" ItemsSource="{Binding Items}" Style="{StaticResource FmPlainListStyle}"
                      ItemContainerStyleSelector="{x:Static local:ActionPanelView.StyleSelectorInstance}"
-                     Padding="8,0,8,8" SelectionMode="Single" KeyboardNavigation.TabNavigation="Once">
+                     Padding="8,0,8,8" SelectionMode="Single" KeyboardNavigation.TabNavigation="Once"
+                     AutomationProperties.Name="Actions">
             <ListBox.Resources>
                 <BooleanToVisibilityConverter x:Key="BoolToVis" />
                 <DataTemplate DataType="{x:Type vm:PanelHeader}">

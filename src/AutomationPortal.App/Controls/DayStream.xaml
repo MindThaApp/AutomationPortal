@@ -130,7 +130,8 @@
                             </Canvas>
                         </Viewbox>
                         <TextBox x:Name="EmptyTitle" Style="{x:Null}" FocusVisualStyle="{x:Null}" IsReadOnly="True" IsTabStop="False" BorderThickness="0" Background="Transparent" Padding="0"
-                                 TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0" FontSize="{DynamicResource DsFontSizeBody}" FontWeight="SemiBold" Foreground="{DynamicResource DsTextPrimaryBrush}" />
+                                 TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0" FontSize="{DynamicResource DsFontSizeBody}" FontWeight="SemiBold" Foreground="{DynamicResource DsTextPrimaryBrush}"
+                                 AutomationProperties.Name="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
                         <ui:Button x:Name="EmptyButton" Content="{local:Str DayStream_Action_New}" AutomationProperties.Name="{local:Str DayStream_Action_New}" ToolTip="{local:Str DayStream_Action_New_Tip}" Appearance="Primary" HorizontalAlignment="Center" Margin="0,12,0,0" Click="OnPrimary" Icon="{ui:SymbolIcon Add20}" />
                     </StackPanel>
 
