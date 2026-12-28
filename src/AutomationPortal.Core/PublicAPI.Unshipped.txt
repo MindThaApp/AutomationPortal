@@ -581,3 +581,31 @@ const AutomationPortal.Core.BackupKeeper.DailyToKeep = 14 -> int
 const AutomationPortal.Core.BackupKeeper.FolderName = "Automation Portal backups" -> string
 static AutomationPortal.Core.PathSafety.IsInOwnBackupFolder(string path) -> bool
 static AutomationPortal.Core.PathSafety.CanonicalPath(string path) -> string
+AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.Allow = 5 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.Install = 1 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.None = 0 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.Open = 3 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.OpenSettings = 4 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.Retry = 6 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteAction.Start = 2 -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteEvaluation
+AutomationPortal.Core.PrerequisiteEvaluation.Action.get -> AutomationPortal.Core.PrerequisiteAction
+AutomationPortal.Core.PrerequisiteEvaluation.ActionLabel.get -> string?
+AutomationPortal.Core.PrerequisiteEvaluation.IsActionAvailable.get -> bool
+AutomationPortal.Core.PrerequisiteEvaluation.PrerequisiteEvaluation(AutomationPortal.Core.PrerequisiteStatus Status, string StatusLine, AutomationPortal.Core.PrerequisiteAction Action, string? ActionLabel, bool IsActionAvailable) -> void
+AutomationPortal.Core.PrerequisiteEvaluation.Status.get -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteEvaluation.StatusLine.get -> string
+AutomationPortal.Core.PrerequisiteState
+static AutomationPortal.Core.PrerequisiteState.BuildStatusLine(AutomationPortal.Core.PrerequisiteStatus status, string headline, string? detail, string? fixDetail) -> string
+static AutomationPortal.Core.PrerequisiteState.Evaluate(AutomationPortal.Core.PrerequisiteStatus status, string? detail = null, string? fixDetail = null, bool canInstall = false, bool canStart = false, bool canOpen = false, bool canOpenSettings = false, bool canAllow = false, bool canRetry = false) -> AutomationPortal.Core.PrerequisiteEvaluation
+AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.Checking = 1 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.ComingSoon = 7 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.ControlOff = 4 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.NotAnswering = 6 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.NotInstalled = 2 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.NotRunning = 3 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.PermissionNeeded = 5 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.Ready = 0 -> AutomationPortal.Core.PrerequisiteStatus
+AutomationPortal.Core.PrerequisiteStatus.Unavailable = 8 -> AutomationPortal.Core.PrerequisiteStatus

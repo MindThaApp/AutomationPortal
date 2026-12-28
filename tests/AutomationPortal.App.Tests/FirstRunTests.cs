@@ -102,4 +102,36 @@ public class FirstRunTests
         Assert.Null(ConnectedApps.StoreUri(null));
         Assert.Equal("ms-windows-store://pdp/?productid=9ABC", ConnectedApps.StoreUri("9ABC"));
     }
+
+    [Theory]
+    [InlineData(SiblingStatus.NotInstalled, true, true, PrerequisiteStatus.NotInstalled, PrerequisiteAction.Install, "Not installed. Blurb.")]
+    [InlineData(SiblingStatus.NotInstalled, false, false, PrerequisiteStatus.NotInstalled, PrerequisiteAction.None, "Not installed. Blurb.")]
+    [InlineData(SiblingStatus.Installed, true, true, PrerequisiteStatus.Ready, PrerequisiteAction.Open, "Installed. Blurb.")]
+    [InlineData(SiblingStatus.Running, true, false, PrerequisiteStatus.Ready, PrerequisiteAction.None, "Running. Blurb.")]
+    [InlineData(SiblingStatus.ControlOff, true, true, PrerequisiteStatus.ControlOff, PrerequisiteAction.OpenSettings, "Control off. Turn on \"Allow links from other apps\" in Power Plan Manager.")]
+    [InlineData(SiblingStatus.NotAnswering, true, true, PrerequisiteStatus.NotAnswering, PrerequisiteAction.Open, "Didn't answer. Blurb.")]
+    [InlineData(SiblingStatus.NotAnswering, true, false, PrerequisiteStatus.NotAnswering, PrerequisiteAction.Retry, "Didn't answer. Blurb.")]
+    [InlineData(SiblingStatus.ComingSoon, false, false, PrerequisiteStatus.ComingSoon, PrerequisiteAction.None, "Coming soon. Blurb.")]
+    public void ConnectedApps_Evaluate_maps_status_line_and_action(
+        SiblingStatus status,
+        bool hasStoreLink,
+        bool hasOpen,
+        PrerequisiteStatus expectedStatus,
+        PrerequisiteAction expectedAction,
+        string expectedLine)
+    {
+        var eval = ConnectedApps.Evaluate(status, "Power Plan Manager", "Blurb.", hasStoreLink, hasOpen);
+        Assert.Equal(expectedStatus, eval.Status);
+        Assert.Equal(expectedAction, eval.Action);
+        Assert.Equal(expectedLine, eval.StatusLine);
+    }
+
+    [Fact]
+    public void ConnectedApps_Evaluate_uses_desk_pal_fix_line_for_control_off()
+    {
+        var eval = ConnectedApps.Evaluate(SiblingStatus.ControlOff, "Desk Pal", "Blurb.", hasStoreLink: false, hasOpen: true);
+        Assert.Equal(PrerequisiteStatus.ControlOff, eval.Status);
+        Assert.Equal(PrerequisiteAction.OpenSettings, eval.Action);
+        Assert.Contains("Desk Pal Settings", eval.StatusLine);
+    }
 }
