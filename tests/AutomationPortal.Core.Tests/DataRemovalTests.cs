@@ -86,8 +86,15 @@ public sealed class DataRemovalTests : IDisposable
     private static void Junction(string link, string target)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(link)!);
-        var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true };
-        using var proc = System.Diagnostics.Process.Start(psi)!; proc.WaitForExit();
+        if (OperatingSystem.IsWindows())
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true };
+            using var proc = System.Diagnostics.Process.Start(psi)!; proc.WaitForExit();
+        }
+        else
+        {
+            Directory.CreateSymbolicLink(link, target);
+        }
         Assert.True(Directory.Exists(link));
     }
 

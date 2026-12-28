@@ -452,9 +452,16 @@ public class ShortcutVersionsTests : IDisposable
 
     private static void Junction(string link, string target)
     {
-        using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{link}\" \"{target}\"")
-            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true });
-        p!.WaitForExit();
+        if (OperatingSystem.IsWindows())
+        {
+            using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{link}\" \"{target}\"")
+                { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true });
+            p!.WaitForExit();
+        }
+        else
+        {
+            Directory.CreateSymbolicLink(link, target);
+        }
         Assert.True(Directory.Exists(link));
     }
 
