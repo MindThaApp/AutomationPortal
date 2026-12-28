@@ -771,6 +771,14 @@ public sealed partial class AppHost : IDisposable, Logic.IScheduleHost
         return _gallerySections;
     }
 
+    public async Task<IReadOnlyList<GallerySection>> GallerySectionsAsync(bool reload = false, CancellationToken cancellationToken = default)
+    {
+        if (!reload && _gallerySections is { } cached) return cached;
+        var loaded = await Gallery.LoadAsync(cancellationToken).ConfigureAwait(false);
+        _gallerySections = loaded;
+        return loaded;
+    }
+
     // ---- helpers integration can use -------------------------------------------------------
 
     /// <summary>For --run and automationportal://run: finds a shortcut by id or (case-insensitive) name and runs it.</summary>

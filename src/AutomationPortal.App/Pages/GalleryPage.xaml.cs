@@ -15,6 +15,7 @@ public partial class GalleryPage : UserControl, IAppPage
 {
     private readonly AppHost _host;
     private string? _lastAddedName;
+    private int _loadGeneration;
     private IReadOnlyList<string> _libraryNames = Array.Empty<string>();
     private GalleryPageModel? _stateModel;
 
@@ -50,19 +51,24 @@ public partial class GalleryPage : UserControl, IAppPage
     /// <summary>Why nothing can be added right now (the library or the plan), or null.</summary>
     private string? AddBlocked => _stateModel?.AddDisabledTooltip;
 
-    public void Navigated(NavTarget target)
+    public void Navigated(NavTarget target) => _ = LoadAsync(target.Item);
+
+    private async Task LoadAsync(string? openFile = null)
     {
-        Load();
-        if (target.Item is { Length: > 0 } file)
+        var generation = ++_loadGeneration;
+        var loaded = await _host.GallerySectionsAsync(reload: true);
+        if (generation != _loadGeneration) return;
+        ApplySections(loaded);
+        if (openFile is { Length: > 0 } file)
         {
-            var item = _host.GallerySections().SelectMany(s => s.Items).FirstOrDefault(i => string.Equals(Path.GetFileName(i.FilePath), file, StringComparison.OrdinalIgnoreCase));
+            var item = loaded.SelectMany(s => s.Items).FirstOrDefault(i => string.Equals(Path.GetFileName(i.FilePath), file, StringComparison.OrdinalIgnoreCase));
             if (item is not null) _ = TemplateCatalog.ForFile(item.FilePath) is { } template && AddBlocked is null ? SetUpAsync(item, template) : ShowDetailsAsync(item);
         }
     }
 
-    private void Load()
+    private void ApplySections(IReadOnlyList<GallerySection> loadedSections)
     {
-        var sections = _host.GallerySections(reload: true)
+        var sections = loadedSections
             .Select(sec => new GallerySection { Title = sec.Title, Items = sec.Items.Where(i => !StarterSnippets.IsGalleryDuplicate(i.Shortcut.Name)).ToList() })
             .Where(sec => sec.Items.Count > 0).ToList();
         _libraryNames = _host.Library.All.Select(x => x.Name).ToList();
@@ -266,7 +272,7 @@ public partial class GalleryPage : UserControl, IAppPage
         _lastAddedName = name;
         AddedText.Text = $"Added \"{name}\" to your shortcuts.";
         AddedBar.Visibility = Visibility.Visible;
-        Load();
+        await LoadAsync();
     }
 
     // ---- details sheet ---------------------------------------------------------------------
@@ -349,7 +355,7 @@ public partial class GalleryPage : UserControl, IAppPage
             ? $"Added \"{result.Shortcut.Name}\" to your shortcuts."
             : $"Added \"{result.Shortcut.Name}\" to your shortcuts. You already had one called \"{result.RenamedFrom}\", so this one got a new name.";
         AddedBar.Visibility = Visibility.Visible;
-        Load();   // the card now says Added
+        await LoadAsync();   // the card now says Added
 
         if (withAutomation) await AutomationWizardWindow.ShowAsync(_host, Owner, result.Shortcut.Id);
     }
@@ -415,7 +421,7 @@ public partial class GalleryPage : UserControl, IAppPage
         }
     }
 
-    private void OnRetry(object sender, RoutedEventArgs e) => Load();
+    private async void OnRetry(object sender, RoutedEventArgs e) => await LoadAsync();
 
     private void OnCreate(object sender, RoutedEventArgs e) => _host.EditorLauncher.OpenNew(null);
 
