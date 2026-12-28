@@ -241,7 +241,7 @@ public sealed class JsonSettingsStore : ISettingsStore
         else if (Same(onDisk.Bytes, _seen)) backup = _mainIsGood && BackupMayBeReplaced();
         else KeepForeign(onDisk);
         _write(_paths.SettingsFile, text, backup);
-        _seen = new UTF8Encoding(false).GetBytes(text);
+        _seen = AutomationPortalJson.Utf8NoBom.GetBytes(text);
         // After a damaged, missing or foreign file the backup waits for the save after this one, and only if this one can be read back.
         if (!_mainIsGood) _mainIsGood = StoreFile.ReadText(_paths.SettingsFile, 1).Text == text;
     }
@@ -1201,7 +1201,7 @@ public sealed class ReminderStore : IReminderService, IDisposable
         var healthy = StoreGuard.CheckBeforeWrite(_file, Reminder.CurrentSchemaVersion, expected: _known);
         var text = AutomationPortalJson.Serialize(next, indented: true);
         StoreFile.WriteText(_file, text, backup: healthy);
-        _known = StoreGuard.HashOf(new UTF8Encoding(false).GetBytes(text));
+        _known = StoreGuard.HashOf(AutomationPortalJson.Utf8NoBom.GetBytes(text));
         _items = next;
         _shown.Clear();
     }

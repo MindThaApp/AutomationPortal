@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -6,6 +7,8 @@ namespace AutomationPortal.Core;
 /// <summary>Shared System.Text.Json settings for every Automation Portal file (camelCase, enums as strings, nulls omitted).</summary>
 public static class AutomationPortalJson
 {
+    internal static readonly UTF8Encoding Utf8NoBom = new(false);
+
     public static JsonSerializerOptions Options { get; } = Create(indented: false);
     public static JsonSerializerOptions Indented { get; } = Create(indented: true);
 

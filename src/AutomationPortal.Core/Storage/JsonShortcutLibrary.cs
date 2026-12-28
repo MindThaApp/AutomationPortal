@@ -399,13 +399,13 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
     private static string ReturnedMessage(List<string> lists) =>
         Strings.Get("StoreGuard_ReturnedDifferent") + (lists.Count > 0 ? " " + Strings.Format("StoreGuard_ReturnedLists", string.Join(", ", lists)) : "");
 
-    private static byte[] Bytes(Shortcut s) => new UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(s, indented: true));
+    private static byte[] Bytes(Shortcut s) => AutomationPortalJson.Utf8NoBom.GetBytes(AutomationPortalJson.Serialize(s, indented: true));
 
     /// <summary>Keeps the list in memory next to its file when the one in the file is another one. False when it couldn't.</summary>
     private static bool KeepList<T>(string file, List<T> mine, List<T> theirs, int current, List<string> kept)
     {
         if (mine.Count == 0 || mine.Any(i => VersionOf(i) > current) || Compared(mine) == Compared(theirs)) return true;
-        if (StoreFile.KeepCopy(file, new UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(mine, indented: true)), "before-return") is not { } copy) return false;
+        if (StoreFile.KeepCopy(file, AutomationPortalJson.Utf8NoBom.GetBytes(AutomationPortalJson.Serialize(mine, indented: true)), "before-return") is not { } copy) return false;
         kept.Add("\"" + Path.GetFileName(copy) + "\"");
         return true;
     }
@@ -431,7 +431,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
             _ => (SnippetsFile, AutomationPortalJson.Serialize(SnippetList, indented: true)),
         };
         var r = StoreFile.ReadBytes(file);
-        var copy = r.Status == StoreReadStatus.Unreadable ? null : StoreFile.KeepCopy(file, r.Bytes ?? new UTF8Encoding(false).GetBytes(mine), "replaced");
+        var copy = r.Status == StoreReadStatus.Unreadable ? null : StoreFile.KeepCopy(file, r.Bytes ?? AutomationPortalJson.Utf8NoBom.GetBytes(mine), "replaced");
         if (copy is null) throw new LibraryException(Strings.Format("StoreGuard_ReplacedNotKept", Path.GetFileName(file)));
         return (Path.GetFileName(copy), Strings.Format("StoreGuard_ReplacedKept", Path.GetFileName(file), Path.GetFileName(copy)));
     }
@@ -689,11 +689,11 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
         throw ChangedElsewhere(s.Name);
     }
 
-    private void Write(string path, string text, int version, bool backup, bool createNew = false)
+    private void Write(string path, string text, int version, bool backup, bool createNew = false, byte[]? encodedBytes = null)
     {
         CheckWritable(path);
         var healthy = StoreGuard.CheckBeforeWrite(path, version, expected: _known.GetValueOrDefault(path, ""));
-        var bytes = new UTF8Encoding(false).GetBytes(text);
+        var bytes = encodedBytes ?? AutomationPortalJson.Utf8NoBom.GetBytes(text);
         var hash = Hash(bytes);
         _selfWrites[path] = hash;
         try
@@ -735,15 +735,15 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
     {
         var path = _paths.ShortcutFile(s.Id);
         var text = AutomationPortalJson.Serialize(s, indented: true);
-        if (!_createOnly) KeepPreviousVersion(s.Id, path, text);
-        Write(path, text, Shortcut.CurrentSchemaVersion, backup: false, createNew: _createOnly);
+        var bytes = AutomationPortalJson.Utf8NoBom.GetBytes(text);
+        if (!_createOnly) KeepPreviousVersion(s.Id, path, bytes);
+        Write(path, text, Shortcut.CurrentSchemaVersion, backup: false, createNew: _createOnly, encodedBytes: bytes);
         _fileOf[s.Id] = path;
     }
 
     /// <summary>Keeps the file a save is about to replace (with merge: true) plus any conflicting synced copies (with merge: false) in <see cref="Versions"/>. Never throws: a failure on one copy never stops the others or the save.</summary>
-    private void KeepPreviousVersion(Guid id, string path, string next)
+    private void KeepPreviousVersion(Guid id, string path, byte[] nextBytes)
     {
-        var nextBytes = new UTF8Encoding(false).GetBytes(next);
         var now = DateTimeOffset.Now;
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -821,7 +821,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
         {
             if (!ShortcutMap.TryGetValue(version.ShortcutId, out var current))
                 throw new LibraryException("That shortcut isn't in the library any more, so the version can't be restored. Use \"Open as copy\" instead.");
-            var currentBytes = new UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(current, indented: true));
+            var currentBytes = AutomationPortalJson.Utf8NoBom.GetBytes(AutomationPortalJson.Serialize(current, indented: true));
             try { Versions.Keep(current.Id, currentBytes, DateTimeOffset.Now); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LibraryException)
             {
@@ -890,7 +890,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
                 {
                     damaged = c.Bytes;
                     if (StoreGuard.KeepDamagedCopy(p, c) is null) throw new LibraryException(StoreGuard.MessageFor(c.Problem, mine.Name));
-                    staged.Add((p, RecentlyDeleted.AddContent(new UTF8Encoding(false).GetBytes(AutomationPortalJson.Serialize(mine, indented: true)), Path.GetFileName(p), id, mine.Name, automations, now)));
+                    staged.Add((p, RecentlyDeleted.AddContent(AutomationPortalJson.Utf8NoBom.GetBytes(AutomationPortalJson.Serialize(mine, indented: true)), Path.GetFileName(p), id, mine.Name, automations, now)));
                 }
                 else staged.Add((p, RecentlyDeleted.Add(p, id, NameIn(p), automations, now)));
             }
@@ -946,7 +946,7 @@ public sealed class JsonShortcutLibrary : ShortcutLibraryBase, IShortcutLibrary,
     /// </summary>
     public RestoreResult Restore(DeletedShortcut entry)
     {
-        var text = new UTF8Encoding(false).GetString(RecentlyDeleted.ReadData(entry)).TrimStart('﻿');
+        var text = AutomationPortalJson.Utf8NoBom.GetString(RecentlyDeleted.ReadData(entry)).TrimStart('﻿');
         Shortcut s;
         // A newer version's shortcut that this one can't parse is not damaged.
         if (StoreGuard.Parse(Encoding.UTF8.GetBytes(text), Shortcut.CurrentSchemaVersion, _ => new object()).Problem == SettingsLoadProblem.NewerVersion)

@@ -231,11 +231,13 @@ public sealed class ProTrial
         V = 1, Start = r.StartedUtc.UtcDateTime.ToString("O"), Seen = r.LastSeenUtc.UtcDateTime.ToString("O"), Toast = r.ToastShown, Summary = r.SummaryShown,
     });
 
+    private static readonly JsonSerializerOptions DecodeOptions = new() { PropertyNameCaseInsensitive = true };
+
     private static Record? Decode(string text)
     {
         try
         {
-            var dto = JsonSerializer.Deserialize<Dto>(text, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            var dto = JsonSerializer.Deserialize<Dto>(text, DecodeOptions);
             if (dto is null || dto.V != 1) return null;
             if (!DateTimeOffset.TryParse(dto.Start, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var start)) return null;
             if (!DateTimeOffset.TryParse(dto.Seen, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var seen)) return null;
