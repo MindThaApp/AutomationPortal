@@ -125,8 +125,15 @@ public sealed class TestRootSandboxTests : IDisposable
         outside = Path.Combine(Path.GetTempPath(), "ap-sandbox-outside", Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(outside);
         var link = Path.Combine(_root, "link");
-        var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{link}\" \"{outside}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true };
-        using (var p = System.Diagnostics.Process.Start(psi)!) { p.StandardOutput.ReadToEnd(); p.WaitForExit(); Assert.Equal(0, p.ExitCode); }
+        if (OperatingSystem.IsWindows())
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{link}\" \"{outside}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true };
+            using (var p = System.Diagnostics.Process.Start(psi)!) { p.StandardOutput.ReadToEnd(); p.WaitForExit(); Assert.Equal(0, p.ExitCode); }
+        }
+        else
+        {
+            Directory.CreateSymbolicLink(link, outside);
+        }
         return link;
     }
 

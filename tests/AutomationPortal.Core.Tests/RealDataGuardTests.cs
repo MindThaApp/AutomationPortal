@@ -79,8 +79,20 @@ public sealed class RealDataGuardTests : IDisposable
     [Fact]
     public void A_program_started_by_a_test_inherits_the_guard_and_the_temp_root()
     {
-        var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c echo %{RealDataGuard.EnvVar}%#%AUTOMATIONPORTAL_DATA_ROOT%")
-        { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
+        System.Diagnostics.ProcessStartInfo psi;
+        if (OperatingSystem.IsWindows())
+        {
+            psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c echo %{RealDataGuard.EnvVar}%#%AUTOMATIONPORTAL_DATA_ROOT%");
+        }
+        else
+        {
+            psi = new System.Diagnostics.ProcessStartInfo("/bin/sh");
+            psi.ArgumentList.Add("-c");
+            psi.ArgumentList.Add($"printf '%s#%s\\n' \"${RealDataGuard.EnvVar}\" \"$AUTOMATIONPORTAL_DATA_ROOT\"");
+        }
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true;
         using var p = System.Diagnostics.Process.Start(psi)!;
         var output = p.StandardOutput.ReadToEnd().Trim();
         p.WaitForExit();

@@ -77,9 +77,16 @@ public class PathSafetyTests : IDisposable
     {
         var real = Directory.CreateDirectory(Path.Combine(_root, "real")).FullName;
         var link = Path.Combine(_root, "link");
-        using (var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{link}\" \"{real}\"")
-               { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true }))
+        if (OperatingSystem.IsWindows())
+        {
+            using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{link}\" \"{real}\"")
+                   { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true });
             p!.WaitForExit();
+        }
+        else
+        {
+            Directory.CreateSymbolicLink(link, real);
+        }
         try
         {
             Assert.True(Directory.Exists(link));
@@ -364,10 +371,17 @@ public class PathSafetyTests : IDisposable
         var inner = Path.Combine(real, "inner");
         Directory.CreateDirectory(inner);
         var link = Path.Combine(_root, "linked");
-        var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{real}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true });
-        p!.StandardOutput.ReadToEnd();
-        p.WaitForExit();
-        if (p.ExitCode != 0) return;
+        if (OperatingSystem.IsWindows())
+        {
+            var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{real}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true });
+            p!.StandardOutput.ReadToEnd();
+            p.WaitForExit();
+            if (p.ExitCode != 0) return;
+        }
+        else
+        {
+            Directory.CreateSymbolicLink(link, real);
+        }
         Assert.False(PathSafety.IsLink(real));
         Assert.True(PathSafety.IsLink(link));
         Assert.False(PathSafety.HasLinkBelow(_root, inner));

@@ -18,6 +18,14 @@ public sealed class AtomicFileTests : IDisposable
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CreateHardLink(string newName, string existing, IntPtr security);
 
+    [DllImport("libc", EntryPoint = "link", SetLastError = true)]
+    private static extern int PosixLink(string oldpath, string newpath);
+
+    private static bool MakeHardLink(string newName, string existing) =>
+        OperatingSystem.IsWindows()
+            ? CreateHardLink(newName, existing, IntPtr.Zero)
+            : PosixLink(existing, newName) == 0;
+
     private string[] Names() => Directory.GetFiles(_root).Select(f => Path.GetFileName(f)!).OrderBy(n => n, StringComparer.Ordinal).ToArray();
 
     [Fact]
@@ -80,7 +88,7 @@ public sealed class AtomicFileTests : IDisposable
         File.WriteAllText(Main, "second");
         File.WriteAllText(Backup, "first");
         var old = Path.Combine(_root, "second-name");   // of the same file, so it shows what happens to the old content
-        Assert.True(CreateHardLink(old, Backup, IntPtr.Zero));
+        Assert.True(MakeHardLink(old, Backup));
         StoreFile.Backup(Main);
         Assert.Equal("second", File.ReadAllText(Backup));
         Assert.Equal("first", File.ReadAllText(old));   // another file took its place

@@ -353,9 +353,16 @@ public class RecentlyDeletedTests : IDisposable
     {
         Directory.CreateDirectory(Paths.LibraryFolder);
         var link = Path.Combine(_root, "link-to-library");
-        var mk = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{Paths.LibraryFolder}\"")
-            { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true })!;
-        mk.WaitForExit(10000);
+        if (OperatingSystem.IsWindows())
+        {
+            var mk = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{Paths.LibraryFolder}\"")
+                { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true })!;
+            mk.WaitForExit(10000);
+        }
+        else
+        {
+            Directory.CreateSymbolicLink(link, Paths.LibraryFolder);
+        }
         if (!Directory.Exists(link)) return;
         try
         {
