@@ -571,11 +571,12 @@ public partial class LibraryPage : UserControl, IAppPage
         // A run that changed files reports here while the library is on screen, wherever it was started from (tile, tray,
         // hotkey); when the window is hidden the app shows the same sentence as a notification instead.
         var first = e.State == TileRunState.Succeeded && IsVisible && TakeFirstRunOffer(e);
+        var firstShortcut = first && _tiles.TryGetValue(e.ShortcutId, out var firstVm) ? firstVm.Shortcut : null;
         if (e.State == TileRunState.Succeeded && e.Result is { } done && IsVisible && RunResultText.Reports(e.Source)
             && await Task.Run(() => _host.DescribeRun(done)) is { } bar)
-            ShowRunBar(bar, first ? _tiles[e.ShortcutId].Shortcut : null);
-        else if (first)
-            ShowBar(BarLook.Done, e.ShortcutName, Strings.Get("LibraryPage_ThatWasYourFirst"), null, null, offerHotkey: _tiles[e.ShortcutId].Shortcut);
+            ShowRunBar(bar, firstShortcut);
+        else if (firstShortcut is not null)
+            ShowBar(BarLook.Done, e.ShortcutName, Strings.Get("LibraryPage_ThatWasYourFirst"), null, null, offerHotkey: firstShortcut);
         if (!_tiles.TryGetValue(e.ShortcutId, out var vm)) return;
         vm.State = e.State;
         if (e.State != TileRunState.Running) vm.ProgressText = "";

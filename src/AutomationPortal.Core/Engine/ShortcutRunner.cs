@@ -167,7 +167,7 @@ public sealed class ShortcutRunner : IShortcutRunner
         {
             if (slotTaken) _slots.Release();
             if (!options.KeepTemp) scope.CleanupTemp();
-            try { scope.SealJournal(); } catch { /* the journal must never break a run */ }
+            try { scope.SealJournal(); } catch (Exception ex) { StoreDiagnostics.Report("Couldn't seal the run's file journal.", ex); /* the journal must never break a run */ }
         }
 
         var result = new RunResult
@@ -186,7 +186,7 @@ public sealed class ShortcutRunner : IShortcutRunner
     {
         if (options.RecordHistory && !options.DryRun && options.Preview is null && options.Depth == 0 && options.Source != RunSource.Nested && _services.HistoryOrNull is { } history)
         {
-            try { history.Add(result.ToRecord()); } catch { /* history must never break a run */ }
+            try { history.Add(result.ToRecord()); } catch (Exception ex) { StoreDiagnostics.Report("Couldn't save the run to history.", ex); /* history must never break a run */ }
         }
     }
 

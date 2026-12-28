@@ -395,13 +395,20 @@ public partial class RunHistoryPage : UserControl, IAppPage
 
     private async void OpenAtFailedStep(RunRecord r, StepLog? step)
     {
-        var uid = step?.Uid;
-        var found = _host.EditorLauncher.OpenAtStep(r.ShortcutId, uid);
-        if (found) return;
-        var why = uid is null
-            ? Strings.Get("RunHistoryPage_ThisRunDidntRecord")
-            : Strings.Get("RunHistoryPage_TheShortcutHasChanged");
-        await Prompts.MessageAsync(Window.GetWindow(this), "Couldn't select the step", why);
+        try
+        {
+            var uid = step?.Uid;
+            var found = _host.EditorLauncher.OpenAtStep(r.ShortcutId, uid);
+            if (found) return;
+            var why = uid is null
+                ? Strings.Get("RunHistoryPage_ThisRunDidntRecord")
+                : Strings.Get("RunHistoryPage_TheShortcutHasChanged");
+            await Prompts.MessageAsync(Window.GetWindow(this), "Couldn't select the step", why);
+        }
+        catch (Exception ex)
+        {
+            AppLog.Write("Open at failed step failed: " + ex.Message);
+        }
     }
 
     private void CopyDetails(RunRecord r)
