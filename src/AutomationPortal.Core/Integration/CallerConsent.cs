@@ -229,6 +229,7 @@ public sealed class CallerConsent
     {
         callerId = "";
         shortcutId = Guid.Empty;
+        if (string.IsNullOrEmpty(key)) return false;
         var slash = key.IndexOf('/');
         if (slash <= 0 || !Guid.TryParse(key[(slash + 1)..], out shortcutId)) return false;
         callerId = key[..slash];
