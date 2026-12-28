@@ -299,7 +299,7 @@ Type a short code (for example `;sig`) anywhere and Automation Portal swaps it f
 
 ### Where it is
 
-Sidebar > **Snippets** (Ctrl+4).
+Sidebar > **Snippets** (Ctrl+3).
 
 ### How to use it
 
@@ -326,7 +326,7 @@ Snippets have no limit by plan. The plan limits in the app apply to shortcuts an
 
 ### Data
 
-Snippets are stored with your library, in a file named `snippets.json` in the library folder (by default `%APPDATA%\Automation Portal\Library`).
+Snippets are stored with your library, in a file named `snippets.json` in the library folder (see [Where your data lives](#21-where-your-data-lives-backup-and-removal)).
 
 ## 11. The macro recorder
 
@@ -359,7 +359,7 @@ Ready-made shortcuts. Add the ones you like, then make them your own.
 
 ### Where it is
 
-Sidebar > **Gallery** (Ctrl+5).
+Sidebar > **Gallery** (Ctrl+4).
 
 ### How to use it
 
@@ -557,7 +557,7 @@ Open with Ctrl+, or the sidebar. Use **Search settings** (Ctrl+F) at the top to 
 | Setting | Default |
 |---|---|
 | **Start with Windows** (opens quietly in the tray when you sign in) | Off |
-| **Copilot key opens Quick Run** (Store / packaged builds) | Off |
+| **Copilot key opens Quick Run** (Store / packaged builds) | On |
 | **Keep running in the tray** | On |
 | **Where I am**: City, Latitude, Longitude, **Use my current location**, **Enter coordinates instead** | Empty (Windows works it out) |
 | **Automation Portal Plus and Pro** (plan status, free trial, upgrades, **Restore purchases**) | Free |
@@ -595,7 +595,7 @@ See [AI steps](#14-ai-steps). **Model level**: Fast, Smart, Best (default Best).
 
 ### Privacy
 
-**Send crash reports** (on by default), with **What's sent**. **Share shortcuts with other Portal apps** (on by default). **Remove Automation Portal links** / **Remove links and data** (with **Restore links** when removed). See [Privacy](#22-privacy).
+**Send crash reports** (on by default), with **What's sent**. **Share shortcuts with other Portal apps** (off by default). **Remove Automation Portal links** / **Remove links and data** (with **Restore links** when removed). See [Privacy](#22-privacy).
 
 ### About
 
