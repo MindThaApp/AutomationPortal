@@ -96,6 +96,56 @@ public class ParserHostileInputTests
     }
 
     [Fact]
+    public void ShortcutPackage_OpensLargeShortcutOver4MillionChars()
+    {
+        var large = new Shortcut
+        {
+            Name = "Large Shortcut",
+            Description = new string('x', 5 * 1024 * 1024),
+        };
+        var json = ShortcutPackage.Serialize(large);
+        Assert.True(json.Length > 4 * 1024 * 1024);
+
+        var parsed = ShortcutPackage.Parse(json);
+        Assert.Equal("Large Shortcut", parsed.Name);
+        Assert.Equal(5 * 1024 * 1024, parsed.Description?.Length);
+
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var loaded = ShortcutPackage.Load(stream);
+        Assert.Equal("Large Shortcut", loaded.Name);
+    }
+
+    [Fact]
+    public void LibraryBackup_ReadShortcutsDetailed_ReportsSkippedEntriesInsteadOfSwallowing()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "ap-backup-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var zipPath = Path.Combine(dir, "backup.zip");
+            var good = new Shortcut { Name = "Good One" };
+            using (var zip = System.IO.Compression.ZipFile.Open(zipPath, System.IO.Compression.ZipArchiveMode.Create))
+            {
+                using (var w = new StreamWriter(zip.CreateEntry(LibraryBackup.ImportEntryFolder + "/Good One.autoportal").Open(), new UTF8Encoding(false)))
+                    w.Write(ShortcutPackage.Serialize(good));
+                using (var w = new StreamWriter(zip.CreateEntry(LibraryBackup.ImportEntryFolder + "/Damaged.autoportal").Open(), new UTF8Encoding(false)))
+                    w.Write("{not valid json");
+            }
+
+            var result = LibraryBackup.ReadShortcutsDetailed(zipPath);
+            Assert.Single(result.Shortcuts);
+            Assert.Equal("Good One", result.Shortcuts[0].Name);
+            var skipped = Assert.Single(result.Skipped);
+            Assert.Equal("Damaged.autoportal", skipped.EntryName);
+            Assert.False(string.IsNullOrWhiteSpace(skipped.Reason));
+        }
+        finally
+        {
+            try { Directory.Delete(dir, recursive: true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
     public void ShortcutPackage_RejectsTruncatedAndMalformedJson()
     {
         Assert.Throws<LibraryException>(() => ShortcutPackage.Parse("{\"format\":\"autoportal.shortcut\",\"version\":1,\"shortcut\":{"));

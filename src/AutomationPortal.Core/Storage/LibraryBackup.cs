@@ -98,10 +98,17 @@ public static class LibraryBackup
     /// The shortcuts in a backup zip, read from its "Shortcuts to import" folder. Only reads the zip; adding them to the library is
     /// done with <c>Import</c>, which gives each one a new id and a free name, so nothing in the library is replaced.
     /// </summary>
-    public static IReadOnlyList<Shortcut> ReadShortcuts(string zipPath)
+    public static IReadOnlyList<Shortcut> ReadShortcuts(string zipPath) => ReadShortcutsDetailed(zipPath).Shortcuts;
+
+    /// <summary>
+    /// Reads the shortcuts in a backup zip and also reports any shortcut entries that could not be opened (for example, damaged or oversized)
+    /// so a restore never skips a shortcut silently.
+    /// </summary>
+    public static BackupReadResult ReadShortcutsDetailed(string zipPath)
     {
-        const long MaxEntryBytes = 8 * 1024 * 1024;
+        const long MaxEntryBytes = 64L * 1024 * 1024;
         var found = new List<Shortcut>();
+        var skipped = new List<SkippedBackupEntry>();
         try
         {
             using var fs = new FileStream(zipPath, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -109,20 +116,28 @@ public static class LibraryBackup
             foreach (var entry in zip.Entries.OrderBy(e => e.FullName, StringComparer.OrdinalIgnoreCase))
             {
                 if (!entry.FullName.StartsWith(ImportEntryFolder + "/", StringComparison.Ordinal)) continue;
-                if (!ShortcutPackage.HasPackageExtension(entry.Name) || entry.Length > MaxEntryBytes) continue;
+                if (!ShortcutPackage.HasPackageExtension(entry.Name)) continue;
+                if (entry.Length > MaxEntryBytes)
+                {
+                    skipped.Add(new SkippedBackupEntry(entry.Name, "This shortcut file is too large to open."));
+                    continue;
+                }
                 try
                 {
                     using var reader = new StreamReader(entry.Open(), new System.Text.UTF8Encoding(false));
                     found.Add(ShortcutPackage.Parse(reader.ReadToEnd().TrimStart('﻿')));
                 }
-                catch (LibraryException) { }   // one damaged file doesn't hide the rest
+                catch (LibraryException ex)
+                {
+                    skipped.Add(new SkippedBackupEntry(entry.Name, ex.Message));
+                }
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
             throw new LibraryException("Couldn't read that backup. Check it is an Automation Portal backup zip and isn't open in another program.", ex);
         }
-        return found;
+        return new BackupReadResult(found, skipped);
     }
 
     private static bool IsInside(string path, string folder) =>
@@ -157,3 +172,9 @@ public static class LibraryBackup
         return n.Length > 80 ? n[..80] : n;
     }
 }
+
+/// <summary>A shortcut entry in a backup zip that could not be opened.</summary>
+public sealed record SkippedBackupEntry(string EntryName, string Reason);
+
+/// <summary>Result of reading shortcuts from a backup zip, including any entries that had to be skipped.</summary>
+public sealed record BackupReadResult(IReadOnlyList<Shortcut> Shortcuts, IReadOnlyList<SkippedBackupEntry> Skipped);
