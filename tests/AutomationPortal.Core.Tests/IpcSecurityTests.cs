@@ -269,7 +269,38 @@ public sealed class IpcSecurityTests
         {
             var text = File.ReadAllText(file);
             Assert.Contains("name=\"App_AutomationPortalOtherSession\"", text, StringComparison.Ordinal);
+            Assert.Contains("name=\"App_AutomationPortalLaunchRefused\"", text, StringComparison.Ordinal);
         }
+    }
+
+    [Fact]
+    public void LaunchHandoff_NoticeResourceKey_ReturnsLocalizedKeyForEveryFailure()
+    {
+        Assert.Equal("App_AutomationPortalOtherSession", LaunchHandoff.NoticeResourceKey(LaunchForwardStatus.RefusedOtherSession));
+        Assert.Equal("App_AutomationPortalLaunchRefused", LaunchHandoff.NoticeResourceKey(LaunchForwardStatus.Refused));
+        Assert.Equal("App_AutomationPortalIsAlready", LaunchHandoff.NoticeResourceKey(LaunchForwardStatus.NoServer));
+    }
+
+    [Fact]
+    public void LaunchHandoff_RunCliLaunch_TokenPath_KeepsConsoleAttachedWhenRefused()
+    {
+        var calls = 0;
+        var freedConsole = false;
+        var stderr = new StringWriter();
+        var exit = LaunchHandoff.RunCliLaunch(
+            ["--run", "Tidy", "--token", "abc"],
+            forward: () => ++calls == 1
+                ? new LaunchForwardResult(LaunchForwardStatus.NoServer, CliExit.Problem)
+                : new LaunchForwardResult(LaunchForwardStatus.RefusedOtherSession, CliExit.Problem, LaunchHandoff.OtherSessionMessage),
+            startApp: _ => true,
+            freeConsole: () => freedConsole = true,
+            error: stderr,
+            waitTimeout: TimeSpan.FromSeconds(5),
+            sleep: _ => { });
+
+        Assert.Equal(CliExit.Problem, exit);
+        Assert.False(freedConsole);
+        Assert.Contains(LaunchHandoff.OtherSessionMessage, stderr.ToString(), StringComparison.Ordinal);
     }
 
     private static string FindRepoRoot()

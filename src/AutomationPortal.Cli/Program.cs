@@ -403,41 +403,32 @@ public static class Program
         // The app checks a --run token against the program that started ap.exe, so ap.exe says which program that was.
         var parent = PipeClients.ParentImageOf(Environment.ProcessId);
         var pipe = InstanceNames.ForThisInstall(dataRoot);
-        var first = Forward(pipe, args, parent);
-        if (first.Status == LaunchForwardStatus.Delivered) { FreeConsole(); return CliExit.Ok; }
-        if (first.Status is LaunchForwardStatus.RefusedOtherSession or LaunchForwardStatus.Refused)
-        {
-            Console.Error.WriteLine(string.IsNullOrWhiteSpace(first.Message) ? "Automation Portal refused the launch request." : first.Message);
-            return first.ExitCode == CliExit.Ok ? CliExit.Problem : first.ExitCode;
-        }
-
-        FreeConsole();
-        var app = Path.Combine(AppContext.BaseDirectory, "AutomationPortal.exe");
-        if (!File.Exists(app)) return CliExit.Problem;
-        var start = new ProcessStartInfo(app) { UseShellExecute = false };
-        if (args.Any(a => a.Equals("--token", StringComparison.OrdinalIgnoreCase)))
-        {
-            // Started by ap.exe, the app would see ap.exe as its parent; start it in the background and hand the command line over instead.
-            start.ArgumentList.Add("--background");
-            if (!string.IsNullOrWhiteSpace(dataRoot)) { start.ArgumentList.Add("--data-root"); start.ArgumentList.Add(dataRoot); }
-            Process.Start(start)?.Dispose();
-            var until = DateTime.UtcNow + AppStartTimeout;
-            while (DateTime.UtcNow < until)
+        return LaunchHandoff.RunCliLaunch(
+            args,
+            forward: () => Forward(pipe, args, parent),
+            startApp: background =>
             {
-                var next = Forward(pipe, args, parent);
-                if (next.Status == LaunchForwardStatus.Delivered) return CliExit.Ok;
-                if (next.Status is LaunchForwardStatus.RefusedOtherSession or LaunchForwardStatus.Refused)
+                var app = Path.Combine(AppContext.BaseDirectory, "AutomationPortal.exe");
+                if (!File.Exists(app)) return false;
+                var start = new ProcessStartInfo(app) { UseShellExecute = false };
+                if (background)
                 {
-                    Console.Error.WriteLine(string.IsNullOrWhiteSpace(next.Message) ? "Automation Portal refused the launch request." : next.Message);
-                    return next.ExitCode == CliExit.Ok ? CliExit.Problem : next.ExitCode;
+                    // Started by ap.exe, the app would see ap.exe as its parent; start it in the background and hand the command line over instead.
+                    start.ArgumentList.Add("--background");
+                    if (!string.IsNullOrWhiteSpace(dataRoot)) { start.ArgumentList.Add("--data-root"); start.ArgumentList.Add(dataRoot); }
+                    Process.Start(start)?.Dispose();
                 }
-                Thread.Sleep(200);
-            }
-            return CliExit.Problem;
-        }
-        foreach (var a in args) start.ArgumentList.Add(a);
-        Process.Start(start);
-        return CliExit.Ok;
+                else
+                {
+                    foreach (var a in args) start.ArgumentList.Add(a);
+                    Process.Start(start);
+                }
+                return true;
+            },
+            freeConsole: () => FreeConsole(),
+            error: Console.Error,
+            waitTimeout: AppStartTimeout,
+            sleep: Thread.Sleep);
     }
 
     private static LaunchForwardResult Forward(string pipeName, string[] args, string? parentImage) =>

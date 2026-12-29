@@ -3921,4 +3921,5 @@
     <value>导出</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal 已在此电脑的另一个 Windows 会话中运行。请切换到该会话以使用它，或先在那里将其关闭。</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal 无法接受此启动请求。请直接打开 Automation Portal 或重试。</value></data>
 </root>

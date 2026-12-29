@@ -1659,4 +1659,5 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
     <value>Export</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal is already running in another Windows session on this PC. Switch to that session to use it, or close it there first.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal could not accept this launch request. Open Automation Portal directly or try again.</value></data>
 </root>

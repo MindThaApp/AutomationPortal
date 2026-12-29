@@ -3921,4 +3921,5 @@
     <value>एक्सपोर्ट करें</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal इस PC पर किसी अन्य Windows सत्र में पहले से चल रहा है। इसका उपयोग करने के लिए उस सत्र में स्विच करें, या पहले इसे वहाँ बंद करें।</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal इस लॉन्च अनुरोध को स्वीकार नहीं कर सका। Automation Portal को सीधे खोलें या पुनः प्रयास करें।</value></data>
 </root>

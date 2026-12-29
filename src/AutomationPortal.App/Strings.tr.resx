@@ -3921,4 +3921,5 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
     <value>Dışa aktar</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal bu bilgisayardaki başka bir Windows oturumunda zaten çalışıyor. Kullanmak için o oturuma geçin veya önce orada kapatın.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal bu başlatma isteğini kabul edemedi. Automation Portal'ı doğrudan açın veya yeniden deneyin.</value></data>
 </root>

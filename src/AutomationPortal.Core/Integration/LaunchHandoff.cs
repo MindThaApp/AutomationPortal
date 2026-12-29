@@ -79,4 +79,53 @@ public static class LaunchHandoff
             return false;
         }
     }
+
+    public static string NoticeResourceKey(LaunchForwardStatus status) => status switch
+    {
+        LaunchForwardStatus.RefusedOtherSession => "App_AutomationPortalOtherSession",
+        LaunchForwardStatus.Refused => "App_AutomationPortalLaunchRefused",
+        _ => "App_AutomationPortalIsAlready",
+    };
+
+    public static int RunCliLaunch(
+        string[] args,
+        Func<LaunchForwardResult> forward,
+        Func<bool, bool> startApp,
+        Action freeConsole,
+        TextWriter error,
+        TimeSpan waitTimeout,
+        Action<TimeSpan> sleep,
+        Func<DateTime>? utcNow = null)
+    {
+        var clock = utcNow ?? (() => DateTime.UtcNow);
+        var first = forward();
+        if (first.Status == LaunchForwardStatus.Delivered) { freeConsole(); return CliExit.Ok; }
+        if (first.Status is LaunchForwardStatus.RefusedOtherSession or LaunchForwardStatus.Refused)
+        {
+            error.WriteLine(string.IsNullOrWhiteSpace(first.Message) ? "Automation Portal refused the launch request." : first.Message);
+            return first.ExitCode == CliExit.Ok ? CliExit.Problem : first.ExitCode;
+        }
+
+        var hasToken = args.Any(a => a.Equals("--token", StringComparison.OrdinalIgnoreCase));
+        if (!hasToken)
+        {
+            freeConsole();
+            return startApp(false) ? CliExit.Ok : CliExit.Problem;
+        }
+
+        if (!startApp(true)) return CliExit.Problem;
+        var until = clock() + waitTimeout;
+        while (clock() < until)
+        {
+            var next = forward();
+            if (next.Status == LaunchForwardStatus.Delivered) { freeConsole(); return CliExit.Ok; }
+            if (next.Status is LaunchForwardStatus.RefusedOtherSession or LaunchForwardStatus.Refused)
+            {
+                error.WriteLine(string.IsNullOrWhiteSpace(next.Message) ? "Automation Portal refused the launch request." : next.Message);
+                return next.ExitCode == CliExit.Ok ? CliExit.Problem : next.ExitCode;
+            }
+            sleep(TimeSpan.FromMilliseconds(200));
+        }
+        return CliExit.Problem;
+    }
 }

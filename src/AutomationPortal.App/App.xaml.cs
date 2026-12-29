@@ -59,13 +59,15 @@ public partial class App : Application
             var forwarded = instance.Forward(args);
             if (forwarded.Status != LaunchForwardStatus.Delivered)
             {
-                var notice = forwarded.Status switch
+                var notice = Strings.Get(LaunchHandoff.NoticeResourceKey(forwarded.Status));
+                var dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), Ui.SelectableText(notice), Strings.Get("Trial_Ok"), null, width: 440)
                 {
-                    LaunchForwardStatus.RefusedOtherSession => Strings.Get("App_AutomationPortalOtherSession"),
-                    LaunchForwardStatus.Refused when !string.IsNullOrWhiteSpace(forwarded.Message) => forwarded.Message,
-                    _ => Strings.Get("App_AutomationPortalIsAlready"),
+                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                    Topmost = true,
+                    ShowInTaskbar = true,
                 };
-                new FlowDialog(Strings.Get("App_AutomationPortal"), Ui.SelectableText(notice), Strings.Get("Trial_Ok"), null, width: 440).ShowDialog();
+                dlg.Loaded += (_, _) => WindowPlacement.BringToFront(dlg);
+                dlg.ShowDialog();
             }
             instance.Dispose();
             Shutdown(forwarded.Status == LaunchForwardStatus.Delivered ? 0 : 1);

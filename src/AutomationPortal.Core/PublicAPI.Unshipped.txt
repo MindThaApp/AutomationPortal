@@ -615,3 +615,5 @@ static AutomationPortal.Core.LaunchHandoff.ForwardAsync(string pipeName, string[
 static AutomationPortal.Core.LaunchHandoff.IsOtherSessionRefusal(AutomationPortal.Core.PipeResponse reply) -> bool
 static AutomationPortal.Core.LaunchHandoff.TryStartPipeServer(System.Action startServer, System.Action<System.Exception> logError = null) -> bool
 static AutomationPortal.Core.LaunchHandoff.ValidateLaunchRequest(AutomationPortal.Core.PipeRequest request, string appFolder, System.Func<int, string> imagePathOf = null) -> AutomationPortal.Core.PipeResponse
+static AutomationPortal.Core.LaunchHandoff.NoticeResourceKey(AutomationPortal.Core.LaunchForwardStatus status) -> string
+static AutomationPortal.Core.LaunchHandoff.RunCliLaunch(string[] args, System.Func<AutomationPortal.Core.LaunchForwardResult> forward, System.Func<bool, bool> startApp, System.Action freeConsole, System.IO.TextWriter error, System.TimeSpan waitTimeout, System.Action<System.TimeSpan> sleep, System.Func<System.DateTime> utcNow = null) -> int

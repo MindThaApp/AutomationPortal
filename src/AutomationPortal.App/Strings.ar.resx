@@ -3921,4 +3921,5 @@
     <value>تصدير</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>تطبيق Automation Portal قيد التشغيل بالفعل في جلسة Windows أخرى على هذا الكمبيوتر. بدّل إلى تلك الجلسة لاستخدامه، أو أغلقه هناك أولاً.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>تعذر على Automation Portal قبول طلب التشغيل هذا. افتح Automation Portal مباشرة أو حاول مرة أخرى.</value></data>
 </root>

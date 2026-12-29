@@ -3921,4 +3921,5 @@ Automation Portal は再起動します。オートメーションは、「オ�
     <value>エクスポート</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal はこの PC の別の Windows セッションですでに実行されています。使用するにはそのセッションに切り替えるか、そちらで先に閉じてください。</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal はこの起動要求を受け入れられませんでした。Automation Portal を直接開くか、もう一度お試しください。</value></data>
 </root>

@@ -3921,4 +3921,5 @@ Om den fortfarande synkroniseras avbryter du och väntar tills det är klart. Om
     <value>Exportera</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal körs redan i en annan Windows-session på den här datorn. Växla till den sessionen för att använda det eller stäng det där först.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal kunde inte ta emot den här startbegäran. Öppna Automation Portal direkt eller försök igen.</value></data>
 </root>

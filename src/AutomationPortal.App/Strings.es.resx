@@ -3921,4 +3921,5 @@ Si aún se está sincronizando, cancela y espera a que termine. Si no tenías ac
     <value>Exportar</value>
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal ya se está ejecutando en otra sesión de Windows en este equipo. Cambia a esa sesión para usarlo o ciérralo allí primero.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal no pudo aceptar esta solicitud de inicio. Abre Automation Portal directamente o inténtalo de nuevo.</value></data>
 </root>
