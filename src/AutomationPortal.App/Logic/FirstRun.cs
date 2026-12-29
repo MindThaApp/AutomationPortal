@@ -105,13 +105,14 @@ public static class ConnectedApps
             _ => PrerequisiteStatus.ComingSoon,
         };
 
+        bool canOpen = hasOpen && !(status == SiblingStatus.ControlOff && string.Equals(appName, "Power Plan Manager", StringComparison.OrdinalIgnoreCase));
         var eval = PrerequisiteState.Evaluate(
             prereq,
             detail: blurb,
             fixDetail: FixText(status, appName),
             canInstall: hasStoreLink,
-            canOpen: hasOpen,
-            canOpenSettings: hasOpen,
+            canOpen: canOpen,
+            canOpenSettings: canOpen,
             canRetry: status == SiblingStatus.NotAnswering && !hasOpen);
 
         var statusLine = PrerequisiteState.BuildStatusLine(prereq, StatusText(status), blurb, FixText(status, appName));
