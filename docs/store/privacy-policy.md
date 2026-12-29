@@ -9,7 +9,7 @@ This policy explains what information the app uses, where that information goes,
 
 - **Your shortcuts, automations, snippets and run history stay on your PC.** We don't run any servers that receive them.
 - **No accounts, no ads, no analytics, no tracking.** The app sends no usage data or identifiers to us. **Crash reports are on by default and can be turned off at any time** (see "Crash reports" below).
-- The app only connects to the internet when **a shortcut you run, or an automation you set up, uses an online action**,
+- Aside from opt-out crash reports (above) and Microsoft Store licensing and update checks on packaged Store builds, the app only connects to the internet when **a shortcut you run, or an automation you set up, uses an online action**,
   for example getting the weather or opening a web page. It connects only to the service that action needs.
 - Anything sensitive the app works with (keystrokes, clipboard, location, microphone, files) is used **only to carry
   out what you asked it to do** and is processed on your PC.
@@ -75,7 +75,7 @@ and the Windows version. It goes to Sentry (sentry.io), hosted in Germany. No IP
 **What is never sent:** your shortcuts and automations (their contents or names), step settings, files and file names, folder paths (which would
 contain your Windows user name), text you typed, clipboard contents, your Windows user name, account names, PC name, e-mail addresses, web addresses,
 keys and tokens. Before anything leaves your PC, the app removes these from the error message and from every other field of the report, and drops
-the report if it can't be sure. The app never sends crash reports when it runs with a custom data folder.
+the report if it can't be sure. The app never sends crash reports when run with an explicit data root, in a shell sandbox, or with the opt-out environment variable set (a portable run with the marker file beside the executable is treated as a normal session and is not blocked).
 ## Shortcuts you import or share
 
 Exported `.autoportal` files contain only the shortcut itself (its actions and settings), never your run history,
