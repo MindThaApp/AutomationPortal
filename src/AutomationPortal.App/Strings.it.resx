@@ -3920,4 +3920,5 @@ Se è ancora in sincronizzazione, annulla e attendi che finisca. Se non avevi sc
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>Esporta</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal è già in esecuzione in un'altra sessione di Windows su questo PC. Passa a quella sessione per usarlo oppure chiudilo prima lì.</value></data>
 </root>

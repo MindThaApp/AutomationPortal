@@ -37,23 +37,19 @@ public sealed class InstanceCoordinator : IDisposable
         }
     }
 
-    /// <summary>Hands this launch's arguments to the running copy (waits up to 10 seconds for it to come up). False when nobody answered.</summary>
-    public bool Forward(string[] args) => ForwardAsync(Name, args, TimeSpan.FromSeconds(10)).GetAwaiter().GetResult();
+    /// <summary>Hands this launch's arguments to the running copy (waits up to 10 seconds for it to come up).</summary>
+    public LaunchForwardResult Forward(string[] args) => ForwardAsync(Name, args, TimeSpan.FromSeconds(10)).GetAwaiter().GetResult();
 
     /// <summary>Also sends the program that started this copy, so a --run token can be checked against Explorer.</summary>
-    public static async Task<bool> ForwardAsync(string name, string[] args, TimeSpan patience)
+    public static async Task<LaunchForwardResult> ForwardAsync(string name, string[] args, TimeSpan patience)
     {
         var until = DateTime.UtcNow + patience;
         var parent = PipeClients.ParentImageOf(Environment.ProcessId);
         while (true)
         {
-            try
-            {
-                var reply = await PipeClient.TrySendAsync(name, new PipeRequest { Kind = "launch", Args = args, ParentImage = parent }, TimeSpan.FromMilliseconds(500), requireSameSession: true).ConfigureAwait(false);
-                if (reply is not null) return reply.ExitCode == CliExit.Ok;
-            }
-            catch (IOException) { }
-            if (DateTime.UtcNow >= until) return false;
+            var result = await LaunchHandoff.ForwardAsync(name, args, parent, TimeSpan.FromMilliseconds(500)).ConfigureAwait(false);
+            if (result.Status != LaunchForwardStatus.NoServer) return result;
+            if (DateTime.UtcNow >= until) return result;
             await Task.Delay(200).ConfigureAwait(false);
         }
     }

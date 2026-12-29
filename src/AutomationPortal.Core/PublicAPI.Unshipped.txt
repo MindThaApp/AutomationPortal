@@ -587,3 +587,31 @@ AutomationPortal.Core.PipeRequest.IsSameSession.set -> void
 static AutomationPortal.Core.PipeClients.IsLocalClient(System.IO.Pipes.NamedPipeServerStream pipe) -> bool
 static AutomationPortal.Core.PipeClients.IsServerSameSession(System.IO.Pipes.NamedPipeClientStream pipe) -> bool
 static AutomationPortal.Core.PipeClient.TrySendAsync(string pipeName, AutomationPortal.Core.PipeRequest request, System.TimeSpan connectTimeout, bool requireSameSession, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AutomationPortal.Core.PipeResponse>
+AutomationPortal.Core.LaunchForwardResult
+AutomationPortal.Core.LaunchForwardResult.<Clone>$() -> AutomationPortal.Core.LaunchForwardResult
+AutomationPortal.Core.LaunchForwardResult.Deconstruct(out AutomationPortal.Core.LaunchForwardStatus Status, out int ExitCode, out string Message) -> void
+AutomationPortal.Core.LaunchForwardResult.Equals(AutomationPortal.Core.LaunchForwardResult other) -> bool
+AutomationPortal.Core.LaunchForwardResult.ExitCode.get -> int
+AutomationPortal.Core.LaunchForwardResult.ExitCode.init -> void
+AutomationPortal.Core.LaunchForwardResult.LaunchForwardResult(AutomationPortal.Core.LaunchForwardStatus Status, int ExitCode, string Message = null) -> void
+AutomationPortal.Core.LaunchForwardResult.Message.get -> string
+AutomationPortal.Core.LaunchForwardResult.Message.init -> void
+AutomationPortal.Core.LaunchForwardResult.Status.get -> AutomationPortal.Core.LaunchForwardStatus
+AutomationPortal.Core.LaunchForwardResult.Status.init -> void
+AutomationPortal.Core.LaunchForwardStatus
+AutomationPortal.Core.LaunchForwardStatus.Delivered = 0 -> AutomationPortal.Core.LaunchForwardStatus
+AutomationPortal.Core.LaunchForwardStatus.NoServer = 1 -> AutomationPortal.Core.LaunchForwardStatus
+AutomationPortal.Core.LaunchForwardStatus.Refused = 3 -> AutomationPortal.Core.LaunchForwardStatus
+AutomationPortal.Core.LaunchForwardStatus.RefusedOtherSession = 2 -> AutomationPortal.Core.LaunchForwardStatus
+AutomationPortal.Core.LaunchHandoff
+const AutomationPortal.Core.LaunchHandoff.OtherSessionMessage = "Automation Portal is already running in another Windows session." -> string
+override AutomationPortal.Core.LaunchForwardResult.Equals(object obj) -> bool
+override AutomationPortal.Core.LaunchForwardResult.GetHashCode() -> int
+override AutomationPortal.Core.LaunchForwardResult.ToString() -> string
+static AutomationPortal.Core.LaunchForwardResult.operator !=(AutomationPortal.Core.LaunchForwardResult left, AutomationPortal.Core.LaunchForwardResult right) -> bool
+static AutomationPortal.Core.LaunchForwardResult.operator ==(AutomationPortal.Core.LaunchForwardResult left, AutomationPortal.Core.LaunchForwardResult right) -> bool
+static AutomationPortal.Core.LaunchHandoff.EvaluateReply(AutomationPortal.Core.PipeResponse reply) -> AutomationPortal.Core.LaunchForwardResult
+static AutomationPortal.Core.LaunchHandoff.ForwardAsync(string pipeName, string[] args, string parentImage, System.TimeSpan connectTimeout, System.Func<string, AutomationPortal.Core.PipeRequest, System.TimeSpan, bool, System.Threading.CancellationToken, System.Threading.Tasks.Task<AutomationPortal.Core.PipeResponse>> sendAsync = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AutomationPortal.Core.LaunchForwardResult>
+static AutomationPortal.Core.LaunchHandoff.IsOtherSessionRefusal(AutomationPortal.Core.PipeResponse reply) -> bool
+static AutomationPortal.Core.LaunchHandoff.TryStartPipeServer(System.Action startServer, System.Action<System.Exception> logError = null) -> bool
+static AutomationPortal.Core.LaunchHandoff.ValidateLaunchRequest(AutomationPortal.Core.PipeRequest request, string appFolder, System.Func<int, string> imagePathOf = null) -> AutomationPortal.Core.PipeResponse

@@ -473,7 +473,7 @@ public static class PipeClient
         catch (TimeoutException) { return null; }
 
         if (requireSameSession && !(isServerSameSession ?? PipeClients.IsServerSameSession)(client))
-            return PipeResponse.Error(CliExit.Problem, "Automation Portal is already running in another Windows session.");
+            return PipeResponse.Error(CliExit.Problem, LaunchHandoff.OtherSessionMessage);
 
         var bytes = PipeJson.Utf8.GetBytes(JsonSerializer.Serialize(request, PipeJson.Options) + "\n");
         // The app stops reading at the limit, which would leave this side stuck mid-write and never seeing its answer.

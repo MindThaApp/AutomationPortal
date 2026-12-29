@@ -3920,4 +3920,5 @@ Nếu nó vẫn đang đồng bộ, hãy hủy và chờ đến khi xong. Nếu 
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>Xuất</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal đã đang chạy trong một phiên Windows khác trên máy tính này. Hãy chuyển sang phiên đó để sử dụng hoặc đóng ứng dụng ở đó trước.</value></data>
 </root>

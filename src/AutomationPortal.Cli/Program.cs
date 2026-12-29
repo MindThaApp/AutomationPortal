@@ -400,12 +400,18 @@ public static class Program
     /// </summary>
     private static int Launch(string[] args, string? dataRoot)
     {
-        FreeConsole();
         // The app checks a --run token against the program that started ap.exe, so ap.exe says which program that was.
         var parent = PipeClients.ParentImageOf(Environment.ProcessId);
         var pipe = InstanceNames.ForThisInstall(dataRoot);
-        if (Forward(pipe, args, parent)) return CliExit.Ok;
+        var first = Forward(pipe, args, parent);
+        if (first.Status == LaunchForwardStatus.Delivered) { FreeConsole(); return CliExit.Ok; }
+        if (first.Status is LaunchForwardStatus.RefusedOtherSession or LaunchForwardStatus.Refused)
+        {
+            Console.Error.WriteLine(string.IsNullOrWhiteSpace(first.Message) ? "Automation Portal refused the launch request." : first.Message);
+            return first.ExitCode == CliExit.Ok ? CliExit.Problem : first.ExitCode;
+        }
 
+        FreeConsole();
         var app = Path.Combine(AppContext.BaseDirectory, "AutomationPortal.exe");
         if (!File.Exists(app)) return CliExit.Problem;
         var start = new ProcessStartInfo(app) { UseShellExecute = false };
@@ -418,7 +424,13 @@ public static class Program
             var until = DateTime.UtcNow + AppStartTimeout;
             while (DateTime.UtcNow < until)
             {
-                if (Forward(pipe, args, parent)) return CliExit.Ok;
+                var next = Forward(pipe, args, parent);
+                if (next.Status == LaunchForwardStatus.Delivered) return CliExit.Ok;
+                if (next.Status is LaunchForwardStatus.RefusedOtherSession or LaunchForwardStatus.Refused)
+                {
+                    Console.Error.WriteLine(string.IsNullOrWhiteSpace(next.Message) ? "Automation Portal refused the launch request." : next.Message);
+                    return next.ExitCode == CliExit.Ok ? CliExit.Problem : next.ExitCode;
+                }
                 Thread.Sleep(200);
             }
             return CliExit.Problem;
@@ -428,11 +440,8 @@ public static class Program
         return CliExit.Ok;
     }
 
-    private static bool Forward(string pipeName, string[] args, string? parentImage)
-    {
-        try { return PipeClient.TrySendAsync(pipeName, new PipeRequest { Kind = "launch", Args = args, ParentImage = parentImage }, TimeSpan.FromMilliseconds(500)).GetAwaiter().GetResult() is not null; }
-        catch (IOException) { return false; }
-    }
+    private static LaunchForwardResult Forward(string pipeName, string[] args, string? parentImage) =>
+        LaunchHandoff.ForwardAsync(pipeName, args, parentImage, TimeSpan.FromMilliseconds(500)).GetAwaiter().GetResult();
 
     // ---- tiny argument helpers ---------------------------------------------------------------
 

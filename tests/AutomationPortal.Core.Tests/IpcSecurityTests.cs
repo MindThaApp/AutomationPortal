@@ -96,46 +96,6 @@ public sealed class IpcSecurityTests
     }
 
     [Fact]
-    public void PipeServer_DoesNotRejectSameUserFromAnotherSession()
-    {
-        var root = FindRepoRoot();
-        var pipeSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.Core", "Integration", "Pipe.cs"));
-        Assert.DoesNotContain("IsSameSession(pipe)", pipeSource, StringComparison.Ordinal);
-        Assert.DoesNotContain("only accepts connections from this Windows session", pipeSource, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void AppStartup_GuardsPipeServerStartAgainstIoAndAccessErrors()
-    {
-        var root = FindRepoRoot();
-        var appSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "App.xaml.cs"));
-        var idx = appSource.IndexOf("instance.StartServer(", StringComparison.Ordinal);
-        Assert.True(idx > 0);
-        var window = appSource.Substring(Math.Max(0, idx - 60), Math.Min(appSource.Length - Math.Max(0, idx - 60), 600));
-        Assert.Contains("IOException or UnauthorizedAccessException", window, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void PipeServer_UsesGetNamedPipeClientComputerNameToRefuseRemoteClients()
-    {
-        var root = FindRepoRoot();
-        var pipeSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.Core", "Integration", "Pipe.cs"));
-        Assert.Contains("GetNamedPipeClientComputerName", pipeSource, StringComparison.Ordinal);
-        Assert.Contains("IsLocalClient", pipeSource, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void LaunchHandoff_RefusesCrossSessionLaunch_AndChecksServerSessionAndReplyCode()
-    {
-        var root = FindRepoRoot();
-        var launchSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.Launch.cs"));
-        var coordSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Integration", "InstanceCoordinator.cs"));
-        Assert.Contains("request.IsSameSession", launchSource, StringComparison.Ordinal);
-        Assert.Contains("requireSameSession: true", coordSource, StringComparison.Ordinal);
-        Assert.Contains("reply.ExitCode == CliExit.Ok", coordSource, StringComparison.Ordinal);
-    }
-
-    [Fact]
     public async Task PipeServer_RefusesRemoteClientFromNetwork()
     {
         var name = UniquePipeName();
@@ -183,7 +143,7 @@ public sealed class IpcSecurityTests
 
         Assert.NotNull(reply);
         Assert.Equal(CliExit.Problem, reply!.ExitCode);
-        Assert.Contains("another Windows session", reply.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(LaunchHandoff.OtherSessionMessage, reply.Message);
         Assert.Equal(0, handled);
     }
 
@@ -206,6 +166,110 @@ public sealed class IpcSecurityTests
         Assert.NotNull(reply);
         Assert.Equal(CliExit.Ok, reply!.ExitCode);
         Assert.False(seenSameSession);
+    }
+
+    [Fact]
+    public void LaunchHandoff_ValidateLaunchRequest_RefusesOtherSessionEvenForOwnLauncher()
+    {
+        var appFolder = Path.Combine(Path.GetTempPath(), "ap-app-" + Guid.NewGuid().ToString("N"));
+        var ownExe = Path.Combine(appFolder, "AutomationPortal.exe");
+
+        var refused = LaunchHandoff.ValidateLaunchRequest(
+            new PipeRequest { Kind = "launch", ClientProcessId = 42, IsSameSession = false },
+            appFolder,
+            _ => ownExe);
+        Assert.NotNull(refused);
+        Assert.Equal(CliExit.Problem, refused!.ExitCode);
+        Assert.Equal(LaunchHandoff.OtherSessionMessage, refused.Message);
+
+        var accepted = LaunchHandoff.ValidateLaunchRequest(
+            new PipeRequest { Kind = "launch", ClientProcessId = 42, IsSameSession = true },
+            appFolder,
+            _ => ownExe);
+        Assert.Null(accepted);
+
+        var foreign = LaunchHandoff.ValidateLaunchRequest(
+            new PipeRequest { Kind = "launch", ClientProcessId = 42, IsSameSession = true },
+            appFolder,
+            _ => Path.Combine(appFolder, "other.exe"));
+        Assert.NotNull(foreign);
+        Assert.Equal(CliExit.Usage, foreign!.ExitCode);
+    }
+
+    [Fact]
+    public async Task LaunchHandoff_ForwardAsync_DistinguishesDeliveredRefusedOtherSessionAndNoServer()
+    {
+        bool? sawRequireSameSession = null;
+        var otherSession = await LaunchHandoff.ForwardAsync(
+            "pipe",
+            ["--open"],
+            null,
+            TimeSpan.FromMilliseconds(50),
+            (_, _, _, requireSameSession, _) =>
+            {
+                sawRequireSameSession = requireSameSession;
+                return Task.FromResult<PipeResponse?>(PipeResponse.Error(CliExit.Problem, LaunchHandoff.OtherSessionMessage));
+            });
+        Assert.True(sawRequireSameSession);
+        Assert.Equal(LaunchForwardStatus.RefusedOtherSession, otherSession.Status);
+        Assert.Equal(CliExit.Problem, otherSession.ExitCode);
+        Assert.Equal(LaunchHandoff.OtherSessionMessage, otherSession.Message);
+
+        var refused = await LaunchHandoff.ForwardAsync(
+            "pipe",
+            ["--open"],
+            null,
+            TimeSpan.FromMilliseconds(50),
+            (_, _, _, _, _) => Task.FromResult<PipeResponse?>(PipeResponse.Error(CliExit.Usage, "Only Automation Portal and ap.exe can send a launch request.")));
+        Assert.Equal(LaunchForwardStatus.Refused, refused.Status);
+        Assert.Equal(CliExit.Usage, refused.ExitCode);
+        Assert.Contains("Only Automation Portal", refused.Message, StringComparison.Ordinal);
+
+        var noServer = await LaunchHandoff.ForwardAsync(
+            "pipe",
+            ["--open"],
+            null,
+            TimeSpan.FromMilliseconds(50),
+            (_, _, _, _, _) => Task.FromResult<PipeResponse?>(null));
+        Assert.Equal(LaunchForwardStatus.NoServer, noServer.Status);
+
+        var delivered = await LaunchHandoff.ForwardAsync(
+            "pipe",
+            ["--open"],
+            null,
+            TimeSpan.FromMilliseconds(50),
+            (_, _, _, _, _) => Task.FromResult<PipeResponse?>(PipeResponse.Done()));
+        Assert.Equal(LaunchForwardStatus.Delivered, delivered.Status);
+        Assert.Equal(CliExit.Ok, delivered.ExitCode);
+    }
+
+    [Fact]
+    public void LaunchHandoff_TryStartPipeServer_GuardsIoAndUnauthorizedAccess_AndRethrowsOtherErrors()
+    {
+        Exception? logged = null;
+        Assert.False(LaunchHandoff.TryStartPipeServer(() => throw new IOException("pipe busy"), ex => logged = ex));
+        Assert.IsType<IOException>(logged);
+
+        logged = null;
+        Assert.False(LaunchHandoff.TryStartPipeServer(() => throw new UnauthorizedAccessException("denied"), ex => logged = ex));
+        Assert.IsType<UnauthorizedAccessException>(logged);
+
+        Assert.True(LaunchHandoff.TryStartPipeServer(() => { }));
+        Assert.Throws<InvalidOperationException>(() => LaunchHandoff.TryStartPipeServer(() => throw new InvalidOperationException("bug")));
+    }
+
+    [Fact]
+    public void AppStrings_OtherSessionMessageExistsInAllLanguages()
+    {
+        var root = FindRepoRoot();
+        var appDir = Path.Combine(root, "src", "AutomationPortal.App");
+        var resxFiles = Directory.EnumerateFiles(appDir, "Strings*.resx").ToList();
+        Assert.True(resxFiles.Count >= 20, $"Expected at least 20 Strings*.resx files, found {resxFiles.Count}.");
+        foreach (var file in resxFiles)
+        {
+            var text = File.ReadAllText(file);
+            Assert.Contains("name=\"App_AutomationPortalOtherSession\"", text, StringComparison.Ordinal);
+        }
     }
 
     private static string FindRepoRoot()

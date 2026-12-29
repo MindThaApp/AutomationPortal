@@ -3920,4 +3920,5 @@
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>내보내기</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal이 이 PC의 다른 Windows 세션에서 이미 실행 중입니다. 사용하려면 해당 세션으로 전환하거나 먼저 거기서 닫으세요.</value></data>
 </root>
