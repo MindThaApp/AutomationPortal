@@ -24,8 +24,17 @@ public sealed class InstanceCoordinator : IDisposable
 
     public void StartServer(Func<PipeRequest, CancellationToken, Task<PipeResponse>> handler)
     {
-        _server = new PipeServer(Name, handler);
-        _server.Start();
+        var server = new PipeServer(Name, handler);
+        try
+        {
+            server.Start();
+            _server = server;
+        }
+        catch
+        {
+            server.Dispose();
+            throw;
+        }
     }
 
     /// <summary>Hands this launch's arguments to the running copy (waits up to 10 seconds for it to come up). False when nobody answered.</summary>

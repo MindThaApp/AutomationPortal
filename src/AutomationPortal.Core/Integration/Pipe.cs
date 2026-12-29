@@ -308,11 +308,6 @@ public sealed class PipeServer : IDisposable
         await using var owned = pipe;
         try
         {
-            if (!PipeClients.IsSameSession(pipe))
-            {
-                await ReplyAndCloseAsync(pipe, PipeResponse.Error(CliExit.Declined, "Automation Portal only accepts connections from this Windows session.")).ConfigureAwait(false);
-                return;
-            }
             var (line, problem) = await ReadRequestLineAsync(pipe).ConfigureAwait(false);
             if (problem is not null)
             {

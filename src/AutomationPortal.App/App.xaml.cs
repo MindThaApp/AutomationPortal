@@ -66,11 +66,19 @@ public partial class App : Application
 
         _instance = instance;
         // The pipe is open before the app is ready; requests that arrive in between wait for it.
-        instance.StartServer(async (request, ct) =>
+        // If another session or a fast restart already holds the pipe name, carry on without the server rather than failing startup.
+        try
         {
-            var host = await _ready.Task.WaitAsync(TimeSpan.FromSeconds(60), ct).ConfigureAwait(false);
-            return await host.HandlePipeAsync(request, ct).ConfigureAwait(false);
-        });
+            instance.StartServer(async (request, ct) =>
+            {
+                var host = await _ready.Task.WaitAsync(TimeSpan.FromSeconds(60), ct).ConfigureAwait(false);
+                return await host.HandlePipeAsync(request, ct).ConfigureAwait(false);
+            });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Write("Pipe server couldn't start: " + ex);
+        }
 
         try
         {
