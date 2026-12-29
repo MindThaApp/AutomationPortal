@@ -581,3 +581,9 @@ const AutomationPortal.Core.BackupKeeper.DailyToKeep = 14 -> int
 const AutomationPortal.Core.BackupKeeper.FolderName = "Automation Portal backups" -> string
 static AutomationPortal.Core.PathSafety.IsInOwnBackupFolder(string path) -> bool
 static AutomationPortal.Core.PathSafety.CanonicalPath(string path) -> string
+
+AutomationPortal.Core.PipeRequest.IsSameSession.get -> bool
+AutomationPortal.Core.PipeRequest.IsSameSession.set -> void
+static AutomationPortal.Core.PipeClients.IsLocalClient(System.IO.Pipes.NamedPipeServerStream pipe) -> bool
+static AutomationPortal.Core.PipeClients.IsServerSameSession(System.IO.Pipes.NamedPipeClientStream pipe) -> bool
+static AutomationPortal.Core.PipeClient.TrySendAsync(string pipeName, AutomationPortal.Core.PipeRequest request, System.TimeSpan connectTimeout, bool requireSameSession, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AutomationPortal.Core.PipeResponse>

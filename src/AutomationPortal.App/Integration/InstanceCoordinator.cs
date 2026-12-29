@@ -49,8 +49,8 @@ public sealed class InstanceCoordinator : IDisposable
         {
             try
             {
-                var reply = await PipeClient.TrySendAsync(name, new PipeRequest { Kind = "launch", Args = args, ParentImage = parent }, TimeSpan.FromMilliseconds(500)).ConfigureAwait(false);
-                if (reply is not null) return true;
+                var reply = await PipeClient.TrySendAsync(name, new PipeRequest { Kind = "launch", Args = args, ParentImage = parent }, TimeSpan.FromMilliseconds(500), requireSameSession: true).ConfigureAwait(false);
+                if (reply is not null) return reply.ExitCode == CliExit.Ok;
             }
             catch (IOException) { }
             if (DateTime.UtcNow >= until) return false;

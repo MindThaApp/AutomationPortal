@@ -250,6 +250,11 @@ public sealed partial class AppHost
     {
         if (IsExiting) return Task.FromResult(PipeResponse.Error(CliExit.Cancelled, "Exiting."));
         if (request.Kind != "launch") return Commands.ExecuteAsync(request, ct);
+        if (!request.IsSameSession)
+        {
+            AppLog.Write("Pipe launch refused: the sender is in another Windows session.");
+            return Task.FromResult(PipeResponse.Error(CliExit.Problem, "Automation Portal is already running in another Windows session."));
+        }
         // "launch" hands over a whole command line: only a second AutomationPortal.exe or ap.exe from this app's own folder may send it.
         var image = PipeClients.ImagePathOf(request.ClientProcessId);
         if (!PipeClients.IsOwnLauncher(image, AppContext.BaseDirectory))

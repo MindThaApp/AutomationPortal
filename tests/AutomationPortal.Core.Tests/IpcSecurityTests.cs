@@ -115,6 +115,99 @@ public sealed class IpcSecurityTests
         Assert.Contains("IOException or UnauthorizedAccessException", window, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void PipeServer_UsesGetNamedPipeClientComputerNameToRefuseRemoteClients()
+    {
+        var root = FindRepoRoot();
+        var pipeSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.Core", "Integration", "Pipe.cs"));
+        Assert.Contains("GetNamedPipeClientComputerName", pipeSource, StringComparison.Ordinal);
+        Assert.Contains("IsLocalClient", pipeSource, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void LaunchHandoff_RefusesCrossSessionLaunch_AndChecksServerSessionAndReplyCode()
+    {
+        var root = FindRepoRoot();
+        var launchSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "AppHost.Launch.cs"));
+        var coordSource = File.ReadAllText(Path.Combine(root, "src", "AutomationPortal.App", "Integration", "InstanceCoordinator.cs"));
+        Assert.Contains("request.IsSameSession", launchSource, StringComparison.Ordinal);
+        Assert.Contains("requireSameSession: true", coordSource, StringComparison.Ordinal);
+        Assert.Contains("reply.ExitCode == CliExit.Ok", coordSource, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task PipeServer_RefusesRemoteClientFromNetwork()
+    {
+        var name = UniquePipeName();
+        var handled = 0;
+        using var server = new PipeServer(name, (_, _) =>
+        {
+            Interlocked.Increment(ref handled);
+            return Task.FromResult(PipeResponse.Done("ok"));
+        })
+        {
+            IsLocalClientCheck = _ => false,
+        };
+        server.Start();
+
+        await using var client = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await client.ConnectAsync(2000);
+        using var reader = new StreamReader(client, new System.Text.UTF8Encoding(false), false, 4096, leaveOpen: true);
+        var line = await reader.ReadLineAsync();
+        Assert.NotNull(line);
+        var reply = System.Text.Json.JsonSerializer.Deserialize<PipeResponse>(line!, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+        Assert.NotNull(reply);
+        Assert.Equal(CliExit.Problem, reply!.ExitCode);
+        Assert.Contains("this PC", reply.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(0, handled);
+    }
+
+    [Fact]
+    public async Task PipeClient_RequireSameSession_RefusesServerInAnotherSessionWithoutSending()
+    {
+        var name = UniquePipeName();
+        var handled = 0;
+        using var server = new PipeServer(name, (_, _) =>
+        {
+            Interlocked.Increment(ref handled);
+            return Task.FromResult(PipeResponse.Done("ok"));
+        });
+        server.Start();
+
+        var reply = await PipeClient.TrySendAsync(
+            name,
+            new PipeRequest { Kind = "launch" },
+            TimeSpan.FromSeconds(2),
+            requireSameSession: true,
+            isServerSameSession: _ => false);
+
+        Assert.NotNull(reply);
+        Assert.Equal(CliExit.Problem, reply!.ExitCode);
+        Assert.Contains("another Windows session", reply.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(0, handled);
+    }
+
+    [Fact]
+    public async Task PipeServer_SetsIsSameSessionFalseOnCrossSessionRequestsWithoutBlockingNonLaunch()
+    {
+        var name = UniquePipeName();
+        bool? seenSameSession = null;
+        using var server = new PipeServer(name, (req, _) =>
+        {
+            seenSameSession = req.IsSameSession;
+            return Task.FromResult(PipeResponse.Done("ok"));
+        })
+        {
+            IsSameSessionCheck = _ => false,
+        };
+        server.Start();
+
+        var reply = await PipeClient.TrySendAsync(name, new PipeRequest { Kind = "ping" }, TimeSpan.FromSeconds(2));
+        Assert.NotNull(reply);
+        Assert.Equal(CliExit.Ok, reply!.ExitCode);
+        Assert.False(seenSameSession);
+    }
+
     private static string FindRepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
