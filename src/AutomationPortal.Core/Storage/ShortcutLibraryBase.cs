@@ -47,7 +47,7 @@ public static class ShortcutPackage
         return AutomationPortalJson.Serialize(obj, indented: true);
     }
 
-    internal const int MaxPackageChars = 4 * 1024 * 1024;
+    internal const int MaxPackageChars = 32 * 1024 * 1024;
     private const int MaxPackageDepth = 64;
 
     public static Shortcut Parse(string json)

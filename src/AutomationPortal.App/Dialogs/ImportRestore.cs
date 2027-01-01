@@ -27,16 +27,24 @@ public static class ImportRestore
     {
         if (PickerHost.Current.PickPath(new PickRequest(PickKind.OpenFile, Strings.Get("ImportRestore_ChooseABackup"), "Automation Portal backup (*.zip)|*.zip", ExistingFolder(LibraryBackup.DefaultFolder), Owner: owner)) is not { } backupFile) return;
 
-        IReadOnlyList<Shortcut> found;
-        try { found = await Task.Run(() => LibraryBackup.ReadShortcuts(backupFile)); }   // reading the zip must not freeze the window
+        BackupReadResult readResult;
+        try { readResult = await Task.Run(() => LibraryBackup.ReadShortcutsDetailed(backupFile)); }   // reading the zip must not freeze the window
         catch (LibraryException ex)
         {
             var errState = ImportRestoreStateModel.Evaluate(new ImportRestoreInput(HasBackup: true, ReadError: ex.Message));
             await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_CouldntOpen"), errState.StatusLine);
             return;
         }
+        var found = readResult.Shortcuts;
+        var skipped = readResult.Skipped;
         if (found.Count == 0)
         {
+            if (skipped.Count > 0)
+            {
+                var summary = FormatSkippedSummary(skipped);
+                await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_CouldntOpen"), summary);
+                return;
+            }
             var emptyState = ImportRestoreStateModel.Evaluate(new ImportRestoreInput(HasBackup: true, TotalCount: 0));
             await Prompts.MessageAsync(owner, Strings.Get("ImportRestore_NothingToRestore"), emptyState.StatusLine);
             return;
@@ -44,6 +52,12 @@ public static class ImportRestore
 
         var body = new StackPanel();
         body.Children.Add(Ui.SelectableText("Ticked shortcuts are added next to the ones you have now. A name you already use gets a number, like \"Name (2)\". Nothing is replaced.", size: 13, brush: "DsTextSecondaryBrush", isTabStop: false));
+        if (skipped.Count > 0)
+        {
+            var skippedText = Ui.SelectableText(FormatSkippedSummary(skipped), size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
+            skippedText.Margin = new Thickness(0, 6, 0, 0);
+            body.Children.Add(skippedText);
+        }
         var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
         statusText.Margin = new Thickness(0, 6, 0, 0);
         body.Children.Add(statusText);
@@ -111,6 +125,16 @@ public static class ImportRestore
                 LastError: lastError));
             if (added > 0) host.Notifications.Show(Strings.Get("ImportRestore_BackupRestored"), doneState.StatusLine);
         }
+    }
+
+    private static string FormatSkippedSummary(IReadOnlyList<SkippedBackupEntry> skipped)
+    {
+        var head = skipped.Count == 1
+            ? "1 shortcut in this backup couldn't be opened and was skipped:"
+            : $"{skipped.Count} shortcuts in this backup couldn't be opened and were skipped:";
+        var lines = skipped.Take(5).Select(s => $"- {s.EntryName}: {s.Reason}");
+        var more = skipped.Count > 5 ? $"\n… and {skipped.Count - 5} more." : "";
+        return head + "\n" + string.Join("\n", lines) + more;
     }
 
     private static string? ExistingFolder(string folder) => Directory.Exists(folder) ? folder : null;
