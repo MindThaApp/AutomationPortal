@@ -3922,4 +3922,20 @@
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal이 이 PC의 다른 Windows 세션에서 이미 실행 중입니다. 사용하려면 해당 세션으로 전환하거나 먼저 거기서 닫으세요.</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal에서 이 실행 요청을 수락할 수 없습니다. Automation Portal을 직접 열거나 다시 시도하세요.</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>드롭한 항목으로 실행할 수 없습니다</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>드라이브 공간이 부족하여 드롭한 항목을 준비할 수 없습니다. 공간을 확보한 다음 다시 드롭하세요.</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>Windows에서 Automation Portal이 드롭한 항목 중 하나를 읽지 못하도록 차단했습니다. 권한을 확인한 다음 다시 드롭하세요.</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>드롭한 항목 중 하나가 다른 프로그램에서 열려 있습니다. 닫은 다음 항목을 다시 드롭하세요.</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>드롭한 항목 중 하나를 더 이상 찾을 수 없습니다. 항목이 여전히 있는지 확인한 다음 다시 드롭하세요.</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>예기치 않은 문제로 드롭한 항목 실행이 중지되었습니다. 이 메시지를 닫고 다시 드롭해 보세요.</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>바탕 화면에 추가할 수 없습니다</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>드라이브 공간이 부족하여 바탕 화면 바로 가기를 저장할 수 없습니다. 공간을 확보한 다음 다시 시도하세요.</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>Windows에서 Automation Portal이 바탕 화면에 바로 가기를 저장하지 못하도록 차단했습니다. 바탕 화면 폴더 권한을 확인한 다음 다시 시도하세요.</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>바탕 화면에 같은 이름의 파일이 다른 프로그램에서 열려 있습니다. 닫은 다음 다시 시도하세요.</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>예기치 않은 문제로 이 바로 가기를 바탕 화면에 추가하지 못했습니다. 잠시 후 다시 시도하세요.</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>바로 가기를 삭제할 수 없습니다</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>드라이브 공간이 부족하여 바로 가기를 최근 삭제한 항목으로 이동할 수 없습니다. 공간을 확보한 다음 다시 시도하세요.</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>Windows에서 Automation Portal이 이 바로 가기를 최근 삭제한 항목으로 이동하지 못하도록 차단했습니다. 라이브러리 폴더 권한을 확인한 다음 다시 시도하세요.</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>이 바로 가기 파일이 다른 프로그램에서 열려 있습니다. 닫은 다음 다시 삭제해 보세요.</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>예기치 않은 문제로 이 바로 가기를 삭제하지 못했습니다. 잠시 후 다시 시도하세요.</value></data>
 </root>

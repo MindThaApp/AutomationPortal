@@ -3922,4 +3922,20 @@
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal 已在此电脑的另一个 Windows 会话中运行。请切换到该会话以使用它，或先在那里将其关闭。</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal 无法接受此启动请求。请直接打开 Automation Portal 或重试。</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>无法使用拖放的项目运行</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>磁盘已满，无法准备拖放的项目。请释放一些空间，然后重新拖放。</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>Windows 不允许 Automation Portal 读取其中一个拖放的项目。请检查其权限，然后重新拖放。</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>其中一个拖放的项目已在其他程序中打开。请关闭它，然后重新拖放这些项目。</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>找不到其中一个拖放的项目。请确认它仍然存在，然后重新拖放。</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>发生意外情况，拖放的项目未能运行。请关闭此消息，然后重试拖放。</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>无法添加到桌面</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>磁盘已满，无法保存桌面快捷方式。请释放一些空间，然后重试。</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>Windows 不允许 Automation Portal 在桌面上保存快捷方式。请检查桌面文件夹的权限，然后重试。</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>桌面上同名的文件已在其他程序中打开。请关闭它，然后重试。</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>发生意外情况，未能将此快捷方式添加到桌面。请稍后重试。</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>无法删除快捷方式</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>磁盘已满，无法将快捷方式移至“最近删除”。请释放一些空间，然后重试。</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>Windows 不允许 Automation Portal 将此快捷方式移至“最近删除”。请检查库文件夹的权限，然后重试。</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>此快捷方式文件已在其他程序中打开。请关闭它，然后重试删除。</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>发生意外情况，未能删除此快捷方式。请稍后重试。</value></data>
 </root>

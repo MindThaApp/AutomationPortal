@@ -3922,4 +3922,20 @@ Jeśli nadal się synchronizuje, anuluj i poczekaj, aż skończy. Jeśli skrót�
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal jest już uruchomiony w innej sesji systemu Windows na tym komputerze. Przełącz się na tamtą sesję, aby go używać, lub najpierw go tam zamknij.</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal nie mógł zaakceptować tego żądania uruchomienia. Otwórz Automation Portal bezpośrednio lub spróbuj ponownie.</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>Nie udało się uruchomić z upuszczonymi elementami</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>Dysk jest pełny, więc nie można przygotować upuszczonych elementów. Zwolnij miejsce i upuść je ponownie.</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>System Windows nie pozwolił aplikacji Automation Portal odczytać jednego z upuszczonych elementów. Sprawdź jego uprawnienia i upuść go ponownie.</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>Jeden z upuszczonych elementów jest otwarty w innym programie. Zamknij go i upuść elementy ponownie.</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>Nie można znaleźć jednego z upuszczonych elementów. Sprawdź, czy nadal istnieje, i upuść go ponownie.</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>Nieoczekiwany problem zatrzymał uruchamianie upuszczonych elementów. Zamknij ten komunikat i spróbuj upuścić je ponownie.</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>Nie udało się dodać do pulpitu</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>Dysk jest pełny, więc nie można zapisać skrótu na pulpicie. Zwolnij miejsce i spróbuj ponownie.</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>System Windows nie pozwolił aplikacji Automation Portal zapisać skrótu na pulpicie. Sprawdź uprawnienia folderu Pulpit i spróbuj ponownie.</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>Plik o tej samej nazwie na pulpicie jest otwarty w innym programie. Zamknij go i spróbuj ponownie.</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>Nieoczekiwany problem uniemożliwił dodanie tego skrótu do pulpitu. Spróbuj ponownie za chwilę.</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>Nie udało się usunąć skrótu</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>Dysk jest pełny, więc nie można przenieść skrótu do Ostatnio usunięte. Zwolnij miejsce i spróbuj ponownie.</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>System Windows nie pozwolił aplikacji Automation Portal przenieść tego skrótu do Ostatnio usunięte. Sprawdź uprawnienia folderu biblioteki i spróbuj ponownie.</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>Ten plik skrótu jest otwarty w innym programie. Zamknij go i spróbuj usunąć ponownie.</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>Nieoczekiwany problem uniemożliwił usunięcie tego skrótu. Spróbuj ponownie za chwilę.</value></data>
 </root>

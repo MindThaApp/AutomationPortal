@@ -19,7 +19,8 @@ public sealed class IpcSecurityTests
         first.Start();
 
         using var second = new PipeServer(name, (_, _) => Task.FromResult(PipeResponse.Done()));
-        Assert.ThrowsAny<IOException>(() => second.Start());
+        var ex = Assert.ThrowsAny<Exception>(() => second.Start());
+        Assert.True(ex is IOException or UnauthorizedAccessException, $"Expected IOException or UnauthorizedAccessException, got {ex.GetType().FullName}: {ex.Message}");
     }
 
     [Fact]

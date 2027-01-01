@@ -244,11 +244,14 @@ public class RunCommandInjectionTests : IDisposable
     public async Task Cmd_values_reach_external_programs_as_they_are()
     {
         File.WriteAllText(Path.Combine(_dir, "song.wav"), "x marks\r\n");
-        Assert.Equal("x marks", await RunWith("cmd", "song.wav", "findstr x " + _dir + "\\", "<VAR>"));
+        var sub = Path.Combine(_dir, "sub");
+        Directory.CreateDirectory(sub);
+        File.WriteAllText(Path.Combine(sub, "song.wav"), "x marks\r\n");
+        Assert.Equal("x marks", await RunWith("cmd", "song.wav", "findstr x sub\\", "<VAR>"));
         Assert.Equal("x marks", await RunWith("cmd", "song.wav", "findstr x \"" + _dir + "\\", "<VAR>", "\""));
         // A folder ending in \ keeps its closing quote: where.exe reads "C:\dir\\" as C:\dir\.
         Assert.EndsWith("song.wav", (await RunWith("cmd", _dir + "\\", "where /r \"", "<VAR>", "\" song.wav")).Trim());
-        Assert.EndsWith("song.wav", (await RunWith("cmd", _dir + "\\", "where /r ", "<VAR>", " song.wav")).Trim());
+        Assert.EndsWith("song.wav", (await RunWith("cmd", "sub\\", "where /r ", "<VAR>", " song.wav")).Trim());
     }
 
     [Fact]

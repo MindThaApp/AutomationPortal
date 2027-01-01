@@ -3922,4 +3922,20 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>O Automation Portal já está em execução em outra sessão do Windows neste computador. Alterne para essa sessão para usá-lo ou feche-o lá primeiro.</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>O Automation Portal não pôde aceitar esta solicitação de inicialização. Abra o Automation Portal diretamente ou tente novamente.</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>Não foi possível executar com os itens soltos</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>Sua unidade está cheia, então os itens soltos não puderam ser preparados. Libere espaço e solte-os novamente.</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>O Windows não permitiu que o Automation Portal lesse um dos itens soltos. Verifique as permissões e solte-o novamente.</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>Um dos itens soltos está aberto em outro programa. Feche-o e solte os itens novamente.</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>Um dos itens soltos não foi mais encontrado. Verifique se ele ainda está lá e solte-o novamente.</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>Algo inesperado impediu a execução dos itens soltos. Feche esta mensagem e tente soltá-los novamente.</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>Não foi possível adicionar à área de trabalho</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>Sua unidade está cheia, então o atalho da área de trabalho não pôde ser salvo. Libere espaço e tente novamente.</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>O Windows não permitiu que o Automation Portal salvasse um atalho na sua área de trabalho. Verifique as permissões da pasta da área de trabalho e tente novamente.</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>Um arquivo com o mesmo nome na sua área de trabalho está aberto em outro programa. Feche-o e tente novamente.</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>Algo inesperado impediu a adição deste atalho à sua área de trabalho. Tente novamente em instantes.</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>Não foi possível excluir o atalho</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>Sua unidade está cheia, então o atalho não pôde ser movido para Excluídos recentemente. Libere espaço e tente novamente.</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>O Windows não permitiu que o Automation Portal movesse este atalho para Excluídos recentemente. Verifique as permissões da pasta da biblioteca e tente novamente.</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>Este arquivo de atalho está aberto em outro programa. Feche-o e tente excluir novamente.</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>Algo inesperado impediu a exclusão deste atalho. Tente novamente em instantes.</value></data>
 </root>

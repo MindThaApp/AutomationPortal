@@ -13,7 +13,7 @@ public sealed class TempDir : IDisposable
     public TempDir() => Directory.CreateDirectory(Path);
     public string File(string name, string? text = null)
     {
-        var p = System.IO.Path.Combine(Path, name);
+        var p = System.IO.Path.GetFullPath(System.IO.Path.Combine(Path, name));
         Directory.CreateDirectory(System.IO.Path.GetDirectoryName(p)!);
         if (text is not null) System.IO.File.WriteAllText(p, text);
         return p;

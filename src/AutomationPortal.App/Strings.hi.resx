@@ -3922,4 +3922,20 @@
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal इस PC पर किसी अन्य Windows सत्र में पहले से चल रहा है। इसका उपयोग करने के लिए उस सत्र में स्विच करें, या पहले इसे वहाँ बंद करें।</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal इस लॉन्च अनुरोध को स्वीकार नहीं कर सका। Automation Portal को सीधे खोलें या पुनः प्रयास करें।</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>ड्रॉप की गई आइटम के साथ नहीं चलाया जा सका</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>आपकी ड्राइव भरी हुई है, इसलिए ड्रॉप की गई आइटम तैयार नहीं की जा सकीं। कुछ जगह खाली करें और फिर से ड्रॉप करें।</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>Windows ने Automation Portal को ड्रॉप की गई किसी आइटम को पढ़ने नहीं दिया। उसकी अनुमतियाँ जाँचें और फिर से ड्रॉप करें।</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>ड्रॉप की गई आइटम में से एक किसी दूसरे प्रोग्राम में खुली है। उसे बंद करें और आइटम फिर से ड्रॉप करें।</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>ड्रॉप की गई आइटम में से एक अब नहीं मिली। जाँचें कि वह अभी भी मौजूद है, फिर से ड्रॉप करें।</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>किसी अनपेक्षित समस्या ने ड्रॉप की गई आइटम को चलाने से रोक दिया। इस संदेश को बंद करें और फिर से ड्रॉप करने का प्रयास करें।</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>डेस्कटॉप पर जोड़ा नहीं जा सका</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>आपकी ड्राइव भरी हुई है, इसलिए डेस्कटॉप शॉर्टकट सहेजा नहीं जा सका। कुछ जगह खाली करें और फिर से प्रयास करें।</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>Windows ने Automation Portal को आपके डेस्कटॉप पर शॉर्टकट सहेजने नहीं दिया। डेस्कटॉप फ़ोल्डर की अनुमतियाँ जाँचें और फिर से प्रयास करें।</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>आपके डेस्कटॉप पर इसी नाम की फ़ाइल किसी दूसरे प्रोग्राम में खुली है। उसे बंद करें और फिर से प्रयास करें।</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>किसी अनपेक्षित समस्या ने इस शॉर्टकट को डेस्कटॉप पर जोड़ने से रोक दिया। थोड़ी देर बाद फिर से प्रयास करें।</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>शॉर्टकट हटाया नहीं जा सका</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>आपकी ड्राइव भरी हुई है, इसलिए शॉर्टकट हाल में हटाए गए में नहीं भेजा जा सका। कुछ जगह खाली करें और फिर से प्रयास करें।</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>Windows ने Automation Portal को इस शॉर्टकट को हाल में हटाए गए में भेजने नहीं दिया। अपने लाइब्रेरी फ़ोल्डर की अनुमतियाँ जाँचें और फिर से प्रयास करें।</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>यह शॉर्टकट फ़ाइल किसी दूसरे प्रोग्राम में खुली है। उसे बंद करें और फिर से हटाने का प्रयास करें।</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>किसी अनपेक्षित समस्या ने इस शॉर्टकट को हटाने से रोक दिया। थोड़ी देर बाद फिर से प्रयास करें।</value></data>
 </root>

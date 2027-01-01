@@ -3922,4 +3922,20 @@ Hâlâ eşitleniyorsa iptal edip bitmesini bekleyin. Kısayolunuz yoktuysa şimd
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal bu bilgisayardaki başka bir Windows oturumunda zaten çalışıyor. Kullanmak için o oturuma geçin veya önce orada kapatın.</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal bu başlatma isteğini kabul edemedi. Automation Portal'ı doğrudan açın veya yeniden deneyin.</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>Bırakılan öğelerle çalıştırılamadı</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>Sürücünüz dolu olduğu için bırakılan öğeler hazırlanamadı. Biraz yer açıp tekrar bırakın.</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>Windows, Automation Portal&apos;ın bırakılan öğelerden birini okumasına izin vermedi. İzinlerini kontrol edip tekrar bırakın.</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>Bırakılan öğelerden biri başka bir programda açık. Kapatıp öğeleri tekrar bırakın.</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>Bırakılan öğelerden biri artık bulunamadı. Hâlâ orada olduğundan emin olup tekrar bırakın.</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>Beklenmeyen bir sorun bırakılan öğelerin çalıştırılmasını durdurdu. Bu iletiyi kapatıp tekrar bırakmayı deneyin.</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>Masaüstüne eklenemedi</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>Sürücünüz dolu olduğu için masaüstü kısayolu kaydedilemedi. Biraz yer açıp tekrar deneyin.</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>Windows, Automation Portal&apos;ın masaüstünüze kısayol kaydetmesine izin vermedi. Masaüstü klasörü izinlerini kontrol edip tekrar deneyin.</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>Masaüstünüzde aynı ada sahip bir dosya başka bir programda açık. Kapatıp tekrar deneyin.</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>Beklenmeyen bir sorun bu kısayolun masaüstünüze eklenmesini engelledi. Biraz sonra tekrar deneyin.</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>Kısayol silinemedi</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>Sürücünüz dolu olduğu için kısayol Yakında silinenler bölümüne taşınamadı. Biraz yer açıp tekrar deneyin.</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>Windows, Automation Portal&apos;ın bu kısayolu Yakında silinenler bölümüne taşımasına izin vermedi. Kitaplık klasörü izinlerini kontrol edip tekrar deneyin.</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>Bu kısayol dosyası başka bir programda açık. Kapatıp tekrar silmeyi deneyin.</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>Beklenmeyen bir sorun bu kısayolun silinmesini engelledi. Biraz sonra tekrar deneyin.</value></data>
 </root>

@@ -3922,4 +3922,20 @@
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>تطبيق Automation Portal قيد التشغيل بالفعل في جلسة Windows أخرى على هذا الكمبيوتر. بدّل إلى تلك الجلسة لاستخدامه، أو أغلقه هناك أولاً.</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>تعذر على Automation Portal قبول طلب التشغيل هذا. افتح Automation Portal مباشرة أو حاول مرة أخرى.</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>تعذر التشغيل بالعناصر المسحوبة</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>محرك الأقراص ممتلئ، لذا تعذر تحضير العناصر المسحوبة. حرر بعض المساحة ثم اسحبها مرة أخرى.</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>لم يسمح Windows لـ Automation Portal بقراءة أحد العناصر المسحوبة. تحقق من أذوناته ثم اسحبه مرة أخرى.</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>أحد العناصر المسحوبة مفتوح في برنامج آخر. أغلقه ثم اسحب العناصر مرة أخرى.</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>تعذر العثور على أحد العناصر المسحوبة. تأكد من أنه لا يزال موجودًا ثم اسحبه مرة أخرى.</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>أوقف خطأ غير متوقع تشغيل العناصر المسحوبة. أغلق هذه الرسالة وحاول سحبها مرة أخرى.</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>تعذرت الإضافة إلى سطح المكتب</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>محرك الأقراص ممتلئ، لذا تعذر حفظ اختصار سطح المكتب. حرر بعض المساحة ثم حاول مرة أخرى.</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>لم يسمح Windows لـ Automation Portal بحفظ اختصار على سطح المكتب. تحقق من أذونات مجلد سطح المكتب ثم حاول مرة أخرى.</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>يوجد ملف بالاسم نفسه على سطح المكتب مفتوح في برنامج آخر. أغلقه ثم حاول مرة أخرى.</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>منع خطأ غير متوقع إضافة هذا الاختصار إلى سطح المكتب. حاول مرة أخرى بعد لحظة.</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>تعذر حذف الاختصار</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>محرك الأقراص ممتلئ، لذا تعذر نقل الاختصار إلى المحذوفة مؤخرًا. حرر بعض المساحة ثم حاول مرة أخرى.</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>لم يسمح Windows لـ Automation Portal بنقل هذا الاختصار إلى المحذوفة مؤخرًا. تحقق من أذونات مجلد المكتبة ثم حاول مرة أخرى.</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>ملف الاختصار هذا مفتوح في برنامج آخر. أغلقه ثم حاول الحذف مرة أخرى.</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>منع خطأ غير متوقع حذف هذا الاختصار. حاول مرة أخرى بعد لحظة.</value></data>
 </root>

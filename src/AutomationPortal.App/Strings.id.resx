@@ -3922,4 +3922,20 @@ Jika masih disinkronkan, batalkan dan tunggu sampai selesai. Jika sebelumnya And
   </data>
   <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal sudah berjalan di sesi Windows lain di PC ini. Beralih ke sesi tersebut untuk menggunakannya, atau tutup di sana terlebih dahulu.</value></data>
   <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal tidak dapat menerima permintaan peluncuran ini. Buka Automation Portal secara langsung atau coba lagi.</value></data>
+  <data name="DropRun_FailedTitle" xml:space="preserve"><value>Tidak dapat menjalankan dengan item yang dilepas</value></data>
+  <data name="DropRun_FailedDiskFull" xml:space="preserve"><value>Drive Anda penuh, jadi item yang dilepas tidak dapat disiapkan. Kosongkan ruang, lalu lepas lagi.</value></data>
+  <data name="DropRun_FailedDenied" xml:space="preserve"><value>Windows tidak mengizinkan Automation Portal membaca salah satu item yang dilepas. Periksa izinnya, lalu lepas lagi.</value></data>
+  <data name="DropRun_FailedInUse" xml:space="preserve"><value>Salah satu item yang dilepas sedang dibuka di program lain. Tutup program tersebut, lalu lepas item lagi.</value></data>
+  <data name="DropRun_FailedMissing" xml:space="preserve"><value>Salah satu item yang dilepas tidak dapat ditemukan lagi. Pastikan item masih ada, lalu lepas lagi.</value></data>
+  <data name="DropRun_FailedUnexpected" xml:space="preserve"><value>Sesuatu yang tidak terduga menghentikan item yang dilepas untuk dijalankan. Tutup pesan ini dan coba lepas lagi.</value></data>
+  <data name="LibraryPage_AddToDesktopFailedTitle" xml:space="preserve"><value>Tidak dapat menambahkan ke desktop</value></data>
+  <data name="LibraryPage_AddToDesktopDiskFull" xml:space="preserve"><value>Drive Anda penuh, jadi pintasan desktop tidak dapat disimpan. Kosongkan ruang, lalu coba lagi.</value></data>
+  <data name="LibraryPage_AddToDesktopDenied" xml:space="preserve"><value>Windows tidak mengizinkan Automation Portal menyimpan pintasan di desktop Anda. Periksa izin folder desktop Anda, lalu coba lagi.</value></data>
+  <data name="LibraryPage_AddToDesktopInUse" xml:space="preserve"><value>File dengan nama yang sama di desktop Anda sedang dibuka di program lain. Tutup, lalu coba lagi.</value></data>
+  <data name="LibraryPage_AddToDesktopUnexpected" xml:space="preserve"><value>Sesuatu yang tidak terduga mencegah pintasan ini ditambahkan ke desktop Anda. Coba lagi sebentar lagi.</value></data>
+  <data name="LibraryPage_DeleteFailedTitle" xml:space="preserve"><value>Tidak dapat menghapus pintasan</value></data>
+  <data name="LibraryPage_DeleteDiskFull" xml:space="preserve"><value>Drive Anda penuh, jadi pintasan tidak dapat dipindahkan ke Baru dihapus. Kosongkan ruang, lalu coba lagi.</value></data>
+  <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>Windows tidak mengizinkan Automation Portal memindahkan pintasan ini ke Baru dihapus. Periksa izin folder pustaka Anda, lalu coba lagi.</value></data>
+  <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>File pintasan ini sedang dibuka di program lain. Tutup, lalu coba hapus lagi.</value></data>
+  <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>Sesuatu yang tidak terduga mencegah pintasan ini dihapus. Coba lagi sebentar lagi.</value></data>
 </root>
