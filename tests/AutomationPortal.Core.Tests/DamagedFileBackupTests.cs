@@ -69,7 +69,6 @@ public sealed class DamagedFileBackupTests : IDisposable
         Directory.GetFiles(Path.GetDirectoryName(FileOf(kind))!).Where(f => File.ReadAllBytes(f).AsSpan().SequenceEqual(content)).ToArray();
 
     [Theory]
-    [InlineData("secrets")]
     [InlineData("values")]
     [InlineData("reminders")]
     [InlineData("folders")]
@@ -83,6 +82,44 @@ public sealed class DamagedFileBackupTests : IDisposable
         store.Save("second");
         Assert.NotEmpty(FilesWith(kind, good));
         Assert.NotEmpty(FilesWith(kind, Damaged));
+    }
+
+    private string[] UnreadableKeys(string fileName) =>
+        Directory.GetFiles(Path.GetDirectoryName(Paths.SecretsFile)!, fileName + ".unreadable-*");
+
+    [Fact]
+    public void Damaged_keys_are_never_overwritten_and_StartAgain_keeps_them_under_unique_names()
+    {
+        var good = DamageWithGoodBackup("secrets");
+        var secrets = new DpapiSecretStore(Paths);
+        Assert.Throws<LibraryException>(() => secrets.Get("any"));
+        Assert.Throws<LibraryException>(() => secrets.Set("first", "v"));
+        Assert.Equal(Damaged, File.ReadAllBytes(Paths.SecretsFile));
+        Assert.Equal(good, File.ReadAllBytes(Paths.SecretsFile + ".bak"));
+        Assert.True(secrets.CanStartAgain);
+        Assert.True(secrets.HasLastGoodKeys);
+
+        var fromLastGood = secrets.UseLastGoodKeys();
+        Assert.Equal("v", secrets.Get("precious"));
+        var firstKept = Path.Combine(Path.GetDirectoryName(Paths.SecretsFile)!, fromLastGood);
+        Assert.Equal(Damaged, File.ReadAllBytes(firstKept));
+        Assert.Equal(good, File.ReadAllBytes(Paths.SecretsFile + ".bak"));
+
+        byte[] damaged2 = "{ cut 2"u8.ToArray();
+        File.WriteAllBytes(Paths.SecretsFile, damaged2);
+        var fromStartAgain = secrets.StartAgain();
+        var secondKept = Path.Combine(Path.GetDirectoryName(Paths.SecretsFile)!, fromStartAgain);
+        Assert.NotEqual(firstKept, secondKept);
+        Assert.Equal(Damaged, File.ReadAllBytes(firstKept));
+        Assert.Equal(damaged2, File.ReadAllBytes(secondKept));
+        var bakKept = Assert.Single(UnreadableKeys("secrets.dat.bak"));
+        Assert.Equal(good, File.ReadAllBytes(bakKept));
+
+        secrets.Set("first", "v1");
+        secrets.Set("second", "v2");
+        Assert.Equal(Damaged, File.ReadAllBytes(firstKept));
+        Assert.Equal(damaged2, File.ReadAllBytes(secondKept));
+        Assert.Equal(good, File.ReadAllBytes(bakKept));
     }
 
     // Valid JSON, but a value in it is incomplete or not what it says it is.
@@ -149,7 +186,6 @@ public sealed class DamagedFileBackupTests : IDisposable
     private static FileStream Lock(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.None);
 
     [Theory]
-    [InlineData("secrets")]
     [InlineData("values")]
     [InlineData("reminders")]
     [InlineData("folders")]
@@ -182,8 +218,28 @@ public sealed class DamagedFileBackupTests : IDisposable
         Assert.NotEqual(Damaged, File.ReadAllBytes(file));
     }
 
+    [Fact]
+    public void While_the_keys_backup_cannot_be_read_nothing_is_written_and_recovery_works_after_unlock()
+    {
+        var file = Paths.SecretsFile;
+        DamageWithGoodBackup("secrets");
+        var secrets = new DpapiSecretStore(Paths);
+        using (Lock(file + ".bak"))
+        {
+            Assert.Throws<LibraryException>(() => secrets.Set("first", "v"));
+            Assert.False(secrets.HasLastGoodKeys);
+            Assert.Equal(Damaged, File.ReadAllBytes(file));
+        }
+
+        Assert.Throws<LibraryException>(() => secrets.Set("first", "v"));
+        Assert.True(secrets.HasLastGoodKeys);
+        var aside = Path.Combine(Path.GetDirectoryName(file)!, secrets.UseLastGoodKeys());
+        Assert.Equal(Damaged, File.ReadAllBytes(aside));
+        secrets.Set("second", "v2");
+        Assert.Equal(Damaged, File.ReadAllBytes(aside));
+    }
+
     [Theory]
-    [InlineData("secrets")]
     [InlineData("values")]
     [InlineData("reminders")]
     [InlineData("folders")]
@@ -200,6 +256,24 @@ public sealed class DamagedFileBackupTests : IDisposable
     }
 
     [Fact]
+    public void Reading_damaged_keys_again_touches_nothing_and_leaves_the_damaged_bytes()
+    {
+        var good = DamageWithGoodBackup("secrets");
+        var dir = Path.GetDirectoryName(Paths.SecretsFile)!;
+        var before = Directory.GetFiles(dir).Order(StringComparer.Ordinal).ToArray();
+        for (var i = 0; i < 3; i++)
+        {
+            var secrets = new DpapiSecretStore(Paths);
+            Assert.Equal(SettingsLoadProblem.Damaged, secrets.LoadProblem);
+            Assert.NotNull(secrets.LoadError);
+            Assert.True(secrets.CanStartAgain);
+        }
+        Assert.Equal(before, Directory.GetFiles(dir).Order(StringComparer.Ordinal).ToArray());
+        Assert.Equal(Damaged, File.ReadAllBytes(Paths.SecretsFile));
+        Assert.Equal(good, File.ReadAllBytes(Paths.SecretsFile + ".bak"));
+    }
+
+    [Fact]
     public void Reloading_the_library_makes_no_more_copies()
     {
         DamageWithGoodBackup("folders");
@@ -210,7 +284,6 @@ public sealed class DamagedFileBackupTests : IDisposable
     }
 
     [Theory]
-    [InlineData("secrets")]
     [InlineData("reminders")]
     [InlineData("folders")]
     public void A_backup_that_is_the_damaged_file_itself_needs_no_copy_of_its_own(string kind)
@@ -223,19 +296,42 @@ public sealed class DamagedFileBackupTests : IDisposable
     }
 
     [Fact]
+    public void Damaged_keys_with_a_damaged_backup_refuse_LastGood_and_StartAgain_keeps_both()
+    {
+        DamageWithGoodBackup("secrets");
+        File.WriteAllBytes(Paths.SecretsFile + ".bak", Damaged);
+        var secrets = new DpapiSecretStore(Paths);
+        Assert.False(secrets.HasLastGoodKeys);
+        Assert.True(secrets.CanStartAgain);
+        Assert.Throws<LibraryException>(() => secrets.Set("first", "v"));
+        var asideName = secrets.StartAgain();
+        var aside = Path.Combine(Path.GetDirectoryName(Paths.SecretsFile)!, asideName);
+        var bakAside = Assert.Single(UnreadableKeys("secrets.dat.bak"));
+        Assert.Equal(Damaged, File.ReadAllBytes(aside));
+        Assert.Equal(Damaged, File.ReadAllBytes(bakAside));
+        Assert.NotEqual(aside, bakAside);
+    }
+
+    [Fact]
     public void A_backup_of_the_keys_that_cannot_be_decrypted_here_is_kept_too()
     {
         DamageWithGoodBackup("secrets");
         byte[] other = [9, 8, 7, 6];
         File.WriteAllBytes(Paths.SecretsFile + ".bak", other);
-        using var store = Open("secrets");
-        store.Save("first");
-        store.Save("second");
-        Assert.Equal(other, File.ReadAllBytes(Assert.Single(KeptBackups("secrets"))));
+        var secrets = new DpapiSecretStore(Paths);
+        Assert.False(secrets.HasLastGoodKeys);
+        Assert.True(secrets.CanStartAgain);
+        Assert.Throws<LibraryException>(() => secrets.Set("first", "v"));
+        var asideName = secrets.StartAgain();
+        var aside = Path.Combine(Path.GetDirectoryName(Paths.SecretsFile)!, asideName);
+        var bakAside = Assert.Single(UnreadableKeys("secrets.dat.bak"));
+        secrets.Set("first", "v1");
+        secrets.Set("second", "v2");
+        Assert.Equal(Damaged, File.ReadAllBytes(aside));
+        Assert.Equal(other, File.ReadAllBytes(bakAside));
     }
 
     [Theory]
-    [InlineData("secrets")]
     [InlineData("values")]
     [InlineData("reminders")]
     [InlineData("folders")]
@@ -252,6 +348,27 @@ public sealed class DamagedFileBackupTests : IDisposable
         finally { StoreDiagnostics.Error -= Listen; }
         var name = Path.GetFileName(Assert.Single(KeptBackups(kind)));
         Assert.Contains(said, m => m.Contains(Path.GetFileName(FileOf(kind)), StringComparison.Ordinal) && m.Contains(name, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Damaged_keys_report_the_problem_and_StartAgain_names_the_kept_file()
+    {
+        DamageWithGoodBackup("secrets");
+        var said = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        void Listen(string message, Exception? ex) => said.Enqueue(message);
+        StoreDiagnostics.Error += Listen;
+        string keptName;
+        try
+        {
+            var secrets = new DpapiSecretStore(Paths);
+            Assert.Equal(SettingsLoadProblem.Damaged, secrets.LoadProblem);
+            keptName = secrets.StartAgain();
+        }
+        finally { StoreDiagnostics.Error -= Listen; }
+        Assert.Contains(said, m => m.Contains(Path.GetFileName(Paths.SecretsFile), StringComparison.Ordinal));
+        var keptPath = Path.Combine(Path.GetDirectoryName(Paths.SecretsFile)!, keptName);
+        Assert.StartsWith("secrets.dat.unreadable-", keptName, StringComparison.Ordinal);
+        Assert.Equal(Damaged, File.ReadAllBytes(keptPath));
     }
 
     [Fact]
@@ -280,7 +397,11 @@ public sealed class DamagedFileBackupTests : IDisposable
         string[] kinds = ["values", "reminders", "folders", "automations", "snippets"];
         var good = kinds.ToDictionary(k => k, DamageWithGoodBackup);
         var keys = DamageWithGoodBackup("secrets");
-        foreach (var kind in kinds.Append("secrets")) Open(kind).Dispose();
+        foreach (var kind in kinds) Open(kind).Dispose();
+        var secrets = new DpapiSecretStore(Paths);
+        var asideName = secrets.StartAgain();
+        var legacyBeforeDamage = Paths.SecretsFile + ".before-damage-20261201-120000";
+        File.WriteAllBytes(legacyBeforeDamage, keys);
         var names = kinds.ToDictionary(k => k, k => Path.GetFileName(Assert.Single(KeptBackups(k))));
         var stranger = Paths.RemindersFile + ".before-damage-mine";
         File.WriteAllText(stranger, "not the app's");
@@ -295,9 +416,14 @@ public sealed class DamagedFileBackupTests : IDisposable
             var copy = Assert.Single(Directory.GetFiles(result.BackupFolder!, names[kind], SearchOption.AllDirectories));
             Assert.Equal(good[kind], File.ReadAllBytes(copy));
         }
-        var left = Assert.Single(KeptBackups("secrets"));
-        Assert.Equal(keys, File.ReadAllBytes(left));
-        Assert.Contains(result.Kept, k => k.Contains(Path.GetFileName(left)));
+        var aside = Path.Combine(Path.GetDirectoryName(Paths.SecretsFile)!, asideName);
+        var bakAside = Assert.Single(UnreadableKeys("secrets.dat.bak"));
+        Assert.Equal(Damaged, File.ReadAllBytes(aside));
+        Assert.Equal(keys, File.ReadAllBytes(bakAside));
+        Assert.Equal(keys, File.ReadAllBytes(legacyBeforeDamage));
+        Assert.Contains(result.Kept, k => k.Contains(asideName, StringComparison.Ordinal));
+        Assert.Contains(result.Kept, k => k.Contains(Path.GetFileName(bakAside), StringComparison.Ordinal));
+        Assert.Contains(result.Kept, k => k.Contains(Path.GetFileName(legacyBeforeDamage), StringComparison.Ordinal));
         Assert.Empty(Directory.GetFiles(result.BackupFolder!, "secrets.dat*", SearchOption.AllDirectories));
     }
 }

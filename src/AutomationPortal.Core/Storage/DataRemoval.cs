@@ -142,7 +142,7 @@ public static class DataRemoval
     private static readonly System.Text.RegularExpressions.Regex CopySuffix =
         new(@"^\.(corrupt|kept-backup|before-damage|before-return|replaced|newer-v[0-9]{1,9})-[0-9]{8}-[0-9]{6}( \([0-9]{1,3}\))?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
     private static readonly System.Text.RegularExpressions.Regex KeysSuffix =
-        new(@"^(\.bak)?(\.(unreadable|corrupt|kept-backup)-[0-9]{8}-[0-9]{6}( \([0-9]{1,3}\))?)?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        new(@"^(\.bak)?(\.(unreadable|corrupt|kept-backup|before-damage)-[0-9]{8}-[0-9]{6}( \([0-9]{1,3}\))?)?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
     /// <summary>Files right beside <paramref name="path"/> whose whole name is its name plus a suffix the app itself makes. Anything else that only looks similar isn't one.</summary>
     private static List<string> Beside(string path, System.Text.RegularExpressions.Regex suffix)
