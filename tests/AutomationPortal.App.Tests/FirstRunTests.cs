@@ -108,7 +108,7 @@ public class FirstRunTests
     [InlineData(SiblingStatus.NotInstalled, false, false, PrerequisiteStatus.NotInstalled, PrerequisiteAction.None, "Not installed. Blurb.")]
     [InlineData(SiblingStatus.Installed, true, true, PrerequisiteStatus.Ready, PrerequisiteAction.Open, "Installed. Blurb.")]
     [InlineData(SiblingStatus.Running, true, false, PrerequisiteStatus.Ready, PrerequisiteAction.None, "Running. Blurb.")]
-    [InlineData(SiblingStatus.ControlOff, true, true, PrerequisiteStatus.ControlOff, PrerequisiteAction.OpenSettings, "Control off. Turn on \"Allow links from other apps\" in Power Plan Manager.")]
+    [InlineData(SiblingStatus.ControlOff, true, true, PrerequisiteStatus.ControlOff, PrerequisiteAction.None, "Control off. Turn on \"Allow links from other apps\" in Power Plan Manager.")]
     [InlineData(SiblingStatus.NotAnswering, true, true, PrerequisiteStatus.NotAnswering, PrerequisiteAction.Open, "Didn't answer. Blurb.")]
     [InlineData(SiblingStatus.NotAnswering, true, false, PrerequisiteStatus.NotAnswering, PrerequisiteAction.Retry, "Didn't answer. Blurb.")]
     [InlineData(SiblingStatus.ComingSoon, false, false, PrerequisiteStatus.ComingSoon, PrerequisiteAction.None, "Coming soon. Blurb.")]

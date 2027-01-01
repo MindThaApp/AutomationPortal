@@ -9,7 +9,7 @@ This policy explains what information the app uses, where that information goes,
 
 - **Your shortcuts, automations, snippets and run history stay on your PC.** We don't run any servers that receive them.
 - **No accounts, no ads, no analytics, no tracking.** The app sends no usage data or identifiers to us. **Crash reports are on by default and can be turned off at any time** (see "Crash reports" below).
-- The app only connects to the internet when **a shortcut you run, or an automation you set up, uses an online action**,
+- Aside from opt-out crash reports (above) and Microsoft Store licensing and update checks on packaged Store builds, the app only connects to the internet when **a shortcut you run, or an automation you set up, uses an online action**,
   for example getting the weather or opening a web page. It connects only to the service that action needs.
 - Anything sensitive the app works with (keystrokes, clipboard, location, microphone, files) is used **only to carry
   out what you asked it to do** and is processed on your PC.
