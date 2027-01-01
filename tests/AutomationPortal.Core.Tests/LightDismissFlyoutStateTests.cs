@@ -147,15 +147,16 @@ public class LightDismissFlyoutStateTests
     }
 
     [Theory]
-    [InlineData(FlyoutDismissReason.SessionLock)]
-    [InlineData(FlyoutDismissReason.SessionUnlock)]
-    [InlineData(FlyoutDismissReason.PowerSuspend)]
-    [InlineData(FlyoutDismissReason.PowerResume)]
-    [InlineData(FlyoutDismissReason.DisplayChanged)]
-    [InlineData(FlyoutDismissReason.DpiChanged)]
-    [InlineData(FlyoutDismissReason.ExplorerRestarted)]
-    public void SystemLifecycleEvents_DismissWhenOpen(FlyoutDismissReason reason)
+    [InlineData(nameof(FlyoutDismissReason.SessionLock))]
+    [InlineData(nameof(FlyoutDismissReason.SessionUnlock))]
+    [InlineData(nameof(FlyoutDismissReason.PowerSuspend))]
+    [InlineData(nameof(FlyoutDismissReason.PowerResume))]
+    [InlineData(nameof(FlyoutDismissReason.DisplayChanged))]
+    [InlineData(nameof(FlyoutDismissReason.DpiChanged))]
+    [InlineData(nameof(FlyoutDismissReason.ExplorerRestarted))]
+    public void SystemLifecycleEvents_DismissWhenOpen(string reasonName)
     {
+        var reason = Enum.Parse<FlyoutDismissReason>(reasonName);
         var state = new LightDismissFlyoutState();
         state.BeginShow();
         state.CompleteShow(state.Generation);

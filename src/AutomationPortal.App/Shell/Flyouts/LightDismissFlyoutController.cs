@@ -13,7 +13,7 @@ namespace Portal.Shell.Flyouts;
 /// Controls light-dismiss activation, Escape handling, single-instance guarding, system lifecycle dismissal,
 /// and ghost-free DWM/backdrop teardown for WPF flyout windows.
 /// </summary>
-public sealed class LightDismissFlyoutController : ILightDismissFlyoutInstance, IDisposable
+internal sealed class LightDismissFlyoutController : ILightDismissFlyoutInstance, IDisposable
 {
     private readonly Window _window;
     private readonly FrameworkElement _root;

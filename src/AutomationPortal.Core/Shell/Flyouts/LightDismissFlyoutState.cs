@@ -3,7 +3,7 @@ namespace Portal.Shell.Flyouts;
 /// <summary>
 /// Why a light-dismiss flyout or transient overlay was dismissed.
 /// </summary>
-public enum FlyoutDismissReason
+internal enum FlyoutDismissReason
 {
     None = 0,
     OutsideClick,
@@ -25,7 +25,7 @@ public enum FlyoutDismissReason
 /// <summary>
 /// Lifecycle states for a reusable flyout window.
 /// </summary>
-public enum FlyoutLifecycleState
+internal enum FlyoutLifecycleState
 {
     Hidden = 0,
     Showing,
@@ -37,7 +37,7 @@ public enum FlyoutLifecycleState
 /// <summary>
 /// Result of evaluating a tray icon click against a flyout's current and recent state.
 /// </summary>
-public enum TrayClickAction
+internal enum TrayClickAction
 {
     Show = 0,
     Hide,
@@ -47,7 +47,7 @@ public enum TrayClickAction
 /// <summary>
 /// Represents an active flyout managed by <see cref="FlyoutInstanceRegistry"/>.
 /// </summary>
-public interface ILightDismissFlyoutInstance
+internal interface ILightDismissFlyoutInstance
 {
     bool IsOpen { get; }
     void Dismiss(FlyoutDismissReason reason);
@@ -56,7 +56,7 @@ public interface ILightDismissFlyoutInstance
 /// <summary>
 /// Enforces single-instance light-dismiss flyout semantics and broadcasts system-wide dismissals.
 /// </summary>
-public sealed class FlyoutInstanceRegistry
+internal sealed class FlyoutInstanceRegistry
 {
     public static FlyoutInstanceRegistry Shared { get; } = new();
 
@@ -118,7 +118,7 @@ public sealed class FlyoutInstanceRegistry
 /// <summary>
 /// Pure state machine for light-dismiss flyout transitions, toggle-off grace, and system lifecycle resilience.
 /// </summary>
-public sealed class LightDismissFlyoutState
+internal sealed class LightDismissFlyoutState
 {
     public const long DefaultTrayToggleGraceMs = 400;
     public const long DefaultCompanionSettleMs = 300;

@@ -10,13 +10,13 @@ public class LightDismissWindow : FluentWindow
 {
     private LightDismissFlyoutController? _flyout;
 
-    public LightDismissFlyoutController Flyout =>
+    internal LightDismissFlyoutController Flyout =>
         _flyout ?? throw new InvalidOperationException("Call InitializeFlyout after InitializeComponent.");
 
     public bool IsFlyoutOpen => _flyout?.IsOpen ?? false;
     public bool JustDeactivated => _flyout?.JustDeactivated ?? false;
 
-    protected LightDismissFlyoutController InitializeFlyout(
+    internal LightDismissFlyoutController InitializeFlyout(
         FrameworkElement root,
         int cornerPreference = FlyoutWindowTeardown.DwmCornerRound,
         WindowBackdropType? backdropType = null,
@@ -27,7 +27,7 @@ public class LightDismissWindow : FluentWindow
         return _flyout;
     }
 
-    public void HideFlyout(FlyoutDismissReason reason = FlyoutDismissReason.ProgrammaticHide) => _flyout?.Hide(reason);
+    internal void HideFlyout(FlyoutDismissReason reason = FlyoutDismissReason.ProgrammaticHide) => _flyout?.Hide(reason);
 
     public void QuitFlyout() => _flyout?.Quit();
 }
