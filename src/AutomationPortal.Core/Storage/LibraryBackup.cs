@@ -60,27 +60,30 @@ public static class LibraryBackup
         try
         {
             using (fs)
-            using (var zip = new ZipArchive(fs, ZipArchiveMode.Create))
             {
-                var importNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var (path, entryName) in files)
+                using (var zip = new ZipArchive(fs, ZipArchiveMode.Create, leaveOpen: true))
                 {
-                    var r = StoreFile.ReadBytes(path);
-                    if (r.Status == StoreReadStatus.Missing) continue;
-                    if (r.Status == StoreReadStatus.Unreadable)
-                        throw new LibraryException($"Couldn't read '{Path.GetFileName(path)}', so the backup wasn't made. Close anything that has it open and try again. {r.Error}");
-                    Add(zip, entryName, r.Bytes!);
+                    var importNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var (path, entryName) in files)
+                    {
+                        var r = StoreFile.ReadBytes(path);
+                        if (r.Status == StoreReadStatus.Missing) continue;
+                        if (r.Status == StoreReadStatus.Unreadable)
+                            throw new LibraryException($"Couldn't read '{Path.GetFileName(path)}', so the backup wasn't made. Close anything that has it open and try again. {r.Error}");
+                        Add(zip, entryName, r.Bytes!);
 
-                    if (!entryName.StartsWith(LibraryEntryFolder + "/shortcuts/", StringComparison.Ordinal)) continue;
-                    Shortcut? s = null;
-                    try { s = AutomationPortalJson.Deserialize<Shortcut>(new System.Text.UTF8Encoding(false).GetString(r.Bytes!).TrimStart('﻿')); }
-                    catch (Exception ex) when (ex is JsonException or InvalidOperationException) { }
-                    if (s is null || s.SchemaVersion > Shortcut.CurrentSchemaVersion) continue;   // the file itself is in the backup; a copy to import would lack what this version doesn't know
-                    var name = SafeName(s.Name);
-                    var unique = name;
-                    for (var n = 2; !importNames.Add(unique); n++) unique = $"{name} ({n})";
-                    Add(zip, $"{ImportEntryFolder}/{unique}{ShortcutPackage.Extension}", new System.Text.UTF8Encoding(false).GetBytes(ShortcutPackage.Serialize(s)));
+                        if (!entryName.StartsWith(LibraryEntryFolder + "/shortcuts/", StringComparison.Ordinal)) continue;
+                        Shortcut? s = null;
+                        try { s = AutomationPortalJson.Deserialize<Shortcut>(new System.Text.UTF8Encoding(false).GetString(r.Bytes!).TrimStart('﻿')); }
+                        catch (Exception ex) when (ex is JsonException or InvalidOperationException) { }
+                        if (s is null || s.SchemaVersion > Shortcut.CurrentSchemaVersion) continue;   // the file itself is in the backup; a copy to import would lack what this version doesn't know
+                        var name = SafeName(s.Name);
+                        var unique = name;
+                        for (var n = 2; !importNames.Add(unique); n++) unique = $"{name} ({n})";
+                        Add(zip, $"{ImportEntryFolder}/{unique}{ShortcutPackage.Extension}", new System.Text.UTF8Encoding(false).GetBytes(ShortcutPackage.Serialize(s)));
+                    }
                 }
+                fs.Flush(flushToDisk: true);
             }
         }
         catch (Exception ex)

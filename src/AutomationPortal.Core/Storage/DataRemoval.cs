@@ -133,8 +133,8 @@ public static class DataRemoval
     /// <summary>True when <paramref name="path"/> is strictly inside <paramref name="root"/> (full paths compared, no symbolic-link tricks).</summary>
     public static bool IsInside(string path, string root)
     {
-        var p = Path.GetFullPath(path).TrimEnd('\\', '/') + "\\";
-        var r = Path.GetFullPath(root).TrimEnd('\\', '/') + "\\";
+        var p = Path.GetFullPath(path).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        var r = Path.GetFullPath(root).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
         return p.Length > r.Length && p.StartsWith(r, StringComparison.OrdinalIgnoreCase);
     }
 
