@@ -569,8 +569,10 @@ public sealed class SettingsChangesKeptTests : IDisposable
         File.WriteAllText(SettingsFile, Damaged);
         File.WriteAllText(BackupFile, "{\"allowedCallers\":[\"filesportal\"],\"settingsVersion\":1}");
         var store = WithoutCopies();
-        Assert.Equal(1, CallerConsent.MigrateWholeCallers(store, new[] { new Shortcut { Name = "One" } }));
-        Assert.Single(store.Current.AllowedCallerShortcuts);
+        // Restoring from settings.json.bak intentionally clears AllowedCallers (and per-shortcut/program allows) so no access is brought back without asking again.
+        Assert.Empty(store.Current.AllowedCallers);
+        Assert.Equal(0, CallerConsent.MigrateWholeCallers(store, new[] { new Shortcut { Name = "One" } }));
+        Assert.Empty(store.Current.AllowedCallerShortcuts);
         Assert.Empty(store.Current.AllowedCallers);
 
         File.WriteAllText(SettingsFile, "{\"allowedCallers\":[\"otherapp\"],\"settingsVersion\":1}");
