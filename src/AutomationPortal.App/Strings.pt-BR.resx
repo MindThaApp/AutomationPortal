@@ -3920,4 +3920,6 @@ Se ela ainda estiver sincronizando, cancele e espere terminar. Se você não tin
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>Exportar</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>O Automation Portal já está em execução em outra sessão do Windows neste computador. Alterne para essa sessão para usá-lo ou feche-o lá primeiro.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>O Automation Portal não pôde aceitar esta solicitação de inicialização. Abra o Automation Portal diretamente ou tente novamente.</value></data>
 </root>

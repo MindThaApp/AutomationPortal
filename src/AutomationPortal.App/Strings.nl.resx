@@ -3920,4 +3920,6 @@ Wordt de map nog gesynchroniseerd, annuleer dan en wacht tot dat klaar is. Had j
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>Exporteren</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal wordt al uitgevoerd in een andere Windows-sessie op deze pc. Schakel naar die sessie om het te gebruiken of sluit het daar eerst af.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal kon dit opstartverzoek niet accepteren. Open Automation Portal rechtstreeks of probeer het opnieuw.</value></data>
 </root>

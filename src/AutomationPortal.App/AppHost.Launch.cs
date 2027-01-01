@@ -250,12 +250,12 @@ public sealed partial class AppHost
     {
         if (IsExiting) return Task.FromResult(PipeResponse.Error(CliExit.Cancelled, "Exiting."));
         if (request.Kind != "launch") return Commands.ExecuteAsync(request, ct);
-        // "launch" hands over a whole command line: only a second AutomationPortal.exe or ap.exe from this app's own folder may send it.
-        var image = PipeClients.ImagePathOf(request.ClientProcessId);
-        if (!PipeClients.IsOwnLauncher(image, AppContext.BaseDirectory))
+        // "launch" hands over a whole command line: only a second AutomationPortal.exe or ap.exe in the same session and app folder may send it.
+        var refused = LaunchHandoff.ValidateLaunchRequest(request, AppContext.BaseDirectory);
+        if (refused is not null)
         {
-            AppLog.Write($"Pipe launch refused: the sender ({ShortcutCommands.SafeLogText(image) ?? "unknown program"}) isn't Automation Portal.");
-            return Task.FromResult(PipeResponse.Error(CliExit.Usage, "Only Automation Portal and ap.exe can send a launch request."));
+            AppLog.Write($"Pipe launch refused: {refused.Message}");
+            return Task.FromResult(refused);
         }
         var launch = LaunchArguments.Parse(request.Args);
         var showWhat = _customDataRoot ? ArgValue(request.Args, "--show") : null;

@@ -47,6 +47,9 @@ public sealed class PipeRequest
     /// <summary>Set by the pipe server from the connection itself (never from the request): the client's process id, or 0.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public int ClientProcessId { get; set; }
+    /// <summary>Set by the pipe server from the connection itself (never from the request): true when the client is in the same Windows session.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsSameSession { get; set; } = true;
 }
 
 /// <summary>Who is at the other end of a pipe connection, as Windows reports it.</summary>
@@ -59,7 +62,15 @@ public static class PipeClients
     private static extern bool GetNamedPipeClientSessionId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint sessionId);
 
     [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetNamedPipeServerSessionId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint sessionId);
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern bool GetNamedPipeClientComputerName(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, StringBuilder clientComputerName, uint clientComputerNameLength);
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool ProcessIdToSessionId(uint processId, out uint sessionId);
+
+    private const int ErrorPipeLocal = 229;
 
     [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
     private static extern IntPtr OpenProcess(uint access, bool inherit, uint processId);
@@ -89,6 +100,33 @@ public static class PipeClients
             return GetNamedPipeClientSessionId(pipe.SafePipeHandle, out var clientSession)
                 && ProcessIdToSessionId((uint)Environment.ProcessId, out var currentSession)
                 && clientSession == currentSession;
+        }
+        catch (Exception ex) when (ex is ObjectDisposedException or InvalidOperationException) { return false; }
+    }
+
+    /// <summary>True when the connected pipe client is on this PC rather than over the network (fails closed on Windows).</summary>
+    public static bool IsLocalClient(NamedPipeServerStream pipe)
+    {
+        if (!OperatingSystem.IsWindows()) return true;
+        try
+        {
+            var name = new StringBuilder(260);
+            if (GetNamedPipeClientComputerName(pipe.SafePipeHandle, name, (uint)(name.Capacity * sizeof(char))))
+                return false;
+            return System.Runtime.InteropServices.Marshal.GetLastWin32Error() == ErrorPipeLocal;
+        }
+        catch (Exception ex) when (ex is ObjectDisposedException or InvalidOperationException) { return false; }
+    }
+
+    /// <summary>True when the connected pipe server runs in the same Windows session as this process (fails closed on Windows).</summary>
+    public static bool IsServerSameSession(NamedPipeClientStream pipe)
+    {
+        if (!OperatingSystem.IsWindows()) return true;
+        try
+        {
+            return GetNamedPipeServerSessionId(pipe.SafePipeHandle, out var serverSession)
+                && ProcessIdToSessionId((uint)Environment.ProcessId, out var currentSession)
+                && serverSession == currentSession;
         }
         catch (Exception ex) when (ex is ObjectDisposedException or InvalidOperationException) { return false; }
     }
@@ -265,6 +303,9 @@ public sealed class PipeServer : IDisposable
     /// <summary>How long a client has to send its whole request line after connecting. Also bounds sending an error reply.</summary>
     public TimeSpan ReadTimeout { get; init; } = DefaultReadTimeout;
 
+    internal Func<NamedPipeServerStream, bool> IsLocalClientCheck { get; init; } = PipeClients.IsLocalClient;
+    internal Func<NamedPipeServerStream, bool> IsSameSessionCheck { get; init; } = PipeClients.IsSameSession;
+
     private readonly string _name;
     private readonly Func<PipeRequest, CancellationToken, Task<PipeResponse>> _handler;
     private readonly CancellationTokenSource _stop = new();
@@ -308,11 +349,12 @@ public sealed class PipeServer : IDisposable
         await using var owned = pipe;
         try
         {
-            if (!PipeClients.IsSameSession(pipe))
+            if (!IsLocalClientCheck(pipe))
             {
-                await ReplyAndCloseAsync(pipe, PipeResponse.Error(CliExit.Declined, "Automation Portal only accepts connections from this Windows session.")).ConfigureAwait(false);
+                await ReplyAndCloseAsync(pipe, PipeResponse.Error(CliExit.Problem, "Automation Portal only accepts connections from this PC.")).ConfigureAwait(false);
                 return;
             }
+
             var (line, problem) = await ReadRequestLineAsync(pipe).ConfigureAwait(false);
             if (problem is not null)
             {
@@ -323,7 +365,11 @@ public sealed class PipeServer : IDisposable
 
             PipeRequest? request = null;
             try { request = JsonSerializer.Deserialize<PipeRequest>(line, PipeJson.Options); } catch (JsonException) { }
-            if (request is not null) request.ClientProcessId = PipeClients.ProcessIdOf(pipe);
+            if (request is not null)
+            {
+                request.ClientProcessId = PipeClients.ProcessIdOf(pipe);
+                request.IsSameSession = IsSameSessionCheck(pipe);
+            }
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(_stop.Token);
             using var watchStop = new CancellationTokenSource();
@@ -407,11 +453,27 @@ public sealed class PipeServer : IDisposable
 public static class PipeClient
 {
     /// <summary>Sends one request to the running app. Null when no app is listening (nothing to connect to within <paramref name="connectTimeout"/>).</summary>
-    public static async Task<PipeResponse?> TrySendAsync(string pipeName, PipeRequest request, TimeSpan connectTimeout, CancellationToken ct = default)
+    public static Task<PipeResponse?> TrySendAsync(string pipeName, PipeRequest request, TimeSpan connectTimeout, CancellationToken ct = default) =>
+        TrySendAsync(pipeName, request, connectTimeout, requireSameSession: false, isServerSameSession: null, ct);
+
+    /// <summary>Sends one request to the running app, optionally refusing a server running in another Windows session.</summary>
+    public static Task<PipeResponse?> TrySendAsync(string pipeName, PipeRequest request, TimeSpan connectTimeout, bool requireSameSession, CancellationToken ct = default) =>
+        TrySendAsync(pipeName, request, connectTimeout, requireSameSession, isServerSameSession: null, ct);
+
+    internal static async Task<PipeResponse?> TrySendAsync(
+        string pipeName,
+        PipeRequest request,
+        TimeSpan connectTimeout,
+        bool requireSameSession,
+        Func<NamedPipeClientStream, bool>? isServerSameSession,
+        CancellationToken ct = default)
     {
         await using var client = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
         try { await client.ConnectAsync(Math.Max(1, (int)connectTimeout.TotalMilliseconds), ct).ConfigureAwait(false); }
         catch (TimeoutException) { return null; }
+
+        if (requireSameSession && !(isServerSameSession ?? PipeClients.IsServerSameSession)(client))
+            return PipeResponse.Error(CliExit.Problem, LaunchHandoff.OtherSessionMessage);
 
         var bytes = PipeJson.Utf8.GetBytes(JsonSerializer.Serialize(request, PipeJson.Options) + "\n");
         // The app stops reading at the limit, which would leave this side stuck mid-write and never seeing its answer.

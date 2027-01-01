@@ -3920,4 +3920,6 @@ Wenn er noch synchronisiert wird, brechen Sie ab und warten Sie, bis das fertig 
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>Exportieren</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal läuft bereits in einer anderen Windows-Sitzung auf diesem PC. Wechseln Sie zu dieser Sitzung, um es zu verwenden, oder schließen Sie es dort zuerst.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal konnte diese Startanforderung nicht annehmen. Öffnen Sie Automation Portal direkt oder versuchen Sie es erneut.</value></data>
 </root>

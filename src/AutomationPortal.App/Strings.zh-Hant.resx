@@ -3920,4 +3920,6 @@
   <data name="Prompts_ExportHeadersGo" xml:space="preserve">
     <value>匯出</value>
   </data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal 已在此電腦的另一個 Windows 工作階段中執行。請切換到該工作階段以使用它，或先在該處將其關閉。</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal 無法接受此啟動要求。請直接開啟 Automation Portal 或再試一次。</value></data>
 </root>

@@ -1674,4 +1674,6 @@ If it is still syncing, cancel and wait until that is done. If you had no shortc
   <data name="LibraryPage_DeleteDenied" xml:space="preserve"><value>Windows didn't let Automation Portal move this shortcut to Recently deleted. Check your library folder permissions, then try again.</value></data>
   <data name="LibraryPage_DeleteInUse" xml:space="preserve"><value>This shortcut file is open in another program. Close it, then try deleting again.</value></data>
   <data name="LibraryPage_DeleteUnexpected" xml:space="preserve"><value>Something unexpected prevented deleting this shortcut. Try again in a moment.</value></data>
+  <data name="App_AutomationPortalOtherSession" xml:space="preserve"><value>Automation Portal is already running in another Windows session on this PC. Switch to that session to use it, or close it there first.</value></data>
+  <data name="App_AutomationPortalLaunchRefused" xml:space="preserve"><value>Automation Portal could not accept this launch request. Open Automation Portal directly or try again.</value></data>
 </root>

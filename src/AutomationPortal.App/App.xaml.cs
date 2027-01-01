@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Threading;
+using AutomationPortal.App.Dialogs;
 using AutomationPortal.App.Infrastructure;
 using AutomationPortal.App.Integration;
 using AutomationPortal.App.Startup;
@@ -55,22 +56,34 @@ public partial class App : Application
         var instance = new InstanceCoordinator(InstanceNames.ForThisInstall(dataRoot));   // a portable copy has a name of its own
         if (!instance.IsPrimary)
         {
-            var delivered = instance.Forward(args);
-            if (!delivered)
-                MessageBox.Show(Strings.Get("App_AutomationPortalIsAlready"), Strings.Get("App_AutomationPortal"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK,
-                    AutomationPortal.Editor.RtlLayout.IsRightToLeft ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading : 0);
+            var forwarded = instance.Forward(args);
+            if (forwarded.Status != LaunchForwardStatus.Delivered)
+            {
+                var notice = Strings.Get(LaunchHandoff.NoticeResourceKey(forwarded.Status));
+                var dlg = new FlowDialog(Strings.Get("App_AutomationPortal"), Ui.SelectableText(notice), Strings.Get("Trial_Ok"), null, width: 440)
+                {
+                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                    Topmost = true,
+                    ShowInTaskbar = true,
+                };
+                dlg.Loaded += (_, _) => WindowPlacement.BringToFront(dlg);
+                dlg.ShowDialog();
+            }
             instance.Dispose();
-            Shutdown(delivered ? 0 : 1);
+            Shutdown(forwarded.Status == LaunchForwardStatus.Delivered ? 0 : 1);
             return;
         }
 
         _instance = instance;
         // The pipe is open before the app is ready; requests that arrive in between wait for it.
-        instance.StartServer(async (request, ct) =>
-        {
-            var host = await _ready.Task.WaitAsync(TimeSpan.FromSeconds(60), ct).ConfigureAwait(false);
-            return await host.HandlePipeAsync(request, ct).ConfigureAwait(false);
-        });
+        // If another session or a fast restart already holds the pipe name, carry on without the server rather than failing startup.
+        LaunchHandoff.TryStartPipeServer(
+            () => instance.StartServer(async (request, ct) =>
+            {
+                var host = await _ready.Task.WaitAsync(TimeSpan.FromSeconds(60), ct).ConfigureAwait(false);
+                return await host.HandlePipeAsync(request, ct).ConfigureAwait(false);
+            }),
+            ex => AppLog.Write("Pipe server couldn't start: " + ex));
 
         try
         {
