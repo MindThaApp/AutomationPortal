@@ -56,6 +56,7 @@ public sealed partial class CrashReportRedactor
         result = Sid().Replace(result, SidToken);
         result = Account().Replace(result, AccountToken);
         result = BearerSecret().Replace(result, "Bearer " + SecretToken);
+        result = AuthHeaderSecret().Replace(result, "${key}${sep}" + SecretToken);
         result = KeyedSecret().Replace(result, "${key}${sep}" + SecretToken);
         result = KnownKey().Replace(result, SecretToken);
         result = LongToken().Replace(result, SecretToken);
@@ -117,6 +118,9 @@ public sealed partial class CrashReportRedactor
 
     [GeneratedRegex(@"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+", RegexOptions.CultureInvariant)]
     private static partial Regex EmailPattern();
+
+    [GeneratedRegex(@"(?<key>\b(?:authorization|proxy-authorization|x-api-key|x-goog-api-key|api[_\- ]?key|apikey)\b)(?<sep>\s*[:=]\s*|\s+)(?:bearer|basic)\s+(?!<secret>)[^\s,;""'&]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex AuthHeaderSecret();
 
     [GeneratedRegex(@"(?<key>\b(?:api[_\- ]?key|apikey|access[_\- ]?token|auth[_\- ]?token|token|secret|password|passwd|pwd|authorization)\b)(?<sep>\s*[:=]\s*|\s+)(?!<secret>|Bearer\b)[^\s,;""'&]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex KeyedSecret();
