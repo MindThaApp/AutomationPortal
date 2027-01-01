@@ -276,6 +276,7 @@ public sealed class AiSettingsPanel : UserControl
 
         texts.Children.Add(nameLine);
         var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(statusText, System.Windows.Automation.AutomationLiveSetting.Polite);
         texts.Children.Add(statusText);
         var hintText = Text(Strings.Get("AiSettingsPanel_HostHint"));
         texts.Children.Add(hintText);
@@ -455,6 +456,7 @@ public sealed class AiSettingsPanel : UserControl
 
         texts.Children.Add(nameLine);
         var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(statusText, System.Windows.Automation.AutomationLiveSetting.Polite);
         texts.Children.Add(statusText);
         grid.Children.Add(texts);
 
@@ -626,6 +628,7 @@ public sealed class AiSettingsPanel : UserControl
 
         title.Children.Add(nameLine);
         var statusText = Ui.SelectableText("", size: 12, brush: "DsTextSecondaryBrush", isTabStop: false);
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(statusText, System.Windows.Automation.AutomationLiveSetting.Polite);
         title.Children.Add(statusText);
         head.Children.Add(title);
 
