@@ -41,6 +41,7 @@
         <Setter Property="FontSize" Value="{DynamicResource DsFontSizeTitle}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
     </Style>
 
@@ -54,6 +55,7 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
         <Setter Property="Margin" Value="0,20,0,8" />
+        <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
     </Style>
 
